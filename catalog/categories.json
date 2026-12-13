@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "categories": [
+    {
+      "id": "core_prerequisite",
+      "name": "Core / engine prerequisites",
+      "description": "DLC Merger, EEex, and other loaders that must run before content mods."
+    },
+    {
+      "id": "fixpack_restoration",
+      "name": "Fixpacks and restorations",
+      "description": "EE Fixpack, Unfinished Business, and restoration packs."
+    },
+    {
+      "id": "quest_expansion",
+      "name": "Quests and expansions",
+      "description": "New quests, areas, and story expansions."
+    },
+    {
+      "id": "npc_joinable",
+      "name": "Joinable NPCs",
+      "description": "New party members."
+    },
+    {
+      "id": "npc_banter_romance",
+      "name": "NPC banter and romance",
+      "description": "Friendships, romances, crossmod banters, and vanilla NPC expansions."
+    },
+    {
+      "id": "items_stores",
+      "name": "Items and stores",
+      "description": "Equipment packs, merchants, and item revisions."
+    },
+    {
+      "id": "spells_magic",
+      "name": "Spells and magic",
+      "description": "Spell packs and magic-system overhauls."
+    },
+    {
+      "id": "kits_classes",
+      "name": "Kits and classes",
+      "description": "Class kits and multiclass overhauls."
+    },
+    {
+      "id": "rules_tweaks",
+      "name": "Rules and tweaks",
+      "description": "Gameplay, convenience, and PnP rule tweaks."
+    },
+    {
+      "id": "tactical_ai",
+      "name": "Tactical AI",
+      "description": "Enemy AI, boss overhauls, and tactical encounters."
+    },
+    {
+      "id": "graphics_audio_ui",
+      "name": "Graphics, audio, and UI",
+      "description": "UI overhauls, portraits, soundsets, animations, and worldmap."
+    },
+    {
+      "id": "post_finalizer",
+      "name": "Post-install finalizers",
+      "description": "EET_end, Generalized Biffing, and late patchers."
+    }
+  ]
+}

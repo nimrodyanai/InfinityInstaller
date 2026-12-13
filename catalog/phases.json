@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "phases": [
+    {
+      "id": "01_dlc_engine",
+      "index": 1,
+      "name": "DLC and engine",
+      "description": "DlcMerger, EEex, and other engine loaders. Auto-injected when sod-dlc.zip is present."
+    },
+    {
+      "id": "02_core_fixes",
+      "index": 2,
+      "name": "Core fixes",
+      "description": "EE Fixpack and EET core import (latest reviewed EET only)."
+    },
+    {
+      "id": "03_early_ui_framework",
+      "index": 3,
+      "name": "Early UI / framework",
+      "description": "UI frameworks and hidden gameplay options that other mods expect."
+    },
+    {
+      "id": "04_big_quests",
+      "index": 4,
+      "name": "Major quests",
+      "description": "Large quest/area expansions that reshape the world."
+    },
+    {
+      "id": "05_quests_encounters",
+      "index": 5,
+      "name": "Quests and encounters",
+      "description": "Smaller quest packs (bgqe, bg1ub, restorations)."
+    },
+    {
+      "id": "06_joinable_npcs",
+      "index": 6,
+      "name": "Joinable NPCs",
+      "description": "New party members."
+    },
+    {
+      "id": "07_npc_banters_crossmod",
+      "index": 7,
+      "name": "Banters and crossmod",
+      "description": "BG1 NPC Project, IEP Extended Banters, romances, crossmod packs."
+    },
+    {
+      "id": "08_items_stores",
+      "index": 8,
+      "name": "Items and stores",
+      "description": "Item Revisions, item upgrades, merchants."
+    },
+    {
+      "id": "09_spells",
+      "index": 9,
+      "name": "Spells",
+      "description": "Spell Revisions, IWDification spells, SCS IWD spell components."
+    },
+    {
+      "id": "10_kits_classes",
+      "index": 10,
+      "name": "Kits and classes",
+      "description": "Faiths and Powers, Tome and Blood, kitpacks."
+    },
+    {
+      "id": "11_rules_tweaks",
+      "index": 11,
+      "name": "Rules and tweaks",
+      "description": "Tweaks Anthology and similar."
+    },
+    {
+      "id": "12_tactical_ai_finalizers",
+      "index": 12,
+      "name": "Tactical AI and finalizers",
+      "description": "Ascension, SCS AI, worldmap, Generalized Biffing, EET_end."
+    }
+  ]
+}

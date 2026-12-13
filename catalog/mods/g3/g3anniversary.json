@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "g3anniversary",
+  "name": "G3 Anniversary",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest"
+  ],
+  "summary": "G3 anniversary quest pack.",
+  "version": "v14",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/quests/g3a/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/g3anniversary/releases/download/v14/the-gibberlings-three-anniversary-mod-v14.iemod",
+      "github_repo": "Gibberlings3/g3anniversary",
+      "release_tag": "v14",
+      "asset_glob": "the-gibberlings-three-anniversary-mod-v14.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 3833678,
+      "sha256": "6232980785d6a884bfd68e91a89a2254b84c1486285caf2f78b1b0e710d7b30a"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 80,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

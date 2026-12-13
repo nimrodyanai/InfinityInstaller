@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "gavin",
+  "name": "Gavin",
+  "publisher_id": "g3",
+  "authors": [
+    "berelinde",
+    "The Gibberlings Three"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bg1"
+  ],
+  "summary": "Joinable priest NPC for BG1.",
+  "version": "v15",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/npcs/gavin/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Gavin_BG/releases/download/v15/gavin-npc-mod-for-bgee-eet-bgt-or-tutu-v15.iemod",
+      "github_repo": "Gibberlings3/Gavin_BG",
+      "release_tag": "v15",
+      "asset_glob": "gavin-npc-mod-for-bgee-eet-bgt-or-tutu-v15.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 9882987,
+      "sha256": "ec873db2269fef60ba3f045e984f67d5504a62010f6961070157ff0c3a5c3c83"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 40,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

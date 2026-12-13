@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "npcflirt",
+  "name": "NPC Flirt Packs",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "flirt",
+    "bg2"
+  ],
+  "summary": "Flirt packs for Bioware BG2 NPCs.",
+  "version": "v1.07",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://pocketplane.net/modlist/index.php"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/NPC_Flirt_Packs/releases/download/v1.07/NPCFlirtV107.zip",
+      "github_repo": "Pocket-Plane-Group/NPC_Flirt_Packs",
+      "release_tag": "v1.07",
+      "asset_glob": "NPCFlirtV107.zip",
+      "archive_type": "zip",
+      "size_bytes": 4915198,
+      "sha256": "e646abb25c1d4271597e2089ae18172042edbad96914f95fa52e7d9785e2f9fe"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 80,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "spell_rev",
+  "name": "Spell Revisions",
+  "publisher_id": "g3",
+  "authors": [
+    "Demivrgvs",
+    "The Gibberlings Three"
+  ],
+  "primary_category": "spells_magic",
+  "tags": [
+    "spells",
+    "overhaul"
+  ],
+  "summary": "PnP-oriented overhaul of priest and wizard spells.",
+  "version": "v4.21",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/spells/spell_rev/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/SpellRevisions/releases/download/v4.21/spell_rev-v4-21.zip",
+      "github_repo": "Gibberlings3/SpellRevisions",
+      "release_tag": "v4.21",
+      "asset_glob": "spell_rev-v4-21.zip",
+      "archive_type": "zip",
+      "size_bytes": 7621022,
+      "platform_filter": [
+        "windows"
+      ],
+      "sha256": "f72c73ec0fa6a57f7b595fb8ba79f41909f53e13b12a768a386795c36dba30fb"
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/SpellRevisions/releases/download/v4.21/lin-spell_rev-v4-21.tar.gz",
+      "github_repo": "Gibberlings3/SpellRevisions",
+      "release_tag": "v4.21",
+      "asset_glob": "lin-spell_rev-v4-21.tar.gz",
+      "archive_type": "tar_gz",
+      "size_bytes": 5146445,
+      "platform_filter": [
+        "linux"
+      ],
+      "sha256": "8636fc9fe6dec92395178d58c2af5c85d6b7b448fb627441c97441b49d487e95"
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/SpellRevisions/releases/download/v4.21/osx-spell_rev-v4-21.tar.gz",
+      "github_repo": "Gibberlings3/SpellRevisions",
+      "release_tag": "v4.21",
+      "asset_glob": "osx-spell_rev-v4-21.tar.gz",
+      "archive_type": "tar_gz",
+      "size_bytes": 6448663,
+      "platform_filter": [
+        "macos"
+      ],
+      "sha256": "52b59783d8d5dc9babf0fd0f9d50021949b9f99685205ff233d58c8519627bc8"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "09_spells",
+  "default_order_weight": 20,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

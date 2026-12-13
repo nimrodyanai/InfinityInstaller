@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "sotsc",
+  "name": "Shades of the Sword Coast",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "bg1",
+    "weasel"
+  ],
+  "summary": "Large BG1 quest/area expansion. Official Weasel Mods page; SHA-256 pending guided download.",
+  "version": "unknown",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://weaselmods.net/shades-of-the-sword-coast/"
+  },
+  "sources": [
+    {
+      "kind": "manual_browser",
+      "url": "https://weaselmods.net/shades-of-the-sword-coast/",
+      "archive_type": "zip"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "04_big_quests",
+  "default_order_weight": 30,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

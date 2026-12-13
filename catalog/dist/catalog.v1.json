@@ -1,0 +1,4584 @@
+{
+  "_rules_count": 18,
+  "canonical_phase_order_example": [
+    "dlcmerger",
+    "eeex",
+    "eefixpack",
+    "eet",
+    "hiddengameplayoptions",
+    "1pp",
+    "sotsc",
+    "southernedge",
+    "innershade",
+    "ntotsc",
+    "c#sb_towers",
+    "cowledmenace",
+    "alternatives",
+    "wheels",
+    "skipchateauirenicus",
+    "bgqe",
+    "bg1ub",
+    "sirinescall",
+    "ub",
+    "ac_quest",
+    "thecalling",
+    "assassinations",
+    "imoen4ever",
+    "g3anniversary",
+    "c#sodrt",
+    "c#endlessbg1",
+    "transitions",
+    "aura",
+    "sirene",
+    "drake",
+    "paina",
+    "gavin",
+    "valerie",
+    "isra",
+    "isra_bg2",
+    "adrian",
+    "fade",
+    "dace",
+    "c#brage",
+    "kelsey",
+    "xan",
+    "c#greythedog",
+    "c#brandock",
+    "iepbanters",
+    "bg1npc",
+    "bg1npcmusic",
+    "ajantisbg1",
+    "bg1re",
+    "re",
+    "setup_keldorn_rom",
+    "dearnise",
+    "npcflirt",
+    "skiecost",
+    "crossmodbg2",
+    "item_rev",
+    "itemupgrade",
+    "spell_rev",
+    "iwdification",
+    "faiths_and_powers",
+    "tomeandblood",
+    "might_and_guile",
+    "artisanskitpack",
+    "c#jstweaks",
+    "cdtweaks",
+    "housetweaks",
+    "ascension",
+    "stratagems",
+    "worldmap",
+    "eet_end"
+  ],
+  "catalog_owner": "nimrodyanai",
+  "categories": {
+    "categories": [
+      {
+        "description": "DLC Merger, EEex, and other loaders that must run before content mods.",
+        "id": "core_prerequisite",
+        "name": "Core / engine prerequisites"
+      },
+      {
+        "description": "EE Fixpack, Unfinished Business, and restoration packs.",
+        "id": "fixpack_restoration",
+        "name": "Fixpacks and restorations"
+      },
+      {
+        "description": "New quests, areas, and story expansions.",
+        "id": "quest_expansion",
+        "name": "Quests and expansions"
+      },
+      {
+        "description": "New party members.",
+        "id": "npc_joinable",
+        "name": "Joinable NPCs"
+      },
+      {
+        "description": "Friendships, romances, crossmod banters, and vanilla NPC expansions.",
+        "id": "npc_banter_romance",
+        "name": "NPC banter and romance"
+      },
+      {
+        "description": "Equipment packs, merchants, and item revisions.",
+        "id": "items_stores",
+        "name": "Items and stores"
+      },
+      {
+        "description": "Spell packs and magic-system overhauls.",
+        "id": "spells_magic",
+        "name": "Spells and magic"
+      },
+      {
+        "description": "Class kits and multiclass overhauls.",
+        "id": "kits_classes",
+        "name": "Kits and classes"
+      },
+      {
+        "description": "Gameplay, convenience, and PnP rule tweaks.",
+        "id": "rules_tweaks",
+        "name": "Rules and tweaks"
+      },
+      {
+        "description": "Enemy AI, boss overhauls, and tactical encounters.",
+        "id": "tactical_ai",
+        "name": "Tactical AI"
+      },
+      {
+        "description": "UI overhauls, portraits, soundsets, animations, and worldmap.",
+        "id": "graphics_audio_ui",
+        "name": "Graphics, audio, and UI"
+      },
+      {
+        "description": "EET_end, Generalized Biffing, and late patchers.",
+        "id": "post_finalizer",
+        "name": "Post-install finalizers"
+      }
+    ],
+    "schema_version": 1
+  },
+  "install_policy": {
+    "ee_mod_setup_is_source": false,
+    "installable": "catalog_reviewed_only",
+    "rehost_archives": false,
+    "submit_for_review_is_install_path": false
+  },
+  "integrity": {
+    "forbidden_hash_algorithms": [
+      "sha1"
+    ],
+    "hash_algorithm": "sha256",
+    "signature": null,
+    "signature_note": "Ed25519 catalog signatures land in Milestone 1"
+  },
+  "mods": [
+    {
+      "authors": [
+        "Spellhold Studios"
+      ],
+      "components": [],
+      "default_order_weight": 80,
+      "default_phase": "03_early_ui_framework",
+      "id": "1pp",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://mods.shsforums.net/"
+      },
+      "name": "One Pixel Productions",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "graphics_audio_ui",
+      "publisher_id": "shs",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "1pp-v4.2.1.iemod",
+          "github_repo": "SpellholdStudios/1pp",
+          "kind": "github_release",
+          "release_tag": "v4.2.1",
+          "sha256": "ec41c224dddf160c624624d6ad2f557988f508056a9b8f4a760c24024e4f84c6",
+          "size_bytes": 162096822,
+          "url": "https://github.com/SpellholdStudios/1pp/releases/download/v4.2.1/1pp-v4.2.1.iemod"
+        }
+      ],
+      "summary": "Paperdoll, weapon, and animation graphical overhaul.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "graphics",
+        "animations"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v4.2.1"
+    },
+    {
+      "authors": [
+        "Ascalon",
+        "jastey"
+      ],
+      "components": [],
+      "default_order_weight": 55,
+      "default_phase": "05_quests_encounters",
+      "id": "ac_quest",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/quests/acquest/"
+      },
+      "name": "Ascalon's Questpack",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "quest_expansion",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "ascalons-questpack-7.0.iemod",
+          "github_repo": "Gitjas/Ascalons_Questpack",
+          "kind": "github_release",
+          "release_tag": "v7.0",
+          "sha256": "87c2feb30c8968c7097913cb540eb1dd5025f311186c01b1100151af02447564",
+          "size_bytes": 20936689,
+          "url": "https://github.com/Gitjas/Ascalons_Questpack/releases/download/v7.0/ascalons-questpack-7.0.iemod"
+        }
+      ],
+      "summary": "Ascalon's quest pack for BG1/BG2/EET.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "quests"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v7.0"
+    },
+    {
+      "authors": [
+        "Rhaella",
+        "Spellhold Studios"
+      ],
+      "components": [],
+      "default_order_weight": 60,
+      "default_phase": "06_joinable_npcs",
+      "id": "adrian",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://mods.shsforums.net/"
+      },
+      "name": "Adrian NPC",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_joinable",
+      "publisher_id": "shs",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "adrian-npc-for-bgii-v6.1.iemod",
+          "github_repo": "SpellholdStudios/Adrian_NPC",
+          "kind": "github_release",
+          "release_tag": "v6.1",
+          "sha256": "197a533e7bb2f82270672ddd26f5be95dfc06e07cfa22f70c72a3829f64b7d85",
+          "size_bytes": 8834528,
+          "url": "https://github.com/Spellhold-Studios/Adrian-NPC/releases/download/v6.1/adrian-npc-for-bgii-v6.1.iemod"
+        }
+      ],
+      "summary": "Joinable mage NPC for BG2.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "npc",
+        "bg2"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v6.1"
+    },
+    {
+      "authors": [
+        "jastey"
+      ],
+      "components": [],
+      "default_order_weight": 30,
+      "default_phase": "07_npc_banters_crossmod",
+      "id": "ajantisbg1",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/npcs/ajantis/"
+      },
+      "name": "Ajantis BG1 Expansion",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_banter_romance",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "ajantis-bg1-expansion-modification-22.iemod",
+          "github_repo": "Gibberlings3/Ajantis_BG1_Expansion",
+          "kind": "github_release",
+          "release_tag": "v22",
+          "sha256": "599188a74a1efd7e0733ee29efeae1ceb5d902d118f5b30726ddc91fda810649",
+          "size_bytes": 3178950,
+          "url": "https://github.com/Gibberlings3/Ajantis_BG1_Expansion/releases/download/v22/ajantis-bg1-expansion-modification-22.iemod"
+        }
+      ],
+      "summary": "Expands Ajantis in BG1.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "ajantis"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v22"
+    },
+    {
+      "authors": [
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 70,
+      "default_phase": "04_big_quests",
+      "id": "alternatives",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/quests/alternatives/"
+      },
+      "name": "Alternatives",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "quest_expansion",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "zip",
+          "asset_glob": "Alternatives_v15.zip",
+          "github_repo": "Gibberlings3/Alternatives",
+          "kind": "github_release",
+          "release_tag": "v15",
+          "sha256": "e85cc75d0a2c48f552f8be899cb102551d7461969979289979dad80ba413617b",
+          "size_bytes": 7439553,
+          "url": "https://github.com/Gibberlings3/Alternatives/releases/download/v15/Alternatives_v15.zip"
+        }
+      ],
+      "summary": "Alternate ways to complete chapter 2/3 in BG2.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "bg2"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v15"
+    },
+    {
+      "authors": [
+        "The Artisan"
+      ],
+      "components": [],
+      "default_order_weight": 40,
+      "default_phase": "10_kits_classes",
+      "id": "artisanskitpack",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://artisans-corner.com/"
+      },
+      "name": "The Artisan's Kitpack",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "kits_classes",
+      "publisher_id": "artisan",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "github_repo": "TheArtisanBG/The-Artisan-s-Kitpack",
+          "kind": "manual_browser",
+          "release_tag": "v4.81a",
+          "url": "https://github.com/TheArtisanBG/The-Artisan-s-Kitpack/releases"
+        }
+      ],
+      "summary": "High-polish kits for EE. GitHub tag-only pending asset pin.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "kits",
+        "artisan"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v4.81a"
+    },
+    {
+      "authors": [
+        "DavidW",
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 20,
+      "default_phase": "12_tactical_ai_finalizers",
+      "id": "ascension",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/other/ascension/"
+      },
+      "name": "Ascension",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "tactical_ai",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "ascension-2.1.0.iemod",
+          "github_repo": "Gibberlings3/Ascension",
+          "kind": "github_release",
+          "release_tag": "2.1.0",
+          "sha256": "966fa7e59fbbc6d3243d4b4663d49f9a9acc68b2499246dc5cb1a79dc2464fdd",
+          "size_bytes": 5290218,
+          "url": "https://github.com/Gibberlings3/Ascension/releases/download/2.1.0/ascension-2.1.0.iemod"
+        }
+      ],
+      "summary": "Restored and expanded ToB finale. Install before SCS AI.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "tob",
+        "ascension"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "2.1.0"
+    },
+    {
+      "authors": [
+        "Pocket Plane Group"
+      ],
+      "components": [],
+      "default_order_weight": 65,
+      "default_phase": "05_quests_encounters",
+      "id": "assassinations",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://pocketplane.net/modlist/index.php"
+      },
+      "name": "Assassinations",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "quest_expansion",
+      "publisher_id": "ppg",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "assassinations-v19.iemod",
+          "github_repo": "Pocket-Plane-Group/Assassinations",
+          "kind": "github_release",
+          "release_tag": "v19",
+          "sha256": "4ac1a7ab13963bf07ded0a4ca265397f777a7515708ae819419a61dbd1b96e1c",
+          "size_bytes": 8577867,
+          "url": "https://github.com/Pocket-Plane-Group/Assassinations/releases/download/v19/assassinations-v19.iemod"
+        }
+      ],
+      "summary": "Adds assassination contracts in Athkatla.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "bg2",
+        "quest"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v19"
+    },
+    {
+      "authors": [
+        "The Artisan"
+      ],
+      "components": [],
+      "default_order_weight": 30,
+      "default_phase": "06_joinable_npcs",
+      "id": "aura",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://artisans-corner.com/"
+      },
+      "name": "Aura",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_joinable",
+      "publisher_id": "artisan",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "github_repo": "TheArtisanBG/Aura_BG1_BG2_EET",
+          "kind": "manual_browser",
+          "url": "https://github.com/TheArtisanBG/Aura_BG1_BG2_EET/releases"
+        },
+        {
+          "kind": "manual_browser",
+          "url": "https://theartisanbg.github.io/The-Artisans-Corner/"
+        }
+      ],
+      "summary": "Artificer NPC for BG1/BG2/EET. Official Artisan GitHub; tag-only release pending asset pin.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "npc",
+        "artisan"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "unknown"
+    },
+    {
+      "authors": [
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 20,
+      "default_phase": "07_npc_banters_crossmod",
+      "id": "bg1npc",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/npcs/bg1npc/"
+      },
+      "name": "The BG1 NPC Project",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_banter_romance",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "the-bg1npc-project-v32.iemod",
+          "github_repo": "Gibberlings3/BG1NPC",
+          "kind": "github_release",
+          "release_tag": "v32",
+          "sha256": "8e34f397e960b1b990350b5ef101562db066cbe91d8c35eda60baf24f452b1bc",
+          "size_bytes": 27617013,
+          "url": "https://github.com/Gibberlings3/BG1NPC/releases/download/v32/the-bg1npc-project-v32.iemod"
+        }
+      ],
+      "summary": "Friendship, banter, and romances for the original BG1 NPCs.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "bg1",
+        "banter",
+        "romance"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v32"
+    },
+    {
+      "authors": [
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 25,
+      "default_phase": "07_npc_banters_crossmod",
+      "id": "bg1npcmusic",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/npcs/bg1npc/"
+      },
+      "name": "BG1 NPC Music Pack",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "graphics_audio_ui",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "sfx_exe",
+          "asset_glob": "bg1npcmusic-v6.exe",
+          "github_repo": "Gibberlings3/bg1npcmusic",
+          "kind": "github_release",
+          "platform_filter": [
+            "windows"
+          ],
+          "release_tag": "v6-rc1",
+          "sha256": "eb4b86e5bac3e9e8b04977d429955e2bfc3d5a112fd92dc181f99a5b3b9d71a6",
+          "size_bytes": 20645603,
+          "url": "https://github.com/Gibberlings3/bg1npcmusic/releases/download/v6-rc1/bg1npcmusic-v6.exe"
+        },
+        {
+          "archive_type": "tar_gz",
+          "asset_glob": "lin-bg1npcmusic-v6.tar.gz",
+          "github_repo": "Gibberlings3/bg1npcmusic",
+          "kind": "github_release",
+          "platform_filter": [
+            "linux"
+          ],
+          "release_tag": "v6-rc1",
+          "sha256": "dc2a284745e4ac44daa031111992c512571f6ee20d8d5a7eb48f2d1078e69560",
+          "size_bytes": 19441484,
+          "url": "https://github.com/Gibberlings3/bg1npcmusic/releases/download/v6-rc1/lin-bg1npcmusic-v6.tar.gz"
+        },
+        {
+          "archive_type": "tar_gz",
+          "asset_glob": "osx-bg1npcmusic-v6.tar.gz",
+          "github_repo": "Gibberlings3/bg1npcmusic",
+          "kind": "github_release",
+          "platform_filter": [
+            "macos"
+          ],
+          "release_tag": "v6-rc1",
+          "sha256": "86a38d962d9d64a12f429a21ad2c0e4b00c50abdb4c616a564285f4de69da5ed",
+          "size_bytes": 21273671,
+          "url": "https://github.com/Gibberlings3/bg1npcmusic/releases/download/v6-rc1/osx-bg1npcmusic-v6.tar.gz"
+        }
+      ],
+      "summary": "Optional music pack for BG1 NPC Project.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "audio",
+        "bg1npc"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v6-rc1"
+    },
+    {
+      "authors": [
+        "jastey",
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 40,
+      "default_phase": "07_npc_banters_crossmod",
+      "id": "bg1re",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/npcs/bg1re/"
+      },
+      "name": "BG1 Romantic Encounters",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_banter_romance",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "baldurs-gate-romantic-encounters-modification-bg1re-16.iemod",
+          "github_repo": "Gibberlings3/BG1_Romantic_Encounters",
+          "kind": "github_release",
+          "release_tag": "v16",
+          "sha256": "4f9ad460e4403792b4baf93bfce313be430c125a7f26806d0ae8acceeb30caea",
+          "size_bytes": 6949515,
+          "url": "https://github.com/Gibberlings3/BG1_Romantic_Encounters/releases/download/v16/baldurs-gate-romantic-encounters-modification-bg1re-16.iemod"
+        }
+      ],
+      "summary": "Optional romantic encounters in BG1.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "romance",
+        "bg1"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v16"
+    },
+    {
+      "authors": [
+        "Pocket Plane Group"
+      ],
+      "components": [],
+      "default_order_weight": 40,
+      "default_phase": "05_quests_encounters",
+      "id": "bg1ub",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://pocketplane.net/modlist/index.php"
+      },
+      "name": "BG1 Unfinished Business",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "fixpack_restoration",
+      "publisher_id": "ppg",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "bg1-unfinished-business-v17.1.iemod",
+          "github_repo": "Pocket-Plane-Group/bg1ub",
+          "kind": "github_release",
+          "release_tag": "v17.1",
+          "sha256": "5a525eb37f68f63706a5120fc4900b68b00b46ff755583fa6ced1fc456cf8104",
+          "size_bytes": 14579031,
+          "url": "https://github.com/Pocket-Plane-Group/bg1ub/releases/download/v17.1/bg1-unfinished-business-v17.1.iemod"
+        }
+      ],
+      "summary": "Restores cut BG1 content for EE/EET.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "restoration",
+        "bg1"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v17.1"
+    },
+    {
+      "authors": [
+        "jastey"
+      ],
+      "components": [],
+      "default_order_weight": 30,
+      "default_phase": "05_quests_encounters",
+      "id": "bgqe",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/quests/bgqe/"
+      },
+      "name": "Baldur's Gate Mini Quests and Encounters",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "quest_expansion",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "baldurs-gate-mini-quests-and-encounters-modification-31.iemod",
+          "github_repo": "Gibberlings3/BG_Quests_And_Encounters",
+          "kind": "github_release",
+          "release_tag": "v31",
+          "sha256": "173028f34790be7d6feacd8bbb476cc9341aaddddd6147f3c641a74753038b68",
+          "size_bytes": 3678237,
+          "url": "https://github.com/Gibberlings3/BG_Quests_And_Encounters/releases/download/v31/baldurs-gate-mini-quests-and-encounters-modification-31.iemod"
+        }
+      ],
+      "summary": "Many small BG1 quests and encounters.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "bg1",
+        "encounters"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v31"
+    },
+    {
+      "authors": [
+        "jastey"
+      ],
+      "components": [],
+      "default_order_weight": 70,
+      "default_phase": "06_joinable_npcs",
+      "id": "c#brage",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/npcs/brage/"
+      },
+      "name": "Brage's Redemption",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_joinable",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "brages-redemption-brage-npc-10.1.iemod",
+          "github_repo": "Gitjas/Brages_Redemption",
+          "kind": "github_release",
+          "release_tag": "v10.1",
+          "sha256": "c202bf95e0f2171be0a6777335fc811fc03f9f323f3b2c53fffaa301532150ba",
+          "size_bytes": 7469103,
+          "url": "https://github.com/Gitjas/Brages_Redemption/releases/download/v10.1/brages-redemption-brage-npc-10.1.iemod"
+        }
+      ],
+      "summary": "Turns Brage into a joinable NPC.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "npc",
+        "bg1"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v10.1"
+    },
+    {
+      "authors": [
+        "jastey"
+      ],
+      "components": [],
+      "default_order_weight": 80,
+      "default_phase": "06_joinable_npcs",
+      "id": "c#brandock",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/npcs/brandock/"
+      },
+      "name": "Brandock the Mage",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_joinable",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "brandock-the-mage-v1.9.iemod",
+          "github_repo": "Gitjas/Brandock_the_Mage",
+          "kind": "github_release",
+          "release_tag": "v1.9",
+          "sha256": "8a223671edc16f53322b26f662543f8022e901029278874cfeefc30c628c828a",
+          "size_bytes": 23587675,
+          "url": "https://github.com/Gitjas/Brandock_the_Mage/releases/download/v1.9/brandock-the-mage-v1.9.iemod"
+        }
+      ],
+      "summary": "Joinable mage NPC for BG1/EET.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "npc",
+        "bg1"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v1.9"
+    },
+    {
+      "authors": [
+        "jastey"
+      ],
+      "components": [],
+      "default_order_weight": 90,
+      "default_phase": "05_quests_encounters",
+      "id": "c#endlessbg1",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/other/endlessbg1/"
+      },
+      "name": "Endless BG1",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "quest_expansion",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "endless-bg1-mod-20.2.iemod",
+          "github_repo": "Gibberlings3/EndlessBG1",
+          "kind": "github_release",
+          "release_tag": "v20.2",
+          "sha256": "0c60da8681abf218e8b1be951f45660f5070d08d89e9ff34859c77330da0a740",
+          "size_bytes": 2566442,
+          "url": "https://github.com/Gibberlings3/EndlessBG1/releases/download/v20.2/endless-bg1-mod-20.2.iemod"
+        }
+      ],
+      "summary": "Extends the BG1 ending so the story continues more smoothly into SoD/EET.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "bg1",
+        "sod"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v20.2"
+    },
+    {
+      "authors": [
+        "jastey"
+      ],
+      "components": [],
+      "default_order_weight": 75,
+      "default_phase": "06_joinable_npcs",
+      "id": "c#greythedog",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/npcs/grey/"
+      },
+      "name": "Grey the Dog",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_joinable",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "grey-the-dog-npc-10.iemod",
+          "github_repo": "Gibberlings3/Grey_The_Dog",
+          "kind": "github_release",
+          "release_tag": "v10",
+          "sha256": "e1fb57a4996046295fa18689aa44557c961a3239e7d779c8c3c759ff644e41e6",
+          "size_bytes": 3796920,
+          "url": "https://github.com/Gibberlings3/Grey_The_Dog/releases/download/v10/grey-the-dog-npc-10.iemod"
+        }
+      ],
+      "summary": "Joinable dog companion for BG1/SoD/EET.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "npc",
+        "familiar"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v10"
+    },
+    {
+      "authors": [
+        "jastey"
+      ],
+      "components": [],
+      "default_order_weight": 40,
+      "default_phase": "11_rules_tweaks",
+      "id": "c#jstweaks",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/tweaks/jasteys-sod-tweak-pack/"
+      },
+      "name": "Jastey's SoD Tweak Pack",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "rules_tweaks",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "jasteys-tweaks-for-sod-and-eet-and-bgt-v13.iemod",
+          "github_repo": "Gibberlings3/Jasteys_SoD_Tweakpack",
+          "kind": "github_release",
+          "release_tag": "v13",
+          "sha256": "35212a83e0f25d7e7dd2301b15011bd656c83f2ea2e1a725f5fd1c35227f2d54",
+          "size_bytes": 2635612,
+          "url": "https://github.com/Gibberlings3/Jasteys_SoD_Tweakpack/releases/download/v13/jasteys-tweaks-for-sod-and-eet-and-bgt-v13.iemod"
+        }
+      ],
+      "summary": "Quality-of-life and continuity tweaks for Siege of Dragonspear.",
+      "supported_games": [
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "sod"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v13"
+    },
+    {
+      "authors": [
+        "jastey"
+      ],
+      "components": [],
+      "default_order_weight": 50,
+      "default_phase": "04_big_quests",
+      "id": "c#sb_towers",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/quests/baldurans-seatower/"
+      },
+      "name": "Balduran's Seatower",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "quest_expansion",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "bs-baldurans-seatower-v1.0_beta260923.iemod",
+          "github_repo": "Gibberlings3/BS_Baldurans_Seatower",
+          "kind": "github_release",
+          "release_tag": "v1_Beta260923",
+          "sha256": "b37467ced53f5ed53e1789a40e1c53bc302e4a84dbb99be53a8da7e687bf1d9d",
+          "size_bytes": 183506239,
+          "url": "https://github.com/Gibberlings3/BS_Baldurans_Seatower/releases/download/v1_Beta260923/bs-baldurans-seatower-v1.0_beta260923.iemod"
+        }
+      ],
+      "summary": "Adds Balduran's Seatower to BG1/EET.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "bg1",
+        "area"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v1_Beta260923"
+    },
+    {
+      "authors": [
+        "jastey"
+      ],
+      "components": [],
+      "default_order_weight": 85,
+      "default_phase": "05_quests_encounters",
+      "id": "c#sodrt",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/other/road-to-discovery/"
+      },
+      "name": "Road to Discovery for SoD",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "quest_expansion",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "road-to-discovery-for-sod-6.0.iemod",
+          "github_repo": "Gibberlings3/Road_To_Discovery_for_SoD",
+          "kind": "github_release",
+          "release_tag": "v6",
+          "sha256": "32589e3b016b0617c5c3f2abe239c4b9d8c606f2038ed4c302a047826132d8db",
+          "size_bytes": 311361,
+          "url": "https://github.com/Gibberlings3/Road_To_Discovery_for_SoD/releases/download/v6/road-to-discovery-for-sod-6.0.iemod"
+        }
+      ],
+      "summary": "SoD plot-discovery tweaks.",
+      "supported_games": [
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "sod"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v6"
+    },
+    {
+      "authors": [
+        "CamDawg",
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 50,
+      "default_phase": "11_rules_tweaks",
+      "id": "cdtweaks",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/tweaks/tweakspack/"
+      },
+      "name": "The Tweaks Anthology",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "rules_tweaks",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "the-tweaks-anthology-v18.iemod",
+          "github_repo": "Gibberlings3/Tweaks-Anthology",
+          "kind": "github_release",
+          "release_tag": "v18",
+          "sha256": "776212ec781ddf14071a9f74df075824fe8430a13302d2bea7d11fd91d179b17",
+          "size_bytes": 21817521,
+          "url": "https://github.com/Gibberlings3/Tweaks-Anthology/releases/download/v18/the-tweaks-anthology-v18.iemod"
+        }
+      ],
+      "summary": "The standard EE tweak compilation (successor to BG2 Tweaks).",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "tweaks",
+        "qol"
+      ],
+      "tested_eet_version": "v15.0",
+      "tp2_aliases": [
+        "bg2_tweaks"
+      ],
+      "version": "v18"
+    },
+    {
+      "authors": [
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 60,
+      "default_phase": "04_big_quests",
+      "id": "cowledmenace",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/quests/the-cowled-menace/"
+      },
+      "name": "The Cowled Menace",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "quest_expansion",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "sfx_exe",
+          "asset_glob": "cowledmenace-v2.1.0.exe",
+          "github_repo": "Gibberlings3/CowledMenace",
+          "kind": "github_release",
+          "platform_filter": [
+            "windows"
+          ],
+          "release_tag": "2.1.0",
+          "sha256": "8690949c61e1c6d734b4337dfdb13767fe290f912540c9de001c92be25624f36",
+          "size_bytes": 2480457,
+          "url": "https://github.com/Gibberlings3/CowledMenace/releases/download/2.1.0/cowledmenace-v2.1.0.exe"
+        },
+        {
+          "archive_type": "zip",
+          "asset_glob": "lin-cowledmenace-v2.1.0.zip",
+          "github_repo": "Gibberlings3/CowledMenace",
+          "kind": "github_release",
+          "platform_filter": [
+            "linux"
+          ],
+          "release_tag": "2.1.0",
+          "sha256": "3b02ae69eb047089391cc17795997a5908a43360dd840062bcc3ae0085e8377d",
+          "size_bytes": 1049352,
+          "url": "https://github.com/Gibberlings3/CowledMenace/releases/download/2.1.0/lin-cowledmenace-v2.1.0.zip"
+        },
+        {
+          "archive_type": "zip",
+          "asset_glob": "osx-cowledmenace-v2.1.0.zip",
+          "github_repo": "Gibberlings3/CowledMenace",
+          "kind": "github_release",
+          "platform_filter": [
+            "macos"
+          ],
+          "release_tag": "2.1.0",
+          "sha256": "2ded12f5dccb7b3fda9b6dccc10b04a3f0ce0dc3c461e7f92f947d267987d9fd",
+          "size_bytes": 1934638,
+          "url": "https://github.com/Gibberlings3/CowledMenace/releases/download/2.1.0/osx-cowledmenace-v2.1.0.zip"
+        }
+      ],
+      "summary": "Expands the Cowled Wizards plot in Athkatla.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "bg2",
+        "quest"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "2.1.0"
+    },
+    {
+      "authors": [
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 200,
+      "default_phase": "07_npc_banters_crossmod",
+      "id": "crossmodbg2",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/npcs/crossmod/"
+      },
+      "name": "Crossmod Banter Pack for BG2",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_banter_romance",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "crossmod-banter-pack-for-baldurs-gate-ii-v30.iemod",
+          "github_repo": "Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II",
+          "kind": "github_release",
+          "release_tag": "v30",
+          "sha256": "6b1555d1cf6f146f13a0c12a32008f5b586d3e063265387f42fca679ef8fe3e3",
+          "size_bytes": 3715445,
+          "url": "https://github.com/Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II/releases/download/v30/crossmod-banter-pack-for-baldurs-gate-ii-v30.iemod"
+        }
+      ],
+      "summary": "Banters between third-party BG2 NPCs.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "crossmod"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v30"
+    },
+    {
+      "authors": [
+        "Spellhold Studios"
+      ],
+      "components": [],
+      "default_order_weight": 66,
+      "default_phase": "06_joinable_npcs",
+      "id": "dace",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://mods.shsforums.net/"
+      },
+      "name": "Dace NPC",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_joinable",
+      "publisher_id": "shs",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "dace-v5.1.iemod",
+          "github_repo": "SpellholdStudios/Dace_NPC",
+          "kind": "github_release",
+          "release_tag": "v5.1",
+          "sha256": "eed69007002d0939dc56ccbce24e05c362086dc3cfafdccb0f6f741d27599a55",
+          "size_bytes": 58538836,
+          "url": "https://github.com/Spellhold-Studios/Dace-NPC/releases/download/v5.1/dace-v5.1.iemod"
+        }
+      ],
+      "summary": "Joinable vampire-hunter NPC for BG2.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "npc",
+        "bg2"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v5.1"
+    },
+    {
+      "authors": [
+        "Pocket Plane Group"
+      ],
+      "components": [],
+      "default_order_weight": 70,
+      "default_phase": "07_npc_banters_crossmod",
+      "id": "dearnise",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://pocketplane.net/modlist/index.php"
+      },
+      "name": "de'Arnise Romance",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_banter_romance",
+      "publisher_id": "ppg",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "zip",
+          "asset_glob": "deArnise_v7.zip",
+          "github_repo": "Pocket-Plane-Group/deArnise_Romance",
+          "kind": "github_release",
+          "release_tag": "v7",
+          "sha256": "7bd0ff99bf9e9c389ce857f708acfc8e65c21b0ebac41fdaeb4b2f65accb80ac",
+          "size_bytes": 8998803,
+          "url": "https://github.com/Pocket-Plane-Group/deArnise_Romance/releases/download/v7/deArnise_v7.zip"
+        }
+      ],
+      "summary": "Romance for Nalia de'Arnise.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "romance",
+        "nalia"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v7"
+    },
+    {
+      "authors": [
+        "Argent77"
+      ],
+      "components": [],
+      "default_order_weight": 10,
+      "default_phase": "01_dlc_engine",
+      "id": "dlcmerger",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "forum": "https://www.gibberlings3.net/forums/",
+        "homepage": "https://github.com/Argent77/A7-DlcMerger"
+      },
+      "name": "DLC Merger",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "core_prerequisite",
+      "publisher_id": "indie_github",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "DlcMerger-v2.1.iemod",
+          "github_repo": "Argent77/A7-DlcMerger",
+          "kind": "github_release",
+          "release_tag": "v2.1",
+          "sha256": "ea7584fd7285330cfaa52cfc217677ef4f8cf8151fdec666ea8af199e479db0e",
+          "size_bytes": 125691,
+          "url": "https://github.com/Argent77/A7-DlcMerger/releases/download/v2.1/DlcMerger-v2.1.iemod"
+        }
+      ],
+      "summary": "Merges the SoD DLC into BGEE so later mods see a single game folder.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "sod",
+        "steam",
+        "gog"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v2.1"
+    },
+    {
+      "authors": [
+        "The Artisan"
+      ],
+      "components": [],
+      "default_order_weight": 33,
+      "default_phase": "06_joinable_npcs",
+      "id": "drake",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://artisans-corner.com/"
+      },
+      "name": "Drake",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_joinable",
+      "publisher_id": "artisan",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "github_repo": "TheArtisanBG/Drake",
+          "kind": "manual_browser",
+          "release_tag": "v1.7a",
+          "url": "https://github.com/TheArtisanBG/Drake/releases"
+        }
+      ],
+      "summary": "Priest of Tyr NPC. GitHub tag-only pending asset pin.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "npc",
+        "artisan"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v1.7a"
+    },
+    {
+      "authors": [
+        "Bubb"
+      ],
+      "components": [],
+      "default_order_weight": 20,
+      "default_phase": "01_dlc_engine",
+      "id": "eeex",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://github.com/Bubb13/EEex"
+      },
+      "name": "EEex",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "core_prerequisite",
+      "publisher_id": "indie_github",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "eeex-v1.3.1.iemod",
+          "github_repo": "Bubb13/EEex",
+          "kind": "github_release",
+          "platform_filter": [
+            "windows"
+          ],
+          "release_tag": "v1.3.1",
+          "sha256": "301c7de1c9f1b1d3746629e3289b805b8e9f5870fd0c755a3ef94b0e0086058c",
+          "size_bytes": 7601990,
+          "url": "https://github.com/Bubb13/EEex/releases/download/v1.3.1/eeex-v1.3.1.iemod"
+        }
+      ],
+      "summary": "Engine extension required by several EE UI and tweak mods. Windows-only.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows"
+      ],
+      "tags": [
+        "engine",
+        "windows"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v1.3.1"
+    },
+    {
+      "authors": [
+        "CamDawg",
+        "Argent77",
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 20,
+      "default_phase": "02_core_fixes",
+      "id": "eefixpack",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/fixes/eefixpack/"
+      },
+      "name": "EE Fixpack",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "fixpack_restoration",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "enhanced-edition-fixpack-beta-2.iemod",
+          "github_repo": "Gibberlings3/EE_Fixpack",
+          "kind": "github_release",
+          "release_tag": "Beta_2",
+          "sha256": "7a57e43bd6c30c7e36b7c2b7c5531c7a0834de164da186808da03d24474592bf",
+          "size_bytes": 130716647,
+          "url": "https://github.com/Gibberlings3/EE_Fixpack/releases/download/Beta_2/enhanced-edition-fixpack-beta-2.iemod"
+        }
+      ],
+      "summary": "Community fixpack for the Enhanced Editions.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "fixes",
+        "ee"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "Beta_2"
+    },
+    {
+      "authors": [
+        "K4thos",
+        "Argent77",
+        "The Gibberlings Three"
+      ],
+      "components": [
+        {
+          "designated": 0,
+          "name": {
+            "en": "EET core (BG1+SoD import into BG2EE)"
+          },
+          "notes": "Two-folder pipeline: run after pre-EET BGEE mods (DlcMerger, EE Fixpack). Live DESIGNATED confirmation is Milestone 1."
+        }
+      ],
+      "default_order_weight": 40,
+      "default_phase": "02_core_fixes",
+      "id": "eet",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/other/eet/"
+      },
+      "name": "Enhanced Edition Trilogy",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "core_prerequisite",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "sfx_exe",
+          "asset_glob": "EET-v15.0.exe",
+          "github_repo": "Gibberlings3/EET",
+          "kind": "github_release",
+          "platform_filter": [
+            "windows"
+          ],
+          "release_tag": "v15.0",
+          "sha256": "f723a6acd4b91cf66c8cd4516a1ee9b5d8880143eec98e23d081dc73bc86caee",
+          "size_bytes": 207758683,
+          "url": "https://github.com/Gibberlings3/EET/releases/download/v15.0/EET-v15.0.exe"
+        },
+        {
+          "archive_type": "zip",
+          "asset_glob": "lin-EET-v15.0.zip",
+          "github_repo": "Gibberlings3/EET",
+          "kind": "github_release",
+          "platform_filter": [
+            "linux"
+          ],
+          "release_tag": "v15.0",
+          "sha256": "70f61ac55a908c2e349e4cac5bcec4fe7af5b82e926b4a4ee6fd58335a68a8ab",
+          "size_bytes": 205225375,
+          "url": "https://github.com/Gibberlings3/EET/releases/download/v15.0/lin-EET-v15.0.zip"
+        },
+        {
+          "archive_type": "zip",
+          "asset_glob": "mac-EET-v15.0.zip",
+          "github_repo": "Gibberlings3/EET",
+          "kind": "github_release",
+          "platform_filter": [
+            "macos"
+          ],
+          "release_tag": "v15.0",
+          "sha256": "ad3ce46541bc5f86840fb70bf5ab5c9d59595fd6717f2585cafe930b36318460",
+          "size_bytes": 206493602,
+          "url": "https://github.com/Gibberlings3/EET/releases/download/v15.0/mac-EET-v15.0.zip"
+        }
+      ],
+      "summary": "Imports BGEE+SoD into BG2EE. Catalog pins reviewed v15.0; the app never auto-pulls a newer EET.",
+      "supported_games": [
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "eet"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v15.0"
+    },
+    {
+      "authors": [
+        "K4thos",
+        "Argent77",
+        "The Gibberlings Three"
+      ],
+      "components": [
+        {
+          "designated": 0,
+          "name": {
+            "en": "EET_end (post-install finalizer)"
+          },
+          "notes": "Same official EET v15.0 archive as eet. Confirm DESIGNATED via live tp2 in Milestone 1.",
+          "phase_override": "12_tactical_ai_finalizers"
+        }
+      ],
+      "default_order_weight": 900,
+      "default_phase": "12_tactical_ai_finalizers",
+      "id": "eet_end",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/other/eet/"
+      },
+      "name": "EET End",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "post_finalizer",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "sfx_exe",
+          "asset_glob": "EET-v15.0.exe",
+          "github_repo": "Gibberlings3/EET",
+          "kind": "github_release",
+          "platform_filter": [
+            "windows"
+          ],
+          "release_tag": "v15.0",
+          "sha256": "f723a6acd4b91cf66c8cd4516a1ee9b5d8880143eec98e23d081dc73bc86caee",
+          "size_bytes": 207758683,
+          "url": "https://github.com/Gibberlings3/EET/releases/download/v15.0/EET-v15.0.exe"
+        },
+        {
+          "archive_type": "zip",
+          "asset_glob": "lin-EET-v15.0.zip",
+          "github_repo": "Gibberlings3/EET",
+          "kind": "github_release",
+          "platform_filter": [
+            "linux"
+          ],
+          "release_tag": "v15.0",
+          "sha256": "70f61ac55a908c2e349e4cac5bcec4fe7af5b82e926b4a4ee6fd58335a68a8ab",
+          "size_bytes": 205225375,
+          "url": "https://github.com/Gibberlings3/EET/releases/download/v15.0/lin-EET-v15.0.zip"
+        },
+        {
+          "archive_type": "zip",
+          "asset_glob": "mac-EET-v15.0.zip",
+          "github_repo": "Gibberlings3/EET",
+          "kind": "github_release",
+          "platform_filter": [
+            "macos"
+          ],
+          "release_tag": "v15.0",
+          "sha256": "ad3ce46541bc5f86840fb70bf5ab5c9d59595fd6717f2585cafe930b36318460",
+          "size_bytes": 206493602,
+          "url": "https://github.com/Gibberlings3/EET/releases/download/v15.0/mac-EET-v15.0.zip"
+        }
+      ],
+      "summary": "EET finalizer (same official EET v15.0 archive as the core import).",
+      "supported_games": [
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "eet"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v15.0"
+    },
+    {
+      "authors": [
+        "Spellhold Studios"
+      ],
+      "components": [],
+      "default_order_weight": 65,
+      "default_phase": "06_joinable_npcs",
+      "id": "fade",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://mods.shsforums.net/"
+      },
+      "name": "Fade NPC",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_joinable",
+      "publisher_id": "shs",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "zip",
+          "asset_glob": "Fade-v5.6.zip",
+          "github_repo": "SpellholdStudios/Fade_NPC",
+          "kind": "github_release",
+          "release_tag": "v5.6",
+          "sha256": "6d3cd8d528cfad55c8542fa706fc9e7f4f6c27ba6307515dd6f6d0d308ebe3ce",
+          "size_bytes": 10000433,
+          "url": "https://github.com/Spellhold-Studios/Fade-NPC/releases/download/v5.6/Fade-v5.6.zip"
+        }
+      ],
+      "summary": "Joinable thief NPC for BG2.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "npc",
+        "bg2"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v5.6"
+    },
+    {
+      "authors": [
+        "Subtledoctor"
+      ],
+      "components": [],
+      "default_order_weight": 20,
+      "default_phase": "10_kits_classes",
+      "id": "faiths_and_powers",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://github.com/UnearthedArcana/Faiths_and_Powers"
+      },
+      "name": "Faiths & Powers",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "kits_classes",
+      "publisher_id": "indie_github",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "github_repo": "UnearthedArcana/Faiths_and_Powers",
+          "kind": "manual_browser",
+          "release_tag": "0.92",
+          "url": "https://github.com/UnearthedArcana/Faiths_and_Powers/releases"
+        }
+      ],
+      "summary": "Cleric/druid kit and sphere overhaul. GitHub tag-only pending asset pin.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "kits",
+        "cleric"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "0.92"
+    },
+    {
+      "authors": [
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 80,
+      "default_phase": "05_quests_encounters",
+      "id": "g3anniversary",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/quests/g3a/"
+      },
+      "name": "G3 Anniversary",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "quest_expansion",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "the-gibberlings-three-anniversary-mod-v14.iemod",
+          "github_repo": "Gibberlings3/g3anniversary",
+          "kind": "github_release",
+          "release_tag": "v14",
+          "sha256": "6232980785d6a884bfd68e91a89a2254b84c1486285caf2f78b1b0e710d7b30a",
+          "size_bytes": 3833678,
+          "url": "https://github.com/Gibberlings3/g3anniversary/releases/download/v14/the-gibberlings-three-anniversary-mod-v14.iemod"
+        }
+      ],
+      "summary": "G3 anniversary quest pack.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "quest"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v14"
+    },
+    {
+      "authors": [
+        "berelinde",
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 40,
+      "default_phase": "06_joinable_npcs",
+      "id": "gavin",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/npcs/gavin/"
+      },
+      "name": "Gavin",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_joinable",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "gavin-npc-mod-for-bgee-eet-bgt-or-tutu-v15.iemod",
+          "github_repo": "Gibberlings3/Gavin_BG",
+          "kind": "github_release",
+          "release_tag": "v15",
+          "sha256": "ec873db2269fef60ba3f045e984f67d5504a62010f6961070157ff0c3a5c3c83",
+          "size_bytes": 9882987,
+          "url": "https://github.com/Gibberlings3/Gavin_BG/releases/download/v15/gavin-npc-mod-for-bgee-eet-bgt-or-tutu-v15.iemod"
+        }
+      ],
+      "summary": "Joinable priest NPC for BG1.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "npc",
+        "bg1"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v15"
+    },
+    {
+      "authors": [
+        "Argent77"
+      ],
+      "components": [],
+      "default_order_weight": 40,
+      "default_phase": "03_early_ui_framework",
+      "id": "hiddengameplayoptions",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://github.com/Argent77/A7-HiddenGameplayOptions"
+      },
+      "name": "Hidden Gameplay Options",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "rules_tweaks",
+      "publisher_id": "indie_github",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "A7-HiddenGameplayOptions-v5.3.iemod",
+          "github_repo": "Argent77/A7-HiddenGameplayOptions",
+          "kind": "github_release",
+          "release_tag": "v5.3",
+          "sha256": "2b649e01632b68f543d385d1036de7e9940f5e9273e438e1276b341023f01b5a",
+          "size_bytes": 1462487,
+          "url": "https://github.com/Argent77/A7-HiddenGameplayOptions/releases/download/v5.3/A7-HiddenGameplayOptions-v5.3.iemod"
+        }
+      ],
+      "summary": "Exposes hidden EE gameplay and UI options.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "options",
+        "ui"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v5.3"
+    },
+    {
+      "authors": [
+        "The Artisan"
+      ],
+      "components": [],
+      "default_order_weight": 60,
+      "default_phase": "11_rules_tweaks",
+      "id": "housetweaks",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://artisans-corner.com/"
+      },
+      "name": "Artisan's House Tweaks",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "rules_tweaks",
+      "publisher_id": "artisan",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "github_repo": "TheArtisanBG/House-Rule-Tweaks",
+          "kind": "manual_browser",
+          "release_tag": "v2.5a",
+          "url": "https://github.com/TheArtisanBG/House-Rule-Tweaks/releases"
+        }
+      ],
+      "summary": "Artisan house-rule tweaks. GitHub tag-only pending asset pin.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "artisan",
+        "tweaks"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v2.5a"
+    },
+    {
+      "authors": [
+        "Spellhold Studios"
+      ],
+      "components": [],
+      "default_order_weight": 15,
+      "default_phase": "07_npc_banters_crossmod",
+      "id": "iepbanters",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://mods.shsforums.net/"
+      },
+      "name": "IEP Extended Banters",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_banter_romance",
+      "publisher_id": "shs",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "iep-extended-banters-v5.9.iemod",
+          "github_repo": "SpellholdStudios/IEP_Extended_Banter",
+          "kind": "github_release",
+          "release_tag": "v5.9",
+          "sha256": "a79b06ec3b70f680da323703a0a5ef7fb59fa01bef80e371c518d1bebe4375e8",
+          "size_bytes": 2545102,
+          "url": "https://github.com/SpellholdStudios/IEP_Extended_Banter/releases/download/v5.9/iep-extended-banters-v5.9.iemod"
+        }
+      ],
+      "summary": "Extended interjections and banters for BG2 NPCs.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "banter",
+        "bg2"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v5.9"
+    },
+    {
+      "authors": [
+        "jastey"
+      ],
+      "components": [],
+      "default_order_weight": 70,
+      "default_phase": "05_quests_encounters",
+      "id": "imoen4ever",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/other/imoen4ever/"
+      },
+      "name": "Imoen 4 Ever",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "fixpack_restoration",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "imoen-4-ever-v11.6.iemod",
+          "github_repo": "Gibberlings3/Imoen4Ever",
+          "kind": "github_release",
+          "release_tag": "v11.6",
+          "sha256": "ea763852df90d86d9d0f401e8f505d2e76c88d1b5b9577269a190af77f6b0396",
+          "size_bytes": 3441588,
+          "url": "https://github.com/Gibberlings3/Imoen4Ever/releases/download/v11.6/imoen-4-ever-v11.6.iemod"
+        }
+      ],
+      "summary": "Keeps Imoen in the party through SoD and related transitions.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "imoen",
+        "sod"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v11.6"
+    },
+    {
+      "authors": [
+        "Lava Del'Vortel"
+      ],
+      "components": [],
+      "default_order_weight": 36,
+      "default_phase": "04_big_quests",
+      "id": "innershade",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://weaselmods.net/innershade/"
+      },
+      "name": "Innershade",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "quest_expansion",
+      "publisher_id": "weasel",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "zip",
+          "kind": "manual_browser",
+          "url": "https://weaselmods.net/innershade/"
+        }
+      ],
+      "summary": "Athkatlan Grounds village. Official Weasel Mods page; SHA-256 pending guided download.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "athkatla",
+        "weasel"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "unknown"
+    },
+    {
+      "authors": [
+        "Spellhold Studios"
+      ],
+      "components": [],
+      "default_order_weight": 50,
+      "default_phase": "06_joinable_npcs",
+      "id": "isra",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://mods.shsforums.net/"
+      },
+      "name": "Isra NPC for BG",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_joinable",
+      "publisher_id": "shs",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "isra-npc-for-bg-v3.5.iemod",
+          "github_repo": "SpellholdStudios/Isra_NPC",
+          "kind": "github_release",
+          "release_tag": "v3.5",
+          "sha256": "1e66f25204e4fd2eda29f234a3ff1353821538babc4b42c603ec9cfaae42e5f9",
+          "size_bytes": 5742766,
+          "url": "https://github.com/SpellholdStudios/Isra_NPC/releases/download/v3.5/isra-npc-for-bg-v3.5.iemod"
+        }
+      ],
+      "summary": "Joinable paladin NPC for BG1.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "npc",
+        "bg1"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v3.5"
+    },
+    {
+      "authors": [
+        "Spellhold Studios"
+      ],
+      "components": [],
+      "default_order_weight": 55,
+      "default_phase": "06_joinable_npcs",
+      "id": "isra_bg2",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://mods.shsforums.net/"
+      },
+      "name": "Isra NPC for BG2",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_joinable",
+      "publisher_id": "shs",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "isra-npc-for-bgii-v3.1.iemod",
+          "github_repo": "SpellholdStudios/Isra_NPC_BG2",
+          "kind": "github_release",
+          "release_tag": "v3.1",
+          "sha256": "9baacdbe8e1a45814da6e51dd0e594cc85203ade66edbd96f6fae18c19a770ac",
+          "size_bytes": 10863899,
+          "url": "https://github.com/SpellholdStudios/Isra_NPC_BG2/releases/download/v3.1/isra-npc-for-bgii-v3.1.iemod"
+        }
+      ],
+      "summary": "Isra in Shadows of Amn / Throne of Bhaal.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "npc",
+        "bg2"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v3.1"
+    },
+    {
+      "authors": [
+        "Demivrgvs",
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 20,
+      "default_phase": "08_items_stores",
+      "id": "item_rev",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/items/item_rev/"
+      },
+      "name": "Item Revisions",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "items_stores",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "sfx_exe",
+          "asset_glob": "item_rev-v3.0.17.exe",
+          "github_repo": "Gibberlings3/ItemRevisions",
+          "kind": "github_release",
+          "platform_filter": [
+            "windows"
+          ],
+          "release_tag": "v3.0.17",
+          "sha256": "106a80cc549881cf30d56bd8ac2aae31f8b94847679b3b0ddb29a505c0be2a4d",
+          "size_bytes": 16740649,
+          "url": "https://github.com/Gibberlings3/ItemRevisions/releases/download/v3.0.17/item_rev-v3.0.17.exe"
+        },
+        {
+          "archive_type": "tar_gz",
+          "asset_glob": "lin-item_rev-v3.0.17.tar.gz",
+          "github_repo": "Gibberlings3/ItemRevisions",
+          "kind": "github_release",
+          "platform_filter": [
+            "linux"
+          ],
+          "release_tag": "v3.0.17",
+          "sha256": "ecf20ca78571ef37b8c90124e1c3050d42c6f36b65ff5a89739dfde1e203725a",
+          "size_bytes": 15018071,
+          "url": "https://github.com/Gibberlings3/ItemRevisions/releases/download/v3.0.17/lin-item_rev-v3.0.17.tar.gz"
+        },
+        {
+          "archive_type": "tar_gz",
+          "asset_glob": "osx-item_rev-v3.0.17.tar.gz",
+          "github_repo": "Gibberlings3/ItemRevisions",
+          "kind": "github_release",
+          "platform_filter": [
+            "macos"
+          ],
+          "release_tag": "v3.0.17",
+          "sha256": "f609f9be4ac4988fff2685d3f3b33a685b3ebe5b1082e3308c8d89ad847fddc6",
+          "size_bytes": 15961538,
+          "url": "https://github.com/Gibberlings3/ItemRevisions/releases/download/v3.0.17/osx-item_rev-v3.0.17.tar.gz"
+        }
+      ],
+      "summary": "Overhauls items toward PnP balance.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "items",
+        "overhaul"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v3.0.17"
+    },
+    {
+      "authors": [
+        "Pocket Plane Group"
+      ],
+      "components": [],
+      "default_order_weight": 40,
+      "default_phase": "08_items_stores",
+      "id": "itemupgrade",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://pocketplane.net/modlist/index.php"
+      },
+      "name": "Item Upgrade",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "items_stores",
+      "publisher_id": "ppg",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "item-upgrade-v57.iemod",
+          "github_repo": "Pocket-Plane-Group/Item_Upgrade",
+          "kind": "github_release",
+          "release_tag": "v57",
+          "sha256": "01519957029e8af728f72b375e629d6a562ec6a0584f42f2034ebd66376859aa",
+          "size_bytes": 5880803,
+          "url": "https://github.com/Pocket-Plane-Group/Item_Upgrade/releases/download/v57/item-upgrade-v57.iemod"
+        }
+      ],
+      "summary": "Lets Cespenar and Cromwell upgrade more items.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "items",
+        "cespenar"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v57"
+    },
+    {
+      "authors": [
+        "CamDawg",
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 30,
+      "default_phase": "09_spells",
+      "id": "iwdification",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/other/iwdification/"
+      },
+      "name": "IWDification",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "spells_magic",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "iwdification-v11.iemod",
+          "github_repo": "Gibberlings3/iwdification",
+          "kind": "github_release",
+          "release_tag": "v11",
+          "sha256": "4af9d463d3b4afe1e296fe056b6c93e9b6b95e5bcb5541eca81dcbb8ba15db3f",
+          "size_bytes": 44166170,
+          "url": "https://github.com/Gibberlings3/iwdification/releases/download/v11/iwdification-v11.iemod"
+        }
+      ],
+      "summary": "Brings Icewind Dale spells and resources into BGEE/BG2EE/EET.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "iwd",
+        "spells"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v11"
+    },
+    {
+      "authors": [
+        "Pocket Plane Group"
+      ],
+      "components": [],
+      "default_order_weight": 70,
+      "default_phase": "06_joinable_npcs",
+      "id": "kelsey",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://pocketplane.net/modlist/index.php"
+      },
+      "name": "Kelsey",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_joinable",
+      "publisher_id": "ppg",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "zip",
+          "asset_glob": "KelseyV6.zip",
+          "github_repo": "Pocket-Plane-Group/Kelsey",
+          "kind": "github_release",
+          "release_tag": "v6",
+          "sha256": "87b477940843b2e209063ff74d4f564c30f0d86a44752af5c9b0a27fd0a7f855",
+          "size_bytes": 37250875,
+          "url": "https://github.com/Pocket-Plane-Group/Kelsey/releases/download/v6/KelseyV6.zip"
+        }
+      ],
+      "summary": "Joinable sorcerer NPC for BG2.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "npc",
+        "bg2"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v6"
+    },
+    {
+      "authors": [
+        "Subtledoctor"
+      ],
+      "components": [],
+      "default_order_weight": 22,
+      "default_phase": "10_kits_classes",
+      "id": "might_and_guile",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://github.com/UnearthedArcana/Might_and_Guile"
+      },
+      "name": "Might and Guile",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "kits_classes",
+      "publisher_id": "indie_github",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "github_repo": "UnearthedArcana/Might_and_Guile",
+          "kind": "manual_browser",
+          "release_tag": "5.9.1",
+          "url": "https://github.com/UnearthedArcana/Might_and_Guile/releases"
+        }
+      ],
+      "summary": "Warrior/rogue kit overhaul. GitHub tag-only pending asset pin.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "kits",
+        "warrior",
+        "rogue"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "5.9.1"
+    },
+    {
+      "authors": [
+        "Pocket Plane Group"
+      ],
+      "components": [],
+      "default_order_weight": 80,
+      "default_phase": "07_npc_banters_crossmod",
+      "id": "npcflirt",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://pocketplane.net/modlist/index.php"
+      },
+      "name": "NPC Flirt Packs",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_banter_romance",
+      "publisher_id": "ppg",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "zip",
+          "asset_glob": "NPCFlirtV107.zip",
+          "github_repo": "Pocket-Plane-Group/NPC_Flirt_Packs",
+          "kind": "github_release",
+          "release_tag": "v1.07",
+          "sha256": "e646abb25c1d4271597e2089ae18172042edbad96914f95fa52e7d9785e2f9fe",
+          "size_bytes": 4915198,
+          "url": "https://github.com/Pocket-Plane-Group/NPC_Flirt_Packs/releases/download/v1.07/NPCFlirtV107.zip"
+        }
+      ],
+      "summary": "Flirt packs for Bioware BG2 NPCs.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "flirt",
+        "bg2"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v1.07"
+    },
+    {
+      "authors": [
+        "Spellhold Studios"
+      ],
+      "components": [],
+      "default_order_weight": 40,
+      "default_phase": "04_big_quests",
+      "id": "ntotsc",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://mods.shsforums.net/"
+      },
+      "name": "Northern Tales of the Sword Coast",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "quest_expansion",
+      "publisher_id": "shs",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "northern-tales-of-the-sword-coast-5.0.0.iemod",
+          "github_repo": "SpellholdStudios/NTotSC",
+          "kind": "github_release",
+          "release_tag": "v5.0.0",
+          "sha256": "5af359031537bfd55b0f13d10aae3ef8dc863b754d6bf584d7275dece613d4ce",
+          "size_bytes": 134984846,
+          "url": "https://github.com/Spellhold-Studios/NTotSC/releases/download/v5.0.0/northern-tales-of-the-sword-coast-5.0.0.iemod"
+        }
+      ],
+      "summary": "Classic BG1 area/quest expansion, EE-updated.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "bg1",
+        "areas"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v5.0.0"
+    },
+    {
+      "authors": [
+        "The Artisan"
+      ],
+      "components": [],
+      "default_order_weight": 34,
+      "default_phase": "06_joinable_npcs",
+      "id": "paina",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://artisans-corner.com/"
+      },
+      "name": "Pai'Na",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_joinable",
+      "publisher_id": "artisan",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "github_repo": "TheArtisanBG/Pai-Na-NPC-mod-for-BG2-EE",
+          "kind": "manual_browser",
+          "release_tag": "v1.9",
+          "url": "https://github.com/TheArtisanBG/Pai-Na-NPC-mod-for-BG2-EE/releases"
+        }
+      ],
+      "summary": "Drow ranger NPC for BG2EE. GitHub tag-only pending asset pin.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "npc",
+        "artisan",
+        "bg2"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v1.9"
+    },
+    {
+      "authors": [
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 50,
+      "default_phase": "07_npc_banters_crossmod",
+      "id": "re",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/npcs/re/"
+      },
+      "name": "Romantic Encounters for BG2",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_banter_romance",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "zip",
+          "asset_glob": "RE_v15.zip",
+          "github_repo": "Gibberlings3/Romantic_Encounters_BG2",
+          "kind": "github_release",
+          "release_tag": "v15",
+          "sha256": "557ea5eb7d1de22c76f0f461165c7cc49e7e13024fa45f8267dbd47ecf46f570",
+          "size_bytes": 5925946,
+          "url": "https://github.com/Gibberlings3/Romantic_Encounters_BG2/releases/download/v15/RE_v15.zip"
+        }
+      ],
+      "summary": "Optional romantic encounters in BG2.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "romance",
+        "bg2"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v15"
+    },
+    {
+      "authors": [
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 60,
+      "default_phase": "07_npc_banters_crossmod",
+      "id": "setup_keldorn_rom",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/npcs/keldorn/"
+      },
+      "name": "Keldorn Romance",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_banter_romance",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "berelindes-keldorn-romance-8.1.iemod",
+          "github_repo": "Gibberlings3/Keldorn_Romance",
+          "kind": "github_release",
+          "release_tag": "v8.1",
+          "sha256": "06b572dd1e89129bc8087f5cbc6971cbb49f7b65c9daa2d5c3139e5735c2724d",
+          "size_bytes": 7175258,
+          "url": "https://github.com/Gibberlings3/Keldorn_Romance/releases/download/v8.1/berelindes-keldorn-romance-8.1.iemod"
+        }
+      ],
+      "summary": "Romance for Keldorn in BG2EE/EET.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "romance",
+        "bg2"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v8.1"
+    },
+    {
+      "authors": [
+        "The Artisan"
+      ],
+      "components": [],
+      "default_order_weight": 32,
+      "default_phase": "06_joinable_npcs",
+      "id": "sirene",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://artisans-corner.com/"
+      },
+      "name": "Sirene (BG1)",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_joinable",
+      "publisher_id": "artisan",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "github_repo": "TheArtisanBG/Sirene-BG1",
+          "kind": "manual_browser",
+          "release_tag": "v3.1",
+          "url": "https://github.com/TheArtisanBG/Sirene-BG1/releases"
+        }
+      ],
+      "summary": "Tiefling paladin NPC for BG1. GitHub tag-only pending asset pin.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "npc",
+        "artisan"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v3.1"
+    },
+    {
+      "authors": [
+        "Pocket Plane Group"
+      ],
+      "components": [],
+      "default_order_weight": 45,
+      "default_phase": "05_quests_encounters",
+      "id": "sirinescall",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://pocketplane.net/modlist/index.php"
+      },
+      "name": "Lure of the Sirine's Call",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "quest_expansion",
+      "publisher_id": "ppg",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "the-lure-of-the-sirines-call-v16.5.1.iemod",
+          "github_repo": "Pocket-Plane-Group/Lure_Of_Sirines_Call",
+          "kind": "github_release",
+          "release_tag": "v16.5.2",
+          "sha256": "1cbdcc9757e83d6dbd042343e103ad49ff74a9ff6ce277286406c7be21c84993",
+          "size_bytes": 55582135,
+          "url": "https://github.com/Pocket-Plane-Group/Lure_Of_Sirines_Call/releases/download/v16.5.2/the-lure-of-the-sirines-call-v16.5.1.iemod"
+        }
+      ],
+      "summary": "Expands the lighthouse / sirine area in BG1.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "bg1"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v16.5.2"
+    },
+    {
+      "authors": [
+        "Lava Del'Vortel"
+      ],
+      "components": [],
+      "default_order_weight": 90,
+      "default_phase": "07_npc_banters_crossmod",
+      "id": "skiecost",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://weaselmods.net/skie-the-cost-of-one-girls-soul/"
+      },
+      "name": "Skie: The Cost of One Girl's Soul",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_banter_romance",
+      "publisher_id": "weasel",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "zip",
+          "kind": "manual_browser",
+          "url": "https://weaselmods.net/skie-the-cost-of-one-girls-soul/"
+        }
+      ],
+      "summary": "Skie plot expansion. Official Weasel Mods page; SHA-256 pending guided download.",
+      "supported_games": [
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "skie",
+        "sod",
+        "weasel"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "unknown"
+    },
+    {
+      "authors": [
+        "Argent77"
+      ],
+      "components": [],
+      "default_order_weight": 20,
+      "default_phase": "05_quests_encounters",
+      "id": "skipchateauirenicus",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://github.com/Argent77/A7-SkipChateauIrenicus"
+      },
+      "name": "Skip Chateau Irenicus",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "quest_expansion",
+      "publisher_id": "indie_github",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "SkipChateauIrenicus-v3.5.iemod",
+          "github_repo": "Argent77/A7-SkipChateauIrenicus",
+          "kind": "github_release",
+          "release_tag": "v3.5",
+          "sha256": "2bf1630babd141f15bdda916f52478e17cfaf4db427c544af09f9e919e5e3baa",
+          "size_bytes": 2325452,
+          "url": "https://github.com/Argent77/A7-SkipChateauIrenicus/releases/download/v3.5/SkipChateauIrenicus-v3.5.iemod"
+        }
+      ],
+      "summary": "Optional skip of the Irenicus dungeon prologue.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "bg2",
+        "convenience"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v3.5"
+    },
+    {
+      "authors": [
+        "Lava Del'Vortel"
+      ],
+      "components": [],
+      "default_order_weight": 30,
+      "default_phase": "04_big_quests",
+      "id": "sotsc",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://weaselmods.net/shades-of-the-sword-coast/"
+      },
+      "name": "Shades of the Sword Coast",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "quest_expansion",
+      "publisher_id": "weasel",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "zip",
+          "kind": "manual_browser",
+          "url": "https://weaselmods.net/shades-of-the-sword-coast/"
+        }
+      ],
+      "summary": "Large BG1 quest/area expansion. Official Weasel Mods page; SHA-256 pending guided download.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "bg1",
+        "weasel"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "unknown"
+    },
+    {
+      "authors": [
+        "Lava Del'Vortel"
+      ],
+      "components": [],
+      "default_order_weight": 35,
+      "default_phase": "04_big_quests",
+      "id": "southernedge",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://weaselmods.net/the-southern-edge/"
+      },
+      "name": "The Southern Edge",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "quest_expansion",
+      "publisher_id": "weasel",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "zip",
+          "kind": "manual_browser",
+          "url": "https://weaselmods.net/the-southern-edge/"
+        }
+      ],
+      "summary": "Athkatlan Grounds district. Official Weasel Mods page; SHA-256 pending guided download.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "athkatla",
+        "weasel"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "unknown"
+    },
+    {
+      "authors": [
+        "Demivrgvs",
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 20,
+      "default_phase": "09_spells",
+      "id": "spell_rev",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/spells/spell_rev/"
+      },
+      "name": "Spell Revisions",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "spells_magic",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "zip",
+          "asset_glob": "spell_rev-v4-21.zip",
+          "github_repo": "Gibberlings3/SpellRevisions",
+          "kind": "github_release",
+          "platform_filter": [
+            "windows"
+          ],
+          "release_tag": "v4.21",
+          "sha256": "f72c73ec0fa6a57f7b595fb8ba79f41909f53e13b12a768a386795c36dba30fb",
+          "size_bytes": 7621022,
+          "url": "https://github.com/Gibberlings3/SpellRevisions/releases/download/v4.21/spell_rev-v4-21.zip"
+        },
+        {
+          "archive_type": "tar_gz",
+          "asset_glob": "lin-spell_rev-v4-21.tar.gz",
+          "github_repo": "Gibberlings3/SpellRevisions",
+          "kind": "github_release",
+          "platform_filter": [
+            "linux"
+          ],
+          "release_tag": "v4.21",
+          "sha256": "8636fc9fe6dec92395178d58c2af5c85d6b7b448fb627441c97441b49d487e95",
+          "size_bytes": 5146445,
+          "url": "https://github.com/Gibberlings3/SpellRevisions/releases/download/v4.21/lin-spell_rev-v4-21.tar.gz"
+        },
+        {
+          "archive_type": "tar_gz",
+          "asset_glob": "osx-spell_rev-v4-21.tar.gz",
+          "github_repo": "Gibberlings3/SpellRevisions",
+          "kind": "github_release",
+          "platform_filter": [
+            "macos"
+          ],
+          "release_tag": "v4.21",
+          "sha256": "52b59783d8d5dc9babf0fd0f9d50021949b9f99685205ff233d58c8519627bc8",
+          "size_bytes": 6448663,
+          "url": "https://github.com/Gibberlings3/SpellRevisions/releases/download/v4.21/osx-spell_rev-v4-21.tar.gz"
+        }
+      ],
+      "summary": "PnP-oriented overhaul of priest and wizard spells.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "spells",
+        "overhaul"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v4.21"
+    },
+    {
+      "authors": [
+        "DavidW"
+      ],
+      "components": [],
+      "default_order_weight": 40,
+      "default_phase": "12_tactical_ai_finalizers",
+      "id": "stratagems",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/ai/scs/"
+      },
+      "name": "Sword Coast Stratagems",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "tactical_ai",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "sfx_exe",
+          "asset_glob": "stratagems-35.21.exe",
+          "github_repo": "Gibberlings3/SwordCoastStratagems",
+          "kind": "github_release",
+          "platform_filter": [
+            "windows"
+          ],
+          "release_tag": "v35.21",
+          "sha256": "7e8754e1bb541fce1686314e0d4967b66c5740615907521dca5e63153326602f",
+          "size_bytes": 58464696,
+          "url": "https://github.com/Gibberlings3/SwordCoastStratagems/releases/download/v35.21/stratagems-35.21.exe"
+        },
+        {
+          "archive_type": "zip",
+          "asset_glob": "lin-stratagems-35.21.zip",
+          "github_repo": "Gibberlings3/SwordCoastStratagems",
+          "kind": "github_release",
+          "platform_filter": [
+            "linux"
+          ],
+          "release_tag": "v35.21",
+          "sha256": "dd6b0dbe3b9f65cf70e5f57601ff667c791e968a62136254292e7521a6be99cb",
+          "size_bytes": 58517195,
+          "url": "https://github.com/Gibberlings3/SwordCoastStratagems/releases/download/v35.21/lin-stratagems-35.21.zip"
+        },
+        {
+          "archive_type": "zip",
+          "asset_glob": "osx-stratagems-35.21.zip",
+          "github_repo": "Gibberlings3/SwordCoastStratagems",
+          "kind": "github_release",
+          "platform_filter": [
+            "macos"
+          ],
+          "release_tag": "v35.21",
+          "sha256": "a96a20fb15e1e4da0738d38fc0194af3b40f67b3ec345d34ee802643dddcf280",
+          "size_bytes": 59787494,
+          "url": "https://github.com/Gibberlings3/SwordCoastStratagems/releases/download/v35.21/osx-stratagems-35.21.zip"
+        }
+      ],
+      "summary": "Tactical AI and encounter overhaul. Spell components belong in the spells phase; AI in the finalizer phase (split in Milestone 1 via live tp2).",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "ai",
+        "tactical",
+        "scs"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v35.21"
+    },
+    {
+      "authors": [
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 60,
+      "default_phase": "05_quests_encounters",
+      "id": "thecalling",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/quests/thecalling/"
+      },
+      "name": "The Calling",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "fixpack_restoration",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "the-calling-v6.iemod",
+          "github_repo": "Gibberlings3/The_Calling",
+          "kind": "github_release",
+          "release_tag": "v6",
+          "sha256": "a9b7464dcb23f07e200c7430b1013cf695a815f8b327b62e33d3818b3d584ffa",
+          "size_bytes": 46238743,
+          "url": "https://github.com/Gibberlings3/The_Calling/releases/download/v6/the-calling-v6.iemod"
+        }
+      ],
+      "summary": "Restores the BG1 Calling / dual-class quest content.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "restoration",
+        "bg1"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v6"
+    },
+    {
+      "authors": [
+        "Subtledoctor"
+      ],
+      "components": [],
+      "default_order_weight": 21,
+      "default_phase": "10_kits_classes",
+      "id": "tomeandblood",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://github.com/UnearthedArcana/TomeAndBlood"
+      },
+      "name": "Tome and Blood",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "kits_classes",
+      "publisher_id": "indie_github",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "github_repo": "UnearthedArcana/TomeAndBlood",
+          "kind": "manual_browser",
+          "release_tag": "1.4.1",
+          "url": "https://github.com/UnearthedArcana/TomeAndBlood/releases"
+        }
+      ],
+      "summary": "Arcane kit and school overhaul. GitHub tag-only pending asset pin.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "kits",
+        "mage"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "1.4.1"
+    },
+    {
+      "authors": [
+        "jastey"
+      ],
+      "components": [],
+      "default_order_weight": 95,
+      "default_phase": "05_quests_encounters",
+      "id": "transitions",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/other/transitions/"
+      },
+      "name": "Transitions",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "quest_expansion",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "transitions-v2.4.iemod",
+          "github_repo": "Gibberlings3/transitions",
+          "kind": "github_release",
+          "release_tag": "v2.4",
+          "sha256": "3ef88dc2df48cc719190deaf3e0392326488a7aec2b944aec55ae5f4092be137",
+          "size_bytes": 2105347,
+          "url": "https://github.com/Gibberlings3/transitions/releases/download/v2.4/transitions-v2.4.iemod"
+        }
+      ],
+      "summary": "Campaign transition tweaks for SoD/BG2/EET.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "eet",
+        "sod"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v2.4"
+    },
+    {
+      "authors": [
+        "Pocket Plane Group"
+      ],
+      "components": [],
+      "default_order_weight": 50,
+      "default_phase": "05_quests_encounters",
+      "id": "ub",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://github.com/Pocket-Plane-Group/UnfinishedBusiness"
+      },
+      "name": "Unfinished Business",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "fixpack_restoration",
+      "publisher_id": "ppg",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "zip",
+          "asset_glob": "ub-v28.zip",
+          "github_repo": "Pocket-Plane-Group/UnfinishedBusiness",
+          "kind": "github_release",
+          "platform_filter": [
+            "windows"
+          ],
+          "release_tag": "v28",
+          "sha256": "1d5aff32d760c54486eacf09c4904c3cf2cd52cb76ba15c8f050430fd7a73d62",
+          "size_bytes": 6969494,
+          "url": "https://github.com/Pocket-Plane-Group/UnfinishedBusiness/releases/download/v28/ub-v28.zip"
+        },
+        {
+          "archive_type": "tar_gz",
+          "asset_glob": "lin-ub-v28.tar.gz",
+          "github_repo": "Pocket-Plane-Group/UnfinishedBusiness",
+          "kind": "github_release",
+          "platform_filter": [
+            "linux"
+          ],
+          "release_tag": "v28",
+          "sha256": "b850baa3cca7fbfee5415bab8d39907206a81d8ddc41967a95e0f9eda785662e",
+          "size_bytes": 5509954,
+          "url": "https://github.com/Pocket-Plane-Group/UnfinishedBusiness/releases/download/v28/lin-ub-v28.tar.gz"
+        },
+        {
+          "archive_type": "tar_gz",
+          "asset_glob": "osx-ub-v28.tar.gz",
+          "github_repo": "Pocket-Plane-Group/UnfinishedBusiness",
+          "kind": "github_release",
+          "platform_filter": [
+            "macos"
+          ],
+          "release_tag": "v28",
+          "sha256": "828304e19079733de5cccfc98f8e6f95fdcb25ee5240e656ae43b7edb271d254",
+          "size_bytes": 6809498,
+          "url": "https://github.com/Pocket-Plane-Group/UnfinishedBusiness/releases/download/v28/osx-ub-v28.tar.gz"
+        }
+      ],
+      "summary": "Restores cut BG2 content.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "restoration",
+        "bg2"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v28"
+    },
+    {
+      "authors": [
+        "Spellhold Studios"
+      ],
+      "components": [],
+      "default_order_weight": 48,
+      "default_phase": "06_joinable_npcs",
+      "id": "valerie",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://mods.shsforums.net/"
+      },
+      "name": "Valerie NPC",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_joinable",
+      "publisher_id": "shs",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "valerie-npc-for-bg-v1.2.iemod",
+          "github_repo": "SpellholdStudios/Valerie_NPC",
+          "kind": "github_release",
+          "release_tag": "v1.2",
+          "sha256": "f1268bd5dd248809f0c877bba873e7bb4b14ba0d8125682afbae7b8d19314a7e",
+          "size_bytes": 2710562,
+          "url": "https://github.com/SpellholdStudios/Valerie_NPC/releases/download/v1.2/valerie-npc-for-bg-v1.2.iemod"
+        }
+      ],
+      "summary": "Joinable sorcerer NPC for BG1.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "npc",
+        "bg1"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v1.2"
+    },
+    {
+      "authors": [
+        "DavidW",
+        "The Gibberlings Three"
+      ],
+      "components": [],
+      "default_order_weight": 80,
+      "default_phase": "04_big_quests",
+      "id": "wheels",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://www.gibberlings3.net/mods/quests/wheels/"
+      },
+      "name": "Wheels of Prophecy",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "quest_expansion",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "sfx_exe",
+          "asset_glob": "wheels-v8.5.exe",
+          "github_repo": "Gibberlings3/WheelsOfProphecy",
+          "kind": "github_release",
+          "platform_filter": [
+            "windows"
+          ],
+          "release_tag": "v8.5",
+          "sha256": "20b396e4eb7d685d8ecad8370b0bc49f2da153efb0de34ec0a64a8f951fe3cd4",
+          "size_bytes": 4363464,
+          "url": "https://github.com/Gibberlings3/WheelsOfProphecy/releases/download/v8.5/wheels-v8.5.exe"
+        },
+        {
+          "archive_type": "tar_gz",
+          "asset_glob": "lin-wheels-v8.5.tar.gz",
+          "github_repo": "Gibberlings3/WheelsOfProphecy",
+          "kind": "github_release",
+          "platform_filter": [
+            "linux"
+          ],
+          "release_tag": "v8.5",
+          "sha256": "257580e6818dd19574bcb2d90664b110a1d880f01e07c74756f2c93d455ef644",
+          "size_bytes": 3521828,
+          "url": "https://github.com/Gibberlings3/WheelsOfProphecy/releases/download/v8.5/lin-wheels-v8.5.tar.gz"
+        },
+        {
+          "archive_type": "tar_gz",
+          "asset_glob": "osx-wheels-v8.5.tar.gz",
+          "github_repo": "Gibberlings3/WheelsOfProphecy",
+          "kind": "github_release",
+          "platform_filter": [
+            "macos"
+          ],
+          "release_tag": "v8.5",
+          "sha256": "0effeb96b2f7f89ab8e3bd116f805d5dd8b644a08fdb8e7b484bcb2ab3ed7247",
+          "size_bytes": 5301292,
+          "url": "https://github.com/Gibberlings3/WheelsOfProphecy/releases/download/v8.5/osx-wheels-v8.5.tar.gz"
+        }
+      ],
+      "summary": "Expands the Throne of Bhaal endgame.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "tob"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v8.5"
+    },
+    {
+      "authors": [
+        "Spellhold Studios"
+      ],
+      "components": [],
+      "default_order_weight": 80,
+      "default_phase": "12_tactical_ai_finalizers",
+      "id": "worldmap",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://mods.shsforums.net/"
+      },
+      "name": "BP-BGT Worldmap",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "graphics_audio_ui",
+      "publisher_id": "shs",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "iemod",
+          "asset_glob": "worldmap-v13.1.1.iemod",
+          "github_repo": "SpellholdStudios/BP-BGT-Worldmap",
+          "kind": "github_release",
+          "release_tag": "v13.1.1",
+          "sha256": "bc309562e6d8c01eb48104f6573e9469fe7f8773d52f87c95077bde74c4010e6",
+          "size_bytes": 290080013,
+          "url": "https://github.com/SpellholdStudios/BP-BGT-Worldmap/releases/download/v13.1.1/worldmap-v13.1.1.iemod"
+        }
+      ],
+      "summary": "Worldmap required by many area expansions. Large official archive.",
+      "supported_games": [
+        "BGEE",
+        "SOD",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "worldmap",
+        "eet"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v13.1.1"
+    },
+    {
+      "authors": [
+        "Kulyok",
+        "Pocket Plane Group"
+      ],
+      "components": [],
+      "default_order_weight": 72,
+      "default_phase": "06_joinable_npcs",
+      "id": "xan",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://pocketplane.net/modlist/index.php"
+      },
+      "name": "Xan for BG2",
+      "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+      "primary_category": "npc_joinable",
+      "publisher_id": "ppg",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "zip",
+          "asset_glob": "Xan_v19.zip",
+          "github_repo": "Pocket-Plane-Group/Xan_for_BGII",
+          "kind": "github_release",
+          "release_tag": "v19",
+          "sha256": "47cd6622678f56d1e67b7c01579f943bf9ced813a26d3d72bc0866088cf195d7",
+          "size_bytes": 74295924,
+          "url": "https://github.com/Pocket-Plane-Group/Xan_for_BGII/releases/download/v19/Xan_v19.zip"
+        }
+      ],
+      "summary": "Xan as a joinable NPC in BG2.",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "npc",
+        "bg2"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v19"
+    }
+  ],
+  "phases": [
+    {
+      "id": "01_dlc_engine",
+      "index": 1
+    },
+    {
+      "id": "02_core_fixes",
+      "index": 2
+    },
+    {
+      "id": "03_early_ui_framework",
+      "index": 3
+    },
+    {
+      "id": "04_big_quests",
+      "index": 4
+    },
+    {
+      "id": "05_quests_encounters",
+      "index": 5
+    },
+    {
+      "id": "06_joinable_npcs",
+      "index": 6
+    },
+    {
+      "id": "07_npc_banters_crossmod",
+      "index": 7
+    },
+    {
+      "id": "08_items_stores",
+      "index": 8
+    },
+    {
+      "id": "09_spells",
+      "index": 9
+    },
+    {
+      "id": "10_kits_classes",
+      "index": 10
+    },
+    {
+      "id": "11_rules_tweaks",
+      "index": 11
+    },
+    {
+      "id": "12_tactical_ai_finalizers",
+      "index": 12
+    }
+  ],
+  "publishers": [
+    {
+      "id": "g3"
+    },
+    {
+      "id": "shs"
+    },
+    {
+      "id": "ppg"
+    },
+    {
+      "id": "artisan"
+    },
+    {
+      "id": "weasel"
+    },
+    {
+      "id": "indie_github"
+    }
+  ],
+  "rules": {
+    "rules": [
+      {
+        "first": {
+          "mod_id": "dlcmerger"
+        },
+        "id": "ord-dlcmerger-eefixpack",
+        "kind": "order",
+        "reason": "SoD must be merged before EE Fixpack on Steam/GOG BGEE.",
+        "second": {
+          "mod_id": "eefixpack"
+        },
+        "source": "catalog",
+        "strictness": "enforced"
+      },
+      {
+        "first": {
+          "mod_id": "eefixpack"
+        },
+        "id": "ord-eefixpack-eet",
+        "kind": "order",
+        "reason": "Install EE Fixpack on both games before EET core import.",
+        "second": {
+          "mod_id": "eet"
+        },
+        "source": "catalog",
+        "strictness": "enforced"
+      },
+      {
+        "first": {
+          "mod_id": "eet"
+        },
+        "id": "ord-eet-content",
+        "kind": "order",
+        "reason": "EET core import precedes native BG2/EET content mods.",
+        "second": {
+          "mod_id": "cdtweaks"
+        },
+        "source": "catalog",
+        "strictness": "enforced"
+      },
+      {
+        "first": {
+          "mod_id": "bg1ub"
+        },
+        "id": "ord-ub-bg1npc",
+        "kind": "order",
+        "reason": "BG1 restorations before BG1 NPC Project.",
+        "second": {
+          "mod_id": "bg1npc"
+        },
+        "source": "catalog",
+        "strictness": "enforced"
+      },
+      {
+        "first": {
+          "mod_id": "bgqe"
+        },
+        "id": "ord-bgqe-bg1npc",
+        "kind": "order",
+        "reason": "Mini-quests before BG1 NPC Project.",
+        "second": {
+          "mod_id": "bg1npc"
+        },
+        "source": "catalog",
+        "strictness": "enforced"
+      },
+      {
+        "first": {
+          "mod_id": "item_rev"
+        },
+        "id": "ord-itemrev-spellrev",
+        "kind": "order",
+        "reason": "Item Revisions before Spell Revisions is the published SR/IR order.",
+        "second": {
+          "mod_id": "spell_rev"
+        },
+        "source": "catalog",
+        "strictness": "enforced"
+      },
+      {
+        "first": {
+          "mod_id": "spell_rev"
+        },
+        "id": "ord-spellrev-scs",
+        "kind": "order",
+        "reason": "SCS AI must inspect spells installed by Spell Revisions.",
+        "second": {
+          "mod_id": "stratagems"
+        },
+        "source": "catalog",
+        "strictness": "enforced"
+      },
+      {
+        "first": {
+          "mod_id": "iwdification"
+        },
+        "id": "ord-iwdification-scs",
+        "kind": "order",
+        "reason": "IWDification spells before SCS.",
+        "second": {
+          "mod_id": "stratagems"
+        },
+        "source": "catalog",
+        "strictness": "enforced"
+      },
+      {
+        "first": {
+          "mod_id": "cdtweaks"
+        },
+        "id": "ord-cdtweaks-scs",
+        "kind": "order",
+        "reason": "Tweaks Anthology before SCS.",
+        "second": {
+          "mod_id": "stratagems"
+        },
+        "source": "catalog",
+        "strictness": "enforced"
+      },
+      {
+        "first": {
+          "mod_id": "ascension"
+        },
+        "id": "ord-ascension-scs",
+        "kind": "order",
+        "reason": "Ascension before SCS AI.",
+        "second": {
+          "mod_id": "stratagems"
+        },
+        "source": "catalog",
+        "strictness": "enforced"
+      },
+      {
+        "first": {
+          "mod_id": "stratagems"
+        },
+        "id": "ord-scs-eetend",
+        "kind": "order",
+        "reason": "EET_end is a finalizer.",
+        "second": {
+          "mod_id": "eet_end"
+        },
+        "source": "catalog",
+        "strictness": "enforced"
+      },
+      {
+        "first": {
+          "mod_id": "worldmap"
+        },
+        "id": "ord-worldmap-eetend",
+        "kind": "order",
+        "reason": "Worldmap before EET_end.",
+        "second": {
+          "mod_id": "eet_end"
+        },
+        "source": "catalog",
+        "strictness": "enforced"
+      },
+      {
+        "first": {
+          "mod_id": "iepbanters"
+        },
+        "id": "ord-iep-crossmod",
+        "kind": "order",
+        "reason": "Vanilla extended banters before crossmod pack.",
+        "second": {
+          "mod_id": "crossmodbg2"
+        },
+        "source": "catalog",
+        "strictness": "enforced"
+      },
+      {
+        "first": {
+          "mod_id": "kelsey"
+        },
+        "id": "ord-npcs-crossmod",
+        "kind": "order",
+        "reason": "Joinable NPCs before the crossmod banter pack.",
+        "second": {
+          "mod_id": "crossmodbg2"
+        },
+        "source": "catalog",
+        "strictness": "enforced"
+      },
+      {
+        "any_of_targets": [
+          {
+            "mod_id": "eet"
+          }
+        ],
+        "id": "req-eetend-eet",
+        "kind": "requires",
+        "reason": "EET_end is shipped in the EET archive and requires EET core.",
+        "source": "catalog",
+        "subject": {
+          "mod_id": "eet_end"
+        }
+      },
+      {
+        "any_of_targets": [
+          {
+            "mod_id": "bg1npc"
+          }
+        ],
+        "id": "req-bg1npcmusic-bg1npc",
+        "kind": "requires",
+        "reason": "Music pack requires BG1 NPC Project.",
+        "source": "catalog",
+        "subject": {
+          "mod_id": "bg1npcmusic"
+        }
+      },
+      {
+        "any_of_targets": [
+          {
+            "mod_id": "isra"
+          }
+        ],
+        "id": "req-israbg2-isra",
+        "kind": "requires",
+        "reason": "Isra BG2 continues the BG1 NPC (EET / consecutive installs).",
+        "source": "catalog",
+        "subject": {
+          "mod_id": "isra_bg2"
+        }
+      },
+      {
+        "id": "conf-skipchateau-note",
+        "kind": "conflicts",
+        "left": {
+          "mod_id": "skipchateauirenicus"
+        },
+        "reason": "Skip Chateau Irenicus overlaps some restored dungeon content; pick intentionally.",
+        "right": {
+          "mod_id": "ub"
+        },
+        "severity": "soft",
+        "source": "catalog"
+      }
+    ],
+    "schema_version": 1
+  },
+  "schema_version": 1,
+  "tools": {
+    "schema_version": 1,
+    "tools": [
+      {
+        "id": "weidu",
+        "license_url": "https://github.com/WeiDUorg/weidu/blob/master/COPYING",
+        "name": "WeiDU",
+        "notes": "Official WeiDUorg release only. Confirm license before bundling in a future app zip. SHA-256 checked before every run in Milestone 1.",
+        "sources": [
+          {
+            "archive_type": "zip",
+            "asset_glob": "WeiDU-Windows-251.zip",
+            "github_repo": "WeiDUorg/weidu",
+            "kind": "github_release",
+            "platform": "windows",
+            "release_tag": "v251.00",
+            "sha256": "a54c6198d6ebed8139793fcacb225500d563657c23fc775b840383f9750493d8",
+            "size_bytes": 2322613,
+            "url": "https://github.com/WeiDUorg/weidu/releases/download/v251.00/WeiDU-Windows-251.zip"
+          },
+          {
+            "archive_type": "zip",
+            "asset_glob": "WeiDU-Linux-251.zip",
+            "github_repo": "WeiDUorg/weidu",
+            "kind": "github_release",
+            "platform": "linux",
+            "release_tag": "v251.00",
+            "sha256": "3e1a34ec5d6e934b1d4a34541a1312d0170b120c6efe903a732415acde3bd3c0",
+            "size_bytes": 2723764,
+            "url": "https://github.com/WeiDUorg/weidu/releases/download/v251.00/WeiDU-Linux-251.zip"
+          },
+          {
+            "archive_type": "zip",
+            "asset_glob": "WeiDU-Mac-ARM-251.zip",
+            "github_repo": "WeiDUorg/weidu",
+            "kind": "github_release",
+            "platform": "macos",
+            "release_tag": "v251.00",
+            "sha256": "ba050f5a02f56865667adee7ec1c525a34313928182301081b5ec278c29096be",
+            "size_bytes": 2436465,
+            "url": "https://github.com/WeiDUorg/weidu/releases/download/v251.00/WeiDU-Mac-ARM-251.zip"
+          }
+        ],
+        "vendor": "WeiDUorg",
+        "version": "v251.00"
+      },
+      {
+        "id": "7zip",
+        "license_url": "https://www.7-zip.org/license.txt",
+        "name": "7-Zip extra (7zz)",
+        "notes": "Official 7-Zip extra package from the ip7z GitHub mirror of 7-zip.org releases. Not a mod archive.",
+        "sources": [
+          {
+            "archive_type": "7z",
+            "asset_glob": "7z2606-extra.7z",
+            "github_repo": "ip7z/7zip",
+            "kind": "github_release",
+            "platform": "windows",
+            "release_tag": "26.06",
+            "sha256": "396c180f12d2247c24b0b1fcd482c6fc2a2700f61211ffede1061dd971f5e104",
+            "size_bytes": 1758340,
+            "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-extra.7z"
+          },
+          {
+            "archive_type": "tar_xz",
+            "asset_glob": "7z2606-linux-x64.tar.xz",
+            "github_repo": "ip7z/7zip",
+            "kind": "github_release",
+            "platform": "linux",
+            "release_tag": "26.06",
+            "sha256": "2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e",
+            "size_bytes": 1575552,
+            "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-x64.tar.xz"
+          },
+          {
+            "archive_type": "tar_xz",
+            "asset_glob": "7z2606-mac.tar.xz",
+            "github_repo": "ip7z/7zip",
+            "kind": "github_release",
+            "platform": "macos",
+            "release_tag": "26.06",
+            "sha256": "b6f17920b4240940461dac8ef4009891881ac44d2a5ead625ede2ec8472185dd",
+            "size_bytes": 965712,
+            "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-mac.tar.xz"
+          }
+        ],
+        "vendor": "Igor Pavlov / ip7z",
+        "version": "26.06"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "imoen4ever",
+  "name": "Imoen 4 Ever",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey"
+  ],
+  "primary_category": "fixpack_restoration",
+  "tags": [
+    "imoen",
+    "sod"
+  ],
+  "summary": "Keeps Imoen in the party through SoD and related transitions.",
+  "version": "v11.6",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/other/imoen4ever/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Imoen4Ever/releases/download/v11.6/imoen-4-ever-v11.6.iemod",
+      "github_repo": "Gibberlings3/Imoen4Ever",
+      "release_tag": "v11.6",
+      "asset_glob": "imoen-4-ever-v11.6.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 3441588,
+      "sha256": "ea763852df90d86d9d0f401e8f505d2e76c88d1b5b9577269a190af77f6b0396"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 70,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

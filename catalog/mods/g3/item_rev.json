@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "item_rev",
+  "name": "Item Revisions",
+  "publisher_id": "g3",
+  "authors": [
+    "Demivrgvs",
+    "The Gibberlings Three"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items",
+    "overhaul"
+  ],
+  "summary": "Overhauls items toward PnP balance.",
+  "version": "v3.0.17",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/items/item_rev/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/ItemRevisions/releases/download/v3.0.17/item_rev-v3.0.17.exe",
+      "github_repo": "Gibberlings3/ItemRevisions",
+      "release_tag": "v3.0.17",
+      "asset_glob": "item_rev-v3.0.17.exe",
+      "archive_type": "sfx_exe",
+      "size_bytes": 16740649,
+      "platform_filter": [
+        "windows"
+      ],
+      "sha256": "106a80cc549881cf30d56bd8ac2aae31f8b94847679b3b0ddb29a505c0be2a4d"
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/ItemRevisions/releases/download/v3.0.17/lin-item_rev-v3.0.17.tar.gz",
+      "github_repo": "Gibberlings3/ItemRevisions",
+      "release_tag": "v3.0.17",
+      "asset_glob": "lin-item_rev-v3.0.17.tar.gz",
+      "archive_type": "tar_gz",
+      "size_bytes": 15018071,
+      "platform_filter": [
+        "linux"
+      ],
+      "sha256": "ecf20ca78571ef37b8c90124e1c3050d42c6f36b65ff5a89739dfde1e203725a"
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/ItemRevisions/releases/download/v3.0.17/osx-item_rev-v3.0.17.tar.gz",
+      "github_repo": "Gibberlings3/ItemRevisions",
+      "release_tag": "v3.0.17",
+      "asset_glob": "osx-item_rev-v3.0.17.tar.gz",
+      "archive_type": "tar_gz",
+      "size_bytes": 15961538,
+      "platform_filter": [
+        "macos"
+      ],
+      "sha256": "f609f9be4ac4988fff2685d3f3b33a685b3ebe5b1082e3308c8d89ad847fddc6"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 20,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "cdtweaks",
+  "name": "The Tweaks Anthology",
+  "publisher_id": "g3",
+  "authors": [
+    "CamDawg",
+    "The Gibberlings Three"
+  ],
+  "primary_category": "rules_tweaks",
+  "tags": [
+    "tweaks",
+    "qol"
+  ],
+  "summary": "The standard EE tweak compilation (successor to BG2 Tweaks).",
+  "version": "v18",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/tweaks/tweakspack/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Tweaks-Anthology/releases/download/v18/the-tweaks-anthology-v18.iemod",
+      "github_repo": "Gibberlings3/Tweaks-Anthology",
+      "release_tag": "v18",
+      "asset_glob": "the-tweaks-anthology-v18.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 21817521,
+      "sha256": "776212ec781ddf14071a9f74df075824fe8430a13302d2bea7d11fd91d179b17"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "11_rules_tweaks",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+  "tp2_aliases": [
+    "bg2_tweaks"
+  ]
+}

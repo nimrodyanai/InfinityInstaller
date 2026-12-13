@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "c#jstweaks",
+  "name": "Jastey's SoD Tweak Pack",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey"
+  ],
+  "primary_category": "rules_tweaks",
+  "tags": [
+    "sod"
+  ],
+  "summary": "Quality-of-life and continuity tweaks for Siege of Dragonspear.",
+  "version": "v13",
+  "supported_games": [
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/tweaks/jasteys-sod-tweak-pack/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Jasteys_SoD_Tweakpack/releases/download/v13/jasteys-tweaks-for-sod-and-eet-and-bgt-v13.iemod",
+      "github_repo": "Gibberlings3/Jasteys_SoD_Tweakpack",
+      "release_tag": "v13",
+      "asset_glob": "jasteys-tweaks-for-sod-and-eet-and-bgt-v13.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 2635612,
+      "sha256": "35212a83e0f25d7e7dd2301b15011bd656c83f2ea2e1a725f5fd1c35227f2d54"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "11_rules_tweaks",
+  "default_order_weight": 40,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "aura",
+  "name": "Aura",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "artisan"
+  ],
+  "summary": "Artificer NPC for BG1/BG2/EET. Official Artisan GitHub; tag-only release pending asset pin.",
+  "version": "unknown",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "manual_browser",
+      "url": "https://github.com/TheArtisanBG/Aura_BG1_BG2_EET/releases",
+      "github_repo": "TheArtisanBG/Aura_BG1_BG2_EET"
+    },
+    {
+      "kind": "manual_browser",
+      "url": "https://theartisanbg.github.io/The-Artisans-Corner/"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 30,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

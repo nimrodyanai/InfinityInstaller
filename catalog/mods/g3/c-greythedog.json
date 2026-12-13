@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "c#greythedog",
+  "name": "Grey the Dog",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "familiar"
+  ],
+  "summary": "Joinable dog companion for BG1/SoD/EET.",
+  "version": "v10",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/npcs/grey/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Grey_The_Dog/releases/download/v10/grey-the-dog-npc-10.iemod",
+      "github_repo": "Gibberlings3/Grey_The_Dog",
+      "release_tag": "v10",
+      "asset_glob": "grey-the-dog-npc-10.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 3796920,
+      "sha256": "e1fb57a4996046295fa18689aa44557c961a3239e7d779c8c3c759ff644e41e6"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 75,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

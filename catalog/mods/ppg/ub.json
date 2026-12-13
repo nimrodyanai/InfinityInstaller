@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "ub",
+  "name": "Unfinished Business",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "fixpack_restoration",
+  "tags": [
+    "restoration",
+    "bg2"
+  ],
+  "summary": "Restores cut BG2 content.",
+  "version": "v28",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/UnfinishedBusiness"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/UnfinishedBusiness/releases/download/v28/ub-v28.zip",
+      "github_repo": "Pocket-Plane-Group/UnfinishedBusiness",
+      "release_tag": "v28",
+      "asset_glob": "ub-v28.zip",
+      "archive_type": "zip",
+      "size_bytes": 6969494,
+      "platform_filter": [
+        "windows"
+      ],
+      "sha256": "1d5aff32d760c54486eacf09c4904c3cf2cd52cb76ba15c8f050430fd7a73d62"
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/UnfinishedBusiness/releases/download/v28/lin-ub-v28.tar.gz",
+      "github_repo": "Pocket-Plane-Group/UnfinishedBusiness",
+      "release_tag": "v28",
+      "asset_glob": "lin-ub-v28.tar.gz",
+      "archive_type": "tar_gz",
+      "size_bytes": 5509954,
+      "platform_filter": [
+        "linux"
+      ],
+      "sha256": "b850baa3cca7fbfee5415bab8d39907206a81d8ddc41967a95e0f9eda785662e"
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/UnfinishedBusiness/releases/download/v28/osx-ub-v28.tar.gz",
+      "github_repo": "Pocket-Plane-Group/UnfinishedBusiness",
+      "release_tag": "v28",
+      "asset_glob": "osx-ub-v28.tar.gz",
+      "archive_type": "tar_gz",
+      "size_bytes": 6809498,
+      "platform_filter": [
+        "macos"
+      ],
+      "sha256": "828304e19079733de5cccfc98f8e6f95fdcb25ee5240e656ae43b7edb271d254"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

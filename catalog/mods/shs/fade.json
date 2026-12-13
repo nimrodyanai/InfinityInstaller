@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "fade",
+  "name": "Fade NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bg2"
+  ],
+  "summary": "Joinable thief NPC for BG2.",
+  "version": "v5.6",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://mods.shsforums.net/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Fade-NPC/releases/download/v5.6/Fade-v5.6.zip",
+      "github_repo": "SpellholdStudios/Fade_NPC",
+      "release_tag": "v5.6",
+      "asset_glob": "Fade-v5.6.zip",
+      "archive_type": "zip",
+      "size_bytes": 10000433,
+      "sha256": "6d3cd8d528cfad55c8542fa706fc9e7f4f6c27ba6307515dd6f6d0d308ebe3ce"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 65,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

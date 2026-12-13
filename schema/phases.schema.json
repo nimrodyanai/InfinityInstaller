@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nimrodyanai/InfinityInstaller/schema/phases.schema.json",
+  "title": "PhasesFile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "phases"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "phases": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "index", "name", "description"],
+        "properties": {
+          "id": {
+            "enum": [
+              "01_dlc_engine",
+              "02_core_fixes",
+              "03_early_ui_framework",
+              "04_big_quests",
+              "05_quests_encounters",
+              "06_joinable_npcs",
+              "07_npc_banters_crossmod",
+              "08_items_stores",
+              "09_spells",
+              "10_kits_classes",
+              "11_rules_tweaks",
+              "12_tactical_ai_finalizers"
+            ]
+          },
+          "index": { "type": "integer", "minimum": 1, "maximum": 12 },
+          "name": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}

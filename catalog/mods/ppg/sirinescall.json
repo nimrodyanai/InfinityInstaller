@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "sirinescall",
+  "name": "Lure of the Sirine's Call",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "bg1"
+  ],
+  "summary": "Expands the lighthouse / sirine area in BG1.",
+  "version": "v16.5.2",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://pocketplane.net/modlist/index.php"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/Lure_Of_Sirines_Call/releases/download/v16.5.2/the-lure-of-the-sirines-call-v16.5.1.iemod",
+      "github_repo": "Pocket-Plane-Group/Lure_Of_Sirines_Call",
+      "release_tag": "v16.5.2",
+      "asset_glob": "the-lure-of-the-sirines-call-v16.5.1.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 55582135,
+      "sha256": "1cbdcc9757e83d6dbd042343e103ad49ff74a9ff6ce277286406c7be21c84993"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 45,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

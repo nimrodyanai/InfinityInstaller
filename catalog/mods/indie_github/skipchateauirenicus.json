@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "skipchateauirenicus",
+  "name": "Skip Chateau Irenicus",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "bg2",
+    "convenience"
+  ],
+  "summary": "Optional skip of the Irenicus dungeon prologue.",
+  "version": "v3.5",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-SkipChateauIrenicus"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-SkipChateauIrenicus/releases/download/v3.5/SkipChateauIrenicus-v3.5.iemod",
+      "github_repo": "Argent77/A7-SkipChateauIrenicus",
+      "release_tag": "v3.5",
+      "asset_glob": "SkipChateauIrenicus-v3.5.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 2325452,
+      "sha256": "2bf1630babd141f15bdda916f52478e17cfaf4db427c544af09f9e919e5e3baa"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 20,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

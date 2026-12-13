@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "bg1re",
+  "name": "BG1 Romantic Encounters",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey",
+    "The Gibberlings Three"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "romance",
+    "bg1"
+  ],
+  "summary": "Optional romantic encounters in BG1.",
+  "version": "v16",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/npcs/bg1re/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/BG1_Romantic_Encounters/releases/download/v16/baldurs-gate-romantic-encounters-modification-bg1re-16.iemod",
+      "github_repo": "Gibberlings3/BG1_Romantic_Encounters",
+      "release_tag": "v16",
+      "asset_glob": "baldurs-gate-romantic-encounters-modification-bg1re-16.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 6949515,
+      "sha256": "4f9ad460e4403792b4baf93bfce313be430c125a7f26806d0ae8acceeb30caea"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "xan",
+  "name": "Xan for BG2",
+  "publisher_id": "ppg",
+  "authors": [
+    "Kulyok",
+    "Pocket Plane Group"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bg2"
+  ],
+  "summary": "Xan as a joinable NPC in BG2.",
+  "version": "v19",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://pocketplane.net/modlist/index.php"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/Xan_for_BGII/releases/download/v19/Xan_v19.zip",
+      "github_repo": "Pocket-Plane-Group/Xan_for_BGII",
+      "release_tag": "v19",
+      "asset_glob": "Xan_v19.zip",
+      "archive_type": "zip",
+      "size_bytes": 74295924,
+      "sha256": "47cd6622678f56d1e67b7c01579f943bf9ced813a26d3d72bc0866088cf195d7"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 72,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

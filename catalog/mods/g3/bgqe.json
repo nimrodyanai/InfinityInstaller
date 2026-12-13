@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "bgqe",
+  "name": "Baldur's Gate Mini Quests and Encounters",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "bg1",
+    "encounters"
+  ],
+  "summary": "Many small BG1 quests and encounters.",
+  "version": "v31",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/quests/bgqe/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/BG_Quests_And_Encounters/releases/download/v31/baldurs-gate-mini-quests-and-encounters-modification-31.iemod",
+      "github_repo": "Gibberlings3/BG_Quests_And_Encounters",
+      "release_tag": "v31",
+      "asset_glob": "baldurs-gate-mini-quests-and-encounters-modification-31.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 3678237,
+      "sha256": "173028f34790be7d6feacd8bbb476cc9341aaddddd6147f3c641a74753038b68"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 30,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

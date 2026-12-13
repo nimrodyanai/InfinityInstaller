@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "eet_end",
+  "name": "EET End",
+  "publisher_id": "g3",
+  "authors": [
+    "K4thos",
+    "Argent77",
+    "The Gibberlings Three"
+  ],
+  "primary_category": "post_finalizer",
+  "tags": [
+    "eet"
+  ],
+  "summary": "EET finalizer (same official EET v15.0 archive as the core import).",
+  "version": "v15.0",
+  "supported_games": [
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/other/eet/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/EET/releases/download/v15.0/EET-v15.0.exe",
+      "github_repo": "Gibberlings3/EET",
+      "release_tag": "v15.0",
+      "asset_glob": "EET-v15.0.exe",
+      "archive_type": "sfx_exe",
+      "size_bytes": 207758683,
+      "platform_filter": [
+        "windows"
+      ],
+      "sha256": "f723a6acd4b91cf66c8cd4516a1ee9b5d8880143eec98e23d081dc73bc86caee"
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/EET/releases/download/v15.0/lin-EET-v15.0.zip",
+      "github_repo": "Gibberlings3/EET",
+      "release_tag": "v15.0",
+      "asset_glob": "lin-EET-v15.0.zip",
+      "archive_type": "zip",
+      "size_bytes": 205225375,
+      "platform_filter": [
+        "linux"
+      ],
+      "sha256": "70f61ac55a908c2e349e4cac5bcec4fe7af5b82e926b4a4ee6fd58335a68a8ab"
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/EET/releases/download/v15.0/mac-EET-v15.0.zip",
+      "github_repo": "Gibberlings3/EET",
+      "release_tag": "v15.0",
+      "asset_glob": "mac-EET-v15.0.zip",
+      "archive_type": "zip",
+      "size_bytes": 206493602,
+      "platform_filter": [
+        "macos"
+      ],
+      "sha256": "ad3ce46541bc5f86840fb70bf5ab5c9d59595fd6717f2585cafe930b36318460"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "12_tactical_ai_finalizers",
+  "default_order_weight": 900,
+  "components": [
+    {
+      "designated": 0,
+      "name": { "en": "EET_end (post-install finalizer)" },
+      "phase_override": "12_tactical_ai_finalizers",
+      "notes": "Same official EET v15.0 archive as eet. Confirm DESIGNATED via live tp2 in Milestone 1."
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

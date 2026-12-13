@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "ajantisbg1",
+  "name": "Ajantis BG1 Expansion",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "ajantis"
+  ],
+  "summary": "Expands Ajantis in BG1.",
+  "version": "v22",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/npcs/ajantis/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Ajantis_BG1_Expansion/releases/download/v22/ajantis-bg1-expansion-modification-22.iemod",
+      "github_repo": "Gibberlings3/Ajantis_BG1_Expansion",
+      "release_tag": "v22",
+      "asset_glob": "ajantis-bg1-expansion-modification-22.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 3178950,
+      "sha256": "599188a74a1efd7e0733ee29efeae1ceb5d902d118f5b30726ddc91fda810649"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 30,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

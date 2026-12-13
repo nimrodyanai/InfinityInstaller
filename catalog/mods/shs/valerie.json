@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "valerie",
+  "name": "Valerie NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bg1"
+  ],
+  "summary": "Joinable sorcerer NPC for BG1.",
+  "version": "v1.2",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://mods.shsforums.net/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/SpellholdStudios/Valerie_NPC/releases/download/v1.2/valerie-npc-for-bg-v1.2.iemod",
+      "github_repo": "SpellholdStudios/Valerie_NPC",
+      "release_tag": "v1.2",
+      "asset_glob": "valerie-npc-for-bg-v1.2.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 2710562,
+      "sha256": "f1268bd5dd248809f0c877bba873e7bb4b14ba0d8125682afbae7b8d19314a7e"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 48,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

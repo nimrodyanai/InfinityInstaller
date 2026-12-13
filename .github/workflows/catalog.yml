@@ -1,0 +1,38 @@
+name: Catalog
+
+on:
+  push:
+    branches:
+      - cursor/milestone-0-catalog-bfbc
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      # This GitHub repo uses SHA-256 git object format. actions/checkout
+      # initializes a SHA-1 repo and fails with "mismatched algorithms:
+      # client sha1; server sha256". Clone by hand instead.
+      # Catalog archive pins stay SHA-256 regardless of git object format.
+      - name: Checkout branch (SHA-256 git objects)
+        env:
+          BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPO}.git"
+          git config --local --add safe.directory "$PWD"
+          AUTH=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ${AUTH}"
+          git fetch --no-tags --depth=1 origin "refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}"
+          git checkout --force -B "$BRANCH" "origin/${BRANCH}"
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          test "$(git rev-parse --show-object-format)" = sha256
+          git log -1 --oneline
+      - uses: dtolnay/rust-toolchain@1.83.0
+      - name: Validate catalog
+        run: cargo run -p catalog-validator -- validate --catalog catalog --schema schema --report catalog/VALIDATION.md --bundle catalog/dist/catalog.v1.json

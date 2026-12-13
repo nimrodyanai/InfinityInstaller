@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "publishers": [
+    {
+      "id": "g3",
+      "name": "The Gibberlings Three",
+      "short_name": "G3",
+      "homepage_url": "https://www.gibberlings3.net/",
+      "github_org": "Gibberlings3"
+    },
+    {
+      "id": "shs",
+      "name": "Spellhold Studios",
+      "short_name": "SHS",
+      "homepage_url": "https://mods.shsforums.net/",
+      "github_org": "SpellholdStudios"
+    },
+    {
+      "id": "ppg",
+      "name": "Pocket Plane Group",
+      "short_name": "PPG",
+      "homepage_url": "https://pocketplane.net/modlist/index.php",
+      "github_org": "Pocket-Plane-Group"
+    },
+    {
+      "id": "artisan",
+      "name": "The Artisan's Corner",
+      "short_name": "Artisan",
+      "homepage_url": "https://artisans-corner.com/",
+      "github_org": "TheArtisanBG"
+    },
+    {
+      "id": "weasel",
+      "name": "Weasel Mods",
+      "short_name": "Weasel",
+      "homepage_url": "https://weaselmods.net/"
+    },
+    {
+      "id": "indie_github",
+      "name": "Independent GitHub authors",
+      "short_name": "GitHub",
+      "homepage_url": "https://github.com/"
+    }
+  ]
+}

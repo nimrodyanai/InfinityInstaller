@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "re",
+  "name": "Romantic Encounters for BG2",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "romance",
+    "bg2"
+  ],
+  "summary": "Optional romantic encounters in BG2.",
+  "version": "v15",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/npcs/re/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Romantic_Encounters_BG2/releases/download/v15/RE_v15.zip",
+      "github_repo": "Gibberlings3/Romantic_Encounters_BG2",
+      "release_tag": "v15",
+      "asset_glob": "RE_v15.zip",
+      "archive_type": "zip",
+      "size_bytes": 5925946,
+      "sha256": "557ea5eb7d1de22c76f0f461165c7cc49e7e13024fa45f8267dbd47ecf46f570"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

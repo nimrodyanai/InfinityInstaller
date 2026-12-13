@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "ac_quest",
+  "name": "Ascalon's Questpack",
+  "publisher_id": "g3",
+  "authors": [
+    "Ascalon",
+    "jastey"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quests"
+  ],
+  "summary": "Ascalon's quest pack for BG1/BG2/EET.",
+  "version": "v7.0",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/quests/acquest/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gitjas/Ascalons_Questpack/releases/download/v7.0/ascalons-questpack-7.0.iemod",
+      "github_repo": "Gitjas/Ascalons_Questpack",
+      "release_tag": "v7.0",
+      "asset_glob": "ascalons-questpack-7.0.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 20936689,
+      "sha256": "87c2feb30c8968c7097913cb540eb1dd5025f311186c01b1100151af02447564"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 55,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

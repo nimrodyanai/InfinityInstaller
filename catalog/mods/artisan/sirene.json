@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "sirene",
+  "name": "Sirene (BG1)",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "artisan"
+  ],
+  "summary": "Tiefling paladin NPC for BG1. GitHub tag-only pending asset pin.",
+  "version": "v3.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "manual_browser",
+      "url": "https://github.com/TheArtisanBG/Sirene-BG1/releases",
+      "github_repo": "TheArtisanBG/Sirene-BG1",
+      "release_tag": "v3.1"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 32,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

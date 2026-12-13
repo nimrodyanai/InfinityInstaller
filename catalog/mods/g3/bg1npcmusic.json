@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "bg1npcmusic",
+  "name": "BG1 NPC Music Pack",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "audio",
+    "bg1npc"
+  ],
+  "summary": "Optional music pack for BG1 NPC Project.",
+  "version": "v6-rc1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/npcs/bg1npc/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/bg1npcmusic/releases/download/v6-rc1/bg1npcmusic-v6.exe",
+      "github_repo": "Gibberlings3/bg1npcmusic",
+      "release_tag": "v6-rc1",
+      "asset_glob": "bg1npcmusic-v6.exe",
+      "archive_type": "sfx_exe",
+      "size_bytes": 20645603,
+      "platform_filter": [
+        "windows"
+      ],
+      "sha256": "eb4b86e5bac3e9e8b04977d429955e2bfc3d5a112fd92dc181f99a5b3b9d71a6"
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/bg1npcmusic/releases/download/v6-rc1/lin-bg1npcmusic-v6.tar.gz",
+      "github_repo": "Gibberlings3/bg1npcmusic",
+      "release_tag": "v6-rc1",
+      "asset_glob": "lin-bg1npcmusic-v6.tar.gz",
+      "archive_type": "tar_gz",
+      "size_bytes": 19441484,
+      "platform_filter": [
+        "linux"
+      ],
+      "sha256": "dc2a284745e4ac44daa031111992c512571f6ee20d8d5a7eb48f2d1078e69560"
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/bg1npcmusic/releases/download/v6-rc1/osx-bg1npcmusic-v6.tar.gz",
+      "github_repo": "Gibberlings3/bg1npcmusic",
+      "release_tag": "v6-rc1",
+      "asset_glob": "osx-bg1npcmusic-v6.tar.gz",
+      "archive_type": "tar_gz",
+      "size_bytes": 21273671,
+      "platform_filter": [
+        "macos"
+      ],
+      "sha256": "86a38d962d9d64a12f429a21ad2c0e4b00c50abdb4c616a564285f4de69da5ed"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 25,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

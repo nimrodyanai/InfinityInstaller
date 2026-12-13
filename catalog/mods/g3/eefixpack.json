@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "eefixpack",
+  "name": "EE Fixpack",
+  "publisher_id": "g3",
+  "authors": [
+    "CamDawg",
+    "Argent77",
+    "The Gibberlings Three"
+  ],
+  "primary_category": "fixpack_restoration",
+  "tags": [
+    "fixes",
+    "ee"
+  ],
+  "summary": "Community fixpack for the Enhanced Editions.",
+  "version": "Beta_2",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/fixes/eefixpack/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/EE_Fixpack/releases/download/Beta_2/enhanced-edition-fixpack-beta-2.iemod",
+      "github_repo": "Gibberlings3/EE_Fixpack",
+      "release_tag": "Beta_2",
+      "asset_glob": "enhanced-edition-fixpack-beta-2.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 130716647,
+      "sha256": "7a57e43bd6c30c7e36b7c2b7c5531c7a0834de164da186808da03d24474592bf"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "02_core_fixes",
+  "default_order_weight": 20,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "c#brandock",
+  "name": "Brandock the Mage",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bg1"
+  ],
+  "summary": "Joinable mage NPC for BG1/EET.",
+  "version": "v1.9",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/npcs/brandock/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gitjas/Brandock_the_Mage/releases/download/v1.9/brandock-the-mage-v1.9.iemod",
+      "github_repo": "Gitjas/Brandock_the_Mage",
+      "release_tag": "v1.9",
+      "asset_glob": "brandock-the-mage-v1.9.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 23587675,
+      "sha256": "8a223671edc16f53322b26f662543f8022e901029278874cfeefc30c628c828a"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 80,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

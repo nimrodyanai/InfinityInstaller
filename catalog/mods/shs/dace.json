@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "dace",
+  "name": "Dace NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bg2"
+  ],
+  "summary": "Joinable vampire-hunter NPC for BG2.",
+  "version": "v5.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://mods.shsforums.net/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Dace-NPC/releases/download/v5.1/dace-v5.1.iemod",
+      "github_repo": "SpellholdStudios/Dace_NPC",
+      "release_tag": "v5.1",
+      "asset_glob": "dace-v5.1.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 58538836,
+      "sha256": "eed69007002d0939dc56ccbce24e05c362086dc3cfafdccb0f6f741d27599a55"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 66,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

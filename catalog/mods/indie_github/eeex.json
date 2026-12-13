@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "eeex",
+  "name": "EEex",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Bubb"
+  ],
+  "primary_category": "core_prerequisite",
+  "tags": [
+    "engine",
+    "windows"
+  ],
+  "summary": "Engine extension required by several EE UI and tweak mods. Windows-only.",
+  "version": "v1.3.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Bubb13/EEex"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Bubb13/EEex/releases/download/v1.3.1/eeex-v1.3.1.iemod",
+      "github_repo": "Bubb13/EEex",
+      "release_tag": "v1.3.1",
+      "asset_glob": "eeex-v1.3.1.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 7601990,
+      "platform_filter": [
+        "windows"
+      ],
+      "sha256": "301c7de1c9f1b1d3746629e3289b805b8e9f5870fd0c755a3ef94b0e0086058c"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "01_dlc_engine",
+  "default_order_weight": 20,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

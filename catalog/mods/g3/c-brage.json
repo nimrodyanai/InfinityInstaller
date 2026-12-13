@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "c#brage",
+  "name": "Brage's Redemption",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bg1"
+  ],
+  "summary": "Turns Brage into a joinable NPC.",
+  "version": "v10.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/npcs/brage/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gitjas/Brages_Redemption/releases/download/v10.1/brages-redemption-brage-npc-10.1.iemod",
+      "github_repo": "Gitjas/Brages_Redemption",
+      "release_tag": "v10.1",
+      "asset_glob": "brages-redemption-brage-npc-10.1.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 7469103,
+      "sha256": "c202bf95e0f2171be0a6777335fc811fc03f9f323f3b2c53fffaa301532150ba"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 70,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

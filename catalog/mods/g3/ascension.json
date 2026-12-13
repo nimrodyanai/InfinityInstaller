@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "ascension",
+  "name": "Ascension",
+  "publisher_id": "g3",
+  "authors": [
+    "DavidW",
+    "The Gibberlings Three"
+  ],
+  "primary_category": "tactical_ai",
+  "tags": [
+    "tob",
+    "ascension"
+  ],
+  "summary": "Restored and expanded ToB finale. Install before SCS AI.",
+  "version": "2.1.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/other/ascension/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Ascension/releases/download/2.1.0/ascension-2.1.0.iemod",
+      "github_repo": "Gibberlings3/Ascension",
+      "release_tag": "2.1.0",
+      "asset_glob": "ascension-2.1.0.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 5290218,
+      "sha256": "966fa7e59fbbc6d3243d4b4663d49f9a9acc68b2499246dc5cb1a79dc2464fdd"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "12_tactical_ai_finalizers",
+  "default_order_weight": 20,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "itemupgrade",
+  "name": "Item Upgrade",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items",
+    "cespenar"
+  ],
+  "summary": "Lets Cespenar and Cromwell upgrade more items.",
+  "version": "v57",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://pocketplane.net/modlist/index.php"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/Item_Upgrade/releases/download/v57/item-upgrade-v57.iemod",
+      "github_repo": "Pocket-Plane-Group/Item_Upgrade",
+      "release_tag": "v57",
+      "asset_glob": "item-upgrade-v57.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 5880803,
+      "sha256": "01519957029e8af728f72b375e629d6a562ec6a0584f42f2034ebd66376859aa"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 40,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

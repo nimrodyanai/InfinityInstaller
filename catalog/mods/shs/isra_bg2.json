@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "isra_bg2",
+  "name": "Isra NPC for BG2",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bg2"
+  ],
+  "summary": "Isra in Shadows of Amn / Throne of Bhaal.",
+  "version": "v3.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://mods.shsforums.net/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/SpellholdStudios/Isra_NPC_BG2/releases/download/v3.1/isra-npc-for-bgii-v3.1.iemod",
+      "github_repo": "SpellholdStudios/Isra_NPC_BG2",
+      "release_tag": "v3.1",
+      "asset_glob": "isra-npc-for-bgii-v3.1.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 10863899,
+      "sha256": "9baacdbe8e1a45814da6e51dd0e594cc85203ade66edbd96f6fae18c19a770ac"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 55,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

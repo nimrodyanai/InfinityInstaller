@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "dearnise",
+  "name": "de'Arnise Romance",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "romance",
+    "nalia"
+  ],
+  "summary": "Romance for Nalia de'Arnise.",
+  "version": "v7",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://pocketplane.net/modlist/index.php"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/deArnise_Romance/releases/download/v7/deArnise_v7.zip",
+      "github_repo": "Pocket-Plane-Group/deArnise_Romance",
+      "release_tag": "v7",
+      "asset_glob": "deArnise_v7.zip",
+      "archive_type": "zip",
+      "size_bytes": 8998803,
+      "sha256": "7bd0ff99bf9e9c389ce857f708acfc8e65c21b0ebac41fdaeb4b2f65accb80ac"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 70,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

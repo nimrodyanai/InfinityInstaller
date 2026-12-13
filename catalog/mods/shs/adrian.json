@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "adrian",
+  "name": "Adrian NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Rhaella",
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bg2"
+  ],
+  "summary": "Joinable mage NPC for BG2.",
+  "version": "v6.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://mods.shsforums.net/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Adrian-NPC/releases/download/v6.1/adrian-npc-for-bgii-v6.1.iemod",
+      "github_repo": "SpellholdStudios/Adrian_NPC",
+      "release_tag": "v6.1",
+      "asset_glob": "adrian-npc-for-bgii-v6.1.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 8834528,
+      "sha256": "197a533e7bb2f82270672ddd26f5be95dfc06e07cfa22f70c72a3829f64b7d85"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 60,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

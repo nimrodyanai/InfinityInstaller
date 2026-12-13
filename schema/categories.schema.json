@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nimrodyanai/InfinityInstaller/schema/categories.schema.json",
+  "title": "CategoriesFile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "categories"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "categories": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "description"],
+        "properties": {
+          "id": {
+            "enum": [
+              "core_prerequisite",
+              "fixpack_restoration",
+              "quest_expansion",
+              "npc_joinable",
+              "npc_banter_romance",
+              "items_stores",
+              "spells_magic",
+              "kits_classes",
+              "rules_tweaks",
+              "tactical_ai",
+              "graphics_audio_ui",
+              "post_finalizer"
+            ]
+          },
+          "name": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}

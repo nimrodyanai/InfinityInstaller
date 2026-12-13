@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "alternatives",
+  "name": "Alternatives",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "bg2"
+  ],
+  "summary": "Alternate ways to complete chapter 2/3 in BG2.",
+  "version": "v15",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/quests/alternatives/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Alternatives/releases/download/v15/Alternatives_v15.zip",
+      "github_repo": "Gibberlings3/Alternatives",
+      "release_tag": "v15",
+      "asset_glob": "Alternatives_v15.zip",
+      "archive_type": "zip",
+      "size_bytes": 7439553,
+      "sha256": "e85cc75d0a2c48f552f8be899cb102551d7461969979289979dad80ba413617b"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "04_big_quests",
+  "default_order_weight": 70,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

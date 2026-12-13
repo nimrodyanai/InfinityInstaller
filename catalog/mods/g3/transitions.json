@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "transitions",
+  "name": "Transitions",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "eet",
+    "sod"
+  ],
+  "summary": "Campaign transition tweaks for SoD/BG2/EET.",
+  "version": "v2.4",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/other/transitions/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/transitions/releases/download/v2.4/transitions-v2.4.iemod",
+      "github_repo": "Gibberlings3/transitions",
+      "release_tag": "v2.4",
+      "asset_glob": "transitions-v2.4.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 2105347,
+      "sha256": "3ef88dc2df48cc719190deaf3e0392326488a7aec2b944aec55ae5f4092be137"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 95,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

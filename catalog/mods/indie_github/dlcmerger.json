@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "dlcmerger",
+  "name": "DLC Merger",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "core_prerequisite",
+  "tags": [
+    "sod",
+    "steam",
+    "gog"
+  ],
+  "summary": "Merges the SoD DLC into BGEE so later mods see a single game folder.",
+  "version": "v2.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-DlcMerger",
+    "forum": "https://www.gibberlings3.net/forums/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-DlcMerger/releases/download/v2.1/DlcMerger-v2.1.iemod",
+      "github_repo": "Argent77/A7-DlcMerger",
+      "release_tag": "v2.1",
+      "asset_glob": "DlcMerger-v2.1.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 125691,
+      "sha256": "ea7584fd7285330cfaa52cfc217677ef4f8cf8151fdec666ea8af199e479db0e"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "01_dlc_engine",
+  "default_order_weight": 10,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}
