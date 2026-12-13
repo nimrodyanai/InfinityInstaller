@@ -63,11 +63,19 @@ interface InstallLanguageOption {
   label: string;
 }
 
+interface MegaModPreset {
+  id: string;
+  label: string;
+  summary: string;
+  mod_ids: string[];
+}
+
 interface Facets {
   publishers: [string, string][];
   categories: [string, string][];
   smoke_set: ModSummary[];
   languages?: InstallLanguageOption[];
+  presets?: MegaModPreset[];
 }
 
 interface CloneResult {
@@ -226,6 +234,13 @@ function resolveComponentCatalogId(
   return null;
 }
 
+function sameIdSet(a: Iterable<string>, b: Iterable<string>): boolean {
+  const left = [...a].sort();
+  const right = [...b].sort();
+  if (left.length !== right.length) return false;
+  return left.every((id, i) => id === right[i]);
+}
+
 function App() {
   const [tab, setTab] = useState<TabId>("paths");
   const [info, setInfo] = useState<AppInfo | null>(null);
@@ -248,6 +263,10 @@ function App() {
   const [viewFilter, setViewFilter] = useState<
     "all" | "installed" | "selected" | "unselected"
   >("all");
+  /** Active mega-mod preset id, or `none` when customized / cleared. */
+  const [activePresetId, setActivePresetId] = useState("none");
+  /** Skip one divergence check after applying a preset programmatically. */
+  const presetApplyRef = useRef(false);
   /** Rule ids already rendered inline in the mod list (bottom panel skips these). */
   const [inlineConflictRuleIds, setInlineConflictRuleIds] = useState<
     Set<string>
@@ -749,6 +768,51 @@ function App() {
     }
   }
 
+  // If the user changes checkboxes away from the active preset, clear the dropdown.
+  useEffect(() => {
+    if (presetApplyRef.current) {
+      presetApplyRef.current = false;
+      return;
+    }
+    if (activePresetId === "none") return;
+    const preset = facets?.presets?.find((p) => p.id === activePresetId);
+    if (!preset) {
+      setActivePresetId("none");
+      return;
+    }
+    if (!sameIdSet(selected, preset.mod_ids)) {
+      setActivePresetId("none");
+    }
+  }, [selected, activePresetId, facets?.presets]);
+
+  async function applyMegaPreset(presetId: string) {
+    if (!config) return;
+    if (presetId === "none") {
+      setActivePresetId("none");
+      return;
+    }
+    const preset = facets?.presets?.find((p) => p.id === presetId);
+    if (!preset) {
+      setActivePresetId("none");
+      setStatus("That mega-mod preset is unavailable.");
+      return;
+    }
+    presetApplyRef.current = true;
+    setActivePresetId(presetId);
+    setBusy(true);
+    try {
+      await applySelection([...preset.mod_ids]);
+      setStatus(
+        `Applied ${preset.label} (${preset.mod_ids.length} catalog mods). Customize checkboxes as needed.`,
+      );
+    } catch (e) {
+      setActivePresetId("none");
+      setStatus(String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function toggleMod(id: string) {
     if (!config) return;
     const set = new Set(config.selected_mod_ids);
@@ -1128,10 +1192,33 @@ function App() {
         <section className="panel">
           <h2>Mod catalog</h2>
           <p className="hint">
-            Choose mods for your copy. Already-installed mods start checked —
-            uncheck to uninstall, check new ones to install. Missing a mod? Use
-            Submit for review (right).
+            Choose mods for your copy. Missing a mod? Use Submit for review
+            (right).
           </p>
+          <label className="field">
+            <span>
+              Default mega-mods
+              <InfoTip text="Curated community-style EET lists from the reviewed catalog. Picking one checks those mods; change any checkbox and this resets to None." />
+            </span>
+            <select
+              value={activePresetId}
+              disabled={busy}
+              onChange={(e) => void applyMegaPreset(e.target.value)}
+            >
+              <option value="none">None</option>
+              {(facets?.presets ?? []).map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.label} ({p.mod_ids.length})
+                </option>
+              ))}
+            </select>
+          </label>
+          {activePresetId !== "none" && (
+            <p className="hint">
+              {(facets?.presets ?? []).find((p) => p.id === activePresetId)
+                ?.summary ?? ""}
+            </p>
+          )}
           <div className="filters">
             <input
               placeholder="Search name / id"

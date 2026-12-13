@@ -16,6 +16,7 @@ pub mod error;
 pub mod game;
 pub mod logging;
 pub mod paths;
+pub mod presets;
 pub mod profile;
 pub mod resolve;
 pub mod review;
@@ -28,6 +29,7 @@ pub use config::AppConfig;
 pub use error::{BgmmError, Result};
 pub use game::{GameId, GameValidation, SourcePaths};
 pub use paths::PortablePaths;
+pub use presets::{builtin_presets, MegaModPreset};
 pub use profile::{ChangePlan, ChangeSelection, DestinationScan};
 pub use resolve::{
     analyze_selection, resolve_conflict_step, ConflictDecision, SelectionAnalysis,
