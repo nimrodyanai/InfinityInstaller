@@ -13,7 +13,7 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 | Warnings | 0 |
 | Sources missing SHA-256 | 0 |
 | Bundle | `catalog/dist/catalog.v1.json` |
-| Bundle SHA-256 | `10848bf59bf85387cad5d8f747226cdc1a301cd3ce37df4f7c4fa7fdb56e03c1` |
+| Bundle SHA-256 | `92ef3c4473570563d84ce2fd6dc376d244f3d23629cffbd42be1c63a86dd1a2d` |
 
 ## Publisher coverage
 
@@ -34,7 +34,6 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
   1. `leui`
   1. `leui_bg1ee`
   1. `leui_sod`
-  1. `hiddengameplayoptions`
   1. `hq_soundclips_bg2ee`
   1. `lighting_pack_ee`
   1. `recolored_buttons`
@@ -48,9 +47,10 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
   1. `tangledoak`
   1. `c#sb_towers`
   1. `fishingfortrouble`
-  1. `totlm_bg2ee`
   1. `cowledmenace`
   1. `towerofdeception`
+  1. `drizzt_saga`
+  1. `alternatives`
 
 
 ## Findings

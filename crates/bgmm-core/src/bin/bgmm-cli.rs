@@ -314,6 +314,7 @@ fn run() -> bgmm_core::Result<()> {
                 &ChangeSelection {
                     uninstall,
                     add_mod_ids,
+                    conflict_decisions: Vec::new(),
                 },
             )?;
             println!("{}", serde_json::to_string_pretty(&plan)?);

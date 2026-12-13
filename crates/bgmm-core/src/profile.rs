@@ -32,6 +32,9 @@ pub struct DestinationScan {
 pub struct ChangeSelection {
     pub uninstall: Vec<InstalledComponent>,
     pub add_mod_ids: Vec<String>,
+    /// One-sided keep/skip decisions accumulated from conflict UX.
+    #[serde(default)]
+    pub conflict_decisions: Vec<crate::resolve::ConflictDecision>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -49,6 +52,10 @@ pub struct ChangePlan {
     pub game: String,
     pub steps: Vec<ChangePlanStep>,
     pub notes: Vec<String>,
+    /// Full selection analysis after applying decisions (order + conflicts).
+    pub analysis: Option<crate::resolve::SelectionAnalysis>,
+    /// True when hard conflicts or unmet requires block install steps.
+    pub blocked: bool,
 }
 
 /// Scan configured clone destinations. Missing/empty folders yield an empty installed list.
@@ -139,8 +146,19 @@ pub fn plan_destination_changes(
         "Change plans operate only on the copy destination; originals stay read-only.".into(),
     );
     notes.push(
-        "Uninstalls run before additions. Full DAG conflict solver wiring is incremental in M1.".into(),
+        "Uninstalls run before additions. Install order is automatic (phases + DAG).".into(),
     );
+    notes.push(
+        "Hard conflicts: keep one mod (skip the other) — one action per conflict; plan re-evaluates after each.".into(),
+    );
+
+    let analysis = crate::resolve::analyze_selection(
+        &selection.add_mod_ids,
+        &selection.conflict_decisions,
+        Some(game),
+    )?;
+    notes.extend(analysis.notes.clone());
+    let blocked = analysis.hard_blocking || analysis.cycle.is_some();
 
     let weidu_bin =
         crate::weidu::find_weidu(paths).unwrap_or_else(|_| paths.weidu_dir().join("weidu"));
@@ -200,7 +218,21 @@ pub fn plan_destination_changes(
         });
     }
 
-    for mod_id in &selection.add_mod_ids {
+    let add_order: Vec<String> = if blocked {
+        Vec::new()
+    } else if !analysis.install_order.is_empty() {
+        analysis.install_order.clone()
+    } else {
+        analysis.selected_mod_ids.clone()
+    };
+
+    if blocked {
+        notes.push(
+            "Install steps omitted until hard conflicts / unmet requires are resolved.".into(),
+        );
+    }
+
+    for mod_id in &add_order {
         CatalogBundle::ensure_reviewed(mod_id)?;
         let batch = crate::weidu::smoke_batch_for_pub(mod_id);
         let command =
@@ -225,6 +257,8 @@ pub fn plan_destination_changes(
         game: game.into(),
         steps,
         notes,
+        analysis: Some(analysis),
+        blocked,
     })
 }
 
@@ -273,12 +307,15 @@ mod tests {
             &ChangeSelection {
                 uninstall: vec![bg2.weidu_log.components[1].clone()],
                 add_mod_ids: vec!["eet".into()],
+                conflict_decisions: Vec::new(),
             },
         )
         .unwrap();
         assert_eq!(plan.steps.len(), 2);
         assert_eq!(plan.steps[0].kind, "uninstall");
         assert!(plan.steps[0].command.contains("--force-uninstall-list"));
+        assert!(!plan.blocked);
+        assert!(plan.analysis.is_some());
         let _ = fs::remove_dir_all(base);
     }
 

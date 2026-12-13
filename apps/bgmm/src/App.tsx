@@ -99,6 +99,55 @@ interface DestinationScan {
   bg2ee?: CloneScan | null;
 }
 
+interface ConflictAction {
+  skip_mod_id: string;
+  keep_mod_id: string;
+  label: string;
+}
+
+interface ConflictHit {
+  rule_id: string;
+  severity: "hard" | "soft";
+  left_mod: string;
+  right_mod: string;
+  reason: string;
+  preferred?: string | null;
+  actions: ConflictAction[];
+}
+
+interface RequireHit {
+  rule_id: string;
+  subject_mod: string;
+  missing_any_of: string[];
+  reason: string;
+  skip_subject_action: ConflictAction;
+}
+
+interface CascadedSkip {
+  mod_id: string;
+  because_required: string;
+  rule_id: string;
+  reason: string;
+}
+
+interface SelectionAnalysis {
+  selected_mod_ids: string[];
+  install_order: string[];
+  hard_conflicts: ConflictHit[];
+  soft_conflicts: ConflictHit[];
+  missing_requires: RequireHit[];
+  cascaded_skips: CascadedSkip[];
+  hard_blocking: boolean;
+  can_start_install: boolean;
+  cycle?: string[] | null;
+  notes: string[];
+}
+
+interface ConflictDecision {
+  rule_id?: string | null;
+  skip_mod_id: string;
+}
+
 interface ChangePlan {
   game_dir: string;
   game: string;
@@ -110,6 +159,8 @@ interface ChangePlan {
     notes: string[];
   }[];
   notes: string[];
+  analysis?: SelectionAnalysis | null;
+  blocked: boolean;
 }
 
 interface ReviewSubmission {
@@ -143,6 +194,10 @@ function App() {
   const [destScan, setDestScan] = useState<DestinationScan | null>(null);
   const [uninstallKeys, setUninstallKeys] = useState<Set<string>>(new Set());
   const [changePlan, setChangePlan] = useState<ChangePlan | null>(null);
+  const [conflictDecisions, setConflictDecisions] = useState<ConflictDecision[]>(
+    [],
+  );
+  const [analysis, setAnalysis] = useState<SelectionAnalysis | null>(null);
   const [logs, setLogs] = useState("");
   const [queue, setQueue] = useState<ReviewSubmission[]>([]);
   const [reviewForm, setReviewForm] = useState({
@@ -166,6 +221,50 @@ function App() {
   useEffect(() => {
     void bootstrap();
   }, []);
+
+  useEffect(() => {
+    if (!config) return;
+    void refreshAnalysis(config.selected_mod_ids, conflictDecisions, activeGame);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [config?.selected_mod_ids, conflictDecisions, activeGame]);
+
+  async function refreshAnalysis(
+    selectedIds: string[],
+    decisions: ConflictDecision[],
+    game: string,
+  ) {
+    if (selectedIds.length === 0) {
+      setAnalysis(null);
+      return;
+    }
+    try {
+      const next = await invoke<SelectionAnalysis>("analyze_mod_selection", {
+        selectedModIds: selectedIds,
+        decisions,
+        game,
+      });
+      setAnalysis(next);
+      // If requires cascade removed mods, mirror that into the selection checkboxes.
+      if (
+        config &&
+        next.cascaded_skips.length > 0 &&
+        (next.selected_mod_ids.length !== selectedIds.length ||
+          next.selected_mod_ids.some((id) => !selectedIds.includes(id)))
+      ) {
+        const same =
+          next.selected_mod_ids.length === selectedIds.length &&
+          next.selected_mod_ids.every((id) => selectedIds.includes(id));
+        if (!same) {
+          await persistConfig({
+            ...config,
+            selected_mod_ids: next.selected_mod_ids,
+          });
+        }
+      }
+    } catch (e) {
+      setStatus(String(e));
+    }
+  }
 
   async function bootstrap() {
     try {
@@ -348,7 +447,47 @@ function App() {
     const set = new Set(config.selected_mod_ids);
     if (set.has(id)) set.delete(id);
     else set.add(id);
+    // Selection change re-evaluates the whole plan (conflicts + requires).
+    setConflictDecisions([]);
+    setChangePlan(null);
     void persistConfig({ ...config, selected_mod_ids: Array.from(set) });
+  }
+
+  async function applySkip(skipModId: string, ruleId?: string | null) {
+    if (!config) return;
+    setBusy(true);
+    try {
+      // One-sided resolve: skip this mod (keep the other). Then re-evaluate everything.
+      const [, next] = await invoke<[ConflictDecision[], SelectionAnalysis]>(
+        "apply_conflict_skip",
+        {
+          selectedModIds: config.selected_mod_ids,
+          priorDecisions: conflictDecisions,
+          ruleId: ruleId ?? null,
+          skipModId,
+          game: activeGame,
+        },
+      );
+      setAnalysis(next);
+      setConflictDecisions([]);
+      setChangePlan(null);
+      await persistConfig({
+        ...config,
+        selected_mod_ids: next.selected_mod_ids,
+      });
+      const cascade = next.cascaded_skips.length
+        ? ` Cascaded ${next.cascaded_skips.length} dependent skip(s).`
+        : "";
+      setStatus(
+        next.hard_blocking
+          ? `Kept opposing mod · skipped ${skipModId}.${cascade} ${next.hard_conflicts.length} hard conflict(s) remain.`
+          : `Kept opposing mod · skipped ${skipModId}.${cascade} Install order ready.`,
+      );
+    } catch (e) {
+      setStatus(String(e));
+    } finally {
+      setBusy(false);
+    }
   }
 
   function componentKey(c: InstalledComponent) {
@@ -374,10 +513,14 @@ function App() {
         game: activeGame,
         uninstall,
         addModIds: config.selected_mod_ids,
+        conflictDecisions,
       });
       setChangePlan(plan);
+      if (plan.analysis) setAnalysis(plan.analysis);
       setStatus(
-        `Change plan ready: ${plan.steps.length} step(s) on ${activeGame} destination. No wipe.`,
+        plan.blocked
+          ? `Plan blocked: resolve hard conflicts / requires first (${plan.steps.length} uninstall step(s) still listed).`
+          : `Change plan ready: ${plan.steps.length} step(s) on ${activeGame} destination. No wipe.`,
       );
     } catch (e) {
       setStatus(String(e));
@@ -726,6 +869,12 @@ function App() {
               </label>
             ))}
           </div>
+
+          <ConflictPanel
+            analysis={analysis}
+            busy={busy}
+            onSkip={(skipId, ruleId) => void applySkip(skipId, ruleId)}
+          />
         </section>
       )}
 
@@ -815,22 +964,30 @@ function App() {
 
       {tab === "install" && config && (
         <section className="panel">
-          <h2>WeiDU smoke path</h2>
+          <h2>Install order &amp; WeiDU</h2>
           <p className="hint">
-            Runs only against copy destinations. Smoke set defaults: dlcmerger,
-            eefixpack, eet (latest reviewed pin).
+            Order is automatic (phases + DAG). Hard conflicts block until you
+            keep one mod (skip the other). Soft conflicts warn only. Requires
+            stay enforced — skipping a dependency cascades dependents.
           </p>
           <div className="muted small">
             Active destination: {activeGame} ·{" "}
             {activeScan?.path || "(not set)"}
             <br />
-            Selected adds: {config.selected_mod_ids.join(", ") || "(none)"}
+            Selected: {config.selected_mod_ids.join(", ") || "(none)"}
           </div>
+
+          <ConflictPanel
+            analysis={analysis}
+            busy={busy}
+            onSkip={(skipId, ruleId) => void applySkip(skipId, ruleId)}
+          />
+
           <div className="row">
             <button
               type="button"
               className="secondary"
-              disabled={busy}
+              disabled={busy || Boolean(analysis?.hard_blocking)}
               onClick={() => void runWeiduSmoke(true)}
             >
               Dry-run WeiDU plan
@@ -838,7 +995,7 @@ function App() {
             <button
               type="button"
               className="primary"
-              disabled={busy}
+              disabled={busy || Boolean(analysis?.hard_blocking)}
               onClick={() => void runWeiduSmoke(false)}
             >
               Attempt WeiDU smoke
@@ -866,6 +1023,155 @@ function App() {
           </div>
           <pre className="code log">{logs || "(empty)"}</pre>
         </section>
+      )}
+    </div>
+  );
+}
+
+function ConflictPanel({
+  analysis,
+  busy,
+  onSkip,
+}: {
+  analysis: SelectionAnalysis | null;
+  busy: boolean;
+  onSkip: (skipModId: string, ruleId?: string | null) => void;
+}) {
+  if (!analysis) return null;
+  const openHard = analysis.hard_conflicts;
+  // BWP-style: present one hard conflict at a time (first unresolved).
+  const current = openHard[0] ?? null;
+
+  return (
+    <div className="conflict-panel">
+      <h3>Compatibility</h3>
+      {analysis.notes.map((n) => (
+        <div key={n} className="hint">
+          {n}
+        </div>
+      ))}
+
+      {analysis.cascaded_skips.length > 0 && (
+        <div className="conflict-block cascade">
+          <strong>Cascaded skips</strong>
+          <ul>
+            {analysis.cascaded_skips.map((c) => (
+              <li key={`${c.rule_id}-${c.mod_id}`}>
+                Skipped <code>{c.mod_id}</code> (needed {c.because_required}):{" "}
+                {c.reason}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {analysis.missing_requires.map((r) => (
+        <div key={r.rule_id} className="conflict-block hard">
+          <div className="conflict-title">
+            Requires · <code>{r.subject_mod}</code> needs{" "}
+            {r.missing_any_of.map((m) => (
+              <code key={m}>{m}</code>
+            ))}
+          </div>
+          <p className="small">{r.reason}</p>
+          <div className="row">
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => onSkip(r.subject_mod, r.rule_id)}
+            >
+              {r.skip_subject_action.label}
+            </button>
+          </div>
+        </div>
+      ))}
+
+      {current && (
+        <div className="conflict-block hard">
+          <div className="conflict-title">
+            Hard conflict {openHard.length > 1 ? `(1 of ${openHard.length})` : ""}{" "}
+            · <code>{current.left_mod}</code> vs{" "}
+            <code>{current.right_mod}</code>
+          </div>
+          <p className="small">{current.reason}</p>
+          {current.preferred && (
+            <p className="hint">
+              Catalog preference: keep {current.preferred === "left"
+                ? current.left_mod
+                : current.right_mod}
+            </p>
+          )}
+          <p className="hint">
+            Choose one side to keep — that skips the other and re-checks the
+            whole plan.
+          </p>
+          <div className="row">
+            {current.actions.map((a) => (
+              <button
+                key={a.label}
+                type="button"
+                className={
+                  current.preferred &&
+                  ((current.preferred === "left" &&
+                    a.keep_mod_id === current.left_mod) ||
+                    (current.preferred === "right" &&
+                      a.keep_mod_id === current.right_mod))
+                    ? "primary"
+                    : "secondary"
+                }
+                disabled={busy}
+                onClick={() => onSkip(a.skip_mod_id, current.rule_id)}
+              >
+                {a.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {analysis.soft_conflicts.map((c) => (
+        <div key={c.rule_id} className="conflict-block soft">
+          <div className="conflict-title">
+            Soft warning · <code>{c.left_mod}</code> vs{" "}
+            <code>{c.right_mod}</code>
+          </div>
+          <p className="small">{c.reason}</p>
+          <div className="row">
+            {c.actions.map((a) => (
+              <button
+                key={a.label}
+                type="button"
+                className="secondary"
+                disabled={busy}
+                onClick={() => onSkip(a.skip_mod_id, c.rule_id)}
+              >
+                {a.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      {analysis.install_order.length > 0 && (
+        <div className="order-preview">
+          <strong>Automatic install order</strong>
+          <ol>
+            {analysis.install_order.map((id) => (
+              <li key={id}>
+                <code>{id}</code>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+
+      {analysis.can_start_install && (
+        <div className="check ok">Ready — no hard conflicts blocking install.</div>
+      )}
+      {analysis.hard_blocking && (
+        <div className="check bad">
+          Blocked until hard conflicts / unmet requires are resolved.
+        </div>
       )}
     </div>
   );
