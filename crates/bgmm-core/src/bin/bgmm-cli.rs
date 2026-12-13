@@ -14,7 +14,7 @@ use bgmm_core::weidulog::InstalledComponent;
 use clap::{Parser, Subcommand};
 
 #[derive(Parser, Debug)]
-#[command(name = "bgmm-cli", about = "BG Mod Manager headless smoke / helper CLI")]
+#[command(name = "bgmm-cli", about = "Infinity Installer headless smoke / helper CLI")]
 struct Cli {
     /// Override portable root (directory that will contain bgmm-data/). Defaults to exe dir.
     #[arg(long, global = true)]
@@ -260,7 +260,11 @@ fn run() -> bgmm_core::Result<()> {
                 .map(|s| s.trim().to_string())
                 .filter(|s| !s.is_empty())
                 .collect();
-            let plan = plan_smoke_install(&paths, &sources, &clone_game_dir, &mod_ids)?;
+            let preferred = AppConfig::load(&paths)
+                .map(|c| c.preferred_install_language)
+                .unwrap_or_else(|_| "en".into());
+            let plan =
+                plan_smoke_install(&paths, &sources, &clone_game_dir, &mod_ids, &preferred)?;
             let result = run_plan(&paths, &plan, &logger, dry_run)?;
             println!("{}", serde_json::to_string_pretty(&result)?);
         }
@@ -306,6 +310,9 @@ fn run() -> bgmm_core::Result<()> {
                 .map(|s| s.trim().to_string())
                 .filter(|s| !s.is_empty())
                 .collect();
+            let preferred = AppConfig::load(&paths)
+                .map(|c| c.preferred_install_language)
+                .unwrap_or_else(|_| "en".into());
             let plan = plan_destination_changes(
                 &paths,
                 &sources,
@@ -316,6 +323,7 @@ fn run() -> bgmm_core::Result<()> {
                     add_mod_ids,
                     conflict_decisions: Vec::new(),
                 },
+                &preferred,
             )?;
             println!("{}", serde_json::to_string_pretty(&plan)?);
         }

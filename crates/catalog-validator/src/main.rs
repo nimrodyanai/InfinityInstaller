@@ -614,7 +614,15 @@ fn compile_bundle(
             "rehost_archives": false,
             "ee_mod_setup_is_source": false
         },
-        "publishers": publishers.publishers.iter().map(|p| serde_json::json!({"id": p.id})).collect::<Vec<_>>(),
+        // Nested shape matches publishers.json / publisher_list() in bgmm-core.
+        "publishers": {
+            "schema_version": publishers.schema_version,
+            "publishers": publishers
+                .publishers
+                .iter()
+                .map(|p| serde_json::json!({"id": p.id, "name": p.name}))
+                .collect::<Vec<_>>()
+        },
         "phases": phases.phases.iter().map(|p| serde_json::json!({"id": p.id, "index": p.index})).collect::<Vec<_>>(),
         "categories": categories,
         "tools": tools,

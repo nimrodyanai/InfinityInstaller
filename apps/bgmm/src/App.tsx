@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
 
@@ -25,6 +25,7 @@ interface AppConfig {
   target_game: string;
   selected_mod_ids: string[];
   active_clone_game?: string | null;
+  preferred_install_language?: string;
 }
 
 interface GameValidation {
@@ -56,10 +57,17 @@ interface ModSummary {
   review_status?: string;
 }
 
+interface InstallLanguageOption {
+  code: string;
+  weidu_index: number;
+  label: string;
+}
+
 interface Facets {
   publishers: [string, string][];
   categories: [string, string][];
   smoke_set: ModSummary[];
+  languages?: InstallLanguageOption[];
 }
 
 interface CloneResult {
@@ -175,6 +183,14 @@ interface ReviewSubmission {
   submitted_at: string;
 }
 
+function uniqueInstalledModIds(scan?: CloneScan | null): Set<string> {
+  const ids = new Set<string>();
+  for (const c of scan?.weidu_log.components ?? []) {
+    ids.add(c.mod_id);
+  }
+  return ids;
+}
+
 function App() {
   const [tab, setTab] = useState<TabId>("paths");
   const [info, setInfo] = useState<AppInfo | null>(null);
@@ -184,15 +200,30 @@ function App() {
   const [detected, setDetected] = useState<DetectedInstall[]>([]);
   const [facets, setFacets] = useState<Facets | null>(null);
   const [mods, setMods] = useState<ModSummary[]>([]);
+  /** All catalog ids (unfiltered) — used to seed only reviewed installed mods. */
+  const [catalogIds, setCatalogIds] = useState<Set<string>>(new Set());
+  const [modNames, setModNames] = useState<Map<string, string>>(new Map());
+  /** Briefly highlight / scroll to a mod row after resolving requires/conflicts. */
+  const [focusModId, setFocusModId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [publisher, setPublisher] = useState("");
   const [category, setCategory] = useState("");
   const [gameFilter, setGameFilter] = useState("");
+  /** Catalog list view: exclusive quick filters (checkbox UI, radio behavior). */
+  const [viewFilter, setViewFilter] = useState<
+    "all" | "installed" | "selected" | "unselected"
+  >("all");
+  /** Rule ids already rendered inline in the mod list (bottom panel skips these). */
+  const [inlineConflictRuleIds, setInlineConflictRuleIds] = useState<
+    Set<string>
+  >(new Set());
+  const [inlineRequireRuleIds, setInlineRequireRuleIds] = useState<Set<string>>(
+    new Set(),
+  );
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [cloneResult, setCloneResult] = useState<CloneResult | null>(null);
   const [destScan, setDestScan] = useState<DestinationScan | null>(null);
-  const [uninstallKeys, setUninstallKeys] = useState<Set<string>>(new Set());
   const [changePlan, setChangePlan] = useState<ChangePlan | null>(null);
   const [conflictDecisions, setConflictDecisions] = useState<ConflictDecision[]>(
     [],
@@ -208,6 +239,8 @@ function App() {
     game: "BG2EE",
     notes: "",
   });
+  /** Destination path last used to seed installed mods into the selection. */
+  const seededScanPath = useRef<string | null>(null);
 
   const selected = useMemo(
     () => new Set(config?.selected_mod_ids ?? []),
@@ -217,25 +250,157 @@ function App() {
   const activeGame = config?.active_clone_game ?? "BG2EE";
   const activeScan =
     activeGame === "BGEE" ? destScan?.bgee : destScan?.bg2ee;
+  const installedModIds = useMemo(
+    () => uniqueInstalledModIds(activeScan),
+    [activeScan],
+  );
+  const installedModCount = installedModIds.size;
+
+  const visibleMods = useMemo(() => {
+    if (viewFilter === "installed") {
+      return mods.filter((m) => installedModIds.has(m.id));
+    }
+    if (viewFilter === "selected") {
+      return mods.filter((m) => selected.has(m.id));
+    }
+    if (viewFilter === "unselected") {
+      return mods.filter((m) => !selected.has(m.id));
+    }
+    return mods;
+  }, [mods, viewFilter, installedModIds, selected]);
+
+  /** Hard conflicts keyed by mod id for inline list messaging. */
+  const hardConflictsByMod = useMemo(() => {
+    const map = new Map<string, ConflictHit[]>();
+    for (const c of analysis?.hard_conflicts ?? []) {
+      for (const id of [c.left_mod, c.right_mod]) {
+        const arr = map.get(id) ?? [];
+        arr.push(c);
+        map.set(id, arr);
+      }
+    }
+    return map;
+  }, [analysis]);
+
+  /** Unmet requires keyed by subject mod id (inline, same pattern as conflicts). */
+  const requiresByMod = useMemo(() => {
+    const map = new Map<string, RequireHit[]>();
+    for (const r of analysis?.missing_requires ?? []) {
+      const arr = map.get(r.subject_mod) ?? [];
+      arr.push(r);
+      map.set(r.subject_mod, arr);
+    }
+    return map;
+  }, [analysis]);
+
+  function toggleViewFilter(
+    next: "installed" | "selected" | "unselected",
+  ) {
+    setViewFilter((prev) => (prev === next ? "all" : next));
+  }
 
   useEffect(() => {
     void bootstrap();
   }, []);
 
+  // Live catalog filters (search + dropdowns) — no Filter button.
+  useEffect(() => {
+    void refreshCatalog(query, publisher, category, gameFilter).catch((e) =>
+      setStatus(String(e)),
+    );
+  }, [query, publisher, category, gameFilter]);
+
+  // Keep Compatibility in sync whenever selection changes (same tab).
   useEffect(() => {
     if (!config) return;
-    void refreshAnalysis(config.selected_mod_ids, conflictDecisions, activeGame);
+    const ids = config.selected_mod_ids;
+    void refreshAnalysis(ids, conflictDecisions, activeGame);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [config?.selected_mod_ids, conflictDecisions, activeGame]);
+  }, [
+    config?.selected_mod_ids?.join("\0"),
+    conflictDecisions,
+    activeGame,
+  ]);
+
+  // Track which hard conflicts / requires are visible inline (listed rows).
+  useEffect(() => {
+    const conflictIds = new Set<string>();
+    const requireIds = new Set<string>();
+    for (const m of visibleMods) {
+      if (!selected.has(m.id)) continue;
+      for (const c of hardConflictsByMod.get(m.id) ?? []) {
+        conflictIds.add(c.rule_id);
+      }
+      for (const r of requiresByMod.get(m.id) ?? []) {
+        requireIds.add(r.rule_id);
+      }
+    }
+    setInlineConflictRuleIds(conflictIds);
+    setInlineRequireRuleIds(requireIds);
+  }, [visibleMods, selected, hardConflictsByMod, requiresByMod]);
+
+  // When a destination is first loaded (or path changes), mark already-installed
+  // *catalog-reviewed* mods as checked so Catalog drives install/uninstall.
+  useEffect(() => {
+    if (!config || !activeScan?.path) return;
+    if (catalogIds.size === 0) return;
+    if (seededScanPath.current === activeScan.path) return;
+    seededScanPath.current = activeScan.path;
+    const installed = Array.from(uniqueInstalledModIds(activeScan)).filter(
+      (id) => catalogIds.has(id),
+    );
+    if (installed.length === 0) return;
+    const set = new Set(config.selected_mod_ids);
+    let changed = false;
+    for (const id of installed) {
+      if (!set.has(id)) {
+        set.add(id);
+        changed = true;
+      }
+    }
+    // Drop non-catalog ids from the plan selection (uninstall still uses WeiDU scan).
+    for (const id of Array.from(set)) {
+      if (!catalogIds.has(id)) {
+        set.delete(id);
+        changed = true;
+      }
+    }
+    if (!changed) return;
+    void persistConfig(
+      { ...config, selected_mod_ids: Array.from(set) },
+      { reseeding: true },
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeScan?.path, config?.active_clone_game, catalogIds]);
+
+  function modLabel(id: string) {
+    return modNames.get(id) ?? id;
+  }
+
+  function scrollToMod(id: string) {
+    setFocusModId(id);
+    requestAnimationFrame(() => {
+      const safe =
+        typeof CSS !== "undefined" && "escape" in CSS
+          ? CSS.escape(id)
+          : id.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+      const el = document.querySelector(`[data-mod-id="${safe}"]`);
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    window.setTimeout(
+      () => setFocusModId((cur) => (cur === id ? null : cur)),
+      2400,
+    );
+  }
 
   async function refreshAnalysis(
     selectedIds: string[],
     decisions: ConflictDecision[],
     game: string,
-  ) {
+  ): Promise<SelectionAnalysis | null> {
     if (selectedIds.length === 0) {
       setAnalysis(null);
-      return;
+      return null;
     }
     try {
       const next = await invoke<SelectionAnalysis>("analyze_mod_selection", {
@@ -244,43 +409,125 @@ function App() {
         game,
       });
       setAnalysis(next);
-      // If requires cascade removed mods, mirror that into the selection checkboxes.
-      if (
-        config &&
-        next.cascaded_skips.length > 0 &&
-        (next.selected_mod_ids.length !== selectedIds.length ||
-          next.selected_mod_ids.some((id) => !selectedIds.includes(id)))
-      ) {
-        const same =
-          next.selected_mod_ids.length === selectedIds.length &&
-          next.selected_mod_ids.every((id) => selectedIds.includes(id));
-        if (!same) {
-          await persistConfig({
-            ...config,
-            selected_mod_ids: next.selected_mod_ids,
-          });
-        }
-      }
+      return next;
     } catch (e) {
       setStatus(String(e));
+      return null;
     }
+  }
+
+  async function applySelection(
+    nextIds: string[],
+    opts?: { openedBy?: string; afterDepOf?: string },
+  ): Promise<SelectionAnalysis | null> {
+    if (!config) return null;
+    const nextConfig = { ...config, selected_mod_ids: nextIds };
+    setConfig(nextConfig);
+    setConflictDecisions([]);
+    setChangePlan(null);
+    const next = await refreshAnalysis(nextIds, [], activeGame);
+    await persistConfig(nextConfig, { reseeding: true });
+
+    const openedBy = opts?.openedBy;
+    if (openedBy && next) {
+      const unmet = next.missing_requires.some((r) => r.subject_mod === openedBy);
+      if (unmet) {
+        scrollToMod(openedBy);
+        setStatus(
+          `${modLabel(openedBy)} needs another mod — pick one in the box on its row.`,
+        );
+      } else {
+        const conflicts = next.hard_conflicts.filter(
+          (c) => c.left_mod === openedBy || c.right_mod === openedBy,
+        );
+        if (conflicts.length > 0) {
+          scrollToMod(openedBy);
+          const other =
+            conflicts[0].left_mod === openedBy
+              ? conflicts[0].right_mod
+              : conflicts[0].left_mod;
+          setStatus(
+            `Conflict: ${modLabel(openedBy)} vs ${modLabel(other)} — resolve in the list.`,
+          );
+        }
+      }
+    }
+
+    const afterDepOf = opts?.afterDepOf;
+    if (afterDepOf && next) {
+      const stillUnmet = next.missing_requires.some(
+        (r) => r.subject_mod === afterDepOf,
+      );
+      if (!stillUnmet) {
+        const conflict = next.hard_conflicts.find(
+          (c) =>
+            c.left_mod === afterDepOf ||
+            c.right_mod === afterDepOf ||
+            (opts.openedBy
+              ? c.left_mod === opts.openedBy || c.right_mod === opts.openedBy
+              : false),
+        );
+        if (conflict) {
+          const target =
+            conflict.left_mod === afterDepOf || conflict.right_mod === afterDepOf
+              ? afterDepOf
+              : conflict.left_mod;
+          scrollToMod(target);
+          setStatus(
+            `Requirements cleared — resolve conflict on ${modLabel(target)}.`,
+          );
+        }
+      } else {
+        scrollToMod(afterDepOf);
+      }
+    }
+    return next;
   }
 
   async function bootstrap() {
     try {
-      const [appInfo, cfg, fac, scan] = await Promise.all([
+      const [appInfo, cfg, fac, scan, allMods] = await Promise.all([
         invoke<AppInfo>("get_app_info"),
         invoke<AppConfig>("get_config"),
         invoke<Facets>("catalog_facets"),
         invoke<DestinationScan>("scan_clone_destinations"),
+        invoke<ModSummary[]>("list_catalog", {
+          query: null,
+          publisherId: null,
+          categoryId: null,
+          game: null,
+        }),
       ]);
       setInfo(appInfo);
-      setConfig(cfg);
+      setCatalogIds(new Set(allMods.map((m) => m.id)));
+      setModNames(new Map(allMods.map((m) => [m.id, m.name])));
+      // Strip non-catalog ids from a prior session so analysis never hard-fails.
+      const cleanedIds = cfg.selected_mod_ids.filter((id) =>
+        allMods.some((m) => m.id === id),
+      );
+      const preferred = cfg.preferred_install_language?.trim() || "en";
+      const needsPersist =
+        cleanedIds.length !== cfg.selected_mod_ids.length ||
+        preferred !== (cfg.preferred_install_language ?? "");
+      const cleaned: AppConfig = {
+        ...cfg,
+        selected_mod_ids: cleanedIds,
+        preferred_install_language: preferred,
+      };
+      setConfig(cleaned);
+      if (needsPersist) {
+        await invoke<DestinationScan>("save_config", { config: cleaned });
+      }
       setFacets(fac);
       setDestScan(scan);
-      await refreshCatalog("", "", "", "");
+      setMods(allMods);
       await refreshLogs();
       await refreshQueue();
+      await refreshAnalysis(
+        cleaned.selected_mod_ids,
+        [],
+        cleaned.active_clone_game ?? "BG2EE",
+      );
     } catch (e) {
       setStatus(String(e));
     }
@@ -311,11 +558,24 @@ function App() {
     setQueue(rows);
   }
 
-  async function persistConfig(next: AppConfig) {
+  async function persistConfig(
+    next: AppConfig,
+    opts?: { reseeding?: boolean },
+  ) {
+    const prevPath =
+      (config?.active_clone_game ?? "BG2EE") === "BGEE"
+        ? config?.sources.bgee_clone
+        : config?.sources.bg2ee_clone;
+    const nextPath =
+      (next.active_clone_game ?? "BG2EE") === "BGEE"
+        ? next.sources.bgee_clone
+        : next.sources.bg2ee_clone;
+    if (!opts?.reseeding && prevPath !== nextPath) {
+      seededScanPath.current = null;
+    }
     const scan = await invoke<DestinationScan>("save_config", { config: next });
     setConfig(next);
     setDestScan(scan);
-    setUninstallKeys(new Set());
     setChangePlan(null);
     return scan;
   }
@@ -328,10 +588,10 @@ function App() {
       | "bg2ee_clone",
   ) {
     const titles: Record<typeof field, string> = {
-      bgee_original: "Select original BG:EE install (read-only source)",
-      bg2ee_original: "Select original BG2:EE install (read-only source)",
-      bgee_clone: "Select BG:EE copy destination (clone folder)",
-      bg2ee_clone: "Select BG2:EE copy destination (clone folder)",
+      bgee_original: "Select your original BG:EE game folder",
+      bg2ee_original: "Select your original BG2:EE game folder",
+      bgee_clone: "Select where to save the modded BG:EE copy",
+      bg2ee_clone: "Select where to save the modded BG2:EE copy",
     };
     const selectedPath = await open({
       directory: true,
@@ -366,11 +626,11 @@ function App() {
     }
     if (field === "bgee_clone" || field === "bg2ee_clone") {
       const side = field === "bgee_clone" ? scan.bgee : scan.bg2ee;
-      const count = side?.weidu_log.components.length ?? 0;
+      const count = uniqueInstalledModIds(side).size;
       setStatus(
         count
-          ? `${field === "bgee_clone" ? "BGEE" : "BG2EE"} destination loaded — ${count} installed component(s) from WeiDU.log.`
-          : `${field === "bgee_clone" ? "BGEE" : "BG2EE"} destination set — no installed mods yet (fresh/empty).`,
+          ? `${field === "bgee_clone" ? "BG:EE" : "BG2:EE"} copy loaded — ${count} mods already installed. Manage them in Catalog.`
+          : `${field === "bgee_clone" ? "BG:EE" : "BG2:EE"} copy set — no mods installed yet.`,
       );
     }
   }
@@ -382,8 +642,8 @@ function App() {
       setDetected(rows);
       setStatus(
         rows.length
-          ? `Found ${rows.length} optional auto-detect hit(s). Apply only as original sources — never as clone destinations.`
-          : "No Steam/GOG defaults found — browse your custom original folders.",
+          ? `Found ${rows.length} Steam/GOG install(s). Use them only as originals — never as the modded copy.`
+          : "No Steam/GOG installs found — browse to your game folders.",
       );
     } catch (e) {
       setStatus(String(e));
@@ -412,7 +672,7 @@ function App() {
   async function runClone(dryRun: boolean) {
     if (!config) return;
     setBusy(true);
-    setStatus(dryRun ? "Planning clone…" : "Cloning into destinations…");
+    setStatus(dryRun ? "Previewing copy…" : "Copying game files…");
     try {
       const [result, scan] = await invoke<[CloneResult, DestinationScan]>(
         "clone_profile",
@@ -431,8 +691,8 @@ function App() {
       setDestScan(scan);
       setStatus(
         dryRun
-          ? `Dry-run OK (${result.notes.length} notes). Originals were not written.`
-          : `Clone finished: ${result.files_copied} files. Destinations re-scanned.`,
+          ? `Preview OK (${result.notes.length} notes). Nothing was copied yet.`
+          : `Copy finished: ${result.files_copied} files.`,
       );
       await refreshLogs();
     } catch (e) {
@@ -442,22 +702,42 @@ function App() {
     }
   }
 
-  function toggleMod(id: string) {
+  async function toggleMod(id: string) {
     if (!config) return;
     const set = new Set(config.selected_mod_ids);
-    if (set.has(id)) set.delete(id);
-    else set.add(id);
-    // Selection change re-evaluates the whole plan (conflicts + requires).
-    setConflictDecisions([]);
-    setChangePlan(null);
-    void persistConfig({ ...config, selected_mod_ids: Array.from(set) });
+    const selecting = !set.has(id);
+    if (selecting) set.add(id);
+    else set.delete(id);
+    const nextIds = Array.from(set);
+    await applySelection(nextIds, selecting ? { openedBy: id } : undefined);
+  }
+
+  async function selectRequiredMod(subjectId: string, depId: string) {
+    if (!config) return;
+    if (config.selected_mod_ids.includes(depId)) return;
+    const nextIds = [...config.selected_mod_ids, depId];
+    setBusy(true);
+    try {
+      await applySelection(nextIds, {
+        openedBy: depId,
+        afterDepOf: subjectId,
+      });
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function applySkip(skipModId: string, ruleId?: string | null) {
     if (!config) return;
     setBusy(true);
     try {
-      // One-sided resolve: skip this mod (keep the other). Then re-evaluate everything.
+      // Optimistic deselect so checkboxes update before the round-trip finishes.
+      const optimisticIds = config.selected_mod_ids.filter(
+        (id) => id !== skipModId,
+      );
+      setConfig({ ...config, selected_mod_ids: optimisticIds });
+      setChangePlan(null);
+
       const [, next] = await invoke<[ConflictDecision[], SelectionAnalysis]>(
         "apply_conflict_skip",
         {
@@ -470,57 +750,63 @@ function App() {
       );
       setAnalysis(next);
       setConflictDecisions([]);
-      setChangePlan(null);
-      await persistConfig({
+      const finalConfig = {
         ...config,
         selected_mod_ids: next.selected_mod_ids,
-      });
+      };
+      setConfig(finalConfig);
+      await persistConfig(finalConfig, { reseeding: true });
       const cascade = next.cascaded_skips.length
-        ? ` Cascaded ${next.cascaded_skips.length} dependent skip(s).`
+        ? ` Also removed ${next.cascaded_skips.length} dependent mod(s).`
         : "";
       setStatus(
         next.hard_blocking
-          ? `Kept opposing mod · skipped ${skipModId}.${cascade} ${next.hard_conflicts.length} hard conflict(s) remain.`
-          : `Kept opposing mod · skipped ${skipModId}.${cascade} Install order ready.`,
+          ? `Kept opposing mod · skipped ${skipModId}.${cascade} ${next.hard_conflicts.length} conflict(s) remain.`
+          : `Kept opposing mod · skipped ${skipModId}.${cascade} Ready to install.`,
       );
     } catch (e) {
       setStatus(String(e));
+      // Re-sync analysis after a failed skip.
+      await refreshAnalysis(
+        config.selected_mod_ids,
+        conflictDecisions,
+        activeGame,
+      );
     } finally {
       setBusy(false);
     }
   }
 
-  function componentKey(c: InstalledComponent) {
-    return `${c.mod_id}#${c.component}@${c.line_index}`;
+  function uninstallComponents(): InstalledComponent[] {
+    if (!activeScan) return [];
+    return activeScan.weidu_log.components.filter(
+      (c) => !selected.has(c.mod_id),
+    );
   }
 
-  function toggleUninstall(c: InstalledComponent) {
-    const key = componentKey(c);
-    const next = new Set(uninstallKeys);
-    if (next.has(key)) next.delete(key);
-    else next.add(key);
-    setUninstallKeys(next);
+  function additionsToInstall(): string[] {
+    if (!config) return [];
+    return config.selected_mod_ids.filter((id) => !installedModIds.has(id));
   }
 
   async function buildChangePlan() {
     if (!config || !activeScan) return;
     setBusy(true);
     try {
-      const uninstall = activeScan.weidu_log.components.filter((c) =>
-        uninstallKeys.has(componentKey(c)),
-      );
+      const uninstall = uninstallComponents();
+      const addModIds = additionsToInstall();
       const plan = await invoke<ChangePlan>("plan_clone_changes", {
         game: activeGame,
         uninstall,
-        addModIds: config.selected_mod_ids,
+        addModIds,
         conflictDecisions,
       });
       setChangePlan(plan);
       if (plan.analysis) setAnalysis(plan.analysis);
       setStatus(
         plan.blocked
-          ? `Plan blocked: resolve hard conflicts / requires first (${plan.steps.length} uninstall step(s) still listed).`
-          : `Change plan ready: ${plan.steps.length} step(s) on ${activeGame} destination. No wipe.`,
+          ? `Plan blocked: resolve conflicts first.`
+          : `Plan ready: ${plan.steps.length} step(s) on the ${activeGame === "BGEE" ? "BG:EE" : "BG2:EE"} copy.`,
       );
     } catch (e) {
       setStatus(String(e));
@@ -541,7 +827,7 @@ function App() {
         notes: reviewForm.notes || null,
       });
       setStatus(
-        "Queued for maintainer review. This does NOT install the mod.",
+        "Queued for review. This does not install the mod.",
       );
       setReviewForm({
         official_download_url: "",
@@ -569,20 +855,22 @@ function App() {
       config.sources.bg2ee_clone ||
       config.sources.bgee_clone;
     if (!cloneDir) {
-      setStatus("Set a BGEE or BG2EE copy destination first.");
+      setStatus("Set a BG:EE or BG2:EE copy folder first.");
       return;
     }
     setBusy(true);
     try {
       await invoke("weidu_smoke", {
         cloneGameDir: cloneDir,
-        modIds: config.selected_mod_ids,
+        modIds: additionsToInstall().length
+          ? additionsToInstall()
+          : config.selected_mod_ids,
         dryRun,
       });
       setStatus(
         dryRun
-          ? "WeiDU smoke plan ready (dry-run)."
-          : "WeiDU smoke run finished (skipped if tools/tp2 missing).",
+          ? "Install preview ready — no files were changed."
+          : "Install finished (skipped steps if tools or mod files are missing).",
       );
       await refreshLogs();
       setTab("logs");
@@ -593,36 +881,33 @@ function App() {
     }
   }
 
+  const mainTabs = [
+    ["paths", "Games & copies"],
+    ["catalog", "Catalog"],
+    ["install", "Install"],
+    ["logs", "Logs"],
+  ] as const;
+
   return (
     <div className="shell">
       <header className="top">
         <div>
-          <p className="eyebrow">Infinity Installer · portable</p>
-          <h1>BG Mod Manager</h1>
+          <p className="eyebrow">Portable · Infinity Engine</p>
+          <h1>Infinity Installer</h1>
           <p className="lede">
-            Browse original installs (clone sources only), pick BGEE/BG2EE{" "}
-            <strong>copy destinations</strong>, and install or change{" "}
-            <strong>catalog-reviewed</strong> mods there. Destinations with a
-            WeiDU.log load automatically — no separate “open profile” step.
+            Point at your original game folders, choose where to save modded
+            copies, then pick reviewed mods to install or remove.
           </p>
         </div>
         <div className="meta">
           <div>{info?.catalog_mod_count ?? "…"} reviewed mods</div>
-          <div className="muted">{info?.policy}</div>
+          <div className="muted">Originals stay untouched · changes go in your copy</div>
           <div className="muted small">data: {info?.data_dir}</div>
         </div>
       </header>
 
       <nav className="tabs" aria-label="Sections">
-        {(
-          [
-            ["paths", "Games & copies"],
-            ["catalog", "Catalog"],
-            ["review", "Submit for review"],
-            ["install", "Install / WeiDU"],
-            ["logs", "Logs"],
-          ] as const
-        ).map(([id, label]) => (
+        {mainTabs.map(([id, label]) => (
           <button
             key={id}
             className={tab === id ? "tab active" : "tab"}
@@ -632,51 +917,62 @@ function App() {
             {label}
           </button>
         ))}
+        <button
+          type="button"
+          className={
+            tab === "review" ? "tab active tab-aside" : "tab tab-aside"
+          }
+          onClick={() => setTab("review")}
+        >
+          Submit for review
+        </button>
       </nav>
 
       {status && <div className="status">{status}</div>}
 
       {tab === "paths" && config && (
         <section className="panel">
-          <h2>Original install folders</h2>
+          <h2>Original game folders</h2>
           <p className="hint">
-            Read-only sources for cloning. Optional Steam/GOG auto-detect is a
-            helper only — custom paths are first-class.
+            Your clean installs. The app only reads these when making a copy.
           </p>
 
           <PathRow
             label="BG:EE original"
+            tip="Your game's original installation folder. This folder will not be modded."
             value={config.sources.bgee_original}
             onBrowse={() => void pickFolder("bgee_original")}
             check={bgeeCheck}
           />
           <PathRow
             label="BG2:EE original"
+            tip="Your game's original installation folder. This folder will not be modded."
             value={config.sources.bg2ee_original}
             onBrowse={() => void pickFolder("bg2ee_original")}
             check={bg2Check}
           />
 
-          <h2>Copy destinations</h2>
+          <h2>Modded copies</h2>
           <p className="hint">
-            Where the app creates or updates modded clones. Selecting a folder
-            auto-scans <code>WeiDU.log</code>. Fresh/empty destinations show an
-            empty installed list; existing modded copies show uninstall/add.
+            Folders where the modded game is saved. Existing copies are detected
+            automatically.
           </p>
           <PathRow
             label="BG:EE copy"
+            tip="The folder where the modded game copy will be saved."
             value={config.sources.bgee_clone}
             onBrowse={() => void pickFolder("bgee_clone")}
           />
           <PathRow
             label="BG2:EE copy"
+            tip="The folder where the modded game copy will be saved."
             value={config.sources.bg2ee_clone}
             onBrowse={() => void pickFolder("bg2ee_clone")}
           />
 
           <div className="row">
             <button type="button" disabled={busy} onClick={() => void runDetect()}>
-              Optional: auto-detect Steam/GOG originals
+              Find Steam / GOG installs
             </button>
             <button
               type="button"
@@ -684,7 +980,8 @@ function App() {
               disabled={busy}
               onClick={() => void runClone(true)}
             >
-              Dry-run clone plan
+              Preview copy
+              <InfoTip text="Shows what would be copied without changing any files." />
             </button>
             <button
               type="button"
@@ -692,7 +989,7 @@ function App() {
               disabled={busy}
               onClick={() => void runClone(false)}
             >
-              Create / refresh clones
+              Create / refresh copies
             </button>
           </div>
 
@@ -712,12 +1009,13 @@ function App() {
             </div>
           )}
 
-          <h3>Installed on destination</h3>
+          <h3>Installed on this copy</h3>
           <label className="field">
-            <span>Active copy for uninstall / add</span>
+            <span>Active copy</span>
             <select
               value={activeGame}
               onChange={(e) => {
+                seededScanPath.current = null;
                 void persistConfig({
                   ...config,
                   active_clone_game: e.target.value,
@@ -730,60 +1028,20 @@ function App() {
           </label>
 
           {!activeScan && (
-            <p className="hint">Set the corresponding copy destination above.</p>
+            <p className="hint">Set the corresponding copy folder above.</p>
           )}
           {activeScan && (
             <>
-              <div className="muted small">
-                {activeScan.path}
-                {activeScan.is_empty_or_missing
-                  ? " · fresh/empty"
-                  : ` · ${activeScan.weidu_log.components.length} component(s)`}
-              </div>
-              {activeScan.weidu_log.notes.map((n) => (
-                <div key={n} className="hint">
-                  {n}
-                </div>
-              ))}
-              {activeScan.weidu_log.components.length === 0 ? (
-                <p className="hint">No installed mods yet.</p>
-              ) : (
-                <div className="mod-list">
-                  {activeScan.weidu_log.components.map((c) => (
-                    <label key={componentKey(c)} className="mod-row">
-                      <input
-                        type="checkbox"
-                        checked={uninstallKeys.has(componentKey(c))}
-                        onChange={() => toggleUninstall(c)}
-                      />
-                      <div>
-                        <div className="mod-title">
-                          {c.mod_id} #{c.component}{" "}
-                          <span className="pill muted">uninstall?</span>
-                        </div>
-                        <div className="small">{c.title || c.tp2_path}</div>
-                      </div>
-                    </label>
-                  ))}
-                </div>
-              )}
-              <p className="hint">
-                Additions use Catalog selection (
-                {config.selected_mod_ids.join(", ") || "none"}).
+              <p className="installed-summary">
+                {installedModCount === 0
+                  ? "No mods already installed."
+                  : `${installedModCount} mods already installed.`}
               </p>
-              <div className="row">
-                <button
-                  type="button"
-                  className="primary"
-                  disabled={busy}
-                  onClick={() => void buildChangePlan()}
-                >
-                  Plan uninstalls + additions
-                </button>
-              </div>
-              {changePlan && (
-                <pre className="code">{JSON.stringify(changePlan, null, 2)}</pre>
-              )}
+              <p className="hint">
+                To install or uninstall mods, use the Catalog tab — checked means
+                keep/install, unchecked means remove.
+              </p>
+              <div className="muted small">{activeScan.path}</div>
             </>
           )}
 
@@ -795,10 +1053,11 @@ function App() {
 
       {tab === "catalog" && (
         <section className="panel">
-          <h2>Catalog-reviewed mods</h2>
+          <h2>Mod catalog</h2>
           <p className="hint">
-            Install path is reviewed entries only ({info?.catalog_mod_count} in
-            bundle). Missing mods go through Submit for review.
+            Choose mods for your copy. Already-installed mods start checked —
+            uncheck to uninstall, check new ones to install. Missing a mod? Use
+            Submit for review (right).
           </p>
           <div className="filters">
             <input
@@ -838,52 +1097,197 @@ function App() {
               <option value="EET">EET</option>
               <option value="SOD">SOD</option>
             </select>
-            <button
-              type="button"
-              onClick={() =>
-                void refreshCatalog(query, publisher, category, gameFilter)
-              }
-            >
-              Filter
-            </button>
+          </div>
+          <div className="filter-views" role="group" aria-label="Catalog view">
+            <label className="filter-toggle">
+              <input
+                type="checkbox"
+                checked={viewFilter === "installed"}
+                onChange={() => toggleViewFilter("installed")}
+              />
+              Already installed
+            </label>
+            <label className="filter-toggle">
+              <input
+                type="checkbox"
+                checked={viewFilter === "selected"}
+                onChange={() => toggleViewFilter("selected")}
+              />
+              Selected
+            </label>
+            <label className="filter-toggle">
+              <input
+                type="checkbox"
+                checked={viewFilter === "unselected"}
+                onChange={() => toggleViewFilter("unselected")}
+              />
+              Not selected
+            </label>
           </div>
           <div className="mod-list">
-            {mods.slice(0, 200).map((m) => (
-              <label key={m.id} className="mod-row">
-                <input
-                  type="checkbox"
-                  checked={selected.has(m.id)}
-                  onChange={() => toggleMod(m.id)}
-                />
-                <div>
-                  <div className="mod-title">
-                    {m.name}{" "}
-                    <span className="pill">{m.publisher_id}</span>{" "}
-                    <span className="pill muted">{m.primary_category}</span>
-                  </div>
-                  <div className="muted small">
-                    {m.id} · {m.version} · {m.supported_games.join(", ")}
-                  </div>
-                  <div className="small">{m.summary}</div>
+            {visibleMods.map((m) => {
+              const isInstalled = installedModIds.has(m.id);
+              const isChecked = selected.has(m.id);
+              const rowConflicts = isChecked
+                ? (hardConflictsByMod.get(m.id) ?? [])
+                : [];
+              const rowRequires = isChecked
+                ? (requiresByMod.get(m.id) ?? [])
+                : [];
+              return (
+                <div
+                  key={m.id}
+                  data-mod-id={m.id}
+                  className={
+                    focusModId === m.id ? "mod-row mod-row-focus" : "mod-row"
+                  }
+                >
+                  <label className="mod-row-main">
+                    <input
+                      type="checkbox"
+                      checked={isChecked}
+                      onChange={() => void toggleMod(m.id)}
+                    />
+                    <div>
+                      <div className="mod-title">
+                        {m.name}{" "}
+                        <span className="pill">{m.publisher_id}</span>{" "}
+                        <span className="pill muted">{m.primary_category}</span>
+                        {isInstalled && (
+                          <span className="pill ok">installed</span>
+                        )}
+                        {isInstalled && !isChecked && (
+                          <span className="pill warn">will uninstall</span>
+                        )}
+                        {!isInstalled && isChecked && (
+                          <span className="pill accent">will install</span>
+                        )}
+                        {rowRequires.length > 0 && (
+                          <span className="pill warn">needs dependency</span>
+                        )}
+                        {rowConflicts.length > 0 && (
+                          <span className="pill warn">conflict</span>
+                        )}
+                      </div>
+                      <div className="muted small">
+                        {m.id} · {m.version} · {m.supported_games.join(", ")}
+                      </div>
+                      <div className="small">{m.summary}</div>
+                    </div>
+                  </label>
+                  {rowRequires.map((r) => (
+                    <div
+                      key={r.rule_id}
+                      className="inline-conflict"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <div className="conflict-title">
+                        Needs{" "}
+                        {r.missing_any_of.length > 1 ? "one of" : ""}{" "}
+                        {r.missing_any_of.map((dep, i) => (
+                          <span key={dep}>
+                            {i > 0 ? " or " : ""}
+                            <code>{dep}</code>
+                          </span>
+                        ))}
+                      </div>
+                      <p className="small">{r.reason}</p>
+                      <div className="row">
+                        {r.missing_any_of.map((dep) => (
+                          <button
+                            key={dep}
+                            type="button"
+                            className="primary"
+                            disabled={busy || selected.has(dep)}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              void selectRequiredMod(m.id, dep);
+                            }}
+                          >
+                            Select {modLabel(dep)}
+                          </button>
+                        ))}
+                        <button
+                          type="button"
+                          className="secondary"
+                          disabled={busy}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            void applySkip(m.id, r.rule_id);
+                          }}
+                        >
+                          {r.skip_subject_action.label}
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                  {rowConflicts.map((c) => (
+                    <div
+                      key={c.rule_id}
+                      className="inline-conflict"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <div className="conflict-title">
+                        Conflicts with{" "}
+                        <code>
+                          {c.left_mod === m.id ? c.right_mod : c.left_mod}
+                        </code>
+                      </div>
+                      <p className="small">{c.reason}</p>
+                      <div className="row">
+                        {c.actions.map((a) => (
+                          <button
+                            key={a.label}
+                            type="button"
+                            className={
+                              c.preferred &&
+                              ((c.preferred === "left" &&
+                                a.keep_mod_id === c.left_mod) ||
+                                (c.preferred === "right" &&
+                                  a.keep_mod_id === c.right_mod))
+                                ? "primary"
+                                : "secondary"
+                            }
+                            disabled={busy}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              void applySkip(a.skip_mod_id, c.rule_id);
+                            }}
+                          >
+                            {a.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </label>
-            ))}
+              );
+            })}
           </div>
 
           <ConflictPanel
             analysis={analysis}
             busy={busy}
+            hideHardRuleIds={inlineConflictRuleIds}
+            hideRequireRuleIds={inlineRequireRuleIds}
             onSkip={(skipId, ruleId) => void applySkip(skipId, ruleId)}
+            onSelectRequired={(subjectId, depId) =>
+              void selectRequiredMod(subjectId, depId)
+            }
+            modLabel={modLabel}
           />
         </section>
       )}
 
       {tab === "review" && (
-        <section className="panel">
+        <section className="panel panel-aside">
           <h2>Submit for review</h2>
           <p className="hint">
-            Maintainer queue only — submissions never install until they land in
-            the signed catalog under nimrodyanai.
+            Ask the maintainer to review a mod for the catalog. This never
+            installs anything by itself.
           </p>
           <div className="form-grid">
             <label className="field">
@@ -955,7 +1359,7 @@ function App() {
             disabled={busy}
             onClick={() => void submitReview()}
           >
-            Queue for review (no install)
+            Queue for review
           </button>
           <h3>Local queue</h3>
           <pre className="code">{JSON.stringify(queue, null, 2)}</pre>
@@ -964,33 +1368,80 @@ function App() {
 
       {tab === "install" && config && (
         <section className="panel">
-          <h2>Install order &amp; WeiDU</h2>
+          <h2>Install</h2>
           <p className="hint">
-            Order is automatic (phases + DAG). Hard conflicts block until you
-            keep one mod (skip the other). Soft conflicts warn only. Requires
-            stay enforced — skipping a dependency cascades dependents.
+            Install order is calculated for you. Resolve any conflicts in Catalog
+            first, then preview or install.
           </p>
           <div className="muted small">
-            Active destination: {activeGame} ·{" "}
+            Active copy: {activeGame === "BGEE" ? "BG:EE" : "BG2:EE"} ·{" "}
             {activeScan?.path || "(not set)"}
             <br />
-            Selected: {config.selected_mod_ids.join(", ") || "(none)"}
+            Will install: {additionsToInstall().join(", ") || "(none)"}
+            <br />
+            Will uninstall:{" "}
+            {Array.from(
+              new Set(uninstallComponents().map((c) => c.mod_id)),
+            ).join(", ") || "(none)"}
           </div>
+
+          <label className="field">
+            <span>
+              Preferred install language
+              <InfoTip text="Used for WeiDU --language on each mod: your choice if the mod lists it, otherwise English, otherwise language index 0." />
+            </span>
+            <select
+              value={config.preferred_install_language || "en"}
+              disabled={busy}
+              onChange={(e) => {
+                const next = {
+                  ...config,
+                  preferred_install_language: e.target.value,
+                };
+                void persistConfig(next);
+              }}
+            >
+              {(facets?.languages?.length
+                ? facets.languages
+                : [{ code: "en", weidu_index: 0, label: "English" }]
+              ).map((lang) => (
+                <option key={lang.code} value={lang.code}>
+                  {lang.label} ({lang.code})
+                </option>
+              ))}
+            </select>
+          </label>
 
           <ConflictPanel
             analysis={analysis}
             busy={busy}
+            hideHardRuleIds={new Set()}
+            hideRequireRuleIds={new Set()}
             onSkip={(skipId, ruleId) => void applySkip(skipId, ruleId)}
+            onSelectRequired={(subjectId, depId) =>
+              void selectRequiredMod(subjectId, depId)
+            }
+            modLabel={modLabel}
           />
 
           <div className="row">
             <button
               type="button"
               className="secondary"
+              disabled={busy || !activeScan}
+              onClick={() => void buildChangePlan()}
+            >
+              Build change plan
+              <InfoTip text="Lists uninstall and install steps from your Catalog checkboxes without running them." />
+            </button>
+            <button
+              type="button"
+              className="secondary"
               disabled={busy || Boolean(analysis?.hard_blocking)}
               onClick={() => void runWeiduSmoke(true)}
             >
-              Dry-run WeiDU plan
+              Preview install
+              <InfoTip text="Shows the install commands without changing your game copy." />
             </button>
             <button
               type="button"
@@ -998,17 +1449,17 @@ function App() {
               disabled={busy || Boolean(analysis?.hard_blocking)}
               onClick={() => void runWeiduSmoke(false)}
             >
-              Attempt WeiDU smoke
+              Install
             </button>
           </div>
-          {facets?.smoke_set && (
-            <ul>
-              {facets.smoke_set.map((m) => (
-                <li key={m.id}>
-                  {m.name} ({m.id} {m.version})
-                </li>
-              ))}
-            </ul>
+          {changePlan && (
+            <pre className="code">{JSON.stringify(changePlan, null, 2)}</pre>
+          )}
+          {facets?.smoke_set && facets.smoke_set.length > 0 && (
+            <div className="hint">
+              Suggested starter set:{" "}
+              {facets.smoke_set.map((m) => m.name).join(", ")}
+            </div>
           )}
         </section>
       )}
@@ -1024,27 +1475,84 @@ function App() {
           <pre className="code log">{logs || "(empty)"}</pre>
         </section>
       )}
+
     </div>
+  );
+}
+
+function InfoTip({ text }: { text: string }) {
+  const [openTip, setOpenTip] = useState(false);
+  return (
+    <span className="info-tip">
+      <span
+        role="button"
+        tabIndex={0}
+        className="info-tip-btn"
+        aria-label="More info"
+        aria-expanded={openTip}
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setOpenTip((v) => !v);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            e.stopPropagation();
+            setOpenTip((v) => !v);
+          }
+        }}
+        onBlur={() => setOpenTip(false)}
+      >
+        i
+      </span>
+      {openTip && <span className="info-tip-pop">{text}</span>}
+    </span>
   );
 }
 
 function ConflictPanel({
   analysis,
   busy,
+  hideHardRuleIds,
+  hideRequireRuleIds,
   onSkip,
+  onSelectRequired,
+  modLabel,
 }: {
   analysis: SelectionAnalysis | null;
   busy: boolean;
+  /** Hard conflicts already shown inline in the catalog list. */
+  hideHardRuleIds: Set<string>;
+  hideRequireRuleIds: Set<string>;
   onSkip: (skipModId: string, ruleId?: string | null) => void;
+  onSelectRequired: (subjectId: string, depId: string) => void;
+  modLabel: (id: string) => string;
 }) {
   if (!analysis) return null;
-  const openHard = analysis.hard_conflicts;
-  // BWP-style: present one hard conflict at a time (first unresolved).
-  const current = openHard[0] ?? null;
+  const leftoverHard = analysis.hard_conflicts.filter(
+    (c) => !hideHardRuleIds.has(c.rule_id),
+  );
+  const leftoverRequires = analysis.missing_requires.filter(
+    (r) => !hideRequireRuleIds.has(r.rule_id),
+  );
+  const current = leftoverHard[0] ?? null;
+  const hasBody =
+    leftoverRequires.length > 0 ||
+    analysis.cascaded_skips.length > 0 ||
+    leftoverHard.length > 0 ||
+    analysis.soft_conflicts.length > 0 ||
+    analysis.install_order.length > 0 ||
+    analysis.notes.length > 0;
+
+  if (!hasBody) return null;
 
   return (
     <div className="conflict-panel">
       <h3>Compatibility</h3>
+      <p className="hint">
+        Leftover requirements and conflicts not shown on the list above.
+      </p>
       {analysis.notes.map((n) => (
         <div key={n} className="hint">
           {n}
@@ -1053,11 +1561,11 @@ function ConflictPanel({
 
       {analysis.cascaded_skips.length > 0 && (
         <div className="conflict-block cascade">
-          <strong>Cascaded skips</strong>
+          <strong>Also removed (needed another mod)</strong>
           <ul>
             {analysis.cascaded_skips.map((c) => (
               <li key={`${c.rule_id}-${c.mod_id}`}>
-                Skipped <code>{c.mod_id}</code> (needed {c.because_required}):{" "}
+                Removed <code>{c.mod_id}</code> (needed {c.because_required}):{" "}
                 {c.reason}
               </li>
             ))}
@@ -1065,18 +1573,30 @@ function ConflictPanel({
         </div>
       )}
 
-      {analysis.missing_requires.map((r) => (
+      {leftoverRequires.map((r) => (
         <div key={r.rule_id} className="conflict-block hard">
           <div className="conflict-title">
-            Requires · <code>{r.subject_mod}</code> needs{" "}
+            Needs another mod · <code>{r.subject_mod}</code> needs{" "}
             {r.missing_any_of.map((m) => (
               <code key={m}>{m}</code>
             ))}
           </div>
           <p className="small">{r.reason}</p>
           <div className="row">
+            {r.missing_any_of.map((dep) => (
+              <button
+                key={dep}
+                type="button"
+                className="primary"
+                disabled={busy}
+                onClick={() => onSelectRequired(r.subject_mod, dep)}
+              >
+                Select {modLabel(dep)}
+              </button>
+            ))}
             <button
               type="button"
+              className="secondary"
               disabled={busy}
               onClick={() => onSkip(r.subject_mod, r.rule_id)}
             >
@@ -1089,22 +1609,21 @@ function ConflictPanel({
       {current && (
         <div className="conflict-block hard">
           <div className="conflict-title">
-            Hard conflict {openHard.length > 1 ? `(1 of ${openHard.length})` : ""}{" "}
-            · <code>{current.left_mod}</code> vs{" "}
+            Conflict{" "}
+            {leftoverHard.length > 1 ? `(1 of ${leftoverHard.length})` : ""} ·{" "}
+            <code>{current.left_mod}</code> vs{" "}
             <code>{current.right_mod}</code>
           </div>
           <p className="small">{current.reason}</p>
           {current.preferred && (
             <p className="hint">
-              Catalog preference: keep {current.preferred === "left"
+              Suggested keep:{" "}
+              {current.preferred === "left"
                 ? current.left_mod
                 : current.right_mod}
             </p>
           )}
-          <p className="hint">
-            Choose one side to keep — that skips the other and re-checks the
-            whole plan.
-          </p>
+          <p className="hint">Keep one mod — the other is removed from your plan.</p>
           <div className="row">
             {current.actions.map((a) => (
               <button
@@ -1154,7 +1673,7 @@ function ConflictPanel({
 
       {analysis.install_order.length > 0 && (
         <div className="order-preview">
-          <strong>Automatic install order</strong>
+          <strong>Install order</strong>
           <ol>
             {analysis.install_order.map((id) => (
               <li key={id}>
@@ -1166,11 +1685,11 @@ function ConflictPanel({
       )}
 
       {analysis.can_start_install && (
-        <div className="check ok">Ready — no hard conflicts blocking install.</div>
+        <div className="check ok">Ready — no blocking conflicts.</div>
       )}
       {analysis.hard_blocking && (
         <div className="check bad">
-          Blocked until hard conflicts / unmet requires are resolved.
+          Blocked until conflicts / unmet requirements are resolved.
         </div>
       )}
     </div>
@@ -1179,18 +1698,23 @@ function ConflictPanel({
 
 function PathRow({
   label,
+  tip,
   value,
   onBrowse,
   check,
 }: {
   label: string;
+  tip?: string;
   value?: string | null;
   onBrowse: () => void;
   check?: GameValidation | null;
 }) {
   return (
     <div className="path-row">
-      <div className="path-label">{label}</div>
+      <div className="path-label">
+        {label}
+        {tip && <InfoTip text={tip} />}
+      </div>
       <div className="path-value">{value || "— not set —"}</div>
       <button type="button" onClick={onBrowse}>
         Browse…
@@ -1199,7 +1723,7 @@ function PathRow({
         <div className={check.ok ? "check ok" : "check bad"}>
           {check.ok ? "OK" : "Invalid"}: {check.messages.join("; ") || "ready"}
           {check.has_sod_dlc ? " · SoD DLC present" : ""}
-          {check.looks_modded ? " · looks modded" : ""}
+          {check.looks_modded ? " · looks already modded" : ""}
         </div>
       )}
     </div>

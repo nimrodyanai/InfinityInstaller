@@ -170,7 +170,7 @@ fn write_clone_marker(clone_dir: &Path, game: &str) -> Result<()> {
     let marker = clone_dir.join("bgmm-clone.json");
     let body = serde_json::json!({
         "schema_version": 1,
-        "created_by": "bg-mod-manager",
+        "created_by": "infinity-installer",
         "policy": "clone-first",
         "never_write_originals": true,
         "game": game,

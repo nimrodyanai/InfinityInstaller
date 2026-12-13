@@ -8,11 +8,113 @@ use std::process::Command;
 
 use serde::{Deserialize, Serialize};
 
-use crate::catalog::CatalogBundle;
+use crate::catalog::{CatalogBundle, ModLanguage};
 use crate::error::{BgmmError, Result};
 use crate::game::{assert_not_original, SourcePaths};
 use crate::logging::Logger;
 use crate::paths::PortablePaths;
+
+/// Pick a WeiDU `--language` index from catalog `languages[]`.
+/// Order: preferred code → English → index `0`.
+pub fn resolve_install_language(
+    preferred_code: &str,
+    languages: &[ModLanguage],
+) -> ResolvedInstallLanguage {
+    let preferred = normalize_lang_code(preferred_code);
+    if let Some(hit) = find_language(languages, &preferred) {
+        return ResolvedInstallLanguage {
+            language_index: hit.weidu_index,
+            code: hit.code.clone(),
+            game_lang: game_lang_for_code(&hit.code),
+            source: "preferred",
+        };
+    }
+    if let Some(hit) = find_english(languages) {
+        return ResolvedInstallLanguage {
+            language_index: hit.weidu_index,
+            code: hit.code.clone(),
+            game_lang: game_lang_for_code(&hit.code),
+            source: "english_fallback",
+        };
+    }
+    ResolvedInstallLanguage {
+        language_index: 0,
+        code: if preferred.is_empty() {
+            "en".into()
+        } else {
+            preferred
+        },
+        game_lang: game_lang_for_code(if preferred_code.trim().is_empty() {
+            "en"
+        } else {
+            preferred_code
+        }),
+        source: "index_zero",
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ResolvedInstallLanguage {
+    pub language_index: u32,
+    pub code: String,
+    pub game_lang: String,
+    pub source: &'static str,
+}
+
+fn normalize_lang_code(code: &str) -> String {
+    let trimmed = code.trim().to_ascii_lowercase();
+    if let Some((base, _)) = trimmed.split_once('_') {
+        base.to_string()
+    } else if let Some((base, _)) = trimmed.split_once('-') {
+        base.to_string()
+    } else {
+        trimmed
+    }
+}
+
+fn find_language<'a>(languages: &'a [ModLanguage], code: &str) -> Option<&'a ModLanguage> {
+    if code.is_empty() {
+        return None;
+    }
+    languages.iter().find(|l| {
+        let c = normalize_lang_code(&l.code);
+        c == code || l.code.eq_ignore_ascii_case(code)
+    })
+}
+
+fn find_english(languages: &[ModLanguage]) -> Option<&ModLanguage> {
+    languages.iter().find(|l| {
+        let c = normalize_lang_code(&l.code);
+        c == "en" || l.label.eq_ignore_ascii_case("english")
+    })
+}
+
+/// Map a catalog language code to a WeiDU `--use-lang` game folder id.
+pub fn game_lang_for_code(code: &str) -> String {
+    let raw = code.trim();
+    if raw.contains('_') {
+        // Preserve region tags like en_US / fr_FR when already fully specified.
+        let mut parts = raw.splitn(2, '_');
+        let lang = parts.next().unwrap_or("en").to_ascii_lowercase();
+        let region = parts.next().unwrap_or("US").to_ascii_uppercase();
+        return format!("{lang}_{region}");
+    }
+    match normalize_lang_code(raw).as_str() {
+        "en" => "en_US".into(),
+        "fr" => "fr_FR".into(),
+        "de" => "de_DE".into(),
+        "es" => "es_ES".into(),
+        "it" => "it_IT".into(),
+        "pl" => "pl_PL".into(),
+        "ru" => "ru_RU".into(),
+        "cs" => "cs_CZ".into(),
+        "pt" => "pt_BR".into(),
+        "ko" => "ko_KR".into(),
+        "zh" => "zh_CN".into(),
+        other if other.is_empty() => "en_US".into(),
+        other => format!("{other}_{}", other.to_ascii_uppercase()),
+    }
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct WeiduBatch {
@@ -86,6 +188,7 @@ pub fn plan_smoke_install(
     sources: &SourcePaths,
     game_dir: &Path,
     mod_ids: &[String],
+    preferred_language: &str,
 ) -> Result<WeiduPlan> {
     assert_not_original(game_dir, sources)?;
     if !game_dir.is_dir() {
@@ -128,11 +231,17 @@ pub fn plan_smoke_install(
         }
     };
 
+    let catalog = CatalogBundle::load_embedded().ok();
     let mut batches = Vec::new();
     for id in &ordered {
-        let batch = smoke_batch_for(id);
+        let langs = catalog
+            .as_ref()
+            .map(|c| c.languages_for(id))
+            .unwrap_or_default();
+        let batch = smoke_batch_for(id, preferred_language, &langs);
         notes.push(format!(
-            "mod `{id}` is catalog-reviewed; archive download/extract still required before a live WeiDU run"
+            "mod `{id}` language --language {} (--use-lang {}) via {}; archive download/extract still required before a live WeiDU run",
+            batch.language_index, batch.game_lang, resolve_install_language(preferred_language, &langs).source
         ));
         batches.push(batch);
     }
@@ -151,11 +260,18 @@ pub fn plan_smoke_install(
     })
 }
 
-pub fn smoke_batch_for_pub(mod_id: &str) -> WeiduBatch {
-    smoke_batch_for(mod_id)
+pub fn smoke_batch_for_pub(mod_id: &str, preferred_language: &str) -> WeiduBatch {
+    let langs = CatalogBundle::load_embedded()
+        .map(|c| c.languages_for(mod_id))
+        .unwrap_or_default();
+    smoke_batch_for(mod_id, preferred_language, &langs)
 }
 
-fn smoke_batch_for(mod_id: &str) -> WeiduBatch {
+fn smoke_batch_for(
+    mod_id: &str,
+    preferred_language: &str,
+    languages: &[ModLanguage],
+) -> WeiduBatch {
     // Minimal component lists for the smoke set. Live DESIGNATED reconciliation
     // via `weidu --list-components-json` is the next hardening step.
     let (tp2, components) = match mod_id {
@@ -164,12 +280,13 @@ fn smoke_batch_for(mod_id: &str) -> WeiduBatch {
         "eet" => ("EET/EET.tp2".into(), vec![0]),
         other => (format!("{other}/{other}.tp2"), vec![0]),
     };
+    let resolved = resolve_install_language(preferred_language, languages);
     WeiduBatch {
         mod_id: mod_id.into(),
         tp2_rel_path: tp2,
         components,
-        language_index: 0,
-        game_lang: "en_US".into(),
+        language_index: resolved.language_index,
+        game_lang: resolved.game_lang,
     }
 }
 
@@ -334,6 +451,7 @@ mod tests {
             &sources,
             &original,
             &["dlcmerger".into()],
+            "en",
         )
         .unwrap_err();
         assert!(matches!(err, BgmmError::WouldMutateOriginal(_)));
@@ -360,11 +478,47 @@ mod tests {
             &sources,
             &clone,
             &["dlcmerger".into(), "eefixpack".into()],
+            "en",
         )
         .unwrap();
         assert_eq!(plan.batches.len(), 2);
         assert!(plan.commands[0].contains("--force-install-list"));
         assert!(plan.commands[0].contains("--game"));
+        assert!(plan.commands[0].contains("--language "));
         let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn resolve_prefers_selected_then_english_then_zero() {
+        let langs = vec![
+            ModLanguage {
+                code: "fr".into(),
+                weidu_index: 0,
+                label: "French".into(),
+            },
+            ModLanguage {
+                code: "en".into(),
+                weidu_index: 2,
+                label: "English".into(),
+            },
+            ModLanguage {
+                code: "de".into(),
+                weidu_index: 1,
+                label: "German".into(),
+            },
+        ];
+        let fr = resolve_install_language("fr", &langs);
+        assert_eq!(fr.language_index, 0);
+        assert_eq!(fr.source, "preferred");
+        assert_eq!(fr.game_lang, "fr_FR");
+
+        let missing = resolve_install_language("pl", &langs);
+        assert_eq!(missing.language_index, 2);
+        assert_eq!(missing.source, "english_fallback");
+        assert_eq!(missing.game_lang, "en_US");
+
+        let empty = resolve_install_language("pl", &[]);
+        assert_eq!(empty.language_index, 0);
+        assert_eq!(empty.source, "index_zero");
     }
 }

@@ -47,7 +47,7 @@ fn get_app_info(state: State<'_, AppState>) -> Result<AppInfo, String> {
         root: state.paths.root.display().to_string(),
         catalog_mod_count: bundle.mods.len(),
         catalog_owner: bundle.catalog_owner,
-        policy: "clone-first; destinations auto-scan WeiDU.log; originals never written",
+        policy: "Originals stay untouched; changes go in your copy",
     })
 }
 
@@ -104,6 +104,7 @@ fn catalog_facets() -> Result<serde_json::Value, String> {
         "publishers": bundle.publisher_list(),
         "categories": bundle.category_list(),
         "smoke_set": bundle.smoke_set(),
+        "languages": bundle.language_options(),
     }))
 }
 
@@ -188,9 +189,20 @@ fn weidu_smoke(
         &cfg.sources,
         PathBuf::from(clone_game_dir).as_path(),
         &mod_ids,
+        cfg.preferred_language_code(),
     )
     .map_err(map_err)?;
     run_plan(&state.paths, &plan, &state.logger, dry_run).map_err(map_err)
+}
+
+/// Keep catalog-reviewed ids only. Installed WeiDU leftovers (e.g. `cdlore`) may
+/// sit in the selection for keep/uninstall planning; they must not hard-fail
+/// conflict analysis or keep/skip actions.
+fn reviewed_selection(selected_mod_ids: Vec<String>) -> Vec<String> {
+    selected_mod_ids
+        .into_iter()
+        .filter(|id| CatalogBundle::ensure_reviewed(id).is_ok())
+        .collect()
 }
 
 #[tauri::command]
@@ -199,15 +211,8 @@ fn analyze_mod_selection(
     decisions: Vec<ConflictDecision>,
     game: Option<String>,
 ) -> Result<SelectionAnalysis, String> {
-    for id in &selected_mod_ids {
-        CatalogBundle::ensure_reviewed(id).map_err(map_err)?;
-    }
-    analyze_selection(
-        &selected_mod_ids,
-        &decisions,
-        game.as_deref(),
-    )
-    .map_err(map_err)
+    let reviewed = reviewed_selection(selected_mod_ids);
+    analyze_selection(&reviewed, &decisions, game.as_deref()).map_err(map_err)
 }
 
 #[tauri::command]
@@ -218,11 +223,9 @@ fn apply_conflict_skip(
     skip_mod_id: String,
     game: Option<String>,
 ) -> Result<(Vec<ConflictDecision>, SelectionAnalysis), String> {
-    for id in &selected_mod_ids {
-        CatalogBundle::ensure_reviewed(id).map_err(map_err)?;
-    }
+    let reviewed = reviewed_selection(selected_mod_ids);
     resolve_conflict_step(
-        &selected_mod_ids,
+        &reviewed,
         &prior_decisions,
         ConflictDecision {
             rule_id,
@@ -267,6 +270,7 @@ fn plan_clone_changes(
             add_mod_ids,
             conflict_decisions: conflict_decisions.unwrap_or_default(),
         },
+        cfg.preferred_language_code(),
     )
     .map_err(map_err)
 }
@@ -281,7 +285,7 @@ pub fn run() {
     let paths = PortablePaths::resolve(None).expect("portable paths");
     paths.ensure_layout().expect("bgmm-data layout");
     let logger = Logger::open(&paths).expect("logger");
-    logger.info("BG Mod Manager starting (portable clone-first mode)");
+    logger.info("Infinity Installer starting (portable clone-first mode)");
     let config = AppConfig::load(&paths).unwrap_or_default();
     let _ = config.save(&paths);
     let _ = CatalogBundle::load_with_cache(&paths);
@@ -313,5 +317,5 @@ pub fn run() {
             read_logs,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running BG Mod Manager");
+        .expect("error while running Infinity Installer");
 }

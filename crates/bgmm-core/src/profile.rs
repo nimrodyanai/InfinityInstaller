@@ -132,6 +132,7 @@ pub fn plan_destination_changes(
     game_dir: &Path,
     game: &str,
     selection: &ChangeSelection,
+    preferred_language: &str,
 ) -> Result<ChangePlan> {
     assert_not_original(game_dir, sources)?;
     if !game_dir.is_dir() {
@@ -195,14 +196,15 @@ pub fn plan_destination_changes(
         let log_path = paths
             .logs_dir()
             .join(format!("weidu_uninstall_{mod_id}.debug"));
-        // Prefer tp2 path from the log when present.
-        let tp2_guess = uninstall
-            .iter()
-            .find(|c| c.mod_id == mod_id)
+        // Prefer tp2 path + language index from the log when present.
+        let logged = uninstall.iter().find(|c| c.mod_id == mod_id);
+        let tp2_guess = logged
             .map(|c| c.tp2_path.clone())
             .unwrap_or_else(|| format!("{mod_id}/{mod_id}.tp2"));
+        let language_index = logged.map(|c| c.language_index).unwrap_or(0);
+        let game_lang = crate::weidu::game_lang_for_code(preferred_language);
         let command = format!(
-            "\"{bin}\" --game \"{game_dir}\" --use-lang \"en_US\" --language 0 --force-uninstall-list {comps} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{game_dir}/{tp2}\"",
+            "\"{bin}\" --game \"{game_dir}\" --use-lang \"{game_lang}\" --language {language_index} --force-uninstall-list {comps} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{game_dir}/{tp2}\"",
             bin = weidu_bin.display(),
             game_dir = game_dir.display(),
             comps = comps,
@@ -234,7 +236,7 @@ pub fn plan_destination_changes(
 
     for mod_id in &add_order {
         CatalogBundle::ensure_reviewed(mod_id)?;
-        let batch = crate::weidu::smoke_batch_for_pub(mod_id);
+        let batch = crate::weidu::smoke_batch_for_pub(mod_id, preferred_language);
         let command =
             crate::weidu::format_weidu_command(&weidu_bin, game_dir, &batch, paths);
         steps.push(ChangePlanStep {
@@ -243,7 +245,10 @@ pub fn plan_destination_changes(
             components: batch.components,
             command,
             notes: vec![
-                "catalog-reviewed only; archive must be staged into the clone before live run".into(),
+                format!(
+                    "catalog-reviewed only; --language {} / --use-lang {}; archive must be staged into the clone before live run",
+                    batch.language_index, batch.game_lang
+                ),
             ],
         });
     }
@@ -309,11 +314,14 @@ mod tests {
                 add_mod_ids: vec!["eet".into()],
                 conflict_decisions: Vec::new(),
             },
+            "en",
         )
         .unwrap();
         assert_eq!(plan.steps.len(), 2);
         assert_eq!(plan.steps[0].kind, "uninstall");
         assert!(plan.steps[0].command.contains("--force-uninstall-list"));
+        assert!(plan.steps[0].command.contains("--language 0"));
+        assert!(plan.steps[1].command.contains("--language "));
         assert!(!plan.blocked);
         assert!(plan.analysis.is_some());
         let _ = fs::remove_dir_all(base);

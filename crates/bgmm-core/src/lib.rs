@@ -1,4 +1,4 @@
-//! BG Mod Manager core: portable data layout, game path validation, clone-first
+//! Infinity Installer core: portable data layout, game path validation, clone-first
 //! profiles, catalog browse, submit-for-review queue, and WeiDU install helpers.
 //!
 //! Hard invariants (Dec 13, 2026):

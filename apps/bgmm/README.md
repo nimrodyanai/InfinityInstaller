@@ -1,6 +1,7 @@
-# BG Mod Manager (Milestone 1 MVP)
+# Infinity Installer (Milestone 1 MVP)
 
 Portable Tauri v2 + React shell for clone-first BG:EE / BG2:EE / EET installs.
+(Internal package/binary ids may still say `bg-mod-manager` / `bgmm`.)
 
 ## Layout
 
@@ -20,6 +21,24 @@ cd apps/bgmm
 npm install
 npm run tauri dev
 ```
+
+## Release binary (embeds UI — do not use bare `cargo build` alone)
+
+```bash
+cd apps/bgmm
+npm run build
+# Prefer the Tauri CLI (sets production mode correctly):
+npx tauri build --no-bundle
+# Or: cargo build --release -p bg-mod-manager
+# (requires the default `custom-protocol` feature so the WebView loads
+# dist/ instead of http://localhost:1420)
+```
+
+Open only:
+
+`target/release/bg-mod-manager.exe`
+
+(from the repo root). Window title: **Infinity Installer**.
 
 ## Headless smoke (no GUI)
 

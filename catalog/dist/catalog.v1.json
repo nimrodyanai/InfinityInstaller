@@ -55200,26 +55200,35 @@
       "index": 12
     }
   ],
-  "publishers": [
-    {
-      "id": "g3"
-    },
-    {
-      "id": "shs"
-    },
-    {
-      "id": "ppg"
-    },
-    {
-      "id": "artisan"
-    },
-    {
-      "id": "weasel"
-    },
-    {
-      "id": "indie_github"
-    }
-  ],
+  "publishers": {
+    "publishers": [
+      {
+        "id": "g3",
+        "name": "The Gibberlings Three"
+      },
+      {
+        "id": "shs",
+        "name": "Spellhold Studios"
+      },
+      {
+        "id": "ppg",
+        "name": "Pocket Plane Group"
+      },
+      {
+        "id": "artisan",
+        "name": "The Artisan's Corner"
+      },
+      {
+        "id": "weasel",
+        "name": "Weasel Mods"
+      },
+      {
+        "id": "indie_github",
+        "name": "Independent GitHub authors"
+      }
+    ],
+    "schema_version": 1
+  },
   "rules": {
     "rules": [
       {
