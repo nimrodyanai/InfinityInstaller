@@ -196,7 +196,10 @@ function App() {
   const [publisher, setPublisher] = useState("");
   const [category, setCategory] = useState("");
   const [gameFilter, setGameFilter] = useState("");
-  const [installedOnly, setInstalledOnly] = useState(false);
+  /** Catalog list view: exclusive quick filters (checkbox UI, radio behavior). */
+  const [viewFilter, setViewFilter] = useState<
+    "all" | "installed" | "selected" | "unselected"
+  >("all");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [cloneResult, setCloneResult] = useState<CloneResult | null>(null);
@@ -234,13 +237,34 @@ function App() {
   const installedModCount = installedModIds.size;
 
   const visibleMods = useMemo(() => {
-    if (!installedOnly) return mods;
-    return mods.filter((m) => installedModIds.has(m.id));
-  }, [mods, installedOnly, installedModIds]);
+    if (viewFilter === "installed") {
+      return mods.filter((m) => installedModIds.has(m.id));
+    }
+    if (viewFilter === "selected") {
+      return mods.filter((m) => selected.has(m.id));
+    }
+    if (viewFilter === "unselected") {
+      return mods.filter((m) => !selected.has(m.id));
+    }
+    return mods;
+  }, [mods, viewFilter, installedModIds, selected]);
+
+  function toggleViewFilter(
+    next: "installed" | "selected" | "unselected",
+  ) {
+    setViewFilter((prev) => (prev === next ? "all" : next));
+  }
 
   useEffect(() => {
     void bootstrap();
   }, []);
+
+  // Live catalog filters (search + dropdowns) — no Filter button.
+  useEffect(() => {
+    void refreshCatalog(query, publisher, category, gameFilter).catch((e) =>
+      setStatus(String(e)),
+    );
+  }, [query, publisher, category, gameFilter]);
 
   useEffect(() => {
     if (!config) return;
@@ -864,22 +888,32 @@ function App() {
               <option value="EET">EET</option>
               <option value="SOD">SOD</option>
             </select>
+          </div>
+          <div className="filter-views" role="group" aria-label="Catalog view">
             <label className="filter-toggle">
               <input
                 type="checkbox"
-                checked={installedOnly}
-                onChange={(e) => setInstalledOnly(e.target.checked)}
+                checked={viewFilter === "installed"}
+                onChange={() => toggleViewFilter("installed")}
               />
               Already installed
             </label>
-            <button
-              type="button"
-              onClick={() =>
-                void refreshCatalog(query, publisher, category, gameFilter)
-              }
-            >
-              Filter
-            </button>
+            <label className="filter-toggle">
+              <input
+                type="checkbox"
+                checked={viewFilter === "selected"}
+                onChange={() => toggleViewFilter("selected")}
+              />
+              Selected
+            </label>
+            <label className="filter-toggle">
+              <input
+                type="checkbox"
+                checked={viewFilter === "unselected"}
+                onChange={() => toggleViewFilter("unselected")}
+              />
+              Not selected
+            </label>
           </div>
           <div className="mod-list">
             {visibleMods.slice(0, 200).map((m) => {
