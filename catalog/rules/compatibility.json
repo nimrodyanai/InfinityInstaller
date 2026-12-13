@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "id": "ord-dlcmerger-eefixpack",
+      "kind": "order",
+      "first": {
+        "mod_id": "dlcmerger"
+      },
+      "second": {
+        "mod_id": "eefixpack"
+      },
+      "strictness": "enforced",
+      "reason": "SoD must be merged before EE Fixpack on Steam/GOG BGEE.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-eefixpack-eet",
+      "kind": "order",
+      "first": {
+        "mod_id": "eefixpack"
+      },
+      "second": {
+        "mod_id": "eet"
+      },
+      "strictness": "enforced",
+      "reason": "Install EE Fixpack on both games before EET core import.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-eet-content",
+      "kind": "order",
+      "first": {
+        "mod_id": "eet"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "EET core import precedes native BG2/EET content mods.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-ub-bg1npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1ub"
+      },
+      "second": {
+        "mod_id": "bg1npc"
+      },
+      "strictness": "enforced",
+      "reason": "BG1 restorations before BG1 NPC Project.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-bgqe-bg1npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "bgqe"
+      },
+      "second": {
+        "mod_id": "bg1npc"
+      },
+      "strictness": "enforced",
+      "reason": "Mini-quests before BG1 NPC Project.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-itemrev-spellrev",
+      "kind": "order",
+      "first": {
+        "mod_id": "item_rev"
+      },
+      "second": {
+        "mod_id": "spell_rev"
+      },
+      "strictness": "enforced",
+      "reason": "Item Revisions before Spell Revisions is the published SR/IR order.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-spellrev-scs",
+      "kind": "order",
+      "first": {
+        "mod_id": "spell_rev"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "SCS AI must inspect spells installed by Spell Revisions.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-iwdification-scs",
+      "kind": "order",
+      "first": {
+        "mod_id": "iwdification"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "IWDification spells before SCS.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-cdtweaks-scs",
+      "kind": "order",
+      "first": {
+        "mod_id": "cdtweaks"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Tweaks Anthology before SCS.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-ascension-scs",
+      "kind": "order",
+      "first": {
+        "mod_id": "ascension"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Ascension before SCS AI.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-scs-eetend",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "eet_end"
+      },
+      "strictness": "enforced",
+      "reason": "EET_end is a finalizer.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-worldmap-eetend",
+      "kind": "order",
+      "first": {
+        "mod_id": "worldmap"
+      },
+      "second": {
+        "mod_id": "eet_end"
+      },
+      "strictness": "enforced",
+      "reason": "Worldmap before EET_end.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-iep-crossmod",
+      "kind": "order",
+      "first": {
+        "mod_id": "iepbanters"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Vanilla extended banters before crossmod pack.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-npcs-crossmod",
+      "kind": "order",
+      "first": {
+        "mod_id": "kelsey"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Joinable NPCs before the crossmod banter pack.",
+      "source": "catalog"
+    },
+    {
+      "id": "req-eetend-eet",
+      "kind": "requires",
+      "subject": {
+        "mod_id": "eet_end"
+      },
+      "any_of_targets": [
+        {
+          "mod_id": "eet"
+        }
+      ],
+      "reason": "EET_end is shipped in the EET archive and requires EET core.",
+      "source": "catalog"
+    },
+    {
+      "id": "req-bg1npcmusic-bg1npc",
+      "kind": "requires",
+      "subject": {
+        "mod_id": "bg1npcmusic"
+      },
+      "any_of_targets": [
+        {
+          "mod_id": "bg1npc"
+        }
+      ],
+      "reason": "Music pack requires BG1 NPC Project.",
+      "source": "catalog"
+    },
+    {
+      "id": "req-israbg2-isra",
+      "kind": "requires",
+      "subject": {
+        "mod_id": "isra_bg2"
+      },
+      "any_of_targets": [
+        {
+          "mod_id": "isra"
+        }
+      ],
+      "reason": "Isra BG2 continues the BG1 NPC (EET / consecutive installs).",
+      "source": "catalog"
+    },
+    {
+      "id": "conf-skipchateau-note",
+      "kind": "conflicts",
+      "severity": "soft",
+      "left": {
+        "mod_id": "skipchateauirenicus"
+      },
+      "right": {
+        "mod_id": "ub"
+      },
+      "reason": "Skip Chateau Irenicus overlaps some restored dungeon content; pick intentionally.",
+      "source": "catalog"
+    }
+  ]
+}

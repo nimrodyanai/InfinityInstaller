@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "might_and_guile",
+  "name": "Might and Guile",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Subtledoctor"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "warrior",
+    "rogue"
+  ],
+  "summary": "Warrior/rogue kit overhaul. GitHub tag-only pending asset pin.",
+  "version": "5.9.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/UnearthedArcana/Might_and_Guile"
+  },
+  "sources": [
+    {
+      "kind": "manual_browser",
+      "url": "https://github.com/UnearthedArcana/Might_and_Guile/releases",
+      "github_repo": "UnearthedArcana/Might_and_Guile",
+      "release_tag": "5.9.1"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 22,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

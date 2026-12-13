@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "wheels",
+  "name": "Wheels of Prophecy",
+  "publisher_id": "g3",
+  "authors": [
+    "DavidW",
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "tob"
+  ],
+  "summary": "Expands the Throne of Bhaal endgame.",
+  "version": "v8.5",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/quests/wheels/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/WheelsOfProphecy/releases/download/v8.5/wheels-v8.5.exe",
+      "github_repo": "Gibberlings3/WheelsOfProphecy",
+      "release_tag": "v8.5",
+      "asset_glob": "wheels-v8.5.exe",
+      "archive_type": "sfx_exe",
+      "size_bytes": 4363464,
+      "platform_filter": [
+        "windows"
+      ],
+      "sha256": "20b396e4eb7d685d8ecad8370b0bc49f2da153efb0de34ec0a64a8f951fe3cd4"
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/WheelsOfProphecy/releases/download/v8.5/lin-wheels-v8.5.tar.gz",
+      "github_repo": "Gibberlings3/WheelsOfProphecy",
+      "release_tag": "v8.5",
+      "asset_glob": "lin-wheels-v8.5.tar.gz",
+      "archive_type": "tar_gz",
+      "size_bytes": 3521828,
+      "platform_filter": [
+        "linux"
+      ],
+      "sha256": "257580e6818dd19574bcb2d90664b110a1d880f01e07c74756f2c93d455ef644"
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/WheelsOfProphecy/releases/download/v8.5/osx-wheels-v8.5.tar.gz",
+      "github_repo": "Gibberlings3/WheelsOfProphecy",
+      "release_tag": "v8.5",
+      "asset_glob": "osx-wheels-v8.5.tar.gz",
+      "archive_type": "tar_gz",
+      "size_bytes": 5301292,
+      "platform_filter": [
+        "macos"
+      ],
+      "sha256": "0effeb96b2f7f89ab8e3bd116f805d5dd8b644a08fdb8e7b484bcb2ab3ed7247"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "04_big_quests",
+  "default_order_weight": 80,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

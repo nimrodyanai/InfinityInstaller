@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "thecalling",
+  "name": "The Calling",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "fixpack_restoration",
+  "tags": [
+    "restoration",
+    "bg1"
+  ],
+  "summary": "Restores the BG1 Calling / dual-class quest content.",
+  "version": "v6",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/quests/thecalling/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/The_Calling/releases/download/v6/the-calling-v6.iemod",
+      "github_repo": "Gibberlings3/The_Calling",
+      "release_tag": "v6",
+      "asset_glob": "the-calling-v6.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 46238743,
+      "sha256": "a9b7464dcb23f07e200c7430b1013cf695a815f8b327b62e33d3818b3d584ffa"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 60,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

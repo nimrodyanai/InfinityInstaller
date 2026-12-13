@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "bg1ub",
+  "name": "BG1 Unfinished Business",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "fixpack_restoration",
+  "tags": [
+    "restoration",
+    "bg1"
+  ],
+  "summary": "Restores cut BG1 content for EE/EET.",
+  "version": "v17.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://pocketplane.net/modlist/index.php"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/bg1ub/releases/download/v17.1/bg1-unfinished-business-v17.1.iemod",
+      "github_repo": "Pocket-Plane-Group/bg1ub",
+      "release_tag": "v17.1",
+      "asset_glob": "bg1-unfinished-business-v17.1.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 14579031,
+      "sha256": "5a525eb37f68f63706a5120fc4900b68b00b46ff755583fa6ced1fc456cf8104"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 40,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

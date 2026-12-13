@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "isra",
+  "name": "Isra NPC for BG",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bg1"
+  ],
+  "summary": "Joinable paladin NPC for BG1.",
+  "version": "v3.5",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://mods.shsforums.net/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/SpellholdStudios/Isra_NPC/releases/download/v3.5/isra-npc-for-bg-v3.5.iemod",
+      "github_repo": "SpellholdStudios/Isra_NPC",
+      "release_tag": "v3.5",
+      "asset_glob": "isra-npc-for-bg-v3.5.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 5742766,
+      "sha256": "1e66f25204e4fd2eda29f234a3ff1353821538babc4b42c603ec9cfaae42e5f9"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

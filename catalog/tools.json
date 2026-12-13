@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "tools": [
+    {
+      "id": "weidu",
+      "name": "WeiDU",
+      "vendor": "WeiDUorg",
+      "version": "v251.00",
+      "license_url": "https://github.com/WeiDUorg/weidu/blob/master/COPYING",
+      "notes": "Official WeiDUorg release only. Confirm license before bundling in a future app zip. SHA-256 checked before every run in Milestone 1.",
+      "sources": [
+        {
+          "kind": "github_release",
+          "url": "https://github.com/WeiDUorg/weidu/releases/download/v251.00/WeiDU-Windows-251.zip",
+          "github_repo": "WeiDUorg/weidu",
+          "release_tag": "v251.00",
+          "asset_glob": "WeiDU-Windows-251.zip",
+          "archive_type": "zip",
+          "sha256": "a54c6198d6ebed8139793fcacb225500d563657c23fc775b840383f9750493d8",
+          "size_bytes": 2322613,
+          "platform": "windows"
+        },
+        {
+          "kind": "github_release",
+          "url": "https://github.com/WeiDUorg/weidu/releases/download/v251.00/WeiDU-Linux-251.zip",
+          "github_repo": "WeiDUorg/weidu",
+          "release_tag": "v251.00",
+          "asset_glob": "WeiDU-Linux-251.zip",
+          "archive_type": "zip",
+          "sha256": "3e1a34ec5d6e934b1d4a34541a1312d0170b120c6efe903a732415acde3bd3c0",
+          "size_bytes": 2723764,
+          "platform": "linux"
+        },
+        {
+          "kind": "github_release",
+          "url": "https://github.com/WeiDUorg/weidu/releases/download/v251.00/WeiDU-Mac-ARM-251.zip",
+          "github_repo": "WeiDUorg/weidu",
+          "release_tag": "v251.00",
+          "asset_glob": "WeiDU-Mac-ARM-251.zip",
+          "archive_type": "zip",
+          "sha256": "ba050f5a02f56865667adee7ec1c525a34313928182301081b5ec278c29096be",
+          "size_bytes": 2436465,
+          "platform": "macos"
+        }
+      ]
+    },
+    {
+      "id": "7zip",
+      "name": "7-Zip extra (7zz)",
+      "vendor": "Igor Pavlov / ip7z",
+      "version": "26.06",
+      "license_url": "https://www.7-zip.org/license.txt",
+      "notes": "Official 7-Zip extra package from the ip7z GitHub mirror of 7-zip.org releases. Not a mod archive.",
+      "sources": [
+        {
+          "kind": "github_release",
+          "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-extra.7z",
+          "github_repo": "ip7z/7zip",
+          "release_tag": "26.06",
+          "asset_glob": "7z2606-extra.7z",
+          "archive_type": "7z",
+          "sha256": "396c180f12d2247c24b0b1fcd482c6fc2a2700f61211ffede1061dd971f5e104",
+          "size_bytes": 1758340,
+          "platform": "windows"
+        },
+        {
+          "kind": "github_release",
+          "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-linux-x64.tar.xz",
+          "github_repo": "ip7z/7zip",
+          "release_tag": "26.06",
+          "asset_glob": "7z2606-linux-x64.tar.xz",
+          "archive_type": "tar_xz",
+          "sha256": "2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e",
+          "size_bytes": 1575552,
+          "platform": "linux"
+        },
+        {
+          "kind": "github_release",
+          "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-mac.tar.xz",
+          "github_repo": "ip7z/7zip",
+          "release_tag": "26.06",
+          "asset_glob": "7z2606-mac.tar.xz",
+          "archive_type": "tar_xz",
+          "sha256": "b6f17920b4240940461dac8ef4009891881ac44d2a5ead625ede2ec8472185dd",
+          "size_bytes": 965712,
+          "platform": "macos"
+        }
+      ]
+    }
+  ]
+}

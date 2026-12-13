@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "bg1npc",
+  "name": "The BG1 NPC Project",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "bg1",
+    "banter",
+    "romance"
+  ],
+  "summary": "Friendship, banter, and romances for the original BG1 NPCs.",
+  "version": "v32",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/npcs/bg1npc/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/BG1NPC/releases/download/v32/the-bg1npc-project-v32.iemod",
+      "github_repo": "Gibberlings3/BG1NPC",
+      "release_tag": "v32",
+      "asset_glob": "the-bg1npc-project-v32.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 27617013,
+      "sha256": "8e34f397e960b1b990350b5ef101562db066cbe91d8c35eda60baf24f452b1bc"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 20,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

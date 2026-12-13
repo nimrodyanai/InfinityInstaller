@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "paina",
+  "name": "Pai'Na",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "artisan",
+    "bg2"
+  ],
+  "summary": "Drow ranger NPC for BG2EE. GitHub tag-only pending asset pin.",
+  "version": "v1.9",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "manual_browser",
+      "url": "https://github.com/TheArtisanBG/Pai-Na-NPC-mod-for-BG2-EE/releases",
+      "github_repo": "TheArtisanBG/Pai-Na-NPC-mod-for-BG2-EE",
+      "release_tag": "v1.9"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 34,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

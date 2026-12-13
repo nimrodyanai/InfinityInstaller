@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "ntotsc",
+  "name": "Northern Tales of the Sword Coast",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "bg1",
+    "areas"
+  ],
+  "summary": "Classic BG1 area/quest expansion, EE-updated.",
+  "version": "v5.0.0",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://mods.shsforums.net/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/NTotSC/releases/download/v5.0.0/northern-tales-of-the-sword-coast-5.0.0.iemod",
+      "github_repo": "SpellholdStudios/NTotSC",
+      "release_tag": "v5.0.0",
+      "asset_glob": "northern-tales-of-the-sword-coast-5.0.0.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 134984846,
+      "sha256": "5af359031537bfd55b0f13d10aae3ef8dc863b754d6bf584d7275dece613d4ce"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "04_big_quests",
+  "default_order_weight": 40,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

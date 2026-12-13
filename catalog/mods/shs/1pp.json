@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "1pp",
+  "name": "One Pixel Productions",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "graphics",
+    "animations"
+  ],
+  "summary": "Paperdoll, weapon, and animation graphical overhaul.",
+  "version": "v4.2.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://mods.shsforums.net/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/SpellholdStudios/1pp/releases/download/v4.2.1/1pp-v4.2.1.iemod",
+      "github_repo": "SpellholdStudios/1pp",
+      "release_tag": "v4.2.1",
+      "asset_glob": "1pp-v4.2.1.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 162096822,
+      "sha256": "ec41c224dddf160c624624d6ad2f557988f508056a9b8f4a760c24024e4f84c6"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 80,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

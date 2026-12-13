@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "iepbanters",
+  "name": "IEP Extended Banters",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "bg2"
+  ],
+  "summary": "Extended interjections and banters for BG2 NPCs.",
+  "version": "v5.9",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://mods.shsforums.net/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/SpellholdStudios/IEP_Extended_Banter/releases/download/v5.9/iep-extended-banters-v5.9.iemod",
+      "github_repo": "SpellholdStudios/IEP_Extended_Banter",
+      "release_tag": "v5.9",
+      "asset_glob": "iep-extended-banters-v5.9.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 2545102,
+      "sha256": "a79b06ec3b70f680da323703a0a5ef7fb59fa01bef80e371c518d1bebe4375e8"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 15,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

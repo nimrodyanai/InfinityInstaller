@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "iwdification",
+  "name": "IWDification",
+  "publisher_id": "g3",
+  "authors": [
+    "CamDawg",
+    "The Gibberlings Three"
+  ],
+  "primary_category": "spells_magic",
+  "tags": [
+    "iwd",
+    "spells"
+  ],
+  "summary": "Brings Icewind Dale spells and resources into BGEE/BG2EE/EET.",
+  "version": "v11",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/other/iwdification/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/iwdification/releases/download/v11/iwdification-v11.iemod",
+      "github_repo": "Gibberlings3/iwdification",
+      "release_tag": "v11",
+      "asset_glob": "iwdification-v11.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 44166170,
+      "sha256": "4af9d463d3b4afe1e296fe056b6c93e9b6b95e5bcb5541eca81dcbb8ba15db3f"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "09_spells",
+  "default_order_weight": 30,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

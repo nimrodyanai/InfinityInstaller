@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "crossmodbg2",
+  "name": "Crossmod Banter Pack for BG2",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "crossmod"
+  ],
+  "summary": "Banters between third-party BG2 NPCs.",
+  "version": "v30",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/npcs/crossmod/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II/releases/download/v30/crossmod-banter-pack-for-baldurs-gate-ii-v30.iemod",
+      "github_repo": "Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II",
+      "release_tag": "v30",
+      "asset_glob": "crossmod-banter-pack-for-baldurs-gate-ii-v30.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 3715445,
+      "sha256": "6b1555d1cf6f146f13a0c12a32008f5b586d3e063265387f42fca679ef8fe3e3"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 200,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

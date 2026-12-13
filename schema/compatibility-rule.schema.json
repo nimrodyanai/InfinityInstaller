@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nimrodyanai/InfinityInstaller/schema/compatibility-rule.schema.json",
+  "title": "CompatibilityRulesFile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "rules"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "rules": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/RequiresRule" },
+          { "$ref": "#/$defs/ConflictsRule" },
+          { "$ref": "#/$defs/OrderRule" }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "ComponentSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mod_id"],
+      "properties": {
+        "mod_id": { "type": "string", "minLength": 1 },
+        "components": {
+          "type": "array",
+          "items": { "oneOf": [{ "type": "integer" }, { "type": "string" }] }
+        },
+        "games": {
+          "type": "array",
+          "items": { "enum": ["BGEE", "SOD", "BG2EE", "EET"] }
+        }
+      }
+    },
+    "RequiresRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "subject", "any_of_targets", "reason", "source"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "requires" },
+        "subject": { "$ref": "#/$defs/ComponentSelector" },
+        "any_of_targets": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/ComponentSelector" }
+        },
+        "auto_select_default": { "$ref": "#/$defs/ComponentSelector" },
+        "reason": { "type": "string" },
+        "source": { "enum": ["tp2", "mod_ini", "catalog"] },
+        "unverified": {
+          "type": "boolean",
+          "description": "True for BWS-imported candidates not yet checked against live EE tp2 files."
+        }
+      }
+    },
+    "ConflictsRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "severity", "left", "right", "reason", "source"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "conflicts" },
+        "severity": { "enum": ["hard", "soft"] },
+        "left": { "$ref": "#/$defs/ComponentSelector" },
+        "right": { "$ref": "#/$defs/ComponentSelector" },
+        "preferred": { "enum": ["left", "right"] },
+        "reason": { "type": "string" },
+        "source": { "enum": ["tp2", "mod_ini", "catalog"] },
+        "unverified": { "type": "boolean" }
+      }
+    },
+    "OrderRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "first", "second", "strictness", "source"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "const": "order" },
+        "first": { "$ref": "#/$defs/ComponentSelector" },
+        "second": { "$ref": "#/$defs/ComponentSelector" },
+        "strictness": { "enum": ["enforced", "recommended"] },
+        "reason": { "type": "string" },
+        "source": { "enum": ["mod_ini", "tp2_metadata", "catalog"] },
+        "unverified": { "type": "boolean" }
+      }
+    }
+  }
+}

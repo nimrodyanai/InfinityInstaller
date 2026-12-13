@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "c#endlessbg1",
+  "name": "Endless BG1",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "bg1",
+    "sod"
+  ],
+  "summary": "Extends the BG1 ending so the story continues more smoothly into SoD/EET.",
+  "version": "v20.2",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/other/endlessbg1/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/EndlessBG1/releases/download/v20.2/endless-bg1-mod-20.2.iemod",
+      "github_repo": "Gibberlings3/EndlessBG1",
+      "release_tag": "v20.2",
+      "asset_glob": "endless-bg1-mod-20.2.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 2566442,
+      "sha256": "0c60da8681abf218e8b1be951f45660f5070d08d89e9ff34859c77330da0a740"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 90,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

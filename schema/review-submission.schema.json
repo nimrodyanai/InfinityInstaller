@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nimrodyanai/InfinityInstaller/schema/review-submission.schema.json",
+  "title": "CatalogReviewQueue",
+  "description": "Submit-for-review queue. Never an install path. Maintainer triage only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "installable", "submissions"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "installable": {
+      "const": false,
+      "description": "Queue records must never be treated as catalog-reviewed installable mods."
+    },
+    "submissions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/CatalogReviewSubmission" }
+    }
+  },
+  "$defs": {
+    "CatalogReviewSubmission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "official_download_url",
+        "publisher",
+        "game",
+        "status",
+        "submitted_at"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "official_download_url": { "type": "string", "format": "uri" },
+        "homepage_url": { "type": "string", "format": "uri" },
+        "forum_url": { "type": "string", "format": "uri" },
+        "publisher": { "type": "string", "minLength": 1 },
+        "game": { "enum": ["BGEE", "BG2EE", "EET"] },
+        "notes": { "type": "string" },
+        "status": { "enum": ["pending", "needs_info", "accepted", "rejected"] },
+        "submitted_at": { "type": "string", "format": "date-time" },
+        "reviewer_notes": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "stratagems",
+  "name": "Sword Coast Stratagems",
+  "publisher_id": "g3",
+  "authors": [
+    "DavidW"
+  ],
+  "primary_category": "tactical_ai",
+  "tags": [
+    "ai",
+    "tactical",
+    "scs"
+  ],
+  "summary": "Tactical AI and encounter overhaul. Spell components belong in the spells phase; AI in the finalizer phase (split in Milestone 1 via live tp2).",
+  "version": "v35.21",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/ai/scs/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/SwordCoastStratagems/releases/download/v35.21/stratagems-35.21.exe",
+      "github_repo": "Gibberlings3/SwordCoastStratagems",
+      "release_tag": "v35.21",
+      "asset_glob": "stratagems-35.21.exe",
+      "archive_type": "sfx_exe",
+      "size_bytes": 58464696,
+      "platform_filter": [
+        "windows"
+      ],
+      "sha256": "7e8754e1bb541fce1686314e0d4967b66c5740615907521dca5e63153326602f"
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/SwordCoastStratagems/releases/download/v35.21/lin-stratagems-35.21.zip",
+      "github_repo": "Gibberlings3/SwordCoastStratagems",
+      "release_tag": "v35.21",
+      "asset_glob": "lin-stratagems-35.21.zip",
+      "archive_type": "zip",
+      "size_bytes": 58517195,
+      "platform_filter": [
+        "linux"
+      ],
+      "sha256": "dd6b0dbe3b9f65cf70e5f57601ff667c791e968a62136254292e7521a6be99cb"
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/SwordCoastStratagems/releases/download/v35.21/osx-stratagems-35.21.zip",
+      "github_repo": "Gibberlings3/SwordCoastStratagems",
+      "release_tag": "v35.21",
+      "asset_glob": "osx-stratagems-35.21.zip",
+      "archive_type": "zip",
+      "size_bytes": 59787494,
+      "platform_filter": [
+        "macos"
+      ],
+      "sha256": "a96a20fb15e1e4da0738d38fc0194af3b40f67b3ec345d34ee802643dddcf280"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "12_tactical_ai_finalizers",
+  "default_order_weight": 40,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "setup_keldorn_rom",
+  "name": "Keldorn Romance",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "romance",
+    "bg2"
+  ],
+  "summary": "Romance for Keldorn in BG2EE/EET.",
+  "version": "v8.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/npcs/keldorn/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Keldorn_Romance/releases/download/v8.1/berelindes-keldorn-romance-8.1.iemod",
+      "github_repo": "Gibberlings3/Keldorn_Romance",
+      "release_tag": "v8.1",
+      "asset_glob": "berelindes-keldorn-romance-8.1.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 7175258,
+      "sha256": "06b572dd1e89129bc8087f5cbc6971cbb49f7b65c9daa2d5c3139e5735c2724d"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 60,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

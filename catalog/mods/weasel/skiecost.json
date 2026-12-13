@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "skiecost",
+  "name": "Skie: The Cost of One Girl's Soul",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "skie",
+    "sod",
+    "weasel"
+  ],
+  "summary": "Skie plot expansion. Official Weasel Mods page; SHA-256 pending guided download.",
+  "version": "unknown",
+  "supported_games": [
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://weaselmods.net/skie-the-cost-of-one-girls-soul/"
+  },
+  "sources": [
+    {
+      "kind": "manual_browser",
+      "url": "https://weaselmods.net/skie-the-cost-of-one-girls-soul/",
+      "archive_type": "zip"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 90,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

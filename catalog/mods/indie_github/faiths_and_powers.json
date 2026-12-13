@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "faiths_and_powers",
+  "name": "Faiths & Powers",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Subtledoctor"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "cleric"
+  ],
+  "summary": "Cleric/druid kit and sphere overhaul. GitHub tag-only pending asset pin.",
+  "version": "0.92",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/UnearthedArcana/Faiths_and_Powers"
+  },
+  "sources": [
+    {
+      "kind": "manual_browser",
+      "url": "https://github.com/UnearthedArcana/Faiths_and_Powers/releases",
+      "github_repo": "UnearthedArcana/Faiths_and_Powers",
+      "release_tag": "0.92"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 20,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

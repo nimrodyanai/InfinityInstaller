@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "c#sb_towers",
+  "name": "Balduran's Seatower",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "bg1",
+    "area"
+  ],
+  "summary": "Adds Balduran's Seatower to BG1/EET.",
+  "version": "v1_Beta260923",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/quests/baldurans-seatower/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/BS_Baldurans_Seatower/releases/download/v1_Beta260923/bs-baldurans-seatower-v1.0_beta260923.iemod",
+      "github_repo": "Gibberlings3/BS_Baldurans_Seatower",
+      "release_tag": "v1_Beta260923",
+      "asset_glob": "bs-baldurans-seatower-v1.0_beta260923.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 183506239,
+      "sha256": "b37467ced53f5ed53e1789a40e1c53bc302e4a84dbb99be53a8da7e687bf1d9d"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "04_big_quests",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

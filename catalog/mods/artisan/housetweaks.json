@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "housetweaks",
+  "name": "Artisan's House Tweaks",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "rules_tweaks",
+  "tags": [
+    "artisan",
+    "tweaks"
+  ],
+  "summary": "Artisan house-rule tweaks. GitHub tag-only pending asset pin.",
+  "version": "v2.5a",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "manual_browser",
+      "url": "https://github.com/TheArtisanBG/House-Rule-Tweaks/releases",
+      "github_repo": "TheArtisanBG/House-Rule-Tweaks",
+      "release_tag": "v2.5a"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "11_rules_tweaks",
+  "default_order_weight": 60,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

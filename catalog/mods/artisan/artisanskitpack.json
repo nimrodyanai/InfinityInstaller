@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "artisanskitpack",
+  "name": "The Artisan's Kitpack",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "artisan"
+  ],
+  "summary": "High-polish kits for EE. GitHub tag-only pending asset pin.",
+  "version": "v4.81a",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "manual_browser",
+      "url": "https://github.com/TheArtisanBG/The-Artisan-s-Kitpack/releases",
+      "github_repo": "TheArtisanBG/The-Artisan-s-Kitpack",
+      "release_tag": "v4.81a"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 40,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "hiddengameplayoptions",
+  "name": "Hidden Gameplay Options",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "rules_tweaks",
+  "tags": [
+    "options",
+    "ui"
+  ],
+  "summary": "Exposes hidden EE gameplay and UI options.",
+  "version": "v5.3",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-HiddenGameplayOptions"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-HiddenGameplayOptions/releases/download/v5.3/A7-HiddenGameplayOptions-v5.3.iemod",
+      "github_repo": "Argent77/A7-HiddenGameplayOptions",
+      "release_tag": "v5.3",
+      "asset_glob": "A7-HiddenGameplayOptions-v5.3.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 1462487,
+      "sha256": "2b649e01632b68f543d385d1036de7e9940f5e9273e438e1276b341023f01b5a"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 40,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

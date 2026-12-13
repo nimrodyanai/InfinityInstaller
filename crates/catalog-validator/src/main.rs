@@ -1,0 +1,794 @@
+//! Infinity Installer catalog CLI: schema validation, DAG checks, bundle compile.
+//!
+//! Installable mods are catalog-reviewed entries only. The submit-for-review
+//! queue is never an install path.
+
+use clap::{Parser, Subcommand};
+use regex::Regex;
+use serde::Deserialize;
+use serde_json::Value;
+use sha2::{Digest, Sha256};
+use std::collections::{HashMap, HashSet};
+use std::fs;
+use std::path::{Path, PathBuf};
+use thiserror::Error;
+use walkdir::WalkDir;
+
+const BLOCKED_HOST_FRAGMENTS: &[&str] = &[
+    "ee-mod-setup",
+    "eemodsetup",
+    "ee_mod_setup",
+    "github.com/ee-mod-setup",
+];
+
+#[derive(Parser, Debug)]
+#[command(
+    name = "catalog-validator",
+    about = "Validate and compile the Infinity Installer link-only catalog"
+)]
+struct Cli {
+    #[command(subcommand)]
+    command: Commands,
+}
+
+#[derive(Subcommand, Debug)]
+enum Commands {
+    /// Validate catalog JSON, check order DAG, compile catalog.v1.json
+    Validate {
+        #[arg(long, default_value = "catalog")]
+        catalog: PathBuf,
+        #[arg(long, default_value = "schema")]
+        schema: PathBuf,
+        #[arg(long, default_value = "catalog/VALIDATION.md")]
+        report: PathBuf,
+        #[arg(long, default_value = "catalog/dist/catalog.v1.json")]
+        bundle: PathBuf,
+    },
+    /// Parse BWS/BWP Connections-style INI as unverified candidate rules (stdout JSON)
+    ImportBws {
+        #[arg(long)]
+        file: PathBuf,
+    },
+}
+
+#[derive(Debug, Error)]
+enum AppError {
+    #[error("{0}")]
+    Message(String),
+    #[error(transparent)]
+    Io(#[from] std::io::Error),
+    #[error(transparent)]
+    Json(#[from] serde_json::Error),
+}
+
+type Result<T> = std::result::Result<T, AppError>;
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PublishersFile {
+    schema_version: u32,
+    publishers: Vec<Publisher>,
+}
+
+#[derive(Debug, Deserialize, Clone)]
+#[serde(deny_unknown_fields)]
+struct Publisher {
+    id: String,
+    #[allow(dead_code)]
+    name: String,
+    #[allow(dead_code)]
+    short_name: String,
+    #[allow(dead_code)]
+    homepage_url: String,
+    #[serde(default)]
+    #[allow(dead_code)]
+    github_org: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PhasesFile {
+    #[allow(dead_code)]
+    schema_version: u32,
+    phases: Vec<Phase>,
+}
+
+#[derive(Debug, Deserialize, Clone)]
+#[serde(deny_unknown_fields)]
+struct Phase {
+    id: String,
+    index: u32,
+    #[allow(dead_code)]
+    name: String,
+    #[allow(dead_code)]
+    description: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+#[allow(dead_code)]
+struct ModEntry {
+    schema_version: u32,
+    id: String,
+    #[serde(default)]
+    tp2_aliases: Option<Vec<String>>,
+    name: String,
+    publisher_id: String,
+    authors: Vec<String>,
+    primary_category: String,
+    tags: Vec<String>,
+    summary: String,
+    version: String,
+    supported_games: Vec<String>,
+    supported_platforms: Vec<String>,
+    languages: Vec<Value>,
+    links: Value,
+    sources: Vec<Value>,
+    label_type: String,
+    default_phase: String,
+    default_order_weight: i64,
+    components: Vec<Value>,
+    review_status: String,
+    #[serde(default)]
+    tested_eet_version: Option<String>,
+    #[serde(default)]
+    notes: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct RulesFile {
+    rules: Vec<Rule>,
+}
+
+#[derive(Debug, Deserialize, Clone)]
+#[serde(tag = "kind")]
+enum Rule {
+    #[serde(rename = "requires")]
+    Requires {
+        id: String,
+        subject: Selector,
+        any_of_targets: Vec<Selector>,
+    },
+    #[serde(rename = "conflicts")]
+    Conflicts {
+        id: String,
+        left: Selector,
+        right: Selector,
+    },
+    #[serde(rename = "order")]
+    Order {
+        id: String,
+        first: Selector,
+        second: Selector,
+        #[serde(default)]
+        #[allow(dead_code)]
+        strictness: Option<String>,
+    },
+}
+
+#[derive(Debug, Deserialize, Clone)]
+struct Selector {
+    mod_id: String,
+}
+
+#[derive(Debug, Deserialize)]
+struct ReviewQueue {
+    installable: bool,
+    #[serde(default)]
+    submissions: Vec<Value>,
+}
+
+struct Finding {
+    level: &'static str,
+    path: String,
+    message: String,
+}
+
+fn main() {
+    let cli = Cli::parse();
+    let code = match cli.command {
+        Commands::Validate {
+            catalog,
+            schema,
+            report,
+            bundle,
+        } => match validate_cmd(&catalog, &schema, &report, &bundle) {
+            Ok(n) if n == 0 => 0,
+            Ok(_) => 1,
+            Err(e) => {
+                eprintln!("error: {e}");
+                2
+            }
+        },
+        Commands::ImportBws { file } => match import_bws(&file) {
+            Ok(()) => 0,
+            Err(e) => {
+                eprintln!("error: {e}");
+                2
+            }
+        },
+    };
+    std::process::exit(code);
+}
+
+fn validate_cmd(
+    catalog: &Path,
+    schema_dir: &Path,
+    report_path: &Path,
+    bundle_path: &Path,
+) -> Result<usize> {
+    let mut findings: Vec<Finding> = Vec::new();
+
+    let publishers: PublishersFile = load_json(&catalog.join("publishers.json"))?;
+    let phases: PhasesFile = load_json(&catalog.join("phases.json"))?;
+    let categories: Value = load_value(&catalog.join("categories.json"))?;
+    let tools: Value = load_value(&catalog.join("tools.json"))?;
+    let queue: ReviewQueue = load_json(&catalog.join("review-queue/submissions.json"))?;
+    let rules: RulesFile = load_json(&catalog.join("rules/compatibility.json"))?;
+
+    ensure_schema_files(schema_dir, &mut findings);
+    if publishers.schema_version != 1 {
+        findings.push(Finding {
+            level: "error",
+            path: "catalog/publishers.json".into(),
+            message: "schema_version must be 1".into(),
+        });
+    }
+
+    if queue.installable {
+        findings.push(Finding {
+            level: "error",
+            path: "catalog/review-queue/submissions.json".into(),
+            message: "review queue must set installable=false (not an install path)".into(),
+        });
+    }
+
+    let publisher_ids: HashSet<String> = publishers.publishers.iter().map(|p| p.id.clone()).collect();
+    let phase_ids: HashSet<String> = phases.phases.iter().map(|p| p.id.clone()).collect();
+    let mut phase_index: HashMap<String, u32> = HashMap::new();
+    for p in &phases.phases {
+        phase_index.insert(p.id.clone(), p.index);
+    }
+
+    let mut mods: Vec<(PathBuf, Value)> = Vec::new();
+    let mods_root = catalog.join("mods");
+    for entry in WalkDir::new(&mods_root).into_iter().filter_map(|e| e.ok()) {
+        if entry.file_type().is_file()
+            && entry.path().extension().and_then(|s| s.to_str()) == Some("json")
+        {
+            let value = load_value(entry.path())?;
+            if let Err(e) = serde_json::from_value::<ModEntry>(value.clone()) {
+                findings.push(error(entry.path(), &format!("mod schema: {e}")));
+            }
+            mods.push((entry.path().to_path_buf(), value));
+        }
+    }
+
+    if mods.len() < 50 || mods.len() > 75 {
+        findings.push(Finding {
+            level: "warning",
+            path: "catalog/mods".into(),
+            message: format!(
+                "Milestone 0 target is 50–75 seed mods; found {}",
+                mods.len()
+            ),
+        });
+    }
+
+    let sha_re = Regex::new(r"^[a-f0-9]{64}$").unwrap();
+    let mut mod_ids: HashSet<String> = HashSet::new();
+    let mut id_to_phase: HashMap<String, String> = HashMap::new();
+    let mut id_to_weight: HashMap<String, i64> = HashMap::new();
+    let mut publisher_counts: HashMap<String, usize> = HashMap::new();
+    let mut missing_sha = 0usize;
+    let mut eet_pinned = false;
+
+    for (path, value) in &mods {
+        let id = value.get("id").and_then(|v| v.as_str()).unwrap_or("");
+        if id.is_empty() {
+            findings.push(error(path, "missing id"));
+            continue;
+        }
+        if !mod_ids.insert(id.to_string()) {
+            findings.push(error(path, &format!("duplicate mod id `{id}`")));
+        }
+        let pub_id = value
+            .get("publisher_id")
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
+        if !publisher_ids.contains(pub_id) {
+            findings.push(error(path, &format!("unknown publisher_id `{pub_id}`")));
+        } else {
+            *publisher_counts.entry(pub_id.to_string()).or_default() += 1;
+        }
+        let phase = value
+            .get("default_phase")
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
+        if !phase_ids.contains(phase) {
+            findings.push(error(path, &format!("unknown default_phase `{phase}`")));
+        }
+        id_to_phase.insert(id.to_string(), phase.to_string());
+        id_to_weight.insert(
+            id.to_string(),
+            value
+                .get("default_order_weight")
+                .and_then(|v| v.as_i64())
+                .unwrap_or(500),
+        );
+
+        if value.get("review_status").and_then(|v| v.as_str()) != Some("catalog_reviewed") {
+            findings.push(error(
+                path,
+                "installable catalog entries must have review_status=catalog_reviewed",
+            ));
+        }
+
+        let raw = fs::read_to_string(path)?;
+        if raw.to_ascii_lowercase().contains("sha1") && !raw.to_ascii_lowercase().contains("sha256")
+        {
+            findings.push(error(path, "SHA-1 is forbidden; use SHA-256 only"));
+        }
+        if raw.to_ascii_lowercase().contains("\"sha1\"") {
+            findings.push(error(path, "SHA-1 field is forbidden"));
+        }
+
+        if let Some(sources) = value.get("sources").and_then(|v| v.as_array()) {
+            for (i, src) in sources.iter().enumerate() {
+                let kind = src.get("kind").and_then(|v| v.as_str()).unwrap_or("");
+                let url = src.get("url").and_then(|v| v.as_str()).unwrap_or("");
+                for blocked in BLOCKED_HOST_FRAGMENTS {
+                    if url.to_ascii_lowercase().contains(blocked) {
+                        findings.push(error(
+                            path,
+                            &format!("source[{i}] uses blocked host fragment `{blocked}` (EE Mod Setup is not a source)"),
+                        ));
+                    }
+                }
+                if !(url.starts_with("https://") || url.starts_with("http://")) {
+                    findings.push(error(path, &format!("source[{i}] url must be http(s)")));
+                }
+                match src.get("sha256") {
+                    Some(Value::String(h)) => {
+                        if !sha_re.is_match(h) {
+                            findings.push(error(
+                                path,
+                                &format!("source[{i}] sha256 must be 64 lowercase hex chars"),
+                            ));
+                        }
+                    }
+                    Some(_) => findings.push(error(path, &format!("source[{i}] sha256 must be a string"))),
+                    None => {
+                        missing_sha += 1;
+                        if kind == "manual_browser" {
+                            findings.push(Finding {
+                                level: "warning",
+                                path: path.display().to_string(),
+                                message: format!(
+                                    "source[{i}] ({kind}) has no SHA-256 pin yet; not an installable download until pinned"
+                                ),
+                            });
+                        } else {
+                            findings.push(error(
+                                path,
+                                &format!("source[{i}] ({kind}) must include a SHA-256 pin"),
+                            ));
+                        }
+                    }
+                }
+            }
+        }
+
+        if id == "eet" {
+            eet_pinned = value
+                .get("sources")
+                .and_then(|v| v.as_array())
+                .into_iter()
+                .flatten()
+                .any(|s| {
+                    s.get("sha256")
+                        .and_then(|v| v.as_str())
+                        .map(|h| h.starts_with("f723a6ac") && h.ends_with("caee"))
+                        .unwrap_or(false)
+                });
+            let version = value.get("version").and_then(|v| v.as_str()).unwrap_or("");
+            if version != "v15.0" {
+                findings.push(Finding {
+                    level: "warning",
+                    path: path.display().to_string(),
+                    message: format!("EET version is `{version}`; design pins reviewed v15.0"),
+                });
+            }
+        }
+    }
+
+    if !eet_pinned {
+        findings.push(Finding {
+            level: "error",
+            path: "catalog/mods".into(),
+            message: "EET v15.0 Windows archive must be pinned by SHA-256 f723a6ac…caee".into(),
+        });
+    }
+
+    for required_pub in ["g3", "shs", "ppg", "artisan", "weasel", "indie_github"] {
+        if publisher_counts.get(required_pub).copied().unwrap_or(0) == 0 {
+            findings.push(Finding {
+                level: "error",
+                path: "catalog/mods".into(),
+                message: format!("seed catalog missing publisher `{required_pub}`"),
+            });
+        }
+    }
+
+    // Rule referential integrity + order DAG
+    let mut adj: HashMap<String, HashSet<String>> = HashMap::new();
+    let mut indeg: HashMap<String, usize> = HashMap::new();
+    for id in &mod_ids {
+        indeg.entry(id.clone()).or_insert(0);
+    }
+    for rule in &rules.rules {
+        match rule {
+            Rule::Requires {
+                id,
+                subject,
+                any_of_targets,
+            } => {
+                check_mod(&subject.mod_id, &mod_ids, id, &mut findings);
+                for t in any_of_targets {
+                    check_mod(&t.mod_id, &mod_ids, id, &mut findings);
+                }
+            }
+            Rule::Conflicts {
+                id, left, right, ..
+            } => {
+                check_mod(&left.mod_id, &mod_ids, id, &mut findings);
+                check_mod(&right.mod_id, &mod_ids, id, &mut findings);
+            }
+            Rule::Order { id, first, second, .. } => {
+                check_mod(&first.mod_id, &mod_ids, id, &mut findings);
+                check_mod(&second.mod_id, &mod_ids, id, &mut findings);
+                if mod_ids.contains(&first.mod_id) && mod_ids.contains(&second.mod_id) {
+                    let added = adj
+                        .entry(first.mod_id.clone())
+                        .or_default()
+                        .insert(second.mod_id.clone());
+                    if added {
+                        *indeg.entry(second.mod_id.clone()).or_insert(0) += 1;
+                        indeg.entry(first.mod_id.clone()).or_insert(0);
+                    }
+                }
+            }
+        }
+    }
+
+    let (order, cycle) = topo_sort(&mod_ids, &adj, &indeg, &phase_index, &id_to_phase, &id_to_weight);
+    if let Some(cycle) = cycle {
+        findings.push(Finding {
+            level: "error",
+            path: "catalog/rules/compatibility.json".into(),
+            message: format!("order DAG cycle involving: {}", cycle.join(" -> ")),
+        });
+    }
+
+    let errors = findings.iter().filter(|f| f.level == "error").count();
+    let warnings = findings.iter().filter(|f| f.level == "warning").count();
+
+    let rules_value = load_value(&catalog.join("rules/compatibility.json"))?;
+    let bundle_obj = compile_bundle(
+        &publishers,
+        &phases,
+        &categories,
+        &tools,
+        &mods,
+        &rules_value,
+        rules.rules.len(),
+        &order,
+    )?;
+    if let Some(parent) = bundle_path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let bundle_json = serde_json::to_vec_pretty(&bundle_obj)?;
+    fs::write(bundle_path, &bundle_json)?;
+    let mut hasher = Sha256::new();
+    hasher.update(&bundle_json);
+    let bundle_sha = format!("{:x}", hasher.finalize());
+
+    write_report(
+        report_path,
+        &findings,
+        mods.len(),
+        &publisher_counts,
+        missing_sha,
+        errors,
+        warnings,
+        bundle_path,
+        &bundle_sha,
+        &order,
+        queue.submissions.len(),
+    )?;
+
+    println!(
+        "catalog-validator: {} mods, {} errors, {} warnings, bundle {}",
+        mods.len(),
+        errors,
+        warnings,
+        bundle_path.display()
+    );
+    Ok(errors)
+}
+
+fn check_mod(id: &str, mods: &HashSet<String>, rule_id: &str, findings: &mut Vec<Finding>) {
+    if !mods.contains(id) {
+        findings.push(Finding {
+            level: "error",
+            path: "catalog/rules/compatibility.json".into(),
+            message: format!("rule `{rule_id}` references unknown mod_id `{id}`"),
+        });
+    }
+}
+
+fn topo_sort(
+    mods: &HashSet<String>,
+    adj: &HashMap<String, HashSet<String>>,
+    indeg: &HashMap<String, usize>,
+    phase_index: &HashMap<String, u32>,
+    id_to_phase: &HashMap<String, String>,
+    id_to_weight: &HashMap<String, i64>,
+) -> (Vec<String>, Option<Vec<String>>) {
+    let mut indeg = indeg.clone();
+    let mut ready: Vec<String> = mods
+        .iter()
+        .filter(|id| indeg.get(*id).copied().unwrap_or(0) == 0)
+        .cloned()
+        .collect();
+    let mut order = Vec::new();
+    while !ready.is_empty() {
+        ready.sort_by(|a, b| {
+            let pa = phase_index
+                .get(id_to_phase.get(a).map(String::as_str).unwrap_or(""))
+                .copied()
+                .unwrap_or(99);
+            let pb = phase_index
+                .get(id_to_phase.get(b).map(String::as_str).unwrap_or(""))
+                .copied()
+                .unwrap_or(99);
+            pa.cmp(&pb)
+                .then(id_to_weight.get(a).unwrap_or(&500).cmp(id_to_weight.get(b).unwrap_or(&500)))
+                .then(a.cmp(b))
+        });
+        let n = ready.remove(0);
+        order.push(n.clone());
+        if let Some(nexts) = adj.get(&n) {
+            for m in nexts {
+                if let Some(d) = indeg.get_mut(m) {
+                    *d -= 1;
+                    if *d == 0 {
+                        ready.push(m.clone());
+                    }
+                }
+            }
+        }
+    }
+    if order.len() != mods.len() {
+        let leftover: Vec<String> = mods
+            .iter()
+            .filter(|id| !order.contains(id))
+            .cloned()
+            .collect();
+        return (order, Some(leftover));
+    }
+    (order, None)
+}
+
+fn compile_bundle(
+    publishers: &PublishersFile,
+    phases: &PhasesFile,
+    categories: &Value,
+    tools: &Value,
+    mods: &[(PathBuf, Value)],
+    rules_value: &Value,
+    rules_count: usize,
+    order: &[String],
+) -> Result<Value> {
+    let mut catalog_mods = Vec::new();
+    for (_p, v) in mods {
+        catalog_mods.push(v.clone());
+    }
+    catalog_mods.sort_by(|a, b| {
+        a.get("id")
+            .and_then(|v| v.as_str())
+            .cmp(&b.get("id").and_then(|v| v.as_str()))
+    });
+    Ok(serde_json::json!({
+        "schema_version": 1,
+        "catalog_owner": "nimrodyanai",
+        "integrity": {
+            "hash_algorithm": "sha256",
+            "forbidden_hash_algorithms": ["sha1"],
+            "signature": null,
+            "signature_note": "Ed25519 catalog signatures land in Milestone 1"
+        },
+        "install_policy": {
+            "installable": "catalog_reviewed_only",
+            "submit_for_review_is_install_path": false,
+            "rehost_archives": false,
+            "ee_mod_setup_is_source": false
+        },
+        "publishers": publishers.publishers.iter().map(|p| serde_json::json!({"id": p.id})).collect::<Vec<_>>(),
+        "phases": phases.phases.iter().map(|p| serde_json::json!({"id": p.id, "index": p.index})).collect::<Vec<_>>(),
+        "categories": categories,
+        "tools": tools,
+        "mods": catalog_mods,
+        "rules": rules_value,
+        "canonical_phase_order_example": order,
+        "_rules_count": rules_count
+    }))
+}
+
+fn ensure_schema_files(schema_dir: &Path, findings: &mut Vec<Finding>) {
+    for name in [
+        "mod-entry.schema.json",
+        "publisher.schema.json",
+        "categories.schema.json",
+        "phases.schema.json",
+        "compatibility-rule.schema.json",
+        "review-submission.schema.json",
+        "tools.schema.json",
+    ] {
+        let p = schema_dir.join(name);
+        if !p.is_file() {
+            findings.push(error(&p, "required JSON Schema file is missing"));
+        }
+    }
+}
+
+fn import_bws(path: &Path) -> Result<()> {
+    let text = fs::read_to_string(path)?;
+    let mut rules = Vec::new();
+    let mut n = 0u32;
+    for line in text.lines() {
+        let line = line.trim();
+        if line.is_empty() || line.starts_with(';') || line.starts_with('[') {
+            continue;
+        }
+        // BWS Connections: D:dep, C:conflict, typical `Mod=C:Other` or `D:Other`
+        if let Some((left, right)) = line.split_once('=') {
+            let left = left.trim();
+            let right = right.trim();
+            for token in right.split('|') {
+                let token = token.trim();
+                n += 1;
+                if let Some(rest) = token.strip_prefix("C:") {
+                    rules.push(serde_json::json!({
+                        "id": format!("bws-conflict-{n}"),
+                        "kind": "conflicts",
+                        "severity": "soft",
+                        "left": {"mod_id": left.to_ascii_lowercase()},
+                        "right": {"mod_id": rest.to_ascii_lowercase()},
+                        "reason": "Imported from BWS Connections; unverified against current EE tp2.",
+                        "source": "catalog",
+                        "unverified": true
+                    }));
+                } else if let Some(rest) = token.strip_prefix("D:") {
+                    rules.push(serde_json::json!({
+                        "id": format!("bws-requires-{n}"),
+                        "kind": "requires",
+                        "subject": {"mod_id": left.to_ascii_lowercase()},
+                        "any_of_targets": [{"mod_id": rest.to_ascii_lowercase()}],
+                        "reason": "Imported from BWS Connections; unverified against current EE tp2.",
+                        "source": "catalog",
+                        "unverified": true
+                    }));
+                }
+            }
+        }
+    }
+    serde_json::to_writer_pretty(
+        std::io::stdout(),
+        &serde_json::json!({
+            "schema_version": 1,
+            "rules": rules,
+            "note": "All imported BWS rules are unverified. Do not treat as install-time truth until checked against live EE tp2 files. Do not import BWS mod archives."
+        }),
+    )?;
+    println!();
+    Ok(())
+}
+
+fn write_report(
+    path: &Path,
+    findings: &[Finding],
+    mod_count: usize,
+    publisher_counts: &HashMap<String, usize>,
+    missing_sha: usize,
+    errors: usize,
+    warnings: usize,
+    bundle_path: &Path,
+    bundle_sha: &str,
+    order: &[String],
+    queue_len: usize,
+) -> Result<()> {
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let mut pubs: Vec<_> = publisher_counts.iter().collect();
+    pubs.sort_by_key(|(k, _)| *k);
+    let pub_lines: String = pubs
+        .iter()
+        .map(|(k, v)| format!("- `{k}`: {v}\n"))
+        .collect();
+    let finding_lines: String = findings
+        .iter()
+        .map(|f| format!("- **{}** `{}`: {}\n", f.level.to_uppercase(), f.path, f.message))
+        .collect();
+    let order_preview: String = order
+        .iter()
+        .take(24)
+        .map(|id| format!("  1. `{id}`\n"))
+        .collect();
+    let body = format!(
+        r#"# Catalog validation report
+
+Generated by `catalog-validator`. Catalog owner: **nimrodyanai**.
+Integrity: **SHA-256 only** (SHA-1 forbidden). Link-only catalog (archives are never re-hosted).
+Install path: **catalog-reviewed mods only**. Submit-for-review queue size: {queue_len} (not installable).
+
+## Summary
+
+| Metric | Value |
+| --- | --- |
+| Seed mods | {mod_count} |
+| Errors | {errors} |
+| Warnings | {warnings} |
+| Sources missing SHA-256 | {missing_sha} |
+| Bundle | `{bundle}` |
+| Bundle SHA-256 | `{bundle_sha}` |
+
+## Publisher coverage
+
+{pub_lines}
+
+## Phase-order preview (first 24 after DAG + phase sort)
+
+{order_preview}
+
+## Findings
+
+{findings}
+
+## Remaining catalog gaps
+
+- Full WeiDU `DESIGNATED`/`LABEL` component trees are intentionally sparse until live `.tp2` reconciliation (Milestone 1).
+- Some GitHub-hosted mods (Artisan, Unearthed Arcana, Weasel) ship via homepage or tag-only releases; those entries use `manual_browser` until an official asset SHA-256 is recorded.
+- BWS/BWP `Connections` are not imported as truth; use `catalog-validator import-bws` and mark `unverified`.
+- Ed25519 catalog signatures are Milestone 1.
+"#,
+        bundle = bundle_path.display(),
+        findings = if finding_lines.is_empty() {
+            "_No schema or DAG findings._\n".to_string()
+        } else {
+            finding_lines
+        }
+    );
+    fs::write(path, body)?;
+    Ok(())
+}
+
+fn load_json<T: for<'de> Deserialize<'de>>(path: &Path) -> Result<T> {
+    let text = fs::read_to_string(path).map_err(|e| {
+        AppError::Message(format!("{}: {e}", path.display()))
+    })?;
+    serde_json::from_str(&text).map_err(|e| AppError::Message(format!("{}: {e}", path.display())))
+}
+
+fn load_value(path: &Path) -> Result<Value> {
+    load_json(path)
+}
+
+fn error(path: &Path, message: &str) -> Finding {
+    Finding {
+        level: "error",
+        path: path.display().to_string(),
+        message: message.to_string(),
+    }
+}

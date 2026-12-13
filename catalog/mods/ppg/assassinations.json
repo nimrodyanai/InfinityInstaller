@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "assassinations",
+  "name": "Assassinations",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "bg2",
+    "quest"
+  ],
+  "summary": "Adds assassination contracts in Athkatla.",
+  "version": "v19",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://pocketplane.net/modlist/index.php"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/Assassinations/releases/download/v19/assassinations-v19.iemod",
+      "github_repo": "Pocket-Plane-Group/Assassinations",
+      "release_tag": "v19",
+      "asset_glob": "assassinations-v19.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 8577867,
+      "sha256": "4ac1a7ab13963bf07ded0a4ca265397f777a7515708ae819419a61dbd1b96e1c"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 65,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

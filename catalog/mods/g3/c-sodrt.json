@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "c#sodrt",
+  "name": "Road to Discovery for SoD",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "sod"
+  ],
+  "summary": "SoD plot-discovery tweaks.",
+  "version": "v6",
+  "supported_games": [
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/other/road-to-discovery/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Road_To_Discovery_for_SoD/releases/download/v6/road-to-discovery-for-sod-6.0.iemod",
+      "github_repo": "Gibberlings3/Road_To_Discovery_for_SoD",
+      "release_tag": "v6",
+      "asset_glob": "road-to-discovery-for-sod-6.0.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 311361,
+      "sha256": "32589e3b016b0617c5c3f2abe239c4b9d8c606f2038ed4c302a047826132d8db"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 85,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

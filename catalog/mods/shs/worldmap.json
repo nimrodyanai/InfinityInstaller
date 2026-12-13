@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "worldmap",
+  "name": "BP-BGT Worldmap",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "worldmap",
+    "eet"
+  ],
+  "summary": "Worldmap required by many area expansions. Large official archive.",
+  "version": "v13.1.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://mods.shsforums.net/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/SpellholdStudios/BP-BGT-Worldmap/releases/download/v13.1.1/worldmap-v13.1.1.iemod",
+      "github_repo": "SpellholdStudios/BP-BGT-Worldmap",
+      "release_tag": "v13.1.1",
+      "asset_glob": "worldmap-v13.1.1.iemod",
+      "archive_type": "iemod",
+      "size_bytes": 290080013,
+      "sha256": "bc309562e6d8c01eb48104f6573e9469fe7f8773d52f87c95077bde74c4010e6"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "12_tactical_ai_finalizers",
+  "default_order_weight": 80,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}

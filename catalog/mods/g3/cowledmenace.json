@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "cowledmenace",
+  "name": "The Cowled Menace",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "bg2",
+    "quest"
+  ],
+  "summary": "Expands the Cowled Wizards plot in Athkatla.",
+  "version": "2.1.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/quests/the-cowled-menace/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/CowledMenace/releases/download/2.1.0/cowledmenace-v2.1.0.exe",
+      "github_repo": "Gibberlings3/CowledMenace",
+      "release_tag": "2.1.0",
+      "asset_glob": "cowledmenace-v2.1.0.exe",
+      "archive_type": "sfx_exe",
+      "size_bytes": 2480457,
+      "platform_filter": [
+        "windows"
+      ],
+      "sha256": "8690949c61e1c6d734b4337dfdb13767fe290f912540c9de001c92be25624f36"
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/CowledMenace/releases/download/2.1.0/lin-cowledmenace-v2.1.0.zip",
+      "github_repo": "Gibberlings3/CowledMenace",
+      "release_tag": "2.1.0",
+      "asset_glob": "lin-cowledmenace-v2.1.0.zip",
+      "archive_type": "zip",
+      "size_bytes": 1049352,
+      "platform_filter": [
+        "linux"
+      ],
+      "sha256": "3b02ae69eb047089391cc17795997a5908a43360dd840062bcc3ae0085e8377d"
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/CowledMenace/releases/download/2.1.0/osx-cowledmenace-v2.1.0.zip",
+      "github_repo": "Gibberlings3/CowledMenace",
+      "release_tag": "2.1.0",
+      "asset_glob": "osx-cowledmenace-v2.1.0.zip",
+      "archive_type": "zip",
+      "size_bytes": 1934638,
+      "platform_filter": [
+        "macos"
+      ],
+      "sha256": "2ded12f5dccb7b3fda9b6dccc10b04a3f0ce0dc3c461e7f92f947d267987d9fd"
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "04_big_quests",
+  "default_order_weight": 60,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+}
