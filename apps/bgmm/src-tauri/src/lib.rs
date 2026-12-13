@@ -11,6 +11,9 @@ use bgmm_core::paths::PortablePaths;
 use bgmm_core::profile::{
     plan_destination_changes, scan_destinations, ChangePlan, ChangeSelection, DestinationScan,
 };
+use bgmm_core::resolve::{
+    analyze_selection, resolve_conflict_step, ConflictDecision, SelectionAnalysis,
+};
 use bgmm_core::review::{self, ReviewSubmission};
 use bgmm_core::weidu::{plan_smoke_install, run_plan, WeiduRunResult};
 use bgmm_core::weidulog::InstalledComponent;
@@ -191,11 +194,52 @@ fn weidu_smoke(
 }
 
 #[tauri::command]
+fn analyze_mod_selection(
+    selected_mod_ids: Vec<String>,
+    decisions: Vec<ConflictDecision>,
+    game: Option<String>,
+) -> Result<SelectionAnalysis, String> {
+    for id in &selected_mod_ids {
+        CatalogBundle::ensure_reviewed(id).map_err(map_err)?;
+    }
+    analyze_selection(
+        &selected_mod_ids,
+        &decisions,
+        game.as_deref(),
+    )
+    .map_err(map_err)
+}
+
+#[tauri::command]
+fn apply_conflict_skip(
+    selected_mod_ids: Vec<String>,
+    prior_decisions: Vec<ConflictDecision>,
+    rule_id: Option<String>,
+    skip_mod_id: String,
+    game: Option<String>,
+) -> Result<(Vec<ConflictDecision>, SelectionAnalysis), String> {
+    for id in &selected_mod_ids {
+        CatalogBundle::ensure_reviewed(id).map_err(map_err)?;
+    }
+    resolve_conflict_step(
+        &selected_mod_ids,
+        &prior_decisions,
+        ConflictDecision {
+            rule_id,
+            skip_mod_id,
+        },
+        game.as_deref(),
+    )
+    .map_err(map_err)
+}
+
+#[tauri::command]
 fn plan_clone_changes(
     state: State<'_, AppState>,
     game: String,
     uninstall: Vec<InstalledComponent>,
     add_mod_ids: Vec<String>,
+    conflict_decisions: Option<Vec<ConflictDecision>>,
 ) -> Result<ChangePlan, String> {
     let cfg = state.config.lock().map_err(|e| e.to_string())?.clone();
     for id in &add_mod_ids {
@@ -221,6 +265,7 @@ fn plan_clone_changes(
         &ChangeSelection {
             uninstall,
             add_mod_ids,
+            conflict_decisions: conflict_decisions.unwrap_or_default(),
         },
     )
     .map_err(map_err)
@@ -262,6 +307,8 @@ pub fn run() {
             submit_for_review,
             list_review_queue,
             weidu_smoke,
+            analyze_mod_selection,
+            apply_conflict_skip,
             plan_clone_changes,
             read_logs,
         ])

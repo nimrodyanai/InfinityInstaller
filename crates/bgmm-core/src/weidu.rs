@@ -100,6 +100,24 @@ pub fn plan_smoke_install(
         CatalogBundle::ensure_reviewed(id)?;
     }
 
+    let analysis = crate::resolve::analyze_selection(mod_ids, &[], None)?;
+    notes.extend(analysis.notes.clone());
+    if analysis.hard_blocking {
+        return Err(BgmmError::msg(
+            "hard conflicts or unmet requires block the WeiDU plan — resolve keep/skip in the UI first",
+        ));
+    }
+    if analysis.cycle.is_some() {
+        return Err(BgmmError::msg(
+            "install-order cycle detected — adjust selection before running WeiDU",
+        ));
+    }
+    let ordered: Vec<String> = if analysis.install_order.is_empty() {
+        mod_ids.to_vec()
+    } else {
+        analysis.install_order.clone()
+    };
+
     let weidu_bin = match find_weidu(paths) {
         Ok(p) => p,
         Err(e) => {
@@ -111,7 +129,7 @@ pub fn plan_smoke_install(
     };
 
     let mut batches = Vec::new();
-    for id in mod_ids {
+    for id in &ordered {
         let batch = smoke_batch_for(id);
         notes.push(format!(
             "mod `{id}` is catalog-reviewed; archive download/extract still required before a live WeiDU run"

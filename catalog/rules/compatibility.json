@@ -2,6 +2,45 @@
   "schema_version": 1,
   "rules": [
     {
+      "id": "ord-ascension-scs",
+      "kind": "order",
+      "first": {
+        "mod_id": "ascension"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Ascension before SCS AI.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-bgqe-bg1npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "bgqe"
+      },
+      "second": {
+        "mod_id": "bg1npc"
+      },
+      "strictness": "enforced",
+      "reason": "Mini-quests before BG1 NPC Project.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-cdtweaks-scs",
+      "kind": "order",
+      "first": {
+        "mod_id": "cdtweaks"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Tweaks Anthology before SCS.",
+      "source": "catalog"
+    },
+    {
       "id": "ord-dlcmerger-eefixpack",
       "kind": "order",
       "first": {
@@ -41,120 +80,29 @@
       "source": "catalog"
     },
     {
-      "id": "ord-ub-bg1npc",
+      "id": "ord-eet-eettweaks",
       "kind": "order",
       "first": {
-        "mod_id": "bg1ub"
+        "mod_id": "eet"
       },
       "second": {
-        "mod_id": "bg1npc"
+        "mod_id": "eet_tweaks"
       },
       "strictness": "enforced",
-      "reason": "BG1 restorations before BG1 NPC Project.",
+      "reason": "EET Tweaks require the EET core import.",
       "source": "catalog"
     },
     {
-      "id": "ord-bgqe-bg1npc",
+      "id": "ord-eetend-gbiff",
       "kind": "order",
       "first": {
-        "mod_id": "bgqe"
-      },
-      "second": {
-        "mod_id": "bg1npc"
-      },
-      "strictness": "enforced",
-      "reason": "Mini-quests before BG1 NPC Project.",
-      "source": "catalog"
-    },
-    {
-      "id": "ord-itemrev-spellrev",
-      "kind": "order",
-      "first": {
-        "mod_id": "item_rev"
-      },
-      "second": {
-        "mod_id": "spell_rev"
-      },
-      "strictness": "enforced",
-      "reason": "Item Revisions before Spell Revisions is the published SR/IR order.",
-      "source": "catalog"
-    },
-    {
-      "id": "ord-spellrev-scs",
-      "kind": "order",
-      "first": {
-        "mod_id": "spell_rev"
-      },
-      "second": {
-        "mod_id": "stratagems"
-      },
-      "strictness": "enforced",
-      "reason": "SCS AI must inspect spells installed by Spell Revisions.",
-      "source": "catalog"
-    },
-    {
-      "id": "ord-iwdification-scs",
-      "kind": "order",
-      "first": {
-        "mod_id": "iwdification"
-      },
-      "second": {
-        "mod_id": "stratagems"
-      },
-      "strictness": "enforced",
-      "reason": "IWDification spells before SCS.",
-      "source": "catalog"
-    },
-    {
-      "id": "ord-cdtweaks-scs",
-      "kind": "order",
-      "first": {
-        "mod_id": "cdtweaks"
-      },
-      "second": {
-        "mod_id": "stratagems"
-      },
-      "strictness": "enforced",
-      "reason": "Tweaks Anthology before SCS.",
-      "source": "catalog"
-    },
-    {
-      "id": "ord-ascension-scs",
-      "kind": "order",
-      "first": {
-        "mod_id": "ascension"
-      },
-      "second": {
-        "mod_id": "stratagems"
-      },
-      "strictness": "enforced",
-      "reason": "Ascension before SCS AI.",
-      "source": "catalog"
-    },
-    {
-      "id": "ord-scs-eetend",
-      "kind": "order",
-      "first": {
-        "mod_id": "stratagems"
-      },
-      "second": {
         "mod_id": "eet_end"
       },
-      "strictness": "enforced",
-      "reason": "EET_end is a finalizer.",
-      "source": "catalog"
-    },
-    {
-      "id": "ord-worldmap-eetend",
-      "kind": "order",
-      "first": {
-        "mod_id": "worldmap"
-      },
       "second": {
-        "mod_id": "eet_end"
+        "mod_id": "generalized_biffing"
       },
       "strictness": "enforced",
-      "reason": "Worldmap before EET_end.",
+      "reason": "Generalized Biffing is the last post-finalizer after EET_end.",
       "source": "catalog"
     },
     {
@@ -171,6 +119,45 @@
       "source": "catalog"
     },
     {
+      "id": "ord-itemrev-spellrev",
+      "kind": "order",
+      "first": {
+        "mod_id": "item_rev"
+      },
+      "second": {
+        "mod_id": "spell_rev"
+      },
+      "strictness": "enforced",
+      "reason": "Item Revisions before Spell Revisions is the published SR/IR order.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-iwdification-scs",
+      "kind": "order",
+      "first": {
+        "mod_id": "iwdification"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "IWDification spells before SCS.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-leui-content",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "recommended",
+      "reason": "UI overhauls belong in the early UI phase before tweak packs.",
+      "source": "catalog"
+    },
+    {
       "id": "ord-npcs-crossmod",
       "kind": "order",
       "first": {
@@ -184,17 +171,1810 @@
       "source": "catalog"
     },
     {
-      "id": "req-eetend-eet",
-      "kind": "requires",
-      "subject": {
+      "id": "ord-ntotsc-bg1npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "ntotsc"
+      },
+      "second": {
+        "mod_id": "bg1npc"
+      },
+      "strictness": "recommended",
+      "reason": "NTotSC quest content before BG1 NPC Project when both selected (SHS/COB practice).",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-pi-1pp-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "1pp"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: cdtweaks After includes 1pp (Gibberlings3/Tweaks-Anthology).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-adrian-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "adrian"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: adrian Before includes crossmodbg2 (SpellholdStudios/Adrian_NPC).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-adrian-before-eet_end",
+      "kind": "order",
+      "first": {
+        "mod_id": "adrian"
+      },
+      "second": {
         "mod_id": "eet_end"
       },
-      "any_of_targets": [
-        {
-          "mod_id": "eet"
-        }
-      ],
-      "reason": "EET_end is shipped in the EET archive and requires EET core.",
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: adrian Before includes eet_end (SpellholdStudios/Adrian_NPC).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ajantis_bg2-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "ajantis_bg2"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes ajantis_bg2 (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ajantisbg1-before-eet_end",
+      "kind": "order",
+      "first": {
+        "mod_id": "ajantisbg1"
+      },
+      "second": {
+        "mod_id": "eet_end"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ajantisbg1 Before includes eet_end (Gibberlings3/Ajantis_BG1_Expansion).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-alternatives-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "alternatives"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes alternatives (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-angelo-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "angelo"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes angelo (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-another_fine_hell-before-ajantisbg1",
+      "kind": "order",
+      "first": {
+        "mod_id": "another_fine_hell"
+      },
+      "second": {
+        "mod_id": "ajantisbg1"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ajantisbg1 After includes another_fine_hell (Gibberlings3/Ajantis_BG1_Expansion).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-arath_npc-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "arath_npc"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes arath_npc (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ascension-before-eet_end",
+      "kind": "order",
+      "first": {
+        "mod_id": "ascension"
+      },
+      "second": {
+        "mod_id": "eet_end"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ascension Before includes eet_end (Gibberlings3/Ascension).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ascension-before-spell_rev",
+      "kind": "order",
+      "first": {
+        "mod_id": "ascension"
+      },
+      "second": {
+        "mod_id": "spell_rev"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ascension Before includes spell_rev (Gibberlings3/Ascension).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ascension-before-wheels",
+      "kind": "order",
+      "first": {
+        "mod_id": "ascension"
+      },
+      "second": {
+        "mod_id": "wheels"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ascension Before includes wheels (Gibberlings3/Ascension).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-aurenaseph-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "aurenaseph"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes aurenaseph (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bg1npc-before-ajantisbg1",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1npc"
+      },
+      "second": {
+        "mod_id": "ajantisbg1"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ajantisbg1 After includes bg1npc (Gibberlings3/Ajantis_BG1_Expansion).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bg1npc-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1npc"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bg1npc Before includes cdtweaks (Gibberlings3/BG1NPC).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bg1npc-before-chashbrandock",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1npc"
+      },
+      "second": {
+        "mod_id": "c#brandock"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bg1npc Before includes c#brandock (Gibberlings3/BG1NPC).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bg1npc-before-chashgreythedog",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1npc"
+      },
+      "second": {
+        "mod_id": "c#greythedog"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bg1npc Before includes c#greythedog (Gibberlings3/BG1NPC).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bg1npc-before-eet_end",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1npc"
+      },
+      "second": {
+        "mod_id": "eet_end"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bg1npc Before includes eet_end (Gibberlings3/BG1NPC).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bg1npc-before-framed",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1npc"
+      },
+      "second": {
+        "mod_id": "framed"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bg1npc Before includes framed (Gibberlings3/BG1NPC).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bgqe-before-eet_end",
+      "kind": "order",
+      "first": {
+        "mod_id": "bgqe"
+      },
+      "second": {
+        "mod_id": "eet_end"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bgqe Before includes eet_end (Gibberlings3/BG_Quests_And_Encounters).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-branwen_for_bgii-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "branwen_for_bgii"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes branwen_for_bgii (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cdtweaks-before-hiddengameplayoptions",
+      "kind": "order",
+      "first": {
+        "mod_id": "cdtweaks"
+      },
+      "second": {
+        "mod_id": "hiddengameplayoptions"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: cdtweaks Before includes hiddengameplayoptions (Gibberlings3/Tweaks-Anthology).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cdtweaks-before-npc_ee",
+      "kind": "order",
+      "first": {
+        "mod_id": "cdtweaks"
+      },
+      "second": {
+        "mod_id": "npc_ee"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: npc_ee After includes cdtweaks (UnearthedArcana/NPC_EE).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cdtweaks-before-scales_of_balance",
+      "kind": "order",
+      "first": {
+        "mod_id": "cdtweaks"
+      },
+      "second": {
+        "mod_id": "scales_of_balance"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: scales_of_balance After includes cdtweaks (UnearthedArcana/Scales_of_Balance).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cdtweaks-before-skipchateauirenicus",
+      "kind": "order",
+      "first": {
+        "mod_id": "cdtweaks"
+      },
+      "second": {
+        "mod_id": "skipchateauirenicus"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: skipchateauirenicus After includes cdtweaks (Argent77/A7-SkipChateauIrenicus).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-chashendlessbg1-before-ajantisbg1",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#endlessbg1"
+      },
+      "second": {
+        "mod_id": "ajantisbg1"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ajantisbg1 After includes c#endlessbg1 (Gibberlings3/Ajantis_BG1_Expansion).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-chashendlessbg1-before-transitions",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#endlessbg1"
+      },
+      "second": {
+        "mod_id": "transitions"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: transitions After includes c#endlessbg1 (Gibberlings3/transitions).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-chashsolaufein-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#solaufein"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes c#solaufein (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-coran_for_bgii-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "coran_for_bgii"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes coran_for_bgii (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-crossmodbg2-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "crossmodbg2"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 Before includes cdtweaks (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-dace-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "dace"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes dace (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-darian_npc-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "darian_npc"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes darian_npc (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-divine_remix-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "divine_remix"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: divine_remix Before includes cdtweaks (Gibberlings3/Divine_Remix).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-divine_remix-before-faiths_and_powers",
+      "kind": "order",
+      "first": {
+        "mod_id": "divine_remix"
+      },
+      "second": {
+        "mod_id": "faiths_and_powers"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: faiths_and_powers After includes divine_remix (UnearthedArcana/Faiths_and_Powers).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-divine_remix-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "divine_remix"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: divine_remix Before includes stratagems (Gibberlings3/Divine_Remix).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eefixpack-before-bgqe",
+      "kind": "order",
+      "first": {
+        "mod_id": "eefixpack"
+      },
+      "second": {
+        "mod_id": "bgqe"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bgqe After includes eefixpack (Gibberlings3/BG_Quests_And_Encounters).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eefixpack-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "eefixpack"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: cdtweaks After includes eefixpack (Gibberlings3/Tweaks-Anthology).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eefixpack-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "eefixpack"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes eefixpack (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eefixpack-before-divine_remix",
+      "kind": "order",
+      "first": {
+        "mod_id": "eefixpack"
+      },
+      "second": {
+        "mod_id": "divine_remix"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: divine_remix After includes eefixpack (Gibberlings3/Divine_Remix).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eefixpack-before-gavin",
+      "kind": "order",
+      "first": {
+        "mod_id": "eefixpack"
+      },
+      "second": {
+        "mod_id": "gavin"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: gavin After includes eefixpack (Gibberlings3/Gavin_BG).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eefixpack-before-itemupgrade",
+      "kind": "order",
+      "first": {
+        "mod_id": "eefixpack"
+      },
+      "second": {
+        "mod_id": "itemupgrade"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: itemupgrade After includes eefixpack (Pocket-Plane-Group/Item_Upgrade).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eefixpack-before-iwdification",
+      "kind": "order",
+      "first": {
+        "mod_id": "eefixpack"
+      },
+      "second": {
+        "mod_id": "iwdification"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: iwdification After includes eefixpack (Gibberlings3/iwdification).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eefixpack-before-ntotsc",
+      "kind": "order",
+      "first": {
+        "mod_id": "eefixpack"
+      },
+      "second": {
+        "mod_id": "ntotsc"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ntotsc After includes eefixpack (SpellholdStudios/NTotSC).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eefixpack-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "eefixpack"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: eefixpack Before includes stratagems (Gibberlings3/EE_Fixpack).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eefixpack-before-thecalling",
+      "kind": "order",
+      "first": {
+        "mod_id": "eefixpack"
+      },
+      "second": {
+        "mod_id": "thecalling"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: thecalling After includes eefixpack (Gibberlings3/The_Calling).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eet-before-adrian",
+      "kind": "order",
+      "first": {
+        "mod_id": "eet"
+      },
+      "second": {
+        "mod_id": "adrian"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: adrian After includes eet (SpellholdStudios/Adrian_NPC).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eet-before-ajantisbg1",
+      "kind": "order",
+      "first": {
+        "mod_id": "eet"
+      },
+      "second": {
+        "mod_id": "ajantisbg1"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ajantisbg1 After includes eet (Gibberlings3/Ajantis_BG1_Expansion).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eet-before-ascension",
+      "kind": "order",
+      "first": {
+        "mod_id": "eet"
+      },
+      "second": {
+        "mod_id": "ascension"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ascension After includes eet (Gibberlings3/Ascension).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eet-before-iepbanters",
+      "kind": "order",
+      "first": {
+        "mod_id": "eet"
+      },
+      "second": {
+        "mod_id": "iepbanters"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: iepbanters After includes eet (SpellholdStudios/IEP_Extended_Banter).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eet-before-ntotsc",
+      "kind": "order",
+      "first": {
+        "mod_id": "eet"
+      },
+      "second": {
+        "mod_id": "ntotsc"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ntotsc After includes eet (SpellholdStudios/NTotSC).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eet-before-skipchateauirenicus",
+      "kind": "order",
+      "first": {
+        "mod_id": "eet"
+      },
+      "second": {
+        "mod_id": "skipchateauirenicus"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: skipchateauirenicus After includes eet (Argent77/A7-SkipChateauIrenicus).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eet-before-transitions",
+      "kind": "order",
+      "first": {
+        "mod_id": "eet"
+      },
+      "second": {
+        "mod_id": "transitions"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: transitions After includes eet (Gibberlings3/transitions).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-fade-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "fade"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes fade (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-faiths_and_powers-before-5e_spellcasting",
+      "kind": "order",
+      "first": {
+        "mod_id": "faiths_and_powers"
+      },
+      "second": {
+        "mod_id": "5e_spellcasting"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: faiths_and_powers Before includes 5e_spellcasting (UnearthedArcana/Faiths_and_Powers).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-faiths_and_powers-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "faiths_and_powers"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: faiths_and_powers Before includes cdtweaks (UnearthedArcana/Faiths_and_Powers).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-faiths_and_powers-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "faiths_and_powers"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: faiths_and_powers Before includes stratagems (UnearthedArcana/Faiths_and_Powers).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-faren_npc-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "faren_npc"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes faren_npc (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-foundling-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "foundling"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes foundling (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-gahesh-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "gahesh"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes gahesh (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-gavin-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "gavin"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: gavin Before includes cdtweaks (Gibberlings3/Gavin_BG).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-gavin-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "gavin"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: gavin Before includes stratagems (Gibberlings3/Gavin_BG).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-gavin_bg2-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "gavin_bg2"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes gavin_bg2 (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-haerdalis_friendship-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "haerdalis_friendship"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes haerdalis_friendship (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-haldamir-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "haldamir"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes haldamir (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-hubelpot_npc-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "hubelpot_npc"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes hubelpot_npc (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-iepbanters-before-eet_end",
+      "kind": "order",
+      "first": {
+        "mod_id": "iepbanters"
+      },
+      "second": {
+        "mod_id": "eet_end"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: iepbanters Before includes eet_end (SpellholdStudios/IEP_Extended_Banter).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-imoen4ever-before-ajantisbg1",
+      "kind": "order",
+      "first": {
+        "mod_id": "imoen4ever"
+      },
+      "second": {
+        "mod_id": "ajantisbg1"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ajantisbg1 After includes imoen4ever (Gibberlings3/Ajantis_BG1_Expansion).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-improved_shamanic_dance-before-faiths_and_powers",
+      "kind": "order",
+      "first": {
+        "mod_id": "improved_shamanic_dance"
+      },
+      "second": {
+        "mod_id": "faiths_and_powers"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: faiths_and_powers After includes improved_shamanic_dance (UnearthedArcana/Faiths_and_Powers).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-isra-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "isra"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes isra (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-item_rev-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "item_rev"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: cdtweaks After includes item_rev (Gibberlings3/Tweaks-Anthology).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-item_rev-before-faiths_and_powers",
+      "kind": "order",
+      "first": {
+        "mod_id": "item_rev"
+      },
+      "second": {
+        "mod_id": "faiths_and_powers"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: faiths_and_powers After includes item_rev (UnearthedArcana/Faiths_and_Powers).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-itemupgrade-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "itemupgrade"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: cdtweaks After includes itemupgrade (Gibberlings3/Tweaks-Anthology).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-itemupgrade-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "itemupgrade"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: itemupgrade Before includes stratagems (Pocket-Plane-Group/Item_Upgrade).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-iwdification-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "iwdification"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: cdtweaks After includes iwdification (Gibberlings3/Tweaks-Anthology).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-iwdification-before-totlm_bg2ee",
+      "kind": "order",
+      "first": {
+        "mod_id": "iwdification"
+      },
+      "second": {
+        "mod_id": "totlm_bg2ee"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: iwdification Before includes totlm_bg2ee (Gibberlings3/iwdification).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-keto-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "keto"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes keto (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-kivan_and_deheriana-before-adrian",
+      "kind": "order",
+      "first": {
+        "mod_id": "kivan_and_deheriana"
+      },
+      "second": {
+        "mod_id": "adrian"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: adrian After includes kivan_and_deheriana (SpellholdStudios/Adrian_NPC).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-kivan_and_deheriana-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "kivan_and_deheriana"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes kivan_and_deheriana (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui-before-faiths_and_powers",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui"
+      },
+      "second": {
+        "mod_id": "faiths_and_powers"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui Before includes faiths_and_powers (r-e-d/LeUI).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui-before-hiddengameplayoptions",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui"
+      },
+      "second": {
+        "mod_id": "hiddengameplayoptions"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: hiddengameplayoptions After includes leui (Argent77/A7-HiddenGameplayOptions).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui-before-might_and_guile",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui"
+      },
+      "second": {
+        "mod_id": "might_and_guile"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui Before includes might_and_guile (r-e-d/LeUI).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui Before includes stratagems (r-e-d/LeUI).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui-before-tomeandblood",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui"
+      },
+      "second": {
+        "mod_id": "tomeandblood"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui Before includes tomeandblood (r-e-d/LeUI).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_bg1ee-before-hiddengameplayoptions",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_bg1ee"
+      },
+      "second": {
+        "mod_id": "hiddengameplayoptions"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: hiddengameplayoptions After includes leui_bg1ee (Argent77/A7-HiddenGameplayOptions).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_sod-before-hiddengameplayoptions",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_sod"
+      },
+      "second": {
+        "mod_id": "hiddengameplayoptions"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: hiddengameplayoptions After includes leui_sod (Argent77/A7-HiddenGameplayOptions).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-longerroad-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "longerroad"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes longerroad (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-luxley_family-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "luxley_family"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes luxley_family (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-might_and_guile-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "might_and_guile"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: might_and_guile Before includes cdtweaks (UnearthedArcana/Might_and_Guile).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-might_and_guile-before-faiths_and_powers",
+      "kind": "order",
+      "first": {
+        "mod_id": "might_and_guile"
+      },
+      "second": {
+        "mod_id": "faiths_and_powers"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: faiths_and_powers After includes might_and_guile (UnearthedArcana/Faiths_and_Powers).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-nephele_npc-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "nephele_npc"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes nephele_npc (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ninde_npc-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "ninde_npc"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes ninde_npc (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ntotsc-before-eet_end",
+      "kind": "order",
+      "first": {
+        "mod_id": "ntotsc"
+      },
+      "second": {
+        "mod_id": "eet_end"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ntotsc Before includes eet_end (SpellholdStudios/NTotSC).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-paina-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "paina"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes paina (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-petsy-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "petsy"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes petsy (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-rr-before-might_and_guile",
+      "kind": "order",
+      "first": {
+        "mod_id": "rr"
+      },
+      "second": {
+        "mod_id": "might_and_guile"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: might_and_guile After includes rr (UnearthedArcana/Might_and_Guile).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-rr-before-scales_of_balance",
+      "kind": "order",
+      "first": {
+        "mod_id": "rr"
+      },
+      "second": {
+        "mod_id": "scales_of_balance"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: scales_of_balance After includes rr (UnearthedArcana/Scales_of_Balance).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-sarah-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "sarah"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes sarah (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-scales_of_balance-before-npc_ee",
+      "kind": "order",
+      "first": {
+        "mod_id": "scales_of_balance"
+      },
+      "second": {
+        "mod_id": "npc_ee"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: npc_ee After includes scales_of_balance (UnearthedArcana/NPC_EE).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-sirene-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "sirene"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes sirene (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-skiecost-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "skiecost"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes skiecost (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-skipchateauirenicus-before-eet_end",
+      "kind": "order",
+      "first": {
+        "mod_id": "skipchateauirenicus"
+      },
+      "second": {
+        "mod_id": "eet_end"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: skipchateauirenicus Before includes eet_end (Argent77/A7-SkipChateauIrenicus).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-spell_rev-before-faiths_and_powers",
+      "kind": "order",
+      "first": {
+        "mod_id": "spell_rev"
+      },
+      "second": {
+        "mod_id": "faiths_and_powers"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: faiths_and_powers After includes spell_rev (UnearthedArcana/Faiths_and_Powers).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-spell_rev-before-might_and_guile",
+      "kind": "order",
+      "first": {
+        "mod_id": "spell_rev"
+      },
+      "second": {
+        "mod_id": "might_and_guile"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: might_and_guile After includes spell_rev (UnearthedArcana/Might_and_Guile).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-spell_rev-before-tomeandblood",
+      "kind": "order",
+      "first": {
+        "mod_id": "spell_rev"
+      },
+      "second": {
+        "mod_id": "tomeandblood"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: tomeandblood After includes spell_rev (UnearthedArcana/TomeAndBlood).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-stratagems-before-npc_ee",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "npc_ee"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: npc_ee After includes stratagems (UnearthedArcana/NPC_EE).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-stratagems-before-scales_of_balance",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "scales_of_balance"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: scales_of_balance After includes stratagems (UnearthedArcana/Scales_of_Balance).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-tashia_npc-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "tashia_npc"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes tashia_npc (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-thecalling-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "thecalling"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: cdtweaks After includes thecalling (Gibberlings3/Tweaks-Anthology).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-thecalling-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "thecalling"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: thecalling Before includes stratagems (Gibberlings3/The_Calling).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-tiax_for_bgii-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "tiax_for_bgii"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes tiax_for_bgii (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-tomeandblood-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "tomeandblood"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: cdtweaks After includes tomeandblood (Gibberlings3/Tweaks-Anthology).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-tomeandblood-before-faiths_and_powers",
+      "kind": "order",
+      "first": {
+        "mod_id": "tomeandblood"
+      },
+      "second": {
+        "mod_id": "faiths_and_powers"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: faiths_and_powers After includes tomeandblood (UnearthedArcana/Faiths_and_Powers).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-tomeandblood-before-might_and_guile",
+      "kind": "order",
+      "first": {
+        "mod_id": "tomeandblood"
+      },
+      "second": {
+        "mod_id": "might_and_guile"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: might_and_guile After includes tomeandblood (UnearthedArcana/Might_and_Guile).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-tomeandblood-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "tomeandblood"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: tomeandblood Before includes stratagems (UnearthedArcana/TomeAndBlood).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-totdg-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "totdg"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes totdg (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-transitions-before-ajantisbg1",
+      "kind": "order",
+      "first": {
+        "mod_id": "transitions"
+      },
+      "second": {
+        "mod_id": "ajantisbg1"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ajantisbg1 After includes transitions (Gibberlings3/Ajantis_BG1_Expansion).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-transitions-before-bg1re",
+      "kind": "order",
+      "first": {
+        "mod_id": "transitions"
+      },
+      "second": {
+        "mod_id": "bg1re"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: transitions Before includes bg1re (Gibberlings3/transitions).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-transitions-before-eet_end",
+      "kind": "order",
+      "first": {
+        "mod_id": "transitions"
+      },
+      "second": {
+        "mod_id": "eet_end"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: transitions Before includes eet_end (Gibberlings3/transitions).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-varshoon-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "varshoon"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes varshoon (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-xan-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "xan"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes xan (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-xulaye_npc-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "xulaye_npc"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes xulaye_npc (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-yoshimos_remorse-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "yoshimos_remorse"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes yoshimos_remorse (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-yvette-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "yvette"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After includes yvette (Gibberlings3/Crossmod_Banter_Pack_for_Baldurs_Gate_II).",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-re-crossmod",
+      "kind": "order",
+      "first": {
+        "mod_id": "re"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "recommended",
+      "reason": "Romantic Encounters before crossmod banter pack.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-rr-scs",
+      "kind": "order",
+      "first": {
+        "mod_id": "rr"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Rogue Rebalancing kits should be in place before SCS.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-scs-eetend",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "eet_end"
+      },
+      "strictness": "enforced",
+      "reason": "EET_end is a finalizer.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-scs-gbiff",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "generalized_biffing"
+      },
+      "strictness": "enforced",
+      "reason": "Generalized Biffing must run after content and AI mods.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-skitia-bg1-bg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "emily"
+      },
+      "second": {
+        "mod_id": "skitianpcs"
+      },
+      "strictness": "recommended",
+      "reason": "Install Skitia BG1 NPC content before the BG2 SkitiaNPCs pack on EET.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-sotsc-content",
+      "kind": "order",
+      "first": {
+        "mod_id": "sotsc"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "recommended",
+      "reason": "Shades of the Sword Coast before late tweak packs.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-spellrev-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "spell_rev"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "recommended",
+      "reason": "Spell Revisions before late tweak packs when both selected.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-spellrev-scs",
+      "kind": "order",
+      "first": {
+        "mod_id": "spell_rev"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "SCS AI must inspect spells installed by Spell Revisions.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-ua-fnp-sob",
+      "kind": "order",
+      "first": {
+        "mod_id": "faiths_and_powers"
+      },
+      "second": {
+        "mod_id": "scales_of_balance"
+      },
+      "strictness": "recommended",
+      "reason": "Scales of Balance usually follows Faiths & Powers / Tome and Blood kit overhauls.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-ua-kits-npcee",
+      "kind": "order",
+      "first": {
+        "mod_id": "faiths_and_powers"
+      },
+      "second": {
+        "mod_id": "npc_ee"
+      },
+      "strictness": "recommended",
+      "reason": "NPC_EE assigns kits after Unearthed Arcana kit packs.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-ua-mng-sob",
+      "kind": "order",
+      "first": {
+        "mod_id": "might_and_guile"
+      },
+      "second": {
+        "mod_id": "scales_of_balance"
+      },
+      "strictness": "recommended",
+      "reason": "Scales of Balance usually follows Might and Guile.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-ua-tnb-sob",
+      "kind": "order",
+      "first": {
+        "mod_id": "tomeandblood"
+      },
+      "second": {
+        "mod_id": "scales_of_balance"
+      },
+      "strictness": "recommended",
+      "reason": "Scales of Balance usually follows Tome and Blood.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-ub-bg1npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1ub"
+      },
+      "second": {
+        "mod_id": "bg1npc"
+      },
+      "strictness": "enforced",
+      "reason": "BG1 restorations before BG1 NPC Project.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-ub-crossmod",
+      "kind": "order",
+      "first": {
+        "mod_id": "ub"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "recommended",
+      "reason": "Restorations before crossmod banter pack.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-worldmap-eetend",
+      "kind": "order",
+      "first": {
+        "mod_id": "worldmap"
+      },
+      "second": {
+        "mod_id": "eet_end"
+      },
+      "strictness": "enforced",
+      "reason": "Worldmap before EET_end.",
       "source": "catalog"
     },
     {
@@ -212,69 +1992,35 @@
       "source": "catalog"
     },
     {
-      "id": "req-israbg2-isra",
+      "id": "req-dlcmerger-bgee",
       "kind": "requires",
       "subject": {
-        "mod_id": "isra_bg2"
+        "mod_id": "eefixpack",
+        "games": [
+          "BGEE",
+          "SOD"
+        ]
       },
       "any_of_targets": [
         {
-          "mod_id": "isra"
+          "mod_id": "dlcmerger"
         }
       ],
-      "reason": "Isra BG2 continues the BG1 NPC (EET / consecutive installs).",
+      "reason": "On Steam/GOG BGEE+SoD, DLC Merger should precede EE Fixpack when sod-dlc.zip is present.",
       "source": "catalog"
     },
     {
-      "id": "conf-skipchateau-note",
-      "kind": "conflicts",
-      "severity": "soft",
-      "left": {
-        "mod_id": "skipchateauirenicus"
-      },
-      "right": {
-        "mod_id": "ub"
-      },
-      "reason": "Skip Chateau Irenicus overlaps some restored dungeon content; pick intentionally.",
-      "source": "catalog"
-    },
-    {
-      "id": "ord-scs-gbiff",
-      "kind": "order",
-      "first": {
-        "mod_id": "stratagems"
-      },
-      "second": {
-        "mod_id": "generalized_biffing"
-      },
-      "strictness": "enforced",
-      "reason": "Generalized Biffing must run after content and AI mods.",
-      "source": "catalog"
-    },
-    {
-      "id": "ord-eetend-gbiff",
-      "kind": "order",
-      "first": {
+      "id": "req-eetend-eet",
+      "kind": "requires",
+      "subject": {
         "mod_id": "eet_end"
       },
-      "second": {
-        "mod_id": "generalized_biffing"
-      },
-      "strictness": "enforced",
-      "reason": "Generalized Biffing is the last post-finalizer after EET_end.",
-      "source": "catalog"
-    },
-    {
-      "id": "ord-eet-eettweaks",
-      "kind": "order",
-      "first": {
-        "mod_id": "eet"
-      },
-      "second": {
-        "mod_id": "eet_tweaks"
-      },
-      "strictness": "enforced",
-      "reason": "EET Tweaks require the EET core import.",
+      "any_of_targets": [
+        {
+          "mod_id": "eet"
+        }
+      ],
+      "reason": "EET_end is shipped in the EET archive and requires EET core.",
       "source": "catalog"
     },
     {
@@ -292,29 +2038,120 @@
       "source": "catalog"
     },
     {
-      "id": "ord-rr-scs",
-      "kind": "order",
-      "first": {
-        "mod_id": "rr"
+      "id": "req-israbg2-isra",
+      "kind": "requires",
+      "subject": {
+        "mod_id": "isra_bg2"
       },
-      "second": {
-        "mod_id": "stratagems"
-      },
-      "strictness": "enforced",
-      "reason": "Rogue Rebalancing kits should be in place before SCS.",
+      "any_of_targets": [
+        {
+          "mod_id": "isra"
+        }
+      ],
+      "reason": "Isra BG2 continues the BG1 NPC (EET / consecutive installs).",
       "source": "catalog"
     },
     {
-      "id": "ord-leui-content",
-      "kind": "order",
-      "first": {
-        "mod_id": "leui"
+      "id": "req-npc-ee-kits",
+      "kind": "requires",
+      "subject": {
+        "mod_id": "npc_ee"
       },
-      "second": {
-        "mod_id": "cdtweaks"
+      "any_of_targets": [
+        {
+          "mod_id": "faiths_and_powers"
+        },
+        {
+          "mod_id": "tomeandblood"
+        },
+        {
+          "mod_id": "might_and_guile"
+        }
+      ],
+      "reason": "NPC_EE is typically used with Unearthed Arcana kit packs (any of FnP / TnB / MnG).",
+      "source": "catalog"
+    },
+    {
+      "id": "req-sirene-bg2-sirene",
+      "kind": "requires",
+      "subject": {
+        "mod_id": "sirene_bg2"
       },
-      "strictness": "recommended",
-      "reason": "UI overhauls belong in the early UI phase before tweak packs.",
+      "any_of_targets": [
+        {
+          "mod_id": "sirene"
+        }
+      ],
+      "reason": "Sirene BG2 continues the BG1 Sirene NPC on EET / consecutive installs.",
+      "source": "catalog"
+    },
+    {
+      "id": "conf-alternatives-endlessbg1",
+      "kind": "conflicts",
+      "severity": "hard",
+      "left": {
+        "mod_id": "alternatives"
+      },
+      "right": {
+        "mod_id": "c#endlessbg1"
+      },
+      "preferred": "right",
+      "reason": "Alternatives conflicts with EndlessBG1 transition handling; pick one approach.",
+      "source": "catalog"
+    },
+    {
+      "id": "conf-alternatives-transitions",
+      "kind": "conflicts",
+      "severity": "hard",
+      "left": {
+        "mod_id": "alternatives"
+      },
+      "right": {
+        "mod_id": "transitions"
+      },
+      "preferred": "right",
+      "reason": "Alternatives and Transitions both alter the BG1\u2192SoA transition path; install only one.",
+      "source": "catalog"
+    },
+    {
+      "id": "conf-bws-seed-imoen4ever-transitions",
+      "kind": "conflicts",
+      "severity": "soft",
+      "left": {
+        "mod_id": "imoen4ever"
+      },
+      "right": {
+        "mod_id": "transitions"
+      },
+      "reason": "BWS-era note: Imoen4Ever and Transitions both touch Imoen continuity; re-check components on modern EE builds.",
+      "source": "catalog",
+      "unverified": false
+    },
+    {
+      "id": "conf-fnp-divine-remix",
+      "kind": "conflicts",
+      "severity": "hard",
+      "left": {
+        "mod_id": "faiths_and_powers"
+      },
+      "right": {
+        "mod_id": "divine_remix"
+      },
+      "preferred": "left",
+      "reason": "Faiths & Powers replaces Divine Remix kit/sphere systems; do not install both.",
+      "source": "catalog"
+    },
+    {
+      "id": "conf-leui-bg1-sod",
+      "kind": "conflicts",
+      "severity": "hard",
+      "left": {
+        "mod_id": "leui_bg1ee"
+      },
+      "right": {
+        "mod_id": "leui_sod"
+      },
+      "reason": "Install only one lefreut Enhanced UI skin.",
       "source": "catalog"
     },
     {
@@ -344,81 +2181,43 @@
       "source": "catalog"
     },
     {
-      "id": "conf-leui-bg1-sod",
+      "id": "conf-skipchateau-note",
       "kind": "conflicts",
-      "severity": "hard",
+      "severity": "soft",
       "left": {
-        "mod_id": "leui_bg1ee"
+        "mod_id": "skipchateauirenicus"
       },
       "right": {
-        "mod_id": "leui_sod"
+        "mod_id": "ub"
       },
-      "reason": "Install only one lefreut Enhanced UI skin.",
+      "reason": "Skip Chateau Irenicus overlaps some restored dungeon content; pick intentionally.",
       "source": "catalog"
     },
     {
-      "id": "ord-ua-fnp-sob",
-      "kind": "order",
-      "first": {
-        "mod_id": "faiths_and_powers"
+      "id": "conf-spellrev-iwdification-spells",
+      "kind": "conflicts",
+      "severity": "soft",
+      "left": {
+        "mod_id": "spell_rev"
       },
-      "second": {
-        "mod_id": "scales_of_balance"
+      "right": {
+        "mod_id": "iwdification"
       },
-      "strictness": "recommended",
-      "reason": "Scales of Balance usually follows Faiths & Powers / Tome and Blood kit overhauls.",
+      "reason": "Spell Revisions and IWDification both touch spell resources; installable together but review SCS/SR guidance.",
       "source": "catalog"
     },
     {
-      "id": "ord-ua-tnb-sob",
-      "kind": "order",
-      "first": {
-        "mod_id": "tomeandblood"
+      "id": "conf-transitions-endlessbg1-soft",
+      "kind": "conflicts",
+      "severity": "soft",
+      "left": {
+        "mod_id": "transitions"
       },
-      "second": {
-        "mod_id": "scales_of_balance"
+      "right": {
+        "mod_id": "c#endlessbg1"
       },
-      "strictness": "recommended",
-      "reason": "Scales of Balance usually follows Tome and Blood.",
-      "source": "catalog"
-    },
-    {
-      "id": "ord-ua-mng-sob",
-      "kind": "order",
-      "first": {
-        "mod_id": "might_and_guile"
-      },
-      "second": {
-        "mod_id": "scales_of_balance"
-      },
-      "strictness": "recommended",
-      "reason": "Scales of Balance usually follows Might and Guile.",
-      "source": "catalog"
-    },
-    {
-      "id": "ord-ua-kits-npcee",
-      "kind": "order",
-      "first": {
-        "mod_id": "faiths_and_powers"
-      },
-      "second": {
-        "mod_id": "npc_ee"
-      },
-      "strictness": "recommended",
-      "reason": "NPC_EE assigns kits after Unearthed Arcana kit packs.",
-      "source": "catalog"
-    },
-    {
-      "id": "ord-skitia-bg1-bg2",
-      "kind": "order",
-      "first": {
-        "mod_id": "emily"
-      },
-      "second": {
-        "mod_id": "skitianpcs"
-      },
-      "strictness": "recommended",
-      "reason": "Install Skitia BG1 NPC content before the BG2 SkitiaNPCs pack on EET.",
+      "preferred": "left",
+      "reason": "Transitions and EndlessBG1 can coexist with care, but overlap on end-of-BG1 content; review components.",
       "source": "catalog"
     }
   ]
