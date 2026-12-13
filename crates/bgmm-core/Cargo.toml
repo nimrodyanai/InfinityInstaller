@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "Core library for BG Mod Manager: portable paths, clone-first profiles, catalog, WeiDU orchestration"
+description = "Core library for Infinity Installer: portable paths, clone-first profiles, catalog, WeiDU orchestration"
 
 [[bin]]
 name = "bgmm-cli"

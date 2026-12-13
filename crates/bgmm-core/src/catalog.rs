@@ -147,20 +147,26 @@ impl CatalogBundle {
     }
 
     pub fn publisher_list(&self) -> Vec<(String, String)> {
-        self.publishers
+        // Accept nested `{ publishers: [...] }` (canonical bundle) or a bare array.
+        let arr = self
+            .publishers
             .get("publishers")
             .and_then(|v| v.as_array())
-            .map(|arr| {
-                arr.iter()
-                    .filter_map(|p| {
-                        Some((
-                            p.get("id")?.as_str()?.to_string(),
-                            p.get("name")?.as_str()?.to_string(),
-                        ))
-                    })
-                    .collect()
-            })
-            .unwrap_or_default()
+            .or_else(|| self.publishers.as_array());
+        arr.map(|arr| {
+            arr.iter()
+                .filter_map(|p| {
+                    let id = p.get("id")?.as_str()?.to_string();
+                    let name = p
+                        .get("name")
+                        .and_then(|v| v.as_str())
+                        .unwrap_or(&id)
+                        .to_string();
+                    Some((id, name))
+                })
+                .collect()
+        })
+        .unwrap_or_default()
     }
 
     pub fn category_list(&self) -> Vec<(String, String)> {
@@ -236,5 +242,19 @@ mod tests {
         assert!(eet.iter().any(|m| m.id == "eet"));
         CatalogBundle::ensure_reviewed("dlcmerger").unwrap();
         assert!(CatalogBundle::ensure_reviewed("not-a-real-mod").is_err());
+    }
+
+    #[test]
+    fn publisher_list_includes_names() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let pubs = bundle.publisher_list();
+        assert!(
+            !pubs.is_empty(),
+            "publishers facet should not be empty"
+        );
+        assert!(
+            pubs.iter().any(|(id, name)| id == "g3" && name.contains("Gibberlings")),
+            "expected g3 with display name, got {pubs:?}"
+        );
     }
 }

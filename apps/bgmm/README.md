@@ -1,6 +1,7 @@
-# BG Mod Manager (Milestone 1 MVP)
+# Infinity Installer (Milestone 1 MVP)
 
 Portable Tauri v2 + React shell for clone-first BG:EE / BG2:EE / EET installs.
+(Internal package/binary ids may still say `bg-mod-manager` / `bgmm`.)
 
 ## Layout
 

@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "Portable BG Mod Manager (Tauri v2) — clone-first WeiDU installer"
+description = "Portable Infinity Installer (Tauri v2) — clone-first WeiDU installer"
 authors = ["nimrodyanai"]
 
 [lib]

@@ -14,7 +14,7 @@ use bgmm_core::weidulog::InstalledComponent;
 use clap::{Parser, Subcommand};
 
 #[derive(Parser, Debug)]
-#[command(name = "bgmm-cli", about = "BG Mod Manager headless smoke / helper CLI")]
+#[command(name = "bgmm-cli", about = "Infinity Installer headless smoke / helper CLI")]
 struct Cli {
     /// Override portable root (directory that will contain bgmm-data/). Defaults to exe dir.
     #[arg(long, global = true)]

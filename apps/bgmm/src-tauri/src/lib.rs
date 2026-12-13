@@ -47,7 +47,7 @@ fn get_app_info(state: State<'_, AppState>) -> Result<AppInfo, String> {
         root: state.paths.root.display().to_string(),
         catalog_mod_count: bundle.mods.len(),
         catalog_owner: bundle.catalog_owner,
-        policy: "clone-first; destinations auto-scan WeiDU.log; originals never written",
+        policy: "Originals stay untouched; changes go in your copy",
     })
 }
 
@@ -281,7 +281,7 @@ pub fn run() {
     let paths = PortablePaths::resolve(None).expect("portable paths");
     paths.ensure_layout().expect("bgmm-data layout");
     let logger = Logger::open(&paths).expect("logger");
-    logger.info("BG Mod Manager starting (portable clone-first mode)");
+    logger.info("Infinity Installer starting (portable clone-first mode)");
     let config = AppConfig::load(&paths).unwrap_or_default();
     let _ = config.save(&paths);
     let _ = CatalogBundle::load_with_cache(&paths);
@@ -313,5 +313,5 @@ pub fn run() {
             read_logs,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running BG Mod Manager");
+        .expect("error while running Infinity Installer");
 }

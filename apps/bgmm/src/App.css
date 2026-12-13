@@ -97,6 +97,7 @@ h1 {
   flex-wrap: wrap;
   gap: 0.4rem;
   margin: 0.75rem 0 1rem;
+  align-items: center;
 }
 
 .tab {
@@ -113,6 +114,10 @@ h1 {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
+}
+
+.tab-aside {
+  margin-left: auto;
 }
 
 .panel {
@@ -217,9 +222,102 @@ textarea {
 
 .filters {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 0.8fr auto;
+  grid-template-columns: 1.4fr 1fr 1fr 0.8fr auto auto;
   gap: 0.5rem;
   margin-bottom: 0.85rem;
+  align-items: center;
+}
+
+.filter-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.installed-summary {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.pill.ok {
+  background: #e4f0e7;
+  border-color: #9fc3a8;
+  color: var(--ok);
+}
+
+.pill.warn {
+  background: #f7ece7;
+  border-color: #d4a890;
+  color: var(--accent-2);
+}
+
+.pill.accent {
+  background: #e4eef0;
+  border-color: #8fb4bc;
+  color: var(--accent);
+}
+
+.info-tip {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 0.3rem;
+}
+
+.info-tip-btn {
+  width: 1.15rem;
+  height: 1.15rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-style: italic;
+  font-family: Georgia, "Palatino Linotype", serif;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: var(--accent);
+  cursor: pointer;
+  user-select: none;
+}
+
+.info-tip-pop {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  top: calc(100% + 0.35rem);
+  min-width: 14rem;
+  max-width: 18rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  background: #1a2832;
+  color: #e8eef2;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.35;
+  box-shadow: var(--shadow);
+}
+
+button .info-tip {
+  margin-left: 0.35rem;
+}
+
+button .info-tip-btn {
+  width: 1rem;
+  height: 1rem;
+  font-size: 0.65rem;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.panel-aside {
+  max-width: 36rem;
+  margin-left: auto;
 }
 
 .mod-list {
@@ -350,5 +448,14 @@ textarea {
   .path-row,
   .filters {
     grid-template-columns: 1fr;
+  }
+
+  .tab-aside {
+    margin-left: 0;
+  }
+
+  .panel-aside {
+    margin-left: 0;
+    max-width: none;
   }
 }
