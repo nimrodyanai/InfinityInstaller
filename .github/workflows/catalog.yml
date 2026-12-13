@@ -20,15 +20,17 @@ jobs:
         env:
           BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
           REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git init --object-format=sha256 .
-          git remote add origin "https://github.com/${REPO}.git"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPO}.git"
           git config --local --add safe.directory "$PWD"
-          git -c "http.extraheader=AUTHORIZATION: bearer ${GH_TOKEN}" \
-            fetch --no-tags --depth=1 origin "refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}"
+          AUTH=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ${AUTH}"
+          git fetch --no-tags --depth=1 origin "refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}"
           git checkout --force -B "$BRANCH" "origin/${BRANCH}"
+          git config --local --unset-all http.https://github.com/.extraheader || true
           test "$(git rev-parse --show-object-format)" = sha256
           git log -1 --oneline
       - uses: dtolnay/rust-toolchain@1.83.0
