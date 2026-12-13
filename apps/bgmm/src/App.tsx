@@ -89,6 +89,12 @@ interface InstalledComponent {
   line_index: number;
 }
 
+interface OrphanInstalledMod {
+  weidu_mod_id: string;
+  tp2_path: string;
+  title: string;
+}
+
 interface CloneScan {
   path: string;
   game: string;
@@ -100,6 +106,12 @@ interface CloneScan {
     raw_line_count: number;
     notes: string[];
   };
+  /** Catalog-reviewed ids matched from WeiDU.log (drives Already installed). */
+  catalog_installed_ids?: string[];
+  /** Installed WeiDU mods with no catalog entry yet. */
+  orphan_installed?: OrphanInstalledMod[];
+  /** WeiDU.log mod_id → catalog id when matched. */
+  weidu_to_catalog?: Record<string, string>;
 }
 
 interface DestinationScan {
@@ -183,12 +195,35 @@ interface ReviewSubmission {
   submitted_at: string;
 }
 
-function uniqueInstalledModIds(scan?: CloneScan | null): Set<string> {
+/** Unique raw WeiDU.log mod ids (includes non-catalog / smoke installs). */
+function uniqueWeiduModIds(scan?: CloneScan | null): Set<string> {
   const ids = new Set<string>();
   for (const c of scan?.weidu_log.components ?? []) {
     ids.add(c.mod_id);
   }
   return ids;
+}
+
+/** Catalog-reviewed ids matched from this copy's WeiDU.log. */
+function catalogInstalledIds(scan?: CloneScan | null): Set<string> {
+  return new Set(scan?.catalog_installed_ids ?? []);
+}
+
+function orphanInstalledList(scan?: CloneScan | null): OrphanInstalledMod[] {
+  return scan?.orphan_installed ?? [];
+}
+
+/** Map a WeiDU component onto a catalog id when the scan classified it. */
+function resolveComponentCatalogId(
+  scan: CloneScan | null | undefined,
+  component: InstalledComponent,
+): string | null {
+  const mapped = scan?.weidu_to_catalog?.[component.mod_id];
+  if (mapped) return mapped;
+  if ((scan?.catalog_installed_ids ?? []).includes(component.mod_id)) {
+    return component.mod_id;
+  }
+  return null;
 }
 
 function App() {
@@ -250,8 +285,17 @@ function App() {
   const activeGame = config?.active_clone_game ?? "BG2EE";
   const activeScan =
     activeGame === "BGEE" ? destScan?.bgee : destScan?.bg2ee;
+  /** Catalog-reviewed installs — drives Catalog “Already installed” + checkboxes. */
   const installedModIds = useMemo(
-    () => uniqueInstalledModIds(activeScan),
+    () => catalogInstalledIds(activeScan),
+    [activeScan],
+  );
+  const weiduModCount = useMemo(
+    () => uniqueWeiduModIds(activeScan).size,
+    [activeScan],
+  );
+  const orphanInstalled = useMemo(
+    () => orphanInstalledList(activeScan),
     [activeScan],
   );
   const installedModCount = installedModIds.size;
@@ -346,7 +390,7 @@ function App() {
     if (catalogIds.size === 0) return;
     if (seededScanPath.current === activeScan.path) return;
     seededScanPath.current = activeScan.path;
-    const installed = Array.from(uniqueInstalledModIds(activeScan)).filter(
+    const installed = Array.from(catalogInstalledIds(activeScan)).filter(
       (id) => catalogIds.has(id),
     );
     if (installed.length === 0) return;
@@ -626,11 +670,14 @@ function App() {
     }
     if (field === "bgee_clone" || field === "bg2ee_clone") {
       const side = field === "bgee_clone" ? scan.bgee : scan.bg2ee;
-      const count = uniqueInstalledModIds(side).size;
+      const catalogCount = catalogInstalledIds(side).size;
+      const orphanCount = orphanInstalledList(side).length;
+      const total = uniqueWeiduModIds(side).size;
+      const label = field === "bgee_clone" ? "BG:EE" : "BG2:EE";
       setStatus(
-        count
-          ? `${field === "bgee_clone" ? "BG:EE" : "BG2:EE"} copy loaded — ${count} mods already installed. Manage them in Catalog.`
-          : `${field === "bgee_clone" ? "BG:EE" : "BG2:EE"} copy set — no mods installed yet.`,
+        total
+          ? `${label} copy loaded — ${total} installed (${catalogCount} in catalog${orphanCount ? `, ${orphanCount} not in catalog` : ""}). Manage catalog mods in Catalog.`
+          : `${label} copy set — no mods installed yet.`,
       );
     }
   }
@@ -779,9 +826,13 @@ function App() {
 
   function uninstallComponents(): InstalledComponent[] {
     if (!activeScan) return [];
-    return activeScan.weidu_log.components.filter(
-      (c) => !selected.has(c.mod_id),
-    );
+    // Only uninstall catalog-matched mods that are unchecked. Non-catalog
+    // (orphan) installs stay put until they are reviewed into the catalog.
+    return activeScan.weidu_log.components.filter((c) => {
+      const catalogId = resolveComponentCatalogId(activeScan, c);
+      if (!catalogId) return false;
+      return !selected.has(catalogId);
+    });
   }
 
   function additionsToInstall(): string[] {
@@ -1033,13 +1084,35 @@ function App() {
           {activeScan && (
             <>
               <p className="installed-summary">
-                {installedModCount === 0
+                {weiduModCount === 0
                   ? "No mods already installed."
-                  : `${installedModCount} mods already installed.`}
+                  : `${weiduModCount} mods already installed (${installedModCount} in catalog${
+                      orphanInstalled.length
+                        ? `, ${orphanInstalled.length} not in catalog`
+                        : ""
+                    }).`}
               </p>
+              {orphanInstalled.length > 0 && (
+                <div className="orphan-installed">
+                  <p className="hint">
+                    Not in catalog yet (shown here only — Catalog “Already
+                    installed” lists reviewed matches). Use Submit for review to
+                    add them:
+                  </p>
+                  <ul className="orphan-list">
+                    {orphanInstalled.map((o) => (
+                      <li key={o.weidu_mod_id}>
+                        <code>{o.weidu_mod_id}</code>
+                        {o.title ? ` — ${o.title}` : ""}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <p className="hint">
-                To install or uninstall mods, use the Catalog tab — checked means
-                keep/install, unchecked means remove.
+                To install or uninstall catalog mods, use the Catalog tab —
+                checked means keep/install, unchecked means remove. Non-catalog
+                installs are left alone until reviewed.
               </p>
               <div className="muted small">{activeScan.path}</div>
             </>
@@ -1124,6 +1197,18 @@ function App() {
               Not selected
             </label>
           </div>
+          {viewFilter === "installed" &&
+            installedModCount === 0 &&
+            orphanInstalled.length > 0 && (
+              <p className="hint">
+                No catalog-reviewed matches on this copy. {orphanInstalled.length}{" "}
+                installed WeiDU mod
+                {orphanInstalled.length === 1 ? "" : "s"} (
+                {orphanInstalled.map((o) => o.weidu_mod_id).join(", ")}){" "}
+                {orphanInstalled.length === 1 ? "is" : "are"} not in the catalog
+                yet — see Games &amp; copies, or Submit for review.
+              </p>
+            )}
           <div className="mod-list">
             {visibleMods.map((m) => {
               const isInstalled = installedModIds.has(m.id);

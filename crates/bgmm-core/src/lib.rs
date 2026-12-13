@@ -22,7 +22,7 @@ pub mod review;
 pub mod weidu;
 pub mod weidulog;
 
-pub use catalog::{CatalogBundle, ModSummary};
+pub use catalog::{CatalogBundle, InstalledClassification, ModSummary, OrphanInstalledMod};
 pub use clone::{CloneProgress, CloneRequest, CloneResult};
 pub use config::AppConfig;
 pub use error::{BgmmError, Result};

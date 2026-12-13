@@ -464,6 +464,21 @@ button .info-tip-btn {
   font-size: 0.86rem;
 }
 
+.orphan-installed {
+  margin: 0.5rem 0 0.75rem;
+}
+
+.orphan-list {
+  margin: 0.35rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--muted);
+}
+
+.orphan-list code {
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
 .order-preview {
   margin-top: 0.85rem;
 }
