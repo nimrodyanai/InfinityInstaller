@@ -318,7 +318,7 @@ function App() {
   useEffect(() => {
     const conflictIds = new Set<string>();
     const requireIds = new Set<string>();
-    for (const m of visibleMods.slice(0, 200)) {
+    for (const m of visibleMods) {
       if (!selected.has(m.id)) continue;
       for (const c of hardConflictsByMod.get(m.id) ?? []) {
         conflictIds.add(c.rule_id);
@@ -1112,7 +1112,7 @@ function App() {
             </label>
           </div>
           <div className="mod-list">
-            {visibleMods.slice(0, 200).map((m) => {
+            {visibleMods.map((m) => {
               const isInstalled = installedModIds.has(m.id);
               const isChecked = selected.has(m.id);
               const rowConflicts = isChecked
