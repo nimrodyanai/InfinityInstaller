@@ -4,8 +4,9 @@
 //! - Soft conflicts warn; hard conflicts block until the user keeps one side
 //!   (skipping the other). One keep/skip action resolves that conflict.
 //! - After any keep/skip or selection change, the whole plan is re-evaluated:
-//!   unmet `requires` are flagged/blocked (with cascade skips when a skipped
-//!   mod was the only satisfier), and conflicts involving a removed mod clear.
+//!   unmet `requires` stay selected and are flagged/blocked so the UI can offer
+//!   to add dependencies (no auto-unselect flash). Conflicts involving a removed
+//!   mod clear.
 
 use std::collections::{BinaryHeap, HashMap, HashSet};
 use std::cmp::Ordering;
@@ -168,31 +169,9 @@ pub fn analyze_with_bundle(
         }
     }
 
-    let mut cascaded = Vec::new();
-    // Cascade: repeatedly drop subjects whose requires cannot be satisfied.
-    loop {
-        let mut removed_any = false;
-        let hits = unmet_requires(&rules, &working, game);
-        for hit in hits {
-            if working.remove(&hit.subject_mod) {
-                cascaded.push(CascadedSkip {
-                    mod_id: hit.subject_mod.clone(),
-                    because_required: hit.missing_any_of.join(" | "),
-                    rule_id: hit.rule_id.clone(),
-                    reason: hit.reason.clone(),
-                });
-                notes.push(format!(
-                    "Cascaded skip of `{}` — required dependency missing ({})",
-                    hit.subject_mod,
-                    hit.missing_any_of.join(" | ")
-                ));
-                removed_any = true;
-            }
-        }
-        if !removed_any {
-            break;
-        }
-    }
+    // Do not auto-drop subjects with unmet requires — the UI prompts the user
+    // to select dependencies (or explicitly deselect the subject).
+    let cascaded: Vec<CascadedSkip> = Vec::new();
 
     let selected_mod_ids: Vec<String> = {
         let mut v: Vec<_> = working.iter().cloned().collect();
@@ -202,9 +181,6 @@ pub fn analyze_with_bundle(
 
     let hard_conflicts = active_conflicts(&rules, &working, game, ConflictSeverity::Hard);
     let soft_conflicts = active_conflicts(&rules, &working, game, ConflictSeverity::Soft);
-    // After cascades, remaining unmet requires are those where the subject is
-    // still selected but deps are absent (should be empty if cascade ran; keep
-    // for explicit user decisions that skipped a dep without cascading yet).
     let missing_requires = unmet_requires(&rules, &working, game);
 
     let hard_blocking = !hard_conflicts.is_empty() || !missing_requires.is_empty();
@@ -704,21 +680,17 @@ mod tests {
     }
 
     #[test]
-    fn skipping_required_dep_cascades_dependent() {
+    fn unmet_requires_stay_selected_for_ui_prompt() {
         let selected = vec!["eet_end".into(), "cdtweaks".into()];
-        // eet_end requires eet — unmet, cascade should remove eet_end
+        // eet_end requires eet — keep eet_end selected and report the gap.
         let analysis = analyze_selection(&selected, &[], Some("EET")).unwrap();
-        assert!(
-            analysis
-                .cascaded_skips
-                .iter()
-                .any(|c| c.mod_id == "eet_end")
-                || analysis
-                    .missing_requires
-                    .iter()
-                    .any(|r| r.subject_mod == "eet_end")
-                || !analysis.selected_mod_ids.contains(&"eet_end".to_string())
-        );
+        assert!(analysis.selected_mod_ids.contains(&"eet_end".to_string()));
+        assert!(analysis.cascaded_skips.is_empty());
+        assert!(analysis
+            .missing_requires
+            .iter()
+            .any(|r| r.subject_mod == "eet_end" && r.missing_any_of.iter().any(|m| m == "eet")));
+        assert!(analysis.hard_blocking);
     }
 
     #[test]

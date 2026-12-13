@@ -194,6 +194,14 @@ function App() {
   const [mods, setMods] = useState<ModSummary[]>([]);
   /** All catalog ids (unfiltered) — used to seed only reviewed installed mods. */
   const [catalogIds, setCatalogIds] = useState<Set<string>>(new Set());
+  const [modNames, setModNames] = useState<Map<string, string>>(new Map());
+  /** Unmet-requires prompt (do not auto-unselect the subject). */
+  const [requirePrompt, setRequirePrompt] = useState<{
+    subjectId: string;
+    hits: RequireHit[];
+  } | null>(null);
+  /** Briefly highlight / scroll to a mod row after resolving requires. */
+  const [focusModId, setFocusModId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [publisher, setPublisher] = useState("");
   const [category, setCategory] = useState("");
@@ -343,6 +351,26 @@ function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeScan?.path, config?.active_clone_game, catalogIds]);
 
+  function modLabel(id: string) {
+    return modNames.get(id) ?? id;
+  }
+
+  function scrollToMod(id: string) {
+    setFocusModId(id);
+    requestAnimationFrame(() => {
+      const safe =
+        typeof CSS !== "undefined" && "escape" in CSS
+          ? CSS.escape(id)
+          : id.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+      const el = document.querySelector(`[data-mod-id="${safe}"]`);
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    window.setTimeout(
+      () => setFocusModId((cur) => (cur === id ? null : cur)),
+      2400,
+    );
+  }
+
   async function refreshAnalysis(
     selectedIds: string[],
     decisions: ConflictDecision[],
@@ -359,34 +387,52 @@ function App() {
         game,
       });
       setAnalysis(next);
-      if (
-        config &&
-        next.cascaded_skips.length > 0 &&
-        (next.selected_mod_ids.length !== selectedIds.length ||
-          next.selected_mod_ids.some((id) => !selectedIds.includes(id)))
-      ) {
-        const same =
-          next.selected_mod_ids.length === selectedIds.length &&
-          next.selected_mod_ids.every((id) => selectedIds.includes(id));
-        if (!same) {
-          // Preserve non-catalog installed ids that analysis dropped as unreviewed.
-          const merged = new Set(next.selected_mod_ids);
-          for (const id of selectedIds) {
-            if (!catalogIds.has(id) && installedModIds.has(id)) {
-              merged.add(id);
-            }
-          }
-          await persistConfig({
-            ...config,
-            selected_mod_ids: Array.from(merged),
-          });
-        }
-      }
       return next;
     } catch (e) {
       setStatus(String(e));
       return null;
     }
+  }
+
+  async function applySelection(
+    nextIds: string[],
+    opts?: { openedBy?: string },
+  ): Promise<SelectionAnalysis | null> {
+    if (!config) return null;
+    const nextConfig = { ...config, selected_mod_ids: nextIds };
+    setConfig(nextConfig);
+    setConflictDecisions([]);
+    setChangePlan(null);
+    const next = await refreshAnalysis(nextIds, [], activeGame);
+    await persistConfig(nextConfig, { reseeding: true });
+
+    const openedBy = opts?.openedBy;
+    if (openedBy && next) {
+      const unmetForSubject = next.missing_requires.filter(
+        (r) => r.subject_mod === openedBy,
+      );
+      if (unmetForSubject.length > 0) {
+        setRequirePrompt({ subjectId: openedBy, hits: unmetForSubject });
+      } else {
+        setRequirePrompt((prev) =>
+          prev?.subjectId === openedBy ? null : prev,
+        );
+        const conflicts = next.hard_conflicts.filter(
+          (c) => c.left_mod === openedBy || c.right_mod === openedBy,
+        );
+        if (conflicts.length > 0) {
+          const other =
+            conflicts[0].left_mod === openedBy
+              ? conflicts[0].right_mod
+              : conflicts[0].left_mod;
+          scrollToMod(other);
+          setStatus(
+            `Conflict after adding requirements — resolve ${modLabel(openedBy)} vs ${modLabel(other)}.`,
+          );
+        }
+      }
+    }
+    return next;
   }
 
   async function bootstrap() {
@@ -405,6 +451,7 @@ function App() {
       ]);
       setInfo(appInfo);
       setCatalogIds(new Set(allMods.map((m) => m.id)));
+      setModNames(new Map(allMods.map((m) => [m.id, m.name])));
       // Strip non-catalog ids from a prior session so analysis never hard-fails.
       const cleanedIds = cfg.selected_mod_ids.filter((id) =>
         allMods.some((m) => m.id === id),
@@ -606,26 +653,72 @@ function App() {
     const set = new Set(config.selected_mod_ids);
     const selecting = !set.has(id);
     if (selecting) set.add(id);
-    else set.delete(id);
+    else {
+      set.delete(id);
+      setRequirePrompt((prev) => (prev?.subjectId === id ? null : prev));
+    }
     const nextIds = Array.from(set);
-    const nextConfig = { ...config, selected_mod_ids: nextIds };
-    // Optimistic UI + immediate re-analysis (do not wait for a tab switch).
-    setConfig(nextConfig);
-    setConflictDecisions([]);
-    setChangePlan(null);
-    const next = await refreshAnalysis(nextIds, [], activeGame);
-    await persistConfig(nextConfig, { reseeding: true });
+    const next = await applySelection(
+      nextIds,
+      selecting ? { openedBy: id } : undefined,
+    );
     if (
       selecting &&
       next &&
-      next.hard_conflicts.some(
-        (c) => c.left_mod === id || c.right_mod === id,
-      )
+      next.missing_requires.every((r) => r.subject_mod !== id) &&
+      next.hard_conflicts.some((c) => c.left_mod === id || c.right_mod === id)
     ) {
+      const hit = next.hard_conflicts.find(
+        (c) => c.left_mod === id || c.right_mod === id,
+      )!;
+      const other = hit.left_mod === id ? hit.right_mod : hit.left_mod;
+      scrollToMod(id);
       setStatus(
-        `Conflict: ${id} clashes with another selected mod — resolve in the list below.`,
+        `Conflict: ${modLabel(id)} clashes with ${modLabel(other)} — resolve in the list.`,
       );
     }
+  }
+
+  async function selectRequiredMod(depId: string) {
+    if (!config || !requirePrompt) return;
+    if (config.selected_mod_ids.includes(depId)) return;
+    const nextIds = [...config.selected_mod_ids, depId];
+    setBusy(true);
+    try {
+      const subject = requirePrompt.subjectId;
+      const next = await applySelection(nextIds, { openedBy: subject });
+      if (
+        next &&
+        next.missing_requires.every((r) => r.subject_mod !== subject)
+      ) {
+        // Requirements cleared — if conflicts appeared involving new deps, scroll there.
+        const conflict = next.hard_conflicts.find(
+          (c) =>
+            c.left_mod === depId ||
+            c.right_mod === depId ||
+            c.left_mod === subject ||
+            c.right_mod === subject,
+        );
+        if (conflict) {
+          const target =
+            conflict.left_mod === subject || conflict.left_mod === depId
+              ? conflict.left_mod
+              : conflict.right_mod;
+          scrollToMod(target);
+        }
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function deselectRequireSubject() {
+    if (!config || !requirePrompt) return;
+    const subject = requirePrompt.subjectId;
+    setRequirePrompt(null);
+    const nextIds = config.selected_mod_ids.filter((id) => id !== subject);
+    await applySelection(nextIds);
+    setStatus(`Deselected ${modLabel(subject)}.`);
   }
 
   async function applySkip(skipModId: string, ruleId?: string | null) {
@@ -1032,8 +1125,20 @@ function App() {
               const rowConflicts = isChecked
                 ? (hardConflictsByMod.get(m.id) ?? [])
                 : [];
+              const needsReq =
+                isChecked &&
+                (analysis?.missing_requires.some(
+                  (r) => r.subject_mod === m.id,
+                ) ??
+                  false);
               return (
-                <div key={m.id} className="mod-row">
+                <div
+                  key={m.id}
+                  data-mod-id={m.id}
+                  className={
+                    focusModId === m.id ? "mod-row mod-row-focus" : "mod-row"
+                  }
+                >
                   <label className="mod-row-main">
                     <input
                       type="checkbox"
@@ -1053,6 +1158,9 @@ function App() {
                         )}
                         {!isInstalled && isChecked && (
                           <span className="pill accent">will install</span>
+                        )}
+                        {needsReq && (
+                          <span className="pill warn">needs dependency</span>
                         )}
                         {rowConflicts.length > 0 && (
                           <span className="pill warn">conflict</span>
@@ -1279,6 +1387,103 @@ function App() {
           <pre className="code log">{logs || "(empty)"}</pre>
         </section>
       )}
+
+      {requirePrompt && (
+        <RequireDialog
+          subjectId={requirePrompt.subjectId}
+          subjectName={modLabel(requirePrompt.subjectId)}
+          hits={requirePrompt.hits}
+          labelFor={modLabel}
+          busy={busy}
+          onSelectRequired={(depId) => void selectRequiredMod(depId)}
+          onDeselectSubject={() => void deselectRequireSubject()}
+          onDismiss={() => setRequirePrompt(null)}
+        />
+      )}
+    </div>
+  );
+}
+
+function RequireDialog({
+  subjectId,
+  subjectName,
+  hits,
+  labelFor,
+  busy,
+  onSelectRequired,
+  onDeselectSubject,
+  onDismiss,
+}: {
+  subjectId: string;
+  subjectName: string;
+  hits: RequireHit[];
+  labelFor: (id: string) => string;
+  busy: boolean;
+  onSelectRequired: (depId: string) => void;
+  onDeselectSubject: () => void;
+  onDismiss: () => void;
+}) {
+  const options = Array.from(
+    new Map(
+      hits.flatMap((h) =>
+        h.missing_any_of.map((id) => [id, { id, reason: h.reason }] as const),
+      ),
+    ).values(),
+  );
+
+  return (
+    <div
+      className="modal-backdrop"
+      role="presentation"
+      onClick={onDismiss}
+    >
+      <div
+        className="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="require-dialog-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h2 id="require-dialog-title">Required mods</h2>
+        <p className="hint">
+          <strong>{subjectName}</strong> (<code>{subjectId}</code>) needs
+          {options.length > 1 ? " one of the following" : " the following"}{" "}
+          before install can continue. It stays selected until you add a
+          dependency or deselect it.
+        </p>
+        {hits.map((h) => (
+          <p key={h.rule_id} className="small">
+            {h.reason}
+          </p>
+        ))}
+        <div className="require-options">
+          {options.map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              className="primary"
+              disabled={busy}
+              onClick={() => onSelectRequired(opt.id)}
+            >
+              Select {labelFor(opt.id)}
+              <span className="muted small"> ({opt.id})</span>
+            </button>
+          ))}
+        </div>
+        <div className="row">
+          <button
+            type="button"
+            className="secondary"
+            disabled={busy}
+            onClick={onDeselectSubject}
+          >
+            Deselect {subjectName}
+          </button>
+          <button type="button" disabled={busy} onClick={onDismiss}>
+            Keep selected — fix later
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -1376,6 +1581,10 @@ function ConflictPanel({
             ))}
           </div>
           <p className="small">{r.reason}</p>
+          <p className="hint">
+            Use the requirements dialog when selecting the mod, or deselect it
+            below.
+          </p>
           <div className="row">
             <button
               type="button"
