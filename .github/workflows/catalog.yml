@@ -2,14 +2,13 @@ name: Catalog
 
 on:
   push:
-    branches: [main]
   pull_request:
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@1.83.0
       - name: Validate catalog
         run: cargo run -p catalog-validator -- validate --catalog catalog --schema schema --report catalog/VALIDATION.md --bundle catalog/dist/catalog.v1.json
