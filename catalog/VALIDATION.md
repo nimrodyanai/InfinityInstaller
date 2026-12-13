@@ -8,18 +8,18 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 
 | Metric | Value |
 | --- | --- |
-| Mods | 300 |
+| Mods | 347 |
 | Errors | 0 |
 | Warnings | 0 |
 | Sources missing SHA-256 | 0 |
 | Bundle | `catalog/dist/catalog.v1.json` |
-| Bundle SHA-256 | `53e4fa2b3a7da0d3c638d42b33214c5d1281f9dd91d25ed871d7864176f9660a` |
+| Bundle SHA-256 | `10848bf59bf85387cad5d8f747226cdc1a301cd3ce37df4f7c4fa7fdb56e03c1` |
 
 ## Publisher coverage
 
 - `artisan`: 21
-- `g3`: 76
-- `indie_github`: 10
+- `g3`: 77
+- `indie_github`: 56
 - `ppg`: 25
 - `shs`: 108
 - `weasel`: 60
@@ -35,6 +35,9 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
   1. `leui_bg1ee`
   1. `leui_sod`
   1. `hiddengameplayoptions`
+  1. `hq_soundclips_bg2ee`
+  1. `lighting_pack_ee`
+  1. `recolored_buttons`
   1. `1pp`
   1. `alabastersands`
   1. `innershade`
@@ -45,12 +48,9 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
   1. `tangledoak`
   1. `c#sb_towers`
   1. `fishingfortrouble`
+  1. `totlm_bg2ee`
   1. `cowledmenace`
-  1. `alternatives`
-  1. `wheels`
-  1. `setup_sos`
-  1. `skipchateauirenicus`
-  1. `candlekeeprevisited`
+  1. `towerofdeception`
 
 
 ## Findings
@@ -60,9 +60,10 @@ _No schema or DAG findings._
 
 ## Remaining catalog gaps
 
-- Component `DESIGNATED`/`LABEL` trees are filled from official GitHub `.tp2` and publisher zips when those files are obtainable. A few self-extracting SHS archives still have sparse English names until live WeiDU JSON in Milestone 1.
-- Portrait packs, IWD/PST-only mods, original-engine tools, BGT-WeiDU, BG2 Fixpack, and BWS/BWP archives remain out of this batch.
+- Component `DESIGNATED`/`LABEL` trees are filled from official GitHub `.tp2` and publisher archives when obtainable. Live WeiDU `--list-components-json` remains Milestone 1 for edge cases.
+- Portrait packs, IWD/PST-only mods, original-engine tools, BGT-WeiDU, BG2 Fixpack, and BWS/BWP archives remain out of scope.
 - Forum-only or tokenized hosts without a stable GitHub Release / Weasel `wpdmdl` URL still need a later pin (Beamdog, Morpheus, some SHS forum mirrors).
-- Further independent GitHub authors (Skitia, BGforgeNet, Black-Wyrm-Lair, and remaining Argent77/Gitjas utilities) are not in this batch.
+- Skitia BG1 repos without Releases/tags (Helga, Recorder, Vienxay) and Black-Wyrm Gray Clan (no tags) stay blocked until a pinable tag or asset appears.
+- Argent77 PST-only / editor tooling repos stay excluded. UnearthedArcana `Modify_HLAs` / `Artz` are libraries, not installable mods.
 - BWS/BWP `Connections` are not imported as truth; use `catalog-validator import-bws` and mark `unverified`.
 - Ed25519 catalog signatures are Milestone 1.

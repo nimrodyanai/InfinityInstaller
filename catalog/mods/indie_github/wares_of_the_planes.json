@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "wares_of_the_planes",
+  "name": "Wares of the Planes",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items",
+    "planescape",
+    "argent77"
+  ],
+  "summary": "Planescape-inspired merchant and item imports for BGEE/SoD/BG2EE/EET.",
+  "version": "v2.7",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-WaresOfThePlanes"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-WaresOfThePlanes/releases/download/v2.7/A7-WaresOfThePlanes-v2.7.iemod",
+      "github_repo": "Argent77/A7-WaresOfThePlanes",
+      "release_tag": "v2.7",
+      "asset_glob": "A7-WaresOfThePlanes-v2.7.iemod",
+      "archive_type": "iemod",
+      "sha256": "59810e8cc2f138f6bcb97a5c66a1894e23c47ac4883e6891c6ff6979ecc14f96",
+      "size_bytes": 44464864
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 60,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Wares of the Planes"
+      },
+      "label": "A7-WARES_OF_THE_PLANES-MAIN",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Identify all wares (not recommended)"
+      },
+      "label": "A7-WARES_OF_THE_PLANES-IDENTIFY_ALL"
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Alternate merchant portrait"
+      },
+      "label": "A7-WARES_OF_THE_PLANES-ALTERNATE_PORTRAIT-1"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "a7-waresoftheplanes"
+  ]
+}

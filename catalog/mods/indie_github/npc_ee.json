@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "id": "npc_ee",
+  "name": "NPC EE",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Subtledoctor"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "npc",
+    "kits",
+    "ua"
+  ],
+  "summary": "NPC kit options for Baldur's Gate EE/EET. Official GitHub tag zipball pin.",
+  "version": "6.6",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/UnearthedArcana/NPC_EE"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/UnearthedArcana/NPC_EE/archive/refs/tags/6.6.zip",
+      "github_repo": "UnearthedArcana/NPC_EE",
+      "release_tag": "6.6",
+      "asset_glob": "6.6.zip",
+      "archive_type": "zip",
+      "sha256": "ac00a59e7bdf980252d438978c9a7a5e3733fb3c8e72d5bda2be51ef926c93d5",
+      "size_bytes": 3266162
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 26,
+  "components": [
+    {
+      "designated": 1010,
+      "name": {
+        "en": "Remove dual-class flag from Imoen (warning, see Readme)"
+      },
+      "label": "D5_IMOEN_NOT_DUAL",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1020,
+      "name": {
+        "en": "Remove dual-class flag from Nalia (warning, see Readme)"
+      },
+      "label": "D5_NALIA_NOT_DUAL",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1030,
+      "name": {
+        "en": "Remove dual-class flag from Anomen (warning, see Readme)"
+      },
+      "label": "D5_ANOMEN_NOT_DUAL",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1200,
+      "name": {
+        "en": "Remove dual-class flag from all other NPCs (warning, see Readme)"
+      },
+      "label": "D5_OTHER_NPCS_NOT_DUAL",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2000,
+      "name": {
+        "en": "NPC class/stat/kit choices"
+      },
+      "label": "D5_NPC_CUSTOMIZATION",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,815 @@
+{
+  "schema_version": 1,
+  "id": "tnt",
+  "name": "Tweaks and Tricks",
+  "publisher_id": "indie_github",
+  "authors": [
+    "BGforge"
+  ],
+  "primary_category": "rules_tweaks",
+  "tags": [
+    "tweaks",
+    "bgforge"
+  ],
+  "summary": "BGforge Tweaks and Tricks for Baldur's Gate II EE/EET.",
+  "version": "v8.41",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/BGforgeNet/bg2-tweaks-and-tricks"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/BGforgeNet/bg2-tweaks-and-tricks/releases/download/v8.41/tweaks-and-tricks-v8.41.iemod",
+      "github_repo": "BGforgeNet/bg2-tweaks-and-tricks",
+      "release_tag": "v8.41",
+      "asset_glob": "tweaks-and-tricks-v8.41.iemod",
+      "archive_type": "iemod",
+      "sha256": "3c0147f49443ca962510aa66a327006fd36fcf2bc6f6acda1054331f4c6d49ff",
+      "size_bytes": 4444451
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "11_rules_tweaks",
+  "default_order_weight": 70,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Smarter familiars"
+      },
+      "group": "Familiars"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "More resilient familiars"
+      },
+      "group": "Familiars"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Improved trap detection: instant detection"
+      },
+      "label": "g_tnt_traps_instant",
+      "group": "Traps"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Improved trap detection: increase trap sense range"
+      },
+      "label": "g_tnt_traps_range",
+      "group": "Traps"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "disclose trap type"
+      },
+      "label": "g_tnt_traps_reminders_specific",
+      "group": "Traps",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "generic"
+      },
+      "label": "g_tnt_traps_reminders_generic",
+      "group": "Traps",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "not in combat"
+      },
+      "label": "g_tnt_traps_intuition_no_combat",
+      "group": "Traps",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "works in combat"
+      },
+      "label": "g_tnt_traps_intuition_combat",
+      "group": "Traps",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "ground traps only"
+      },
+      "label": "g_tnt_traps_intuition_pause_ground_traps_only",
+      "group": "Traps",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "all traps"
+      },
+      "label": "g_tnt_traps_intuition_pause_all_traps",
+      "group": "Traps",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Trap intuition: toggle Find Traps automatically"
+      },
+      "label": "g_tnt_traps_intuition_toggle_find_traps",
+      "group": "Traps"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "on the character"
+      },
+      "label": "g_tnt_traps_intuition_center_on_character",
+      "group": "Traps",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "on the supposed trap"
+      },
+      "label": "g_tnt_traps_intuition_center_on_trap",
+      "group": "Traps",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Trap intuition: play \"trap found\" sound"
+      },
+      "label": "g_tnt_traps_intuition_sound",
+      "group": "Traps"
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Improved trap detection: core (REQUIRED for any of previous traps components to work)"
+      },
+      "label": "g_tnt_traps_core",
+      "group": "Traps"
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Trap fixes"
+      },
+      "group": "Traps"
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Additions only"
+      },
+      "group": "Soundsets",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Prefer BG1 sounds"
+      },
+      "group": "Soundsets",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Prefer BG2 sounds"
+      },
+      "group": "Soundsets",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Reintroduce and adjust to framerate"
+      },
+      "group": "Soundsets",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Reintroduce"
+      },
+      "group": "Soundsets",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Disable"
+      },
+      "group": "Soundsets",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "No talking when hiding in shadows"
+      },
+      "group": "Soundsets"
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Make NPC soundsets available to PC"
+      },
+      "group": "Soundsets",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Hassle-free ammo"
+      },
+      "group": "Items"
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Add strength bonus"
+      },
+      "group": "Items",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Make axes slashing and hammers blunt"
+      },
+      "group": "Items",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Both of the above options"
+      },
+      "group": "Items",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "Remove blur graphics from items"
+      },
+      "group": "Items"
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Sensible Cloak of Mirroring"
+      },
+      "group": "Items"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Effects of scrolls and potions do not stack with themselves"
+      },
+      "group": "Items"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Single target"
+      },
+      "group": "Items",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "AoE"
+      },
+      "group": "Items",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Potion of Really Mirrored Eyes"
+      },
+      "group": "Items"
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Unlimited goodberries stacking"
+      },
+      "group": "Items"
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "Improved Shandalar's cloak"
+      },
+      "group": "Items"
+    },
+    {
+      "designated": 36,
+      "name": {
+        "en": "Algernon's cloak: usable once per day"
+      },
+      "group": "Items"
+    },
+    {
+      "designated": 37,
+      "name": {
+        "en": "Improved Equalizer"
+      },
+      "group": "Items"
+    },
+    {
+      "designated": 38,
+      "name": {
+        "en": "Distinct quest items"
+      },
+      "group": "Items"
+    },
+    {
+      "designated": 39,
+      "name": {
+        "en": "Working protection from poison"
+      },
+      "group": "Items"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "2E-like: saving throws stack, AC doesn't"
+      },
+      "group": "Items",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "3E-like: no stacking, best bonus takes effect"
+      },
+      "group": "Items",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "Spider form ignores web"
+      },
+      "group": "Spells and abilities"
+    },
+    {
+      "designated": 43,
+      "name": {
+        "en": "Cheesy Slayer: full heal on change"
+      },
+      "group": "Spells and abilities"
+    },
+    {
+      "designated": 44,
+      "name": {
+        "en": "ingen f\u00f6rlust"
+      },
+      "group": "Spells and abilities",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 45,
+      "name": {
+        "en": "reducerad f\u00f6rlust"
+      },
+      "group": "Spells and abilities",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 46,
+      "name": {
+        "en": "Sann sann syn"
+      },
+      "group": "Spells and abilities"
+    },
+    {
+      "designated": 47,
+      "name": {
+        "en": "F\u00f6rnuftige Otilukes Motst\u00e5ndskraftiga Sf\u00e4r"
+      },
+      "group": "Spells and abilities"
+    },
+    {
+      "designated": 48,
+      "name": {
+        "en": "Greater Command AoE"
+      },
+      "group": "Spells and abilities"
+    },
+    {
+      "designated": 49,
+      "name": {
+        "en": "Working Non-Detection"
+      },
+      "group": "Spells and abilities"
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Unstack Chaos Shield"
+      },
+      "group": "Spells and abilities"
+    },
+    {
+      "designated": 51,
+      "name": {
+        "en": "Uncheese Project Image | POWER USER component, consult readme"
+      },
+      "group": "Spells and abilities"
+    },
+    {
+      "designated": 52,
+      "name": {
+        "en": "Uncheese Mislead"
+      },
+      "group": "Spells and abilities"
+    },
+    {
+      "designated": 53,
+      "name": {
+        "en": "Sensible Blade spins"
+      },
+      "group": "Spells and abilities"
+    },
+    {
+      "designated": 54,
+      "name": {
+        "en": "PnP Protection from Evil"
+      },
+      "group": "Spells and abilities"
+    },
+    {
+      "designated": 55,
+      "name": {
+        "en": "Non-hostile Grease"
+      },
+      "group": "Spells and abilities"
+    },
+    {
+      "designated": 56,
+      "name": {
+        "en": "Tracking!"
+      },
+      "group": "Spells and abilities"
+    },
+    {
+      "designated": 57,
+      "name": {
+        "en": "Stores always buy goods at the same (low) price | POWER USER component, consult readme"
+      },
+      "group": "Stores"
+    },
+    {
+      "designated": 58,
+      "name": {
+        "en": "Can't steal from fences"
+      },
+      "group": "Stores",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 59,
+      "name": {
+        "en": "Can't steal from any stores"
+      },
+      "group": "Stores",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "More ankheg armors by Taerom"
+      },
+      "group": "Stores"
+    },
+    {
+      "designated": 61,
+      "name": {
+        "en": "Cleanup stores"
+      },
+      "group": "Stores"
+    },
+    {
+      "designated": 62,
+      "name": {
+        "en": "Limited stock"
+      },
+      "group": "Stores"
+    },
+    {
+      "designated": 63,
+      "name": {
+        "en": "Just a few select enemies"
+      },
+      "group": "Gameplay, rules, difficulty",
+      "choice_group": {
+        "group_id": "sub-12",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 64,
+      "name": {
+        "en": "Also remove undroppable items granting unfair advantages from all enemies"
+      },
+      "group": "Gameplay, rules, difficulty",
+      "choice_group": {
+        "group_id": "sub-12",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 65,
+      "name": {
+        "en": "No XP farming"
+      },
+      "group": "Gameplay, rules, difficulty"
+    },
+    {
+      "designated": 66,
+      "name": {
+        "en": "Can't steal Carsomyr"
+      },
+      "group": "Gameplay, rules, difficulty"
+    },
+    {
+      "designated": 67,
+      "name": {
+        "en": "PnP-like True Grandmastery"
+      },
+      "group": "Gameplay, rules, difficulty"
+    },
+    {
+      "designated": 68,
+      "name": {
+        "en": "Sensible multiclass restrictions"
+      },
+      "group": "Gameplay, rules, difficulty"
+    },
+    {
+      "designated": 69,
+      "name": {
+        "en": "Bloodless deeds"
+      },
+      "group": "Quest and dialog tweaks"
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "Improved strongholds"
+      },
+      "group": "Quest and dialog tweaks"
+    },
+    {
+      "designated": 71,
+      "name": {
+        "en": "Save Melicamp"
+      },
+      "group": "Quest and dialog tweaks"
+    },
+    {
+      "designated": 72,
+      "name": {
+        "en": "Less autosaves | POWER USER component, consult readme"
+      },
+      "group": "Assorted convenience components"
+    },
+    {
+      "designated": 73,
+      "name": {
+        "en": "More map notes"
+      },
+      "group": "Assorted convenience components"
+    },
+    {
+      "designated": 74,
+      "name": {
+        "en": "Disable lightning during rain"
+      },
+      "group": "Assorted convenience components"
+    },
+    {
+      "designated": 75,
+      "name": {
+        "en": "Mod romance cheats | POWER USER component, consult readme"
+      },
+      "group": "Assorted convenience components"
+    },
+    {
+      "designated": 76,
+      "name": {
+        "en": "Disable intro movies"
+      },
+      "group": "Assorted convenience components"
+    },
+    {
+      "designated": 77,
+      "name": {
+        "en": "Faster loading times"
+      },
+      "group": "Assorted convenience components"
+    },
+    {
+      "designated": 78,
+      "name": {
+        "en": "Each stat gets +1"
+      },
+      "group": "Assorted convenience components",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 79,
+      "name": {
+        "en": "Each stat except Wisdom gets +1, Wisdom gets +3"
+      },
+      "group": "Assorted convenience components",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "Gem, scroll, potion, ammo (GSPA)"
+      },
+      "group": "Assorted convenience components",
+      "choice_group": {
+        "group_id": "sub-14",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 81,
+      "name": {
+        "en": "GSPA + holding"
+      },
+      "group": "Assorted convenience components",
+      "choice_group": {
+        "group_id": "sub-14",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 82,
+      "name": {
+        "en": "GSPA + holding - all bottomless!"
+      },
+      "group": "Assorted convenience components",
+      "choice_group": {
+        "group_id": "sub-14",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 83,
+      "name": {
+        "en": "More mage fencing scrolls in BG1"
+      },
+      "group": "Assorted convenience components"
+    },
+    {
+      "designated": 84,
+      "name": {
+        "en": "Original recipe lists"
+      },
+      "group": "Assorted convenience components",
+      "choice_group": {
+        "group_id": "sub-15",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 85,
+      "name": {
+        "en": "Both Cromwell and Cespenar can forge any item if ingredients are available"
+      },
+      "group": "Assorted convenience components",
+      "choice_group": {
+        "group_id": "sub-15",
+        "mode": "at_most_one"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "tt",
+    "tweaks_and_tricks"
+  ]
+}

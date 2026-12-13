@@ -1,0 +1,893 @@
+{
+  "schema_version": 1,
+  "id": "a7_misctweaks",
+  "name": "Argent77 Misc Tweaks",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "rules_tweaks",
+  "tags": [
+    "tweaks",
+    "argent77"
+  ],
+  "summary": "Loose collection of tweaks, cheats, and fixes.",
+  "version": "v1.4",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-MiscTweaks"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-MiscTweaks/releases/download/v1.4/A7-MiscTweaks-v1.4.iemod",
+      "github_repo": "Argent77/A7-MiscTweaks",
+      "release_tag": "v1.4",
+      "asset_glob": "A7-MiscTweaks-v1.4.iemod",
+      "archive_type": "iemod",
+      "sha256": "c3122f7b774cba1fb64e7d7204fcc9a8d5a35f9874b5dd58b289c388e802965c",
+      "size_bytes": 15581068
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "11_rules_tweaks",
+  "default_order_weight": 85,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Activer la protection contre les coups critiques : Bracelets"
+      },
+      "label": "A7_MISCTWEAKS_CRITPROTECT_BRACERS",
+      "group": "Ajustements pratiques/Astuces",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Activer la protection contre les coups critiques : Boucliers"
+      },
+      "label": "A7_MISCTWEAKS_CRITPROTECT_SHIELDS",
+      "group": "Ajustements pratiques/Astuces",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Activer la protection contre les coups critiques : Capes"
+      },
+      "label": "A7_MISCTWEAKS_CRITPROTECT_CLOAKS",
+      "group": "Ajustements pratiques/Astuces",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Activer la protection contre les coups critiques : Ceintures"
+      },
+      "label": "A7_MISCTWEAKS_CRITPROTECT_BELTS",
+      "group": "Ajustements pratiques/Astuces",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 181,
+      "name": {
+        "en": "Nur f\u00fcr Waffen, die der Spieler nutzen kann"
+      },
+      "label": "A7_MISCTWEAKS_ENCHANT_LAUNCHER_BOWS_PLAYER",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 182,
+      "name": {
+        "en": "F\u00fcr alle Waffen des Spiels"
+      },
+      "label": "A7_MISCTWEAKS_ENCHANT_LAUNCHER_BOWS_ALL",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 191,
+      "name": {
+        "en": "Nur f\u00fcr Waffen, die der Spieler nutzen kann"
+      },
+      "label": "A7_MISCTWEAKS_ENCHANT_LAUNCHER_CROSSBOWS_PLAYER",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 192,
+      "name": {
+        "en": "F\u00fcr alle Waffen des Spiels"
+      },
+      "label": "A7_MISCTWEAKS_ENCHANT_LAUNCHER_CROSSBOWS_ALL",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 201,
+      "name": {
+        "en": "Nur f\u00fcr Waffen, die der Spieler nutzen kann"
+      },
+      "label": "A7_MISCTWEAKS_ENCHANT_LAUNCHER_SLINGS_PLAYER",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 202,
+      "name": {
+        "en": "F\u00fcr alle Waffen des Spiels"
+      },
+      "label": "A7_MISCTWEAKS_ENCHANT_LAUNCHER_SLINGS_ALL",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 211,
+      "name": {
+        "en": "Voller Schadensbonus f\u00fcr Waffen, die der Spieler nutzen kann"
+      },
+      "label": "A7_MISCTWEAKS_ENCHANT_BOWS_DAMAGE_BONUS_PLAYER_FULL",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 212,
+      "name": {
+        "en": "Halber Schadensbonus f\u00fcr Waffen, die der Spieler nutzen kann"
+      },
+      "label": "A7_MISCTWEAKS_ENCHANT_BOWS_DAMAGE_BONUS_PLAYER_HALF",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 213,
+      "name": {
+        "en": "Voller Schadensbonus f\u00fcr alle Waffen des Spiels"
+      },
+      "label": "A7_MISCTWEAKS_ENCHANT_BOWS_DAMAGE_BONUS_ALL_FULL",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 214,
+      "name": {
+        "en": "Halber Schadensbonus f\u00fcr alle Waffen des Spiels"
+      },
+      "label": "A7_MISCTWEAKS_ENCHANT_BOWS_DAMAGE_BONUS_ALL_HALF",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Cinematiques interrompables"
+      },
+      "label": "A7_MISCTWEAKS_BREAKABLE_CUTSCENES_PSTEE",
+      "group": "Ajustements pratiques/Astuces"
+    },
+    {
+      "designated": 71,
+      "name": {
+        "en": "Score de capacite minimum : 9, total du jet : 54 (0 point supplementaire)"
+      },
+      "label": "A7_MISCTWEAKS_CHARGEN_CHEATS_SCORE_9_ROLL_54",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 72,
+      "name": {
+        "en": "Score de capacite minimum : 9, total du jet : 61 (7 points supplementaires)"
+      },
+      "label": "A7_MISCTWEAKS_CHARGEN_CHEATS_SCORE_9_ROLL_61",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 73,
+      "name": {
+        "en": "Score de capacite minimum : 9, total du jet : 68 (14 points supplementaires)"
+      },
+      "label": "A7_MISCTWEAKS_CHARGEN_CHEATS_SCORE_9_ROLL_68",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 74,
+      "name": {
+        "en": "Score de capacite minimum : 9, total du jet : 82 (28 points supplementaires)"
+      },
+      "label": "A7_MISCTWEAKS_CHARGEN_CHEATS_SCORE_9_ROLL_82",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 75,
+      "name": {
+        "en": "Score de capacite minimum : 9, total du jet : 89 (35 points supplementaires)"
+      },
+      "label": "A7_MISCTWEAKS_CHARGEN_CHEATS_SCORE_9_ROLL_89",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 76,
+      "name": {
+        "en": "Score de capacite minimum : 9, total du jet : 96 (42 points supplementaires)"
+      },
+      "label": "A7_MISCTWEAKS_CHARGEN_CHEATS_SCORE_9_ROLL_96",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 77,
+      "name": {
+        "en": "Score de capacite minimum : 6, total du jet : 36 (0 point supplementaire)"
+      },
+      "label": "A7_MISCTWEAKS_CHARGEN_CHEATS_SCORE_6_ROLL_36",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 78,
+      "name": {
+        "en": "Score de capacite minimum : 6, total du jet : 69 (13 points supplementaires)"
+      },
+      "label": "A7_MISCTWEAKS_CHARGEN_CHEATS_SCORE_6_ROLL_49",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 79,
+      "name": {
+        "en": "Score de capacite minimum : 6, total du jet : 62 (26 points supplementaires)"
+      },
+      "label": "A7_MISCTWEAKS_CHARGEN_CHEATS_SCORE_6_ROLL_62",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "Score de capacite minimum : 6, total du jet : 75 (39 points supplementaires)"
+      },
+      "label": "A7_MISCTWEAKS_CHARGEN_CHEATS_SCORE_6_ROLL_75",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 81,
+      "name": {
+        "en": "Score de capacite minimum : 6, total du jet : 82 (46 points supplementaires)"
+      },
+      "label": "A7_MISCTWEAKS_CHARGEN_CHEATS_SCORE_6_ROLL_82",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 82,
+      "name": {
+        "en": "Score de capacite minimum : 6, total du jet : 89 (53 supplementaires)"
+      },
+      "label": "A7_MISCTWEAKS_CHARGEN_CHEATS_SCORE_6_ROLL_89",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 83,
+      "name": {
+        "en": "Score de capacite minimum : 6, total du jet : 96 (60 supplementaires)"
+      },
+      "label": "A7_MISCTWEAKS_CHARGEN_CHEATS_SCORE_6_ROLL_96",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 90,
+      "name": {
+        "en": "Lancer automatiquement \"Les epreuves du Maitre des leurres\" apres la campagne \"Le Coeur de l'hiver\""
+      },
+      "label": "A7_MISCTWEAKS_TOTLM_AUTO_TRANSITION_IWDEE",
+      "group": "Ajustements pratiques/Astuces"
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Ajouter la capacite \"Balise du Grand Chene\""
+      },
+      "label": "A7_MISCTWEAKS_GREAT_OAKS_BEACON_IWDEE",
+      "group": "Ajustements pratiques/Astuces"
+    },
+    {
+      "designated": 221,
+      "name": {
+        "en": "Einzelne Truhe in der Wachenden Festung"
+      },
+      "label": "A7_MISCTWEAKS_SAFE_CHEST_WK",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 222,
+      "name": {
+        "en": "Mehrere verbundene Truhen \u00fcber das gesamte Spiel verteilen"
+      },
+      "label": "A7_MISCTWEAKS_SAFE_CHEST_ACROSS_GAME",
+      "group": "Ajustements pratiques/Astuces",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 250,
+      "name": {
+        "en": "Abk\u00fcrzung im Labyrinth der Diebesgilde"
+      },
+      "label": "A7_MISCTWEAKS_THIEVES_GUILD_MAZE_SHORTCUT",
+      "group": "Ajustements pratiques/Astuces",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Reactiver le bouton \"Retour\" dans le menu classe jumelee"
+      },
+      "label": "A7_MISCTWEAKS_DUALCLASS_BACK_BUTTON",
+      "group": "Ajustements pratiques/Astuces",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 120,
+      "name": {
+        "en": "Accelerer la repartition des points de competence ou de caracteristiques"
+      },
+      "label": "A7_MISCTWEAKS_SPEED_UP_POINTS_DISTRIBUTION",
+      "group": "Ajustements pratiques/Astuces",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 160,
+      "name": {
+        "en": "Escape-Taste im Startbildschirm beendet das Spiel"
+      },
+      "label": "A7_MISCTWEAKS_ESC_QUIT_GAME",
+      "group": "Ajustements pratiques/Astuces",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 170,
+      "name": {
+        "en": "Escape-Taste im Startbildschirm beendet das Spiel nicht"
+      },
+      "label": "A7_MISCTWEAKS_ESC_NOT_QUIT_GAME",
+      "group": "Ajustements pratiques/Astuces",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 230,
+      "name": {
+        "en": "Stufenabh\u00e4ngige Beschr\u00e4nkung der Punkte f\u00fcr Waffenfertigkeiten und -stile entfernen"
+      },
+      "label": "A7_MISCTWEAKS_REMOVE_PROF_LEVEL_LIMIT",
+      "group": "Ajustements pratiques/Astuces",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 240,
+      "name": {
+        "en": "Liste der Notfallbedingungen erweitern"
+      },
+      "label": "A7_MISCTWEAKS_EXPAND_CONTINGENCY_CONDITIONS",
+      "group": "Ajustements pratiques/Astuces",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Desactiver les infobulles des creatures"
+      },
+      "label": "A7_MISCTWEAKS_TOOLTIPS_DISABLE_CRE",
+      "group": "Ajustements visuels",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Desactiver les infobulles des creatures"
+      },
+      "label": "A7_MISCTWEAKS_TOOLTIPS_SAVE_DISABLE_CRE",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Desactiver les infobulles des membres du groupe et des PNJ"
+      },
+      "label": "A7_MISCTWEAKS_TOOLTIPS_SAVE_DISABLE_NPC",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Desactiver les infobulles des creatures, des membres du groupe et des PNJ"
+      },
+      "label": "A7_MISCTWEAKS_TOOLTIPS_SAVE_DISABLE_ALL",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Activer les infobulles des creatures"
+      },
+      "label": "A7_MISCTWEAKS_TOOLTIPS_SAVE_ENABLE_CRE",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Activer les infobulles des membres du groupe et des PNJ"
+      },
+      "label": "A7_MISCTWEAKS_TOOLTIPS_SAVE_ENABLE_NPC",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Activer les infobulles des creatures, des membres du groupe et des PNJ"
+      },
+      "label": "A7_MISCTWEAKS_TOOLTIPS_SAVE_ENABLE_ALL",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Effet visuel pour le hiatus entropique \"L'or a disparu !\""
+      },
+      "label": "A7_MISCTWEAKS_GOLD_VANISHES_FEEDBACK",
+      "group": "Ajustements visuels",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "Plein epais"
+      },
+      "label": "A7_MISCTWEAKS_CUSTOMIZED_CIRCLE_PSTEE_THICK",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "Plein fin"
+      },
+      "label": "A7_MISCTWEAKS_CUSTOMIZED_CIRCLE_PSTEE_THIN",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 43,
+      "name": {
+        "en": "Tire"
+      },
+      "label": "A7_MISCTWEAKS_CUSTOMIZED_CIRCLE_PSTEE_DASHED",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 44,
+      "name": {
+        "en": "Pointille"
+      },
+      "label": "A7_MISCTWEAKS_CUSTOMIZED_CIRCLE_PSTEE_DOTTED",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 45,
+      "name": {
+        "en": "Rempli"
+      },
+      "label": "A7_MISCTWEAKS_CUSTOMIZED_CIRCLE_PSTEE_FILLED",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 46,
+      "name": {
+        "en": "Translucide"
+      },
+      "label": "A7_MISCTWEAKS_CUSTOMIZED_CIRCLE_PSTEE_TRANSLUCENT",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Portraits de personnages en haute resolution"
+      },
+      "label": "A7_MISCTWEAKS_UPSCALED_PORTRAITS_PSTEE",
+      "group": "Ajustements visuels"
+    },
+    {
+      "designated": 131,
+      "name": {
+        "en": "Fettgedruckt (nur Debugkonsole)"
+      },
+      "label": "A7_MISCTWEAKS_INPUT_DEBUG_FONT_BOLD",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 132,
+      "name": {
+        "en": "Normal (nur Debugkonsole)"
+      },
+      "label": "A7_MISCTWEAKS_INPUT_DEBUG_FONT_REGULAR",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 133,
+      "name": {
+        "en": "Fettgedruckt (alle Eingabefelder)"
+      },
+      "label": "A7_MISCTWEAKS_INPUT_ALL_FONT_BOLD",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 134,
+      "name": {
+        "en": "Normal (alle Eingabefelder)"
+      },
+      "label": "A7_MISCTWEAKS_INPUT_ALL_FONT_REGULAR",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 141,
+      "name": {
+        "en": "Standardreihenfolge"
+      },
+      "label": "A7_MISCTWEAKS_ORIGINAL_PORTRAIT_ORDER_DEFAULT",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 142,
+      "name": {
+        "en": "BG2-Portraitreihenfolge"
+      },
+      "label": "A7_MISCTWEAKS_ORIGINAL_PORTRAIT_ORDER_BG2",
+      "group": "Ajustements visuels",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 150,
+      "name": {
+        "en": "Schwarze Leiste auf dem Weltkartenbildschirm entfernen"
+      },
+      "label": "A7_MISCTWEAKS_WMP_REMOVE_BLACK_BAR",
+      "group": "Ajustements visuels",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "a7-misctweaks"
+  ]
+}

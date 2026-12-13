@@ -50,73 +50,73 @@
     {
       "designated": 0,
       "name": {
-        "en": "Component 2"
+        "en": "Kiara-Zaiya for BG2 with vanilla sound sets"
       },
       "label": "kiara-zaiya_main",
       "choice_group": {
         "group_id": "sub-1",
         "mode": "at_most_one"
       },
-      "group": "Component 1"
+      "group": "Kiara-Zaiya for BG2"
     },
     {
       "designated": 1,
       "name": {
-        "en": "Component 3"
+        "en": "Kiara-Zaiya for BG2 with custom sound sets (English only)"
       },
       "label": "kiara-zaiya_main_cutom_soundsets",
       "choice_group": {
         "group_id": "sub-1",
         "mode": "at_most_one"
       },
-      "group": "Component 1"
+      "group": "Kiara-Zaiya for BG2"
     },
     {
       "designated": 2,
       "name": {
-        "en": "Component 4"
+        "en": "Alternate Monk High level abilities by TG Maestro"
       },
       "label": "kiara-zaiya_alternate_monk_hla"
     },
     {
       "designated": 3,
       "name": {
-        "en": "Component 5"
+        "en": "Original Amaralis battles"
       },
       "label": "kiara-zaiya_tougher_amaralis"
     },
     {
       "designated": 4,
       "name": {
-        "en": "Component 6"
+        "en": "Tougher Kiara vampire"
       },
       "label": "kiara-zaiya_tougher_kiara_vampire"
     },
     {
       "designated": 5,
       "name": {
-        "en": "Component 7"
+        "en": "Revised Suldalanessar"
       },
       "label": "kiara-zaiya_revised_suldalanessar"
     },
     {
       "designated": 6,
       "name": {
-        "en": "Component 8"
+        "en": "Jao and party for SOA: another tough fight"
       },
       "label": "kiara-zaiya_tougher_jao"
     },
     {
       "designated": 7,
       "name": {
-        "en": "Component 9"
+        "en": "Tougher Irenicus at the Tree of life"
       },
       "label": "kiara-zaiya_tougher_irenicus_at_tree_of_life"
     }
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher archive where available.",
   "tp2_aliases": [
     "kiara-zaiya"
   ]

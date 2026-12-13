@@ -758,10 +758,11 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: {que
 
 ## Remaining catalog gaps
 
-- Component `DESIGNATED`/`LABEL` trees are filled from official GitHub `.tp2` and publisher zips when those files are obtainable. A few self-extracting SHS archives still have sparse English names until live WeiDU JSON in Milestone 1.
-- Portrait packs, IWD/PST-only mods, original-engine tools, BGT-WeiDU, BG2 Fixpack, and BWS/BWP archives remain out of this batch.
+- Component `DESIGNATED`/`LABEL` trees are filled from official GitHub `.tp2` and publisher archives when obtainable. Live WeiDU `--list-components-json` remains Milestone 1 for edge cases.
+- Portrait packs, IWD/PST-only mods, original-engine tools, BGT-WeiDU, BG2 Fixpack, and BWS/BWP archives remain out of scope.
 - Forum-only or tokenized hosts without a stable GitHub Release / Weasel `wpdmdl` URL still need a later pin (Beamdog, Morpheus, some SHS forum mirrors).
-- Further independent GitHub authors (Skitia, BGforgeNet, Black-Wyrm-Lair, and remaining Argent77/Gitjas utilities) are not in this batch.
+- Skitia BG1 repos without Releases/tags (Helga, Recorder, Vienxay) and Black-Wyrm Gray Clan (no tags) stay blocked until a pinable tag or asset appears.
+- Argent77 PST-only / editor tooling repos stay excluded. UnearthedArcana `Modify_HLAs` / `Artz` are libraries, not installable mods.
 - BWS/BWP `Connections` are not imported as truth; use `catalog-validator import-bws` and mark `unverified`.
 - Ed25519 catalog signatures are Milestone 1.
 "#,

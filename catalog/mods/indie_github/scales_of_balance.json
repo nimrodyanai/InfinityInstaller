@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "id": "scales_of_balance",
+  "name": "Scales of Balance",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Subtledoctor"
+  ],
+  "primary_category": "rules_tweaks",
+  "tags": [
+    "tweaks",
+    "ua",
+    "combat"
+  ],
+  "summary": "Combat skills, proficiency, and stats overhaul. Official GitHub tag zipball pin.",
+  "version": "7.0.2",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/UnearthedArcana/Scales_of_Balance"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/UnearthedArcana/Scales_of_Balance/archive/refs/tags/7.0.2.zip",
+      "github_repo": "UnearthedArcana/Scales_of_Balance",
+      "release_tag": "7.0.2",
+      "asset_glob": "7.0.2.zip",
+      "archive_type": "zip",
+      "sha256": "f35ffcc90e29242f100887bccc1e2678aee61879ce9ae1e7838600bc3b575976",
+      "size_bytes": 3704837
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "11_rules_tweaks",
+  "default_order_weight": 25,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Revised Proficiency System"
+      },
+      "label": "D5_REVISED_PROFICIENCIES",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Combat Skills System"
+      },
+      "label": "D5_COMBAT_SKILLS",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Zwiniecie kategorii broni"
+      },
+      "label": "D5_COMBINED_WEAPON_CATEGORIES"
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "Zmiany stylow walki"
+      },
+      "label": "D5_REVISED_WEAPON_STYLES",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 90,
+      "name": {
+        "en": "Atak na runde w podklasach"
+      },
+      "label": "D5_EE_WSPATCK_FOR_ALL",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "\u5c5e\u6027\u503c\u5927\u4fee"
+      },
+      "label": "D5_REVISED_ABILITY_SCORES"
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "\u57fa\u4e8e\u5c5e\u6027\u7684\u5956\u52b1\u6cd5\u672f\u4f4d"
+      },
+      "label": "D5_ABILITY_SCORE_SPELL_SLOTS"
+    },
+    {
+      "designated": 121,
+      "name": {
+        "en": "\u540c\u65f6\u589e\u76ca\u8bb0\u5fc6\u4f4d\u548c\u65bd\u6cd5\u4f4d"
+      },
+      "label": "D5_SBO_5E_MEM_PLUS_CASTING_SLOTS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "\u4e3a5E\u98ce\u683c\u65bd\u6cd5\u8005\u63d0\u4f9b\u57fa\u4e8e\u5c5e\u6027\u7684\u5956\u52b1\u6cd5\u672f"
+    },
+    {
+      "designated": 122,
+      "name": {
+        "en": "\u4ec5\u589e\u76ca\u65bd\u6cd5\u4f4d"
+      },
+      "label": "D5_SBO_5E_CASTING_SLOTS_ONLY_",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "\u4e3a5E\u98ce\u683c\u65bd\u6cd5\u8005\u63d0\u4f9b\u57fa\u4e8e\u5c5e\u6027\u7684\u5956\u52b1\u6cd5\u672f"
+    },
+    {
+      "designated": 130,
+      "name": {
+        "en": "\u4ec5\u9650\u53cc\u624b\u6b66\u5668\u4eab\u53d7\u5168\u989d\u529b\u91cf\u52a0\u503c"
+      },
+      "label": "D5_1_HAND_STR_PENALTY"
+    },
+    {
+      "designated": 140,
+      "name": {
+        "en": "\u89c4\u5212\u5316\u8c03\u6574"
+      },
+      "label": "D5_PLINKIFICATION"
+    },
+    {
+      "designated": 151,
+      "name": {
+        "en": "\u6177\u6168\uff08\u9ad8\u4e8e\u5e73\u5747\u6c34\u5e73\uff09\u7684\u751f\u547d\u503c"
+      },
+      "label": "D5_REVISED_HD",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "\u751f\u547d\u9ab0\u5927\u4fee"
+    },
+    {
+      "designated": 152,
+      "name": {
+        "en": "\u63a5\u8fd1\u5e73\u5747\u6c34\u5e73\u7684\u751f\u547d\u503c"
+      },
+      "label": "D5_HARDCORE_HD",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "\u751f\u547d\u9ab0\u5927\u4fee"
+    },
+    {
+      "designated": 153,
+      "name": {
+        "en": "\u964d\u4f4e\u7684\u751f\u547d\u503c"
+      },
+      "label": "D5_REDUCED_HD",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "\u751f\u547d\u9ab0\u5927\u4fee"
+    },
+    {
+      "designated": 160,
+      "name": {
+        "en": "\u8c41\u514d\u68c0\u5b9a\u5927\u4fee"
+      },
+      "label": "D5_REVISED_SAVING_THROW_TABLES"
+    },
+    {
+      "designated": 180,
+      "name": {
+        "en": "\u964d\u4f4e\u517c\u804c\u8981\u6c42"
+      },
+      "label": "D5_REVISED_DUAL_CLASS_REQS"
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "\u66f4\u6162\u3001\u6807\u51c6\u5316\u7684\u7ecf\u9a8c\u503c\u8868"
+      },
+      "label": "D5_UNIFORM_XP_TABLES"
+    },
+    {
+      "designated": 211,
+      "name": {
+        "en": "\u51fb\u6740\u83b7\u5f971/8\u7ecf\u9a8c\u503c"
+      },
+      "label": "D5_EIGHTH_CREATURE_XP",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "\u65e0\u8c0b\u6740\u7ecf\u9a8c\u503c"
+    },
+    {
+      "designated": 212,
+      "name": {
+        "en": "\u51fb\u6740\u83b7\u5f971/4\u7ecf\u9a8c\u503c"
+      },
+      "label": "D5_QUARTER_CREATURE_XP",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "\u65e0\u8c0b\u6740\u7ecf\u9a8c\u503c"
+    },
+    {
+      "designated": 213,
+      "name": {
+        "en": "\u51fb\u6740\u83b7\u5f97\u4e00\u534a\u7ecf\u9a8c\u503c"
+      },
+      "label": "D5_HALF_CREATURE_XP",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "\u65e0\u8c0b\u6740\u7ecf\u9a8c\u503c"
+    },
+    {
+      "designated": 221,
+      "name": {
+        "en": "65,000"
+      },
+      "label": "D5_START_SOD_65K",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "\u9009\u62e9\u300a\u9f99\u77db\u56f4\u653b\u300b\u8d77\u59cb\u7ecf\u9a8c\u503c"
+    },
+    {
+      "designated": 222,
+      "name": {
+        "en": "90,000"
+      },
+      "label": "D5_START_SOD_90K",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "\u9009\u62e9\u300a\u9f99\u77db\u56f4\u653b\u300b\u8d77\u59cb\u7ecf\u9a8c\u503c"
+    },
+    {
+      "designated": 223,
+      "name": {
+        "en": "125,000"
+      },
+      "label": "D5_START_SOD_125K",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "\u9009\u62e9\u300a\u9f99\u77db\u56f4\u653b\u300b\u8d77\u59cb\u7ecf\u9a8c\u503c"
+    },
+    {
+      "designated": 224,
+      "name": {
+        "en": "161,000"
+      },
+      "label": "D5_START_SOD_161K",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "\u9009\u62e9\u300a\u9f99\u77db\u56f4\u653b\u300b\u8d77\u59cb\u7ecf\u9a8c\u503c"
+    },
+    {
+      "designated": 231,
+      "name": {
+        "en": "90,000"
+      },
+      "label": "D5_START_SOA_90K",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "\u9009\u62e9\u300a\u5b89\u59c6\u9634\u5f71\u300b\u8d77\u59cb\u7ecf\u9a8c\u503c",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 232,
+      "name": {
+        "en": "161,000"
+      },
+      "label": "D5_START_SOA_161K",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "\u9009\u62e9\u300a\u5b89\u59c6\u9634\u5f71\u300b\u8d77\u59cb\u7ecf\u9a8c\u503c"
+    },
+    {
+      "designated": 233,
+      "name": {
+        "en": "240,000"
+      },
+      "label": "D5_START_SOA_240K",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "\u9009\u62e9\u300a\u5b89\u59c6\u9634\u5f71\u300b\u8d77\u59cb\u7ecf\u9a8c\u503c"
+    },
+    {
+      "designated": 234,
+      "name": {
+        "en": "400,000"
+      },
+      "label": "D5_START_SOA_400K",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "\u9009\u62e9\u300a\u5b89\u59c6\u9634\u5f71\u300b\u8d77\u59cb\u7ecf\u9a8c\u503c"
+    },
+    {
+      "designated": 251,
+      "name": {
+        "en": "\u7528\u5176\u4ed6\u6548\u679c\u66ff\u6362\u9b54\u6cd5\u6297\u6027"
+      },
+      "label": "D5_REVISED_MR",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "\u9b54\u6cd5\u6297\u6027\u5927\u4fee"
+    },
+    {
+      "designated": 252,
+      "name": {
+        "en": "\u964d\u4f4e\u9b54\u6cd5\u6297\u6027"
+      },
+      "label": "D5_REDUCED_MR",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "\u9b54\u6cd5\u6297\u6027\u5927\u4fee"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

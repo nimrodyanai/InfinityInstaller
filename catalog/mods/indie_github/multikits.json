@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "id": "multikits",
+  "name": "MultiKits",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "multiclass",
+    "argent77"
+  ],
+  "summary": "True multiclass kit combinations from single-class kits.",
+  "version": "v1.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-MultiKits"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-MultiKits/releases/download/v1.1/A7-MultiKits-v1.1.iemod",
+      "github_repo": "Argent77/A7-MultiKits",
+      "release_tag": "v1.1",
+      "asset_glob": "A7-MultiKits-v1.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "892eb01361d40809b2b08ba5109afde82c90e57c583e2cd32823827ce67d2af8",
+      "size_bytes": 806222
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 52,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "All kit combinations"
+      },
+      "label": "A7-MULTIKITS-FIGHTER_MAGE-ALL",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Fighter/Mage",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Choose manually"
+      },
+      "label": "A7-MULTIKITS-FIGHTER_MAGE-CUSTOM",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Fighter/Mage",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "All kit combinations"
+      },
+      "label": "A7-MULTIKITS-FIGHTER_CLERIC-ALL",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Fighter/Cleric",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Choose manually"
+      },
+      "label": "A7-MULTIKITS-FIGHTER_CLERIC-CUSTOM",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Fighter/Cleric",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "All kit combinations"
+      },
+      "label": "A7-MULTIKITS-FIGHTER_THIEF-ALL",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Fighter/Thief",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Choose manually"
+      },
+      "label": "A7-MULTIKITS-FIGHTER_THIEF-CUSTOM",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Fighter/Thief",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "All kit combinations"
+      },
+      "label": "A7-MULTIKITS-FIGHTER_MAGE_THIEF-ALL",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Fighter/Mage/Thief",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "Choose manually"
+      },
+      "label": "A7-MULTIKITS-FIGHTER_MAGE_THIEF-CUSTOM",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Fighter/Mage/Thief",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "All kit combinations"
+      },
+      "label": "A7-MULTIKITS-MAGE_THIEF-ALL",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Mage/Thief",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 51,
+      "name": {
+        "en": "Choose manually"
+      },
+      "label": "A7-MULTIKITS-MAGE_THIEF-CUSTOM",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Mage/Thief",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "All kit combinations"
+      },
+      "label": "A7-MULTIKITS-CLERIC_MAGE-ALL",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Cleric/Mage",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 61,
+      "name": {
+        "en": "Choose manually"
+      },
+      "label": "A7-MULTIKITS-CLERIC_MAGE-CUSTOM",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Cleric/Mage",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "All kit combinations"
+      },
+      "label": "A7-MULTIKITS-CLERIC_THIEF-ALL",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Cleric/Thief",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 71,
+      "name": {
+        "en": "Choose manually"
+      },
+      "label": "A7-MULTIKITS-CLERIC_THIEF-CUSTOM",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Cleric/Thief",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "All kit combinations"
+      },
+      "label": "A7-MULTIKITS-FIGHTER_DRUID-ALL",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Fighter/Druid",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 81,
+      "name": {
+        "en": "Choose manually"
+      },
+      "label": "A7-MULTIKITS-FIGHTER_DRUID-CUSTOM",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Fighter/Druid",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 90,
+      "name": {
+        "en": "All kit combinations"
+      },
+      "label": "A7-MULTIKITS-FIGHTER_MAGE_CLERIC-ALL",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Fighter/Mage/Cleric",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 91,
+      "name": {
+        "en": "Choose manually"
+      },
+      "label": "A7-MULTIKITS-FIGHTER_MAGE_CLERIC-CUSTOM",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Fighter/Mage/Cleric",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "All kit combinations"
+      },
+      "label": "A7-MULTIKITS-CLERIC_RANGER-ALL",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Cleric/Ranger",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 101,
+      "name": {
+        "en": "Choose manually"
+      },
+      "label": "A7-MULTIKITS-CLERIC_RANGER-CUTOM",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      },
+      "group": "Multiclass kits for Cleric/Ranger",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "a7-multikits"
+  ]
+}

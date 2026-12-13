@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "unique_artifacts",
+  "name": "Unique Artifacts",
+  "publisher_id": "indie_github",
+  "authors": [
+    "BGforge"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items",
+    "bgforge"
+  ],
+  "summary": "Unique Artifacts item pack for BG2EE/EET.",
+  "version": "v7.21",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/BGforgeNet/bg2-uniqueartifacts"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/BGforgeNet/bg2-uniqueartifacts/releases/download/v7.21/unique-artifacts-v7.21.iemod",
+      "github_repo": "BGforgeNet/bg2-uniqueartifacts",
+      "release_tag": "v7.21",
+      "asset_glob": "unique-artifacts-v7.21.iemod",
+      "archive_type": "iemod",
+      "sha256": "cf29846096071b8b1cd6961151b993e6af41013f71e7ad5e1ebc5f743a4ea6ce",
+      "size_bytes": 684623
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 70,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Till\u00e5t icke-unik Beskyddsamulett +1"
+      },
+      "label": "g_ua_allow+1"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Till\u00e5t icke-unik Beskyddsring +2 och Beskyddsmantel +2"
+      },
+      "label": "g_ua_allow+2"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Till\u00e5t icke-unika Hastighetsst\u00f6vlar"
+      },
+      "label": "g_ua_allow_speed"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Ut\u00f6kad"
+      },
+      "label": "g_ua_core_expanded",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Unika artefakter - k\u00e4rna"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "strikt"
+      },
+      "label": "g_ua_core_strict",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Unika artefakter - k\u00e4rna"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Ta bort bonushandlare"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "F\u00e4rre magiska f\u00f6rem\u00e5l"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "ua"
+  ]
+}

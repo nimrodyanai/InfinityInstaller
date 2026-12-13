@@ -50,115 +50,61 @@
     {
       "designated": 0,
       "name": {
-        "en": "Locais Restaurados"
+        "en": "Restored Locations"
       }
     },
     {
       "designated": 1,
       "name": {
-        "en": "Personagens e Di\ufffdlogos Restaurados"
+        "en": "Restored Characters and Dialogs"
       }
     },
     {
       "designated": 2,
       "name": {
-        "en": "Sons Restaurados"
+        "en": "Restored Sounds"
       }
     },
     {
       "designated": 3,
       "name": {
-        "en": "Itens Restaurados"
+        "en": "Restored Items"
       }
     },
     {
       "designated": 4,
       "name": {
-        "en": "COPY_EXISTING ~ar2018.are~ ~override"
+        "en": "Restored Wish Options"
       }
     },
     {
       "designated": 5,
       "name": {
-        "en": "COPY_EXISTING ~ar2018.are~ ~override"
+        "en": "Restored XP for Minor Things"
       }
     },
     {
       "designated": 6,
       "name": {
-        "en": "Op\ufffd\ufffdes de Desejos Restauradas"
+        "en": "Lich Deril"
       }
     },
     {
       "designated": 7,
       "name": {
-        "en": "EXP para Coisas Menores Restaurada"
+        "en": "Restored Random Encounters"
       }
     },
     {
       "designated": 8,
       "name": {
-        "en": "Lich Deril"
-      }
-    },
-    {
-      "designated": 9,
-      "name": {
-        "en": "Encontros Aleat\ufffdrios Restaurados"
+        "en": "Minor Restorations"
       }
     },
     {
       "designated": 10,
       "name": {
-        "en": "OUTER_SPRINT wold \"arestorationp/baf/wilderness_d0_ee.baf\" END ELSE"
-      }
-    },
-    {
-      "designated": 11,
-      "name": {
-        "en": "OUTER_SPRINT wold \"arestorationp/baf/wilderness_scs2_ee.baf\" END ELSE"
-      }
-    },
-    {
-      "designated": 12,
-      "name": {
-        "en": "OUTER_SPRINT wold \"arestorationp/baf/wilderness_ee.baf\" END ELSE"
-      }
-    },
-    {
-      "designated": 13,
-      "name": {
-        "en": "OUTER_SPRINT wold \"arestorationp/baf/wilderness_d0.baf\" END ELSE"
-      }
-    },
-    {
-      "designated": 14,
-      "name": {
-        "en": "OUTER_SPRINT wold \"arestorationp/baf/wilderness_scs2.baf\" END ELSE"
-      }
-    },
-    {
-      "designated": 15,
-      "name": {
-        "en": "OUTER_SPRINT wold \"arestorationp/baf/wilderness_original.baf\" END"
-      }
-    },
-    {
-      "designated": 16,
-      "name": {
-        "en": "Restaura\ufffd\ufffdes Menores"
-      }
-    },
-    {
-      "designated": 17,
-      "name": {
-        "en": "Unnamed component"
-      }
-    },
-    {
-      "designated": 18,
-      "name": {
-        "en": "Melhor Importa\ufffd\ufffdo de Itens"
+        "en": "Better Item Import"
       },
       "supported_games": [
         "BG2EE",
@@ -166,15 +112,15 @@
       ]
     },
     {
-      "designated": 19,
+      "designated": 11,
       "name": {
-        "en": "Restaurado o Sonho Final do Assassino"
+        "en": "Restored Final Slayer Dream"
       }
     }
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher archive where available.",
   "tp2_aliases": [
     "arestorationp"
   ]

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "magic_battles_revised",
+  "name": "Magic Battles Revised",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Subtledoctor"
+  ],
+  "primary_category": "spells_magic",
+  "tags": [
+    "spells",
+    "ua",
+    "mage-duels"
+  ],
+  "summary": "Streamlined mage duel / spell combat revisions. Official GitHub tag zipball pin.",
+  "version": "1.9.5",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/UnearthedArcana/magic_battles_revised"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/UnearthedArcana/magic_battles_revised/archive/refs/tags/1.9.5.zip",
+      "github_repo": "UnearthedArcana/magic_battles_revised",
+      "release_tag": "1.9.5",
+      "asset_glob": "1.9.5.zip",
+      "archive_type": "zip",
+      "sha256": "f306d2893f73519e80ca6f821eabc80b96f7f6d1d1951cb45099349670fb0057",
+      "size_bytes": 4231392
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "09_spells",
+  "default_order_weight": 29,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Revised Magic Battles"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

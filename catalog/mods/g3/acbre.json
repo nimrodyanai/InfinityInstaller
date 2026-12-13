@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "acbre",
+  "name": "Ascalon's Breagar",
+  "publisher_id": "g3",
+  "authors": [
+    "Ascalon",
+    "jastey"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "dwarf",
+    "jastey"
+  ],
+  "summary": "Breagar dwarven NPC across the BG saga (Gitjas official assets).",
+  "version": "v12.2.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gitjas/Ascalons_Breagar"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gitjas/Ascalons_Breagar/releases/download/v12.2.1/ascalons-breagar-12.2.1.iemod",
+      "github_repo": "Gitjas/Ascalons_Breagar",
+      "release_tag": "v12.2.1",
+      "asset_glob": "ascalons-breagar-12.2.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "9f44236eab279d78ee98a660326e40d6cddb58a1e26fe888274288af735f415f",
+      "size_bytes": 43611924
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 45,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Breagar: Contents"
+      },
+      "label": "Ascalons_Breagar-main",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Breagar: Crossmods and PID"
+      },
+      "label": "Ascalons_Breagar-crossmod",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "45 minutes real time between talks"
+      },
+      "label": "Ascalons_Breagar-dialogue_timer_45min",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Change Breagar's dialog timer? (Default is 30 minutes between dialogues.)"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "1 hour real time between talks"
+      },
+      "label": "Ascalons_Breagar-dialogue_timer_60min",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Change Breagar's dialog timer? (Default is 30 minutes between dialogues.)"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "15 minutes real time between talks"
+      },
+      "label": "Ascalons_Breagar-dialogue_timer_15min",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Change Breagar's dialog timer? (Default is 30 minutes between dialogues.)"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "1 hour 30 minutes real time between talks"
+      },
+      "label": "Ascalons_Breagar-dialogue_timer_90min",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Change Breagar's dialog timer? (Default is 30 minutes between dialogues.)"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

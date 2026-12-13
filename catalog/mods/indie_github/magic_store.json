@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "id": "magic_store",
+  "name": "Magic Store of Vergadain",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "store",
+    "argent77"
+  ],
+  "summary": "Magical artifact granting access to stores worldwide.",
+  "version": "v4.2",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-MagicStore"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-MagicStore/releases/download/v4.2/A7-MagicStore-v4.2.iemod",
+      "github_repo": "Argent77/A7-MagicStore",
+      "release_tag": "v4.2",
+      "asset_glob": "A7-MagicStore-v4.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "b35ec50efed657880f873ad6fb4c3e02171144d5ec71bc1887577fe4bedb5e6b",
+      "size_bytes": 3573921
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 62,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Fee required"
+      },
+      "label": "A7-MAGICSTORE-MAIN_FEE",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Magic store of Vergadain",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Free of charge"
+      },
+      "label": "A7-MAGICSTORE-MAIN_NO_FEE",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Magic store of Vergadain",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Alternate portrait for Ghostly Merchant"
+      },
+      "label": "A7-MAGICSTORE-ALTERNATE_PORTRAIT",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Prohibit resting"
+      },
+      "label": "A7-MAGICSTORE-DISALLOW_RESTING",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Restrict available services in summoned stores"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Prohibit resting and curing"
+      },
+      "label": "A7-MAGICSTORE-DISALLOW_RESTING_CURING",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Restrict available services in summoned stores"
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Prohibit resting, curing, donating and drinking"
+      },
+      "label": "A7-MAGICSTORE-DISALLOW_RESTING_CURING_DONATING_DRINKING",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Restrict available services in summoned stores"
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Allow only trading"
+      },
+      "label": "A7-MAGICSTORE-ALLOW_TRADING_ONLY",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Restrict available services in summoned stores"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Once per day"
+      },
+      "label": "A7-MAGICSTORE-CHARGES-ONCE_PER_DAY",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Tweak item charges of the Magic Store (default: 3x/day)"
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "10 times per day"
+      },
+      "label": "A7-MAGICSTORE-CHARGES-TEN_TIMES_PER_DAY",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Tweak item charges of the Magic Store (default: 3x/day)"
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "10 charges"
+      },
+      "label": "A7-MAGICSTORE-CHARGES-TEN_CHARGES",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Tweak item charges of the Magic Store (default: 3x/day)"
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "50 charges"
+      },
+      "label": "A7-MAGICSTORE-CHARGES-FIFTY_CHARGES",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Tweak item charges of the Magic Store (default: 3x/day)"
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "100 charges"
+      },
+      "label": "A7-MAGICSTORE-CHARGES-HUNDRED_CHARGES",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Tweak item charges of the Magic Store (default: 3x/day)"
+    },
+    {
+      "designated": 36,
+      "name": {
+        "en": "Unlimited charges"
+      },
+      "label": "A7-MAGICSTORE-CHARGES-UNLIMITED_CHARGES",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Tweak item charges of the Magic Store (default: 3x/day)"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "a7-magicstore"
+  ]
+}

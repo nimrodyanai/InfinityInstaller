@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "id": "b_spells",
+  "name": "B_Spells",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Subtledoctor"
+  ],
+  "primary_category": "spells_magic",
+  "tags": [
+    "spells",
+    "ua"
+  ],
+  "summary": "Spell pack from Unearthed Arcana. Official GitHub tag zipball pin.",
+  "version": "0.90.26",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/UnearthedArcana/B_Spells"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/UnearthedArcana/B_Spells/archive/refs/tags/0.90.26.zip",
+      "github_repo": "UnearthedArcana/B_Spells",
+      "release_tag": "0.90.26",
+      "asset_glob": "0.90.26.zip",
+      "archive_type": "zip",
+      "sha256": "561157dcace1d82ee28ec8c783a5e879a8ffb114b6a292dbc18ab0b91d2e8eb0",
+      "size_bytes": 59838012
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "09_spells",
+  "default_order_weight": 30,
+  "components": [
+    {
+      "designated": 101,
+      "name": {
+        "en": "Install All new spells (including IWDEE spells if applicable)"
+      },
+      "group": "New and Revised Spells",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "Install IWDEE Spells only"
+      },
+      "group": "New and Revised Spells",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 103,
+      "name": {
+        "en": "Install New Spells only"
+      },
+      "group": "New and Revised Spells",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Install All Revised Spells (per ini)"
+      },
+      "group": "New and Revised Spells",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 501,
+      "name": {
+        "en": "Install All new items (including IWDEE items if applicable)"
+      },
+      "group": "New Items",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5001,
+      "name": {
+        "en": "Install Innate HLAs through the Spell Menu Button"
+      },
+      "group": "High Level Abilities",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

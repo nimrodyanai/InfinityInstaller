@@ -34,6 +34,16 @@
   "sources": [
     {
       "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Epic-Endeavours/archive/refs/tags/v1.0.5.zip",
+      "github_repo": "Spellhold-Studios/Epic-Endeavours",
+      "release_tag": "v1.0.5",
+      "asset_glob": "v1.0.5.zip",
+      "archive_type": "zip",
+      "sha256": "03b412a908c549410fff50ab53bc876df1be752bcc32bf9985d6686c6b63ab0e",
+      "size_bytes": 26371896
+    },
+    {
+      "kind": "github_release",
       "url": "https://github.com/Spellhold-Studios/Epic-Endeavours/releases/download/v1.0.5/EpicEndeavours1.0.5_MacOSX.zip",
       "github_repo": "Spellhold-Studios/Epic-Endeavours",
       "release_tag": "v1.0.5",
@@ -53,13 +63,13 @@
     {
       "designated": 0,
       "name": {
-        "en": "Component 0"
+        "en": "Epic Endeavours"
       }
     }
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher archive where available.",
   "tp2_aliases": [
     "eeconv"
   ]

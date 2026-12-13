@@ -50,7 +50,7 @@
     {
       "designated": 0,
       "name": {
-        "en": "Component 20000"
+        "en": "Shadows Over Soubar"
       },
       "label": "shadows_over_soubar"
     },
@@ -79,7 +79,7 @@
     {
       "designated": 1,
       "name": {
-        "en": "Component 20002"
+        "en": "Selence arrives to Waukeens Promenade after the meeting with Gaelan in the slums"
       },
       "label": "sos_selence_at_waukeens_promenade_after_meeting_Gaelan"
     },
@@ -97,7 +97,7 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher archive where available.",
   "tp2_aliases": [
     "sos"
   ]

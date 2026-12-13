@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "id": "torturedsoulslite",
+  "name": "Tortured Souls Lite",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Black Wyrm Lair"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest",
+    "bwl"
+  ],
+  "summary": "Lite Tortured Souls content (former Vlad Compilation) for EE/EET.",
+  "version": "v0.4",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Black-Wyrm-Lair/TorturedSoulsLite"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Black-Wyrm-Lair/TorturedSoulsLite/archive/refs/tags/v0.4.zip",
+      "github_repo": "Black-Wyrm-Lair/TorturedSoulsLite",
+      "release_tag": "v0.4",
+      "asset_glob": "v0.4.zip",
+      "archive_type": "zip",
+      "sha256": "0d6ff39d9553e2e0b8832f6a2e6b273a64079a148e8bd1817e52305af57026a1",
+      "size_bytes": 90203321
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 70,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Tortured Souls Lite"
+      },
+      "label": "TSL_MainComponent"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Kachiko appears in Irenicus Dungeon (Original)"
+      },
+      "label": "TSL_KachikoSpawn_Dungeon",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Kachiko Spawn Point"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Kachiko appears after talking with Renal"
+      },
+      "label": "TSL_KachikoSpawn_Docks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Kachiko Spawn Point"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Kachiko Original Portrait (poemmaker2)"
+      },
+      "label": "TSL_KachikoPortrait_Original",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Kachiko Portrait"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Kachiko Alternate Portrait 1 (Enkida)"
+      },
+      "label": "TSL_KachikoPortrait_Alt1",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Kachiko Portrait"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Kachiko Alternate Portrait 2"
+      },
+      "label": "TSL_KachikoPortrait_Alt2",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Kachiko Portrait"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Kachiko Default Soundset"
+      },
+      "label": "TSL_KachikoSoundset_New",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Kachiko Soundset"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Kachiko Legacy Soundset"
+      },
+      "label": "TSL_KachikoSoundset_Old",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Kachiko Soundset"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Kachiko Legacy Voicelines"
+      },
+      "label": "TSL_KachikoVoicelines"
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Add Portraits to Island NPCs?"
+      },
+      "label": "TSL_MiscPortraits"
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Crossmod Content"
+      },
+      "label": "TSL_Crossmod"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

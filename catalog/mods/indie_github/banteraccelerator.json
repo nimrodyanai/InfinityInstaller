@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "id": "banteraccelerator",
+  "name": "Banter Accelerator",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "argent77"
+  ],
+  "summary": "Adjust party banter timing for EE games.",
+  "version": "v1.6",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-BanterAccelerator"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-BanterAccelerator/releases/download/v1.6/A7-BanterAccelerator-v1.6.iemod",
+      "github_repo": "Argent77/A7-BanterAccelerator",
+      "release_tag": "v1.6",
+      "asset_glob": "A7-BanterAccelerator-v1.6.iemod",
+      "archive_type": "iemod",
+      "sha256": "7b2be1ef0129de564cf687001c6756739537671a632957335e8e375c1c261e85",
+      "size_bytes": 21068
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 20,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Frequency: 60 seconds, Probability: 10%"
+      },
+      "label": "A7-BANTERACCELERATOR-60_10",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Accelerator"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Frequency: 60 seconds, Probability: 25%"
+      },
+      "label": "A7-BANTERACCELERATOR-60_25",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Accelerator"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Frequency: 60 seconds, Probability: 50%"
+      },
+      "label": "A7-BANTERACCELERATOR-60_50",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Accelerator"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Frequency: 40 seconds, Probability: 10% (default)"
+      },
+      "label": "A7-BANTERACCELERATOR-40_10",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Accelerator"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Frequency: 40 seconds, Probability: 25%"
+      },
+      "label": "A7-BANTERACCELERATOR-40_25",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Accelerator"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Frequency: 40 seconds, Probability: 50%"
+      },
+      "label": "A7-BANTERACCELERATOR-40_50",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Accelerator"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Frequency: 30 seconds, Probability: 10%"
+      },
+      "label": "A7-BANTERACCELERATOR-30_10",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Accelerator"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Frequency: 30 seconds, Probability: 25%"
+      },
+      "label": "A7-BANTERACCELERATOR-30_25",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Accelerator"
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Frequency: 30 seconds, Probability: 50%"
+      },
+      "label": "A7-BANTERACCELERATOR-30_50",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Accelerator"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Frequency: 10 seconds, Probability: 10%"
+      },
+      "label": "A7-BANTERACCELERATOR-10_10",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Accelerator"
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "Frequency: 10 seconds, Probability: 25%"
+      },
+      "label": "A7-BANTERACCELERATOR-10_25",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Accelerator"
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "Frequency: 10 seconds, Probability: 50%"
+      },
+      "label": "A7-BANTERACCELERATOR-10_50",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Accelerator"
+    },
+    {
+      "designated": 99,
+      "name": {
+        "en": "User-defined"
+      },
+      "label": "A7-BANTERACCELERATOR-USERDEFINED",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Accelerator"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "a7-banteraccelerator"
+  ]
+}

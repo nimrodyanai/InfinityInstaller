@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "skitianpcs",
+  "name": "Skitia's BG2 NPCs",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Skitia"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "skitia",
+    "bg2"
+  ],
+  "summary": "Skitia's joinable NPCs for Baldur's Gate II EE/EET (Emily, Helga, Kale, Recorder, Vienxay).",
+  "version": "v1.16",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Skitia/SkitiaNPCs"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Skitia/SkitiaNPCs/archive/refs/tags/v1.16.zip",
+      "github_repo": "Skitia/SkitiaNPCs",
+      "release_tag": "v1.16",
+      "asset_glob": "v1.16.zip",
+      "archive_type": "zip",
+      "sha256": "00aae75607228459f566ded1dc71bb9ffa72dc237418f97dbcc71592198049f6",
+      "size_bytes": 21450286
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Skitia NPCs for Baldur's Gate 2"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Priest of Haelga (Fighter Multi-class)"
+      },
+      "group": "Alternate Kits (I.E.: Kale Vanguard, Recorder Keppelmeister, Helga F/C)",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Romance Theme Music"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Skitia NPCs: Romance Theme Soundtrack"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "No Romance Theme Music"
+      },
+      "group": "Alternative Portraits",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Vienxay Default Portrait by Crisshasart"
+      },
+      "group": "Alternative Portraits",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Vienxay Alt Portrait by Aeries1986"
+      },
+      "group": "Alternative Portraits",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Vienxay NWN Portrait"
+      },
+      "group": "Alternative Portraits",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

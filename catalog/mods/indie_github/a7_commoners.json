@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "a7_commoners",
+  "name": "Commoners",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "argent77"
+  ],
+  "summary": "Commoner kits for fighter, cleric, thief, and mage.",
+  "version": "v1.0",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-Commoners"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-Commoners/releases/download/v1.0/A7-Commoners-v1.0.iemod",
+      "github_repo": "Argent77/A7-Commoners",
+      "release_tag": "v1.0",
+      "asset_glob": "A7-Commoners-v1.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "3f7c2a15a0f4b04d29c625e88180b4546aafbef15bd7c2ee48a278fea4007c1c",
+      "size_bytes": 465567
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 54,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "\"Commoner\" Kit"
+      },
+      "label": "A7_COMMONERS_KIT",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Remove avatar change of the kit"
+      },
+      "label": "A7_COMMONERS_REMOVE_AVATAR"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "a7-commoners"
+  ]
+}

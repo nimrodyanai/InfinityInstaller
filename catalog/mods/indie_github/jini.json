@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "jini",
+  "name": "Jini Romance",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Black Wyrm Lair"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "romance",
+    "bwl",
+    "sod"
+  ],
+  "summary": "Jini romance NPC for BGEE with Siege of Dragonspear / EET.",
+  "version": "v3.2",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Black-Wyrm-Lair/Jini-Romance"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Black-Wyrm-Lair/Jini-Romance/archive/refs/tags/v3.2.zip",
+      "github_repo": "Black-Wyrm-Lair/Jini-Romance",
+      "release_tag": "v3.2",
+      "asset_glob": "v3.2.zip",
+      "archive_type": "zip",
+      "sha256": "00877647f6cc51b2222f26fb5e9dc42b078c3b77a2052a2197e8277214d94a42",
+      "size_bytes": 24122003
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 73,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Jini Romance Mod (BGEE NPNPC) created by nullset"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "New Mage/Thief Multiclass Imoen"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

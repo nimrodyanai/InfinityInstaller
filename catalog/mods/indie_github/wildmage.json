@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "wildmage",
+  "name": "Wild Mage Additions",
+  "publisher_id": "indie_github",
+  "authors": [
+    "BGforge"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "wild-mage",
+    "bgforge"
+  ],
+  "summary": "Wild Mage additions for BG2EE/EET.",
+  "version": "v2.5",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/BGforgeNet/bg2-wildmage"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/BGforgeNet/bg2-wildmage/releases/download/v2.5/wild-mage-additions-v2.5.iemod",
+      "github_repo": "BGforgeNet/bg2-wildmage",
+      "release_tag": "v2.5",
+      "asset_glob": "wild-mage-additions-v2.5.iemod",
+      "archive_type": "iemod",
+      "sha256": "b078834ddf1b0a37980819d15e12f3a93ea13de9d4d09197bc2369a55f36060b",
+      "size_bytes": 1613220
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 55,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "J\u00e4rnman"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Nya Trollformler f\u00f6r Vild Magi"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Finsmakig fegis"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Nya Trollformler f\u00f6r Vild Magi"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Beh\u00e5ll Rhialtos f\u00f6rem\u00e5l"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Ursprunglig avatar"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Besv\u00e4rjelseformar-kit"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "\u00c4ndrad avatar"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Besv\u00e4rjelseformar-kit"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Diverse modifieringar av formler"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

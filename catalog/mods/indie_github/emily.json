@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "emily",
+  "name": "Emily (BG1)",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Skitia"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "skitia",
+    "bg1"
+  ],
+  "summary": "Emily NPC for Baldur's Gate EE / SoD / EET.",
+  "version": "v2.0",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Skitia/Emily-BG1"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Skitia/Emily-BG1/archive/refs/tags/v2.0.zip",
+      "github_repo": "Skitia/Emily-BG1",
+      "release_tag": "v2.0",
+      "asset_glob": "v2.0.zip",
+      "archive_type": "zip",
+      "sha256": "f59f69f2cd3ac5dbc09c102cca0cd648d0a965349691298e9443711593d69ac1",
+      "size_bytes": 7337720
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 41,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 56"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 59"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "@55 (FILE_EXISTS_IN_GAME ~C0IVB00.SPL~)"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Component 54"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "@55 (FILE_EXISTS_IN_GAME ~C0IVB00.SPL~)"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

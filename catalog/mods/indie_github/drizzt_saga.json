@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "drizzt_saga",
+  "name": "Drizzt Saga",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Black Wyrm Lair"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest",
+    "drizzt",
+    "bwl"
+  ],
+  "summary": "Drizzt and company quest, areas, and items for BGEE/BG2EE/EET (tag zipball).",
+  "version": "v3",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Black-Wyrm-Lair/Drizzt-Saga"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Black-Wyrm-Lair/Drizzt-Saga/archive/refs/tags/v3.zip",
+      "github_repo": "Black-Wyrm-Lair/Drizzt-Saga",
+      "release_tag": "v3",
+      "asset_glob": "v3.zip",
+      "archive_type": "zip",
+      "sha256": "48bf6996859f4fd2c838b4e83afffed97f2af83786f58fb8b7e1934f69162c42",
+      "size_bytes": 69998053
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "04_big_quests",
+  "default_order_weight": 65,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Default version: areas connected by travel triggers"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "The Drizzt Saga for BGEE/Tutu/BGT",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "BP-BGT Worldmap version: all areas added to worldmap (requires BP-BGT Worldmap)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "The Drizzt Saga for BGEE/Tutu/BGT",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Raise the XP cap"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Delayed start: Drizzt joins after Durlag's Tower"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "drizztsaga"
+  ]
+}

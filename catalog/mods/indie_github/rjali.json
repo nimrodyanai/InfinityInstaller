@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "id": "rjali",
+  "name": "Rjali Romance",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Black Wyrm Lair"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "romance",
+    "bwl"
+  ],
+  "summary": "Rjali romance NPC for BG2EE/EET.",
+  "version": "v12.5",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Black-Wyrm-Lair/Rjali-Romance"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Black-Wyrm-Lair/Rjali-Romance/archive/refs/tags/v12.5.zip",
+      "github_repo": "Black-Wyrm-Lair/Rjali-Romance",
+      "release_tag": "v12.5",
+      "asset_glob": "v12.5.zip",
+      "archive_type": "zip",
+      "sha256": "3983c8088ae8303265a14dde9a9692c2bed54f277d831f49ebc0b8271fff2f6f",
+      "size_bytes": 61796518
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 72,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "No Other Mod Timing Adjustments"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Parking Expedite"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Mod Timing A Little Faster"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Parking Expedite"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Mod Timing A Lot Faster"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Parking Expedite"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Rjali Romance Mod (BG2EE:SoA & TOB NPC) created by nullset"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Rjali's Equipment"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

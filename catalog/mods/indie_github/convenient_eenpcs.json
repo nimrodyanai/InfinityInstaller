@@ -1,0 +1,1643 @@
+{
+  "schema_version": 1,
+  "id": "convenient_eenpcs",
+  "name": "Convenient EE NPCs",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "rules_tweaks",
+  "tags": [
+    "npc",
+    "tweaks",
+    "argent77"
+  ],
+  "summary": "Tweak Beamdog EE NPCs (disable, delay, adjust).",
+  "version": "v5.3",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-NoEENPCs"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-NoEENPCs/releases/download/v5.3/A7-ConvenientEENPCs-v5.3.iemod",
+      "github_repo": "Argent77/A7-NoEENPCs",
+      "release_tag": "v5.3",
+      "asset_glob": "A7-ConvenientEENPCs-v5.3.iemod",
+      "archive_type": "iemod",
+      "sha256": "07d7588d296a1e37f03df583002bcf68fc32e2dc5950ef2ea8d0e0c12437c4c8",
+      "size_bytes": 3147461
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "11_rules_tweaks",
+  "default_order_weight": 15,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Disable all NPCs"
+      },
+      "label": "A7-CONVENIENTEENPCS-APPEARANCE-DISABLE_ALL",
+      "group": "Appearance",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Make all NPCs passive"
+      },
+      "label": "A7-CONVENIENTEENPCS-APPEARANCE-PASSIVE_ALL",
+      "group": "Appearance",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Decide for each NPC individually"
+      },
+      "label": "A7-CONVENIENTEENPCS-APPEARANCE-DECIDE_INDIVIDUALLY",
+      "group": "Appearance",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 101,
+      "name": {
+        "en": "Disable Baeloth"
+      },
+      "label": "A7-CONVENIENTEENPCS-APPEARANCE-BAELOTH_DISABLE",
+      "group": "Appearance",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 201,
+      "name": {
+        "en": "Make Baeloth passive"
+      },
+      "label": "A7-CONVENIENTEENPCS-APPEARANCE-BAELOTH_PASSIVE",
+      "group": "Appearance",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "Disable Dorn"
+      },
+      "label": "A7-CONVENIENTEENPCS-APPEARANCE-DORN_DISABLE",
+      "group": "Appearance",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 103,
+      "name": {
+        "en": "Disable Hexxat"
+      },
+      "label": "A7-CONVENIENTEENPCS-APPEARANCE-HEXXAT_DISABLE",
+      "group": "Appearance",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 203,
+      "name": {
+        "en": "Make Hexxat passive"
+      },
+      "label": "A7-CONVENIENTEENPCS-APPEARANCE-HEXXAT_PASSIVE",
+      "group": "Appearance",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 104,
+      "name": {
+        "en": "Disable Neera"
+      },
+      "label": "A7-CONVENIENTEENPCS-APPEARANCE-NEERA_DISABLE",
+      "group": "Appearance",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 204,
+      "name": {
+        "en": "Make Neera passive"
+      },
+      "label": "A7-CONVENIENTEENPCS-APPEARANCE-NEERA_PASSIVE",
+      "group": "Appearance",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 105,
+      "name": {
+        "en": "Disable Rasaad"
+      },
+      "label": "A7-CONVENIENTEENPCS-APPEARANCE-RASAAD_DISABLE",
+      "group": "Appearance",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 205,
+      "name": {
+        "en": "Make Rasaad passive"
+      },
+      "label": "A7-CONVENIENTEENPCS-APPEARANCE-RASAAD_PASSIVE",
+      "group": "Appearance",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 220,
+      "name": {
+        "en": "Move Wilson to Waukeen's Promenade"
+      },
+      "label": "A7-CONVENIENTEENPCS-APPEARANCE-WILSON_RELOCATED",
+      "group": "Appearance",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 301,
+      "name": {
+        "en": "Make NPC-specific items available for everyone"
+      },
+      "label": "A7-CONVENIENTEENPCS-APPEARANCE-NPC_ITEMS_FOR_ALL",
+      "group": "Appearance",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 311,
+      "name": {
+        "en": "Joins as controllable follower if no free party slots available"
+      },
+      "label": "A7-CONVENIENTEENPCS-APPEARANCE-CAELAR_FOLLOWER_CONDITIONAL",
+      "group": "Appearance",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 312,
+      "name": {
+        "en": "Always joins as controllable follower"
+      },
+      "label": "A7-CONVENIENTEENPCS-APPEARANCE-CAELAR_FOLLOWER_ALWAYS",
+      "group": "Appearance",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 400,
+      "name": {
+        "en": "Alternate version"
+      },
+      "label": "A7-CONVENIENTEENPCS-PORTRAITS-BAELOTH_ALTERNATE",
+      "group": "Portraits",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 401,
+      "name": {
+        "en": "Alternate version, in BG2 only"
+      },
+      "label": "A7-CONVENIENTEENPCS-PORTRAITS-BAELOTH_ALTERNATE_BG2",
+      "group": "Portraits",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 410,
+      "name": {
+        "en": "BG2 style"
+      },
+      "label": "A7-CONVENIENTEENPCS-PORTRAITS-DORN_BG2_STYLE_ALL",
+      "group": "Portraits",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 411,
+      "name": {
+        "en": "BG2 style, in BG2 only"
+      },
+      "label": "A7-CONVENIENTEENPCS-PORTRAITS-DORN_BG2_STYLE_BG2",
+      "group": "Portraits",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 420,
+      "name": {
+        "en": "Change portrait: Hexxat (BG2 style)"
+      },
+      "label": "A7-CONVENIENTEENPCS-PORTRAITS-HEXXAT_BG2_STYLE",
+      "group": "Portraits",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 430,
+      "name": {
+        "en": "BG2 style"
+      },
+      "label": "A7-CONVENIENTEENPCS-PORTRAITS-NEERA_BG2_STYLE_ALL",
+      "group": "Portraits",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 431,
+      "name": {
+        "en": "BG2 style, in BG2 only"
+      },
+      "label": "A7-CONVENIENTEENPCS-PORTRAITS-NEERA_BG2_STYLE_BG2",
+      "group": "Portraits",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 440,
+      "name": {
+        "en": "BG2 style"
+      },
+      "label": "A7-CONVENIENTEENPCS-PORTRAITS-RASAAD_BG2_STYLE_ALL",
+      "group": "Portraits",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 441,
+      "name": {
+        "en": "BG2 style, in BG2 only"
+      },
+      "label": "A7-CONVENIENTEENPCS-PORTRAITS-RASAAD_BG2_STYLE_BG2",
+      "group": "Portraits",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 450,
+      "name": {
+        "en": "Improved portrait: Wilson"
+      },
+      "label": "A7-CONVENIENTEENPCS-PORTRAITS-WILSON_IMPROVED",
+      "group": "Portraits",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 500,
+      "name": {
+        "en": "Reset level"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-BAELOTH_RESET",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 501,
+      "name": {
+        "en": "Choose your class"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-BAELOTH_CUSTOM",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 502,
+      "name": {
+        "en": "Mage"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-BAELOTH_MAGE",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 503,
+      "name": {
+        "en": "Abjurer"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-BAELOTH_ABJURER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 504,
+      "name": {
+        "en": "Conjurer"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-BAELOTH_CONJURER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 505,
+      "name": {
+        "en": "Diviner"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-BAELOTH_DIVINER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 506,
+      "name": {
+        "en": "Enchanter"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-BAELOTH_ENCHANTER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 507,
+      "name": {
+        "en": "Illusionist"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-BAELOTH_ILLUSIONIST",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 508,
+      "name": {
+        "en": "Invoker"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-BAELOTH_INVOKER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 509,
+      "name": {
+        "en": "Necromancer"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-BAELOTH_NECROMANCER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 510,
+      "name": {
+        "en": "Transmuter"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-BAELOTH_TRANSMUTER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 511,
+      "name": {
+        "en": "Wild Mage"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-BAELOTH_WILDMAGE",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 512,
+      "name": {
+        "en": "Dragon Disciple"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-BAELOTH_DRAGON_DISCIPLE",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 513,
+      "name": {
+        "en": "Chaos Sorcerer"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-BAELOTH_CHAOS_SORCERER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 514,
+      "name": {
+        "en": "Shadow Adept"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-BAELOTH_SHADOW_ADEPT",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 515,
+      "name": {
+        "en": "Shadow Disciple"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-BAELOTH_SHADOW_DISCIPLE",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 520,
+      "name": {
+        "en": "Reset level"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-DORN_RESET",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-12",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 540,
+      "name": {
+        "en": "Reset level"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-NEERA_RESET",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 541,
+      "name": {
+        "en": "Choose your class"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-NEERA_CUSTOM",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 542,
+      "name": {
+        "en": "Fighter / Wild Mage"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-NEERA_FIGHTER_WILDMAGE",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 543,
+      "name": {
+        "en": "Wild Mage / Thief"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-NEERA_WILDMAGE_THIEF",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 544,
+      "name": {
+        "en": "Cleric / Wild Mage"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-NEERA_CLERIC_WILDMAGE",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 545,
+      "name": {
+        "en": "Fighter / Wild Mage / Thief"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-NEERA_FIGHTER_WILDMAGE_THIEF",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 546,
+      "name": {
+        "en": "Fighter / Wild Mage / Cleric"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-NEERA_FIGHTER_WILDMAGE_CLERIC",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 547,
+      "name": {
+        "en": "Chaos Sorcerer"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-NEERA_CHAOS_SORCERER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 560,
+      "name": {
+        "en": "Reset level"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-RASAAD_RESET",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-14",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 561,
+      "name": {
+        "en": "Choose your class"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-RASAAD_CUSTOM",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-14",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 562,
+      "name": {
+        "en": "Monk"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-RASAAD_MONK",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-14",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 563,
+      "name": {
+        "en": "Silverstar of Selune"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-RASAAD_SILVERSTAR_OF_SELUNE",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-14",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 564,
+      "name": {
+        "en": "Brawler"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-RASAAD_BRAWLER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-14",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 580,
+      "name": {
+        "en": "Reset level"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-MKHIIN_RESET",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-15",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 600,
+      "name": {
+        "en": "Reset level"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-GLINT_RESET",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-16",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 601,
+      "name": {
+        "en": "Choose your class"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-GLINT_CUSTOM",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-16",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 602,
+      "name": {
+        "en": "Cleric"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-GLINT_CLERIC",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-16",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 603,
+      "name": {
+        "en": "Fighter / Cleric"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-GLINT_FIGHTER_CLERIC",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-16",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 604,
+      "name": {
+        "en": "Cleric / Illusionist"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-GLINT_CLERIC_ILLUSIONIST",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-16",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 620,
+      "name": {
+        "en": "Reset level"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-VOGHILN_RESET",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-17",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 621,
+      "name": {
+        "en": "Choose your class"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-VOGHILN_CUSTOM",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-17",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 622,
+      "name": {
+        "en": "Bard"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-VOGHILN_BARD",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-17",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 623,
+      "name": {
+        "en": "Blade"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-VOGHILN_BLADE",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-17",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 624,
+      "name": {
+        "en": "Thief"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-VOGHILN_THIEF",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-17",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 625,
+      "name": {
+        "en": "Swashbuckler"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-VOGHILN_SWASHBUCKLER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-17",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 640,
+      "name": {
+        "en": "Reset level"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CORWIN_RESET",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-18",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 641,
+      "name": {
+        "en": "Choose your class"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CORWIN_CUSTOM",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-18",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 642,
+      "name": {
+        "en": "Ranger"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CORWIN_RANGER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-18",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 643,
+      "name": {
+        "en": "Stalker"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CORWIN_STALKER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-18",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 644,
+      "name": {
+        "en": "Fighter"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CORWIN_FIGHTER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-18",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 645,
+      "name": {
+        "en": "Wizard Slayer"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CORWIN_WIZARD_SLAYER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-18",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 646,
+      "name": {
+        "en": "Cleric"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CORWIN_CLERIC",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-18",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 647,
+      "name": {
+        "en": "Priest of Tyr"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CORWIN_PRIEST_OF_TYR",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-18",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 648,
+      "name": {
+        "en": "Priest of Helm"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CORWIN_PRIEST_OF_HELM",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-18",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 649,
+      "name": {
+        "en": "Paladin"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CORWIN_PALADIN",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-18",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 650,
+      "name": {
+        "en": "Cavalier"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CORWIN_CAVALIER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-18",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 651,
+      "name": {
+        "en": "Inquisitor"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CORWIN_INQUISITOR",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-18",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 660,
+      "name": {
+        "en": "Reset level"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_RESET",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-19",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 661,
+      "name": {
+        "en": "Choose your class"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_CUSTOM",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-19",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 662,
+      "name": {
+        "en": "Assassin"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_ASSASSIN",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-19",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 663,
+      "name": {
+        "en": "Shadowdancer"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_SHADOWDANCER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-19",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 664,
+      "name": {
+        "en": "Mage / Thief"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_MAGE_THIEF",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-19",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 665,
+      "name": {
+        "en": "Mage / Assassin"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_MAGE_ASSASSIN",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-19",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 666,
+      "name": {
+        "en": "Mage / Shadowdancer"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_MAGE_SHADOWDANCER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-19",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 667,
+      "name": {
+        "en": "Necromancer / Thief"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_NECROMANCER_THIEF",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-19",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 668,
+      "name": {
+        "en": "Fighter / Thief"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_FIGHTER_THIEF",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-19",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 669,
+      "name": {
+        "en": "Fighter / Assassin"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_FIGHTER_ASSASSIN",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-19",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 670,
+      "name": {
+        "en": "Fighter / Shadowdancer"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-HEXXAT_FIGHTER_SHADOWDANCER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-19",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 680,
+      "name": {
+        "en": "Reset level"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CLARA_RESET",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-20",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 681,
+      "name": {
+        "en": "Choose your class"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CLARA_CUSTOM",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-20",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 682,
+      "name": {
+        "en": "Bounty Hunter"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CLARA_BOUNTY_HUNTER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-20",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 683,
+      "name": {
+        "en": "Swashbuckler"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CLARA_SWASHBUCKLER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-20",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 684,
+      "name": {
+        "en": "Shadowdancer"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CLARA_SHADOW_DANCER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-20",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 685,
+      "name": {
+        "en": "Bard"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CLARA_BARD",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-20",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 691,
+      "name": {
+        "en": "Choose your class"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CAELAR_CUSTOM",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-21",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 692,
+      "name": {
+        "en": "Cavalier"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CAELAR_CAVALIER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-21",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 693,
+      "name": {
+        "en": "Inquisitor"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CAELAR_INQUISITOR",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-21",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 694,
+      "name": {
+        "en": "Undead Hunter"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CAELAR_UNDEAD_HUNTER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-21",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 695,
+      "name": {
+        "en": "Priest of Lathander"
+      },
+      "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CAELAR_PRIEST_OF_LATHANDER",
+      "group": "Class changes",
+      "choice_group": {
+        "group_id": "sub-21",
+        "mode": "at_most_one"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "a7-convenienteenpcs"
+  ]
+}

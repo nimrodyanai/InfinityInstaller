@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "bp_in_bg",
+  "name": "Black Pits in BGEE",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Subtledoctor"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "black-pits",
+    "ua"
+  ],
+  "summary": "Black Pits content for BGEE/EET. Official GitHub tag zipball pin.",
+  "version": "1.2.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/UnearthedArcana/BP_in_BG"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/UnearthedArcana/BP_in_BG/archive/refs/tags/1.2.1.zip",
+      "github_repo": "UnearthedArcana/BP_in_BG",
+      "release_tag": "1.2.1",
+      "asset_glob": "1.2.1.zip",
+      "archive_type": "zip",
+      "sha256": "231929cf1df4009a0712a85a57ef6f4ff562b2ba0afb9e15c04918a9e085dab8",
+      "size_bytes": 1713393
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "add access to the Black Pits in BGEE/EET"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

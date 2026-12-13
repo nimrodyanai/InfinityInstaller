@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "recolored_buttons",
+  "name": "Recolored Toolbar Buttons",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "ui",
+    "argent77"
+  ],
+  "summary": "GUI toolbar button recolor for BGEE/BG2EE.",
+  "version": "v4.3",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-recoloredbuttons"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-recoloredbuttons/releases/download/v4.3/A7-recoloredbuttons-v4.3.iemod",
+      "github_repo": "Argent77/A7-recoloredbuttons",
+      "release_tag": "v4.3",
+      "asset_glob": "A7-recoloredbuttons-v4.3.iemod",
+      "archive_type": "iemod",
+      "sha256": "f82e2e673e6e050c86157218c3e723da6b745187cea95a91d500173a6e387284",
+      "size_bytes": 171300
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Bluish color scheme"
+      },
+      "label": "A7-RECOLOREDBUTTONS-BGEE-BLUISH",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Recolored character's toolbar buttons (BG:EE)",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Golden color scheme"
+      },
+      "label": "A7-RECOLOREDBUTTONS-BGEE-GOLDEN",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Recolored character's toolbar buttons (BG:EE)",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Recolored character's toolbar buttons (BG2:EE)"
+      },
+      "label": "A7-RECOLOREDBUTTONS-BG2EE",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "recoloredbuttons"
+  ]
+}
