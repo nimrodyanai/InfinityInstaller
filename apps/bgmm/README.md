@@ -22,6 +22,24 @@ npm install
 npm run tauri dev
 ```
 
+## Release binary (embeds UI — do not use bare `cargo build` alone)
+
+```bash
+cd apps/bgmm
+npm run build
+# Prefer the Tauri CLI (sets production mode correctly):
+npx tauri build --no-bundle
+# Or: cargo build --release -p bg-mod-manager
+# (requires the default `custom-protocol` feature so the WebView loads
+# dist/ instead of http://localhost:1420)
+```
+
+Open only:
+
+`target/release/bg-mod-manager.exe`
+
+(from the repo root). Window title: **Infinity Installer**.
+
 ## Headless smoke (no GUI)
 
 ```bash
