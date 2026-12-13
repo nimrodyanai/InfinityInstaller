@@ -195,12 +195,7 @@ function App() {
   /** All catalog ids (unfiltered) — used to seed only reviewed installed mods. */
   const [catalogIds, setCatalogIds] = useState<Set<string>>(new Set());
   const [modNames, setModNames] = useState<Map<string, string>>(new Map());
-  /** Unmet-requires prompt (do not auto-unselect the subject). */
-  const [requirePrompt, setRequirePrompt] = useState<{
-    subjectId: string;
-    hits: RequireHit[];
-  } | null>(null);
-  /** Briefly highlight / scroll to a mod row after resolving requires. */
+  /** Briefly highlight / scroll to a mod row after resolving requires/conflicts. */
   const [focusModId, setFocusModId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [publisher, setPublisher] = useState("");
@@ -214,6 +209,9 @@ function App() {
   const [inlineConflictRuleIds, setInlineConflictRuleIds] = useState<
     Set<string>
   >(new Set());
+  const [inlineRequireRuleIds, setInlineRequireRuleIds] = useState<Set<string>>(
+    new Set(),
+  );
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [cloneResult, setCloneResult] = useState<CloneResult | null>(null);
@@ -276,6 +274,17 @@ function App() {
     return map;
   }, [analysis]);
 
+  /** Unmet requires keyed by subject mod id (inline, same pattern as conflicts). */
+  const requiresByMod = useMemo(() => {
+    const map = new Map<string, RequireHit[]>();
+    for (const r of analysis?.missing_requires ?? []) {
+      const arr = map.get(r.subject_mod) ?? [];
+      arr.push(r);
+      map.set(r.subject_mod, arr);
+    }
+    return map;
+  }, [analysis]);
+
   function toggleViewFilter(
     next: "installed" | "selected" | "unselected",
   ) {
@@ -305,17 +314,22 @@ function App() {
     activeGame,
   ]);
 
-  // Track which hard conflicts are visible inline (on currently listed rows).
+  // Track which hard conflicts / requires are visible inline (listed rows).
   useEffect(() => {
-    const ids = new Set<string>();
+    const conflictIds = new Set<string>();
+    const requireIds = new Set<string>();
     for (const m of visibleMods.slice(0, 200)) {
       if (!selected.has(m.id)) continue;
       for (const c of hardConflictsByMod.get(m.id) ?? []) {
-        ids.add(c.rule_id);
+        conflictIds.add(c.rule_id);
+      }
+      for (const r of requiresByMod.get(m.id) ?? []) {
+        requireIds.add(r.rule_id);
       }
     }
-    setInlineConflictRuleIds(ids);
-  }, [visibleMods, selected, hardConflictsByMod]);
+    setInlineConflictRuleIds(conflictIds);
+    setInlineRequireRuleIds(requireIds);
+  }, [visibleMods, selected, hardConflictsByMod, requiresByMod]);
 
   // When a destination is first loaded (or path changes), mark already-installed
   // *catalog-reviewed* mods as checked so Catalog drives install/uninstall.
@@ -396,7 +410,7 @@ function App() {
 
   async function applySelection(
     nextIds: string[],
-    opts?: { openedBy?: string },
+    opts?: { openedBy?: string; afterDepOf?: string },
   ): Promise<SelectionAnalysis | null> {
     if (!config) return null;
     const nextConfig = { ...config, selected_mod_ids: nextIds };
@@ -408,28 +422,55 @@ function App() {
 
     const openedBy = opts?.openedBy;
     if (openedBy && next) {
-      const unmetForSubject = next.missing_requires.filter(
-        (r) => r.subject_mod === openedBy,
-      );
-      if (unmetForSubject.length > 0) {
-        setRequirePrompt({ subjectId: openedBy, hits: unmetForSubject });
-      } else {
-        setRequirePrompt((prev) =>
-          prev?.subjectId === openedBy ? null : prev,
+      const unmet = next.missing_requires.some((r) => r.subject_mod === openedBy);
+      if (unmet) {
+        scrollToMod(openedBy);
+        setStatus(
+          `${modLabel(openedBy)} needs another mod — pick one in the box on its row.`,
         );
+      } else {
         const conflicts = next.hard_conflicts.filter(
           (c) => c.left_mod === openedBy || c.right_mod === openedBy,
         );
         if (conflicts.length > 0) {
+          scrollToMod(openedBy);
           const other =
             conflicts[0].left_mod === openedBy
               ? conflicts[0].right_mod
               : conflicts[0].left_mod;
-          scrollToMod(other);
           setStatus(
-            `Conflict after adding requirements — resolve ${modLabel(openedBy)} vs ${modLabel(other)}.`,
+            `Conflict: ${modLabel(openedBy)} vs ${modLabel(other)} — resolve in the list.`,
           );
         }
+      }
+    }
+
+    const afterDepOf = opts?.afterDepOf;
+    if (afterDepOf && next) {
+      const stillUnmet = next.missing_requires.some(
+        (r) => r.subject_mod === afterDepOf,
+      );
+      if (!stillUnmet) {
+        const conflict = next.hard_conflicts.find(
+          (c) =>
+            c.left_mod === afterDepOf ||
+            c.right_mod === afterDepOf ||
+            (opts.openedBy
+              ? c.left_mod === opts.openedBy || c.right_mod === opts.openedBy
+              : false),
+        );
+        if (conflict) {
+          const target =
+            conflict.left_mod === afterDepOf || conflict.right_mod === afterDepOf
+              ? afterDepOf
+              : conflict.left_mod;
+          scrollToMod(target);
+          setStatus(
+            `Requirements cleared — resolve conflict on ${modLabel(target)}.`,
+          );
+        }
+      } else {
+        scrollToMod(afterDepOf);
       }
     }
     return next;
@@ -653,72 +694,24 @@ function App() {
     const set = new Set(config.selected_mod_ids);
     const selecting = !set.has(id);
     if (selecting) set.add(id);
-    else {
-      set.delete(id);
-      setRequirePrompt((prev) => (prev?.subjectId === id ? null : prev));
-    }
+    else set.delete(id);
     const nextIds = Array.from(set);
-    const next = await applySelection(
-      nextIds,
-      selecting ? { openedBy: id } : undefined,
-    );
-    if (
-      selecting &&
-      next &&
-      next.missing_requires.every((r) => r.subject_mod !== id) &&
-      next.hard_conflicts.some((c) => c.left_mod === id || c.right_mod === id)
-    ) {
-      const hit = next.hard_conflicts.find(
-        (c) => c.left_mod === id || c.right_mod === id,
-      )!;
-      const other = hit.left_mod === id ? hit.right_mod : hit.left_mod;
-      scrollToMod(id);
-      setStatus(
-        `Conflict: ${modLabel(id)} clashes with ${modLabel(other)} — resolve in the list.`,
-      );
-    }
+    await applySelection(nextIds, selecting ? { openedBy: id } : undefined);
   }
 
-  async function selectRequiredMod(depId: string) {
-    if (!config || !requirePrompt) return;
+  async function selectRequiredMod(subjectId: string, depId: string) {
+    if (!config) return;
     if (config.selected_mod_ids.includes(depId)) return;
     const nextIds = [...config.selected_mod_ids, depId];
     setBusy(true);
     try {
-      const subject = requirePrompt.subjectId;
-      const next = await applySelection(nextIds, { openedBy: subject });
-      if (
-        next &&
-        next.missing_requires.every((r) => r.subject_mod !== subject)
-      ) {
-        // Requirements cleared — if conflicts appeared involving new deps, scroll there.
-        const conflict = next.hard_conflicts.find(
-          (c) =>
-            c.left_mod === depId ||
-            c.right_mod === depId ||
-            c.left_mod === subject ||
-            c.right_mod === subject,
-        );
-        if (conflict) {
-          const target =
-            conflict.left_mod === subject || conflict.left_mod === depId
-              ? conflict.left_mod
-              : conflict.right_mod;
-          scrollToMod(target);
-        }
-      }
+      await applySelection(nextIds, {
+        openedBy: depId,
+        afterDepOf: subjectId,
+      });
     } finally {
       setBusy(false);
     }
-  }
-
-  async function deselectRequireSubject() {
-    if (!config || !requirePrompt) return;
-    const subject = requirePrompt.subjectId;
-    setRequirePrompt(null);
-    const nextIds = config.selected_mod_ids.filter((id) => id !== subject);
-    await applySelection(nextIds);
-    setStatus(`Deselected ${modLabel(subject)}.`);
   }
 
   async function applySkip(skipModId: string, ruleId?: string | null) {
@@ -1125,12 +1118,9 @@ function App() {
               const rowConflicts = isChecked
                 ? (hardConflictsByMod.get(m.id) ?? [])
                 : [];
-              const needsReq =
-                isChecked &&
-                (analysis?.missing_requires.some(
-                  (r) => r.subject_mod === m.id,
-                ) ??
-                  false);
+              const rowRequires = isChecked
+                ? (requiresByMod.get(m.id) ?? [])
+                : [];
               return (
                 <div
                   key={m.id}
@@ -1159,7 +1149,7 @@ function App() {
                         {!isInstalled && isChecked && (
                           <span className="pill accent">will install</span>
                         )}
-                        {needsReq && (
+                        {rowRequires.length > 0 && (
                           <span className="pill warn">needs dependency</span>
                         )}
                         {rowConflicts.length > 0 && (
@@ -1172,6 +1162,54 @@ function App() {
                       <div className="small">{m.summary}</div>
                     </div>
                   </label>
+                  {rowRequires.map((r) => (
+                    <div
+                      key={r.rule_id}
+                      className="inline-conflict"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <div className="conflict-title">
+                        Needs{" "}
+                        {r.missing_any_of.length > 1 ? "one of" : ""}{" "}
+                        {r.missing_any_of.map((dep, i) => (
+                          <span key={dep}>
+                            {i > 0 ? " or " : ""}
+                            <code>{dep}</code>
+                          </span>
+                        ))}
+                      </div>
+                      <p className="small">{r.reason}</p>
+                      <div className="row">
+                        {r.missing_any_of.map((dep) => (
+                          <button
+                            key={dep}
+                            type="button"
+                            className="primary"
+                            disabled={busy || selected.has(dep)}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              void selectRequiredMod(m.id, dep);
+                            }}
+                          >
+                            Select {modLabel(dep)}
+                          </button>
+                        ))}
+                        <button
+                          type="button"
+                          className="secondary"
+                          disabled={busy}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            void applySkip(m.id, r.rule_id);
+                          }}
+                        >
+                          {r.skip_subject_action.label}
+                        </button>
+                      </div>
+                    </div>
+                  ))}
                   {rowConflicts.map((c) => (
                     <div
                       key={c.rule_id}
@@ -1221,7 +1259,12 @@ function App() {
             analysis={analysis}
             busy={busy}
             hideHardRuleIds={inlineConflictRuleIds}
+            hideRequireRuleIds={inlineRequireRuleIds}
             onSkip={(skipId, ruleId) => void applySkip(skipId, ruleId)}
+            onSelectRequired={(subjectId, depId) =>
+              void selectRequiredMod(subjectId, depId)
+            }
+            modLabel={modLabel}
           />
         </section>
       )}
@@ -1333,7 +1376,12 @@ function App() {
             analysis={analysis}
             busy={busy}
             hideHardRuleIds={new Set()}
+            hideRequireRuleIds={new Set()}
             onSkip={(skipId, ruleId) => void applySkip(skipId, ruleId)}
+            onSelectRequired={(subjectId, depId) =>
+              void selectRequiredMod(subjectId, depId)
+            }
+            modLabel={modLabel}
           />
 
           <div className="row">
@@ -1388,102 +1436,6 @@ function App() {
         </section>
       )}
 
-      {requirePrompt && (
-        <RequireDialog
-          subjectId={requirePrompt.subjectId}
-          subjectName={modLabel(requirePrompt.subjectId)}
-          hits={requirePrompt.hits}
-          labelFor={modLabel}
-          busy={busy}
-          onSelectRequired={(depId) => void selectRequiredMod(depId)}
-          onDeselectSubject={() => void deselectRequireSubject()}
-          onDismiss={() => setRequirePrompt(null)}
-        />
-      )}
-    </div>
-  );
-}
-
-function RequireDialog({
-  subjectId,
-  subjectName,
-  hits,
-  labelFor,
-  busy,
-  onSelectRequired,
-  onDeselectSubject,
-  onDismiss,
-}: {
-  subjectId: string;
-  subjectName: string;
-  hits: RequireHit[];
-  labelFor: (id: string) => string;
-  busy: boolean;
-  onSelectRequired: (depId: string) => void;
-  onDeselectSubject: () => void;
-  onDismiss: () => void;
-}) {
-  const options = Array.from(
-    new Map(
-      hits.flatMap((h) =>
-        h.missing_any_of.map((id) => [id, { id, reason: h.reason }] as const),
-      ),
-    ).values(),
-  );
-
-  return (
-    <div
-      className="modal-backdrop"
-      role="presentation"
-      onClick={onDismiss}
-    >
-      <div
-        className="modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="require-dialog-title"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <h2 id="require-dialog-title">Required mods</h2>
-        <p className="hint">
-          <strong>{subjectName}</strong> (<code>{subjectId}</code>) needs
-          {options.length > 1 ? " one of the following" : " the following"}{" "}
-          before install can continue. It stays selected until you add a
-          dependency or deselect it.
-        </p>
-        {hits.map((h) => (
-          <p key={h.rule_id} className="small">
-            {h.reason}
-          </p>
-        ))}
-        <div className="require-options">
-          {options.map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              className="primary"
-              disabled={busy}
-              onClick={() => onSelectRequired(opt.id)}
-            >
-              Select {labelFor(opt.id)}
-              <span className="muted small"> ({opt.id})</span>
-            </button>
-          ))}
-        </div>
-        <div className="row">
-          <button
-            type="button"
-            className="secondary"
-            disabled={busy}
-            onClick={onDeselectSubject}
-          >
-            Deselect {subjectName}
-          </button>
-          <button type="button" disabled={busy} onClick={onDismiss}>
-            Keep selected — fix later
-          </button>
-        </div>
-      </div>
     </div>
   );
 }
@@ -1523,21 +1475,30 @@ function ConflictPanel({
   analysis,
   busy,
   hideHardRuleIds,
+  hideRequireRuleIds,
   onSkip,
+  onSelectRequired,
+  modLabel,
 }: {
   analysis: SelectionAnalysis | null;
   busy: boolean;
   /** Hard conflicts already shown inline in the catalog list. */
   hideHardRuleIds: Set<string>;
+  hideRequireRuleIds: Set<string>;
   onSkip: (skipModId: string, ruleId?: string | null) => void;
+  onSelectRequired: (subjectId: string, depId: string) => void;
+  modLabel: (id: string) => string;
 }) {
   if (!analysis) return null;
   const leftoverHard = analysis.hard_conflicts.filter(
     (c) => !hideHardRuleIds.has(c.rule_id),
   );
+  const leftoverRequires = analysis.missing_requires.filter(
+    (r) => !hideRequireRuleIds.has(r.rule_id),
+  );
   const current = leftoverHard[0] ?? null;
   const hasBody =
-    analysis.missing_requires.length > 0 ||
+    leftoverRequires.length > 0 ||
     analysis.cascaded_skips.length > 0 ||
     leftoverHard.length > 0 ||
     analysis.soft_conflicts.length > 0 ||
@@ -1550,7 +1511,7 @@ function ConflictPanel({
     <div className="conflict-panel">
       <h3>Compatibility</h3>
       <p className="hint">
-        Requirements and any conflicts not cleared in the list above.
+        Leftover requirements and conflicts not shown on the list above.
       </p>
       {analysis.notes.map((n) => (
         <div key={n} className="hint">
@@ -1572,7 +1533,7 @@ function ConflictPanel({
         </div>
       )}
 
-      {analysis.missing_requires.map((r) => (
+      {leftoverRequires.map((r) => (
         <div key={r.rule_id} className="conflict-block hard">
           <div className="conflict-title">
             Needs another mod · <code>{r.subject_mod}</code> needs{" "}
@@ -1581,13 +1542,21 @@ function ConflictPanel({
             ))}
           </div>
           <p className="small">{r.reason}</p>
-          <p className="hint">
-            Use the requirements dialog when selecting the mod, or deselect it
-            below.
-          </p>
           <div className="row">
+            {r.missing_any_of.map((dep) => (
+              <button
+                key={dep}
+                type="button"
+                className="primary"
+                disabled={busy}
+                onClick={() => onSelectRequired(r.subject_mod, dep)}
+              >
+                Select {modLabel(dep)}
+              </button>
+            ))}
             <button
               type="button"
+              className="secondary"
               disabled={busy}
               onClick={() => onSkip(r.subject_mod, r.rule_id)}
             >
