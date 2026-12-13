@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "hq_soundclips_bg2ee",
+  "name": "HQ Sound Clips for BG2EE",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "audio",
+    "argent77"
+  ],
+  "summary": "Restores high-quality BG2EE extended-content sound clips.",
+  "version": "v1.3",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/HQ-SoundClips-BG2EE"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/HQ-SoundClips-BG2EE/releases/download/v1.3/A7-HQ-SoundClips-BG2EE-v1.3.iemod",
+      "github_repo": "Argent77/HQ-SoundClips-BG2EE",
+      "release_tag": "v1.3",
+      "asset_glob": "A7-HQ-SoundClips-BG2EE-v1.3.iemod",
+      "archive_type": "iemod",
+      "sha256": "6559aa7daa6479b72b293a902549d4e5dc96ab50b36e1d48b61a6a970c9691f4",
+      "size_bytes": 205095404
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Install high quality soundclips for new BG2EE content"
+      },
+      "label": "A7-HQ_SOUNDCLIPS_BG2EE-MAIN",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

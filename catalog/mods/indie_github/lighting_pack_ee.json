@@ -1,0 +1,655 @@
+{
+  "schema_version": 1,
+  "id": "lighting_pack_ee",
+  "name": "Lighting Pack EE",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "graphics",
+    "argent77"
+  ],
+  "summary": "Visual lighting enhancements for EE games.",
+  "version": "v3.2",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-LightingPackEE"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-LightingPackEE/releases/download/v3.2/LightingPack-v3.2.iemod",
+      "github_repo": "Argent77/A7-LightingPackEE",
+      "release_tag": "v3.2",
+      "asset_glob": "LightingPack-v3.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "38577332e6d6e5323b5c0802ee66107f8b9a3f4fddde354e0cf5fab9228924d8",
+      "size_bytes": 931164
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 45,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Neutral settings for contrast, brightness and gamma"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_NEUTRAL",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Slightly increased contrast, brightness and gamma"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_SIGHT_INCREASE",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Moderately increased contrast, brightness and gamma (recommended)"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_MODERATE_INCREASE",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Greatly increased contrast, brightness and gamma"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_GREAT_INCREASE",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Slightly reduced contrast, brightness and gamma"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_SLIGHT_DECREASE",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Moderately reduced contrast, brightness and gamma"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_MODERATE_DECREASE",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Slightly increased contrast"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_SLIGHT_INCREASE_CONTRAST",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Moderately increased contrast"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_MODERATE_INCREASE_CONTRAST",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Greatly increased contrast"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_GREAT_INCREASE_CONTRAST",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Slightly reduced contrast"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_SLIGHT_DECREASE_CONTRAST",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Moderately reduced contrast"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_MODERATE_DECREASE_CONTRAST",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Slightly increased brightness"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_SLIGHT_INCREASE_BRIGHTNESS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Moderately increased brightness"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_MODERATE_INCREASE_BRIGHTNESS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Greatly increased brightness"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_GREAT_INCREASE_BRIGHTNESS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Slightly reduced brightness"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_SLIGHT_DECREASE_BRIGHTNESS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Moderately reduced brightness"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_MODERATE_DECREASE_BRIGHTNESS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Slightly increased gamma"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_SLIGHT_INCREASE_GAMMA",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Moderately increased gamma"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_MODERATE_INCREASE_GAMMA",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Greatly increased gamma"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_GREAT_INCREASE_GAMMA",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Slightly reduced gamma"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_SLIGHT_DECREASE_GAMMA",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Moderately reduced gamma"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_MODERATE_DECREASE_GAMMA",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Enter lighting values manually"
+      },
+      "label": "A7-LIGHTINGPACK-CBG_MANUAL",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shader script files for lighting control",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Apply preset \"Arctic blue\" (15,000 Kelvin)"
+      },
+      "label": "A7-LIGHTINGPACK-TEMPERATURE_15000",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Modify Color Temperature",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 101,
+      "name": {
+        "en": "Apply preset \"Overcast sky\" (7,500 Kelvin)"
+      },
+      "label": "A7-LIGHTINGPACK-TEMPERATURE_7500",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Modify Color Temperature",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "Apply preset \"Daylight (neutral)\" (6,500 Kelvin)"
+      },
+      "label": "A7-LIGHTINGPACK-TEMPERATURE_6500",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Modify Color Temperature",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 103,
+      "name": {
+        "en": "Apply preset \"Sunlight\" (5,500 Kelvin)"
+      },
+      "label": "A7-LIGHTINGPACK-TEMPERATURE_5500",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Modify Color Temperature",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 104,
+      "name": {
+        "en": "Apply preset \"Moonlight\" (4,200 Kelvin)"
+      },
+      "label": "A7-LIGHTINGPACK-TEMPERATURE_4200",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Modify Color Temperature",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 105,
+      "name": {
+        "en": "Apply preset \"Sunset\" (3,500 Kelvin)"
+      },
+      "label": "A7-LIGHTINGPACK-TEMPERATURE_3500",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Modify Color Temperature",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 106,
+      "name": {
+        "en": "Apply preset \"Lightbulb\" (2,800 Kelvin)"
+      },
+      "label": "A7-LIGHTINGPACK-TEMPERATURE_2800",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Modify Color Temperature",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 107,
+      "name": {
+        "en": "Apply preset \"Candlelight\" (1,900 Kelvin)"
+      },
+      "label": "A7-LIGHTINGPACK-TEMPERATURE_1900",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Modify Color Temperature",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 108,
+      "name": {
+        "en": "Enter value for color temperature manually"
+      },
+      "label": "A7-LIGHTINGPACK-TEMPERATURE_MANUAL",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Modify Color Temperature",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Enter value for hue manually"
+      },
+      "label": "A7-LIGHTINGPACK-HUE_MANUAL",
+      "group": "Advanced settings",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 201,
+      "name": {
+        "en": "Enter value for saturation manually"
+      },
+      "label": "A7-LIGHTINGPACK-SATURATION_MANUAL",
+      "group": "Advanced settings",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 202,
+      "name": {
+        "en": "Enter value for lightness manually"
+      },
+      "label": "A7-LIGHTINGPACK-LIGHTNESS_MANUAL",
+      "group": "Advanced settings",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 203,
+      "name": {
+        "en": "Enter values for hue, saturation, lightness"
+      },
+      "label": "A7-LIGHTINGPACK-HSL_MANUAL",
+      "group": "Advanced settings",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "lightingpack"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "protagonist_be_gone",
+  "name": "Protagonist Be Gone",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "rules_tweaks",
+  "tags": [
+    "tweaks",
+    "argent77"
+  ],
+  "summary": "Remove the protagonist so Imoen can lead.",
+  "version": "v1.2",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-Protagonist-Be-Gone"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-Protagonist-Be-Gone/releases/download/v1.2/A7-Protagonist-Be-Gone-v1.2.iemod",
+      "github_repo": "Argent77/A7-Protagonist-Be-Gone",
+      "release_tag": "v1.2",
+      "asset_glob": "A7-Protagonist-Be-Gone-v1.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "b43fbf19955ad6eeaf1e7c8779c4359e807db69ef935ca5dad9968ede9dbfe28",
+      "size_bytes": 1574066
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "11_rules_tweaks",
+  "default_order_weight": 95,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Protagonist-be-gone in BG1"
+      },
+      "label": "A7-PROTAGONIST-BE-GONE-BG1"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Protagonist-be-gone in BG2"
+      },
+      "label": "A7-PROTAGONIST-BE-GONE-BG2"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "a7-protagonist-be-gone"
+  ]
+}

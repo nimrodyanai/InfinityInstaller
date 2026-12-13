@@ -50,7 +50,7 @@
     {
       "designated": 0,
       "name": {
-        "en": "Component 0"
+        "en": "Full Version"
       },
       "label": "le#-Tashia-Full",
       "choice_group": {
@@ -66,7 +66,7 @@
     {
       "designated": 1,
       "name": {
-        "en": "Component 291"
+        "en": "SoA-Only Version"
       },
       "label": "le#-Tashia-SoA-Only",
       "choice_group": {
@@ -82,14 +82,14 @@
     {
       "designated": 2,
       "name": {
-        "en": "Component 301"
+        "en": "Action-Style Dialogues"
       },
       "label": "le#-Tashia-Action-Dialogues",
       "choice_group": {
         "group_id": "sub-3",
         "mode": "at_most_one"
       },
-      "group": "Component 300",
+      "group": "Tashia Add-On Pack (by Bri and Lord Ernie)",
       "supported_games": [
         "BG2EE",
         "EET"
@@ -98,14 +98,14 @@
     {
       "designated": 3,
       "name": {
-        "en": "Component 302"
+        "en": "Baldurized Dialogues"
       },
       "label": "le#-Tashia-Baldurized-Dialogues",
       "choice_group": {
         "group_id": "sub-3",
         "mode": "at_most_one"
       },
-      "group": "Component 300",
+      "group": "Tashia Add-On Pack (by Bri and Lord Ernie)",
       "supported_games": [
         "BG2EE",
         "EET"
@@ -114,14 +114,14 @@
     {
       "designated": 4,
       "name": {
-        "en": "Component 316"
+        "en": "Tashia's Alternate Portrait 1 (by Amalthea)"
       },
       "label": "le#-Tashia-Alt-Portrait-1",
       "choice_group": {
         "group_id": "sub-4",
         "mode": "at_most_one"
       },
-      "group": "Component 318",
+      "group": "Alternate Portrait for Tashia",
       "supported_games": [
         "BG2EE",
         "EET"
@@ -130,14 +130,14 @@
     {
       "designated": 5,
       "name": {
-        "en": "Component 317"
+        "en": "Tashia's Alternate Portrait 2"
       },
       "label": "le#-Tashia-Alt-Portrait-2",
       "choice_group": {
         "group_id": "sub-4",
         "mode": "at_most_one"
       },
-      "group": "Component 318",
+      "group": "Alternate Portrait for Tashia",
       "supported_games": [
         "BG2EE",
         "EET"
@@ -146,7 +146,7 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher archive where available.",
   "tp2_aliases": [
     "tashia"
   ]

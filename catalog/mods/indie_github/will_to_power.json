@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "will_to_power",
+  "name": "Will to Power",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Subtledoctor"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "psionics",
+    "ua"
+  ],
+  "summary": "2E-inspired psionics for BGEE/SoD/BG2EE. Official GitHub tag zipball pin.",
+  "version": "2.14",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/UnearthedArcana/Will_to_Power"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/UnearthedArcana/Will_to_Power/archive/refs/tags/2.14.zip",
+      "github_repo": "UnearthedArcana/Will_to_Power",
+      "release_tag": "2.14",
+      "asset_glob": "2.14.zip",
+      "archive_type": "zip",
+      "sha256": "72f048031bbd9857d1c4b583686285baac33b2f794326d14e367b0955e1aa545",
+      "size_bytes": 2755551
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 27,
+  "components": [
+    {
+      "designated": 200,
+      "name": {
+        "en": "Add the Psionicist, rogue/psion"
+      },
+      "label": "D5_PSIONICS_PSIONICIST",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 300,
+      "name": {
+        "en": "Add the Soulblade, fighter/psion"
+      },
+      "label": "D5_PSIONICS_SOULBLADE",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 400,
+      "name": {
+        "en": "Add the Psypher, ranger/psion"
+      },
+      "label": "D5_PSIONICS_PSYPHER",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 500,
+      "name": {
+        "en": "Add the Cerebremancer, mage/psion"
+      },
+      "label": "D5_PSIONICS_CEREBREMANCER",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 900,
+      "name": {
+        "en": "Dark Sun Mode: Everyone Is a Wild Talent"
+      },
+      "label": "D5_PSIONICS_DARK_SUN_MODE",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 950,
+      "name": {
+        "en": "Allow Multiclass Clerics to Use More Weapons"
+      },
+      "label": "D5_CLERICS_USE_ALL_WEAPONS",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

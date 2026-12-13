@@ -50,7 +50,7 @@
     {
       "designated": 0,
       "name": {
-        "en": "Component 11"
+        "en": "Super Firkraag Mod for BG2"
       },
       "label": "super_firkraag",
       "supported_games": [
@@ -61,7 +61,7 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher archive where available.",
   "tp2_aliases": [
     "firkraag"
   ]

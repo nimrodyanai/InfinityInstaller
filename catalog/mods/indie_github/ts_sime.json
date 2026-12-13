@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "ts_sime",
+  "name": "Sime (Tortured Souls)",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Black Wyrm Lair"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bwl"
+  ],
+  "summary": "Joinable cleric/ranger Sime (former Tortured Souls NPC).",
+  "version": "0.8",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Black-Wyrm-Lair/TS_Sime"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Black-Wyrm-Lair/TS_Sime/archive/refs/tags/0.8.zip",
+      "github_repo": "Black-Wyrm-Lair/TS_Sime",
+      "release_tag": "0.8",
+      "asset_glob": "0.8.zip",
+      "archive_type": "zip",
+      "sha256": "51064fa7f79526a6d5ce76f61bea04c0e7008ed889ea96042acdcd5b7b11d711",
+      "size_bytes": 18505362
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 70,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Vlad's Sime NPC"
+      },
+      "label": "TS-Sime_MainComponent"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "TS Sime replaces original Sime in Brynnlaw"
+      },
+      "label": "TS-Sime_Brynnlaw"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Sime Default Portrait"
+      },
+      "label": "TS-Sime_Portrait_Default",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Sime Portrait"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Sime Alternate Portrait (Enkida)"
+      },
+      "label": "TS-Sime_Portrait_Enkida",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Sime Portrait"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Sime Default Soundset"
+      },
+      "label": "TS-Sime_Soundset_Default",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Sime Soundset"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Sime Legacy Soundset"
+      },
+      "label": "TS-Sime_Soundset_Legacy",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Sime Soundset"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Legacy Voiceover"
+      },
+      "label": "TS-Sime_Voiceset"
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Sime Crossmod"
+      },
+      "label": "TS-Sime_Crossmod"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

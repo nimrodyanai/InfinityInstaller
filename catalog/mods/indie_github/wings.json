@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "wings",
+  "name": "Wings",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Coutelier",
+    "Skitia"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest",
+    "skitia"
+  ],
+  "summary": "Wings quest expansion for BG2EE/EET (maintained by Skitia).",
+  "version": "v1.08",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Skitia/Wings"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Skitia/Wings/archive/refs/tags/v1.08.zip",
+      "github_repo": "Skitia/Wings",
+      "release_tag": "v1.08",
+      "asset_glob": "v1.08.zip",
+      "archive_type": "zip",
+      "sha256": "c299dcaa1f89f51100937e0bd1be194ba38ef27c16dbef72cf9c90124bcb818f",
+      "size_bytes": 1761677
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 55,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Wings for BG2:EE"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Restore missing banters?"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Remove conflict with Hexxat?"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

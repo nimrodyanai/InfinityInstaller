@@ -53,21 +53,21 @@
     {
       "designated": 0,
       "name": {
-        "en": "Component 1000"
+        "en": "Worldmap for Baldur's Gate - including colored Baldur's Gate map icons"
       },
       "label": "worldmap-main"
     },
     {
       "designated": 1,
       "name": {
-        "en": "Component 4001"
+        "en": "Use new Worldmap for Throne of Bhaal as well"
       },
       "label": "worldmap-replace-tob-map",
       "choice_group": {
         "group_id": "sub-1",
         "mode": "at_most_one"
       },
-      "group": "Component 4000",
+      "group": "Worldmap for Throne of Bhaal",
       "supported_games": [
         "BGEE",
         "EET"
@@ -76,14 +76,14 @@
     {
       "designated": 2,
       "name": {
-        "en": "Component 4002"
+        "en": "Clothmap-style map for Throne of Bhaal"
       },
       "label": "worldmap-original-tob-map",
       "choice_group": {
         "group_id": "sub-1",
         "mode": "at_most_one"
       },
-      "group": "Component 4000",
+      "group": "Worldmap for Throne of Bhaal",
       "supported_games": [
         "BGEE",
         "EET"
@@ -92,7 +92,7 @@
     {
       "designated": 3,
       "name": {
-        "en": "Component 5000"
+        "en": "Convert old Savegames (No \"New Game\" needed) >> If you want to uninstall this component, you have to make a backup of your savegame folder manually! <<"
       },
       "label": "worldmap-update-savegame"
     },
@@ -123,5 +123,5 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher archive where available."
 }

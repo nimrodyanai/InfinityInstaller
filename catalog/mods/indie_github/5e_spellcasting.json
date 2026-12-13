@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "5e_spellcasting",
+  "name": "5E Spellcasting",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Subtledoctor"
+  ],
+  "primary_category": "spells_magic",
+  "tags": [
+    "spells",
+    "ua",
+    "5e"
+  ],
+  "summary": "Semi-spontaneous 5E-style casting for EE/EET. Official GitHub tag zipball pin.",
+  "version": "2.7.2",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/UnearthedArcana/5E_spellcasting"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/UnearthedArcana/5E_spellcasting/archive/refs/tags/2.7.2.zip",
+      "github_repo": "UnearthedArcana/5E_spellcasting",
+      "release_tag": "2.7.2",
+      "asset_glob": "2.7.2.zip",
+      "archive_type": "zip",
+      "sha256": "4d023680691c2fd1e698314883f296963dd9fbe6bbfe0187b52958ea24aa7e22",
+      "size_bytes": 1488511
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "09_spells",
+  "default_order_weight": 28,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "Change ALL Casters to 5E Spellcasting"
+      },
+      "label": "D5_5E_CASTING_EVERYONE"
+    },
+    {
+      "designated": 300,
+      "name": {
+        "en": "Change Bards to 5E Spellcasting"
+      },
+      "label": "D5_5E_CASTING_BARDS"
+    },
+    {
+      "designated": 901,
+      "name": {
+        "en": "bonuses to both memorization slots and casting slots"
+      },
+      "label": "D5_5E_ITEM_MEM_CASTING_SLOTS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Bonus Spell Slot Items and 5E Casters"
+    },
+    {
+      "designated": 902,
+      "name": {
+        "en": "bonuses to casting slots only"
+      },
+      "label": "D5_5E_ITEM_CASTING_SLOTS_ONLY",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Bonus Spell Slot Items and 5E Casters"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

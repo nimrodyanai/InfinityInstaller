@@ -50,48 +50,36 @@
     {
       "designated": 100,
       "name": {
-        "en": "Component 100"
+        "en": "Wizard Slayer kit revision"
       }
     },
     {
       "designated": 200,
       "name": {
-        "en": "Component 200"
+        "en": "Wizard Slayer High Level Ability revision"
       }
     },
     {
       "designated": 301,
       "name": {
-        "en": "Component 301"
+        "en": "Minimal changes"
       },
       "choice_group": {
         "group_id": "sub-1",
         "mode": "at_most_one"
       },
-      "group": "Component 300"
-    },
-    {
-      "designated": 302,
-      "name": {
-        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.itm~ BEGIN"
-      }
-    },
-    {
-      "designated": 303,
-      "name": {
-        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.itm~ BEGIN"
-      }
+      "group": "Revised Wizard Slayer item restrictions"
     },
     {
       "designated": 999,
       "name": {
-        "en": "Component 999"
+        "en": "BG2-style icons for WSR content"
       }
     }
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher archive where available.",
   "tp2_aliases": [
     "wsr"
   ]

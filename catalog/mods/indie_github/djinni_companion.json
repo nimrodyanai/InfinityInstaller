@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "id": "djinni_companion",
+  "name": "Djinni Companion",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "djinni",
+    "argent77"
+  ],
+  "summary": "Joinable djinni companion for BG2EE/EET.",
+  "version": "v2.11",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/DjinniCompanion"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/DjinniCompanion/releases/download/v2.11/A7-DjinniCompanion-v2.11.iemod",
+      "github_repo": "Argent77/DjinniCompanion",
+      "release_tag": "v2.11",
+      "asset_glob": "A7-DjinniCompanion-v2.11.iemod",
+      "archive_type": "iemod",
+      "sha256": "49764b9e3798b60f2423ab6c9ca6b78d979fae458967eeb269ed76500c50b069",
+      "size_bytes": 23902669
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Full Version (includes quests, banters and more)"
+      },
+      "label": "A7-DJINNICOMPANION-MAIN_FULL",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Afaaq, the Djinni Companion",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Light Version (the djinni only)"
+      },
+      "label": "A7-DJINNICOMPANION-MAIN_LIGHT",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Afaaq, the Djinni Companion",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Afaaq, the Djinni Companion (IWD:EE version)"
+      },
+      "label": "A7-DJINNICOMPANION-MAIN_IWDEE"
+    },
+    {
+      "designated": 101,
+      "name": {
+        "en": "15 Minutes"
+      },
+      "label": "A7-DJINNICOMPANION-BANTER_15",
+      "group": "Tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "30 Minutes"
+      },
+      "label": "A7-DJINNICOMPANION-BANTER_30",
+      "group": "Tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 103,
+      "name": {
+        "en": "45 Minutes"
+      },
+      "label": "A7-DJINNICOMPANION-BANTER_45",
+      "group": "Tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 104,
+      "name": {
+        "en": "90 Minutes"
+      },
+      "label": "A7-DJINNICOMPANION-BANTER_90",
+      "group": "Tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 105,
+      "name": {
+        "en": "120 Minutes"
+      },
+      "label": "A7-DJINNICOMPANION-BANTER_120",
+      "group": "Tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Remove Afaaq's banter soundtrack?"
+      },
+      "label": "A7-DJINNICOMPANION-REMOVE_SOUNDTRACK",
+      "group": "Tweaks"
+    },
+    {
+      "designated": 300,
+      "name": {
+        "en": "Alternate djinni portrait by Ulb"
+      },
+      "label": "A7-DJINNICOMPANION-ALTERNATE_PORTRAIT",
+      "group": "Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 400,
+      "name": {
+        "en": "Disable IWD:EE Quest?"
+      },
+      "label": "A7-DJINNICOMPANION-IWDEE_DISABLE_QUESTS",
+      "group": "Tweaks"
+    },
+    {
+      "designated": 900,
+      "name": {
+        "en": "Add Infinity Animation creatures?"
+      },
+      "label": "A7-DJINNICOMPANION-ADD_IA_CREATURES",
+      "group": "Tweaks"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "djinnicompanion"
+  ]
+}

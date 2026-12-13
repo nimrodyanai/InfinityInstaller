@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "id": "improved_archer",
+  "name": "Improved Archer",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "archer",
+    "argent77"
+  ],
+  "summary": "Improved Archer kit for EE/EET.",
+  "version": "v4.4",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-ImprovedArcher"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-ImprovedArcher/releases/download/v4.4/A7-ImprovedArcher-v4.4.iemod",
+      "github_repo": "Argent77/A7-ImprovedArcher",
+      "release_tag": "v4.4",
+      "asset_glob": "A7-ImprovedArcher-v4.4.iemod",
+      "archive_type": "iemod",
+      "sha256": "bc728df12c3bf06f259ee2242ce0b626f603f6af3a68e5af718c36c2ab3f6ff7",
+      "size_bytes": 2633922
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 48,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Improved Archer Kit"
+      },
+      "label": "A7-IMPROVEDARCHER-ARCHER",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Add fighter kit: Marksman"
+      },
+      "label": "A7-IMPROVEDARCHER-MARKSMAN",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Add paladin kit: Bow Knight"
+      },
+      "label": "A7-IMPROVEDARCHER-BOWKNIGHT",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Add thief kit: Sharpshooter"
+      },
+      "label": "A7-IMPROVEDARCHER-SHARPSHOOTER",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Add +4 arrows, bolts and powerful bows to the game"
+      },
+      "label": "A7-IMPROVEDARCHER-BOWS_AND_AMMO",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "a7#improvedarcher"
+  ]
+}

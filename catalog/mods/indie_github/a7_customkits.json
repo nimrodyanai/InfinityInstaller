@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "a7_customkits",
+  "name": "Custom Kits (Spellsword)",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "argent77"
+  ],
+  "summary": "Spellsword fighter kit and related custom kits.",
+  "version": "v1.6",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-CustomKits"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-CustomKits/releases/download/v1.6/A7-CustomKits-v1.6.iemod",
+      "github_repo": "Argent77/A7-CustomKits",
+      "release_tag": "v1.6",
+      "asset_glob": "A7-CustomKits-v1.6.iemod",
+      "archive_type": "iemod",
+      "sha256": "5c5e24a563a4b94ff5a377d3b812ecb3dc1a1b41c05a24e181e584018e82d323",
+      "size_bytes": 816910
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 53,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Nerfed version"
+      },
+      "label": "A7-CUSTOMKITS-MAIN_NERFED",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Spellsword Kit"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Original version"
+      },
+      "label": "A7-CUSTOMKITS-MAIN_ORIGINAL",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Spellsword Kit"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "a7-customkits"
+  ]
+}

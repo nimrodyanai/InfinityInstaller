@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "id": "npc_generator",
+  "name": "NPC Generator",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "argent77"
+  ],
+  "summary": "Install pregenerated or exported characters as joinable NPCs.",
+  "version": "v1.7",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-NPCGenerator"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-NPCGenerator/releases/download/v1.7/A7-NPCGenerator-v1.7.iemod",
+      "github_repo": "Argent77/A7-NPCGenerator",
+      "release_tag": "v1.7",
+      "asset_glob": "A7-NPCGenerator-v1.7.iemod",
+      "archive_type": "iemod",
+      "sha256": "db839c397761f1a49f72e901f620558df38ff2be7eeefe9367af967dccf3932d",
+      "size_bytes": 853309
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 90,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "User characters only"
+      },
+      "label": "A7-NPCGENERATOR-ADD_NPC_USER",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Add custom NPCs to the game",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Game characters only"
+      },
+      "label": "A7-NPCGENERATOR-ADD_NPC_GAME",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Add custom NPCs to the game",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "User characters and game characters"
+      },
+      "label": "A7-NPCGENERATOR-ADD_NPC_ALL",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Add custom NPCs to the game",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Automated installation (from settings.tpa)"
+      },
+      "label": "A7-NPCGENERATOR-ADD_NPC_AUTOMATED",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Add custom NPCs to the game",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Enable alignment checks for custom NPCs"
+      },
+      "label": "A7-NPCGENERATOR-ALIGNMENT_CHECK_ENABLE",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Disable alignment checks for custom NPCs"
+      },
+      "label": "A7-NPCGENERATOR-ALIGNMENT_CHECK_DISABLE",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Select individually"
+      },
+      "label": "A7-NPCGENERATOR-REMOVE_NPC_INDIVIDUAL",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Remove custom NPCs from the game"
+    },
+    {
+      "designated": 101,
+      "name": {
+        "en": "Remove all"
+      },
+      "label": "A7-NPCGENERATOR-REMOVE_NPC_ALL",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Remove custom NPCs from the game"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "a7-npcgenerator"
+  ]
+}

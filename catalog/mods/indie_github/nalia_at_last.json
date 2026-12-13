@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "nalia_at_last",
+  "name": "Nalia At Last",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Skitia"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "nalia",
+    "romance",
+    "skitia"
+  ],
+  "summary": "Standalone Nalia romance for ToB, with bridge options from De'Arnise / Arnel romances.",
+  "version": "v1.14",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Skitia/Nalia_At_Last"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Skitia/Nalia_At_Last/archive/refs/tags/v1.14.zip",
+      "github_repo": "Skitia/Nalia_At_Last",
+      "release_tag": "v1.14",
+      "asset_glob": "v1.14.zip",
+      "archive_type": "zip",
+      "sha256": "efc938e84dc31524bcd470fdd30389c6628260ce09e9d672f638fb161f67f590",
+      "size_bytes": 3506492
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 55,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Nalia at Last: A ToB Romance MoD."
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Romance Theme Music"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Nalia At Last: Romance Theme Soundtrack"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

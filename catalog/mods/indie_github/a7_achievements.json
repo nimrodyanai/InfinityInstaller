@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "id": "a7_achievements",
+  "name": "Achievements",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "rules_tweaks",
+  "tags": [
+    "achievements",
+    "argent77"
+  ],
+  "summary": "Surface Steam achievements as journal entries.",
+  "version": "v3.0",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-Achievements"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-Achievements/releases/download/v3.0/A7-Achievements-v3.0.iemod",
+      "github_repo": "Argent77/A7-Achievements",
+      "release_tag": "v3.0",
+      "asset_glob": "A7-Achievements-v3.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "0a9b3d1fa2569a3af6ee117bb9f9e1481382f3ddf2900b3b2817b6b94fa020d0",
+      "size_bytes": 148400
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "11_rules_tweaks",
+  "default_order_weight": 90,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Compact Statistics"
+      },
+      "label": "A7-ACHIEVEMENTS-COMPACT",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Steam Achievements as Journal Entries",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Detailed Statistics"
+      },
+      "label": "A7-ACHIEVEMENTS-DETAILED",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Steam Achievements as Journal Entries",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Achievements reward"
+      },
+      "label": "A7-ACHIEVEMENTS-REWARDS"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Fighter bonuses only"
+      },
+      "label": "A7-ACHIEVEMENTS-CROSSMOD-JACK-FIGHTER",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Crossmod compatibility with \"Jack Of All Planes\""
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Mage bonuses only"
+      },
+      "label": "A7-ACHIEVEMENTS-CROSSMOD-JACK-MAGE",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Crossmod compatibility with \"Jack Of All Planes\""
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Thief bonuses only"
+      },
+      "label": "A7-ACHIEVEMENTS-CROSSMOD-JACK-THIEF",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Crossmod compatibility with \"Jack Of All Planes\""
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Fighter and mage bonuses"
+      },
+      "label": "A7-ACHIEVEMENTS-CROSSMOD-JACK-FIGHTER-MAGE",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Crossmod compatibility with \"Jack Of All Planes\""
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Fighter and thief bonuses"
+      },
+      "label": "A7-ACHIEVEMENTS-CROSSMOD-JACK-FIGHTER-THIEF",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Crossmod compatibility with \"Jack Of All Planes\""
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Mage and thief bonuses"
+      },
+      "label": "A7-ACHIEVEMENTS-CROSSMOD-JACK-MAGE-THIEF",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Crossmod compatibility with \"Jack Of All Planes\""
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "All bonuses at once"
+      },
+      "label": "A7-ACHIEVEMENTS-CROSSMOD-JACK-ALL",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Crossmod compatibility with \"Jack Of All Planes\""
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "a7-achievements"
+  ]
+}

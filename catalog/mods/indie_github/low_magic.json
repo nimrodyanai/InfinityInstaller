@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "id": "low_magic",
+  "name": "Low Magic",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Subtledoctor"
+  ],
+  "primary_category": "rules_tweaks",
+  "tags": [
+    "magic",
+    "ua",
+    "tweaks"
+  ],
+  "summary": "Low-magic setting tweaks for EE/EET. Official GitHub tag zipball pin.",
+  "version": "0.5",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/UnearthedArcana/Low_Magic"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/UnearthedArcana/Low_Magic/archive/refs/tags/0.5.zip",
+      "github_repo": "UnearthedArcana/Low_Magic",
+      "release_tag": "0.5",
+      "asset_glob": "0.5.zip",
+      "archive_type": "zip",
+      "sha256": "de5a55ca87a3e53a5ddd329b96afd9961f667c5c6c4b79e4ddea63f363c6f3c0",
+      "size_bytes": 939506
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "11_rules_tweaks",
+  "default_order_weight": 35,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "No Generic Magic Items"
+      }
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "No Spell Level Scaling"
+      }
+    },
+    {
+      "designated": 300,
+      "name": {
+        "en": "Reduce Spell Durations"
+      }
+    },
+    {
+      "designated": 401,
+      "name": {
+        "en": "Increase as Multiple of Existing Price"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Increase Scroll Prices"
+    },
+    {
+      "designated": 402,
+      "name": {
+        "en": "Increase Based on Spell Level"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Increase Scroll Prices"
+    },
+    {
+      "designated": 501,
+      "name": {
+        "en": "Weaponized Wands"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Changes to Wands"
+    },
+    {
+      "designated": 502,
+      "name": {
+        "en": "Reduced Wand Charges"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Changes to Wands"
+    },
+    {
+      "designated": 600,
+      "name": {
+        "en": "Slower XP Advancement for Warriors & Rogues"
+      }
+    },
+    {
+      "designated": 701,
+      "name": {
+        "en": "One Wondrous Item Slot"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Reduced Magical Item Slots"
+    },
+    {
+      "designated": 702,
+      "name": {
+        "en": "Two Wondrous Item Slots"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Reduced Magical Item Slots"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

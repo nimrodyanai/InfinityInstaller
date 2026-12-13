@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "id": "improved_shamanic_dance",
+  "name": "Improved Shamanic Dance",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "shaman",
+    "argent77"
+  ],
+  "summary": "Improves the Shaman class dance for EE/EET.",
+  "version": "v4.6",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-ImprovedShamanicDance"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-ImprovedShamanicDance/releases/download/v4.6/A7-ImprovedShamanicDance-v4.6.iemod",
+      "github_repo": "Argent77/A7-ImprovedShamanicDance",
+      "release_tag": "v4.6",
+      "asset_glob": "A7-ImprovedShamanicDance-v4.6.iemod",
+      "archive_type": "iemod",
+      "sha256": "a39b2eef7e0e87a2376cd4068d04bf883ed065da972358fbcad393a6095a2a88",
+      "size_bytes": 210690
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Improved Shamanic Dance"
+      },
+      "label": "A7-IMPROVED_SHAMANIC_DANCE-MAIN",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Expanded Shamanic Dance for high level characters"
+      },
+      "label": "A7-IMPROVED_SHAMANIC_DANCE-EXPANDED_DANCE"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Add spell \"Shamanic Pact\""
+      },
+      "label": "A7-IMPROVED_SHAMANIC_DANCE-SHAMANIC_PACT",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Apply Shamanic Dance improvements to Shaman kits"
+      },
+      "label": "A7-IMPROVED_SHAMANIC_DANCE-APPLY_TO_KITS"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Shaman-specific items"
+      },
+      "label": "A7-IMPROVED_SHAMANIC_DANCE-ITEMS",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "a7#improvedshamanicdance"
+  ]
+}

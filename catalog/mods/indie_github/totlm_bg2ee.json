@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "totlm_bg2ee",
+  "name": "Trials of the Luremaster for BG2EE",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest",
+    "iwd",
+    "argent77"
+  ],
+  "summary": "IWD Trials of the Luremaster ported to BG2EE/SoD/EET.",
+  "version": "v4.4",
+  "supported_games": [
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-TotLM-BG2EE"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-TotLM-BG2EE/releases/download/v4.4/A7-TotLM-BG2EE-v4.4.iemod",
+      "github_repo": "Argent77/A7-TotLM-BG2EE",
+      "release_tag": "v4.4",
+      "asset_glob": "A7-TotLM-BG2EE-v4.4.iemod",
+      "archive_type": "iemod",
+      "sha256": "4e21f10b57777603b4a20b3e9922f96011aba10632fdb7276bdc8eadc1d42854",
+      "size_bytes": 94318241
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "04_big_quests",
+  "default_order_weight": 55,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Trials of the Luremaster for Baldur's Gate"
+      },
+      "label": "A7-TOTLM-BG2EE-MAIN",
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Rebalance weapons and equipment"
+      },
+      "label": "A7-TOTLM-BG2EE-REBALANCE_ITEMS"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Reduce by 25 percent"
+      },
+      "label": "A7-TOTLM-BG2EE-REDUCE_XP_BY_25",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Reduce experience from monsters and quests"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Reduce by 50 percent"
+      },
+      "label": "A7-TOTLM-BG2EE-REDUCE_XP_BY_50",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Reduce experience from monsters and quests"
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Reduce by 75 percent"
+      },
+      "label": "A7-TOTLM-BG2EE-REDUCE_XP_BY_75",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Reduce experience from monsters and quests"
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Grant no experience"
+      },
+      "label": "A7-TOTLM-BG2EE-REDUCE_XP_BY_100",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Reduce experience from monsters and quests"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Allow to trade with Hobart before starting the adventure"
+      },
+      "label": "A7-TOTLM-BG2EE-TRADE_WITH_HOBART"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "a7-totlm-bg2ee"
+  ]
+}

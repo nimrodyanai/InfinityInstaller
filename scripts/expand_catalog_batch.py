@@ -609,31 +609,60 @@ PREFERRED_TRA_FILES = {
 
 
 def english_tra_paths(paths: list[str]) -> list[str]:
-    """Prefer English setup/weidu/game TRA; skip in-game string packs that reuse @N."""
+    """Prefer English install TRA; skip dialogue packs and non-English locales."""
+    other_lang = (
+        r"/(french|czech|polish|german|spanish|italian|russian|japanese|korean|chinese|"
+        r"dutch|faroese|latin|ptbr|portuguese|brazilian|hungarian|turkish|schinese|"
+        r"tchinese|korean|swedish|norwegian|finnish|ukrainian)/"
+    )
     scored: list[tuple[int, str]] = []
     for p in paths:
         pl = p.lower().replace("\\", "/")
         if not pl.endswith(".tra"):
             continue
         name = Path(pl).name
-        preferred = name.startswith("setup") or name in PREFERRED_TRA_FILES
-        if not preferred:
-            continue
-        if any(x in pl for x in NON_ENGLISH_TRA) and "english" not in pl and "en_us" not in pl:
-            continue
         is_en = any(
             x in pl for x in ("/english/", "/american/", "/en_us/", "en-us", "english.tra")
         )
-        in_other_lang = bool(
-            re.search(r"/(french|czech|polish|german|spanish|italian|russian|japanese|korean|chinese)/", pl)
-        )
-        if not is_en and in_other_lang:
+        if re.search(other_lang, pl) and not is_en:
             continue
-        score = 0 if is_en else 10
+        if any(x in pl for x in NON_ENGLISH_TRA) and not is_en:
+            continue
+        # Prefer setup/weidu/game, but also allow mod-stem TRA under english/
+        preferred = (
+            name.startswith("setup")
+            or name in PREFERRED_TRA_FILES
+            or name.endswith("worldmap.tra")
+            or (is_en and not any(x in name for x in ("j.tra", "25j", "banter", "interject")))
+        )
+        if not preferred and not is_en:
+            continue
+        if not preferred:
+            # Non-setup English dialogue TRA often reuse @N; skip unless no setup exists.
+            continue
+        score = 0 if is_en else 20
         if name.startswith("setup") or name == "weidu.tra":
+            score -= 2
+        elif name in PREFERRED_TRA_FILES or name.endswith("worldmap.tra"):
             score -= 1
         scored.append((score, p))
+    # If nothing matched, fall back to any English .tra that looks like a setup file.
+    if not scored:
+        for p in paths:
+            pl = p.lower().replace("\\", "/")
+            if not pl.endswith(".tra"):
+                continue
+            if "/english/" not in pl and "/american/" not in pl and "/en_us/" not in pl:
+                continue
+            name = Path(pl).name
+            if any(x in name for x in ("j.tra", "25j", "banter")):
+                continue
+            scored.append((5, p))
     scored.sort()
+    # English-only: once we have english hits, drop non-english fallbacks.
+    english_hits = [p for s, p in scored if s < 20]
+    if english_hits:
+        return english_hits[:12]
     return [p for _, p in scored[:12]]
 
 
@@ -664,24 +693,41 @@ def resolve_name(token: str, tra: dict[int, str]) -> str:
 
 
 def iter_component_blocks(text: str):
-    """Yield WeiDU component BEGIN blocks, skipping PATCH_IF/IF ... BEGIN."""
-    pat = re.compile(r'(?im)^BEGIN\s+(?=@(?:\d+)|\~|"|[A-Za-z0-9_#./-])')
+    """Yield WeiDU component BEGIN blocks, skipping PATCH_IF/IF/OUTER ... BEGIN."""
+    # Component BEGINs start with @N, ~string~, "string", or a bare string — never WeiDU keywords.
+    pat = re.compile(
+        r'(?im)^BEGIN\s+(?=@(?:\d+)|\~|"|(?!OUTER_|PATCH_|ACTION_|IF\b|COPY_|DEFINE_|INCLUDE\b|WITH_|LAUNCH_)[A-Za-z0-9_#./-])'
+    )
     matches = list(pat.finditer(text))
     for i, m in enumerate(matches):
         end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
         yield text[m.start() : end]
 
 
+def begin_comment_name(first_line: str) -> str | None:
+    """Capture `BEGIN @N // ~Readable name~` style comments before stripping."""
+    m = re.search(r"//\s*~([^~]+)~", first_line)
+    if m:
+        return re.sub(r"\s+", " ", m.group(1)).strip()
+    m = re.search(r"/\*\s*~?([^~*]+?)~?\s*\*/", first_line)
+    if m:
+        return re.sub(r"\s+", " ", m.group(1)).strip()
+    return None
+
+
 def parse_tp2_components(tp2: str, tra: dict[int, str]) -> tuple[list[dict], str]:
-    text = strip_tp2_comments(tp2)
-    label_type = "globally_unique" if re.search(r"(?im)^\s*LABEL\b", text) else "designated_only"
+    label_type = "globally_unique" if re.search(r"(?im)^\s*LABEL\b", tp2) else "designated_only"
     components: list[dict] = []
     next_des = 0
     sub_group = None
     sub_count = 0
     seen_des: set[int] = set()
-    for raw in iter_component_blocks(text):
-        raw = re.sub(r"(?i)^BEGIN\s+", "", raw, count=1)
+    # Iterate on original text so BEGIN trailing comments remain available.
+    for raw in iter_component_blocks(tp2):
+        raw_begin = re.sub(r"(?i)^BEGIN\s+", "", raw, count=1)
+        first_line_raw, _, _ = raw_begin.partition("\n")
+        comment_name = begin_comment_name(first_line_raw)
+        raw = strip_tp2_comments(raw_begin)
         first_line, _, rest = raw.partition("\n")
         name_token = re.split(
             r"(?i)\s+\b(?:DESIGNATED|LABEL|SUBCOMPONENT|REQUIRE_|FORBID_|INSTALL_BY_DEFAULT|DEPRECATED|GROUP)\b",
@@ -689,6 +735,8 @@ def parse_tp2_components(tp2: str, tra: dict[int, str]) -> tuple[list[dict], str
             maxsplit=1,
         )[0].strip()
         name = resolve_name(name_token, tra)
+        if (not name or name.startswith("Component ") or name.startswith("@")) and comment_name:
+            name = comment_name
         block = first_line + "\n" + rest
         dm = re.search(r"(?i)\bDESIGNATED\s+(\d+)", first_line) or re.search(
             r"(?im)^\s*DESIGNATED\s+(\d+)", rest
@@ -775,6 +823,82 @@ def raw_file(repo: str, ref: str, path: str) -> str | None:
             return None
 
 
+def language_tra_refs(tp2_text: str) -> list[str]:
+    """English LANGUAGE .tra paths declared in the tp2."""
+    refs: list[str] = []
+    for m in re.finditer(
+        r"(?is)LANGUAGE\s+~([^~]*)~\s+~([^~]*)~\s+~([^~]+)~",
+        tp2_text,
+    ):
+        label, folder, path = m.group(1), m.group(2), m.group(3).strip()
+        blob = f"{label} {folder} {path}".lower()
+        if any(
+            x in blob
+            for x in (
+                "english",
+                "american",
+                "en_us",
+                "en-us",
+                "/english/",
+                "\\english\\",
+            )
+        ):
+            refs.append(path.replace("\\", "/"))
+    return refs
+
+
+def resolve_path_ci(paths: list[str], wanted: str) -> str | None:
+    want = wanted.replace("\\", "/").lower()
+    for p in paths:
+        if p.replace("\\", "/").lower() == want:
+            return p
+    # basename fallback within english folders
+    base = Path(want).name
+    candidates = [
+        p
+        for p in paths
+        if Path(p.replace("\\", "/")).name.lower() == base
+        and any(x in p.lower() for x in ("/english/", "/american/", "/en_us/"))
+    ]
+    return candidates[0] if len(candidates) == 1 else (candidates[0] if candidates else None)
+
+
+def collect_install_tra(tp2_text: str, paths: list[str], load_fn) -> dict[int, str]:
+    """Load English install TRA from LANGUAGE refs, else heuristic english_tra_paths."""
+    tra: dict[int, str] = {}
+    refs = language_tra_refs(tp2_text)
+    loaded = False
+    extra: list[str] = []
+    for ref in refs:
+        resolved = resolve_path_ci(paths, ref)
+        if not resolved:
+            continue
+        text = load_fn(resolved)
+        if text:
+            tra.update(parse_tra(text))
+            loaded = True
+        # Many mods LANGUAGE-point at game.tra while component titles live in setup.tra.
+        parent = str(Path(resolved).parent).replace("\\", "/")
+        for sibling in ("setup.tra", "SETUP.tra", "wsetup.tra", "kzsetup.tra", "mod.tra", "MOD.tra"):
+            extra.append(f"{parent}/{sibling}")
+    for cand in extra:
+        resolved = resolve_path_ci(paths, cand)
+        if not resolved:
+            continue
+        text = load_fn(resolved)
+        if text:
+            # Prefer setup titles over game.tra for overlapping @N.
+            tra.update(parse_tra(text))
+            loaded = True
+    if loaded:
+        return tra
+    for p in english_tra_paths(paths):
+        text = load_fn(p)
+        if text:
+            tra.update(parse_tra(text))
+    return tra
+
+
 def components_from_github(repo: str, ref: str) -> tuple[list[dict], str, str | None]:
     paths = github_files(repo, ref)
     tp2s = [p for p in paths if p.lower().endswith(".tp2") and "backup" not in p.lower()]
@@ -796,11 +920,7 @@ def components_from_github(repo: str, ref: str) -> tuple[list[dict], str, str | 
     text = raw_file(repo, ref, tp2_path)
     if not text:
         return [], "designated_only", None
-    tra: dict[int, str] = {}
-    for p in english_tra_paths(paths):
-        t = raw_file(repo, ref, p)
-        if t:
-            tra.update(parse_tra(t))
+    tra = collect_install_tra(text, paths, lambda p: raw_file(repo, ref, p))
     comps, label_type = parse_tp2_components(text, tra)
     stem = Path(tp2_path).stem
     return comps, label_type, safe_id_from_tp2(stem)
@@ -902,6 +1022,15 @@ def hash_asset(asset: dict) -> tuple[str, int] | None:
         return None
 
 
+def latest_tag(repo: str) -> str | None:
+    tags = gh_api(f"repos/{repo}/tags?per_page=5") or []
+    for t in tags:
+        name = t.get("name")
+        if name:
+            return name
+    return None
+
+
 def build_github_mod(mod: dict) -> dict | None:
     repo = mod["repo"]
     rel = latest_release(repo)
@@ -915,6 +1044,8 @@ def build_github_mod(mod: dict) -> dict | None:
                 assets.append(
                     {"name": n, "url": a.get("browser_download_url"), "size": a.get("size") or 0}
                 )
+    if not tag:
+        tag = latest_tag(repo)
     sources = []
     version = tag or mod.get("version") or "unknown"
     if assets and not mod.get("zipball_tag"):
@@ -1114,12 +1245,22 @@ def components_from_extracted_dir(root: Path) -> tuple[list[dict], str]:
     tp2_path = tp2s[0]
     text = tp2_path.read_text(encoding="utf-8", errors="replace")
     tra_files = [p for p in root.rglob("*.tra") if p.is_file()]
-    rels = [str(p.relative_to(root)) for p in tra_files]
-    tra = {}
-    wanted = set(english_tra_paths(rels))
-    for p in tra_files:
-        if str(p.relative_to(root)) in wanted:
-            tra.update(parse_tra(p.read_text(encoding="utf-8", errors="replace")))
+    rels = [str(p.relative_to(root)).replace("\\", "/") for p in tra_files]
+    by_rel = {str(p.relative_to(root)).replace("\\", "/"): p for p in tra_files}
+
+    def load(n: str) -> str | None:
+        p = by_rel.get(n)
+        if not p:
+            # case-insensitive
+            for rel, path in by_rel.items():
+                if rel.lower() == n.lower():
+                    p = path
+                    break
+        if not p:
+            return None
+        return p.read_text(encoding="utf-8", errors="replace")
+
+    tra = collect_install_tra(text, rels, load)
     return parse_tp2_components(text, tra)
 
 
@@ -1168,12 +1309,14 @@ def parse_zip_tp2(zf) -> tuple[list[dict], str]:
         text = zf.read(tp2_name).decode("utf-8", "replace")
     except Exception:
         return [], "designated_only"
-    tra = {}
-    for n in english_tra_paths(names):
+
+    def load(n: str) -> str | None:
         try:
-            tra.update(parse_tra(zf.read(n).decode("utf-8", "replace")))
+            return zf.read(n).decode("utf-8", "replace")
         except Exception:
-            pass
+            return None
+
+    tra = collect_install_tra(text, names, load)
     comps, label_type = parse_tp2_components(text, tra)
     return comps, label_type
 

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "volcano_pack",
+  "name": "Improved Volcano Pack",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Black Wyrm Lair"
+  ],
+  "primary_category": "spells_magic",
+  "tags": [
+    "spells",
+    "items",
+    "bwl"
+  ],
+  "summary": "Spells and items pack for BG2EE/EET.",
+  "version": "v2.5",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Black-Wyrm-Lair/Volcano_Pack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Black-Wyrm-Lair/Volcano_Pack/releases/download/v2.5/the-improved-volcano-pack-v2.5.iemod",
+      "github_repo": "Black-Wyrm-Lair/Volcano_Pack",
+      "release_tag": "v2.5",
+      "asset_glob": "the-improved-volcano-pack-v2.5.iemod",
+      "archive_type": "iemod",
+      "sha256": "fb5c524e28d236e5b1cfcb00aa34e8a66c343f300c9f6c308ae9a7d6d726e1a1",
+      "size_bytes": 2293753
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "09_spells",
+  "default_order_weight": 65,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Improved Volcano! Pack"
+      },
+      "label": "Baronius-Volcano",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "volcano"
+  ]
+}

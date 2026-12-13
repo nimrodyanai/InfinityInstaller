@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "test_your_mettle",
+  "name": "Test Your Mettle!",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest",
+    "dungeon",
+    "argent77"
+  ],
+  "summary": "Unique dungeon crawl for BG2EE/EET.",
+  "version": "v1.6",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-TestYourMettle"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-TestYourMettle/releases/download/v1.6/A7-TestYourMettle-v1.6.iemod",
+      "github_repo": "Argent77/A7-TestYourMettle",
+      "release_tag": "v1.6",
+      "asset_glob": "A7-TestYourMettle-v1.6.iemod",
+      "archive_type": "iemod",
+      "sha256": "dc816a53a8ff304bc03a5f26c706bde884c72a79b0f094f4a90eef0169d26cb8",
+      "size_bytes": 36297248
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 60,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Test Your Mettle!"
+      },
+      "label": "A7-TESTYOURMETTLE-MAIN",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Reduce by 50%"
+      },
+      "label": "A7-TESTYOURMETTLE-REDUCE_XP_BY_50",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Reduced experience for killing monsters"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Reduce by 75% (recommended)"
+      },
+      "label": "A7-TESTYOURMETTLE-REDUCE_XP_BY_75",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Reduced experience for killing monsters"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Reduce by 90%"
+      },
+      "label": "A7-TESTYOURMETTLE-REDUCE_XP_BY_90",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Reduced experience for killing monsters"
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "No experience"
+      },
+      "label": "A7-TESTYOURMETTLE-REDUCE_XP_BY_100",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Reduced experience for killing monsters"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Make \"Spacewarp\" available to stores"
+      },
+      "label": "A7-TESTYOURMETTLE-SPACEWARP_IN_STORES",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "a7-testyourmettle"
+  ]
+}

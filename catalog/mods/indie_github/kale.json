@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "kale",
+  "name": "Kale (BG1)",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Skitia"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "skitia",
+    "bg1"
+  ],
+  "summary": "Kale NPC for Baldur's Gate EE / SoD / EET.",
+  "version": "v1.73",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Skitia/Kale-BG1"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Skitia/Kale-BG1/archive/refs/tags/v1.73.zip",
+      "github_repo": "Skitia/Kale-BG1",
+      "release_tag": "v1.73",
+      "asset_glob": "v1.73.zip",
+      "archive_type": "zip",
+      "sha256": "04c53f0db31c383cf1932a66d2b19a28b6bd4e9dd3b15fa641956313768e5866",
+      "size_bytes": 3640659
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 42,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 0"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 53"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 54"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Component 57"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 54"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Component 58"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 54"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "tob_tourist",
+  "name": "Throne of Bhaal Tourist",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Black Wyrm Lair"
+  ],
+  "primary_category": "rules_tweaks",
+  "tags": [
+    "tob",
+    "bwl"
+  ],
+  "summary": "Return to SoA areas after entering Throne of Bhaal.",
+  "version": "v4",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Black-Wyrm-Lair/ToB-Tourist"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Black-Wyrm-Lair/ToB-Tourist/releases/download/v4/throne-of-bhaal-tourist-v4.iemod",
+      "github_repo": "Black-Wyrm-Lair/ToB-Tourist",
+      "release_tag": "v4",
+      "asset_glob": "throne-of-bhaal-tourist-v4.iemod",
+      "archive_type": "iemod",
+      "sha256": "edf6c9241ec9ae1585b381d3efa3a1a7a7cdb0880bb48f121579caadd748a8fc",
+      "size_bytes": 2247390
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "11_rules_tweaks",
+  "default_order_weight": 80,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "ToB Tourist modification for BG2 and BG2:EE"
+      },
+      "label": "ToB-Tourist-Main",
+      "supported_games": [
+        "BG2EE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "tob-tourist"
+  ]
+}

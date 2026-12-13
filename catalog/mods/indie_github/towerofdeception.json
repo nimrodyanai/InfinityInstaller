@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "towerofdeception",
+  "name": "Tower of Deception",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Black Wyrm Lair"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest",
+    "bwl"
+  ],
+  "summary": "Tower of Deception quest expansion for BG2EE/EET.",
+  "version": "v4.1.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Black-Wyrm-Lair/TowerOfDeception"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Black-Wyrm-Lair/TowerOfDeception/releases/download/v4.1.0/tower-of-deception-v4.1.0.iemod",
+      "github_repo": "Black-Wyrm-Lair/TowerOfDeception",
+      "release_tag": "v4.1.0",
+      "asset_glob": "tower-of-deception-v4.1.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "2d6b80a7625ca12bb6e1e2415063cacd743d0417165857c07d3cb5e5f5ee1613",
+      "size_bytes": 25393486
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "04_big_quests",
+  "default_order_weight": 60,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Tower of Deception"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Improved Astral Shard Guardian"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Encounter with Ustrain"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Fix Acceleration status of Warblade of Twilight."
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "tod"
+  ]
+}

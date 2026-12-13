@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "id": "golem_construction",
+  "name": "Golem Construction",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "spells_magic",
+  "tags": [
+    "golem",
+    "argent77"
+  ],
+  "summary": "Build golems as a spellcaster in BGEE/BG2EE/EET.",
+  "version": "v6.4",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-GolemConstruction"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-GolemConstruction/releases/download/v6.4/A7-GolemConstruction-v6.4.iemod",
+      "github_repo": "Argent77/A7-GolemConstruction",
+      "release_tag": "v6.4",
+      "asset_glob": "A7-GolemConstruction-v6.4.iemod",
+      "archive_type": "iemod",
+      "sha256": "c54226863f33386e27e78c82eac93b46555de48bb6bc6479608c56dcab290172",
+      "size_bytes": 25011178
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "09_spells",
+  "default_order_weight": 55,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Golem Construction Ability for Spellcasters"
+      },
+      "label": "A7-GOLEMCONSTRUCTION-MAIN",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Replace original Golem Manual"
+      },
+      "label": "A7-GOLEMCONSTRUCTION-REPLACE_MANUAL",
+      "group": "Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Improve enemy spellcaster AI"
+      },
+      "label": "A7-GOLEMCONSTRUCTION-IMPROVE_ENEMY_AI",
+      "group": "Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Golems for enemy spellcasters"
+      },
+      "label": "A7-GOLEMCONSTRUCTION-GOLEMS_FOR_ENEMIES",
+      "group": "Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Greater variety of enemy golem types"
+      },
+      "label": "A7-GOLEMCONSTRUCTION-ENEMY_GREATER_VARIETY",
+      "group": "Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Fighter Stronghold golems may continue to serve you"
+      },
+      "label": "A7-GOLEMCONSTRUCTION-GOLEMS_FIGHTER_STRONGHOLD",
+      "group": "Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "Make golems vulnerable to specific spell effects"
+      },
+      "label": "A7-GOLEMCONSTRUCTION-MAKE_VULNERABLE_TO_SPELLS",
+      "group": "Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Reduce weapon immunities and resistances for constructed golems"
+      },
+      "label": "A7-GOLEMCONSTRUCTION-REDUCE_IMMUNITIES",
+      "group": "Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 45,
+      "name": {
+        "en": "Identify all mod items"
+      },
+      "label": "A7-GOLEMCONSTRUCTION-IDENTIFY_ITEMS",
+      "group": "Tweaks"
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Add \"Teleport\" ability to golems"
+      },
+      "label": "A7-GOLEMCONSTRUCTION-ADD_TELEPORT_ABILITY",
+      "group": "Tweaks"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "a7-golemconstruction"
+  ]
+}

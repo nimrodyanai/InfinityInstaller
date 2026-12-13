@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "wtpfamiliars",
+  "name": "WTP Familiars",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Rabain",
+    "Salk",
+    "Black Wyrm Lair"
+  ],
+  "primary_category": "rules_tweaks",
+  "tags": [
+    "familiars",
+    "bwl"
+  ],
+  "summary": "EE-compatible expanded familiar mod.",
+  "version": "v2.6",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Black-Wyrm-Lair/WTPFamiliars"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Black-Wyrm-Lair/WTPFamiliars/archive/refs/tags/v2.6.zip",
+      "github_repo": "Black-Wyrm-Lair/WTPFamiliars",
+      "release_tag": "v2.6",
+      "asset_glob": "v2.6.zip",
+      "archive_type": "zip",
+      "sha256": "3199d96c217e8bfa19dea2af611414dc8a6fd7258df440e59b17f346b8695ad1",
+      "size_bytes": 4986982
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "11_rules_tweaks",
+  "default_order_weight": 75,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "WTP Familiars (Requires ToB, BGT, BGEE, BG2EE, IWDEE, or EET)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

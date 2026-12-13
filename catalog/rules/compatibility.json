@@ -355,6 +355,71 @@
       },
       "reason": "Install only one lefreut Enhanced UI skin.",
       "source": "catalog"
+    },
+    {
+      "id": "ord-ua-fnp-sob",
+      "kind": "order",
+      "first": {
+        "mod_id": "faiths_and_powers"
+      },
+      "second": {
+        "mod_id": "scales_of_balance"
+      },
+      "strictness": "recommended",
+      "reason": "Scales of Balance usually follows Faiths & Powers / Tome and Blood kit overhauls.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-ua-tnb-sob",
+      "kind": "order",
+      "first": {
+        "mod_id": "tomeandblood"
+      },
+      "second": {
+        "mod_id": "scales_of_balance"
+      },
+      "strictness": "recommended",
+      "reason": "Scales of Balance usually follows Tome and Blood.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-ua-mng-sob",
+      "kind": "order",
+      "first": {
+        "mod_id": "might_and_guile"
+      },
+      "second": {
+        "mod_id": "scales_of_balance"
+      },
+      "strictness": "recommended",
+      "reason": "Scales of Balance usually follows Might and Guile.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-ua-kits-npcee",
+      "kind": "order",
+      "first": {
+        "mod_id": "faiths_and_powers"
+      },
+      "second": {
+        "mod_id": "npc_ee"
+      },
+      "strictness": "recommended",
+      "reason": "NPC_EE assigns kits after Unearthed Arcana kit packs.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-skitia-bg1-bg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "emily"
+      },
+      "second": {
+        "mod_id": "skitianpcs"
+      },
+      "strictness": "recommended",
+      "reason": "Install Skitia BG1 NPC content before the BG2 SkitiaNPCs pack on EET.",
+      "source": "catalog"
     }
   ]
 }

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "chaos_sorcerer",
+  "name": "Chaos Sorcerer",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "sorcerer",
+    "argent77"
+  ],
+  "summary": "Chaos Sorcerer kit for EE/EET.",
+  "version": "v2.11",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-ChaosSorcerer"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-ChaosSorcerer/releases/download/v2.11/A7-ChaosSorcerer-v2.11.iemod",
+      "github_repo": "Argent77/A7-ChaosSorcerer",
+      "release_tag": "v2.11",
+      "asset_glob": "A7-ChaosSorcerer-v2.11.iemod",
+      "archive_type": "iemod",
+      "sha256": "a2aa5f8a9c1be2ebf51f729252f493ae5ff132bb7e7f7098190a8169070238d6",
+      "size_bytes": 1764831
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 49,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "\"Chaos Sorcerer\" kit"
+      },
+      "label": "A7-CHAOSSORCERER-MAIN",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Recreate \"Chaos Weave\" spell selection lists"
+      },
+      "label": "A7-CHAOSSORCERER-RECREATE_SPELL_LIST"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Make \"Wild Mage\" kit unavailable for character creation"
+      },
+      "label": "A7-CHAOSSORCERER-HIDE_WILDMAGE"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Add \"Primordial Artifacts\""
+      },
+      "label": "A7-CHAOSSORCERER-PRIMORDIAL_ARTIFACTS"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "a7-chaossorcerer"
+  ]
+}
