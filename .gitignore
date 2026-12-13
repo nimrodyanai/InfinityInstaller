@@ -5,3 +5,9 @@
 *.swp
 .DS_Store
 /catalog/.hash-cache/
+**/node_modules/
+**/dist/
+**/bgmm-data/
+apps/bgmm/src-tauri/gen/
+apps/bgmm/src-tauri/target/
+*.log

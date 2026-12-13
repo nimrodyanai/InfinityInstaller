@@ -1,0 +1,318 @@
+//! Scan BGEE/BG2EE **copy destination** folders for installed components.
+//!
+//! There is no separate “open profile” flow: selecting a clone destination
+//! automatically loads WeiDU.log. Originals are never scanned for uninstall/add.
+
+use std::path::{Path, PathBuf};
+
+use serde::{Deserialize, Serialize};
+
+use crate::catalog::CatalogBundle;
+use crate::error::{BgmmError, Result};
+use crate::game::{assert_not_original, SourcePaths};
+use crate::paths::PortablePaths;
+use crate::weidulog::{parse_weidu_log, InstalledComponent, WeiduLogSnapshot};
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CloneScan {
+    pub path: PathBuf,
+    pub game: String,
+    pub exists: bool,
+    pub is_empty_or_missing: bool,
+    pub weidu_log: WeiduLogSnapshot,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DestinationScan {
+    pub bgee: Option<CloneScan>,
+    pub bg2ee: Option<CloneScan>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ChangeSelection {
+    pub uninstall: Vec<InstalledComponent>,
+    pub add_mod_ids: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ChangePlanStep {
+    pub kind: String, // "uninstall" | "install"
+    pub mod_id: String,
+    pub components: Vec<u32>,
+    pub command: String,
+    pub notes: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ChangePlan {
+    pub game_dir: PathBuf,
+    pub game: String,
+    pub steps: Vec<ChangePlanStep>,
+    pub notes: Vec<String>,
+}
+
+/// Scan configured clone destinations. Missing/empty folders yield an empty installed list.
+pub fn scan_destinations(sources: &SourcePaths) -> Result<DestinationScan> {
+    let bgee = match &sources.bgee_clone {
+        Some(p) => Some(scan_one(p, "BGEE", sources)?),
+        None => None,
+    };
+    let bg2ee = match &sources.bg2ee_clone {
+        Some(p) => Some(scan_one(p, "BG2EE", sources)?),
+        None => None,
+    };
+    Ok(DestinationScan { bgee, bg2ee })
+}
+
+fn scan_one(path: &Path, game: &str, sources: &SourcePaths) -> Result<CloneScan> {
+    assert_not_original(path, sources)?;
+
+    if !path.exists() {
+        return Ok(CloneScan {
+            path: path.to_path_buf(),
+            game: game.into(),
+            exists: false,
+            is_empty_or_missing: true,
+            weidu_log: empty_log(path, "destination does not exist yet — fresh copy target"),
+        });
+    }
+    if !path.is_dir() {
+        return Err(BgmmError::msg(format!(
+            "clone destination is not a directory: {}",
+            path.display()
+        )));
+    }
+
+    let is_empty = std::fs::read_dir(path)
+        .map(|mut d| d.next().is_none())
+        .unwrap_or(true);
+    let log_path = path.join("weidu.log");
+    let weidu_log = if log_path.is_file() {
+        parse_weidu_log(&log_path)?
+    } else {
+        empty_log(
+            &log_path,
+            if is_empty {
+                "empty destination — no mods installed yet"
+            } else {
+                "no weidu.log — clean or never-modded clone"
+            },
+        )
+    };
+
+    Ok(CloneScan {
+        path: path.to_path_buf(),
+        game: game.into(),
+        exists: true,
+        is_empty_or_missing: is_empty && weidu_log.components.is_empty(),
+        weidu_log,
+    })
+}
+
+fn empty_log(path: &Path, note: &str) -> WeiduLogSnapshot {
+    WeiduLogSnapshot {
+        path: path.to_path_buf(),
+        components: Vec::new(),
+        raw_line_count: 0,
+        notes: vec![note.into()],
+    }
+}
+
+/// Build a change plan against one clone destination (never an original).
+pub fn plan_destination_changes(
+    paths: &PortablePaths,
+    sources: &SourcePaths,
+    game_dir: &Path,
+    game: &str,
+    selection: &ChangeSelection,
+) -> Result<ChangePlan> {
+    assert_not_original(game_dir, sources)?;
+    if !game_dir.is_dir() {
+        return Err(BgmmError::msg(format!(
+            "clone destination missing: {}",
+            game_dir.display()
+        )));
+    }
+
+    let mut notes = Vec::new();
+    notes.push(
+        "Change plans operate only on the copy destination; originals stay read-only.".into(),
+    );
+    notes.push(
+        "Uninstalls run before additions. Full DAG conflict solver wiring is incremental in M1.".into(),
+    );
+
+    let weidu_bin =
+        crate::weidu::find_weidu(paths).unwrap_or_else(|_| paths.weidu_dir().join("weidu"));
+    if !weidu_bin.is_file() {
+        notes.push(format!(
+            "WeiDU not yet present at {}; commands are planned for when tools are installed.",
+            weidu_bin.display()
+        ));
+    }
+
+    let mut steps = Vec::new();
+
+    let mut uninstall = selection.uninstall.clone();
+    uninstall.sort_by(|a, b| b.line_index.cmp(&a.line_index));
+    let mut seen = std::collections::HashSet::new();
+    let mut grouped: Vec<(String, Vec<u32>)> = Vec::new();
+    for comp in &uninstall {
+        if seen.insert(comp.mod_id.clone()) {
+            let comps: Vec<u32> = uninstall
+                .iter()
+                .filter(|c| c.mod_id == comp.mod_id)
+                .map(|c| c.component)
+                .collect();
+            grouped.push((comp.mod_id.clone(), comps));
+        }
+    }
+
+    for (mod_id, components) in grouped {
+        let comps = components
+            .iter()
+            .map(|c| c.to_string())
+            .collect::<Vec<_>>()
+            .join(" ");
+        let log_path = paths
+            .logs_dir()
+            .join(format!("weidu_uninstall_{mod_id}.debug"));
+        // Prefer tp2 path from the log when present.
+        let tp2_guess = uninstall
+            .iter()
+            .find(|c| c.mod_id == mod_id)
+            .map(|c| c.tp2_path.clone())
+            .unwrap_or_else(|| format!("{mod_id}/{mod_id}.tp2"));
+        let command = format!(
+            "\"{bin}\" --game \"{game_dir}\" --use-lang \"en_US\" --language 0 --force-uninstall-list {comps} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{game_dir}/{tp2}\"",
+            bin = weidu_bin.display(),
+            game_dir = game_dir.display(),
+            comps = comps,
+            log = log_path.display(),
+            tp2 = tp2_guess,
+        );
+        steps.push(ChangePlanStep {
+            kind: "uninstall".into(),
+            mod_id,
+            components,
+            command,
+            notes: Vec::new(),
+        });
+    }
+
+    for mod_id in &selection.add_mod_ids {
+        CatalogBundle::ensure_reviewed(mod_id)?;
+        let batch = crate::weidu::smoke_batch_for_pub(mod_id);
+        let command =
+            crate::weidu::format_weidu_command(&weidu_bin, game_dir, &batch, paths);
+        steps.push(ChangePlanStep {
+            kind: "install".into(),
+            mod_id: mod_id.clone(),
+            components: batch.components,
+            command,
+            notes: vec![
+                "catalog-reviewed only; archive must be staged into the clone before live run".into(),
+            ],
+        });
+    }
+
+    if steps.is_empty() {
+        notes.push("nothing selected to uninstall or add".into());
+    }
+
+    Ok(ChangePlan {
+        game_dir: game_dir.to_path_buf(),
+        game: game.into(),
+        steps,
+        notes,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::env::temp_dir;
+    use std::fs;
+
+    fn write_min_game(dir: &Path) {
+        fs::create_dir_all(dir.join("lang/en_US")).unwrap();
+        fs::write(dir.join("chitin.key"), b"k").unwrap();
+        fs::write(dir.join("engine.lua"), b"e").unwrap();
+        fs::write(dir.join("lang/en_US/dialog.tlk"), b"t").unwrap();
+    }
+
+    #[test]
+    fn scans_destination_log_and_plans_changes() {
+        let base = temp_dir().join(format!("bgmm-scan-{}", uuid::Uuid::new_v4()));
+        let original = base.join("original");
+        let clone = base.join("copy-bg2");
+        write_min_game(&original);
+        write_min_game(&clone);
+        fs::write(
+            clone.join("weidu.log"),
+            "// Log of WeiDU\n~DLCMERGER/DLCMERGER.TP2~ #0 #0 // DLC Merger\n~EEFIXPACK/EEFIXPACK.TP2~ #0 #0 // EE Fixpack\n",
+        )
+        .unwrap();
+        let sources = SourcePaths {
+            bgee_original: Some(original),
+            bg2ee_original: None,
+            bgee_clone: None,
+            bg2ee_clone: Some(clone.clone()),
+        };
+        let scan = scan_destinations(&sources).unwrap();
+        let bg2 = scan.bg2ee.unwrap();
+        assert_eq!(bg2.weidu_log.components.len(), 2);
+
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let plan = plan_destination_changes(
+            &paths,
+            &sources,
+            &clone,
+            "BG2EE",
+            &ChangeSelection {
+                uninstall: vec![bg2.weidu_log.components[1].clone()],
+                add_mod_ids: vec!["eet".into()],
+            },
+        )
+        .unwrap();
+        assert_eq!(plan.steps.len(), 2);
+        assert_eq!(plan.steps[0].kind, "uninstall");
+        assert!(plan.steps[0].command.contains("--force-uninstall-list"));
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn empty_destination_has_empty_list() {
+        let base = temp_dir().join(format!("bgmm-empty-dest-{}", uuid::Uuid::new_v4()));
+        let original = base.join("original");
+        let dest = base.join("fresh-copy");
+        write_min_game(&original);
+        fs::create_dir_all(&dest).unwrap();
+        let sources = SourcePaths {
+            bgee_original: Some(original),
+            bg2ee_original: None,
+            bgee_clone: Some(dest),
+            bg2ee_clone: None,
+        };
+        let scan = scan_destinations(&sources).unwrap();
+        assert!(scan.bgee.unwrap().weidu_log.components.is_empty());
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn refuses_scanning_original_as_destination() {
+        let base = temp_dir().join(format!("bgmm-scan-orig-{}", uuid::Uuid::new_v4()));
+        let original = base.join("steam-bgee");
+        write_min_game(&original);
+        let sources = SourcePaths {
+            bgee_original: Some(original.clone()),
+            bg2ee_original: None,
+            bgee_clone: Some(original),
+            bg2ee_clone: None,
+        };
+        let err = scan_destinations(&sources).unwrap_err();
+        assert!(matches!(err, BgmmError::WouldMutateOriginal(_)));
+        let _ = fs::remove_dir_all(base);
+    }
+}

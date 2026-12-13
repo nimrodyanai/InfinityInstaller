@@ -1,0 +1,21 @@
+[package]
+name = "bgmm-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Core library for BG Mod Manager: portable paths, clone-first profiles, catalog, WeiDU orchestration"
+
+[[bin]]
+name = "bgmm-cli"
+path = "src/bin/bgmm-cli.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+clap = { version = "4.5", features = ["derive"] }
+regex = "1.11"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+walkdir = "2.5"

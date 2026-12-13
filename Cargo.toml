@@ -1,9 +1,20 @@
 [workspace]
 resolver = "2"
-members = ["crates/catalog-validator"]
+members = [
+  "crates/catalog-validator",
+  "crates/bgmm-core",
+  "apps/bgmm/src-tauri",
+]
 
 [workspace.package]
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/nimrodyanai/InfinityInstaller"
 version = "0.1.0"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
