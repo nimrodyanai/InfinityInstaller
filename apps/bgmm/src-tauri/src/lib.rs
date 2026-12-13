@@ -193,21 +193,24 @@ fn weidu_smoke(
     run_plan(&state.paths, &plan, &state.logger, dry_run).map_err(map_err)
 }
 
+/// Keep catalog-reviewed ids only. Installed WeiDU leftovers (e.g. `cdlore`) may
+/// sit in the selection for keep/uninstall planning; they must not hard-fail
+/// conflict analysis or keep/skip actions.
+fn reviewed_selection(selected_mod_ids: Vec<String>) -> Vec<String> {
+    selected_mod_ids
+        .into_iter()
+        .filter(|id| CatalogBundle::ensure_reviewed(id).is_ok())
+        .collect()
+}
+
 #[tauri::command]
 fn analyze_mod_selection(
     selected_mod_ids: Vec<String>,
     decisions: Vec<ConflictDecision>,
     game: Option<String>,
 ) -> Result<SelectionAnalysis, String> {
-    for id in &selected_mod_ids {
-        CatalogBundle::ensure_reviewed(id).map_err(map_err)?;
-    }
-    analyze_selection(
-        &selected_mod_ids,
-        &decisions,
-        game.as_deref(),
-    )
-    .map_err(map_err)
+    let reviewed = reviewed_selection(selected_mod_ids);
+    analyze_selection(&reviewed, &decisions, game.as_deref()).map_err(map_err)
 }
 
 #[tauri::command]
@@ -218,11 +221,9 @@ fn apply_conflict_skip(
     skip_mod_id: String,
     game: Option<String>,
 ) -> Result<(Vec<ConflictDecision>, SelectionAnalysis), String> {
-    for id in &selected_mod_ids {
-        CatalogBundle::ensure_reviewed(id).map_err(map_err)?;
-    }
+    let reviewed = reviewed_selection(selected_mod_ids);
     resolve_conflict_step(
-        &selected_mod_ids,
+        &reviewed,
         &prior_decisions,
         ConflictDecision {
             rule_id,

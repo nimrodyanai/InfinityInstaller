@@ -338,10 +338,25 @@ button .info-tip-btn {
 
 .mod-row {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.65rem;
+  gap: 0.45rem;
   padding: 0.55rem 0.45rem;
   border-bottom: 1px solid var(--line);
+}
+
+.mod-row-main {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  cursor: pointer;
+}
+
+.inline-conflict {
+  margin-left: 1.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid #d4a0a0;
+  background: #f8ecec;
 }
 
 .mod-title {

@@ -742,6 +742,33 @@ mod tests {
     }
 
     #[test]
+    fn alternatives_vs_transitions_hard_conflict_skip_clears() {
+        let selected = vec!["alternatives".into(), "transitions".into()];
+        let analysis = analyze_selection(&selected, &[], Some("BG2EE")).unwrap();
+        assert!(analysis.hard_blocking);
+        assert!(analysis.hard_conflicts.iter().any(|c| {
+            (c.left_mod == "alternatives" && c.right_mod == "transitions")
+                || (c.left_mod == "transitions" && c.right_mod == "alternatives")
+        }));
+        let (_, next) = resolve_conflict_step(
+            &selected,
+            &[],
+            ConflictDecision {
+                rule_id: Some("conf-alternatives-transitions".into()),
+                skip_mod_id: "alternatives".into(),
+            },
+            Some("BG2EE"),
+        )
+        .unwrap();
+        assert!(!next.selected_mod_ids.contains(&"alternatives".to_string()));
+        assert!(next.selected_mod_ids.contains(&"transitions".to_string()));
+        assert!(!next.hard_conflicts.iter().any(|c| {
+            (c.left_mod == "alternatives" && c.right_mod == "transitions")
+                || (c.left_mod == "transitions" && c.right_mod == "alternatives")
+        }));
+    }
+
+    #[test]
     fn conflict_involving_skipped_mod_clears() {
         let selected = vec![
             "leui".into(),
