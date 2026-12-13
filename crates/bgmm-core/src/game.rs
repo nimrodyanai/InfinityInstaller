@@ -1,0 +1,212 @@
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use serde::{Deserialize, Serialize};
+
+use crate::error::{BgmmError, Result};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "UPPERCASE")]
+pub enum GameId {
+    Bgee,
+    #[serde(rename = "SOD")]
+    Sod,
+    Bg2ee,
+    Eet,
+}
+
+impl GameId {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Bgee => "BGEE",
+            Self::Sod => "SOD",
+            Self::Bg2ee => "BG2EE",
+            Self::Eet => "EET",
+        }
+    }
+}
+
+/// User paths: originals are clone sources only; clone paths are where the app writes.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SourcePaths {
+    /// Original BG:EE install folder (read-only source for cloning).
+    pub bgee_original: Option<PathBuf>,
+    /// Original BG2:EE install folder (read-only source for cloning).
+    pub bg2ee_original: Option<PathBuf>,
+    /// BG:EE copy destination (clone root). Selecting it auto-scans WeiDU.log.
+    pub bgee_clone: Option<PathBuf>,
+    /// BG2:EE copy destination (clone root). Selecting it auto-scans WeiDU.log.
+    pub bg2ee_clone: Option<PathBuf>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GameValidation {
+    pub path: PathBuf,
+    pub game: String,
+    pub ok: bool,
+    pub has_chitin_key: bool,
+    pub has_engine_lua: bool,
+    pub has_dialog_tlk: bool,
+    pub has_sod_dlc: bool,
+    pub looks_modded: bool,
+    pub messages: Vec<String>,
+}
+
+impl GameValidation {
+    pub fn summary(&self) -> String {
+        if self.ok {
+            format!("{} looks valid at {}", self.game, self.path.display())
+        } else {
+            format!(
+                "{} invalid at {}: {}",
+                self.game,
+                self.path.display(),
+                self.messages.join("; ")
+            )
+        }
+    }
+}
+
+/// Validate a user-selected original install folder without writing to it.
+pub fn validate_game_folder(path: &Path, expected: GameId) -> Result<GameValidation> {
+    let mut messages = Vec::new();
+    if !path.is_dir() {
+        return Err(BgmmError::InvalidGame {
+            game: expected.as_str().into(),
+            reason: format!("not a directory: {}", path.display()),
+        });
+    }
+
+    let has_chitin_key = path.join("chitin.key").is_file();
+    let has_engine_lua = path.join("engine.lua").is_file();
+    let has_dialog_tlk = find_dialog_tlk(path);
+    let has_sod_dlc = path.join("sod-dlc.zip").is_file()
+        || path.join("dlc").join("sod-dlc.zip").is_file();
+
+    let looks_modded = path.join("weidu.log").is_file()
+        || has_setup_exe(path)
+        || override_looks_dirty(path);
+
+    if !has_chitin_key {
+        messages.push("missing chitin.key".into());
+    }
+    if !has_engine_lua {
+        messages.push("missing engine.lua".into());
+    }
+    if !has_dialog_tlk {
+        messages.push("missing lang/*/dialog.tlk".into());
+    }
+    if looks_modded {
+        messages.push(
+            "folder looks already modded (weidu.log / setup-*.exe / non-empty override); prefer a clean original"
+                .into(),
+        );
+    }
+
+    if expected == GameId::Bgee && has_sod_dlc {
+        messages.push("Siege of Dragonspear DLC archive detected (sod-dlc.zip)".into());
+    }
+
+    let ok = has_chitin_key && has_engine_lua && has_dialog_tlk;
+    if !ok && messages.is_empty() {
+        messages.push("failed preflight checks".into());
+    }
+
+    Ok(GameValidation {
+        path: path.to_path_buf(),
+        game: expected.as_str().into(),
+        ok,
+        has_chitin_key,
+        has_engine_lua,
+        has_dialog_tlk,
+        has_sod_dlc,
+        looks_modded,
+        messages,
+    })
+}
+
+fn find_dialog_tlk(game_dir: &Path) -> bool {
+    let lang = game_dir.join("lang");
+    if !lang.is_dir() {
+        return false;
+    }
+    let Ok(entries) = fs::read_dir(&lang) else {
+        return false;
+    };
+    for entry in entries.flatten() {
+        if entry.path().join("dialog.tlk").is_file() {
+            return true;
+        }
+    }
+    false
+}
+
+fn has_setup_exe(game_dir: &Path) -> bool {
+    let Ok(entries) = fs::read_dir(game_dir) else {
+        return false;
+    };
+    entries.flatten().any(|e| {
+        let name = e.file_name().to_string_lossy().to_ascii_lowercase();
+        name.starts_with("setup-") && name.ends_with(".exe")
+    })
+}
+
+fn override_looks_dirty(game_dir: &Path) -> bool {
+    let override_dir = game_dir.join("override");
+    if !override_dir.is_dir() {
+        return false;
+    }
+    fs::read_dir(&override_dir)
+        .map(|mut d| d.next().is_some())
+        .unwrap_or(false)
+}
+
+/// Assert `candidate` is not equal to either original folder (clone-first safety).
+pub fn assert_not_original(candidate: &Path, sources: &SourcePaths) -> Result<()> {
+    let canon = |p: &Path| fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf());
+    let target = canon(candidate);
+    for (label, opt) in [
+        ("BGEE original", sources.bgee_original.as_ref()),
+        ("BG2EE original", sources.bg2ee_original.as_ref()),
+    ] {
+        if let Some(orig) = opt {
+            if canon(orig) == target {
+                return Err(BgmmError::WouldMutateOriginal(format!(
+                    "{} ({})",
+                    label,
+                    orig.display()
+                )));
+            }
+        }
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::env::temp_dir;
+
+    #[test]
+    fn rejects_empty_folder() {
+        let dir = temp_dir().join(format!("bgmm-empty-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&dir).unwrap();
+        let v = validate_game_folder(&dir, GameId::Bgee).unwrap();
+        assert!(!v.ok);
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn accepts_minimal_ee_layout() {
+        let dir = temp_dir().join(format!("bgmm-ee-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(dir.join("lang/en_US")).unwrap();
+        fs::write(dir.join("chitin.key"), b"key").unwrap();
+        fs::write(dir.join("engine.lua"), b"-- ee").unwrap();
+        fs::write(dir.join("lang/en_US/dialog.tlk"), b"tlk").unwrap();
+        let v = validate_game_folder(&dir, GameId::Bg2ee).unwrap();
+        assert!(v.ok);
+        assert!(!v.looks_modded);
+        let _ = fs::remove_dir_all(dir);
+    }
+}

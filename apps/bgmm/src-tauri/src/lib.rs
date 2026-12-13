@@ -1,0 +1,270 @@
+use std::path::PathBuf;
+use std::sync::Mutex;
+
+use bgmm_core::catalog::{CatalogBundle, CatalogFilter, ModSummary};
+use bgmm_core::clone::{clone_games, CloneRequest, CloneResult};
+use bgmm_core::config::AppConfig;
+use bgmm_core::detect::{detect_installs, DetectedInstall};
+use bgmm_core::game::{validate_game_folder, GameId, GameValidation, SourcePaths};
+use bgmm_core::logging::Logger;
+use bgmm_core::paths::PortablePaths;
+use bgmm_core::profile::{
+    plan_destination_changes, scan_destinations, ChangePlan, ChangeSelection, DestinationScan,
+};
+use bgmm_core::review::{self, ReviewSubmission};
+use bgmm_core::weidu::{plan_smoke_install, run_plan, WeiduRunResult};
+use bgmm_core::weidulog::InstalledComponent;
+use serde::Serialize;
+use tauri::State;
+
+struct AppState {
+    paths: PortablePaths,
+    logger: Logger,
+    config: Mutex<AppConfig>,
+}
+
+#[derive(Serialize)]
+struct AppInfo {
+    data_dir: String,
+    root: String,
+    catalog_mod_count: usize,
+    catalog_owner: Option<String>,
+    policy: &'static str,
+}
+
+fn map_err(e: bgmm_core::BgmmError) -> String {
+    e.to_string()
+}
+
+#[tauri::command]
+fn get_app_info(state: State<'_, AppState>) -> Result<AppInfo, String> {
+    let bundle = CatalogBundle::load_embedded().map_err(map_err)?;
+    Ok(AppInfo {
+        data_dir: state.paths.data_dir.display().to_string(),
+        root: state.paths.root.display().to_string(),
+        catalog_mod_count: bundle.mods.len(),
+        catalog_owner: bundle.catalog_owner,
+        policy: "clone-first; destinations auto-scan WeiDU.log; originals never written",
+    })
+}
+
+#[tauri::command]
+fn get_config(state: State<'_, AppState>) -> Result<AppConfig, String> {
+    Ok(state.config.lock().map_err(|e| e.to_string())?.clone())
+}
+
+#[tauri::command]
+fn save_config(state: State<'_, AppState>, config: AppConfig) -> Result<DestinationScan, String> {
+    config.save(&state.paths).map_err(map_err)?;
+    let scan = scan_destinations(&config.sources).map_err(map_err)?;
+    let mut guard = state.config.lock().map_err(|e| e.to_string())?;
+    *guard = config;
+    state.logger.info("config saved; destinations re-scanned");
+    Ok(scan)
+}
+
+#[tauri::command]
+fn validate_game(path: String, game: String) -> Result<GameValidation, String> {
+    let id = match game.as_str() {
+        "BGEE" => GameId::Bgee,
+        "BG2EE" => GameId::Bg2ee,
+        other => return Err(format!("unsupported game id for folder validation: {other}")),
+    };
+    validate_game_folder(PathBuf::from(path).as_path(), id).map_err(map_err)
+}
+
+#[tauri::command]
+fn detect_games() -> Result<Vec<DetectedInstall>, String> {
+    Ok(detect_installs())
+}
+
+#[tauri::command]
+fn list_catalog(
+    query: Option<String>,
+    publisher_id: Option<String>,
+    category_id: Option<String>,
+    game: Option<String>,
+) -> Result<Vec<ModSummary>, String> {
+    let bundle = CatalogBundle::load_embedded().map_err(map_err)?;
+    Ok(bundle.summaries(&CatalogFilter {
+        query,
+        publisher_id,
+        category_id,
+        game,
+    }))
+}
+
+#[tauri::command]
+fn catalog_facets() -> Result<serde_json::Value, String> {
+    let bundle = CatalogBundle::load_embedded().map_err(map_err)?;
+    Ok(serde_json::json!({
+        "publishers": bundle.publisher_list(),
+        "categories": bundle.category_list(),
+        "smoke_set": bundle.smoke_set(),
+    }))
+}
+
+#[tauri::command]
+fn scan_clone_destinations(state: State<'_, AppState>) -> Result<DestinationScan, String> {
+    let cfg = state.config.lock().map_err(|e| e.to_string())?;
+    scan_destinations(&cfg.sources).map_err(map_err)
+}
+
+#[tauri::command]
+fn clone_profile(
+    state: State<'_, AppState>,
+    sources: SourcePaths,
+    clone_bgee: bool,
+    clone_bg2ee: bool,
+    dry_run: bool,
+) -> Result<(CloneResult, DestinationScan), String> {
+    {
+        let mut cfg = state.config.lock().map_err(|e| e.to_string())?;
+        cfg.sources = sources.clone();
+        cfg.save(&state.paths).map_err(map_err)?;
+    }
+    let req = CloneRequest {
+        sources: sources.clone(),
+        clone_bgee,
+        clone_bg2ee,
+        dry_run,
+    };
+    let result = clone_games(&req, &state.logger, None).map_err(map_err)?;
+    let scan = scan_destinations(&sources).map_err(map_err)?;
+    state.logger.info(&format!(
+        "clone_profile done dry_run={} files={}",
+        result.dry_run, result.files_copied
+    ));
+    Ok((result, scan))
+}
+
+#[tauri::command]
+fn submit_for_review(
+    state: State<'_, AppState>,
+    official_download_url: String,
+    homepage_url: Option<String>,
+    forum_url: Option<String>,
+    publisher: String,
+    game: String,
+    notes: Option<String>,
+) -> Result<ReviewSubmission, String> {
+    let entry = review::submit(
+        &state.paths,
+        official_download_url,
+        homepage_url,
+        forum_url,
+        publisher,
+        game,
+        notes,
+    )
+    .map_err(map_err)?;
+    state
+        .logger
+        .info(&format!("submit-for-review queued {}", entry.id));
+    Ok(entry)
+}
+
+#[tauri::command]
+fn list_review_queue(state: State<'_, AppState>) -> Result<Vec<ReviewSubmission>, String> {
+    review::load_queue(&state.paths).map_err(map_err)
+}
+
+#[tauri::command]
+fn weidu_smoke(
+    state: State<'_, AppState>,
+    clone_game_dir: String,
+    mod_ids: Vec<String>,
+    dry_run: bool,
+) -> Result<WeiduRunResult, String> {
+    let cfg = state.config.lock().map_err(|e| e.to_string())?.clone();
+    for id in &mod_ids {
+        CatalogBundle::ensure_reviewed(id).map_err(map_err)?;
+    }
+    let plan = plan_smoke_install(
+        &state.paths,
+        &cfg.sources,
+        PathBuf::from(clone_game_dir).as_path(),
+        &mod_ids,
+    )
+    .map_err(map_err)?;
+    run_plan(&state.paths, &plan, &state.logger, dry_run).map_err(map_err)
+}
+
+#[tauri::command]
+fn plan_clone_changes(
+    state: State<'_, AppState>,
+    game: String,
+    uninstall: Vec<InstalledComponent>,
+    add_mod_ids: Vec<String>,
+) -> Result<ChangePlan, String> {
+    let cfg = state.config.lock().map_err(|e| e.to_string())?.clone();
+    for id in &add_mod_ids {
+        CatalogBundle::ensure_reviewed(id).map_err(map_err)?;
+    }
+    let game_dir = match game.as_str() {
+        "BGEE" | "SOD" => cfg
+            .sources
+            .bgee_clone
+            .clone()
+            .ok_or_else(|| "BGEE copy destination not set".to_string())?,
+        _ => cfg
+            .sources
+            .bg2ee_clone
+            .clone()
+            .ok_or_else(|| "BG2EE copy destination not set".to_string())?,
+    };
+    plan_destination_changes(
+        &state.paths,
+        &cfg.sources,
+        game_dir.as_path(),
+        &game,
+        &ChangeSelection {
+            uninstall,
+            add_mod_ids,
+        },
+    )
+    .map_err(map_err)
+}
+
+#[tauri::command]
+fn read_logs(state: State<'_, AppState>, max_lines: Option<usize>) -> Result<String, String> {
+    Logger::tail(&state.paths, max_lines.unwrap_or(120)).map_err(map_err)
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    let paths = PortablePaths::resolve(None).expect("portable paths");
+    paths.ensure_layout().expect("bgmm-data layout");
+    let logger = Logger::open(&paths).expect("logger");
+    logger.info("BG Mod Manager starting (portable clone-first mode)");
+    let config = AppConfig::load(&paths).unwrap_or_default();
+    let _ = config.save(&paths);
+    let _ = CatalogBundle::load_with_cache(&paths);
+
+    tauri::Builder::default()
+        .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
+        .manage(AppState {
+            paths,
+            logger,
+            config: Mutex::new(config),
+        })
+        .invoke_handler(tauri::generate_handler![
+            get_app_info,
+            get_config,
+            save_config,
+            validate_game,
+            detect_games,
+            list_catalog,
+            catalog_facets,
+            scan_clone_destinations,
+            clone_profile,
+            submit_for_review,
+            list_review_queue,
+            weidu_smoke,
+            plan_clone_changes,
+            read_logs,
+        ])
+        .run(tauri::generate_context!())
+        .expect("error while running BG Mod Manager");
+}

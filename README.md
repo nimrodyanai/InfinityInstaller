@@ -2,7 +2,7 @@
 
 A portable, catalog-reviewed mod downloader, compatibility/order resolver, and WeiDU installer for *Baldur's Gate: Enhanced Edition*, *Siege of Dragonspear*, *Baldur's Gate II: Enhanced Edition*, and *Enhanced Edition Trilogy* (EET).
 
-This repository is owned by [`nimrodyanai`](https://github.com/nimrodyanai). Milestone 0 ships the **link-only catalog**, JSON Schema, and a Rust CLI validator. The Tauri GUI is not part of this milestone.
+This repository is owned by [`nimrodyanai`](https://github.com/nimrodyanai).
 
 ## License
 
@@ -14,6 +14,7 @@ Infinity Installer **code and catalog metadata** are [MIT](LICENSE). That does *
 - **Missing mods:** [Submit for review](catalog/review-queue/README.md) — a maintainer queue, not an install path.
 - **Integrity:** SHA-256 only (never SHA-1) for archive pins.
 - **EET:** Version 1 includes EET. The catalog pins the latest **reviewed** EET (`v15.0`) by SHA-256. The app will not auto-pull a newer EET.
+- **Clone-first:** originals (Steam/GOG/custom) are never written; the app copies into a user-chosen destination.
 
 ## Layout
 
@@ -24,11 +25,14 @@ Infinity Installer **code and catalog metadata** are [MIT](LICENSE). That does *
 | `catalog/phases.json` | 12-phase install-order buckets |
 | `catalog/rules/` | Requires / conflicts / order DAG |
 | `catalog/review-queue/` | Submit-for-review submissions (`installable: false`) |
+| `catalog/dist/catalog.v1.json` | Compiled offline catalog bundle (embedded in the app) |
 | `crates/catalog-validator` | Rust CLI: schema + DAG + bundle |
+| `crates/bgmm-core` | Portable paths, clone-first engine, catalog browse, WeiDU helpers, `bgmm-cli` |
+| `apps/bgmm` | Milestone 1 Tauri v2 + React portable GUI |
 | `scripts/generate_seed_catalog.py` | Regenerates seed JSON from official GitHub release pins |
-| `scripts/expand_catalog_batch.py` | Pins SHA-256 and DESIGNATED/LABEL trees for the G3/SHS/PPG/Artisan/Weasel batch |
+| `scripts/expand_catalog_batch.py` | Pins SHA-256 and DESIGNATED/LABEL trees for publisher batches |
 
-## Validate
+## Validate catalog
 
 ```bash
 cargo run -p catalog-validator -- validate \
@@ -43,3 +47,20 @@ Import Big World Setup `Connections` as **unverified** candidates (do not import
 ```bash
 cargo run -p catalog-validator -- import-bws --file /path/to/Game.ini
 ```
+
+## Portable app (Milestone 1)
+
+```bash
+# core tests + headless CLI
+cargo test -p bgmm-core
+cargo run -p bgmm-core --bin bgmm-cli -- --help
+
+# GUI
+cd apps/bgmm
+npm install
+npm run tauri dev
+```
+
+On first run the app creates `bgmm-data/` next to the executable (`config/`, `logs/`, `downloads/`, `staging/`, `tools/`, `review-queue/`, `catalog/`).
+
+See [`apps/bgmm/README.md`](apps/bgmm/README.md) for the local smoke script and real-machine test notes.

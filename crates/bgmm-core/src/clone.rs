@@ -1,0 +1,340 @@
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::time::Instant;
+
+use serde::{Deserialize, Serialize};
+
+use crate::error::{BgmmError, Result};
+use crate::game::{assert_not_original, validate_game_folder, GameId, SourcePaths};
+use crate::logging::Logger;
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CloneRequest {
+    pub sources: SourcePaths,
+    pub clone_bgee: bool,
+    pub clone_bg2ee: bool,
+    pub dry_run: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CloneProgress {
+    pub phase: String,
+    pub current_path: String,
+    pub files_copied: u64,
+    pub bytes_copied: u64,
+    pub message: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CloneResult {
+    pub bgee_clone: Option<PathBuf>,
+    pub bg2ee_clone: Option<PathBuf>,
+    pub files_copied: u64,
+    pub bytes_copied: u64,
+    pub elapsed_ms: u128,
+    pub dry_run: bool,
+    pub notes: Vec<String>,
+}
+
+pub type ProgressFn = Arc<dyn Fn(CloneProgress) + Send + Sync>;
+
+/// Clone originals into the user-chosen BGEE/BG2EE clone destination folders.
+pub fn clone_games(
+    request: &CloneRequest,
+    logger: &Logger,
+    on_progress: Option<ProgressFn>,
+) -> Result<CloneResult> {
+    let mut notes = Vec::new();
+    let mut files_copied = 0u64;
+    let mut bytes_copied = 0u64;
+    let started = Instant::now();
+    let mut bgee_clone = None;
+    let mut bg2ee_clone = None;
+
+    if request.clone_bgee {
+        let src = request
+            .sources
+            .bgee_original
+            .as_ref()
+            .ok_or_else(|| BgmmError::msg("select the original BG:EE install folder"))?;
+        let target = request
+            .sources
+            .bgee_clone
+            .as_ref()
+            .ok_or_else(|| BgmmError::msg("select the BG:EE copy destination folder"))?;
+        let validation = validate_game_folder(src, GameId::Bgee)?;
+        if !validation.ok {
+            return Err(BgmmError::InvalidGame {
+                game: "BGEE".into(),
+                reason: validation.messages.join("; "),
+            });
+        }
+        if validation.has_sod_dlc {
+            notes.push("SoD DLC archive present in BGEE original; will be copied into the clone".into());
+        }
+        if validation.looks_modded {
+            notes.push(
+                "WARNING: BGEE original looks modded; prefer a clean Steam/GOG/custom vanilla folder"
+                    .into(),
+            );
+        }
+        assert_not_original(target, &request.sources)?;
+        if request.dry_run {
+            notes.push(format!(
+                "DRY RUN: would copy {} -> {}",
+                src.display(),
+                target.display()
+            ));
+            logger.info(&format!(
+                "dry-run BGEE clone plan: {} -> {}",
+                src.display(),
+                target.display()
+            ));
+        } else {
+            let (f, b) = copy_tree(src, target, logger, on_progress.as_ref(), "BGEE")?;
+            files_copied += f;
+            bytes_copied += b;
+            write_clone_marker(target, "BGEE")?;
+        }
+        bgee_clone = Some(target.clone());
+    }
+
+    if request.clone_bg2ee {
+        let src = request
+            .sources
+            .bg2ee_original
+            .as_ref()
+            .ok_or_else(|| BgmmError::msg("select the original BG2:EE install folder"))?;
+        let target = request
+            .sources
+            .bg2ee_clone
+            .as_ref()
+            .ok_or_else(|| BgmmError::msg("select the BG2:EE copy destination folder"))?;
+        let validation = validate_game_folder(src, GameId::Bg2ee)?;
+        if !validation.ok {
+            return Err(BgmmError::InvalidGame {
+                game: "BG2EE".into(),
+                reason: validation.messages.join("; "),
+            });
+        }
+        if validation.looks_modded {
+            notes.push(
+                "WARNING: BG2EE original looks modded; prefer a clean Steam/GOG/custom vanilla folder"
+                    .into(),
+            );
+        }
+        assert_not_original(target, &request.sources)?;
+        if request.dry_run {
+            notes.push(format!(
+                "DRY RUN: would copy {} -> {}",
+                src.display(),
+                target.display()
+            ));
+            logger.info(&format!(
+                "dry-run BG2EE clone plan: {} -> {}",
+                src.display(),
+                target.display()
+            ));
+        } else {
+            let (f, b) = copy_tree(src, target, logger, on_progress.as_ref(), "BG2EE")?;
+            files_copied += f;
+            bytes_copied += b;
+            write_clone_marker(target, "BG2EE")?;
+        }
+        bg2ee_clone = Some(target.clone());
+    }
+
+    if bgee_clone.is_none() && bg2ee_clone.is_none() {
+        return Err(BgmmError::msg("nothing to clone: enable BGEE and/or BG2EE"));
+    }
+
+    let elapsed_ms = started.elapsed().as_millis();
+    logger.info(&format!(
+        "clone finished dry_run={} files={} bytes={} elapsed_ms={}",
+        request.dry_run, files_copied, bytes_copied, elapsed_ms
+    ));
+
+    Ok(CloneResult {
+        bgee_clone,
+        bg2ee_clone,
+        files_copied,
+        bytes_copied,
+        elapsed_ms,
+        dry_run: request.dry_run,
+        notes,
+    })
+}
+
+fn write_clone_marker(clone_dir: &Path, game: &str) -> Result<()> {
+    let marker = clone_dir.join("bgmm-clone.json");
+    let body = serde_json::json!({
+        "schema_version": 1,
+        "created_by": "bg-mod-manager",
+        "policy": "clone-first",
+        "never_write_originals": true,
+        "game": game,
+    });
+    fs::write(marker, serde_json::to_string_pretty(&body)?)?;
+    Ok(())
+}
+
+fn copy_tree(
+    src: &Path,
+    dest: &Path,
+    logger: &Logger,
+    on_progress: Option<&ProgressFn>,
+    phase: &str,
+) -> Result<(u64, u64)> {
+    if dest.exists() {
+        // Allow cloning into an empty destination folder the user already browsed to.
+        let is_empty = fs::read_dir(dest)
+            .map(|mut d| d.next().is_none())
+            .unwrap_or(false);
+        if !is_empty {
+            return Err(BgmmError::msg(format!(
+                "clone destination is not empty (refusing overwrite): {}",
+                dest.display()
+            )));
+        }
+    } else {
+        fs::create_dir_all(dest)?;
+    }
+
+    logger.info(&format!("copying {} -> {}", src.display(), dest.display()));
+
+    let mut files = 0u64;
+    let mut bytes = 0u64;
+
+    for entry in walkdir::WalkDir::new(src).follow_links(false) {
+        let entry = entry.map_err(|e| BgmmError::msg(e.to_string()))?;
+        let rel = entry
+            .path()
+            .strip_prefix(src)
+            .map_err(|e| BgmmError::msg(e.to_string()))?;
+        let target = dest.join(rel);
+
+        if entry.file_type().is_dir() {
+            fs::create_dir_all(&target)?;
+            continue;
+        }
+        if !entry.file_type().is_file() {
+            continue;
+        }
+        if let Some(parent) = target.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        fs::copy(entry.path(), &target)?;
+        let len = entry.metadata().map(|m| m.len()).unwrap_or(0);
+        files += 1;
+        bytes += len;
+
+        if files % 250 == 0 {
+            if let Some(cb) = on_progress {
+                cb(CloneProgress {
+                    phase: phase.into(),
+                    current_path: rel.display().to_string(),
+                    files_copied: files,
+                    bytes_copied: bytes,
+                    message: format!("copying {}", rel.display()),
+                });
+            }
+        }
+    }
+
+    if let Some(cb) = on_progress {
+        cb(CloneProgress {
+            phase: phase.into(),
+            current_path: dest.display().to_string(),
+            files_copied: files,
+            bytes_copied: bytes,
+            message: format!("finished {phase}"),
+        });
+    }
+
+    Ok((files, bytes))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::logging::Logger;
+    use crate::paths::PortablePaths;
+    use std::env::temp_dir;
+
+    fn fake_game(root: &Path) {
+        fs::create_dir_all(root.join("lang/en_US")).unwrap();
+        fs::create_dir_all(root.join("data")).unwrap();
+        fs::write(root.join("chitin.key"), b"key").unwrap();
+        fs::write(root.join("engine.lua"), b"-- ee").unwrap();
+        fs::write(root.join("lang/en_US/dialog.tlk"), b"tlk").unwrap();
+        fs::write(root.join("data/foo.bif"), b"bif-bytes").unwrap();
+    }
+
+    #[test]
+    fn clones_without_touching_original() {
+        let base = temp_dir().join(format!("bgmm-clone-{}", uuid::Uuid::new_v4()));
+        let original = base.join("original-bgee");
+        let clone = base.join("copy-bgee");
+        fake_game(&original);
+        let original_mtime = fs::metadata(original.join("chitin.key"))
+            .unwrap()
+            .modified()
+            .unwrap();
+
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = Logger::open(&paths).unwrap();
+
+        let req = CloneRequest {
+            sources: SourcePaths {
+                bgee_original: Some(original.clone()),
+                bg2ee_original: None,
+                bgee_clone: Some(clone.clone()),
+                bg2ee_clone: None,
+            },
+            clone_bgee: true,
+            clone_bg2ee: false,
+            dry_run: false,
+        };
+        let result = clone_games(&req, &logger, None).unwrap();
+        let clone_path = result.bgee_clone.unwrap();
+        assert!(clone_path.join("chitin.key").is_file());
+        assert!(clone_path.join("data/foo.bif").is_file());
+        assert_eq!(
+            fs::metadata(original.join("chitin.key"))
+                .unwrap()
+                .modified()
+                .unwrap(),
+            original_mtime
+        );
+        fs::write(clone_path.join("weidu.log"), b"modded").unwrap();
+        assert!(!original.join("weidu.log").exists());
+
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn refuses_destination_equal_to_original() {
+        let base = temp_dir().join(format!("bgmm-refuse-{}", uuid::Uuid::new_v4()));
+        let original = base.join("game");
+        fake_game(&original);
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = Logger::open(&paths).unwrap();
+        let req = CloneRequest {
+            sources: SourcePaths {
+                bgee_original: Some(original.clone()),
+                bg2ee_original: None,
+                bgee_clone: Some(original.clone()),
+                bg2ee_clone: None,
+            },
+            clone_bgee: true,
+            clone_bg2ee: false,
+            dry_run: true,
+        };
+        let err = clone_games(&req, &logger, None).unwrap_err();
+        assert!(matches!(err, BgmmError::WouldMutateOriginal(_)));
+        let _ = fs::remove_dir_all(base);
+    }
+}
