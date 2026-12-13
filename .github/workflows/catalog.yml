@@ -2,6 +2,8 @@ name: Catalog
 
 on:
   push:
+    branches:
+      - cursor/milestone-0-catalog-bfbc
   pull_request:
 
 jobs:
@@ -9,6 +11,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Never fetch refs/pull/*/merge. GitHub's default PR checkout uses
+          # that merge ref; it is missing here and fails the job. Fetch the
+          # feature-branch name so checkout lands on the branch commit SHA.
+          # Raw SHAs are also rejected as remote refs ("couldn't find remote ref <sha>").
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
       - uses: dtolnay/rust-toolchain@1.83.0
       - name: Validate catalog
         run: cargo run -p catalog-validator -- validate --catalog catalog --schema schema --report catalog/VALIDATION.md --bundle catalog/dist/catalog.v1.json
