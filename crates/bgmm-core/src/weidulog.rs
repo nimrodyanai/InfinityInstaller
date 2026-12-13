@@ -78,12 +78,26 @@ pub fn parse_weidu_log(path: &Path) -> Result<WeiduLogSnapshot> {
     })
 }
 
-fn mod_id_from_tp2(tp2: &str) -> String {
-    let lower = tp2.to_ascii_lowercase();
+/// Derive a WeiDU mod id from a tp2 path (`FOLDER/setup-foo.tp2` → `foo`).
+pub fn mod_id_from_tp2(tp2: &str) -> String {
+    let lower = tp2.replace('\\', "/").to_ascii_lowercase();
     let file = lower.rsplit('/').next().unwrap_or(&lower);
     let stem = file.trim_end_matches(".tp2");
     let stem = stem.strip_prefix("setup-").unwrap_or(stem);
     stem.to_string()
+}
+
+/// First path segment of a tp2 path (`CDLORE/CDLORE.TP2` → `cdlore`).
+pub fn tp2_folder(tp2: &str) -> Option<String> {
+    let lower = tp2.replace('\\', "/").to_ascii_lowercase();
+    let mut parts = lower.split('/').filter(|p| !p.is_empty());
+    let first = parts.next()?;
+    // Only treat as a folder when there is a file segment after it.
+    if parts.next().is_some() && !first.ends_with(".tp2") {
+        Some(first.to_string())
+    } else {
+        None
+    }
 }
 
 #[cfg(test)]
@@ -106,6 +120,8 @@ mod tests {
         assert_eq!(snap.components[0].mod_id, "dlcmerger");
         assert_eq!(snap.components[1].mod_id, "cdtweaks");
         assert_eq!(snap.components[1].component, 1010);
+        assert_eq!(tp2_folder(r"CDLORE\CDLORE.TP2").as_deref(), Some("cdlore"));
+        assert_eq!(mod_id_from_tp2(r"CD_APPRAISER\CD_APPRAISER.TP2"), "cd_appraiser");
         let _ = fs::remove_dir_all(dir);
     }
 }

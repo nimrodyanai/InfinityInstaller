@@ -20,6 +20,15 @@ pub struct CloneScan {
     pub exists: bool,
     pub is_empty_or_missing: bool,
     pub weidu_log: WeiduLogSnapshot,
+    /// Catalog-reviewed mod ids matched from this copy's WeiDU.log.
+    #[serde(default)]
+    pub catalog_installed_ids: Vec<String>,
+    /// Installed WeiDU mods that are not (yet) in the catalog.
+    #[serde(default)]
+    pub orphan_installed: Vec<crate::catalog::OrphanInstalledMod>,
+    /// WeiDU.log mod_id → catalog id for matched installs.
+    #[serde(default)]
+    pub weidu_to_catalog: std::collections::BTreeMap<String, String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -81,6 +90,9 @@ fn scan_one(path: &Path, game: &str, sources: &SourcePaths) -> Result<CloneScan>
             exists: false,
             is_empty_or_missing: true,
             weidu_log: empty_log(path, "destination does not exist yet — fresh copy target"),
+            catalog_installed_ids: Vec::new(),
+            orphan_installed: Vec::new(),
+            weidu_to_catalog: Default::default(),
         });
     }
     if !path.is_dir() {
@@ -107,12 +119,19 @@ fn scan_one(path: &Path, game: &str, sources: &SourcePaths) -> Result<CloneScan>
         )
     };
 
+    let classification = CatalogBundle::load_embedded()
+        .map(|bundle| bundle.classify_installed(&weidu_log.components))
+        .unwrap_or_default();
+
     Ok(CloneScan {
         path: path.to_path_buf(),
         game: game.into(),
         exists: true,
         is_empty_or_missing: is_empty && weidu_log.components.is_empty(),
         weidu_log,
+        catalog_installed_ids: classification.catalog_mod_ids,
+        orphan_installed: classification.orphans,
+        weidu_to_catalog: classification.weidu_to_catalog,
     })
 }
 
@@ -324,6 +343,45 @@ mod tests {
         assert!(plan.steps[1].command.contains("--language "));
         assert!(!plan.blocked);
         assert!(plan.analysis.is_some());
+        assert!(bg2.catalog_installed_ids.contains(&"dlcmerger".to_string()));
+        assert!(bg2.catalog_installed_ids.contains(&"eefixpack".to_string()));
+        assert!(bg2.orphan_installed.is_empty());
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn maps_aliased_weidu_stems_and_keeps_true_orphans() {
+        let base = temp_dir().join(format!("bgmm-orphan-{}", uuid::Uuid::new_v4()));
+        let original = base.join("original");
+        let clone = base.join("copy-bg2");
+        write_min_game(&original);
+        write_min_game(&clone);
+        fs::write(
+            clone.join("weidu.log"),
+            "// Log\n~CDLORE\\CDLORE.TP2~ #0 #10 // Books\n~CD_APPRAISER\\CD_APPRAISER.TP2~ #0 #0 // Appraiser\n~SMOKE_ONLY\\SMOKE_ONLY.TP2~ #0 #0 // Smoke\n",
+        )
+        .unwrap();
+        let sources = SourcePaths {
+            bgee_original: Some(original),
+            bg2ee_original: None,
+            bgee_clone: None,
+            bg2ee_clone: Some(clone),
+        };
+        let scan = scan_destinations(&sources).unwrap();
+        let bg2 = scan.bg2ee.unwrap();
+        assert_eq!(bg2.weidu_log.components.len(), 3);
+        assert!(bg2
+            .catalog_installed_ids
+            .contains(&"lore_from_learning".to_string()));
+        assert!(bg2
+            .catalog_installed_ids
+            .contains(&"bardic_appraisal".to_string()));
+        assert_eq!(
+            bg2.weidu_to_catalog.get("cdlore").map(String::as_str),
+            Some("lore_from_learning")
+        );
+        assert_eq!(bg2.orphan_installed.len(), 1);
+        assert_eq!(bg2.orphan_installed[0].weidu_mod_id, "smoke_only");
         let _ = fs::remove_dir_all(base);
     }
 

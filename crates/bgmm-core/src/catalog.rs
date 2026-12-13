@@ -210,6 +210,25 @@ impl CatalogBundle {
             .unwrap_or_default()
     }
 
+    /// Build a lookup from WeiDU stems / folders / `tp2_aliases` → catalog id.
+    pub fn weidu_id_index(&self) -> WeiduIdIndex {
+        WeiduIdIndex::from_bundle(self)
+    }
+
+    /// Map one installed WeiDU mod id / tp2 path onto a catalog id when possible.
+    pub fn resolve_installed_mod(&self, weidu_mod_id: &str, tp2_path: &str) -> Option<String> {
+        self.weidu_id_index()
+            .resolve(weidu_mod_id, tp2_path)
+    }
+
+    /// Classify installed WeiDU components into catalog matches vs orphans.
+    pub fn classify_installed(
+        &self,
+        components: &[crate::weidulog::InstalledComponent],
+    ) -> InstalledClassification {
+        self.weidu_id_index().classify(components)
+    }
+
     /// Union of catalog language codes plus common Infinity Engine locales for the UI.
     pub fn language_options(&self) -> Vec<ModLanguage> {
         let mut by_code: std::collections::BTreeMap<String, ModLanguage> = std::collections::BTreeMap::new();
@@ -253,6 +272,139 @@ const BUILTIN_LANGUAGE_OPTIONS: &[(&str, &str)] = &[
     ("ko", "Korean"),
     ("zh", "Chinese"),
 ];
+
+/// Lookup table from WeiDU labels onto catalog-reviewed mod ids.
+#[derive(Debug, Clone, Default)]
+pub struct WeiduIdIndex {
+    /// Exact lowercase keys (catalog id, aliases, folder stems).
+    exact: std::collections::HashMap<String, String>,
+    /// Alphanumeric-only keys for hyphen/underscore drift (`cd_lore` ↔ `cdlore`).
+    normalized: std::collections::HashMap<String, String>,
+}
+
+impl WeiduIdIndex {
+    pub fn from_bundle(bundle: &CatalogBundle) -> Self {
+        let mut exact = std::collections::HashMap::new();
+        let mut normalized = std::collections::HashMap::new();
+        for m in &bundle.mods {
+            let Some(id) = m.get("id").and_then(|v| v.as_str()) else {
+                continue;
+            };
+            let id = id.to_string();
+            insert_weidu_key(&mut exact, &mut normalized, &id, &id);
+            if let Some(aliases) = m.get("tp2_aliases").and_then(|v| v.as_array()) {
+                for alias in aliases {
+                    if let Some(a) = alias.as_str() {
+                        insert_weidu_key(&mut exact, &mut normalized, a, &id);
+                    }
+                }
+            }
+        }
+        Self { exact, normalized }
+    }
+
+    pub fn resolve(&self, weidu_mod_id: &str, tp2_path: &str) -> Option<String> {
+        let candidates = [
+            Some(weidu_mod_id.to_string()),
+            crate::weidulog::tp2_folder(tp2_path),
+            Some(crate::weidulog::mod_id_from_tp2(tp2_path)),
+        ];
+        for raw in candidates.into_iter().flatten() {
+            let key = raw.to_ascii_lowercase();
+            if let Some(id) = self.exact.get(&key) {
+                return Some(id.clone());
+            }
+            let norm = normalize_weidu_key(&key);
+            if let Some(id) = self.normalized.get(&norm) {
+                return Some(id.clone());
+            }
+        }
+        None
+    }
+
+    pub fn classify(
+        &self,
+        components: &[crate::weidulog::InstalledComponent],
+    ) -> InstalledClassification {
+        let mut catalog_ids = Vec::new();
+        let mut seen_catalog = std::collections::HashSet::new();
+        let mut orphans = Vec::new();
+        let mut seen_orphan = std::collections::HashSet::new();
+        let mut weidu_to_catalog = std::collections::BTreeMap::new();
+
+        for comp in components {
+            match self.resolve(&comp.mod_id, &comp.tp2_path) {
+                Some(catalog_id) => {
+                    weidu_to_catalog.insert(comp.mod_id.clone(), catalog_id.clone());
+                    if seen_catalog.insert(catalog_id.clone()) {
+                        catalog_ids.push(catalog_id);
+                    }
+                }
+                None => {
+                    if seen_orphan.insert(comp.mod_id.clone()) {
+                        orphans.push(OrphanInstalledMod {
+                            weidu_mod_id: comp.mod_id.clone(),
+                            tp2_path: comp.tp2_path.clone(),
+                            title: comp.title.clone(),
+                        });
+                    }
+                }
+            }
+        }
+
+        catalog_ids.sort();
+        orphans.sort_by(|a, b| a.weidu_mod_id.cmp(&b.weidu_mod_id));
+        InstalledClassification {
+            catalog_mod_ids: catalog_ids,
+            orphans,
+            weidu_to_catalog,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct OrphanInstalledMod {
+    pub weidu_mod_id: String,
+    pub tp2_path: String,
+    pub title: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Default)]
+pub struct InstalledClassification {
+    /// Catalog-reviewed ids matched from WeiDU.log (for Catalog “Already installed”).
+    pub catalog_mod_ids: Vec<String>,
+    /// Installed WeiDU mods with no catalog entry yet.
+    pub orphans: Vec<OrphanInstalledMod>,
+    /// WeiDU.log mod_id → catalog id when a match exists.
+    #[serde(default)]
+    pub weidu_to_catalog: std::collections::BTreeMap<String, String>,
+}
+
+fn insert_weidu_key(
+    exact: &mut std::collections::HashMap<String, String>,
+    normalized: &mut std::collections::HashMap<String, String>,
+    key: &str,
+    catalog_id: &str,
+) {
+    let exact_key = key.trim().to_ascii_lowercase();
+    if exact_key.is_empty() {
+        return;
+    }
+    exact.entry(exact_key.clone()).or_insert_with(|| catalog_id.to_string());
+    let norm = normalize_weidu_key(&exact_key);
+    if !norm.is_empty() {
+        normalized
+            .entry(norm)
+            .or_insert_with(|| catalog_id.to_string());
+    }
+}
+
+fn normalize_weidu_key(key: &str) -> String {
+    key.chars()
+        .filter(|c| c.is_ascii_alphanumeric())
+        .collect::<String>()
+        .to_ascii_lowercase()
+}
 
 fn parse_mod_languages(m: &Value) -> Vec<ModLanguage> {
     m.get("languages")
@@ -339,5 +491,84 @@ mod tests {
             pubs.iter().any(|(id, name)| id == "g3" && name.contains("Gibberlings")),
             "expected g3 with display name, got {pubs:?}"
         );
+    }
+
+    #[test]
+    fn weidu_index_maps_stem_alias_and_normalized() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let index = bundle.weidu_id_index();
+        assert_eq!(
+            index.resolve("dlcmerger", "dlcmerger/dlcmerger.tp2").as_deref(),
+            Some("dlcmerger")
+        );
+        // Underscore / hyphen drift against the canonical id.
+        assert_eq!(
+            index.resolve("dlc_merger", "DLC_MERGER/setup-dlc_merger.tp2").as_deref(),
+            Some("dlcmerger")
+        );
+        // Catalog id differs from WeiDU stem — matched via tp2_aliases.
+        assert_eq!(
+            index.resolve("cdlore", r"CDLORE\CDLORE.TP2").as_deref(),
+            Some("lore_from_learning")
+        );
+        assert_eq!(
+            index
+                .resolve("cd_appraiser", r"CD_APPRAISER\CD_APPRAISER.TP2")
+                .as_deref(),
+            Some("bardic_appraisal")
+        );
+        assert!(index
+            .resolve("totally_unknown_smoke_mod", "unknown/unknown.tp2")
+            .is_none());
+    }
+
+    #[test]
+    fn classify_installed_separates_catalog_and_orphans() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let components = vec![
+            crate::weidulog::InstalledComponent {
+                mod_id: "dlcmerger".into(),
+                tp2_path: "dlcmerger/dlcmerger.tp2".into(),
+                language_index: 0,
+                component: 0,
+                title: "DLC Merger".into(),
+                line_index: 0,
+            },
+            crate::weidulog::InstalledComponent {
+                mod_id: "cdlore".into(),
+                tp2_path: r"CDLORE\CDLORE.TP2".into(),
+                language_index: 0,
+                component: 10,
+                title: "Books Provide Lore Bonuses".into(),
+                line_index: 1,
+            },
+            crate::weidulog::InstalledComponent {
+                mod_id: "cdlore".into(),
+                tp2_path: r"CDLORE\CDLORE.TP2".into(),
+                language_index: 0,
+                component: 20,
+                title: "Weapon Knowledge".into(),
+                line_index: 2,
+            },
+            crate::weidulog::InstalledComponent {
+                mod_id: "smoke_only".into(),
+                tp2_path: "smoke_only/smoke_only.tp2".into(),
+                language_index: 0,
+                component: 0,
+                title: "Smoke".into(),
+                line_index: 3,
+            },
+        ];
+        let class = bundle.classify_installed(&components);
+        assert_eq!(
+            class.catalog_mod_ids,
+            vec![
+                "dlcmerger".to_string(),
+                "lore_from_learning".to_string()
+            ]
+        );
+        assert_eq!(class.weidu_to_catalog.get("cdlore").map(String::as_str), Some("lore_from_learning"));
+        assert_eq!(class.orphans.len(), 1);
+        assert_eq!(class.orphans[0].weidu_mod_id, "smoke_only");
     }
 }
