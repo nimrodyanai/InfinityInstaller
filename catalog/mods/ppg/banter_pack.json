@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "banter_pack",
+  "name": "Banter Pack",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "Adds Banters to the BioWare NPCs of Baldur's Gate II!",
+  "version": "v18",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/Banter_Pack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/Banter_Pack/releases/download/v18/banter-packs-v18.iemod",
+      "github_repo": "Pocket-Plane-Group/Banter_Pack",
+      "release_tag": "v18",
+      "asset_glob": "banter-packs-v18.iemod",
+      "archive_type": "iemod",
+      "sha256": "9639100be0e1a469896ed91cc62805d59755c1eca506835003cc70a59989c685",
+      "size_bytes": 2764335
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Dodatkowe Interakcje dla BG2: Cienie Amn"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Zainstalowac skrypt przyspieszajacy bantery w SOA? (zwieksza czestosc interakcji miedzy postaciami)"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Dodatkowe Interakcje dla BG2: Tron Bhaala"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Zainstalowac skrypt przyspieszajacy bantery w TOB? (zwieksza czestosc interakcji miedzy postaciami)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "banterpack"
+  ]
+}

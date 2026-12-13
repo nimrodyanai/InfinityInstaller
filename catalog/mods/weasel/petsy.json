@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "petsy",
+  "name": "Petsy",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "PETSY CHATTERTONE INTRODUCTION: &#8220;When asked about her past, PETSY CHATTERTONE is more than willing to talk. Usually, it\u2019s not even about herself: the weather, food, how her hair frizzes in humidity&#8230; She talks so much that it&#8217;s difficult to know what she\u2019s actually talking about. St",
+  "version": "4.4.3",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/petsy/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/petsy/?wpdmdl=113",
+      "archive_type": "zip",
+      "sha256": "06286ea0056442ab603071866380d5006c708d4904bc3a84d436665a483c00e4",
+      "size_bytes": 6379692
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 0"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Component 76"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

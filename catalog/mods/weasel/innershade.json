@@ -8,12 +8,14 @@
   ],
   "primary_category": "quest_expansion",
   "tags": [
-    "athkatla",
+    "banter",
     "weasel"
   ],
-  "summary": "Athkatlan Grounds village. Official Weasel Mods page; SHA-256 pending guided download.",
-  "version": "unknown",
+  "summary": "Follow a path between the trees to find a very new village to visit: the village of Innershade. This BG2(EE) mod provides new quests and encoutners.",
+  "version": "11.16",
   "supported_games": [
+    "BGEE",
+    "SOD",
     "BG2EE",
     "EET"
   ],
@@ -30,20 +32,45 @@
     }
   ],
   "links": {
-    "homepage": "https://weaselmods.net/innershade/"
+    "homepage": "https://downloads.weaselmods.net/download/innershade/"
   },
   "sources": [
     {
-      "kind": "manual_browser",
-      "url": "https://weaselmods.net/innershade/",
-      "archive_type": "zip"
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/innershade/?wpdmdl=73",
+      "archive_type": "zip",
+      "sha256": "ee1ce60e6167387230a685149dec9094084bcdb1cb807e3b3dcb30e90be4973f",
+      "size_bytes": 43789721
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "04_big_quests",
-  "default_order_weight": 36,
-  "components": [],
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Tak, ale nie aktualizuj zapisanych stan\ufffdw gry"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Colours of Infinity: Innershade"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Tak i zaktualizuj zaktualizuj zapisane stany gry"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Colours of Infinity: Innershade"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

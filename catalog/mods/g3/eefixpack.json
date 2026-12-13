@@ -48,11 +48,42 @@
       "sha256": "7a57e43bd6c30c7e36b7c2b7c5531c7a0834de164da186808da03d24474592bf"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "02_core_fixes",
   "default_order_weight": 20,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "\u6838\u5fc3\u4fee\u590d"
+      },
+      "label": "cd_eefp_core_fixes",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "\u6d4b\u8bd5\u6838\u5fc3\u4fee\u590d"
+      },
+      "label": "cd_eefp_beta_core_fixes",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "\u6e38\u620f\u6587\u672c\u66f4\u65b0"
+      },
+      "label": "cd_eefp_game_text_update",
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

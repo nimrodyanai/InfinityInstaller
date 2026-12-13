@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "improved_asylum",
+  "name": "Improved Asylum",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest"
+  ],
+  "summary": "This mod changes the Spellhold Dungeon to make it more fun and challenging for veteran BG2 players.",
+  "version": "v1.0.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Improved-Asylum"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Improved-Asylum/releases/download/v1.0.1/ImpAsylumV101.exe",
+      "github_repo": "Spellhold-Studios/Improved-Asylum",
+      "release_tag": "v1.0.1",
+      "asset_glob": "ImpAsylumV101.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "646aa46c6c040c2a5bf8cf46d4ce31acbe247d0375b6f1545db9e1415a18f1f3",
+      "size_bytes": 5388373
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Detectable Spells (Required for the Other Components)"
+      },
+      "group": "Mod Requirements"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Improved Asylum Mod for BG2:ToB"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Spellhold Lich"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Improved Player Scripts"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

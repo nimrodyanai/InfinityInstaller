@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "minotaur_and_lilacor",
+  "name": "Minotaur and Lilacor",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This mod adds a small backstory to the minotaur who reveals just what he and the three dead bodies are doing in Athkatla's sewers.",
+  "version": "v2.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Minotaur-and-Lilacor"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Minotaur-and-Lilacor/releases/download/v2.1/the-minotaur-and-lilacor-2.1.iemod",
+      "github_repo": "Spellhold-Studios/Minotaur-and-Lilacor",
+      "release_tag": "v2.1",
+      "asset_glob": "the-minotaur-and-lilacor-2.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "ae86f004b7eeb4dd70d130b5e463309b78d1b48eac24ff3742b68517369a7e9e",
+      "size_bytes": 2282050
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Minotaur and Lilacor"
+      },
+      "label": "the_minautor_and_lilacor",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "slandor"
+  ]
+}

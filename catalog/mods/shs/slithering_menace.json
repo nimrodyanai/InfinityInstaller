@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "slithering_menace",
+  "name": "Slithering Menace",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items"
+  ],
+  "summary": "This mod adds a small \"quest\" containing \"an encounter of serpentine nature\" on the pocket plane dimension, as well as a brand new (and stylish!) item.",
+  "version": "v4.0.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Slithering-Menace"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Slithering-Menace/releases/download/v4.0.0/the-slithering-menace-v4.0.0.iemod",
+      "github_repo": "Spellhold-Studios/Slithering-Menace",
+      "release_tag": "v4.0.0",
+      "asset_glob": "the-slithering-menace-v4.0.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "a5ad8f65fd21c90cfb877fc84890ce4f22c2b5560b08f255878cf67fedce34b9",
+      "size_bytes": 2333433
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Slithering Menace (for BGII:ToB only)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "snakes"
+  ]
+}

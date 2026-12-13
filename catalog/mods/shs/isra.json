@@ -45,11 +45,37 @@
       "sha256": "1e66f25204e4fd2eda29f234a3ff1353821538babc4b42c603ec9cfaae42e5f9"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "06_joinable_npcs",
   "default_order_weight": 50,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Isra NPC Mod for BG:EE, EET, BGT and TuTu"
+      },
+      "label": "isra_npc_for_bg",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Valerie/Isra crossmod content"
+      },
+      "label": "isra_valerie_crossmod_content"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Gavin/Isra crossmod content"
+      },
+      "label": "isra_gavin_crossmod_content"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

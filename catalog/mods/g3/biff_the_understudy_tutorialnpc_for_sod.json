@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "biff_the_understudy_tutorialnpc_for_sod",
+  "name": "Biff the Understudy TutorialNPC for SoD",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "Biff the Understudy Tutorial NPC Mod for SoD",
+  "version": "v8",
+  "supported_games": [
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gitjas/Biff_the_Understudy_TutorialNPC_for_SoD"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gitjas/Biff_the_Understudy_TutorialNPC_for_SoD/releases/download/v8/biff-the-understudy-tutorial-npc-for-sod-8.iemod",
+      "github_repo": "Gitjas/Biff_the_Understudy_TutorialNPC_for_SoD",
+      "release_tag": "v8",
+      "asset_glob": "biff-the-understudy-tutorial-npc-for-sod-8.iemod",
+      "archive_type": "iemod",
+      "sha256": "19b388475dfc65edbba11b50b5313d2275d34744c24c41c31e37ca1a16220a72",
+      "size_bytes": 833937
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Biff the Understudy: joinable \"tutorial\" NPC for SoD"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Biff the Tutorial SoD NPC: Crossmod Content"
+      }
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Use Dialogue Style for SoD Banters for Biff"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "biffsodtutorial"
+  ]
+}

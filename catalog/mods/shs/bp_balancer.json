@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "id": "bp_balancer",
+  "name": "BP Balancer",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "BP-Balancer",
+  "version": "v0.35",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/BP-Balancer"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/BP-Balancer/releases/download/v0.35/BP_Balancer_v0.35_beta.7z",
+      "github_repo": "Spellhold-Studios/BP-Balancer",
+      "release_tag": "v0.35",
+      "asset_glob": "BP_Balancer_v0.35_beta.7z",
+      "archive_type": "7z",
+      "sha256": "41d8135fa180a8b6f7161ca3133b451df436715db887e5da866421ea0167cc64",
+      "size_bytes": 1276849
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Reading your current game configuration"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "At 50% from your current configuration"
+      },
+      "group": "Balancing game engine XP",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "At 10% from your current configuration"
+      },
+      "group": "Balancing game engine XP",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "At 4% from your current configuration"
+      },
+      "group": "Balancing game engine XP",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "None (Original BG1, recommended... hehehe...)"
+      },
+      "group": "Balancing game engine XP",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Original BG2"
+      },
+      "group": "Balancing game engine XP",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "At 50% from your current configuration"
+      },
+      "group": "Balancing game engine XP",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "At 10% from your current configuration"
+      },
+      "group": "Balancing game engine XP",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "At 4% from your current configuration"
+      },
+      "group": "Balancing game engine XP",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "None (Original BG1, recommended... hehehe...)"
+      },
+      "group": "Balancing game engine XP",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Original BG2"
+      },
+      "group": "Balancing game engine XP",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "At 50% from your current configuration"
+      },
+      "group": "Balancing game engine XP",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "At 10% from your current configuration"
+      },
+      "group": "Balancing game engine XP",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "At 4% from your current configuration"
+      },
+      "group": "Balancing game engine XP",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "None (Original BG1, recommended... hehehe...)"
+      },
+      "group": "Balancing game engine XP",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Original BG2"
+      },
+      "group": "Balancing game engine XP",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Installing files needed for the components of the group \"Balancing XP and items of several mods"
+      }
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Keep custom items from other Mods"
+      },
+      "group": "Balancing XP and items of several mods",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Also remove SOME (partly random) overpowered custom items from other Mods"
+      },
+      "group": "Balancing XP and items of several mods",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Also remove ALL custom items from other Mods (will not affect quest relevanted items)"
+      },
+      "group": "Balancing XP and items of several mods",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Keep custom items"
+      },
+      "group": "Balancing XP and items of several mods",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Also randomly remove SOME overpowered custom items (will not affect quest relevanted items)"
+      },
+      "group": "Balancing XP and items of several mods",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Also remove ALL overpowered custom items (will not affect quest relevanted items)"
+      },
+      "group": "Balancing XP and items of several mods",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Keep custom items"
+      },
+      "group": "Balancing XP and items of several mods",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Also randomly remove SOME overpowered custom items (will not affect quest relevanted items)"
+      },
+      "group": "Balancing XP and items of several mods",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Also remove ALL overpowered custom items (will not affect quest relevanted items)"
+      },
+      "group": "Balancing XP and items of several mods",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Keep custom items"
+      },
+      "group": "Balancing XP and items of several mods",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Also randomly remove SOME overpowered custom items (will not affect quest relevanted items)"
+      },
+      "group": "Balancing XP and items of several mods",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "Also remove ALL overpowered custom items (will not affect quest relevanted items)"
+      },
+      "group": "Balancing XP and items of several mods",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Keep custom items"
+      },
+      "group": "Balancing XP and items of several mods",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Also randomly remove SOME overpowered custom items (will not affect quest relevanted items)"
+      },
+      "group": "Balancing XP and items of several mods",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Also remove ALL overpowered custom items (will not affect quest relevanted items)"
+      },
+      "group": "Balancing XP and items of several mods",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "bp-balancer"
+  ]
+}

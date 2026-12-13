@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "id": "d0xpmod",
+  "name": "D0XPmod",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "SimDing0's experience fixer",
+  "version": "v7",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/D0XPmod"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/D0XPmod/releases/download/v7/DEFJAM_v7.zip",
+      "github_repo": "Pocket-Plane-Group/D0XPmod",
+      "release_tag": "v7",
+      "asset_glob": "DEFJAM_v7.zip",
+      "archive_type": "zip",
+      "sha256": "e13065b0399c77a060071daebb8180675fc93eced537edbc3e87bf16cbbcb20b",
+      "size_bytes": 902291
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Reducir al 75%"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de la experiencia de las criaturas"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Reducir al 50%"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de la experiencia de las criaturas"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Reducir al 25%"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de la experiencia de las criaturas"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Reducir a 1/6 para jugar solo"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de la experiencia de las criaturas"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Reducir al 10%"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de la experiencia de las criaturas"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Aumentar a 150%"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de la experiencia de las criaturas"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Aumentar a 200%"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de la experiencia de las criaturas"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Reducir al 75%"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia de cerraduras, trampas y hechizos"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Reducir al 50%"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia de cerraduras, trampas y hechizos"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Reducir al 25%"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia de cerraduras, trampas y hechizos"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Reducir a 1/6 para jugar solo"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia de cerraduras, trampas y hechizos"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Reducir al 10%"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia de cerraduras, trampas y hechizos"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Aumentar a 150%"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia de cerraduras, trampas y hechizos"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Aumentar a 200%"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia de cerraduras, trampas y hechizos"
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "No otorgar puntos de puntos de experiencia por aprender hechizos"
+      }
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Reducir al 75%"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia en las b\ufffdsquedas"
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Reducir al 50%"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia en las b\ufffdsquedas"
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Reducir al 25%"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia en las b\ufffdsquedas"
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Reducir a 1/6 para jugar solo"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia en las b\ufffdsquedas"
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Reducir al 10%"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia en las b\ufffdsquedas"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Aumentar a 150%"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia en las b\ufffdsquedas"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Aumentar a 200%"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia en las b\ufffdsquedas"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Reducir a 66750 puntos de experiencia (75%)"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de los puntos de experiencia al comenzar SoA"
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Reducir a 44500 puntos de experiencia (50%)"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de los puntos de experiencia al comenzar SoA"
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Reducir a 22250 puntos de experiencia (25%)"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de los puntos de experiencia al comenzar SoA"
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Reducir a 8900 puntos de experiencia (10%)"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de los puntos de experiencia al comenzar SoA"
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Reducir a 1875000 puntos de experiencia (75%)"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia al comenzar ToB"
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Reducir a 1250000 puntos de experiencia (50%)"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia al comenzar ToB"
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "Reducir a 625000 puntos de experiencia (25%)"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia al comenzar ToB"
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Reducir a 250000 puntos de experiencia (10%)"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Reducci\ufffdn de puntos de experiencia al comenzar ToB"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "xpmod"
+  ]
+}

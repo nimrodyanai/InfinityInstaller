@@ -48,8 +48,155 @@
   "label_type": "designated_only",
   "default_phase": "05_quests_encounters",
   "default_order_weight": 30,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "COPY_EXISTING \"%area%.are\" override"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "BGEEFAKE"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Bebek Bak\u0131c\u0131l\u0131\u011f\u0131 G\u00f6revi, Karnaval Kar\u015f\u0131la\u015fmalar\u0131 dahil..."
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Nashkel Canavar\u0131 G\u00f6revi"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "D\u00fc\u015fm\u00fc\u015f Paladin G\u00f6revi"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "\u00d6l\u00fcms\u00fcz A\u015fk G\u00f6revi"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Kara Sevdal\u0131 Yar\u0131-Ork"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Beklenmedik Yard\u0131m G\u00f6revi"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Beregost Tap\u0131na\u011f\u0131 Yak\u0131nlar\u0131ndaki Sarho\u015f"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Noober \u0130\u00e7in S\u0131cak Bir Yer"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Brage'in K\u0131l\u0131c\u0131"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Yasal Deniz Haritalar\u0131 Kaynaklar\u0131"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Han\u0131m\u0131n Salonu ve Fahi\u015fe Krali\u00e7enin Tap\u0131na\u011f\u0131na \u0130laveler"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Endi\u015feli Bir \u00c7ift\u00e7i"
+      }
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "\u0130yi Bir Ama\u00e7 \u0130\u00e7in Cesetler"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Cordyr'in G\u00f6revini Sil'i \u00f6ld\u00fcrmeden tamamla."
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Improved Borda"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

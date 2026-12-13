@@ -49,8 +49,79 @@
   "label_type": "designated_only",
   "default_phase": "12_tactical_ai_finalizers",
   "default_order_weight": 80,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 1000"
+      },
+      "label": "worldmap-main"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 4001"
+      },
+      "label": "worldmap-replace-tob-map",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 4000",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Component 4002"
+      },
+      "label": "worldmap-original-tob-map",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 4000",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Component 5000"
+      },
+      "label": "worldmap-update-savegame"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "BG2 style"
+      },
+      "label": "worldmap-fullscreen-bg2ee",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Larger worldmap screen window for the worldmap menu.ui"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Dragonspear style"
+      },
+      "label": "worldmap-fullscreen-dragonspear-ui",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Larger worldmap screen window for the worldmap menu.ui"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

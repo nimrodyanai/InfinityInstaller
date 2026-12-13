@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "bridgesblock",
+  "name": "Bridge&#039;s Block",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "ATHKATLAN GROUNDS: BRIDGE&#8217;S BLOCK INTRODUCTION: Bridge&#8217;s Block is a small quest mod from the Athkatlan Grounds quest mod series, which adds new areas and quests to Shadow of Amn&#8217;s main city location. This project adds two interior areas inside the great wall that&#8217;s part of th",
+  "version": "2.02",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/bridges-block/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/bridges-block/?wpdmdl=478",
+      "archive_type": "zip",
+      "sha256": "79d9a0fa619cf2bd5336272e349ca5ed5978d60ff7f0b4430cc0697f8543375f",
+      "size_bytes": 4847433
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Athkatlan Grounds: The Bridge's Block"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

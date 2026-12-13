@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "improved_horns_of_valhalla",
+  "name": "Improved Horns of Valhalla",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits"
+  ],
+  "summary": "This is a minor modification to Baldur's Gate II that improves the berserkers summoned by the three Horns of Valhalla. Only the creatures and their items are modified. The horns themselves are left unchanged. The berserkers have improved weaponry, proficiencies, and are constantly in a state of enrage (per the Berserker kit). ",
+  "version": "v2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Improved_Horns_of_Valhalla"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Improved_Horns_of_Valhalla/releases/download/v2/valhorn-v2.exe",
+      "github_repo": "Gibberlings3/Improved_Horns_of_Valhalla",
+      "release_tag": "v2",
+      "asset_glob": "valhorn-v2.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "d5fab20afa7be8f0185a275eaf4fc49b7d1c57ec60b47a29bfbc9a08eb36150f",
+      "size_bytes": 1188432,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Improved_Horns_of_Valhalla/releases/download/v2/lin-valhorn-v2.tar.gz",
+      "github_repo": "Gibberlings3/Improved_Horns_of_Valhalla",
+      "release_tag": "v2",
+      "asset_glob": "lin-valhorn-v2.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "5c3a3b3fa8b13dd7bd36c224c81151ba27891741a964ea3a8f44d54f4256202f",
+      "size_bytes": 70569,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Improved_Horns_of_Valhalla/releases/download/v2/osx-valhorn-v2.tar.gz",
+      "github_repo": "Gibberlings3/Improved_Horns_of_Valhalla",
+      "release_tag": "v2",
+      "asset_glob": "osx-valhorn-v2.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "b60fc67f715e2f0edf97f4455ca0f5311df1d2b8d8c3dab9599b9c2a9bcdc036",
+      "size_bytes": 1089770,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 1"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "valhorn"
+  ]
+}

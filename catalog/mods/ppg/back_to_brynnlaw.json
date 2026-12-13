@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "back_to_brynnlaw",
+  "name": "Back to Brynnlaw",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "A Questmod for Baldur's Gate II (BGII, BGT, BGII:EE, EET)",
+  "version": "v9",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/Back_to_Brynnlaw"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/Back_to_Brynnlaw/releases/download/v9/back-to-brynnlaw-mod-for-baldurs-gate-ii-bgii-bgt-bgiiee-and-eet-v9.iemod",
+      "github_repo": "Pocket-Plane-Group/Back_to_Brynnlaw",
+      "release_tag": "v9",
+      "asset_glob": "back-to-brynnlaw-mod-for-baldurs-gate-ii-bgii-bgt-bgiiee-and-eet-v9.iemod",
+      "archive_type": "iemod",
+      "sha256": "9261df44769727097f01925c47de208483af9dc4a3c00df763cc4899f0388f63",
+      "size_bytes": 5376092
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Back to Brynnlaw mod for Baldur's Gate II"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "backbrynnlaw"
+  ]
+}

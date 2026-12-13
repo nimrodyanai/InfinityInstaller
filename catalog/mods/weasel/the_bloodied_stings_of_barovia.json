@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "the_bloodied_stings_of_barovia",
+  "name": "The Bloodied Stings of Barovia",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "THE DREADFUL TALES: THE BLOODIED STINGS OF BAROVIA INTRODUCTION: The Bloodied Stings of Barovia is a new dark adventure for Baldur&#8217;s Gate 2: Enhanced Edition. It takes the Child of Bhaal and their party to Barovia, part of the realm of Ravenloft. In this ominous land, the player will face new ",
+  "version": "2.6.4",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/the-bloodied-stings-of-barovia/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/the-bloodied-stings-of-barovia/?wpdmdl=711",
+      "archive_type": "zip",
+      "sha256": "2514e88fca6df933a972389bc5ecc58b41d768ee366659be451d865def8e1fe2",
+      "size_bytes": 70758312
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Bloodied Stings of Barovia - a dark Ravenloft adventure for Baldur's Gate 2 EE"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

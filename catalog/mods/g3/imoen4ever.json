@@ -45,11 +45,168 @@
       "sha256": "ea763852df90d86d9d0f401e8f505d2e76c88d1b5b9577269a190af77f6b0396"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "05_quests_encounters",
   "default_order_weight": 70,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Imoen 4 Ever in BGII: Imoen Returns after Talking to Gaelan in Chapter 2"
+      },
+      "label": "Imoen4Ever-BGII-ImoenReturnsChapter2",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Imoen 4 Ever in BGII: Give Imoen Dialogue Content in SoA"
+      },
+      "label": "Imoen4Ever-BGII-DialoguesContentSoA",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Imoen 4 Ever in BGII: Yoshimo Comes to Brynnlaw"
+      },
+      "label": "Imoen4Ever-BGII-YoshimoBrynnlaw",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Imoen 4 Ever in BGII: Give Imoen Protection Spell in Chapters 2 & 3"
+      },
+      "label": "Imoen4Ever-BGII-ImoenProtectionSpellChapter2&3",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Imoen 4 Ever in BGII: Compatibility with Alternatives and Saerileth"
+      },
+      "label": "Imoen4Ever-BGII-Compatibility_Saerileth_Alternatives",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Imoen 4 Ever in SoD: Imoen Remains in Group in Korlasz' Dungeon"
+      },
+      "label": "Imoen4Ever-SoD-ImoeninGroupKorlaszDungeon"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Imoen 4 Ever in SoD: Imoen Returns to PC in First Coalition Camp (bd1000)"
+      },
+      "label": "Imoen4Ever-SoD-ImoenReturnsCamp",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Imoen 4 Ever in SoD: Imoen Gives Better Reason to Stay Behind in Palace"
+      },
+      "label": "Imoen4Ever-SoD-BetterReasonPalace"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Imoen 4 Ever in SoD: Play Cutscene With Imoen and Duke Jannath"
+      },
+      "label": "Imoen4Ever-SoD-CutesceneImoenDukeJannath"
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Imoen 4 Ever in SoD: Give Imoen Dialogue Content in Chapters 8-12"
+      },
+      "label": "Imoen4Ever-SoD-DialoguesContentChapters8to12",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Imoen at the End of the Game Should be the One that Was in Party (SoD Only)"
+      },
+      "label": "Imoen4Ever-SoD-ImoenSameAtEnd",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Use Imoen's SoD Portrait after Korlasz' Crypt"
+      },
+      "label": "Imoen4Ever-SoD-UnifyPortrait_SoDPortrait",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Imoen 4 Ever in SoD: Unify Imoen's Portrait"
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Use Imoen's BG1 Portrait in all of SoD"
+      },
+      "label": "Imoen4Ever-SoD-UnifyPortrait_BG1Portrait",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Imoen 4 Ever in SoD: Unify Imoen's Portrait"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Imoen's chest moves with the campaign, too"
+      },
+      "label": "Imoen4Ever-SoD-MoveImoensChest"
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Imoen 4 Ever in SoD: Give Imoen PID during chapters 8 to 12"
+      },
+      "label": "Imoen4Ever-SoD-PIDChapters8to12"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Imoen's Alternate Portrait from Acifer"
+      },
+      "label": "Imoen4Ever-Imoen_Alternate_Portrait_Acifer",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

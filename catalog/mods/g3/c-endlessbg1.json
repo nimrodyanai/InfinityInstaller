@@ -45,11 +45,186 @@
       "sha256": "0c60da8681abf218e8b1be951f45660f5070d08d89e9ff34859c77330da0a740"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "05_quests_encounters",
   "default_order_weight": 90,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Endless BG1: Main Component (Required)"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "More Flavor to Hero of Baldur's Gate (Includes PC's Residence Inside Palace)"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Short Public Hero Tribute"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Sarevok's Unique Items"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Sarevok's Sword"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Imoen and Duke Jannath (Imoen Gets Residence Inside Palace)"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Duke Eltan Is in the Palace"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Flaming Fist After Final Fight"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "jastey's Version"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Elminster Makes an Appearance",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Restored BG1 Text"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Elminster Makes an Appearance",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "First Refugees Come to Baldur's Gate"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Ophyllis the Treasurer is Inside Palace Dungeon"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Denkod in Thieves' Guild Comments on Sarevok's Death"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Skip Thieves' Maze Once After Sarevok's Death"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Korlasz' Dungeon is in BG1"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Fenster the Palace Healer Is in the Palace"
+      }
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "C#STFENS"
+      }
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "C#STCORW"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "unusual_oddities_shop",
+  "name": "Unusual Oddities Shop",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items"
+  ],
+  "summary": "A mod for Baldur's Gate II that adds a very unusual merchant to the Docks district of Athkatla.",
+  "version": "v5.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Unusual-Oddities-Shop"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Unusual-Oddities-Shop/releases/download/v5.0/the-unusual-oddities-shop-5.0.iemod",
+      "github_repo": "Spellhold-Studios/Unusual-Oddities-Shop",
+      "release_tag": "v5.0",
+      "asset_glob": "the-unusual-oddities-shop-5.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "acec59d39ccc74ecbe2d1e866a25907c76e0036d061521c4d99d5136d1503052",
+      "size_bytes": 2309422
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 100"
+      },
+      "label": "the_unusual_oddities_shop",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "abystore"
+  ]
+}

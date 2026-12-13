@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "willofthewisps",
+  "name": "Will of the Wisps",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "The mod introduces many shamanic improvements to BG Series. It includes a shamanic stronghold, new NPC, items, etc.",
+  "version": "3.6",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/will-of-the-wisps/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/will-of-the-wisps/?wpdmdl=91",
+      "archive_type": "zip",
+      "sha256": "6643c48ee0374ee291ef2e29a6ab74fc5f8f04e0a4bec6e2b82252a646ef0e89",
+      "size_bytes": 52337479
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Will NPC, shaman stronghold and new shaman kit for BG2EE"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Change shaman .tlk string to remove \"Ineligible for any stronghold\" line"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Witchlight Shaman Standalone Kit"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Town Medium (Shaman) Kit"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "New items for shamans and undead NPCs"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Optional: Drider, Dark Treant, Will-o'-wisp Enemies"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "[CHEAT] Enable shaman stronghold for all classes"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

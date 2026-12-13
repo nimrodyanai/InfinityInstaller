@@ -79,8 +79,1268 @@
   "label_type": "designated_only",
   "default_phase": "12_tactical_ai_finalizers",
   "default_order_weight": 40,
-  "components": [],
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "Install in batch mode (ask about all components before starting installation). DO NOT USE WITH PROJECT INFINITY."
+      }
+    },
+    {
+      "designated": 1500,
+      "name": {
+        "en": "Include arcane spells from Icewind Dale: Enhanced Edition"
+      }
+    },
+    {
+      "designated": 1510,
+      "name": {
+        "en": "Include divine spells from Icewind Dale: Enhanced Edition"
+      }
+    },
+    {
+      "designated": 1520,
+      "name": {
+        "en": "Include bard songs from Icewind Dale: Enhanced Edition"
+      }
+    },
+    {
+      "designated": 1600,
+      "name": {
+        "en": "Use Baldur's Gate-style Insect Plague and Creeping Doom instead of Icewind Dale versions"
+      }
+    },
+    {
+      "designated": 1610,
+      "name": {
+        "en": "Use Baldur's Gate-style Mordenkainen's Sword in addition to Icewind Dale version"
+      }
+    },
+    {
+      "designated": 2000,
+      "name": {
+        "en": "Install all spell tweaks (if you don't select this, you will be given a chance to choose by category)"
+      }
+    },
+    {
+      "designated": 2010,
+      "name": {
+        "en": "Core Stratagems spell-system changes (installed by default by any AI component)"
+      }
+    },
+    {
+      "designated": 2020,
+      "name": {
+        "en": "Baldur's Gate-inspired tweaks to Icewind Dale spells"
+      }
+    },
+    {
+      "designated": 2030,
+      "name": {
+        "en": "Changes to Restoration"
+      }
+    },
+    {
+      "designated": 2040,
+      "name": {
+        "en": "Changes to shapeshift spells"
+      }
+    },
+    {
+      "designated": 2050,
+      "name": {
+        "en": "Icewind Dale-inspired tweaks to Baldur's Gate/Baldur's Gate II spells"
+      }
+    },
+    {
+      "designated": 2060,
+      "name": {
+        "en": "Rebalancings of slightly-too-powerful spells"
+      }
+    },
+    {
+      "designated": 2070,
+      "name": {
+        "en": "Spell school changes"
+      }
+    },
+    {
+      "designated": 2080,
+      "name": {
+        "en": "Spells increased in power"
+      }
+    },
+    {
+      "designated": 2500,
+      "name": {
+        "en": "Add 9 new arcane spells"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2510,
+      "name": {
+        "en": "Add 6 new divine spells (some borrowed from Divine Remix)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2520,
+      "name": {
+        "en": "Revised elementals and elemental summoning"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2900,
+      "name": {
+        "en": "Move or modify some overpowered magic items"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3010,
+      "name": {
+        "en": "Replace +1 arrows and other projectiles with nonmagical \"fine\" ones"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3015,
+      "name": {
+        "en": "Re-introduce potions of extra-healing"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3017,
+      "name": {
+        "en": "Make elemental arrows like BG2"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3020,
+      "name": {
+        "en": "Replace many +1 magic weapons with nonmagical \"fine\" ones"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3021,
+      "name": {
+        "en": "Fine weapons are immune to the iron crisis"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3022,
+      "name": {
+        "en": "Fine weapons are affected by the iron crisis"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3040,
+      "name": {
+        "en": "Remove Arrows of Dispelling from stores"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3041,
+      "name": {
+        "en": "Stores sell a maximum of 5 Arrows of Dispelling"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3500,
+      "name": {
+        "en": "Remove spells not in BG1"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3501,
+      "name": {
+        "en": "Introduce BG2 spell scrolls into BG1"
+      }
+    },
+    {
+      "designated": 3505,
+      "name": {
+        "en": "Wider selection of random scrolls"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3510,
+      "name": {
+        "en": "Wider availability of wizard spell scrolls in Icewind Dale"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3540,
+      "name": {
+        "en": "Inquisitors dispel at 1.5 x their level (not twice their level)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3541,
+      "name": {
+        "en": "Inquisitors dispel at their level (not twice their level)"
+      }
+    },
+    {
+      "designated": 3550,
+      "name": {
+        "en": "Spells heal or inflict a random amount of damage (1d8 per level of the spell, plus 1 point per caster level, to a maximum of 5 points per spell level)"
+      }
+    },
+    {
+      "designated": 3551,
+      "name": {
+        "en": "Spells heal or inflict the maximum amount of damage in this range"
+      }
+    },
+    {
+      "designated": 3552,
+      "name": {
+        "en": "Spells heal or inflict about the average amount of damage in this range"
+      }
+    },
+    {
+      "designated": 3580,
+      "name": {
+        "en": "Greater Restoration and Lesser Restoration spells heal ability-score damage"
+      }
+    },
+    {
+      "designated": 4000,
+      "name": {
+        "en": "More Appropriate-Speed Bears"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4020,
+      "name": {
+        "en": "More realistic wolves and wild dogs"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4030,
+      "name": {
+        "en": "Improved shapeshifting"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4050,
+      "name": {
+        "en": "Reputation increases at about 2/3 the normal rate"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4051,
+      "name": {
+        "en": "Reputation increases at about 1/2 the normal rate"
+      }
+    },
+    {
+      "designated": 4052,
+      "name": {
+        "en": "Reputation increases at about 1/3 the normal rate"
+      }
+    },
+    {
+      "designated": 4093,
+      "name": {
+        "en": "Reputation increases at about 1/4 the normal rate"
+      }
+    },
+    {
+      "designated": 4099,
+      "name": {
+        "en": "Allow player to choose NPC proficiencies and skills"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4100,
+      "name": {
+        "en": "Improved NPC customization and management"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4115,
+      "name": {
+        "en": "Thieves assign skill points in multiples of five"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4130,
+      "name": {
+        "en": "Revised handling of death effects like disintegration, petrification and imprisonment (party members who are disintegrated etc can be resurrected; imprisoned or petrified characters rejoin the party a"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4135,
+      "name": {
+        "en": "Revised resting: resting in the wild uses up provisions"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4140,
+      "name": {
+        "en": "Revised inn rooms: more expensive, more benefits"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4145,
+      "name": {
+        "en": "Remove the tutorial NPCs from Candlekeep"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4146,
+      "name": {
+        "en": "Skip Candlekeep altogether (warning: breaks the 4th wall!)"
+      }
+    },
+    {
+      "designated": 4150,
+      "name": {
+        "en": "Allow the Cowled Wizards to detect spellcasting in most indoor, above-ground areas in Athkatla"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4160,
+      "name": {
+        "en": "License costs 10,000 gp"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4161,
+      "name": {
+        "en": "License costs 15,000 gp"
+      }
+    },
+    {
+      "designated": 4162,
+      "name": {
+        "en": "License costs 20,000 gp"
+      }
+    },
+    {
+      "designated": 4163,
+      "name": {
+        "en": "License costs 30,000 gp"
+      }
+    },
+    {
+      "designated": 4164,
+      "name": {
+        "en": "License costs 50,000 gp"
+      }
+    },
+    {
+      "designated": 4170,
+      "name": {
+        "en": "Gaelan wants 40,000 gold pieces"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4171,
+      "name": {
+        "en": "Gaelan wants 60,000 gold pieces"
+      }
+    },
+    {
+      "designated": 4172,
+      "name": {
+        "en": "Gaelan wants 80,000 gold pieces"
+      }
+    },
+    {
+      "designated": 4173,
+      "name": {
+        "en": "Gaelan wants 100,000 gold pieces"
+      }
+    },
+    {
+      "designated": 4174,
+      "name": {
+        "en": "Gaelan wants 120,000 gold pieces"
+      }
+    },
+    {
+      "designated": 4190,
+      "name": {
+        "en": "Make Watchers' Keep accessible between SoA and ToB (warning: this will make it inaccessible until the end of SoA)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4210,
+      "name": {
+        "en": "Randomize the maze in Watcher's Keep"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4215,
+      "name": {
+        "en": "Remove unrealistically helpful items from certain areas"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4216,
+      "name": {
+        "en": "Only remove nonmagical ammo from random containers"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4217,
+      "name": {
+        "en": "Remove ammo up to the +2 level from random containers"
+      }
+    },
+    {
+      "designated": 4218,
+      "name": {
+        "en": "Remove all ammo from random containers"
+      }
+    },
+    {
+      "designated": 4230,
+      "name": {
+        "en": "Delay the arrival of the \"bonus merchants\" in the Adventurers' Mart and the Copper Coronet"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4240,
+      "name": {
+        "en": "Treat mages' and priests' High-Level Abilities as innate abilities rather than memorisable spells (each may be taken only once)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4250,
+      "name": {
+        "en": "Make spell sequencers and contingencies into innate abilities"
+      }
+    },
+    {
+      "designated": 5000,
+      "name": {
+        "en": "Ease-of-use party AI"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5070,
+      "name": {
+        "en": "Cosmetic change: stop Stoneskins from changing the caster's colour"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5080,
+      "name": {
+        "en": "Improved BG Textscreens"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5900,
+      "name": {
+        "en": "Initialise AI components (required for all tactical and AI components)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6000,
+      "name": {
+        "en": "Smarter general AI"
+      }
+    },
+    {
+      "designated": 6010,
+      "name": {
+        "en": "Better calls for help"
+      }
+    },
+    {
+      "designated": 6020,
+      "name": {
+        "en": "Smarter general AI and better calls for help"
+      }
+    },
+    {
+      "designated": 6030,
+      "name": {
+        "en": "Smarter Mages"
+      }
+    },
+    {
+      "designated": 6040,
+      "name": {
+        "en": "Smarter Priests"
+      }
+    },
+    {
+      "designated": 6100,
+      "name": {
+        "en": "Potions for NPCs"
+      }
+    },
+    {
+      "designated": 6200,
+      "name": {
+        "en": "Improved Spiders"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6300,
+      "name": {
+        "en": "Smarter sirines and dryads"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6310,
+      "name": {
+        "en": "Slightly smarter carrion crawlers"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6320,
+      "name": {
+        "en": "Smarter basilisks"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6500,
+      "name": {
+        "en": "Improved golems"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6510,
+      "name": {
+        "en": "Improved fiends and celestials"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6520,
+      "name": {
+        "en": "Smarter genies"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6540,
+      "name": {
+        "en": "Smarter dragons"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6550,
+      "name": {
+        "en": "Smarter beholders"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6560,
+      "name": {
+        "en": "Smarter mind flayers"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6570,
+      "name": {
+        "en": "Smarter githyanki"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6580,
+      "name": {
+        "en": "Improved Vampires"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6590,
+      "name": {
+        "en": "Smarter Throne of Bhaal final villain"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6700,
+      "name": {
+        "en": "Revised Icewind Dale Undead"
+      }
+    },
+    {
+      "designated": 6800,
+      "name": {
+        "en": "Smarter Illasera"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6810,
+      "name": {
+        "en": "Smarter Gromnir"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6820,
+      "name": {
+        "en": "Smarter Yaga-Shura"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6830,
+      "name": {
+        "en": "Smarter Abazigal"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6840,
+      "name": {
+        "en": "Ascension versions of Irenicus and Sendai use SCS abilities and AI"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6850,
+      "name": {
+        "en": "Ascension demons use SCS abilities and AI"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 7000,
+      "name": {
+        "en": "Improved doppelgangers"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7010,
+      "name": {
+        "en": "Tougher Black Talons and Iron Throne guards"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7020,
+      "name": {
+        "en": "Improved deployment for parties of assassins"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7030,
+      "name": {
+        "en": "Improved kobolds"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7040,
+      "name": {
+        "en": "Relocated bounty hunters"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7050,
+      "name": {
+        "en": "Improved Ulcaster"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7060,
+      "name": {
+        "en": "Improved Balduran's Isle"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7070,
+      "name": {
+        "en": "Improved Durlag's Tower"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7080,
+      "name": {
+        "en": "Improved Demon Cultists"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7090,
+      "name": {
+        "en": "Improved Cloakwood Druids"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7100,
+      "name": {
+        "en": "Improved Bassilus"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7110,
+      "name": {
+        "en": "Improved Drasus party"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7130,
+      "name": {
+        "en": "Improved Red Wizards"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7140,
+      "name": {
+        "en": "Improved Undercity assassins"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7150,
+      "name": {
+        "en": "Improved Carsa/Kahrk interaction"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7200,
+      "name": {
+        "en": "Tougher chapter-two end battle"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7210,
+      "name": {
+        "en": "Tougher chapter-three end battle"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7220,
+      "name": {
+        "en": "Tougher chapter-four end battle"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7230,
+      "name": {
+        "en": "Tougher chapter-five end battle"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7250,
+      "name": {
+        "en": "Improved final battle"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7900,
+      "name": {
+        "en": "Improved minor encounters"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 8000,
+      "name": {
+        "en": "Make the starting dungeon slightly harder"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8010,
+      "name": {
+        "en": "Improved Shade Lord"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8020,
+      "name": {
+        "en": "Spellcasting Demiliches"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8040,
+      "name": {
+        "en": "Tie difficulty of level-dependent monster groupings to the difficulty slider"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8050,
+      "name": {
+        "en": "Improved Random Encounters"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8060,
+      "name": {
+        "en": "Improved de'Arnise Keep (\"Tactics Remix\")"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8070,
+      "name": {
+        "en": "Improved Unseeing Eye"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8080,
+      "name": {
+        "en": "Improved Bodhi"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8085,
+      "name": {
+        "en": "Ascension version of Bodhi uses Improved-Bodhi abilities"
+      }
+    },
+    {
+      "designated": 8090,
+      "name": {
+        "en": "Party's items are taken from them in Spellhold"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8100,
+      "name": {
+        "en": "Improved battle with Irenicus in Spellhold"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8110,
+      "name": {
+        "en": "Improved Sahuagin"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8120,
+      "name": {
+        "en": "Improved Beholder hive"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8130,
+      "name": {
+        "en": "Rebalanced troll regeneration"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8140,
+      "name": {
+        "en": "Improved Drow"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8150,
+      "name": {
+        "en": "Improved Watcher's Keep"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8160,
+      "name": {
+        "en": "Improved Fire Giant temple"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8170,
+      "name": {
+        "en": "Improved Sendai's Enclave"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8180,
+      "name": {
+        "en": "Improved Abazigal's Lair"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8190,
+      "name": {
+        "en": "Improved Minor Encounters"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

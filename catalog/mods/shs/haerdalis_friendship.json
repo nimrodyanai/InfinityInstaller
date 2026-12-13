@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "haerdalis_friendship",
+  "name": "HaerDalis Friendship",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter"
+  ],
+  "summary": "This mod adds a series of dialogues with Haer'dalis.",
+  "version": "v1.2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/HaerDalis-Friendship"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/HaerDalis-Friendship/releases/download/v1.2/haerdalis-friendship-v1.2.iemod",
+      "github_repo": "Spellhold-Studios/HaerDalis-Friendship",
+      "release_tag": "v1.2",
+      "asset_glob": "haerdalis-friendship-v1.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "b75e0d1ca69e428cf6f774f7f463b130029e6aa082d1f02ff53da613aa1ac7e4",
+      "size_bytes": 864737
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Haer'Dalis Friendship for BG2: ToB"
+      },
+      "label": "haerdalis_friendship"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

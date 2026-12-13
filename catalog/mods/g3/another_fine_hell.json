@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "another_fine_hell",
+  "name": "Another Fine Hell",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "Another more ingame reason for the PC's fall at the end of SoD!",
+  "version": "vAlpha_230919",
+  "supported_games": [
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Another_Fine_Hell"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Another_Fine_Hell/releases/download/vAlpha_230919/another-fine-hell-for-sod-alpha_230919.iemod",
+      "github_repo": "Gibberlings3/Another_Fine_Hell",
+      "release_tag": "vAlpha_230919",
+      "asset_glob": "another-fine-hell-for-sod-alpha_230919.iemod",
+      "archive_type": "iemod",
+      "sha256": "7e750e75bdcf7feecfa2b4c946d1612eb18e44c6261ef071196c32654a5166ab",
+      "size_bytes": 2390125
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Another Fine Hell - Optional Ending for SoD and BGII Closure"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Get the Hells Out - Quest Option with Extended BGII Content"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "PC's and Imoen's chest in Palace should have their content"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "id": "rr",
+  "name": "Rogue Rebalancing",
+  "publisher_id": "shs",
+  "authors": [
+    "aVENGER",
+    "Spellhold Studios"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "thief",
+    "bard",
+    "pnp"
+  ],
+  "summary": "Rebalances thieves and bards toward PnP options for BG2EE/EET.",
+  "version": "v4.92",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Rogue-Rebalancing"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Rogue-Rebalancing/releases/download/v4.92/rr-v492.zip",
+      "github_repo": "Spellhold-Studios/Rogue-Rebalancing",
+      "release_tag": "v4.92",
+      "asset_glob": "rr-v492.zip",
+      "archive_type": "zip",
+      "sha256": "692297f6da8fbfe40eeccfc3ac8fd449c66b2c8e91d3d59b70cd5866a69c503e",
+      "size_bytes": 4823623
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 45,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Proper dual-wielding implementation for Thieves and Bards"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Thief kit revisions"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Thief High Level Ability revisions"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Proper racial adjustments for thieving skills"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Bard kit revisions"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Bard High Level Ability revisions"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Proper spell progression for Bards"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Additional equipment for Thieves and Bards"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.itm~ BEGIN"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.sto~ BEGIN"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.sto~ BEGIN"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.sto~ BEGIN"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.sto~ BEGIN"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.sto~ BEGIN"
+      }
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.sto~ BEGIN"
+      }
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.sto~ BEGIN"
+      }
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.sto~ BEGIN"
+      }
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.sto~ BEGIN"
+      }
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.sto~ BEGIN"
+      }
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.sto~ BEGIN"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.sto~ BEGIN"
+      }
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.sto~ BEGIN"
+      }
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.sto~ BEGIN"
+      }
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "COPY_EXISTING ~%file%.itm~ override"
+      }
+    },
+    {
+      "designated": 999,
+      "name": {
+        "en": "BG2-style icons for RR content"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "setup-rr"
+  ]
+}

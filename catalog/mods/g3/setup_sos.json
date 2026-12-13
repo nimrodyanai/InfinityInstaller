@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "setup_sos",
+  "name": "Adalon's Blood / Shadows over Suldanessellar",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "bg2"
+  ],
+  "summary": "SoS / Adalon's Blood quest content (Gitjas official assets).",
+  "version": "v17.3",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gitjas/Adalons_Blood"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gitjas/Adalons_Blood/releases/download/v17.3/adalons-blood-17.3.iemod",
+      "github_repo": "Gitjas/Adalons_Blood",
+      "release_tag": "v17.3",
+      "asset_glob": "adalons-blood-17.3.iemod",
+      "archive_type": "iemod",
+      "sha256": "f55aa864d120bed9e11273afa64966eac2b354f411e48fa75191579a783390bb",
+      "size_bytes": 2445264
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "04_big_quests",
+  "default_order_weight": 85,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Adalon's Blood - Modification for BGII by Gandalf the white"
+      },
+      "label": "AdalonsBlood-main",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

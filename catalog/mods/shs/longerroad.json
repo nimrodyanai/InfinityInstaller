@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "longerroad",
+  "name": "LongerRoad",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This Baldur's Gate II mod allows you to restore your main adversary from the SoA portion of the game back to life and take him into the party to fight on your side.",
+  "version": "2.0.7",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/LongerRoad"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/LongerRoad/releases/download/2.0.7/the-longer-road-2.0.7.iemod",
+      "github_repo": "Spellhold-Studios/LongerRoad",
+      "release_tag": "2.0.7",
+      "asset_glob": "the-longer-road-2.0.7.iemod",
+      "archive_type": "iemod",
+      "sha256": "7484fd2110034a2f7845381333a69e9588da0d7775204dbb8b82b7e2e7fca5f5",
+      "size_bytes": 10124872
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Longer Road"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Restore Irenicus's original portrait from SoA."
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

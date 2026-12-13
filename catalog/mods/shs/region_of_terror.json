@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "region_of_terror",
+  "name": "Region of Terror",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "A Baldur's Gate II mod based on the adventures of Drizzt Do'Urden, with several big quests and new areas.",
+  "version": "v5.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Region-of-Terror"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Region-of-Terror/archive/refs/tags/v5.0.zip",
+      "github_repo": "Spellhold-Studios/Region-of-Terror",
+      "release_tag": "v5.0",
+      "asset_glob": "v5.0.zip",
+      "archive_type": "zip",
+      "sha256": "8e54b357678bf0544510f2bcdfd2ddb91135d37f502b86c0fe657c68f4974036",
+      "size_bytes": 611590999
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Region Of Terror"
+      },
+      "label": "region_of_terror"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Alternative Maribur area (by Cuttooth)"
+      },
+      "label": "rot-alternative-maribur"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Region of Terror Biffing"
+      },
+      "label": "rot_biffing"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Region Of Terror Kit Pack"
+      },
+      "label": "rot_kits",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "rot"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "saradas_magic_bg2",
+  "name": "Saradas Magic BG2",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "This mod introduces a new NPC, Saradas the archmage, who interacts in various ways with the Bhaalspawn's group. In Shadows of Amn, he is a non-playable NPC that offers many services to the Bhaalspawn's group. You can find him in the temple of Lathander, in the Temple District of Athkatla. In addition to having several exclusive dialogues that take ",
+  "version": "v2.0.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Saradas-Magic-BG2"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Saradas-Magic-BG2/releases/download/v2.0.0/saradas-magic-for-bg2-v2.0.0.iemod",
+      "github_repo": "Spellhold-Studios/Saradas-Magic-BG2",
+      "release_tag": "v2.0.0",
+      "asset_glob": "saradas-magic-for-bg2-v2.0.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "b1be759c94272e8ccb7b9f041a92ad0ba199ce9e82e0b44990163907cb4de8d2",
+      "size_bytes": 3393470
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Saradas has a monk sprite (original)"
+      },
+      "label": "saradas_magic_npc_for_bg2_monk",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Saradas Magic NPC Mod for BGII",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Saradas has a mage sprite (optional)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Saradas Magic NPC Mod for BGII",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "saradas_magic_2"
+  ]
+}

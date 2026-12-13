@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "id": "rpg_dungeon_kit_pack",
+  "name": "RPG Dungeon Kit Pack",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits"
+  ],
+  "summary": "RPG-Dungeon-Kit-Pack",
+  "version": "v1.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/RPG-Dungeon-Kit-Pack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/RPG-Dungeon-Kit-Pack/releases/download/v1.0/RPG_KPV1.zip",
+      "github_repo": "Spellhold-Studios/RPG-Dungeon-Kit-Pack",
+      "release_tag": "v1.0",
+      "asset_glob": "RPG_KPV1.zip",
+      "archive_type": "zip",
+      "sha256": "d661f9244e661eda6a0079f7db45ed0eed12f7b6895d05ce05af2416002f93a1",
+      "size_bytes": 6075818
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Kitpack Component - Soldier Kit"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Kitpack Component - Wizardslayer Enhancements"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Kitpack Component - Ice Knight"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Kitpack Component -  Spellweaver: Wild Sorcerer kit"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Kitpack Component - Wild Jester: bard kit"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Kitpack Component - Wild Jester: Equal Opportunity Edition"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Kitpack Component - Spellsword: fighter/sorcerer kit"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Kitpack Component - Buffoon: bard kit"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Kitpack Component - Buffoon: Equal Opportunity Edition"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Kitpack Component - Arcane Archer"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Kitpack Component - Hellion"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Kitpack Component - Dual-wielding for thrown weapons tweak"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Kitpack Component - Original Sorcerer description"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Kitpack Component - Spell Additions"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

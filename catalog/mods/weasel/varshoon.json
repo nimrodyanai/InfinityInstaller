@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "varshoon",
+  "name": "Varshoon",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "If you are willing to take this risk - let Varshoon join your party, and see how is it to work with a feared monster knowns as an illithid.",
+  "version": "8.4",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/varshoon/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/varshoon/?wpdmdl=125",
+      "archive_type": "zip",
+      "sha256": "f595360e259c678d5562e13d145a160a9892f392f8e88f7face0cacb62ffa2e8",
+      "size_bytes": 7071789
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Varshoon - an illithid NPC for BG2"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "New paperdoll for illithids (inventory illustration)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

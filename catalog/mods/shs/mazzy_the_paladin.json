@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "mazzy_the_paladin",
+  "name": "Mazzy the Paladin",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "Mazzy-the-Paladin",
+  "version": "v0.6",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Mazzy-the-Paladin"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Mazzy-the-Paladin/releases/download/v0.6/mazzythepaladin.exe",
+      "github_repo": "Spellhold-Studios/Mazzy-the-Paladin",
+      "release_tag": "v0.6",
+      "asset_glob": "mazzythepaladin.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "5eb2e61ea2ab1e6f0f5873219ba2437e2a600175a2a87a05c7ac44b228fead6f",
+      "size_bytes": 2721518
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Mazzy the Paladin"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "mtp"
+  ]
+}

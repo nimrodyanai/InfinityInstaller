@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "redemption",
+  "name": "Redemption",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "Redemption",
+  "version": "v1.2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Redemption"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Redemption/releases/download/v1.2/Redemption_v1.2.exe",
+      "github_repo": "Spellhold-Studios/Redemption",
+      "release_tag": "v1.2",
+      "asset_glob": "Redemption_v1.2.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "d02f001ed7a63d1e21ccc0252e1a065a6b7af44a80d65e260bf4bb9f68e3357c",
+      "size_bytes": 5213998
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 0"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "New Portrait for Irenicus - for the Ascension/Redemption part only (from the 'Jon with blue flame' poster by Bio)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "id": "d0tweak",
+  "name": "D0Tweak",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This is a set of tweaks for Baldur's Gate 2, originally created by SimDing0",
+  "version": "v25",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/D0Tweak"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/D0Tweak/releases/download/v25/d0tweak-v25.zip",
+      "github_repo": "Pocket-Plane-Group/D0Tweak",
+      "release_tag": "v25",
+      "asset_glob": "d0tweak-v25.zip",
+      "archive_type": "zip",
+      "sha256": "23cc372318eb06f422cc8a233abffd9dd667d3b0df46fa39e77187c47af160ec",
+      "size_bytes": 1304541,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/D0Tweak/releases/download/v25/lin-d0tweak-v25.tar.gz",
+      "github_repo": "Pocket-Plane-Group/D0Tweak",
+      "release_tag": "v25",
+      "asset_glob": "lin-d0tweak-v25.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "f8af40113348e41a690f9555a36d301993dca5e0411d58a825afeda8da15563d",
+      "size_bytes": 320304,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/D0Tweak/releases/download/v25/osx-d0tweak-v25.tar.gz",
+      "github_repo": "Pocket-Plane-Group/D0Tweak",
+      "release_tag": "v25",
+      "asset_glob": "osx-d0tweak-v25.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "b9a47ac0dddfa46754beb640d554e07dcb4754f0ac723b902679847dba4f0d8c",
+      "size_bytes": 1207087,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Buenas Bayas Mejoradas"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "COPY_EXISTING ~gberry.itm~ ~override/gberry%level%.itm"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Correcci\ufffdn del Comportamiento de los Demonios Convocados"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Correcci\ufffdn de las animaciones de los Demonios"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Reintroducir Puerta Dimensional"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "COPY_EXISTING ~25spell.sto~ ~override"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Encantamientos de las Armas Mejorados"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "COPY_EXISTING ~deva.itm~ ~override"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Enemigos Raciales Adicionales"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Quitar L\ufffdmite de Criaturas Convocadas"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "PnP Furia Celestial"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Arreglo al S\ufffdmbolo Sagrado por Ghrey"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Matar a Cespenar"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Clones Ilusorios m\ufffds inteligentes"
+      }
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Piedras Ioun Visuales"
+      }
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Magos Salvajes con Clase Dual"
+      }
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Habilidades Drow Restauradas de Kensai Ryu"
+      }
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Bestias Desplazadoras de Jaysyn"
+      }
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Quitar el Portrait de Quayle"
+      }
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Component 19"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Component 20"
+      }
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Component 21"
+      }
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "READ_SHORT 0x1c \"itemtype"
+      }
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Desamorcage des pieges possible par tout le monde (excepte les illusions, etc...)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": ""
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Desamorcage des pieges possible par les cercles verts, bleus et les convocations ennemies"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": ""
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Desamorcage des pieges seulement par les cercles verts et les convocations ennemies"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": ""
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Component 26"
+      }
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Sorts de convocation dans le style BG1"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

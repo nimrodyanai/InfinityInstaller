@@ -76,11 +76,60 @@
       "sha256": "52b59783d8d5dc9babf0fd0f9d50021949b9f99685205ff233d58c8519627bc8"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "09_spells",
   "default_order_weight": 20,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Spell Revisions"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Deva and Planetar Animations"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Mirror Image Fix"
+      }
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Dispel Magic Fix"
+      }
+    },
+    {
+      "designated": 55,
+      "name": {
+        "en": "Spell Deflection blocks AoE spells"
+      }
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Update Spellbooks of Joinable NPCs"
+      }
+    },
+    {
+      "designated": 65,
+      "name": {
+        "en": "Revised Warrior HLAs"
+      }
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "Revised Saving Throws"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

@@ -48,8 +48,75 @@
   "label_type": "designated_only",
   "default_phase": "06_joinable_npcs",
   "default_order_weight": 72,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Xan NPC MOD for Baldur's Gate II"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Change Xan's class to Fighter/Mage"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install alternate class for Xan?"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Change Xan's class to Mage"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install alternate class for Xan?"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Change Xan's class to Sorcerer"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install alternate class for Xan?"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Change Xan's class to Wild Mage (ToB only)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install alternate class for Xan?"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "BG1-style flaming swords"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Xan's Alternate Voice by Joey Bracken"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

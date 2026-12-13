@@ -11,7 +11,7 @@
     "kits",
     "mage"
   ],
-  "summary": "Arcane kit and school overhaul. GitHub tag-only pending asset pin.",
+  "summary": "Arcane kit and school overhaul. Official GitHub tag zipball pin.",
   "version": "1.4.1",
   "supported_games": [
     "BGEE",
@@ -36,17 +36,272 @@
   },
   "sources": [
     {
-      "kind": "manual_browser",
-      "url": "https://github.com/UnearthedArcana/TomeAndBlood/releases",
+      "kind": "github_release",
+      "url": "https://github.com/UnearthedArcana/TomeAndBlood/archive/refs/tags/1.4.1.zip",
       "github_repo": "UnearthedArcana/TomeAndBlood",
-      "release_tag": "1.4.1"
+      "release_tag": "1.4.1",
+      "asset_glob": "1.4.1.zip",
+      "archive_type": "zip",
+      "sha256": "20a71b39c3f6f3cdbd5561f5c2f67f3fd1c45c89e3b9cd92cf8b3abced846d8c",
+      "size_bytes": 1991837
     }
   ],
   "label_type": "designated_only",
   "default_phase": "10_kits_classes",
   "default_order_weight": 21,
-  "components": [],
+  "components": [
+    {
+      "designated": 11,
+      "name": {
+        "en": "Tome & Blood Table"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Mage Spell Table"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "'Un-nerfed' Table"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Mage Spell Table"
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Tome & Blood Table"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Sorcerer Spell Table"
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "'Un-nerfed' Table"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Sorcerer Spell Table"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Revised Dragon Disciples"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Sorcerer: Magus"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Sorcerer: Favored Soul"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Sorcerer: Sylvan Disciple"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "Sorcerer: Revenant Disciple"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 37,
+      "name": {
+        "en": "Sorcerer: Amorphous Disciple"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Revised Specialists"
+      }
+    },
+    {
+      "designated": 51,
+      "name": {
+        "en": "Innate metamagic, learned automatically by everyone"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Metamagic"
+    },
+    {
+      "designated": 52,
+      "name": {
+        "en": "Innate metamagic, learned automatically but NOT by sorcerers"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Metamagic"
+    },
+    {
+      "designated": 53,
+      "name": {
+        "en": "Innate metamagic, learned from scrolls or character generation"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Metamagic"
+    },
+    {
+      "designated": 54,
+      "name": {
+        "en": "Innate metamagic, learned from scrolls ONLY (none for sorcerers)"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Metamagic"
+    },
+    {
+      "designated": 56,
+      "name": {
+        "en": "Metamagic: fill sequencers for free"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 66,
+      "name": {
+        "en": "Innate Find Familiar"
+      }
+    },
+    {
+      "designated": 71,
+      "name": {
+        "en": "Change spells every level"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Sorcerer Spell Switching"
+    },
+    {
+      "designated": 72,
+      "name": {
+        "en": "Change spells once every three levels"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Sorcerer Spell Switching"
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "Multiclass Sorcerers"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 82,
+      "name": {
+        "en": "Mage Kit: Arcanist (do not install if you plan to use 5E spellcasting for everyone)"
+      }
+    },
+    {
+      "designated": 85,
+      "name": {
+        "en": "Sorcerer Kit: Mana Sorcerer"
+      }
+    },
+    {
+      "designated": 92,
+      "name": {
+        "en": "Bonuses for both memorization and casting slots"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Make +Spell Slot Items work with MultiSorcerers/Arcanists"
+    },
+    {
+      "designated": 93,
+      "name": {
+        "en": "Bonuses for casting slots only"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Make +Spell Slot Items work with MultiSorcerers/Arcanists"
+    },
+    {
+      "designated": 95,
+      "name": {
+        "en": "Multiclass Specialists"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

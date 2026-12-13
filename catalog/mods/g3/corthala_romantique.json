@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "corthala_romantique",
+  "name": "Corthala Romantique",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter"
+  ],
+  "summary": "Tender love and care for one silent, brooding type. The Mod Corthala Romantique adds a romance for Valygar to Baldur's Gate II, a friendship track to SoA, and an addition to the planar sphere quest.",
+  "version": "v5",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Corthala_Romantique"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Corthala_Romantique/releases/download/v5/corthala-romantique-v5.iemod",
+      "github_repo": "Gibberlings3/Corthala_Romantique",
+      "release_tag": "v5",
+      "asset_glob": "corthala-romantique-v5.iemod",
+      "archive_type": "iemod",
+      "sha256": "83a8e3bf2450d36ad6181e3c3e71096fbf9b8103eb9a5eae4b852514812f2aae",
+      "size_bytes": 2498591
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 10000"
+      },
+      "label": "CorthalaRomantique-main"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 10001"
+      },
+      "label": "CorthalaRomantique-BathingScene"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Component 10002"
+      },
+      "label": "CorthalaRomantique-SphereGuard"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "corthalaromantique"
+  ]
+}

@@ -46,11 +46,176 @@
       "sha256": "ec873db2269fef60ba3f045e984f67d5504a62010f6961070157ff0c3a5c3c83"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "06_joinable_npcs",
   "default_order_weight": 40,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Gavin NPC for Tutu, BGT, and BG:EE"
+      },
+      "label": "b!gavin_main",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Speed: 1 hour real time (standard) minimum between LoveTalks"
+      },
+      "label": "b!gavin_romance_3600",
+      "group": "Gavin: Romance",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Speed: 45 minutes real time minimum between LoveTalks"
+      },
+      "label": "b!gavin_romance_2700",
+      "group": "Gavin: Romance",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Speed: 30 minutes real time minimum between LoveTalks"
+      },
+      "label": "b!gavin_romance_1800",
+      "group": "Gavin: Romance",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Speed: 15 minutes real time minimum between LoveTalks"
+      },
+      "label": "b!gavin_romance_900",
+      "group": "Gavin: Romance",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Speed: 1 hour 30 minutes (extended) real time minimum between LoveTalks"
+      },
+      "label": "b!gavin_romance_5400",
+      "group": "Gavin: Romance",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Gavin: Flirts (adult content)"
+      },
+      "label": "b!gavin_flirts",
+      "group": "Gavin: Romance"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Gavin: Check for Tutu-Fix Walking Speeds"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Dawnbringer, by Amaurea"
+      },
+      "label": "b!gavin_portrait_alt_1",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Gavin: Alternate Portraits (Default portrait is already installed)"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Dawn skies, by Kaeloree"
+      },
+      "label": "b!gavin_portrait_alt_2",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Gavin: Alternate Portraits (Default portrait is already installed)"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Grey skies, by Kaeloree"
+      },
+      "label": "b!gavin_portrait_alt_3",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Gavin: Alternate Portraits (Default portrait is already installed)"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Red tunic, by Miloch"
+      },
+      "label": "b!gavin_portrait_alt_4",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Gavin: Alternate Portraits (Default portrait is already installed)"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Original alternate, by Kaeloree"
+      },
+      "label": "b!gavin_portrait_alt_5",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Gavin: Alternate Portraits (Default portrait is already installed)"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Dragon Age style portrait by berelinde"
+      },
+      "label": "b!gavin_portrait_alt_6",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Gavin: Alternate Portraits (Default portrait is already installed)"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Gavin: Player Initiated Dialogue"
+      },
+      "label": "b!gavin_pid"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "shar_teel_bg2ee",
+  "name": "Shar",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "SHAR-TEEL FOR BG2EE INTRODUCTION: Shar-Teel for BG2EE does exactly what the mod&#8217;s title suggests: it allows players to meet and recruit Shar-Teel during Baldur&#8217;s Gate II: Enhanced Edition&#8217;s campaign. The character comes with all dialogues (with the PC, other companions, and interje",
+  "version": "1.01",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/shar-teel-bg2ee/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/shar-teel-bg2ee/?wpdmdl=923",
+      "archive_type": "zip",
+      "sha256": "639851d396f0ec7d83113e36a839617d9208ca32c12f2f101bc3861c0ddee4cd",
+      "size_bytes": 8851295
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Shar-Teel for Baldur's Gate 2: Enhanced Edition"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Shar-Teel for Baldur's Gate 2: Enhanced Edition - Player Initiated Dialogues (PIDs)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

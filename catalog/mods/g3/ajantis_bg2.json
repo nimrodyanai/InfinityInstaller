@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "id": "ajantis_bg2",
+  "name": "Ajantis BG2",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "This modification introduces Ajantis, the known BG1 NPC, paladin of the Order of the Radiant Heart into the SoA and ToB part of the game. It is compatible with BGII, BGT, BGII:EE, and EET. ",
+  "version": "v21",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Ajantis_BG2"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Ajantis_BG2/releases/download/v21/ajantisbg2-v21.iemod",
+      "github_repo": "Gibberlings3/Ajantis_BG2",
+      "release_tag": "v21",
+      "asset_glob": "ajantisbg2-v21.iemod",
+      "archive_type": "iemod",
+      "sha256": "a5a2d8cf0e91a4758bbc2c45b664a32a62fb7f1b1bb92c5df1a7317078c68409",
+      "size_bytes": 6189935
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Sir Ajantis NPC for BGII"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Install the unique BG(II):EE BAM for Ajantis' Family Shield"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Installation of adult romance content"
+      }
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Speed: 1 hour real time (standard) minimum between Dialogues"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select Ajantis' Friendship Dialogues and Romance Speed:"
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "Speed: 45 minutes real time minimum between Dialogues"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select Ajantis' Friendship Dialogues and Romance Speed:"
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "Speed: 30 minutes real time minimum between Dialogues"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select Ajantis' Friendship Dialogues and Romance Speed:"
+    },
+    {
+      "designated": 43,
+      "name": {
+        "en": "Speed: 15 minutes real time minimum between Dialogues"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select Ajantis' Friendship Dialogues and Romance Speed:"
+    },
+    {
+      "designated": 44,
+      "name": {
+        "en": "Speed: 1 hour 30 minutes (extended) real time minimum between Dialogues"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select Ajantis' Friendship Dialogues and Romance Speed:"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Ajantis kit choice: make Ajantis Cavalier"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "ajantisbg2"
+  ]
+}

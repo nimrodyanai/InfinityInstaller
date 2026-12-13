@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "id": "sod_to_bg2ee_item_upgrade",
+  "name": "SoD to BG2EE Item Upgrade",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items"
+  ],
+  "summary": "Imports more Siege of Dragonspear items into logical (to me at least) locations in BG2:EE during the Shadows of Amn campaign. They are attainable in a variety of ways \u2013 quest rewards, drops from enemies killed, shops, and containers. ",
+  "version": "v2.0.6",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/SoD-to-BG2EE-Item-Upgrade"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/SoD-to-BG2EE-Item-Upgrade/releases/download/v2.0.6/sod2bg2_iu-v2.0.6.exe",
+      "github_repo": "Gibberlings3/SoD-to-BG2EE-Item-Upgrade",
+      "release_tag": "v2.0.6",
+      "asset_glob": "sod2bg2_iu-v2.0.6.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "c4248266cd09f78759bcbd56719f1091bece77567a2cec365aaf59b63d8f7d0f",
+      "size_bytes": 76210531,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/SoD-to-BG2EE-Item-Upgrade/releases/download/v2.0.6/lin-sod2bg2_iu-v2.0.6.zip",
+      "github_repo": "Gibberlings3/SoD-to-BG2EE-Item-Upgrade",
+      "release_tag": "v2.0.6",
+      "asset_glob": "lin-sod2bg2_iu-v2.0.6.zip",
+      "archive_type": "zip",
+      "sha256": "b510914c270ece8db1fa336da72a3f93b6d05821de5d36834f8dd05c54920080",
+      "size_bytes": 78742023,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/SoD-to-BG2EE-Item-Upgrade/releases/download/v2.0.6/mac-sod2bg2_iu-v2.0.6.zip",
+      "github_repo": "Gibberlings3/SoD-to-BG2EE-Item-Upgrade",
+      "release_tag": "v2.0.6",
+      "asset_glob": "mac-sod2bg2_iu-v2.0.6.zip",
+      "archive_type": "zip",
+      "sha256": "4c5ac2e98feb5cf11222e8cc88c5cbe284e24ef709d2845c1e3a416a7b43a64b",
+      "size_bytes": 80012322,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 9000"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 9008"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Component 9039"
+      },
+      "group": "Component 9035",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Component 9041"
+      },
+      "group": "Component 9035",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Component 9037"
+      },
+      "group": "Component 9035",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Component 9042"
+      },
+      "group": "Component 9035",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Component 9004"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Component 9005"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 9002",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Component 9036"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 9002",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Component 9007"
+      },
+      "group": "Component 9035",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Component 9011"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Component 9012"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Component 9013"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Component 9014"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Component 9015"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Component 9016"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Component 9017"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Component 9018"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Component 9019"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Component 9020"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Component 9021"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Component 9022"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Component 9025"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Component 9026"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Component 9027"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Component 9028"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Component 9029"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Component 9031"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "Component 9032"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Component 9033"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Component 9034"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Component 9043"
+      },
+      "group": "Component 9035"
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Component 9044"
+      },
+      "group": "Component 9035"
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Component 9045"
+      },
+      "group": "Component 9035"
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Component 9047"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "Component 9048"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 36,
+      "name": {
+        "en": "Component 9049"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 37,
+      "name": {
+        "en": "Component 9050"
+      },
+      "group": "Component 9035",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "sod2bg2_iu"
+  ]
+}

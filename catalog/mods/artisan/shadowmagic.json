@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "id": "shadowmagic",
+  "name": "Shadow Magic",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "shadow",
+    "artisan"
+  ],
+  "summary": "Shadow magic class/kit content from The Artisan.",
+  "version": "git-55bea94e6c89",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/Shadow-Magic/archive/55bea94e6c89111199c14ae1d9e42f045e5d30f9.zip",
+      "github_repo": "TheArtisanBG/Shadow-Magic",
+      "release_tag": "git-55bea94e6c89",
+      "asset_glob": "55bea94e6c89111199c14ae1d9e42f045e5d30f9.zip",
+      "archive_type": "zip",
+      "sha256": "d19555216889f1838f4939b538723cccf35f20947540789c656373d14a2e01ad",
+      "size_bytes": 96036449
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 43,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Shadow Magic: Main Component"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Drain Constitution on Cast"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Drain Maximum Hit Points on Cast"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Drain Current Hit Points on Cast"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "No Resource Cost"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Shadow Magic: Shadow Monk monk kit"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Hardcore Difficulty: Casts up to 9th level spells"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shadow Magic: Enhanced Shade Lord (BG2:EE)",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Standard Difficulty: Casts up to 7th level spells"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shadow Magic: Enhanced Shade Lord (BG2:EE)",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Add Bonus Special Ability Only"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shadow Magic: Enhanced Shade Lord (BG2:EE)",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "shadowadept"
+  ]
+}

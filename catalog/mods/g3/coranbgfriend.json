@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "coranbgfriend",
+  "name": "CoranBGFriend",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter"
+  ],
+  "summary": "This mod expands Coran's Friendship talk sequence, adding up to eighteen (18) new banters with the protagonist (and one potential comment by Garrick) for a player character who is not in an active romance with him. If you have The BG1 NPC Project installed, they begin playing after the last regular friendship talk. If the player started and interrupted Coran's The BG1 NPC Project romance, the frie",
+  "version": "v5.2",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/CoranBGFriend"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/CoranBGFriend/releases/download/v5.2/corans-bg-extended-friendship-talks-v5.2.iemod",
+      "github_repo": "Gibberlings3/CoranBGFriend",
+      "release_tag": "v5.2",
+      "asset_glob": "corans-bg-extended-friendship-talks-v5.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "64b81f0827e8aefe5db2b452d8f08f1babaa6b4b637234497dbe2c24d5f11377",
+      "size_bytes": 2429565
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Coran's Extended BG Friendship Talks"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

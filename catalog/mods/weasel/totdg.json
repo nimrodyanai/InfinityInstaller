@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "totdg",
+  "name": "Tales of the Deep Gardens",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "The last thing you remember is Athkatla, the mansions of the Government District. You hear voices and footsteps... You are not alone in this unknown place.",
+  "version": "12.97",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/tales-of-the-deep-gardens/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/tales-of-the-deep-gardens/?wpdmdl=68",
+      "archive_type": "zip",
+      "sha256": "a9f6c31efd7b134aff8f8a5a990a2d4363f04000b953395fbb702e7f5e23db5a",
+      "size_bytes": 29941297
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Yes, but don't patch the existing save games"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Colours of Infinity: Tales of the Deep Gardens"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Yes, and patch the existing save games"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Colours of Infinity: Tales of the Deep Gardens"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

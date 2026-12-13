@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "trovador_reo",
+  "name": "Trovador REO",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This mod adds to the game a very special troubadour who will tell for a few gold pieces some never belonged stories. It also adds a shop with curious objects. The mod is available in Spanish only.",
+  "version": "v2.5.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Trovador-REO"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Trovador-REO/releases/download/v2.5.0/trovador-reo-v2.5.0.iemod",
+      "github_repo": "Spellhold-Studios/Trovador-REO",
+      "release_tag": "v2.5.0",
+      "asset_glob": "trovador-reo-v2.5.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "a71bfa4a758f4d103fb491d7a74dbde13f3bab28335ef91a021676c2b12d77fd",
+      "size_bytes": 2983930
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 0"
+      },
+      "label": "trovador_reo",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "trovador"
+  ]
+}

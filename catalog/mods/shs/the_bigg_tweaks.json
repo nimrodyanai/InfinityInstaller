@@ -1,0 +1,565 @@
+{
+  "schema_version": 1,
+  "id": "the_bigg_tweaks",
+  "name": "The Bigg Tweaks",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "The-Bigg-Tweaks",
+  "version": "v2.61",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/The-Bigg-Tweaks"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/The-Bigg-Tweaks/releases/download/v2.61/tb_tweaks_windows_2.61.exe",
+      "github_repo": "Spellhold-Studios/The-Bigg-Tweaks",
+      "release_tag": "v2.61",
+      "asset_glob": "tb_tweaks_windows_2.61.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "6a08670a3c57bd972e274f1f2166e4cfdb420b2764ede9aac7f7c0f57f8127a1",
+      "size_bytes": 1111368,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/The-Bigg-Tweaks/releases/download/v2.61/tb_tweaks_linux_2.61.zip",
+      "github_repo": "Spellhold-Studios/The-Bigg-Tweaks",
+      "release_tag": "v2.61",
+      "asset_glob": "tb_tweaks_linux_2.61.zip",
+      "archive_type": "zip",
+      "sha256": "d4ac9f8af3a480dfba1f27338149a9748e33c29cbe5e3572c70a5f1ac1a8c4ea",
+      "size_bytes": 463891,
+      "platform_filter": [
+        "linux"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Deprecated component."
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Deprecated component."
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Deprecated component."
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Deprecated component."
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Deprecated component."
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Deprecated component."
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Deprecated component."
+      }
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Nature's Beauty Tweak."
+      }
+    },
+    {
+      "designated": 150,
+      "name": {
+        "en": "Imprisonment Fix."
+      }
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Flesh to Stone Fix."
+      }
+    },
+    {
+      "designated": 300,
+      "name": {
+        "en": "Drop Weapons in Panic Effect Removal."
+      }
+    },
+    {
+      "designated": 1000,
+      "name": {
+        "en": "Unlimited Limited Wish & Wish."
+      }
+    },
+    {
+      "designated": 1200,
+      "name": {
+        "en": "Convenient Wish."
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "More cheating Wishes:"
+    },
+    {
+      "designated": 1250,
+      "name": {
+        "en": "Cheesy Limited Wish & Wish."
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "More cheating Wishes:"
+    },
+    {
+      "designated": 1400,
+      "name": {
+        "en": "Cheesy Limited Wish."
+      }
+    },
+    {
+      "designated": 2000,
+      "name": {
+        "en": "Funny dialogue."
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Improved Difficulty System."
+    },
+    {
+      "designated": 2050,
+      "name": {
+        "en": "Serious dialogue (recommended)."
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Improved Difficulty System."
+    },
+    {
+      "designated": 2500,
+      "name": {
+        "en": "Light."
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Faster Romances:"
+    },
+    {
+      "designated": 2550,
+      "name": {
+        "en": "Medium."
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Faster Romances:"
+    },
+    {
+      "designated": 2600,
+      "name": {
+        "en": "Heavy."
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Faster Romances:"
+    },
+    {
+      "designated": 3000,
+      "name": {
+        "en": "No stats requirements for items."
+      }
+    },
+    {
+      "designated": 3500,
+      "name": {
+        "en": "Always"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "WSPATCK for all (Taimon)"
+    },
+    {
+      "designated": 3550,
+      "name": {
+        "en": "Only for ** and up"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "WSPATCK for all (Taimon)"
+    },
+    {
+      "designated": 3600,
+      "name": {
+        "en": "Everybody gets ApR from proficiency, only Warriors from level"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "WSPATCK for all (Taimon)"
+    },
+    {
+      "designated": 4000,
+      "name": {
+        "en": "3rd edition style Strength"
+      }
+    },
+    {
+      "designated": 4500,
+      "name": {
+        "en": "3rd edition style Dexterity"
+      }
+    },
+    {
+      "designated": 5000,
+      "name": {
+        "en": "3rd edition style Constitution"
+      }
+    },
+    {
+      "designated": 5500,
+      "name": {
+        "en": "3rd edition style Intelligence"
+      }
+    },
+    {
+      "designated": 6000,
+      "name": {
+        "en": "3rd edition style Wisdom"
+      }
+    },
+    {
+      "designated": 6500,
+      "name": {
+        "en": "3rd edition style Charisma"
+      }
+    },
+    {
+      "designated": 7000,
+      "name": {
+        "en": "Druids can wear metal items"
+      }
+    },
+    {
+      "designated": 7500,
+      "name": {
+        "en": "5 points for a full BGT game; nobody can advance over their racial maximum."
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Gain stats as you level up"
+    },
+    {
+      "designated": 7550,
+      "name": {
+        "en": "5 points for a full BGT game; only the main character can advance over their racial maximum."
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Gain stats as you level up"
+    },
+    {
+      "designated": 7600,
+      "name": {
+        "en": "5 points for a full BGT game; everybody can advance over their racial maximum."
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Gain stats as you level up"
+    },
+    {
+      "designated": 7650,
+      "name": {
+        "en": "One point every 4 levels and one point every chapter; everybody can advance over their racial maximum (@vgur)"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Gain stats as you level up"
+    },
+    {
+      "designated": 7675,
+      "name": {
+        "en": "5 points for a full BGT game; everybody can advance exactly one point over their racial maximum; not retroactive (Quester)."
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Gain stats as you level up"
+    },
+    {
+      "designated": 8000,
+      "name": {
+        "en": "Trivial dual-classing."
+      }
+    },
+    {
+      "designated": 8500,
+      "name": {
+        "en": "Always"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Party Members can facestab too!"
+    },
+    {
+      "designated": 8550,
+      "name": {
+        "en": "Only when under the effect of Non-Detection"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Party Members can facestab too!"
+    },
+    {
+      "designated": 9000,
+      "name": {
+        "en": "100% of mages drop spellbooks, spellbooks contain 100% of memorized spells."
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Mages drop spellbooks."
+    },
+    {
+      "designated": 9010,
+      "name": {
+        "en": "100% of mages drop spellbooks, spellbooks contain 75% of memorized spells."
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Mages drop spellbooks."
+    },
+    {
+      "designated": 9020,
+      "name": {
+        "en": "100% of mages drop spellbooks, spellbooks contain 50% of memorized spells."
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Mages drop spellbooks."
+    },
+    {
+      "designated": 9030,
+      "name": {
+        "en": "100% of mages drop spellbooks, spellbooks contain 25% of memorized spells."
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Mages drop spellbooks."
+    },
+    {
+      "designated": 9040,
+      "name": {
+        "en": "75% of mages drop spellbooks, spellbooks contain 100% of memorized spells."
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Mages drop spellbooks."
+    },
+    {
+      "designated": 9050,
+      "name": {
+        "en": "75% of mages drop spellbooks, spellbooks contain 75% of memorized spells."
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Mages drop spellbooks."
+    },
+    {
+      "designated": 9060,
+      "name": {
+        "en": "75% of mages drop spellbooks, spellbooks contain 50% of memorized spells."
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Mages drop spellbooks."
+    },
+    {
+      "designated": 9070,
+      "name": {
+        "en": "75% of mages drop spellbooks, spellbooks contain 25% of memorized spells."
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Mages drop spellbooks."
+    },
+    {
+      "designated": 9080,
+      "name": {
+        "en": "50% of mages drop spellbooks, spellbooks contain 100% of memorized spells."
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Mages drop spellbooks."
+    },
+    {
+      "designated": 9090,
+      "name": {
+        "en": "50% of mages drop spellbooks, spellbooks contain 75% of memorized spells."
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Mages drop spellbooks."
+    },
+    {
+      "designated": 9100,
+      "name": {
+        "en": "50% of mages drop spellbooks, spellbooks contain 50% of memorized spells."
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Mages drop spellbooks."
+    },
+    {
+      "designated": 9110,
+      "name": {
+        "en": "50% of mages drop spellbooks, spellbooks contain 25% of memorized spells."
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Mages drop spellbooks."
+    },
+    {
+      "designated": 9120,
+      "name": {
+        "en": "25% of mages drop spellbooks, spellbooks contain 100% of memorized spells."
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Mages drop spellbooks."
+    },
+    {
+      "designated": 9130,
+      "name": {
+        "en": "25% of mages drop spellbooks, spellbooks contain 75% of memorized spells."
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Mages drop spellbooks."
+    },
+    {
+      "designated": 9140,
+      "name": {
+        "en": "25% of mages drop spellbooks, spellbooks contain 50% of memorized spells."
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Mages drop spellbooks."
+    },
+    {
+      "designated": 9150,
+      "name": {
+        "en": "25% of mages drop spellbooks, spellbooks contain 25% of memorized spells."
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Mages drop spellbooks."
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

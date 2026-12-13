@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "id": "tyrisflare",
+  "name": "TyrisFlare",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "Meet Tyris Flare, a red-haired amazon who can kick ass and hurl fire!  Sound familiar? That's because I decided to have a nostalgia trip and recreate a character from ye olde Golden Axe computer games that were released on the Sega Mega Drive (or Genesis in America) and arcade machines in the 90s.",
+  "version": "v12",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/TyrisFlare"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/TyrisFlare/releases/download/v12/tyris-flare-npc-v12.iemod",
+      "github_repo": "Gibberlings3/TyrisFlare",
+      "release_tag": "v12",
+      "asset_glob": "tyris-flare-npc-v12.iemod",
+      "archive_type": "iemod",
+      "sha256": "4f45107d3cdf26cff5c4081842830b02e3d482fcffbfc15856e174754c959cf9",
+      "size_bytes": 22064279
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Tyris Flare NPC"
+      }
+    },
+    {
+      "designated": 101,
+      "name": {
+        "en": "Alternate Portrait 1"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Tyris Portraits"
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "Alternate Portrait 2"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Tyris Portraits"
+    },
+    {
+      "designated": 103,
+      "name": {
+        "en": "Alternate Portrait 3"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Tyris Portraits"
+    },
+    {
+      "designated": 104,
+      "name": {
+        "en": "Alternate Portrait 4"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Tyris Portraits"
+    },
+    {
+      "designated": 105,
+      "name": {
+        "en": "Alternate Portrait 5"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Tyris Portraits"
+    },
+    {
+      "designated": 106,
+      "name": {
+        "en": "Alternate Portrait 6"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Tyris Portraits"
+    },
+    {
+      "designated": 107,
+      "name": {
+        "en": "Alternate Portrait 7"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Tyris Portraits"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

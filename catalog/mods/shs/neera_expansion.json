@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "id": "neera_expansion",
+  "name": "Neera Expansion",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest"
+  ],
+  "summary": "This mod adds a series of dialogues to the lovely elven wild mage Neera, in an effort to help flesh her out and give the game a little more content for those who've played through it a half-million times. For the romantically inclined, it also adds a number of flirts that you can initiate if you force-talk her.",
+  "version": "v1.3.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Neera-Expansion"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Neera-Expansion/releases/download/v1.3.1/neera-expansion-v1.3.1.iemod",
+      "github_repo": "Spellhold-Studios/Neera-Expansion",
+      "release_tag": "v1.3.1",
+      "asset_glob": "neera-expansion-v1.3.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "c2c8f42f812ea07f0321adf5478fad94c3e11fe63326e09805e3823004d2eb52",
+      "size_bytes": 131670
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Neera Expansion"
+      },
+      "label": "neera_expansion",
+      "group": "Neera Expansion content",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "15 minutes"
+      },
+      "label": "neera_expansion_talks_900",
+      "group": "Neera Expansion content",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "30 minutes"
+      },
+      "label": "neera_expansion_talks_1800",
+      "group": "Neera Expansion content",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "1 hour"
+      },
+      "label": "neera_expansion_talks_3600",
+      "group": "Neera Expansion content",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "1.5 hours (default)"
+      },
+      "label": "neera_expansion_talks_5400",
+      "group": "Neera Expansion content",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "2 hours"
+      },
+      "label": "neera_expansion_talks_7200",
+      "group": "Neera Expansion content",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Make Neera romanceable by women"
+      },
+      "label": "neera_romanceable_by_women",
+      "group": "Game romance tweaks"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "REPLY\" ~@28047"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "REPLY\" ~@30920"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "REPLY\" ~@30925"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "REPLY\" ~@30930"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "REPLY\" ~@30935"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "neera"
+  ]
+}

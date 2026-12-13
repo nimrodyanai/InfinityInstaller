@@ -1,19 +1,18 @@
 {
   "schema_version": 1,
   "id": "skiecost",
-  "name": "Skie: The Cost of One Girl's Soul",
+  "name": "Skie: The Cost of One Girl&#039;s Soul",
   "publisher_id": "weasel",
   "authors": [
     "Lava Del'Vortel"
   ],
   "primary_category": "npc_banter_romance",
   "tags": [
-    "skie",
-    "sod",
+    "banter",
     "weasel"
   ],
-  "summary": "Skie plot expansion. Official Weasel Mods page; SHA-256 pending guided download.",
-  "version": "unknown",
+  "summary": "The mod adds a quest that allows to finish the Skie's SoD plot. The second component adds Skie as a joinable BG2EE NPC. The last adds a new shop to BG2EE.",
+  "version": "7.1.2",
   "supported_games": [
     "SOD",
     "EET"
@@ -31,20 +30,59 @@
     }
   ],
   "links": {
-    "homepage": "https://weaselmods.net/skie-the-cost-of-one-girls-soul/"
+    "homepage": "https://downloads.weaselmods.net/download/skie-the-cost-of-one-girls-soul/"
   },
   "sources": [
     {
-      "kind": "manual_browser",
-      "url": "https://weaselmods.net/skie-the-cost-of-one-girls-soul/",
-      "archive_type": "zip"
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/skie-the-cost-of-one-girls-soul/?wpdmdl=92",
+      "archive_type": "zip",
+      "sha256": "b5bb04dd44ef7949d7f2273c2ff37a646b4c04f9390c10ce923fd11fd561b2a5",
+      "size_bytes": 32673365
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "07_npc_banters_crossmod",
-  "default_order_weight": 90,
-  "components": [],
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 1"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "COUNT_2DA_ROWS numcolumns numrows"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "COUNT_2DA_ROWS numcolumns numrows"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Component 221"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Component 222"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Component 200"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

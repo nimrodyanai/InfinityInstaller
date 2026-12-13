@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "haerdalis_swords",
+  "name": "HaerDalis Swords",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This mod allows you to upgrade Haer'Dalis' swords in the Underdark.",
+  "version": "v3.1.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/HaerDalis-Swords"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/HaerDalis-Swords/releases/download/v3.1.0/improved-haerdalis-swords-v3.1.0.iemod",
+      "github_repo": "Spellhold-Studios/HaerDalis-Swords",
+      "release_tag": "v3.1.0",
+      "asset_glob": "improved-haerdalis-swords-v3.1.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "79ee6d6258cf8d3e088bce869d61338cdd443a1f79ddb37b5f104807e9a0458c",
+      "size_bytes": 2296290
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Improved Haer'Dalis' swords (special for Kania)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "swordap"
+  ]
+}

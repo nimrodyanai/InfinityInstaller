@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "super_firkraag",
+  "name": "Super Firkraag",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This mod seeks to make Firkraag even tougher than his \"Improved\" incarnation in the Tactics mod.",
+  "version": "v1.6",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Super-Firkraag"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Super-Firkraag/releases/download/v1.6/super-firkraag-v1.6.iemod",
+      "github_repo": "Spellhold-Studios/Super-Firkraag",
+      "release_tag": "v1.6",
+      "asset_glob": "super-firkraag-v1.6.iemod",
+      "archive_type": "iemod",
+      "sha256": "94c171773cb3957fbb3381e4b3dfac4e7f8f168941669a7e743813c2994e723a",
+      "size_bytes": 2280059
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 11"
+      },
+      "label": "super_firkraag",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "firkraag"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "minerva",
+  "name": "Minerva",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "artisan"
+  ],
+  "summary": "Minerva NPC from The Artisan.",
+  "version": "v1.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/MinervaNPC/archive/refs/tags/v1.1.zip",
+      "github_repo": "TheArtisanBG/MinervaNPC",
+      "release_tag": "v1.1",
+      "asset_glob": "v1.1.zip",
+      "archive_type": "zip",
+      "sha256": "c97a938fb981d23d67416f9026b0b418fc17a23530c9f6a8b8ee51dbf44adc6a",
+      "size_bytes": 18490079
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 36,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Minerva NPC for Icewind Dale: Enhanced Edition"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "minervanpc"
+  ]
+}

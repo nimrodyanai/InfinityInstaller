@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "sword_and_fist",
+  "name": "sword and fist",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "Sword and Fist adds new options for those using warrior classes: Fighters, Monks and perhaps eventually Barbarians.",
+  "version": "v12",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/sword_and_fist"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/sword_and_fist/releases/download/v12/sword-and-fist-v12.iemod",
+      "github_repo": "Gibberlings3/sword_and_fist",
+      "release_tag": "v12",
+      "asset_glob": "sword-and-fist-v12.iemod",
+      "archive_type": "iemod",
+      "sha256": "fe06d36911a57aa5ffee0fe532bb263c835fae15b6932640a1e97148bd92836b",
+      "size_bytes": 972470
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Monk Remix"
+      },
+      "label": "cd_sf_monk_remix"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Install Hexblade fighter kit"
+      },
+      "label": "cd_sf_hexblade"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Install Duelist fighter kit"
+      },
+      "label": "cd_sf_duelist"
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Install Fist of Order fighter kit"
+      },
+      "label": "cd_sf_fist_of_order"
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Install Blackguard fighter kit"
+      },
+      "label": "cd_sf_blackguard",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Install Duskblade fighter kit (by ronin69hof, ronin69hof@gmail.com"
+      },
+      "label": "cd_sf_duskblade"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

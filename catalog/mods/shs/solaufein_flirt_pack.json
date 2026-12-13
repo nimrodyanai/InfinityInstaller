@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "solaufein_flirt_pack",
+  "name": "Solaufein Flirt Pack",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter"
+  ],
+  "summary": "This Mod does nothing more than add a bit of extra content to Weimer's excellent Solaufein Romance Mod.",
+  "version": "v1.2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Solaufein-Flirt-Pack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Solaufein-Flirt-Pack/releases/download/v1.2/solaufein-flirt-pack-v1.2.iemod",
+      "github_repo": "Spellhold-Studios/Solaufein-Flirt-Pack",
+      "release_tag": "v1.2",
+      "asset_glob": "solaufein-flirt-pack-v1.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "e714304fecc66c284b0d276db855c01b5ec3eb112edf56aebaf48bdcca77f6f2",
+      "size_bytes": 2312379
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The RPG Solaufein Flirt Pack for BG2 (Rated NC17)"
+      },
+      "label": "solaufein_flirt_pack",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "rpgsolaflirtpack"
+  ]
+}

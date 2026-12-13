@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "sword_of_noober",
+  "name": "Sword of Noober",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "The Sword of Noober introduces a brand new sword to the game. This sword talks too much, is overly powerful, and is pretty useless, but it might make you laugh or even smile.",
+  "version": "v2.1.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Sword-of-Noober"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Sword-of-Noober/releases/download/v2.1.1/the-sword-of-noober-2.1.1.iemod",
+      "github_repo": "Spellhold-Studios/Sword-of-Noober",
+      "release_tag": "v2.1.1",
+      "asset_glob": "the-sword-of-noober-2.1.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "163f94a7db883173f5d9c17710ed3a7ab2120aa957d450c5b018295e542caf01",
+      "size_bytes": 2277904
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Sword of Noober"
+      },
+      "label": "the_sword_of_noober",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "tnoober"
+  ]
+}

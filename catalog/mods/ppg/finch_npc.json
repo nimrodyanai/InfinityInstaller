@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "finch_npc",
+  "name": "Finch NPC",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "An NPC Mod for Baldur's Gate (Tutu, BGT, BG:EE, EET)",
+  "version": "v6.0",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/Finch_NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/Finch_NPC/releases/download/v6.0/finch-npc-mod-v6.0.iemod",
+      "github_repo": "Pocket-Plane-Group/Finch_NPC",
+      "release_tag": "v6.0",
+      "asset_glob": "finch-npc-mod-v6.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "01ddedd7d68625363963be7061ce38b63cb21ed488e949b09473f1f8868c81a9",
+      "size_bytes": 5194613
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 14"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "finchnpc"
+  ]
+}

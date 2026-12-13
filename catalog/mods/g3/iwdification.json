@@ -47,11 +47,234 @@
       "sha256": "4af9d463d3b4afe1e296fe056b6c93e9b6b95e5bcb5541eca81dcbb8ba15db3f"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "09_spells",
   "default_order_weight": 30,
-  "components": [],
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Icewind Dale Casting Graphics (Andyr)"
+      },
+      "label": "cd_tweaks_iwd_casting_graphics",
+      "group": "Miscellaneous Changes"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Commoners Use Drab Colors"
+      },
+      "label": "cd_tweaks_drab_commoners",
+      "group": "Miscellaneous Changes"
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Two-Handed Axe Item Pack"
+      },
+      "label": "cd_iwdification_2h_axes",
+      "group": "Miscellaneous Changes"
+    },
+    {
+      "designated": 90,
+      "name": {
+        "en": "Expanded Polymorph Self"
+      },
+      "label": "cd_iwdification_expanded_polymorph_self",
+      "group": "Miscellaneous Changes"
+    },
+    {
+      "designated": 130,
+      "name": {
+        "en": "Use IWD Damage Animations"
+      },
+      "label": "cd_iwdification_damage_animations",
+      "group": "Miscellaneous Changes"
+    },
+    {
+      "designated": 140,
+      "name": {
+        "en": "Add High Quality Items"
+      },
+      "label": "cd_iwdification_randomized_equipment_hq",
+      "group": "Miscellaneous Changes",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 141,
+      "name": {
+        "en": "Do Not Add High Quality Items"
+      },
+      "label": "cd_iwdification_randomized_equipment",
+      "group": "Miscellaneous Changes",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 190,
+      "name": {
+        "en": "Increase Spear Damage"
+      },
+      "label": "cd_iwdification_spear_damage",
+      "group": "Miscellaneous Changes"
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Bard Class Update: Add IWD Bard Songs"
+      },
+      "label": "cd_iwdification_bard_songs",
+      "group": "Class Updates"
+    },
+    {
+      "designated": 180,
+      "name": {
+        "en": "Bard Class Update: Selectable Bard Songs for Jesters and Skalds"
+      },
+      "label": "cd_iwdification_bard_kit_selectable_songs",
+      "group": "Class Updates"
+    },
+    {
+      "designated": 150,
+      "name": {
+        "en": "Bard Class Update: Use IWD Spell Progression"
+      },
+      "label": "cd_tweaks_bard_spell_progression_unnerfed",
+      "group": "Class Updates"
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "Druid Class Update: Use IWD Shapeshifting and Ability Progression"
+      },
+      "label": "cd_iwdification_druid_abilities",
+      "group": "Class Updates"
+    },
+    {
+      "designated": 71,
+      "name": {
+        "en": "Druid Class Update: Allow Elves to be Druids"
+      },
+      "label": "cd_iwdification_elven_druids",
+      "group": "Class Updates"
+    },
+    {
+      "designated": 72,
+      "name": {
+        "en": "deprecated"
+      }
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Paladin Class Update: IWD Abilities and Skills"
+      },
+      "label": "cd_iwdification_paladin_abilities",
+      "group": "Class Updates"
+    },
+    {
+      "designated": 160,
+      "name": {
+        "en": "Paladin Class Update: Use IWD Spell Progression"
+      },
+      "label": "cd_tweaks_paladin_spell_progression_iwd",
+      "group": "Class Updates"
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Change Tracking for all rangers and ranger kits"
+      },
+      "group": "Class Updates",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 111,
+      "name": {
+        "en": "Change Tracking only for non-kitted rangers"
+      },
+      "group": "Class Updates",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 170,
+      "name": {
+        "en": "Ranger Class Update: Use IWD Spell Progression"
+      },
+      "label": "cd_tweaks_ranger_spell_progression_iwd",
+      "group": "Class Updates"
+    },
+    {
+      "designated": 120,
+      "name": {
+        "en": "Add evasion to thieves and all thief kits"
+      },
+      "label": "cd_iwdification_thief_evasion",
+      "group": "Class Updates",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 121,
+      "name": {
+        "en": "Add evasion only to non-kitted thieves"
+      },
+      "label": "cd_iwdification_thief_evasion_no_kits",
+      "group": "Class Updates",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "IWD Arcane Spell Pack"
+      },
+      "label": "cd_iwdification_arcane_spells",
+      "group": "Additional Spells"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "IWD Divine Spell Pack"
+      },
+      "label": "cd_iwdification_divine_spells",
+      "group": "Additional Spells"
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "Additional Portrait Icons"
+      },
+      "label": "cd_iwdification_obg2_portrait_icons",
+      "group": "Additional Spells"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "rasaadexpansion",
+  "name": "Rasaad Expansion (BG1)",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "rasaad",
+    "artisan"
+  ],
+  "summary": "Expands Rasaad in BG1.",
+  "version": "git-b71f3d13c3b2",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/Rasaad-Expansion-BG1/archive/b71f3d13c3b2b3aa532bfff63bd27506c9ce41d5.zip",
+      "github_repo": "TheArtisanBG/Rasaad-Expansion-BG1",
+      "release_tag": "git-b71f3d13c3b2",
+      "asset_glob": "b71f3d13c3b2b3aa532bfff63bd27506c9ce41d5.zip",
+      "archive_type": "zip",
+      "sha256": "2fe29d68997aee2465adf97dca3cd7b9e00790e3c1d87dd697e479283c5596ef",
+      "size_bytes": 1125780
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 38,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Rasaad Expansion for Baldur's Gate: Enhanced Edition"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "artisans_rasaad_bg1"
+  ]
+}

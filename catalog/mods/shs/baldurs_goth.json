@@ -1,0 +1,506 @@
+{
+  "schema_version": 1,
+  "id": "baldurs_goth",
+  "name": "Baldurs Goth",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "Baldurs-Goth",
+  "version": "v2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Baldurs-Goth"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Baldurs-Goth/releases/download/v2/bgoth-v2.zip",
+      "github_repo": "Spellhold-Studios/Baldurs-Goth",
+      "release_tag": "v2",
+      "asset_glob": "bgoth-v2.zip",
+      "archive_type": "zip",
+      "sha256": "ac226ef8249b2ed82b7b83dc062bc97683b9c4165a4b12098a39e5e748987e9b",
+      "size_bytes": 16176969
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "New Portraits and Changed Paperdoll Colours"
+      },
+      "group": "Baldur's Goth II",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "New Portraits Only"
+      },
+      "group": "Baldur's Goth II",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Baldur's Goth II - New Main Screen Images"
+      },
+      "group": "Baldur's Goth II"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Aerie by Dymphna"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Mirabou Cloak Aerie by SisterSinister"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Mirabou Hat Aerie by SisterSinister"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Aerie with Boa by SisterSinister"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Aerie with Feather Neckline by SisterSinister"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Alora by Xenobia"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Anomen by Dymphna"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Darker Anomen by Dymphna"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Cernd by Dymphna"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Cernd in Black by SisterSinister"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Cernd in Purple by SisterSinister"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Cernd in Red by SisterSinister"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Cernd in Wine by SisterSinister"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Dynaheir by Xenobia"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Edwin by Archmage Silver"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Edwin by Xenobia"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Eldoth by Xenobia"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Haer'Dalis by Dymphna"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Darker Haer'Dalis by SisterSinister"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Less-Dark Haer'Dalis by SisterSinister"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Imoen by Xenobia"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Cotton Candy Imoen by SisterSinister"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Pink Imoen by SisterSinister"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Purple Imoen by SisterSinister"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Imoen by Xenobia"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Jaheira by Dymphna"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Jaheira without Lipring by Dymphna"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Straight Hair Jaheira by MajorTomSawyer"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Hooded Jaheira by MajorTomSawyer"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Jan by Dymphna"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Keldorn by Dymphna"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Korgan by Dymphna"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Mazzy by Dymphna"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 36,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Mazzy by SisterSinister"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 37,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Scary Mazzy by SisterSinister"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 38,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Melissan by MTS"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 39,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Minsc by SisterSinister"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Minsc by Xenobia"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Nalia by Dymphna"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Sarevok by Dymphna"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 43,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Skie by Xenobia"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 44,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Alternate Viconia by Dymphna"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 45,
+      "name": {
+        "en": "Baldur's Goth Expansion Pack - Woman 1 by Xenobia"
+      },
+      "group": "Baldur's Goth Expansion Pack"
+    },
+    {
+      "designated": 46,
+      "name": {
+        "en": "Cross Goth - Fabio from The Secret of Bone Hill"
+      },
+      "group": "Cross Goth"
+    },
+    {
+      "designated": 47,
+      "name": {
+        "en": "Cross Goth - Indira by Ghreyfain"
+      },
+      "group": "Cross Goth"
+    },
+    {
+      "designated": 48,
+      "name": {
+        "en": "Cross Goth - Mulgore by Grave"
+      },
+      "group": "Cross Goth"
+    },
+    {
+      "designated": 49,
+      "name": {
+        "en": "Cross Goth - Mur'Neth by Andyr"
+      },
+      "group": "Cross Goth"
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Cross Goth - Xavia by Grave"
+      },
+      "group": "Cross Goth"
+    },
+    {
+      "designated": 51,
+      "name": {
+        "en": "Cross Goth - Allison by MTS"
+      },
+      "group": "Cross Goth"
+    },
+    {
+      "designated": 52,
+      "name": {
+        "en": "Cross Goth - Black Hair Chloe by K'aeloree"
+      },
+      "group": "Cross Goth"
+    },
+    {
+      "designated": 53,
+      "name": {
+        "en": "Cross Goth - Red Hair Chloe by K'aeloree"
+      },
+      "group": "Cross Goth"
+    },
+    {
+      "designated": 54,
+      "name": {
+        "en": "Cross Goth - Goo by MTS"
+      },
+      "group": "Cross Goth"
+    },
+    {
+      "designated": 55,
+      "name": {
+        "en": "Cross Goth - Kitanya by Dymphna"
+      },
+      "group": "Cross Goth"
+    },
+    {
+      "designated": 56,
+      "name": {
+        "en": "Cross Goth - Kiyone by MTS"
+      },
+      "group": "Cross Goth"
+    },
+    {
+      "designated": 57,
+      "name": {
+        "en": "Cross Goth - Kova by SisterSinister"
+      },
+      "group": "Cross Goth"
+    },
+    {
+      "designated": 58,
+      "name": {
+        "en": "Cross Goth - Kari the Kobold by MTS"
+      },
+      "group": "Cross Goth"
+    },
+    {
+      "designated": 59,
+      "name": {
+        "en": "Cross Goth - Pierced Kari the Kobold by MTS"
+      },
+      "group": "Cross Goth"
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Cross Goth - Sheena the Half-Red Dragon by MTS"
+      },
+      "group": "Cross Goth"
+    },
+    {
+      "designated": 61,
+      "name": {
+        "en": "Cross Goth - Sheena the Half-Red Dragon by SisterSinister"
+      },
+      "group": "Cross Goth"
+    },
+    {
+      "designated": 62,
+      "name": {
+        "en": "Cross Goth - Wikaede by Archmage Silver"
+      },
+      "group": "Cross Goth"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "bgoth"
+  ]
+}

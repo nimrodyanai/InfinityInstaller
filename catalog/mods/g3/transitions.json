@@ -46,11 +46,239 @@
       "sha256": "3ef88dc2df48cc719190deaf3e0392326488a7aec2b944aec55ae5f4092be137"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "05_quests_encounters",
   "default_order_weight": 95,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Main component: Allow continued play after Sarevok and/or Irenicus is defeated"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Use BGI ending movie as a dream and give new bhaal-spawn power at first rest"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Equipped"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Give Sarevok his armor, helm, and sword",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "In inventory only"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Give Sarevok his armor, helm, and sword",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Use EndlessBG1's handling of Sarevok's equipment, if available, else use Option 2"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Give Sarevok his armor, helm, and sword",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Those supporters that are still alive when Sarevok dies immediately flee the area (to give more clean-up quests)"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Clean-up Quests",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Behavior of the Sarevok's supporters in the final BGI battle is unchanged"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Clean-up Quests",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Option 1 and use gentler Tamoko quest"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Clean-up Quests",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Option 2 and use gentler Tamoko quest"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Clean-up Quests",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Close quests and rumors that can't be finished after Sarevok is defeated"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Clean up the town folk chatter with regard to Sarevok"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Clean up the wounded from the thieves' maze"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Elminster makes an appearance outside of the Ducal Palace"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "Duke Eltan's reward option: House near Ducal Palace"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 71,
+      "name": {
+        "en": "Duke Eltan's reward option: Cabin in High Hedge"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 72,
+      "name": {
+        "en": "Duke Eltan's reward option: Gray house in NW Beregost"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 73,
+      "name": {
+        "en": "Duke Eltan's reward option: House across from Flaming Fist compound"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "Add Waves of Refugees to Baldur's Gate"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 130,
+      "name": {
+        "en": "Use abbreviated capture scene leading to BG2"
+      }
+    },
+    {
+      "designated": 140,
+      "name": {
+        "en": "Use Irenicus in hell movie to restore Bhaal-spawn powers after he is defeated"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

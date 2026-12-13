@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "shadows_over_soubar",
+  "name": "Shadows over Soubar",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This mod for Baldur's Gate II adds many new quests, characters, and areas. The player travels to the town of Soubar, where the Bhaalspawn's powers are sorely needed.",
+  "version": "v2.1.3",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Shadows-over-Soubar"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Shadows-over-Soubar/releases/download/v2.1.3/shadows-over-soubar-2.1.3.iemod",
+      "github_repo": "Spellhold-Studios/Shadows-over-Soubar",
+      "release_tag": "v2.1.3",
+      "asset_glob": "shadows-over-soubar-2.1.3.iemod",
+      "archive_type": "iemod",
+      "sha256": "c751d7cfd3046de80a30c7a84dc4582475193b91bda5ee2d1a3b95b7feb1a226",
+      "size_bytes": 219518410
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 20000"
+      },
+      "label": "shadows_over_soubar"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Alternative Soubar area (by Cuttooth)"
+      },
+      "label": "sos_alternative_soubar_cuttooth",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Shadows over Soubar Resource biffing"
+      },
+      "label": "sos_resource_biffing",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 20002"
+      },
+      "label": "sos_selence_at_waukeens_promenade_after_meeting_Gaelan"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Remorhaz walking speed adjustment (for ENGLISH version .EXE ONLY!!!)"
+      },
+      "label": "sos_remorhaz_walking_speed_adjustment",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "sos"
+  ]
+}

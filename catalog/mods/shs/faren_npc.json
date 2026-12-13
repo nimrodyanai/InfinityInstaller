@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "id": "faren_npc",
+  "name": "Faren NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "Faren-NPC",
+  "version": "v3",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Faren-NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Faren-NPC/releases/download/v3/Faren-v3.zip",
+      "github_repo": "Spellhold-Studios/Faren-NPC",
+      "release_tag": "v3",
+      "asset_glob": "Faren-v3.zip",
+      "archive_type": "zip",
+      "sha256": "b7161b75cdcbf5272b707498099defe354865c68e81c50ade101f1f74fd85ff5",
+      "size_bytes": 8901854
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Faren NPC for Baldur's Gate II"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "COMPILE ~Faren/dialogues/FHF25.d"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Martial configuration"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Rogue configuration"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Adrian Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/adrian/fhfadr25.d"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Ajantis Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/ajantis/fhfaj25.d"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Amber Content (Shadows of Amn content only)"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Angelo Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/angelo/fhfang25.d"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Arath Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/arath/fhfara25.d"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Auren Aseph Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/aurenaseph/fhfaur25.d"
+      }
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Beyond the Law Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Branwen Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/branwen/fhfbr25.d"
+      }
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Chloe Content (Shadows of Amn content only)"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Coran Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/coran/fhfcor25.d"
+      }
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Dace Linton Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/dace/fhfdac25.d"
+      }
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Darian Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/darian/fhfdar25.d"
+      }
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "de'Arnise Romance Content (Shadows of Amn content only)"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Edwin Romance Content (Shadows of Amn content only)"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Fade Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/fade/fhffad25.d"
+      }
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Haldamir Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Isra Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/isra/fhfisr25.d"
+      }
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Iylos Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Kelsey Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/kelsey/fhfkls25.d"
+      }
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "Keto Content (Shadows of Amn content only)"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 36,
+      "name": {
+        "en": "Luxley Family Content (Shadows of Amn content only)"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 37,
+      "name": {
+        "en": "Nathaniel Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 38,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/nathaniel/fhfn25.d"
+      }
+    },
+    {
+      "designated": 39,
+      "name": {
+        "en": "Nephele Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/nephele/fhfnep25.d"
+      }
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "Ninde Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/ninde/fhfni25.d"
+      }
+    },
+    {
+      "designated": 43,
+      "name": {
+        "en": "Romantic Encounters Content (can be installed before or after Romantic Encounters)"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 44,
+      "name": {
+        "en": "Saerileth Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 45,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/saerileth/fhfsl25.d"
+      }
+    },
+    {
+      "designated": 46,
+      "name": {
+        "en": "Sarah Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 47,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/sarah/fhfsr25.d"
+      }
+    },
+    {
+      "designated": 48,
+      "name": {
+        "en": "Solaufein Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 49,
+      "name": {
+        "en": "Tashia Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/tashia/fhftas25.d"
+      }
+    },
+    {
+      "designated": 51,
+      "name": {
+        "en": "Tiax Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 52,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/tiax/fhftia25.d"
+      }
+    },
+    {
+      "designated": 53,
+      "name": {
+        "en": "Tsujatha Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 54,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/tsujatha/fhftsu25.d"
+      }
+    },
+    {
+      "designated": 55,
+      "name": {
+        "en": "Xan Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 56,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/xan/fhfx25.d"
+      }
+    },
+    {
+      "designated": 57,
+      "name": {
+        "en": "Xulaye Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 58,
+      "name": {
+        "en": "Yasraena Content"
+      },
+      "group": "Crossmod Content"
+    },
+    {
+      "designated": 59,
+      "name": {
+        "en": "COMPILE ~Faren/crossmod/yasraena/fhfyas25.d"
+      }
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Yeslick Content (Shadows of Amn content only)"
+      },
+      "group": "Crossmod Content"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "faren"
+  ]
+}

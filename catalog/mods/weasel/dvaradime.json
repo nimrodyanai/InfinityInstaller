@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "dvaradime",
+  "name": "Dvaradime",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "DVARADIME NPC for BG2EE INTRODUCTION The mod adds a new companion to BG2EE: Dvaradime, a dwarven fighter / mage / thief of good alignment. You may encounter him right after you enter the Waukeen&#8217;s Promenade (he&#8217;s near the ruined house, northern-west of the Imoen abduction scene). &#8220;",
+  "version": "1.6",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/dvaradime/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/dvaradime/?wpdmdl=647",
+      "archive_type": "zip",
+      "sha256": "c80d76606522ff29137b72a0ac68539b8bf8ee02062d3367ac5c65b0141a97cf",
+      "size_bytes": 14225955
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Dvaradime - Baldur's Gate 2: EE NPC"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Dvaradime - Player-Initiated Dialogue"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

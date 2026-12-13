@@ -1,0 +1,967 @@
+{
+  "schema_version": 1,
+  "id": "eet_tweaks",
+  "name": "EET Tweaks",
+  "publisher_id": "g3",
+  "authors": [
+    "K4thos"
+  ],
+  "primary_category": "rules_tweaks",
+  "tags": [
+    "eet",
+    "tweaks"
+  ],
+  "summary": "Optional EET convenience and continuity tweaks. Official K4thos tag zipball (no packaged GitHub assets).",
+  "version": "v1.12",
+  "supported_games": [
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/K4thos/EET_Tweaks"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/K4thos/EET_Tweaks/archive/refs/tags/v1.12.zip",
+      "github_repo": "K4thos/EET_Tweaks",
+      "release_tag": "v1.12",
+      "asset_glob": "v1.12.zip",
+      "archive_type": "zip",
+      "sha256": "c43b8a070755a52ef8eff8c3865be203545a01b4a75e0e6474ea1d5aa975880c",
+      "size_bytes": 17068287
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "11_rules_tweaks",
+  "default_order_weight": 20,
+  "components": [
+    {
+      "designated": 1000,
+      "name": {
+        "en": "BG1"
+      },
+      "group": "Consistent NPCs",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1001,
+      "name": {
+        "en": "BG2"
+      },
+      "group": "Consistent NPCs",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1010,
+      "name": {
+        "en": "BG1"
+      },
+      "group": "Consistent NPCs",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1011,
+      "name": {
+        "en": "BG2"
+      },
+      "group": "Consistent NPCs",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1012,
+      "name": {
+        "en": "SoD"
+      },
+      "group": "Consistent NPCs",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1020,
+      "name": {
+        "en": "BG1"
+      },
+      "group": "Consistent NPCs",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1021,
+      "name": {
+        "en": "BG2"
+      },
+      "group": "Consistent NPCs",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1030,
+      "name": {
+        "en": "BG1"
+      },
+      "group": "Consistent NPCs",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1031,
+      "name": {
+        "en": "BG2"
+      },
+      "group": "Consistent NPCs",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1040,
+      "name": {
+        "en": "BG1"
+      },
+      "group": "Consistent NPCs",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1041,
+      "name": {
+        "en": "BG2"
+      },
+      "group": "Consistent NPCs",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1042,
+      "name": {
+        "en": "SoD"
+      },
+      "group": "Consistent NPCs",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1050,
+      "name": {
+        "en": "Cameo NPCs appearance"
+      },
+      "group": "Consistent NPCs",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1060,
+      "name": {
+        "en": "NPC voices"
+      },
+      "group": "Consistent NPCs",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2000,
+      "name": {
+        "en": "2,950,000"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2001,
+      "name": {
+        "en": "8,000,000"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2002,
+      "name": {
+        "en": "Disabled"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2003,
+      "name": {
+        "en": "Custom value"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2010,
+      "name": {
+        "en": "89,000"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2011,
+      "name": {
+        "en": "161,000"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2012,
+      "name": {
+        "en": "500,000"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2013,
+      "name": {
+        "en": "Custom value"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2020,
+      "name": {
+        "en": "89,000"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2021,
+      "name": {
+        "en": "161,000"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2022,
+      "name": {
+        "en": "500,000"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2023,
+      "name": {
+        "en": "Custom value"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2030,
+      "name": {
+        "en": "2,500,000"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2031,
+      "name": {
+        "en": "2,950,000"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2032,
+      "name": {
+        "en": "8,000,000"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2033,
+      "name": {
+        "en": "Custom value"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2040,
+      "name": {
+        "en": "BG1 values (default)"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2041,
+      "name": {
+        "en": "BG2 values"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2042,
+      "name": {
+        "en": "Vanilla friendly progressive"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2043,
+      "name": {
+        "en": "Disabled"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2044,
+      "name": {
+        "en": "Custom value"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2050,
+      "name": {
+        "en": "Increase to 150%"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2051,
+      "name": {
+        "en": "Decrease to 75%"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2052,
+      "name": {
+        "en": "Decrease to 50%"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2053,
+      "name": {
+        "en": "Decrease to 25%"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2054,
+      "name": {
+        "en": "Decrease to 10%"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2055,
+      "name": {
+        "en": "Disable"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2056,
+      "name": {
+        "en": "Custom value"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2060,
+      "name": {
+        "en": "Increase to 150%"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-12",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2061,
+      "name": {
+        "en": "Decrease to 75%"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-12",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2062,
+      "name": {
+        "en": "Decrease to 50%"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-12",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2063,
+      "name": {
+        "en": "Decrease to 25%"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-12",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2064,
+      "name": {
+        "en": "Decrease to 10%"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-12",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2065,
+      "name": {
+        "en": "Disable"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-12",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2066,
+      "name": {
+        "en": "Custom value"
+      },
+      "group": "XP adjustments",
+      "choice_group": {
+        "group_id": "sub-12",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2070,
+      "name": {
+        "en": "Party XP for quests distributed individually"
+      },
+      "group": "XP adjustments",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2080,
+      "name": {
+        "en": "Party XP for killing creatures distributed individually"
+      },
+      "group": "XP adjustments"
+    },
+    {
+      "designated": 3000,
+      "name": {
+        "en": "Disable hostile reaction after charm"
+      },
+      "group": "Gameplay",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3010,
+      "name": {
+        "en": "PnP spell scroll caster levels"
+      },
+      "group": "Gameplay",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3020,
+      "name": {
+        "en": "Constitution loss & blocked summoning for 1 week"
+      },
+      "group": "Gameplay",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 3021,
+      "name": {
+        "en": "Constitution loss for 1 week"
+      },
+      "group": "Gameplay",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 3022,
+      "name": {
+        "en": "Disabled"
+      },
+      "group": "Gameplay",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 3040,
+      "name": {
+        "en": "Ironman Mode"
+      },
+      "group": "Gameplay",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3050,
+      "name": {
+        "en": "One time area spawn points (no respawning)"
+      },
+      "group": "Gameplay",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4020,
+      "name": {
+        "en": "Higher framerates support"
+      },
+      "group": "Miscellaneous",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4040,
+      "name": {
+        "en": "Import party items to SoA"
+      },
+      "group": "Miscellaneous",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 4050,
+      "name": {
+        "en": "Books/Scrolls categorization"
+      },
+      "group": "Miscellaneous",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4060,
+      "name": {
+        "en": "Wand Case"
+      },
+      "group": "Miscellaneous",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4070,
+      "name": {
+        "en": "Key Ring"
+      },
+      "group": "Miscellaneous"
+    },
+    {
+      "designated": 4080,
+      "name": {
+        "en": "Replace movies"
+      },
+      "group": "Miscellaneous",
+      "choice_group": {
+        "group_id": "sub-14",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 4081,
+      "name": {
+        "en": "Also disable BG1 movies that don't have BG:EE variants"
+      },
+      "group": "Miscellaneous",
+      "choice_group": {
+        "group_id": "sub-14",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

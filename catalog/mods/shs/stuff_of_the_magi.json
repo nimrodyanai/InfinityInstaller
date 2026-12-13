@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "id": "stuff_of_the_magi",
+  "name": "Stuff of the Magi",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This mod adds the Stuff of the Magi set to several creatures",
+  "version": "v6.0.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Stuff-of-the-Magi"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Stuff-of-the-Magi/releases/download/v6.0.0/stuff-of-the-magi-6.0.0.iemod",
+      "github_repo": "Spellhold-Studios/Stuff-of-the-Magi",
+      "release_tag": "v6.0.0",
+      "asset_glob": "stuff-of-the-magi-6.0.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "b4c62af4587f42085607aa6b12bce3b7409fa372c5560ff78b0f0f0d44069338",
+      "size_bytes": 2410974
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Use new, less cheesy items AND Add them to creatures' equipment (recommended)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Stuff of the Magi",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Use new, less cheesy items AND Add them to creatures' inventory"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Stuff of the Magi",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Use original, overpowered items AND Add them to creatures' equipment"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Stuff of the Magi",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Use original, overpowered items AND Add them to creatures' inventory"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Stuff of the Magi",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "stuffofthemagi"
+  ]
+}

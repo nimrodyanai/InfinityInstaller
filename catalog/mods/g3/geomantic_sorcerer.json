@@ -1,0 +1,652 @@
+{
+  "schema_version": 1,
+  "id": "geomantic_sorcerer",
+  "name": "Geomantic Sorcerer",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits"
+  ],
+  "summary": "The Geomantic Sorcerer Kit is strongly based on the Druidic Sorcerer Kit by Constant Gaw, and resurrected by hlidskialf and loosely based on the Geomancer prestige class from the AD&D 3rd Edition Masters of the Wild manual. The kit combines the sorcerer's spellcasting methods and spells with additional druidic spells and abilities and features its own unique tiered HLA progression and custom spell",
+  "version": "v9",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Geomantic_Sorcerer"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Geomantic_Sorcerer/releases/download/v9/geomantic-sorcerer-kit-v9.iemod",
+      "github_repo": "Gibberlings3/Geomantic_Sorcerer",
+      "release_tag": "v9",
+      "asset_glob": "geomantic-sorcerer-kit-v9.iemod",
+      "archive_type": "iemod",
+      "sha256": "6aa704b7d8614f30593cc7eab3e6390db7d7c0fb7d7ceae7c580a50af2d241c4",
+      "size_bytes": 6194622
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Geomantic Sorcerer Kit"
+      },
+      "label": "ca#_geomantic_sorcerer",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Portraits for Druidic Shapeshifting DO NOT INSTALL THIS IF YOU ARE GOING TO GIVE THE KIT TO A NPC"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Male PCs"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_2",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Portraits for Druidic Shapeshifting DO NOT INSTALL THIS IF YOU ARE GOING TO GIVE"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Female PCs"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_3",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Portraits for Druidic Shapeshifting DO NOT INSTALL THIS IF YOU ARE GOING TO GIVE"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "mCast2 (Lightning Caster)"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_4",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Male Humanoid Form Portrait (Refer to the Readme's Portrait section to view the "
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "mCast5 (Blond Hooded Caster)"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_5",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Male Humanoid Form Portrait (Refer to the Readme's Portrait section to view the "
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "mDruid2 (Druid with face paint) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_6",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Male Humanoid Form Portrait (Refer to the Readme's Portrait section to view the "
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "mDruid (Druid in Vegetation)"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_7",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Male Humanoid Form Portrait (Refer to the Readme's Portrait section to view the "
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "mElf1 (Slightly dark skinned elf)"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_8",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Male Humanoid Form Portrait (Refer to the Readme's Portrait section to view the "
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "mElf2 (Elf caster type, open collar) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_9",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Male Humanoid Form Portrait (Refer to the Readme's Portrait section to view the "
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "mElf3 (Elf caster type, closeup) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_10",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Male Humanoid Form Portrait (Refer to the Readme's Portrait section to view the "
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "mGeo01 (Caster with sigils and runes) - By Amedyr"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_11",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Male Humanoid Form Portrait (Refer to the Readme's Portrait section to view the "
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "fCast02 (Green Hooded, possibly elven/half-elven)"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_12",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Female Humanoid Form Portrait (Refer to the Readme's Portrait section to view th"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "fCast15 (Tatooed caster)"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_13",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Female Humanoid Form Portrait (Refer to the Readme's Portrait section to view th"
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "fCast16 (With metal ornamentation)"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_14",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Female Humanoid Form Portrait (Refer to the Readme's Portrait section to view th"
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "fCast18 (Brown Hair human/half-elf)"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_15",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Female Humanoid Form Portrait (Refer to the Readme's Portrait section to view th"
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "fDruid7 (Druid with headdress)"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_16",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Female Humanoid Form Portrait (Refer to the Readme's Portrait section to view th"
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "fDruid9 (Red headed druid type in brown robe)"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_17",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Female Humanoid Form Portrait (Refer to the Readme's Portrait section to view th"
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "fHaEl1 (Elf/Half-Elf caster type) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_18",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Female Humanoid Form Portrait (Refer to the Readme's Portrait section to view th"
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "fHaEl2 (White robed half-elf/elf) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_19",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Female Humanoid Form Portrait (Refer to the Readme's Portrait section to view th"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "oBear1 (Dark Brown looking over shoulder) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_20",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Bear Form Portrait (Refer to the Readme's Portrait section to view the portraits"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "oBear2 (Lighter Brown with partially open smiling mouth) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_21",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Bear Form Portrait (Refer to the Readme's Portrait section to view the portraits"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "oBear3 (Serious looking bear) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_22",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Bear Form Portrait (Refer to the Readme's Portrait section to view the portraits"
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "oCat1 (Yellow and orange mottled with white bib) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_23",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Cat Form Portrait (Refer to the Readme's Portrait section to view the portraits)"
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "oCat2 (Grey with black bands around neck) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_24",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Cat Form Portrait (Refer to the Readme's Portrait section to view the portraits)"
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "oCat3 (Grey) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_25",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Cat Form Portrait (Refer to the Readme's Portrait section to view the portraits)"
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "oDog1 (Grey Hound) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_26",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Dog Form Portrait (Refer to the Readme's Portrait section to view the portraits)"
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "oDog2 (Beige shaggy haired dog) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_27",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Dog Form Portrait (Refer to the Readme's Portrait section to view the portraits)"
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "oDog3 (Border Collie) - By Amaurea, picture of Skye by Caedwyr"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_28",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Dog Form Portrait (Refer to the Readme's Portrait section to view the portraits)"
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "oLeop1 (Leopard) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_29",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Leopard Form Portrait (Refer to the Readme's Portrait section to view the portra"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "oLeop2 (Leopard with snow) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_30",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Leopard Form Portrait (Refer to the Readme's Portrait section to view the portra"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "oLeop3 (Leopard with tongue) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_31",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Leopard Form Portrait (Refer to the Readme's Portrait section to view the portra"
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "omMoo1 (Moose with head down) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_32",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "Male Moose Form Portrait (Refer to the Readme's Portrait section to view the por"
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "omMoo2 (Moose with head in profile) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_33",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "Male Moose Form Portrait (Refer to the Readme's Portrait section to view the por"
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "omMoo3 (Chestnut coloured moose) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_34",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "Male Moose Form Portrait (Refer to the Readme's Portrait section to view the por"
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "ofMoo1 (Semi-profile perspective) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_35",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "group": "Female Moose Form Portrait (Refer to the Readme's Portrait section to view the p"
+    },
+    {
+      "designated": 36,
+      "name": {
+        "en": "ofMoo2 (Chestnut coloured moose with head down) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_36",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "group": "Female Moose Form Portrait (Refer to the Readme's Portrait section to view the p"
+    },
+    {
+      "designated": 37,
+      "name": {
+        "en": "ofMoo3 (Chestnut coloured moose with head up) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_37",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "group": "Female Moose Form Portrait (Refer to the Readme's Portrait section to view the p"
+    },
+    {
+      "designated": 38,
+      "name": {
+        "en": "oPan1 (Shiny black panther) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_38",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      },
+      "group": "Panther Form Portrait (Refer to the Readme's Portrait section to view the portra"
+    },
+    {
+      "designated": 39,
+      "name": {
+        "en": "oPan2 (Panther with head cocked to one side) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_39",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      },
+      "group": "Panther Form Portrait (Refer to the Readme's Portrait section to view the portra"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "oPan3 (Panther with mouth partially open) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_40",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      },
+      "group": "Panther Form Portrait (Refer to the Readme's Portrait section to view the portra"
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "oRat1 (Beige Rat) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_41",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "group": "Rat Form Portrait (Refer to the Readme's Portrait section to view the portraits)"
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "oRat2 (Rat sticking head out of hole) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_42",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "group": "Rat Form Portrait (Refer to the Readme's Portrait section to view the portraits)"
+    },
+    {
+      "designated": 43,
+      "name": {
+        "en": "oRat3 (Light rat with food) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_43",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "group": "Rat Form Portrait (Refer to the Readme's Portrait section to view the portraits)"
+    },
+    {
+      "designated": 44,
+      "name": {
+        "en": "oSnak1 (Snake raising head off grass) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_44",
+      "choice_group": {
+        "group_id": "sub-12",
+        "mode": "at_most_one"
+      },
+      "group": "Snake Form Portrait (Refer to the Readme's Portrait section to view the portrait"
+    },
+    {
+      "designated": 45,
+      "name": {
+        "en": "oSnak2 (Cobra smelling its surroundings) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_45",
+      "choice_group": {
+        "group_id": "sub-12",
+        "mode": "at_most_one"
+      },
+      "group": "Snake Form Portrait (Refer to the Readme's Portrait section to view the portrait"
+    },
+    {
+      "designated": 46,
+      "name": {
+        "en": "oSnak3 (Cobra with hood partially extended) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_46",
+      "choice_group": {
+        "group_id": "sub-12",
+        "mode": "at_most_one"
+      },
+      "group": "Snake Form Portrait (Refer to the Readme's Portrait section to view the portrait"
+    },
+    {
+      "designated": 47,
+      "name": {
+        "en": "oWolf1 (White wolf) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_47",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "group": "Wolf Form Portrait (Refer to the Readme's Portrait section to view the portraits"
+    },
+    {
+      "designated": 48,
+      "name": {
+        "en": "oWolf2 (Grey and white wolf) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_48",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "group": "Wolf Form Portrait (Refer to the Readme's Portrait section to view the portraits"
+    },
+    {
+      "designated": 49,
+      "name": {
+        "en": "oWolf3 (Black Wolf) - By Amaurea"
+      },
+      "label": "ca#_geomantic_sorcerer_portraits_49",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "group": "Wolf Form Portrait (Refer to the Readme's Portrait section to view the portraits"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "druidsor"
+  ]
+}

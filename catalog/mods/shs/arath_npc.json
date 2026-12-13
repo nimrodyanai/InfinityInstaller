@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "arath_npc",
+  "name": "Arath NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This mod for BGII adds Arath, a complex, self-assured, humorous and somewhat hedonistic, romanceable druid NPC.",
+  "version": "v6",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Arath-NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Arath-NPC/releases/download/v6/arath-v6.iemod",
+      "github_repo": "Spellhold-Studios/Arath-NPC",
+      "release_tag": "v6",
+      "asset_glob": "arath-v6.iemod",
+      "archive_type": "iemod",
+      "sha256": "9dda4f96a1267cf04e91b5cb5b24035035408db8d964e6cc5ceca4dec0ed60e1",
+      "size_bytes": 9896588
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Arath NPC for BGII: SoA & ToB"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "arath"
+  ]
+}

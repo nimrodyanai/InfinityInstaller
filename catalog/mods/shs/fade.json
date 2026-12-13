@@ -47,8 +47,31 @@
   "label_type": "designated_only",
   "default_phase": "06_joinable_npcs",
   "default_order_weight": 65,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Fade: An NPC for Baldur's Gate II: SoA and ToB"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Fade NPC: reactions to Romantic Encounters (RE may be installed before or after this component)"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Fade EE: give Fade Shadowdancer kit"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

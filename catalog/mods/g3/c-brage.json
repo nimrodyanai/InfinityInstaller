@@ -45,11 +45,46 @@
       "sha256": "c202bf95e0f2171be0a6777335fc811fc03f9f323f3b2c53fffaa301532150ba"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "06_joinable_npcs",
   "default_order_weight": 70,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "BGEEFAKE"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "C#BRAGEJ"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "C#BRAGEB"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Give Brage unique Two-Handed Sword +1"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Brage's Redemption: Crossmod Content"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

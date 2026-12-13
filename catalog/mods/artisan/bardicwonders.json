@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "id": "bardicwonders",
+  "name": "Bardic Wonders",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "bard",
+    "artisan"
+  ],
+  "summary": "Artisan bard kits and related content.",
+  "version": "git-4e72d9739d67",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/Bardic-Wonders/archive/4e72d9739d6728d688484618281ed6c3a7428b4c.zip",
+      "github_repo": "TheArtisanBG/Bardic-Wonders",
+      "release_tag": "git-4e72d9739d67",
+      "asset_glob": "4e72d9739d6728d688484618281ed6c3a7428b4c.zip",
+      "archive_type": "zip",
+      "sha256": "3bc2e2b1f92efa39446664c4cacbed3942438b025f22618811e33aeb7092fde9",
+      "size_bytes": 5241943
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 42,
+  "components": [
+    {
+      "designated": 1001,
+      "name": {
+        "en": "Bardic Wonders: Blade Overhaul"
+      },
+      "group": "Kits"
+    },
+    {
+      "designated": 1002,
+      "name": {
+        "en": "Bardic Wonders: Jester Overhaul"
+      },
+      "group": "Kits"
+    },
+    {
+      "designated": 1003,
+      "name": {
+        "en": "Bardic Wonders: Skald Overhaul"
+      },
+      "group": "Kits"
+    },
+    {
+      "designated": 1004,
+      "name": {
+        "en": "Bardic Wonders: Abettor of Mask Kit"
+      },
+      "group": "Kits"
+    },
+    {
+      "designated": 1005,
+      "name": {
+        "en": "Bardic Wonders: Dancer Kit"
+      },
+      "group": "Kits"
+    },
+    {
+      "designated": 1006,
+      "name": {
+        "en": "Bardic Wonders: Darkbloom Bard Kit"
+      },
+      "group": "Kits"
+    },
+    {
+      "designated": 1007,
+      "name": {
+        "en": "Bardic Wonders: Storm Drummer Kit"
+      },
+      "group": "Kits"
+    },
+    {
+      "designated": 1008,
+      "name": {
+        "en": "Bardic Wonders: Troubadour Kit"
+      },
+      "group": "Kits"
+    },
+    {
+      "designated": 1009,
+      "name": {
+        "en": "Bardic Wonders: Deathsinger Kit"
+      },
+      "group": "Kits"
+    },
+    {
+      "designated": 1010,
+      "name": {
+        "en": "Bardic Wonders: Strategist Kit"
+      },
+      "group": "Kits"
+    },
+    {
+      "designated": 1011,
+      "name": {
+        "en": "Bardic Wonders: Kapellmeister Kit"
+      },
+      "group": "Kits"
+    },
+    {
+      "designated": 1012,
+      "name": {
+        "en": "Bardic Wonders: Gallant Paladin Kit"
+      },
+      "group": "Kits"
+    },
+    {
+      "designated": 2001,
+      "name": {
+        "en": "Bardic Wonders: Items"
+      },
+      "group": "Items & Abilities",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2002,
+      "name": {
+        "en": "Bardic Wonders: Inspirations"
+      },
+      "group": "Items & Abilities"
+    },
+    {
+      "designated": 2007,
+      "name": {
+        "en": "Bardic Wonders: High Level Abilities"
+      },
+      "group": "Items & Abilities"
+    },
+    {
+      "designated": 2008,
+      "name": {
+        "en": "Bardic Wonders: New Bard Spells"
+      },
+      "group": "Items & Abilities"
+    },
+    {
+      "designated": 2003,
+      "name": {
+        "en": "Bardic Wonders: Armored Casting for Bards"
+      },
+      "group": "Tweaks & Patches"
+    },
+    {
+      "designated": 2004,
+      "name": {
+        "en": "Bardic Wonders: Bard Song Mechanics Tweak"
+      },
+      "group": "Tweaks & Patches"
+    },
+    {
+      "designated": 2005,
+      "name": {
+        "en": "Bardic Wonders: Item Restriction Tweaks\u2014Bards may use mage items and priest scrolls"
+      },
+      "group": "Tweaks & Patches"
+    },
+    {
+      "designated": 2012,
+      "name": {
+        "en": "Bardic Wonders: Item Restriction Tweaks\u2014Bards may use Small and Medium Shields"
+      },
+      "group": "Tweaks & Patches"
+    },
+    {
+      "designated": 2013,
+      "name": {
+        "en": "Bardic Wonders: Item Restriction Tweaks\u2014Bards may use Helmets"
+      },
+      "group": "Tweaks & Patches"
+    },
+    {
+      "designated": 2006,
+      "name": {
+        "en": "Bardic Wonders: Bard Song Overhead Visual Effect"
+      },
+      "group": "Tweaks & Patches"
+    },
+    {
+      "designated": 2009,
+      "name": {
+        "en": "Bardic Wonders: Mage/Bard and Fighter/Mage/Bard multi-class (EEex, under thief multis)"
+      },
+      "group": "Tweaks & Patches"
+    },
+    {
+      "designated": 2010,
+      "name": {
+        "en": "Bardic Wonders: 3e Alignment for Bards (any non-lawful)"
+      },
+      "group": "Tweaks & Patches"
+    },
+    {
+      "designated": 2011,
+      "name": {
+        "en": "Bardic Wonders: Bard Casting Level Begins from 2nd level"
+      },
+      "group": "Tweaks & Patches"
+    },
+    {
+      "designated": 3001,
+      "name": {
+        "en": "Bardic Wonders: Patch Dialogue Class Checks for: Gallant, Mage/Bard and Fighter/Mage/Bard (install late)"
+      },
+      "group": "Tweaks & Patches"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

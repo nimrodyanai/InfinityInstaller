@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "bolsa",
+  "name": "Bolsa",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items"
+  ],
+  "summary": "This Baldur's Gate II mod adds Bolsa, a new merchant who sells several containers, bags, ammo belts, and other useful items at the Five Flagons Inn.",
+  "version": "v6.0.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Bolsa"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Bolsa/releases/download/v6.0.0/bolsa-v6.0.0.iemod",
+      "github_repo": "Spellhold-Studios/Bolsa",
+      "release_tag": "v6.0.0",
+      "asset_glob": "bolsa-v6.0.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "bc0cc426aa0c5dc9e88b0d3bb523e4ca6ce3f20b15f6bf761d99907cbea28555",
+      "size_bytes": 2355428
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Bolsa"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

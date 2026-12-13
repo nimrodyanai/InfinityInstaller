@@ -8,21 +8,21 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 
 | Metric | Value |
 | --- | --- |
-| Seed mods | 69 |
+| Mods | 300 |
 | Errors | 0 |
-| Warnings | 14 |
-| Sources missing SHA-256 | 14 |
+| Warnings | 0 |
+| Sources missing SHA-256 | 0 |
 | Bundle | `catalog/dist/catalog.v1.json` |
-| Bundle SHA-256 | `4f9676b56933ffddc3648cfb10cd43bbfaa799aa2586b6ce44d695dc39f7d90b` |
+| Bundle SHA-256 | `53e4fa2b3a7da0d3c638d42b33214c5d1281f9dd91d25ed871d7864176f9660a` |
 
 ## Publisher coverage
 
-- `artisan`: 6
-- `g3`: 33
-- `indie_github`: 7
-- `ppg`: 9
-- `shs`: 10
-- `weasel`: 4
+- `artisan`: 21
+- `g3`: 76
+- `indie_github`: 10
+- `ppg`: 25
+- `shs`: 108
+- `weasel`: 60
 
 
 ## Phase-order preview (first 24 after DAG + phase sort)
@@ -31,49 +31,38 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
   1. `eeex`
   1. `eefixpack`
   1. `eet`
+  1. `leui`
+  1. `leui_bg1ee`
+  1. `leui_sod`
   1. `hiddengameplayoptions`
   1. `1pp`
-  1. `sotsc`
-  1. `southernedge`
+  1. `alabastersands`
   1. `innershade`
   1. `ntotsc`
+  1. `oozeslounge`
+  1. `sotsc`
+  1. `southernedge`
+  1. `tangledoak`
   1. `c#sb_towers`
+  1. `fishingfortrouble`
   1. `cowledmenace`
   1. `alternatives`
   1. `wheels`
+  1. `setup_sos`
   1. `skipchateauirenicus`
-  1. `bgqe`
-  1. `bg1ub`
-  1. `sirinescall`
-  1. `ub`
-  1. `ac_quest`
-  1. `thecalling`
-  1. `assassinations`
-  1. `imoen4ever`
-  1. `g3anniversary`
+  1. `candlekeeprevisited`
 
 
 ## Findings
 
-- **WARNING** `catalog/mods/artisan/sirene.json`: source[0] (manual_browser) has no SHA-256 pin yet; not an installable download until pinned
-- **WARNING** `catalog/mods/artisan/paina.json`: source[0] (manual_browser) has no SHA-256 pin yet; not an installable download until pinned
-- **WARNING** `catalog/mods/artisan/housetweaks.json`: source[0] (manual_browser) has no SHA-256 pin yet; not an installable download until pinned
-- **WARNING** `catalog/mods/artisan/aura.json`: source[0] (manual_browser) has no SHA-256 pin yet; not an installable download until pinned
-- **WARNING** `catalog/mods/artisan/aura.json`: source[1] (manual_browser) has no SHA-256 pin yet; not an installable download until pinned
-- **WARNING** `catalog/mods/artisan/artisanskitpack.json`: source[0] (manual_browser) has no SHA-256 pin yet; not an installable download until pinned
-- **WARNING** `catalog/mods/artisan/drake.json`: source[0] (manual_browser) has no SHA-256 pin yet; not an installable download until pinned
-- **WARNING** `catalog/mods/weasel/southernedge.json`: source[0] (manual_browser) has no SHA-256 pin yet; not an installable download until pinned
-- **WARNING** `catalog/mods/weasel/skiecost.json`: source[0] (manual_browser) has no SHA-256 pin yet; not an installable download until pinned
-- **WARNING** `catalog/mods/weasel/sotsc.json`: source[0] (manual_browser) has no SHA-256 pin yet; not an installable download until pinned
-- **WARNING** `catalog/mods/weasel/innershade.json`: source[0] (manual_browser) has no SHA-256 pin yet; not an installable download until pinned
-- **WARNING** `catalog/mods/indie_github/tomeandblood.json`: source[0] (manual_browser) has no SHA-256 pin yet; not an installable download until pinned
-- **WARNING** `catalog/mods/indie_github/might_and_guile.json`: source[0] (manual_browser) has no SHA-256 pin yet; not an installable download until pinned
-- **WARNING** `catalog/mods/indie_github/faiths_and_powers.json`: source[0] (manual_browser) has no SHA-256 pin yet; not an installable download until pinned
+_No schema or DAG findings._
 
 
 ## Remaining catalog gaps
 
-- Full WeiDU `DESIGNATED`/`LABEL` component trees are intentionally sparse until live `.tp2` reconciliation (Milestone 1).
-- Some GitHub-hosted mods (Artisan, Unearthed Arcana, Weasel) ship via homepage or tag-only releases; those entries use `manual_browser` until an official asset SHA-256 is recorded.
+- Component `DESIGNATED`/`LABEL` trees are filled from official GitHub `.tp2` and publisher zips when those files are obtainable. A few self-extracting SHS archives still have sparse English names until live WeiDU JSON in Milestone 1.
+- Portrait packs, IWD/PST-only mods, original-engine tools, BGT-WeiDU, BG2 Fixpack, and BWS/BWP archives remain out of this batch.
+- Forum-only or tokenized hosts without a stable GitHub Release / Weasel `wpdmdl` URL still need a later pin (Beamdog, Morpheus, some SHS forum mirrors).
+- Further independent GitHub authors (Skitia, BGforgeNet, Black-Wyrm-Lair, and remaining Argent77/Gitjas utilities) are not in this batch.
 - BWS/BWP `Connections` are not imported as truth; use `catalog-validator import-bws` and mark `unverified`.
 - Ed25519 catalog signatures are Milestone 1.

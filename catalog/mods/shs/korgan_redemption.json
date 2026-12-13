@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "korgan_redemption",
+  "name": "Korgan Redemption",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This mod provides the possibility of redeeming Korgan if Mazzy is in your party.",
+  "version": "v10.0.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Korgan-Redemption"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Korgan-Redemption/releases/download/v10.0.1/korgans-redemption-v10.0.1.iemod",
+      "github_repo": "Spellhold-Studios/Korgan-Redemption",
+      "release_tag": "v10.0.1",
+      "asset_glob": "korgans-redemption-v10.0.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "d06f6cdf70a36c2ea2decb8d4da3e96fbfa9e9668a42103dab3b9cb716b684e7",
+      "size_bytes": 819735
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Korgan's Redemption"
+      },
+      "label": "korgan_redemption"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "korgan"
+  ]
+}

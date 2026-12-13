@@ -44,11 +44,58 @@
       "sha256": "2bf1630babd141f15bdda916f52478e17cfaf4db427c544af09f9e919e5e3baa"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "05_quests_encounters",
   "default_order_weight": 20,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Skip Chateau Irenicus"
+      },
+      "label": "A7-SKIPCHATEAUIRENICUS-MAIN"
+    },
+    {
+      "designated": 101,
+      "name": {
+        "en": "Vanilla NPCs only"
+      },
+      "label": "A7-SKIPCHATEAUIRENICUS-NPCS_VANILLA",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Deal with skipped NPCs",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "All available NPCs"
+      },
+      "label": "A7-SKIPCHATEAUIRENICUS-NPCS_ALL",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Deal with skipped NPCs",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "More realistic opening cutscene"
+      },
+      "label": "A7-SKIPCHATEAUIRENICUS-REALISTIC_OPENING_CUTSCENE"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "tangledoak",
+  "name": "Tangled Oak Isle",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "Once an independent village located on an Isle, the Tangled Oak Isle became the part of Athkatla. As the city grew bigger and bigger, it swallowed the isle.",
+  "version": "4.8",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/tangled-oak-isle/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/tangled-oak-isle/?wpdmdl=317",
+      "archive_type": "zip",
+      "sha256": "62176bd1e532e578513a516ffb0ff32c50dba7cc5fbd328ab799630e46ad1531",
+      "size_bytes": 58268375
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "04_big_quests",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 1"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 2"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 3"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 2"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

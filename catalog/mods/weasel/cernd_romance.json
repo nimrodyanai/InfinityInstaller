@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "cernd_romance",
+  "name": "Cernd Romance",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "CERND ROMANCE INTRODUCTION: The mod adds a romance path for Cernd, the druid involved in solving the Trademeet problems. Cernd Romance includes ~25 talks with Cernd throughout Shadows of Amn and Throne of Bhaal, as well as a new small quest, romantic events, and comments\u2014all to allow the main charac",
+  "version": "1.01",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/cernd-romance/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/cernd-romance/?wpdmdl=888",
+      "archive_type": "zip",
+      "sha256": "5f41a2c80a30f65077bd39c738725f1e56276715ba4f7ebdd5007f69fd2d078f",
+      "size_bytes": 4730993
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Cernd Romance for Baldur's Gate 2: Enhanced Edition"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Cernd Romance - Player-Initiated Dialogues"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

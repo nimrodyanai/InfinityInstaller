@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "id": "tashia_npc",
+  "name": "Tashia NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "A mod for Baldur's Gate II that introduces Tashia, an elven sorceress with a penchant for puzzles, as a joinable NPC.",
+  "version": "v1.5",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Tashia-NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Tashia-NPC/releases/download/v1.5/tashia-v1.5.iemod",
+      "github_repo": "Spellhold-Studios/Tashia-NPC",
+      "release_tag": "v1.5",
+      "asset_glob": "tashia-v1.5.iemod",
+      "archive_type": "iemod",
+      "sha256": "3977ec6374572365065ef97e2624cd54e9ad79d3ab4c137ef8574689d7e2ab5c",
+      "size_bytes": 4656473
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 0"
+      },
+      "label": "le#-Tashia-Full",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "@303 (GAME_IS ~tob bg2ee eet~)",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 291"
+      },
+      "label": "le#-Tashia-SoA-Only",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "@303 (GAME_IS ~soa~)",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Component 301"
+      },
+      "label": "le#-Tashia-Action-Dialogues",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Component 300",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Component 302"
+      },
+      "label": "le#-Tashia-Baldurized-Dialogues",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Component 300",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Component 316"
+      },
+      "label": "le#-Tashia-Alt-Portrait-1",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Component 318",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Component 317"
+      },
+      "label": "le#-Tashia-Alt-Portrait-2",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Component 318",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "tashia"
+  ]
+}

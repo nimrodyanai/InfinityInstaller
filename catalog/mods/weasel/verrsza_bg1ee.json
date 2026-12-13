@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "verrsza_bg1ee",
+  "name": "Verr&#039;Sza (BG1EE)",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "VERR&#8217;SZA NPC (BGEE & SOD) INTRODUCTION: The mod introduces a new companion for BG1 &#8211; Verr&#8217;Sza, an evil rakshasa hunter. He may join your group in early BG1EE and stay with the group until the very end of Siege of Dragonspear expansion. He may be recruited in one of the rooms within",
+  "version": "6.4",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/verrsza-bg1ee/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/verrsza-bg1ee/?wpdmdl=120",
+      "archive_type": "zip",
+      "sha256": "1e23f6ce95063b33ac28cb9b6a7de521e3624d179820fc234701c3aebcbd949d",
+      "size_bytes": 7052292
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 6"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

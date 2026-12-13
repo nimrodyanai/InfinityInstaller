@@ -11,8 +11,8 @@
     "kits",
     "artisan"
   ],
-  "summary": "High-polish kits for EE. GitHub tag-only pending asset pin.",
-  "version": "v4.81a",
+  "summary": "High-polish kits for the Enhanced Editions.",
+  "version": "v4.81",
   "supported_games": [
     "BGEE",
     "SOD",
@@ -36,17 +36,596 @@
   },
   "sources": [
     {
-      "kind": "manual_browser",
-      "url": "https://github.com/TheArtisanBG/The-Artisan-s-Kitpack/releases",
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/The-Artisan-s-Kitpack/archive/refs/tags/v4.81.zip",
       "github_repo": "TheArtisanBG/The-Artisan-s-Kitpack",
-      "release_tag": "v4.81a"
+      "release_tag": "v4.81",
+      "asset_glob": "v4.81.zip",
+      "archive_type": "zip",
+      "sha256": "2e96b5ae672b173368408e5a13ece6535777003ad2f01d7bb6508207c3bea51a",
+      "size_bytes": 81824764
     }
   ],
   "label_type": "designated_only",
   "default_phase": "10_kits_classes",
   "default_order_weight": 40,
-  "components": [],
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Artisan's Kitpack: Enable All Classes for All Races"
+      },
+      "group": "Rule Tweaks"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "All Races"
+      },
+      "group": "Rule Tweaks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "All Races Except Human"
+      },
+      "group": "Rule Tweaks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 8001,
+      "name": {
+        "en": "Artisan's Kitpack: Pale Master Sorcerer Kit"
+      },
+      "group": "Sorcerer Kits"
+    },
+    {
+      "designated": 8101,
+      "name": {
+        "en": "'Unholy' Necromancy Spells Only (Cause Wounds, Disease, Poison, etc.)"
+      },
+      "group": "Sorcerer Kits",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 8102,
+      "name": {
+        "en": "All Necromancy Divine Spells (including Cure Wounds, Neutralize Poison, etc.)"
+      },
+      "group": "Sorcerer Kits",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 8002,
+      "name": {
+        "en": "Original Stat Bonuses"
+      },
+      "group": "Sorcerer Kits",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 8003,
+      "name": {
+        "en": "Nerfed stat bonuses (net +2 to STR)"
+      },
+      "group": "Sorcerer Kits",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 10002,
+      "name": {
+        "en": "Artisan's Kitpack: Brawler Kit"
+      },
+      "group": "Monk Kits"
+    },
+    {
+      "designated": 10001,
+      "name": {
+        "en": "Artisan's Kitpack: Monk Revisions"
+      },
+      "group": "Monk Kits"
+    },
+    {
+      "designated": 10003,
+      "name": {
+        "en": "Artisan's Kitpack: Sacred Fist (Cleric) and Enlightened Fist (Sorcerer) Kits\u2014EEEx required"
+      },
+      "group": "Monk Kits"
+    },
+    {
+      "designated": 1003,
+      "name": {
+        "en": "Artisan's Kitpack: Berserker Overhaul"
+      },
+      "group": "Fighter Kits"
+    },
+    {
+      "designated": 1006,
+      "name": {
+        "en": "Artisan's Kitpack: Wizard Slayer Overhaul"
+      },
+      "group": "Fighter Kits"
+    },
+    {
+      "designated": 1004,
+      "name": {
+        "en": "Artisan's Kitpack: Kensai Overhaul"
+      },
+      "group": "Fighter Kits"
+    },
+    {
+      "designated": 1005,
+      "name": {
+        "en": "Artisan's Kitpack: Barbarian Overhaul"
+      },
+      "group": "Fighter Kits"
+    },
+    {
+      "designated": 1007,
+      "name": {
+        "en": "Artisan's Kitpack: Dwarven Defender Overhaul + Vanguard Fighter Kit"
+      },
+      "group": "Fighter Kits"
+    },
+    {
+      "designated": 1002,
+      "name": {
+        "en": "Artisan's Kitpack: Vanguard Fighter Kit"
+      },
+      "group": "Fighter Kits"
+    },
+    {
+      "designated": 1101,
+      "name": {
+        "en": "Artisan's Kitpack: Give Khalid the Vanguard Kit"
+      },
+      "group": "Fighter Kits",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1000,
+      "name": {
+        "en": "Artisan's Kitpack: Arcane Archer Fighter Kit"
+      },
+      "group": "Fighter Kits"
+    },
+    {
+      "designated": 1001,
+      "name": {
+        "en": "Artisan's Kitpack: Arcane Archer (Fighter/Mage)"
+      },
+      "group": "Fighter Kits"
+    },
+    {
+      "designated": 1102,
+      "name": {
+        "en": "Arcane Archer"
+      },
+      "group": "Fighter Kits",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1103,
+      "name": {
+        "en": "Arcane Archer / Mage"
+      },
+      "group": "Fighter Kits",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1104,
+      "name": {
+        "en": "Arcane Archer"
+      },
+      "group": "Fighter Kits",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1105,
+      "name": {
+        "en": "Arcane Archer / Mage"
+      },
+      "group": "Fighter Kits",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1008,
+      "name": {
+        "en": "Artisan's Kitpack: Siegemaster Fighter Kit"
+      },
+      "group": "Fighter Kits"
+    },
+    {
+      "designated": 1009,
+      "name": {
+        "en": "Artisan's Kitpack: Dreadnought Fighter Kit"
+      },
+      "group": "Fighter Kits"
+    },
+    {
+      "designated": 1100,
+      "name": {
+        "en": "Artisan's Kitpack: Fighter Overhaul"
+      },
+      "group": "Fighter Kits"
+    },
+    {
+      "designated": 2000,
+      "name": {
+        "en": "Artisan's Kitpack: Ranger Overhaul"
+      },
+      "group": "Ranger Kits"
+    },
+    {
+      "designated": 2010,
+      "name": {
+        "en": "Artisan's Kitpack: Archer Overhaul"
+      },
+      "group": "Ranger Kits"
+    },
+    {
+      "designated": 2011,
+      "name": {
+        "en": "Artisan's Kitpack: Stalker Overhaul"
+      },
+      "group": "Ranger Kits"
+    },
+    {
+      "designated": 2012,
+      "name": {
+        "en": "Artisan's Kitpack: Beast Master Overhaul"
+      },
+      "group": "Ranger Kits"
+    },
+    {
+      "designated": 2001,
+      "name": {
+        "en": "Artisan's Kitpack: Rashemi Berserker Ranger Kit for Minsc"
+      },
+      "group": "Ranger Kits",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2002,
+      "name": {
+        "en": "Artisan's Kitpack: Dark Hunter Ranger Kit"
+      },
+      "group": "Ranger Kits"
+    },
+    {
+      "designated": 3000,
+      "name": {
+        "en": "Artisan's Kitpack: Paladin Overhaul"
+      },
+      "group": "Paladin Kits"
+    },
+    {
+      "designated": 3010,
+      "name": {
+        "en": "Artisan's Kitpack: Cavalier Overhaul"
+      },
+      "group": "Paladin Kits"
+    },
+    {
+      "designated": 3003,
+      "name": {
+        "en": "Artisan's Kitpack: Inquisitor Overhaul"
+      },
+      "group": "Paladin Kits"
+    },
+    {
+      "designated": 3011,
+      "name": {
+        "en": "Artisan's Kitpack: Undead Hunter Overhaul"
+      },
+      "group": "Paladin Kits"
+    },
+    {
+      "designated": 3004,
+      "name": {
+        "en": "Artisan's Kitpack: Blackguard Overhaul"
+      },
+      "group": "Paladin Kits"
+    },
+    {
+      "designated": 3001,
+      "name": {
+        "en": "Artisan's Kitpack: Divine Champion Paladin Kit"
+      },
+      "group": "Paladin Kits"
+    },
+    {
+      "designated": 3101,
+      "name": {
+        "en": "Artisan's Kitpack: Give Ajantis the Divine Champion Kit"
+      },
+      "group": "Paladin Kits",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3002,
+      "name": {
+        "en": "Artisan's Kitpack: Mystic Fire Paladin Kit"
+      },
+      "group": "Paladin Kits"
+    },
+    {
+      "designated": 3005,
+      "name": {
+        "en": "Artisan's Kitpack: Martyr Paladin Kit"
+      },
+      "group": "Paladin Kits"
+    },
+    {
+      "designated": 5100,
+      "name": {
+        "en": "Artisan's Kitpack: Shapeshifter Overhaul"
+      },
+      "group": "Druid Kits"
+    },
+    {
+      "designated": 5110,
+      "name": {
+        "en": "Shapeshifter Form Only"
+      },
+      "group": "Druid Kits",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 5111,
+      "name": {
+        "en": "Replace all NPC Werewolf Sprites"
+      },
+      "group": "Druid Kits",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 5001,
+      "name": {
+        "en": "Artisan's Kitpack: Elementalist Druid Kit"
+      },
+      "group": "Druid Kits"
+    },
+    {
+      "designated": 5101,
+      "name": {
+        "en": "Artisan's Kitpack: Give Cernd the Elementalist Kit"
+      },
+      "group": "Druid Kits",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5002,
+      "name": {
+        "en": "Artisan's Kitpack: Hivemaster Druid Kit"
+      },
+      "group": "Druid Kits"
+    },
+    {
+      "designated": 5003,
+      "name": {
+        "en": "Artisan's Kitpack: Red Wizard Mage Kit for Edwin"
+      },
+      "group": "Mage Kits",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7004,
+      "name": {
+        "en": "Artisan's Kitpack: Assassin Overhaul"
+      },
+      "group": "Thief Kits"
+    },
+    {
+      "designated": 7006,
+      "name": {
+        "en": "Artisan's Kitpack: Swashbuckler Overhaul"
+      },
+      "group": "Thief Kits"
+    },
+    {
+      "designated": 7001,
+      "name": {
+        "en": "Artisan's Kitpack: Rogue Archer Thief Kit"
+      },
+      "group": "Thief Kits"
+    },
+    {
+      "designated": 7101,
+      "name": {
+        "en": "Artisan's Kitpack: Give Imoen the Rogue Archer Kit"
+      },
+      "group": "Thief Kits",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7002,
+      "name": {
+        "en": "Artisan's Kitpack: Magekiller Thief Kit"
+      },
+      "group": "Thief Kits"
+    },
+    {
+      "designated": 7003,
+      "name": {
+        "en": "Artisan's Kitpack: Trickster Thief Kit"
+      },
+      "group": "Thief Kits"
+    },
+    {
+      "designated": 7102,
+      "name": {
+        "en": "Artisan's Kitpack: Give Imoen the Trickster Kit"
+      },
+      "group": "Thief Kits",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7103,
+      "name": {
+        "en": "Artisan's Kitpack: Make Montaron an Assassin"
+      },
+      "group": "Thief Kits",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7005,
+      "name": {
+        "en": "Artisan's Kitpack: Invisible Blade Thief Kit"
+      },
+      "group": "Thief Kits"
+    },
+    {
+      "designated": 7104,
+      "name": {
+        "en": "Artisan's Kitpack: Give Hexxat the Invisible Blade Kit"
+      },
+      "group": "Thief Kits",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 9001,
+      "name": {
+        "en": "Artisan's Kitpack: Warhorn Shaman Kit"
+      },
+      "group": "Shaman Kits"
+    },
+    {
+      "designated": 9101,
+      "name": {
+        "en": "Artisan's Kitpack: Give M'khiin the Warhorn Shaman Kit"
+      },
+      "group": "Shaman Kits"
+    },
+    {
+      "designated": 20000,
+      "name": {
+        "en": "Artisan's Kitpack: Eldritch Knight (Fighter / Mage Kit)"
+      },
+      "group": "Multi-Class Kits"
+    },
+    {
+      "designated": 20001,
+      "name": {
+        "en": "Artisan's Kitpack: Arcane Trickster (Mage / Thief Kit)"
+      },
+      "group": "Multi-Class Kits"
+    },
+    {
+      "designated": 21001,
+      "name": {
+        "en": "Artisan's Kitpack: Give Jan the Arcane Trickster Kit"
+      },
+      "group": "Multi-Class Kits",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 12012,
+      "name": {
+        "en": "Artisan's Kitpack: Beastmaster - Modify Restrictions for Mod Items (install this after any mods that add mod axes, daggers, spears, armor, etc."
+      }
+    },
+    {
+      "designated": 1209,
+      "name": {
+        "en": "Artisan's Kitpack: Dreadnought - Set Dreadnought to 1 APR (install this if the Dreadnought is getting bonus APR from other mods)"
+      }
+    },
+    {
+      "designated": 7203,
+      "name": {
+        "en": "Artisan's Kitpack: Trickster - Mimic Mod Kit Abilities (install this after other kits!)"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

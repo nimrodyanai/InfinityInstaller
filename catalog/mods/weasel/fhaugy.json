@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "fhaugy",
+  "name": "Fhaugy",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "FHAUGY NPC INTRODUCTION: Fhaugy is a neutral half-orc monk, a member of the Twin Tusks circle, which unites individuals who hope to achieve balance \u2014 not just the one of nature, but that between inner peace and the will to impact the world. While there is still some anger and burdening experience he",
+  "version": "1.03",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/fhaugy/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/fhaugy/?wpdmdl=574",
+      "archive_type": "zip",
+      "sha256": "4ee15c0c21f3456182d3aeaee769e9d6e0a0d0c3100f92aa21133979a48f3f68",
+      "size_bytes": 29097100
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Fhaugy - Baldur's Gate 2: EE NPC"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Fhaugy: Player-Initiated Dialogues (PIDs)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

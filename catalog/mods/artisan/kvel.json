@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "kvel",
+  "name": "Kvel",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "artisan",
+    "drow"
+  ],
+  "summary": "Male drow NPC for BGEE and SoD.",
+  "version": "git-ea55144fc6e9",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/Kvel-BG1/archive/ea55144fc6e949bcbffdb6b3612e9648e236e82a.zip",
+      "github_repo": "TheArtisanBG/Kvel-BG1",
+      "release_tag": "git-ea55144fc6e9",
+      "asset_glob": "ea55144fc6e949bcbffdb6b3612e9648e236e82a.zip",
+      "archive_type": "zip",
+      "sha256": "f89647006cfda463b4061fc6919d8f0bbc8b11c25151b0c0bc1748057595076a",
+      "size_bytes": 4578941
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 38,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Kvel NPC for Baldur's Gate: Enhanced Edition"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "kvel_bg1"
+  ]
+}

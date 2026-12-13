@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "id": "divine_remix",
+  "name": "Divine Remix",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "spells_magic",
+  "tags": [
+    "spells"
+  ],
+  "summary": "The Divine Remix aims to rebalance and change several aspects of divine-magic-using classes, such as clerics, paladins, druids, and rangers. The mod was originally known as Cleric Remix.",
+  "version": "v9_test_build_2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Divine_Remix"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Divine_Remix/releases/download/v9_test_build_2/the-divine-remix-v9_test_build_2.iemod",
+      "github_repo": "Gibberlings3/Divine_Remix",
+      "release_tag": "v9_test_build_2",
+      "asset_glob": "the-divine-remix-v9_test_build_2.iemod",
+      "archive_type": "iemod",
+      "sha256": "8b507f8280c6ec937ac0f46b754d80c677ed06c0f37008c292d431ecc5829743",
+      "size_bytes": 1566763
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "09_spells",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Overwrite spells from other mods"
+      },
+      "label": "cd_dr_new_spells_overwrite",
+      "group": "@10 GROUP @11 GROUP @13",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Only add spells if not present from other mods"
+      },
+      "label": "cd_dr_new_spells",
+      "group": "@10 GROUP @11 GROUP @13",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Usuniecie podklas z modow"
+      },
+      "label": "cd_dr_remove_cleric_kits_mod",
+      "group": "Kit Removers",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 51,
+      "name": {
+        "en": "Usuniecie wszystkich podklas"
+      },
+      "label": "cd_dr_remove_cleric_kits_all",
+      "group": "Kit Removers",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 52,
+      "name": {
+        "en": "Usuniecie podklas z modow"
+      },
+      "label": "cd_dr_remove_druid_kits_mod",
+      "group": "Kit Removers",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 53,
+      "name": {
+        "en": "Usuniecie wszystkich podklas"
+      },
+      "label": "cd_dr_remove_druid_kits_a11",
+      "group": "Kit Removers",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 54,
+      "name": {
+        "en": "Usuniecie podklas z modow"
+      },
+      "label": "cd_dr_remove_paladin_kits_mod",
+      "group": "Kit Removers",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 55,
+      "name": {
+        "en": "Usuniecie wszystkich podklas"
+      },
+      "label": "cd_dr_remove_paladin_kits_a11",
+      "group": "Kit Removers",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 56,
+      "name": {
+        "en": "Usuniecie podklas z modow"
+      },
+      "label": "cd_dr_remove_ranger_kits_mod",
+      "group": "Kit Removers",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 57,
+      "name": {
+        "en": "Usuniecie wszystkich podklas"
+      },
+      "label": "cd_dr_remove_ranger_kits_a11",
+      "group": "Kit Removers",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Use conventional format for cleric kits"
+      },
+      "label": "cd_dr_cleric_remix",
+      "group": "Komponenty Ulepszen kaplanow",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 101,
+      "name": {
+        "en": "Use new format for cleric kits"
+      },
+      "label": "cd_dr_cleric_remix_new",
+      "group": "Komponenty Ulepszen kaplanow",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 103,
+      "name": {
+        "en": "Zainstaluj podklase Srebrnej Gwiazdy Selune"
+      },
+      "label": "cd_dr_silverstar",
+      "group": "Komponenty Ulepszen kaplanow"
+    },
+    {
+      "designated": 106,
+      "name": {
+        "en": "Zainstaluj podklase Plaszcza Nocy Shar"
+      },
+      "label": "cd_dr_nightcloak",
+      "group": "Komponenty Ulepszen kaplanow"
+    },
+    {
+      "designated": 107,
+      "name": {
+        "en": "Zainstaluj podklase Uswieconego Stratega Czerwonej Rycerki"
+      },
+      "label": "cd_dr_holy_strategist",
+      "group": "Komponenty Ulepszen kaplanow"
+    },
+    {
+      "designated": 109,
+      "name": {
+        "en": "Zainstaluj podklase Straznika Bitewnego Tempusa"
+      },
+      "label": "cd_dr_battleguard",
+      "group": "Komponenty Ulepszen kaplanow"
+    },
+    {
+      "designated": 112,
+      "name": {
+        "en": "Zainstaluj podklase Nosiciela Bolu Ilmatera"
+      },
+      "label": "cd_dr_painbearer",
+      "group": "Komponenty Ulepszen kaplanow"
+    },
+    {
+      "designated": 115,
+      "name": {
+        "en": "Zainstaluj podklase Pana Plomieni Kossutha"
+      },
+      "label": "cd_dr_firewalker",
+      "group": "Komponenty Ulepszen kaplanow"
+    },
+    {
+      "designated": 118,
+      "name": {
+        "en": "Zainstaluj podklase Authlima Iyachta Xwima"
+      },
+      "label": "cd_dr_authlim",
+      "group": "Komponenty Ulepszen kaplanow"
+    },
+    {
+      "designated": 121,
+      "name": {
+        "en": "Zainstaluj podklase Straznika Wiedzy Ogmy"
+      },
+      "label": "cd_dr_lorekeeper",
+      "group": "Komponenty Ulepszen kaplanow"
+    },
+    {
+      "designated": 124,
+      "name": {
+        "en": "Zainstaluj podklase Opiekuna Serca Sune"
+      },
+      "label": "cd_dr_heartwarder",
+      "group": "Komponenty Ulepszen kaplanow"
+    },
+    {
+      "designated": 127,
+      "name": {
+        "en": "Zainstaluj podklase Opiekuna Elfow Corellona"
+      },
+      "label": "cd_dr_feywarden",
+      "group": "Komponenty Ulepszen kaplanow"
+    },
+    {
+      "designated": 130,
+      "name": {
+        "en": "Zainstaluj podklase Przywodcy Sporu Cyrica"
+      },
+      "label": "cd_dr_strifeleader",
+      "group": "Komponenty Ulepszen kaplanow"
+    },
+    {
+      "designated": 133,
+      "name": {
+        "en": "Install Holy Justice of Tyr Cleric Kit"
+      },
+      "label": "cd_dr_holy_justice",
+      "group": "Komponenty Ulepszen kaplanow"
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Druid Remix"
+      },
+      "label": "cd_dr_druid_remix",
+      "group": "Komponenty Ulepszen druidow"
+    },
+    {
+      "designated": 203,
+      "name": {
+        "en": "Zainstaluj podklase Wladcy Sluzow"
+      },
+      "label": "cd_dr_oozemaster",
+      "group": "Komponenty Ulepszen druidow"
+    },
+    {
+      "designated": 403,
+      "name": {
+        "en": "Zainstaluj podklase Lesnego Strzelca"
+      },
+      "label": "cd_dr_bowslinger",
+      "group": "Komponenty Ulepszen lowcow"
+    },
+    {
+      "designated": 406,
+      "name": {
+        "en": "Zainstaluj podklase Dzikusa"
+      },
+      "label": "cd_dr_feralan",
+      "group": "Komponenty Ulepszen lowcow"
+    },
+    {
+      "designated": 409,
+      "name": {
+        "en": "Zainstaluj podklase Lesnego zbiega"
+      },
+      "label": "cd_dr_forest_runner",
+      "group": "Komponenty Ulepszen lowcow"
+    },
+    {
+      "designated": 412,
+      "name": {
+        "en": "Zainstaluj podklase Smia\ufffdka"
+      },
+      "label": "cd_dr_justifier",
+      "group": "Komponenty Ulepszen lowcow"
+    },
+    {
+      "designated": 415,
+      "name": {
+        "en": "Zainstaluj podklase Znawcy dziczu"
+      },
+      "label": "cd_dr_wilderness_runner",
+      "group": "Komponenty Ulepszen lowcow"
+    },
+    {
+      "designated": 600,
+      "name": {
+        "en": "Zainstaluj podklase Bitewnego Straznika Tempusa dla Branwen"
+      },
+      "label": "cd_dr_npckit_branwen",
+      "group": "Komponenty Ulepszen kaplanow"
+    },
+    {
+      "designated": 605,
+      "name": {
+        "en": "Zmien charakter Jaheiry na Neutralny dobry"
+      },
+      "label": "cd_tweaks_ng_jaheira",
+      "group": "Komponenty Ulepszen druidow"
+    },
+    {
+      "designated": 610,
+      "name": {
+        "en": "Zainstaluj podklase Plaszcza Nocy Shar dla Viconii"
+      },
+      "label": "cd_dr_npckit_viconia",
+      "group": "Komponenty Ulepszen kaplanow"
+    },
+    {
+      "designated": 1000,
+      "name": {
+        "en": "Implement sphere system for regular divine spells"
+      },
+      "label": "cd_dr_spheres",
+      "group": "Divine Sphere System"
+    },
+    {
+      "designated": 1001,
+      "name": {
+        "en": "Implement sphere system for High-Level Abilities"
+      },
+      "label": "cd_dr_spheres_hlas",
+      "group": "Divine Sphere System",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3000,
+      "name": {
+        "en": "Alternative Item Usability Scheme for Cleric Kits"
+      },
+      "label": "cd_dr_usabilities",
+      "group": "Divine Sphere System",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

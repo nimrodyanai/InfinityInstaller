@@ -47,8 +47,27 @@
   "label_type": "designated_only",
   "default_phase": "06_joinable_npcs",
   "default_order_weight": 66,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Dace Linton NPC Mod for BG2:SoA & ToB"
+      },
+      "label": "t#-Dace-Main",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Install alternate portrait by Ilmatar?"
+      },
+      "label": "t#-Dace-Alt-Portrait"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

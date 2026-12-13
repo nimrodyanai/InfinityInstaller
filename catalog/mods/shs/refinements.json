@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "id": "refinements",
+  "name": "Refinements",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits"
+  ],
+  "summary": "This is a mod for BG2 that alters a number of features, mainly the HLA tables and the armors' mechanics.",
+  "version": "v3.31",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Refinements"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Refinements/releases/download/v3.31/refinements_windows_3.31.exe",
+      "github_repo": "Spellhold-Studios/Refinements",
+      "release_tag": "v3.31",
+      "asset_glob": "refinements_windows_3.31.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "853c7cf3a2818498acb53ae4065dde02d0839a59aca935c5f25be3ec1d138633",
+      "size_bytes": 8389826,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Refinements/releases/download/v3.31/refinements_linux_3.31.zip",
+      "github_repo": "Spellhold-Studios/Refinements",
+      "release_tag": "v3.31",
+      "asset_glob": "refinements_linux_3.31.zip",
+      "archive_type": "zip",
+      "sha256": "0a7ec96e5258b718a88eff2f1ba8fff4f0b23f05cb1f5c565eed593638449bf0",
+      "size_bytes": 8346533,
+      "platform_filter": [
+        "linux"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "WRITE_BYTE 0 0x0a"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Revised High Level Abilities"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "\"SwashImoen\", full revision (suggested)"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Shapeshifting fix"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Universal lesser mage robes"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Sword Angel - New Fighter Kit"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Revised Armors & Shields"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Revised High Level Abilities"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "\"SwashImoen\", full revision (suggested)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "\"SwashImoen\""
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "\"SwashImoen\", simple kit change (undocumented)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "\"SwashImoen\""
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "COPY_EXISTING ~imoen213.cre~ ~override/imoen15.cre"
+      }
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "\"SwashImoen\", points in Detect Illusions rather than Set Traps."
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "\"SwashImoen\""
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Heal on shifting back to human (Default)"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Shapeshifting fix"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Heal on shifting to animal (by Borsook)"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Shapeshifting fix"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Universal lesser mage robes"
+      }
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Sword Angel - New Fighter Kit"
+      }
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Component Outdated."
+      }
+    },
+    {
+      "designated": 61,
+      "name": {
+        "en": "Component Outdated."
+      }
+    },
+    {
+      "designated": 62,
+      "name": {
+        "en": "Component Outdated."
+      }
+    },
+    {
+      "designated": 63,
+      "name": {
+        "en": "Component Outdated."
+      }
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "Update the descriptions only in YOUR_LANGUAGE"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Armors & Shields"
+    },
+    {
+      "designated": 71,
+      "name": {
+        "en": "Update the descriptions in YOUR_LANGUAGE or, if missing, in English"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Armors & Shields"
+    },
+    {
+      "designated": 72,
+      "name": {
+        "en": "No description update at all."
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Armors & Shields"
+    },
+    {
+      "designated": 73,
+      "name": {
+        "en": "Update the descriptions."
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Armors & Shields."
+    },
+    {
+      "designated": 74,
+      "name": {
+        "en": "No description update at all."
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Armors & Shields."
+    },
+    {
+      "designated": 75,
+      "name": {
+        "en": "Update the descriptions, no penalties to movement rate."
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Armors & Shields."
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

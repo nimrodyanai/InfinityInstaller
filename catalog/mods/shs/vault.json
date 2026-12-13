@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "vault",
+  "name": "Vault",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "New and improved items distributed in various quests and challenging encounters in Baldur's Gate.",
+  "version": "v7.3",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Vault"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Vault/releases/download/v7.3/Vault_v7.3-beta.zip",
+      "github_repo": "Spellhold-Studios/Vault",
+      "release_tag": "v7.3",
+      "asset_glob": "Vault_v7.3-beta.zip",
+      "archive_type": "zip",
+      "sha256": "74e0e6602010ebc2a9252e7cff298a065cb9a2088db8cfbb5c25ec468cf950dd",
+      "size_bytes": 2366912
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Vault (erebusant's rework for BGT compatibility)"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "The Vault's item upgrades - Compatibility with Item Revisions. Recommended for consistency if you plan to install IR main component later"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

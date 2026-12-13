@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "oozeslounge",
+  "name": "Ooze&#039;s Lounge",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "The mod introduces a brand new part of Athkatlan sewers - The Ooze's Lounge. Enter that bizarre place and see what it can offer.",
+  "version": "3.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/oozes-lounge/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/oozes-lounge/?wpdmdl=59",
+      "archive_type": "zip",
+      "sha256": "2ce6ed79010ae87a474a3f161d91f321dc359543ee6f26a420f287be0e5d0c65",
+      "size_bytes": 14700664
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "04_big_quests",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 1"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

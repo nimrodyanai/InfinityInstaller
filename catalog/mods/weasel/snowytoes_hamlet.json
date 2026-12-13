@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "snowytoes_hamlet",
+  "name": "Snowytoes Hamlet",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "SNOWYTOES HAMLET INTRODUCTION: There are many secrets buried under the snow of Icewind Dale, you may find a safe haven. Not just Kuldahar, but also smaller hamlets: like Snowytoes &#8211; a settlement of halflings who decided that even the freezing winds and wild animals wouldn&#8217;t scare them aw",
+  "version": "1.7.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/snowytoes-hamlet/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/snowytoes-hamlet/?wpdmdl=557",
+      "archive_type": "zip",
+      "sha256": "9758a44140e25e17fcea63507043cb30c1b0876c586f2bc1d3ea0377b53dcb26",
+      "size_bytes": 17797070
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 1"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 2"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 3"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 2"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

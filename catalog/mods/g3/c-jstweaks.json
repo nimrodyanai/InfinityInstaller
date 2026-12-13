@@ -43,11 +43,232 @@
       "sha256": "35212a83e0f25d7e7dd2301b15011bd656c83f2ea2e1a725f5fd1c35227f2d54"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "11_rules_tweaks",
   "default_order_weight": 40,
-  "components": [],
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Ending Independent on PC Replies"
+      },
+      "label": "JasteySodTweaks-EndingIndependentReplies",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "For NPCs in Party Only"
+      },
+      "label": "JasteySodTweaks-DoNotMissDialogues_NPCInParty",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Do Not Miss NPC-PC Dialogues",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Activate All NPC-PC Dialogues Always"
+      },
+      "label": "JasteySodTweaks-DoNotMissDialogues_All",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Do Not Miss NPC-PC Dialogues",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Skip Korlasz's Dungeon"
+      },
+      "label": "JasteySodTweaks-SkipKorlaszDungeon",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "More Dialogue Choices & Prevent Dead Ends"
+      },
+      "label": "JasteySodTweaks-MoreDialogueChoices_PreventDeadEnds",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Use Imoen's SoD Portrait for BGII in EET & BGT"
+      },
+      "label": "JasteySodTweaks-ImoensSoDPortrait",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Restore scripted Abduction Scene Fight"
+      },
+      "label": "JasteySodTweaks-RestoreAbductionFight",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Set Starting XP to 65,000"
+      },
+      "label": "JasteySodTweaks-AdjustStartingXP",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Adjust PC's Starting XP at Beginning of SoD, by subtledoctor",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Set Starting XP to 90,000"
+      },
+      "label": "JasteySodTweaks-AdjustStartingXP_90000",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Adjust PC's Starting XP at Beginning of SoD, by subtledoctor",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Set Starting XP to 125,000"
+      },
+      "label": "JasteySodTweaks-AdjustStartingXP_125000",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Adjust PC's Starting XP at Beginning of SoD, by subtledoctor",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Set Starting XP to 161,000"
+      },
+      "label": "JasteySodTweaks-AdjustStartingXP_161000",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Adjust PC's Starting XP at Beginning of SoD, by subtledoctor",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Revised Full Version"
+      },
+      "label": "JasteySodTweaks-SoDEnding_RevisedFull",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "SoD Ending: jastey's Tweaks",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Revised Streamlined Version"
+      },
+      "label": "JasteySodTweaks-SoDEnding_RevisedStreamlined",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "SoD Ending: jastey's Tweaks",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Original Streamlined Version"
+      },
+      "label": "JasteySodTweaks-SoDEnding_OriginalStreamlined",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "SoD Ending: jastey's Tweaks",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Skipit Version"
+      },
+      "label": "JasteySodTweaks-SoDEnding_Skipit",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "SoD Ending: jastey's Tweaks",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Make Portal Close from Dragonspear Castle (Aun Argent survives always)"
+      },
+      "label": "JasteySoDTweaks_PortalCloseToril",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Hephernaan takes Dragonspear Vault Key"
+      },
+      "label": "JasteySoDTweaks_HephernaanTakesKey",
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

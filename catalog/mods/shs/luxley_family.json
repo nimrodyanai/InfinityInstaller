@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "luxley_family",
+  "name": "Luxley Family",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "This Baldur's Gate II mod introduces human cousins Sebastian (playwright) and Andrei (monk) as joinable NPCs.",
+  "version": "v2.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Luxley-Family"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Luxley-Family/releases/download/v2.1/luxleysoa-v2.1.iemod",
+      "github_repo": "Spellhold-Studios/Luxley-Family",
+      "release_tag": "v2.1",
+      "asset_glob": "luxleysoa-v2.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "0a306a49c29bf4939ae222291694e99827b48db665f6f1509e2277c198cb1213",
+      "size_bytes": 68992284
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Luxley Family Mod for BGII:SoA"
+      },
+      "label": "fhl_luxley_main",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Portraits for non-joinable NPCs"
+      },
+      "label": "fhl_luxley_portraits"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Nathaniel Crossmod content"
+      },
+      "label": "fhl_luxley_nathaniel_crossmod_content"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "luxleysoa"
+  ]
+}

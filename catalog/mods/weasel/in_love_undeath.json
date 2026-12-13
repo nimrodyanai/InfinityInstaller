@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "in_love_undeath",
+  "name": "In Love, Undeath",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "The mod adds a new set of quests, all oriented around the Temple of Evening Glory, known also as the Deathless Beauty. The mod includes a new companion.",
+  "version": "1.8.7",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/in-love-undeath/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/in-love-undeath/?wpdmdl=661",
+      "archive_type": "zip",
+      "sha256": "35c042ed04cf2cd1756a0afa4f306854e75c71375fc176aec9458ff185dbb5ca",
+      "size_bytes": 32695575
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Yes, but don't patch existing save games"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "The Dreadful Tales: In Love, Undeath - a new quest and companion for BG2EE"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Yes and patch existing save games"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "The Dreadful Tales: In Love, Undeath - a new quest and companion for BG2EE"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Xzele: Player-Initiated Dialogues"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

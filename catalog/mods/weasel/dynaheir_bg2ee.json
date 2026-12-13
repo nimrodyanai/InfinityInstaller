@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "dynaheir_bg2ee",
+  "name": "Dynaheir BG2EE",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "DYNAHEIR BG2EE INTRODUCTION: Dynaheir BG2EE allows players to decide which of the Rashemaar companions should be available during the Shadows of Amn and Throne of Bhaal campaigns &#8211; Minsc or Dynaheir. The decision is made on a new area, to which you need to bring Minsc &#8211; there is a new do",
+  "version": "1.4",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/dynaheir-bg2ee/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/dynaheir-bg2ee/?wpdmdl=826",
+      "archive_type": "zip",
+      "sha256": "9559bd8e93612cc095c340d98808ea4d9a2eda8d2aedf0b03b84a5b3628286b3",
+      "size_bytes": 13528369
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Dynaheir for Baldur's Gate 2: EE"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "COUNT_2DA_ROWS numcolumns numrows"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Dynaheir for Baldur's Gate 2: EE - Player-Initiated Dialogues"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

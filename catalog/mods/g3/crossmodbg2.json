@@ -43,11 +43,45 @@
       "sha256": "6b1555d1cf6f146f13a0c12a32008f5b586d3e063265387f42fca679ef8fe3e3"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "07_npc_banters_crossmod",
   "default_order_weight": 200,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Crossmod Banter Pack for Shadows of Amn Content"
+      },
+      "label": "cd_crossmod_banter_pack_bg2_soa",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Crossmod Banter Pack for Throne of Bhaal Content"
+      },
+      "label": "cd_crossmod_banter_pack_bg2_tob",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Crossmod Romance Conflicts"
+      },
+      "label": "cd_crossmod_banter_pack_bg2_romance_conflicts",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

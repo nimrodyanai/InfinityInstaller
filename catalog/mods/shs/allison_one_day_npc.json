@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "allison_one_day_npc",
+  "name": "Allison One Day NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "Allison-One-Day-NPC",
+  "version": "v1.8",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Allison-One-Day-NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Allison-One-Day-NPC/releases/download/v1.8/AllisonV15.exe",
+      "github_repo": "Spellhold-Studios/Allison-One-Day-NPC",
+      "release_tag": "v1.8",
+      "asset_glob": "AllisonV15.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "1372f8a16f219ccca163256c8dfe38f0a982eedf258409a8257d2d17605e7dd6",
+      "size_bytes": 784662,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Allison-One-Day-NPC/releases/download/v1.8/AllisonV15MacOSX.zip",
+      "github_repo": "Spellhold-Studios/Allison-One-Day-NPC",
+      "release_tag": "v1.8",
+      "asset_glob": "AllisonV15MacOSX.zip",
+      "archive_type": "zip",
+      "sha256": "3dfab0f51e850fbd36d44fe7d01564e40ad325bdd70dc624b3bb42b9b6252e5c",
+      "size_bytes": 1219581,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Allison (One-Day NPC)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

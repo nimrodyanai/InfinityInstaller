@@ -48,8 +48,138 @@
   "label_type": "designated_only",
   "default_phase": "04_big_quests",
   "default_order_weight": 40,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Northern Tales of the Sword Coast (NTotSC) for BGT-Weidu, BG:EE, and EET"
+      },
+      "label": "NTotSC_MainComponent",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "COPY_EXISTING ~highhedg.sto~ ~override"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Keelor the Dwarf"
+      },
+      "label": "NTotSC_KeelortheDwarf",
+      "group": "Quests and Encounters"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Llindellyn's Lucky Arrow"
+      },
+      "label": "NTotSC_LlindellynsLuckyArrow",
+      "group": "Quests and Encounters"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Nim Furlwing's Hunting Hounds"
+      },
+      "label": "NTotSC_NimFurlwing",
+      "group": "Quests and Encounters"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Pilar and Gheldehar"
+      },
+      "label": "NTotSC_PilarandGeldehar",
+      "group": "Quests and Encounters"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Svlast's Torment"
+      },
+      "label": "NTotSC_SvlastsTorment",
+      "group": "Quests and Encounters"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Will O'Hara NPC"
+      },
+      "label": "NTotSC_WillNPC",
+      "group": "NPC"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Will O'Hara: Install English Soundset"
+      },
+      "label": "NTotSC_WillSoundset",
+      "group": "NPC"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Fighting Encounters"
+      },
+      "label": "NTotSC_FightingEncounters",
+      "group": "Tactical Challenges"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Improved Lesser Fiends"
+      },
+      "label": "NTotSC_TacticalChallengesFiends",
+      "group": "Tactical Challenges"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Improved Haeball"
+      },
+      "label": "NTotSC_TacticalChallengesHaeball",
+      "group": "Tactical Challenges"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Improved Ghotal"
+      },
+      "label": "NTotSC_TacticalChallengesGhotal",
+      "group": "Tactical Challenges"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Remove Cloaks from generic Orc Priests"
+      },
+      "label": "NTotSC_RemoveShamanCloaks_Completely",
+      "group": "Nerfs",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Make Cloaks Undroppable"
+      },
+      "label": "NTotSC_RemoveShamanCloaks_Undroppable",
+      "group": "Nerfs",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

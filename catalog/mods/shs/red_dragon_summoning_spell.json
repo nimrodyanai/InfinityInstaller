@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "red_dragon_summoning_spell",
+  "name": "Red Dragon Summoning Spell",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "spells_magic",
+  "tags": [
+    "spells"
+  ],
+  "summary": "This mod adds a scroll to summon a dragon",
+  "version": "v2.1.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Red-Dragon-Summoning-Spell"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Red-Dragon-Summoning-Spell/releases/download/v2.1.0/red-dragon-summoning-v2.1.0.iemod",
+      "github_repo": "Spellhold-Studios/Red-Dragon-Summoning-Spell",
+      "release_tag": "v2.1.0",
+      "asset_glob": "red-dragon-summoning-v2.1.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "1b5d227a4a04b44e9f6e38b57bbf30e3d4b0abbbe006380446759c81e9c94248",
+      "size_bytes": 2274928
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "09_spells",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Red Dragon Summoning Spell"
+      },
+      "label": "red_dragon_summoning_spell",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "dragonsummon"
+  ]
+}

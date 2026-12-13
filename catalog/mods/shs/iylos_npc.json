@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "id": "iylos_npc",
+  "name": "Iylos NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "A mod for Baldur's Gate II that introduces Iylos Mirdan, an arrogant and sarcastic human monk with a dislike for Bhaalspawn, as a joinable NPC.",
+  "version": "2.7.2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Iylos-NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Iylos-NPC/releases/download/2.7.2/iylos-npc-2.7.2.iemod",
+      "github_repo": "Spellhold-Studios/Iylos-NPC",
+      "release_tag": "2.7.2",
+      "asset_glob": "iylos-npc-2.7.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "2a685e6a04f172db01c49e30b87288ea0c68545c49a1a4d60633e258f47c3ff1",
+      "size_bytes": 12559297
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Iylos NPC for BGII:ToB"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Install extended content (PID, more interjections, friendship, scenery & plot dialogues)?"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "15 Minutes"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "How much time would you like in between Iylos' PC dialogues?"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "20 Minutes"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "How much time would you like in between Iylos' PC dialogues?"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "30 Minutes"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "How much time would you like in between Iylos' PC dialogues?"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "45 Minutes"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "How much time would you like in between Iylos' PC dialogues?"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "60 Minutes"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "How much time would you like in between Iylos' PC dialogues?"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Alternate Iylos portrait by Ilmatar"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "iylos"
+  ]
+}

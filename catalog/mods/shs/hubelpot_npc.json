@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "hubelpot_npc",
+  "name": "Hubelpot NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "This mod adds the Vegetable Merchant Hubelpot Thistledown NPC to the game.",
+  "version": "v2.1.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Hubelpot-NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Hubelpot-NPC/releases/download/v2.1.0/hubelpot-the-vegetable-merchant-npc-v2.1.0.iemod",
+      "github_repo": "Spellhold-Studios/Hubelpot-NPC",
+      "release_tag": "v2.1.0",
+      "asset_glob": "hubelpot-the-vegetable-merchant-npc-v2.1.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "ca3d39f6bce1137a17796341f0e9e6ead0355ff4825b3fd783e0bd3e268abce3",
+      "size_bytes": 7572704
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Hubelpot is a Totemic Druid (default kit)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Hubelpot Thistledown, the Vegetable Merchant NPC mod"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Hubelpot is a Village Druid (alternate kit)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Hubelpot Thistledown, the Vegetable Merchant NPC mod"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Hubelpot is a Vegetable Farmer (alternate kit)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Hubelpot Thistledown, the Vegetable Merchant NPC mod"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Alternate Portrait by Enkida"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "hubelpot"
+  ]
+}

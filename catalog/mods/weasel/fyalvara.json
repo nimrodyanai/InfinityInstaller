@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "fyalvara",
+  "name": "Fyalvara",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "FYALVARA NPC INTRODUCTION The mod adds a new companion to BG2EE: Fyalvara, a human warrioress from the distant land of Rashemen. Upon install, she can be a kitless fighter, a wizard slayer, or a totemic druid / fighter dual-class (may only level up as a fighter). Fyalvara can be found in the docks d",
+  "version": "1.4",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/fyalvara/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/fyalvara/?wpdmdl=672",
+      "archive_type": "zip",
+      "sha256": "b5c1eb770b79cab2f9411a9b79c933c1aa3ecc339f7ce63e7e1f01d7bf27445c",
+      "size_bytes": 4014788
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Make Fyalvara a kitless fighter."
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Fyalvara - Baldur's Gate 2: EE NPC"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Make Fyalvara a wizard slayer."
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Fyalvara - Baldur's Gate 2: EE NPC"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Make Fyalvara a dual-class totemic druid / fighter (may only level up as a fighter)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Fyalvara - Baldur's Gate 2: EE NPC"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Fyalvara - install Player-Initiated Dialogues?"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

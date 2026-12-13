@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "adventures_in_papperland",
+  "name": "Adventures in Papperland",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This mod adds a few amusing dialogs with 4 musicians named \"The Beatles\".",
+  "version": "v6.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Adventures-in-Papperland"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Adventures-in-Papperland/releases/download/v6.0/adventures-in-papperland-v6.0.iemod",
+      "github_repo": "Spellhold-Studios/Adventures-in-Papperland",
+      "release_tag": "v6.0",
+      "asset_glob": "adventures-in-papperland-v6.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "2aae232b70c7c16b1ab9cf493f8aeb21218c18fba6d0eba271e49a6be8056520",
+      "size_bytes": 3345753
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Adventures in Papperland"
+      },
+      "label": "adventures_in_papperland",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "aip"
+  ]
+}

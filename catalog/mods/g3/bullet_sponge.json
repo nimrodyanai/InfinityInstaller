@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "bullet_sponge",
+  "name": "bullet sponge",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "The Bullet Sponge (BS) Mod is a WeiDU compilation of small modifications to adjust the difficulty of your game by brute-forcing the statistics of non-party creatures. ",
+  "version": "v2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/bullet_sponge"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/bullet_sponge/releases/download/v2/cd_bs-v2.exe",
+      "github_repo": "Gibberlings3/bullet_sponge",
+      "release_tag": "v2",
+      "asset_glob": "cd_bs-v2.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "6cf7a08430e89d0c0f8fff5f1ef819eed45c2f77d2b9cfdf62955e17afad0c2d",
+      "size_bytes": 1580707,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/bullet_sponge/releases/download/v2/lin-cd_bs-v2.zip",
+      "github_repo": "Gibberlings3/bullet_sponge",
+      "release_tag": "v2",
+      "asset_glob": "lin-cd_bs-v2.zip",
+      "archive_type": "zip",
+      "sha256": "aa9421f8c030d76852be760e5f4b28d29cba125c3f20a98cce2c6028c09c147f",
+      "size_bytes": 92294,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/bullet_sponge/releases/download/v2/mac-cd_bs-v2.zip",
+      "github_repo": "Gibberlings3/bullet_sponge",
+      "release_tag": "v2",
+      "asset_glob": "mac-cd_bs-v2.zip",
+      "archive_type": "zip",
+      "sha256": "f026c67fb1aa2c65469bb85fe5501de63b4c8054812e3e3d69bbdceecad18265",
+      "size_bytes": 1362568,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "The Bullet Sponge Mod"
+      },
+      "label": "cd_bs_enemies"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "cd_bs"
+  ]
+}

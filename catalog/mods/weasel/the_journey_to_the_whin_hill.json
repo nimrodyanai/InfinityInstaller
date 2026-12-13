@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "the_journey_to_the_whin_hill",
+  "name": "The Journey to the Whin Hill",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "The Journey to the Furze Hill is an IWD-style adventure for BG2EE, in which you are sent to find a man in a new area known as the Furze Hill.",
+  "version": "1.4",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/the-journey-to-the-whin-hill/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/the-journey-to-the-whin-hill/?wpdmdl=600",
+      "archive_type": "zip",
+      "sha256": "3113e0011eb81215ad44ec7e5610618150465545331899b2bccd14b76330d917",
+      "size_bytes": 10326370
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Yes, but don't patch existing save games"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "The Journey to the Whin Hill - a Baldur's Gate 2: EE quest"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Yes, and patch existing save games"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "The Journey to the Whin Hill - a Baldur's Gate 2: EE quest"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "The Journey to the Whin Hill: add the optional minor joinable companion - Afu-Zuuvi"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "The Journey to the Whin Hill: Player-Initiated Dialogues for the optional companion - Afu-Zuuvi"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

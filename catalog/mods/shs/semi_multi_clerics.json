@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "id": "semi_multi_clerics",
+  "name": "Semi Multi Clerics",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "spells_magic",
+  "tags": [
+    "spells"
+  ],
+  "summary": "This mod adds various cleric spells to wizard magic users via a new item, effectively turning them into previously unavailable multiclass combinations.",
+  "version": "v0.4.4",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Semi-Multi-Clerics"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Semi-Multi-Clerics/releases/download/v0.4.4/Semi-Multi-Clerics-v0.4.4.iemod",
+      "github_repo": "Spellhold-Studios/Semi-Multi-Clerics",
+      "release_tag": "v0.4.4",
+      "asset_glob": "Semi-Multi-Clerics-v0.4.4.iemod",
+      "archive_type": "iemod",
+      "sha256": "92489462b04c3410b669decc309ae65615d98965587d62c74fe46928f012c4f1",
+      "size_bytes": 793017
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "09_spells",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "[ORIGINAL] - Accessible at the beginning - 100% chance of losing 2 points of Dexterite and Constitution"
+      },
+      "label": "thebigg-semi-multi-ORIGINALE-BG2",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Semi-multi-clerics for BG2-ToB / BG2EE (BGT / EET)",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "[SOFT] - Accessible at the beginning - 25% chance of losing 2 points of Dexterite and Constitution"
+      },
+      "label": "thebigg-semi-multi-ADOUCIE-BG2",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Semi-multi-clerics for BG2-ToB / BG2EE (BGT / EET)",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "[ORIGINAL DELAYED] - Accessible after Underdark / at Baldur's Gate - 100% chance of losing 2 points of Dexterite and Constitution"
+      },
+      "label": "thebigg-semi-multi-ORIGINALE_RETARDEE-BG2",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Semi-multi-clerics for BG2-ToB / BG2EE (BGT / EET)",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "[SOFT DELAYED] - Accessible after Underdark / at Baldur's Gate - 25% chance of losing 2 points of Dexterite and Constitution"
+      },
+      "label": "thebigg-semi-multi-ADOUCIE_RETARDEE-BG2",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Semi-multi-clerics for BG2-ToB / BG2EE (BGT / EET)",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "[ORIGINAL] - Accessible at the beginning - 100% chance of losing 2 points of Dexterite and Constitution"
+      },
+      "label": "thebigg-semi-multi-ORIGINALE-IWD",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Semi-multi-clerics for IWD / IWDEE"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "[SOFT] - Accessible at the beginning - 25% chance of losing 2 points of Dexterite and Constitution"
+      },
+      "label": "thebigg-semi-multi-ADOUCIE-IWD",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Semi-multi-clerics for IWD / IWDEE"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "[ORIGINAL DELAYED] - Accessible after Dragon's Eye - 100% chance of losing 2 points of Dexterite and Constitution"
+      },
+      "label": "thebigg-semi-multi-ORIGINALE_RETARDEE-IWD",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Semi-multi-clerics for IWD / IWDEE"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "[SOFT DELAYED] - Accessible after Dragon's Eye - 25% chance of losing 2 points of Dexterite and Constitution"
+      },
+      "label": "thebigg-semi-multi-ADOUCIE_RETARDEE-IWD",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Semi-multi-clerics for IWD / IWDEE"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "[ORIGINAL] - Accessible at the beginning - 100% chance of losing 2 points of Dexterite and Constitution"
+      },
+      "label": "thebigg-semi-multi-ORIGINALE-BG1",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Semi-multi-clerics for BGEE / SOD",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "[SOFT] - Accessible at the beginning - 25% chance of losing 2 points of Dexterite and Constitution"
+      },
+      "label": "thebigg-semi-multi-ADOUCIE-BG1",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Semi-multi-clerics for BGEE / SOD",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "[ORIGINAL DELAYED] - Accessible at Baldur's Gate - 100% chance of losing 2 points of Dexterite and Constitution"
+      },
+      "label": "thebigg-semi-multi-ORIGINALE_RETARDEE-BG1",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Semi-multi-clerics for BGEE / SOD",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "[SOFT DELAYED] - Accessible at Baldur's Gate - 25% chance of losing 2 points of Dexterite and Constitution"
+      },
+      "label": "thebigg-semi-multi-ADOUCIE_RETARDEE-BG1",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Semi-multi-clerics for BGEE / SOD",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Add a new reply when the store is empty"
+      },
+      "label": "thebigg-semi-multi_Addition",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

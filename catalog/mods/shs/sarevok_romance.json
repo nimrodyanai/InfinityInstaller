@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "sarevok_romance",
+  "name": "Sarevok Romance",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter"
+  ],
+  "summary": "Sarevok-Romance",
+  "version": "v1.4",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Sarevok-Romance"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Sarevok-Romance/releases/download/v1.4/Sarevok-Romance-v1.4.zip",
+      "github_repo": "Spellhold-Studios/Sarevok-Romance",
+      "release_tag": "v1.4",
+      "asset_glob": "Sarevok-Romance-v1.4.zip",
+      "archive_type": "zip",
+      "sha256": "b1df09774c24c521d07b130274c7effdda8dd74023279d18806d598af1558f76",
+      "size_bytes": 1970593
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 1"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "sarevokromance"
+  ]
+}

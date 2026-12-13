@@ -77,8 +77,75 @@
   "label_type": "designated_only",
   "default_phase": "07_npc_banters_crossmod",
   "default_order_weight": 25,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Install All Audio"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "The BG1 NPC Project Music Pack"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Install Regular Audio Only"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "The BG1 NPC Project Music Pack"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Install Romance Audio Only"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "The BG1 NPC Project Music Pack"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Install All Audio - Short versions"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "The BG1 NPC Project Music Pack"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Install Regular Audio Only - Short versions"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "The BG1 NPC Project Music Pack"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Install Romance Audio Only - Short versions"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "The BG1 NPC Project Music Pack"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

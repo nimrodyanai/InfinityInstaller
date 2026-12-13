@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "anishai",
+  "name": "Anishai",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "From Barren Fischa: This is my small contribution to JCompton's one-day NPC project. It makes Anishai, the monk from Mae'Var's guildhouse, a joinable NPC.",
+  "version": "v3",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Anishai"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Anishai/releases/download/v3/win-anishai-v3.zip",
+      "github_repo": "Gibberlings3/Anishai",
+      "release_tag": "v3",
+      "asset_glob": "win-anishai-v3.zip",
+      "archive_type": "zip",
+      "sha256": "95a8d89eecac0dd140120136cf83f07ebeef38c27b47bc0fccdfd8bde93e5729",
+      "size_bytes": 2033854,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Anishai/releases/download/v3/lin-anishai-v3.zip",
+      "github_repo": "Gibberlings3/Anishai",
+      "release_tag": "v3",
+      "asset_glob": "lin-anishai-v3.zip",
+      "archive_type": "zip",
+      "sha256": "e638f3d4b1a17fccb87d4285169ce4e4de3496c8fb8862bd61534408e24cee0c",
+      "size_bytes": 344194,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Anishai/releases/download/v3/osx-anishai-v3.zip",
+      "github_repo": "Gibberlings3/Anishai",
+      "release_tag": "v3",
+      "asset_glob": "osx-anishai-v3.zip",
+      "archive_type": "zip",
+      "sha256": "3362b1c3f5099e87e956ac200df620ae4facb18c539278cf8644f8ba41db6b22",
+      "size_bytes": 1229455,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Anishai one-day NPC"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

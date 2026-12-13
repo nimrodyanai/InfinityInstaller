@@ -50,8 +50,91 @@
   "label_type": "designated_only",
   "default_phase": "01_dlc_engine",
   "default_order_weight": 20,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Quick Menu Core"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "EEex"
+      },
+      "label": "B3-EEex-Main",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Enable attack info module: Show to-hit chances when hovering attack cursor over target"
+      },
+      "label": "B3-EEex-Module-Attack-Info",
+      "group": "Optional"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Enable effect menu module: LShift-on-hover to view spells affecting creature"
+      },
+      "label": "B3-EEex-Module-Effect-Menu",
+      "group": "Optional"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Enable empty container module: Highlight empty containers in gray instead of cyan"
+      },
+      "label": "B3-EEex-Module-Empty-Containers",
+      "group": "Optional"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Enable hotkey module: Edit override/B3Hotkey.lua to create advanced spell hotkeys"
+      },
+      "label": "B3-EEex-Module-Hotkey",
+      "group": "Optional"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Enable scale module: Customizable UI scaling factor"
+      },
+      "label": "B3-EEex-Module-Scale",
+      "group": "Optional"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Enable time step module: Advance 1 game tick on keypress"
+      },
+      "label": "B3-EEex-Module-Time-Step",
+      "group": "Optional"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Enable timer module: Visual indicators for modal actions, contingencies, and spell/item cooldowns"
+      },
+      "label": "B3-EEex-Module-Timer-Main",
+      "group": "Optional"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Experimental - Use LuaJIT: Can help stuttering | WARNING: May cause crashes when combined with certain mods"
+      },
+      "label": "B3-EEex-LuaJIT",
+      "group": "Experimental | WARNING: Only install if you understand the risks"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

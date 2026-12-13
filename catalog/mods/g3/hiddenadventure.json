@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "hiddenadventure",
+  "name": "Hidden Adventures",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest"
+  ],
+  "summary": "Additional hidden quests for BG2EE/EET (Gitjas official assets).",
+  "version": "vBeta_9",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gitjas/hiddenadventure"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gitjas/hiddenadventure/releases/download/vBeta_9/hidden-adventures-beta_9.iemod",
+      "github_repo": "Gitjas/hiddenadventure",
+      "release_tag": "vBeta_9",
+      "asset_glob": "hidden-adventures-beta_9.iemod",
+      "archive_type": "iemod",
+      "sha256": "6a13c4e387618e7c94640ba0e5bb05d7b8e6d5596d3653948d09ea075a4a007d",
+      "size_bytes": 3102871
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 100,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Lady Elgea's extended plot"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Anomen's extended plot"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Jerlia's Ore Shop"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Elven holy water in the Temple of Lathander"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Wave Blade in Treasury"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Silver Dagger in Irenicus Dungeon"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Bards can spend the night at their stronghold (Five Flagons)"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "A bard for the bard stronghold"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Silver Sword"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "A Tunnel for Saradush"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Temple of Mask in Docks District"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

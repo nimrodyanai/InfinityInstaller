@@ -237,6 +237,124 @@
       },
       "reason": "Skip Chateau Irenicus overlaps some restored dungeon content; pick intentionally.",
       "source": "catalog"
+    },
+    {
+      "id": "ord-scs-gbiff",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "generalized_biffing"
+      },
+      "strictness": "enforced",
+      "reason": "Generalized Biffing must run after content and AI mods.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-eetend-gbiff",
+      "kind": "order",
+      "first": {
+        "mod_id": "eet_end"
+      },
+      "second": {
+        "mod_id": "generalized_biffing"
+      },
+      "strictness": "enforced",
+      "reason": "Generalized Biffing is the last post-finalizer after EET_end.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-eet-eettweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "eet"
+      },
+      "second": {
+        "mod_id": "eet_tweaks"
+      },
+      "strictness": "enforced",
+      "reason": "EET Tweaks require the EET core import.",
+      "source": "catalog"
+    },
+    {
+      "id": "req-eettweaks-eet",
+      "kind": "requires",
+      "subject": {
+        "mod_id": "eet_tweaks"
+      },
+      "any_of_targets": [
+        {
+          "mod_id": "eet"
+        }
+      ],
+      "reason": "EET Tweaks only apply to an EET install.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-rr-scs",
+      "kind": "order",
+      "first": {
+        "mod_id": "rr"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Rogue Rebalancing kits should be in place before SCS.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-leui-content",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "recommended",
+      "reason": "UI overhauls belong in the early UI phase before tweak packs.",
+      "source": "catalog"
+    },
+    {
+      "id": "conf-leui-skins",
+      "kind": "conflicts",
+      "severity": "hard",
+      "left": {
+        "mod_id": "leui"
+      },
+      "right": {
+        "mod_id": "leui_bg1ee"
+      },
+      "reason": "Install only one lefreut Enhanced UI skin.",
+      "source": "catalog"
+    },
+    {
+      "id": "conf-leui-skins-sod",
+      "kind": "conflicts",
+      "severity": "hard",
+      "left": {
+        "mod_id": "leui"
+      },
+      "right": {
+        "mod_id": "leui_sod"
+      },
+      "reason": "Install only one lefreut Enhanced UI skin.",
+      "source": "catalog"
+    },
+    {
+      "id": "conf-leui-bg1-sod",
+      "kind": "conflicts",
+      "severity": "hard",
+      "left": {
+        "mod_id": "leui_bg1ee"
+      },
+      "right": {
+        "mod_id": "leui_sod"
+      },
+      "reason": "Install only one lefreut Enhanced UI skin.",
+      "source": "catalog"
     }
   ]
 }

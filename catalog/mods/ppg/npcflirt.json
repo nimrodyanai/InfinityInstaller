@@ -47,8 +47,137 @@
   "label_type": "designated_only",
   "default_phase": "07_npc_banters_crossmod",
   "default_order_weight": 80,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Aerie Flirt Pack For SOA"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Aerie/Solaufein Romance Conflict For SOA (Solaufein V60 or greater recommended)"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Aerie Flirt Pack For TOB"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Aerie/Solaufein Romance Conflict For TOB (Solaufein V60 or greater recommended)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Jaheira Flirt Pack for SOA"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Jaheira/Solaufein Romance Conflict For SOA (Solaufein V60 or greater recommended)"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Jaheira Flirt Pack for TOB"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Jaheira/Solaufein Romance Conflict For TOB (Solaufein V60 or greater recommended)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Viconia Flirt Pack for SOA"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Viconia/Solaufein Romance Conflict For SOA (Solaufein V60 or greater recommended)"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Viconia Flirt Pack for TOB"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Viconia/Solaufein Romance Conflict For TOB (Solaufein V60 or greater recommended)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Anomen Flirt Pack for SOA"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Anomen/Solaufein Romance Conflict For SOA (Solaufein V60 or greater recommended)"
+      }
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Anomen Flirt Pack for TOB"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Anomen/Solaufein Romance Conflict For TOB (Solaufein V60 or greater recommended)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

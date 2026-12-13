@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "kiara_zaiya",
+  "name": "Kiara Zaiya",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "This mod introduces two joinable NPCs, Zaiya and Kiara, to your game. Zaiya is a Chaotic Good half-elven wild mage, and Kiara is a Neutral Evil human monk. Zaiya can be found inside the slaver ship (Slums District) and will join your party only if your character is of either good or neutral alignment.",
+  "version": "v2.0.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Kiara-Zaiya"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Kiara-Zaiya/releases/download/v2.0.1/kiara-zaiya-v2.0.1.iemod",
+      "github_repo": "Spellhold-Studios/Kiara-Zaiya",
+      "release_tag": "v2.0.1",
+      "asset_glob": "kiara-zaiya-v2.0.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "59d53cd07c7ce5f096b37507a39033eabe95b17a297a5108dfbcc0a57ad81d85",
+      "size_bytes": 10628142
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 2"
+      },
+      "label": "kiara-zaiya_main",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 1"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 3"
+      },
+      "label": "kiara-zaiya_main_cutom_soundsets",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 1"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Component 4"
+      },
+      "label": "kiara-zaiya_alternate_monk_hla"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Component 5"
+      },
+      "label": "kiara-zaiya_tougher_amaralis"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Component 6"
+      },
+      "label": "kiara-zaiya_tougher_kiara_vampire"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Component 7"
+      },
+      "label": "kiara-zaiya_revised_suldalanessar"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Component 8"
+      },
+      "label": "kiara-zaiya_tougher_jao"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Component 9"
+      },
+      "label": "kiara-zaiya_tougher_irenicus_at_tree_of_life"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "kiara-zaiya"
+  ]
+}

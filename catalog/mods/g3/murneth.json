@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "murneth",
+  "name": "Mur'Neth",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bg1"
+  ],
+  "summary": "Joinable NPC for BG1/EET.",
+  "version": "v14",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/npcs/murneth/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Murneth/releases/download/v14/murneth-npc-mod-v14.iemod",
+      "github_repo": "Gibberlings3/Murneth",
+      "release_tag": "v14",
+      "asset_glob": "murneth-npc-mod-v14.iemod",
+      "archive_type": "iemod",
+      "sha256": "f5892ad8b4011604023c1bff22d00fae5ef111c9d830080c6e87bd73f52b355c",
+      "size_bytes": 5966923
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 46,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Mur'Neth NPC Mod"
+      },
+      "label": "murneth_main"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Remove Rare selection sounds"
+      },
+      "label": "murneth_rare_select_sounds"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "mur_neth"
+  ]
+}

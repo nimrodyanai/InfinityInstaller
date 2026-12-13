@@ -44,11 +44,103 @@
       "sha256": "06b572dd1e89129bc8087f5cbc6971cbb49f7b65c9daa2d5c3139e5735c2724d"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "07_npc_banters_crossmod",
   "default_order_weight": 60,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "berelinde's Keldorn Romance"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Romance is available to LG/NG protagonists only (Recommended)"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Romance is available to LG/NG/CG protagonists"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Romance is available to LG/NG/CG/LN protagonists"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Romance is available to LG/NG/CG/LN/N protagonists"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "More youthful-looking portrait by Senka"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Speed: minimum 10 minutes (SoA)/15 minutes (ToB) real time between dialogues"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select Keldorn's dialogue timer:"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Speed: minimum 20 minutes (SoA)/30 minutes (ToB) real time between dialogues"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select Keldorn's dialogue timer:"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Speed (Default): minimum 30 minutes (SoA)/45 minutes (ToB) real time between dialogues"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select Keldorn's dialogue timer:"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Speed: minimum 45 minutes (SoA)/60 minutes (ToB) real time between dialogues"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select Keldorn's dialogue timer:"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Speed: minimum 1 hour (SoA)/1.5 hour (ToB) real time between dialogues"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select Keldorn's dialogue timer:"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

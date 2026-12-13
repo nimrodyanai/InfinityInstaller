@@ -47,8 +47,345 @@
   "label_type": "designated_only",
   "default_phase": "07_npc_banters_crossmod",
   "default_order_weight": 50,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Aerie, Anomen, Jaheira and Viconia React to Romantic Encounters"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Storms and Lightning, by berelinde (Weathermistress Ada, adult content)"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Aimi's Magic, by berelinde (adult content)"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Anishai's Deft Hands, by cmorgan"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "An Evening with Aran, by Kulyok"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Bjornin's Desire, by jastey (adult content)"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Bodhi's Allure, by Kulyok (adult content)"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Trademeet with Guildmistress Busya, by magrat"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "The Gambling Cambion, by Kulyok"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Chanelle's Gifts, by cmorgan (adult content)"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "A Night with Coran, by magrat"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Cyric's Test, by Kulyok"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "A Tryst with a Pirate Lord, by Kulyok (Desharik, adult content)"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "A Lonely Dryad, by Kulyok (adult content)"
+      }
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Edwin's Softer Side, by Kulyok"
+      }
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Eldoth' Exploits, by Kulyok"
+      }
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Elhan's Expansion, by Kulyok"
+      }
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Firkraag's Unsheathed Sword"
+      }
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Gaelan's Contract, by Evaine Dian"
+      }
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "A Walk with Garren Windspear, by Kulyok"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Enter Haer'Dalis, by Kulyok"
+      }
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Hendak's Heart, by jastey"
+      }
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Ilona, a Merchant's Daughter, by Kulyok"
+      }
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Jarlaxle's Fascinations, by Catseye"
+      }
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "A Night with Lais in Imnesvale, by Kulyok"
+      }
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Laran's Promise, by berelinde (adult content)"
+      }
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "COMPILE EVALUATE_BUFFER ~RE/Laran/Dialogue/B!Laran2.d"
+      }
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "The Love Song of Logan, Lord Coprith, by Ajnos"
+      }
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "Mekrath and Nymphology, by Kulyok"
+      }
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Mira's Special Stock, by berelinde"
+      }
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Noober Returns, by cmorgan"
+      }
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Rebecca the Gypsy, by Kulyok"
+      }
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Renal Bloodscalp: A Dangerous Affair, by cmorgan (adult content)"
+      }
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Old Ribald's Speciality, by Evaine Dian"
+      }
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Sir Ryan Trawl, by Kulyok"
+      }
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "Saemon, a Pirate, by Kulyok (adult content)"
+      }
+    },
+    {
+      "designated": 36,
+      "name": {
+        "en": "Dreaming of Sendai, by Kulyok"
+      }
+    },
+    {
+      "designated": 37,
+      "name": {
+        "en": "Sheri the Bardess, by cmorgan (adult content)"
+      }
+    },
+    {
+      "designated": 38,
+      "name": {
+        "en": "Solaufein in the Lust Chambers, by jastey"
+      }
+    },
+    {
+      "designated": 39,
+      "name": {
+        "en": "Phaere's Reward, by berelinde (Talak, pleasure slave, adult content)"
+      }
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Spell Research with Teos, by Kulyok"
+      }
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "A fling with Yoshimo, by Kulyok"
+      }
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "Isabelle's Fears, by gertjanvh (adult content)"
+      }
+    },
+    {
+      "designated": 43,
+      "name": {
+        "en": "Anne's Rescue, by gertjanvh (adult content)"
+      }
+    },
+    {
+      "designated": 44,
+      "name": {
+        "en": "The Queen, by Domi"
+      }
+    },
+    {
+      "designated": 45,
+      "name": {
+        "en": "Valygar Romance, by Kulyok"
+      }
+    },
+    {
+      "designated": 46,
+      "name": {
+        "en": "Rehearsal with Chandra, by Western Paladin"
+      }
+    },
+    {
+      "designated": 47,
+      "name": {
+        "en": "Goldander Blackenrock: After a Party, by magrat"
+      }
+    },
+    {
+      "designated": 48,
+      "name": {
+        "en": "A Chat with Viekang, by magrat"
+      }
+    },
+    {
+      "designated": 49,
+      "name": {
+        "en": "Bravery or Folly? by Aeryn (Sarevok, adult content)"
+      }
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Blame the Moon, by Aeryn (Cernd)"
+      }
+    },
+    {
+      "designated": 51,
+      "name": {
+        "en": "Cernick's Confession, by Cal Jones"
+      }
+    },
+    {
+      "designated": 52,
+      "name": {
+        "en": "Valygar Romance ToB, by Kulyok"
+      }
+    },
+    {
+      "designated": 53,
+      "name": {
+        "en": "Minsc. Takes. A Bath, by Thimblerig"
+      }
+    },
+    {
+      "designated": 54,
+      "name": {
+        "en": "Nizidramanii'yt's Vanity, by Thimblerig"
+      }
+    },
+    {
+      "designated": 55,
+      "name": {
+        "en": "Date Night, by SisterVigilante"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

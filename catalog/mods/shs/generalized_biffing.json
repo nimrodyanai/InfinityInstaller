@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "generalized_biffing",
+  "name": "Generalized Biffing",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "post_finalizer",
+  "tags": [
+    "performance",
+    "biffing"
+  ],
+  "summary": "Biffs override contents for performance. Install last.",
+  "version": "v2.9",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Generalized-Biffing"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Generalized-Biffing/releases/download/v2.9/generalized-biffing-v2.9.iemod",
+      "github_repo": "Spellhold-Studios/Generalized-Biffing",
+      "release_tag": "v2.9",
+      "asset_glob": "generalized-biffing-v2.9.iemod",
+      "archive_type": "iemod",
+      "sha256": "1efbd4bb29fce5bde84e63b4948725b3e7e65d3ea41636f8e5beda977ed3302a",
+      "size_bytes": 891294
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "12_tactical_ai_finalizers",
+  "default_order_weight": 950,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Biff only WAV, TIS, and BAM files (recommended by The Bigg and Small World Dudes)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Generalized Biffing"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Biff all files (recommended by the Big World Dudes)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Generalized Biffing"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

@@ -8,14 +8,15 @@
   ],
   "primary_category": "quest_expansion",
   "tags": [
-    "bg1",
+    "banter",
     "weasel"
   ],
-  "summary": "Large BG1 quest/area expansion. Official Weasel Mods page; SHA-256 pending guided download.",
-  "version": "unknown",
+  "summary": "Shades of the Sword Coast is a mod that adds new quests and enhances existing areas. That is the main purpose of this mod: to add new stories, new characters, new items, and many new chances to shine.",
+  "version": "10.7",
   "supported_games": [
     "BGEE",
     "SOD",
+    "BG2EE",
     "EET"
   ],
   "supported_platforms": [
@@ -31,20 +32,29 @@
     }
   ],
   "links": {
-    "homepage": "https://weaselmods.net/shades-of-the-sword-coast/"
+    "homepage": "https://downloads.weaselmods.net/download/shades-of-the-sword-coast/"
   },
   "sources": [
     {
-      "kind": "manual_browser",
-      "url": "https://weaselmods.net/shades-of-the-sword-coast/",
-      "archive_type": "zip"
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/shades-of-the-sword-coast/?wpdmdl=396",
+      "archive_type": "zip",
+      "sha256": "55e341eb5aea4966b649a6b864523d1c573b83cc82895466b4a3f33af4eba5f0",
+      "size_bytes": 57448799
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "04_big_quests",
-  "default_order_weight": 30,
-  "components": [],
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 0"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "the_return_of_xzar_and_montaron",
+  "name": "The Return of Xzar and Montaron",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "THE RETURN OF XZAR AND MONTARON FOR BALDUR&#8217;S GATE II EE INTRODUCTION: The mod adds a new quest after the original Xzar & Montaron quest is finished. Follow it and work with what Xzar left you and you&#8217;ll be able to see the evil pair once again! Finishing the quest allows you to join the R",
+  "version": "1.7",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/the-return-of-xzar-and-montaron/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/the-return-of-xzar-and-montaron/?wpdmdl=786",
+      "archive_type": "zip",
+      "sha256": "889b6636da33b10a6ee0f6dd89668da0be24dd43958277cb0d5a75f22dd4636a",
+      "size_bytes": 8153198
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Return of Xzar and Montaron"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "COUNT_2DA_ROWS numcolumns numrows"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "The Return of Xzar and Montaron - Player-Initiated Dialoges"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}
