@@ -7,7 +7,7 @@ use crate::error::Result;
 use crate::game::SourcePaths;
 use crate::paths::PortablePaths;
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default)]
 pub struct AppConfig {
     pub schema_version: u32,
@@ -17,22 +17,36 @@ pub struct AppConfig {
     pub selected_mod_ids: Vec<String>,
     /// Which clone destination is active for uninstall/add plans: BGEE or BG2EE.
     pub active_clone_game: Option<String>,
+    /// Preferred WeiDU install language code (catalog `languages[].code`), e.g. `en`.
+    /// Per mod: use this if listed, else English, else index 0.
+    pub preferred_install_language: String,
+}
+
+impl Default for AppConfig {
+    fn default() -> Self {
+        Self {
+            schema_version: 1,
+            sources: SourcePaths::default(),
+            target_game: "EET".into(),
+            selected_mod_ids: default_smoke_selection(),
+            active_clone_game: Some("BG2EE".into()),
+            preferred_install_language: default_preferred_install_language(),
+        }
+    }
 }
 
 impl AppConfig {
     pub fn load(paths: &PortablePaths) -> Result<Self> {
         let file = paths.config_file();
         if !file.is_file() {
-            return Ok(Self {
-                schema_version: 1,
-                sources: SourcePaths::default(),
-                target_game: "EET".into(),
-                selected_mod_ids: default_smoke_selection(),
-                active_clone_game: Some("BG2EE".into()),
-            });
+            return Ok(Self::default());
         }
         let text = fs::read_to_string(&file)?;
-        Ok(serde_json::from_str(&text)?)
+        let mut cfg: Self = serde_json::from_str(&text)?;
+        if cfg.preferred_install_language.trim().is_empty() {
+            cfg.preferred_install_language = default_preferred_install_language();
+        }
+        Ok(cfg)
     }
 
     pub fn save(&self, paths: &PortablePaths) -> Result<()> {
@@ -56,6 +70,15 @@ impl AppConfig {
                 .or_else(|| self.sources.bgee_clone.clone()),
         }
     }
+
+    pub fn preferred_language_code(&self) -> &str {
+        let trimmed = self.preferred_install_language.trim();
+        if trimmed.is_empty() {
+            "en"
+        } else {
+            trimmed
+        }
+    }
 }
 
 /// Small smoke set for Milestone 1 local testing (catalog-reviewed only).
@@ -65,4 +88,8 @@ pub fn default_smoke_selection() -> Vec<String> {
         "eefixpack".into(),
         "eet".into(),
     ]
+}
+
+pub fn default_preferred_install_language() -> String {
+    "en".into()
 }

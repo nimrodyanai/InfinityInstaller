@@ -25,6 +25,7 @@ interface AppConfig {
   target_game: string;
   selected_mod_ids: string[];
   active_clone_game?: string | null;
+  preferred_install_language?: string;
 }
 
 interface GameValidation {
@@ -56,10 +57,17 @@ interface ModSummary {
   review_status?: string;
 }
 
+interface InstallLanguageOption {
+  code: string;
+  weidu_index: number;
+  label: string;
+}
+
 interface Facets {
   publishers: [string, string][];
   categories: [string, string][];
   smoke_set: ModSummary[];
+  languages?: InstallLanguageOption[];
 }
 
 interface CloneResult {
@@ -497,12 +505,17 @@ function App() {
       const cleanedIds = cfg.selected_mod_ids.filter((id) =>
         allMods.some((m) => m.id === id),
       );
-      const cleaned =
-        cleanedIds.length === cfg.selected_mod_ids.length
-          ? cfg
-          : { ...cfg, selected_mod_ids: cleanedIds };
+      const preferred = cfg.preferred_install_language?.trim() || "en";
+      const needsPersist =
+        cleanedIds.length !== cfg.selected_mod_ids.length ||
+        preferred !== (cfg.preferred_install_language ?? "");
+      const cleaned: AppConfig = {
+        ...cfg,
+        selected_mod_ids: cleanedIds,
+        preferred_install_language: preferred,
+      };
       setConfig(cleaned);
-      if (cleaned !== cfg) {
+      if (needsPersist) {
         await invoke<DestinationScan>("save_config", { config: cleaned });
       }
       setFacets(fac);
@@ -1371,6 +1384,33 @@ function App() {
               new Set(uninstallComponents().map((c) => c.mod_id)),
             ).join(", ") || "(none)"}
           </div>
+
+          <label className="field">
+            <span>
+              Preferred install language
+              <InfoTip text="Used for WeiDU --language on each mod: your choice if the mod lists it, otherwise English, otherwise language index 0." />
+            </span>
+            <select
+              value={config.preferred_install_language || "en"}
+              disabled={busy}
+              onChange={(e) => {
+                const next = {
+                  ...config,
+                  preferred_install_language: e.target.value,
+                };
+                void persistConfig(next);
+              }}
+            >
+              {(facets?.languages?.length
+                ? facets.languages
+                : [{ code: "en", weidu_index: 0, label: "English" }]
+              ).map((lang) => (
+                <option key={lang.code} value={lang.code}>
+                  {lang.label} ({lang.code})
+                </option>
+              ))}
+            </select>
+          </label>
 
           <ConflictPanel
             analysis={analysis}

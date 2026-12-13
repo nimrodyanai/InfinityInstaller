@@ -35,6 +35,13 @@ pub struct ModSummary {
     pub review_status: Option<String>,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ModLanguage {
+    pub code: String,
+    pub weidu_index: u32,
+    pub label: String,
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct CatalogFilter {
     pub query: Option<String>,
@@ -193,6 +200,82 @@ impl CatalogBundle {
             .filter(|m| wanted.contains(&m.id.as_str()))
             .collect()
     }
+
+    /// Languages declared on one mod's catalog entry (`languages[]`).
+    pub fn languages_for(&self, mod_id: &str) -> Vec<ModLanguage> {
+        self.mods
+            .iter()
+            .find(|m| m.get("id").and_then(|v| v.as_str()) == Some(mod_id))
+            .map(parse_mod_languages)
+            .unwrap_or_default()
+    }
+
+    /// Union of catalog language codes plus common Infinity Engine locales for the UI.
+    pub fn language_options(&self) -> Vec<ModLanguage> {
+        let mut by_code: std::collections::BTreeMap<String, ModLanguage> = std::collections::BTreeMap::new();
+        for (code, label) in BUILTIN_LANGUAGE_OPTIONS {
+            by_code.insert(
+                (*code).into(),
+                ModLanguage {
+                    code: (*code).into(),
+                    weidu_index: 0,
+                    label: (*label).into(),
+                },
+            );
+        }
+        for m in &self.mods {
+            for lang in parse_mod_languages(m) {
+                let key = lang.code.to_ascii_lowercase();
+                by_code
+                    .entry(key)
+                    .and_modify(|existing| {
+                        if existing.label == existing.code && lang.label != lang.code {
+                            existing.label = lang.label.clone();
+                        }
+                    })
+                    .or_insert(lang);
+            }
+        }
+        by_code.into_values().collect()
+    }
+}
+
+const BUILTIN_LANGUAGE_OPTIONS: &[(&str, &str)] = &[
+    ("en", "English"),
+    ("fr", "French"),
+    ("de", "German"),
+    ("es", "Spanish"),
+    ("it", "Italian"),
+    ("pl", "Polish"),
+    ("ru", "Russian"),
+    ("cs", "Czech"),
+    ("pt", "Portuguese"),
+    ("ko", "Korean"),
+    ("zh", "Chinese"),
+];
+
+fn parse_mod_languages(m: &Value) -> Vec<ModLanguage> {
+    m.get("languages")
+        .and_then(|v| v.as_array())
+        .map(|arr| {
+            arr.iter()
+                .filter_map(|l| {
+                    let code = l.get("code")?.as_str()?.to_string();
+                    let weidu_index = l.get("weidu_index")?.as_u64()? as u32;
+                    let label = l
+                        .get("label")
+                        .and_then(|v| v.as_str())
+                        .unwrap_or(&code)
+                        .to_string();
+                    Some(ModLanguage {
+                        code,
+                        weidu_index,
+                        label,
+                    })
+                })
+                .collect()
+        })
+        .unwrap_or_default()
 }
 
 fn parse_bundle(text: &str) -> Result<CatalogBundle> {

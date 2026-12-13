@@ -104,6 +104,7 @@ fn catalog_facets() -> Result<serde_json::Value, String> {
         "publishers": bundle.publisher_list(),
         "categories": bundle.category_list(),
         "smoke_set": bundle.smoke_set(),
+        "languages": bundle.language_options(),
     }))
 }
 
@@ -188,6 +189,7 @@ fn weidu_smoke(
         &cfg.sources,
         PathBuf::from(clone_game_dir).as_path(),
         &mod_ids,
+        cfg.preferred_language_code(),
     )
     .map_err(map_err)?;
     run_plan(&state.paths, &plan, &state.logger, dry_run).map_err(map_err)
@@ -268,6 +270,7 @@ fn plan_clone_changes(
             add_mod_ids,
             conflict_decisions: conflict_decisions.unwrap_or_default(),
         },
+        cfg.preferred_language_code(),
     )
     .map_err(map_err)
 }
