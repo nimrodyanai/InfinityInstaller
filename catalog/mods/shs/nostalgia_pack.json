@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "id": "nostalgia_pack",
+  "name": "Nostalgia Pack",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "Putting the BG back into BG:EE.",
+  "version": "v1.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Nostalgia-Pack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Nostalgia-Pack/releases/download/v1.1/AC-Nostalgia-Pack-1.1.iemod",
+      "github_repo": "Spellhold-Studios/Nostalgia-Pack",
+      "release_tag": "v1.1",
+      "asset_glob": "AC-Nostalgia-Pack-1.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "ff1f4d3c6c59c404a7635b6d5ce047e6d8bc60fafa4b565e20e329febdd8079b",
+      "size_bytes": 95604445
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 20,
+      "name": {
+        "en": "Everything but saved games"
+      },
+      "group": "Visual Nostalgia",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Everything including saved games"
+      },
+      "group": "Visual Nostalgia",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Restore BG1 Inventory Paperdolls (by Erephine)"
+      },
+      "group": "Visual Nostalgia",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Restore BG1 portraits and colors for all"
+      },
+      "group": "Visual Nostalgia",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "Restore BG1 portraits and colors; SOD for Imoen"
+      },
+      "group": "Visual Nostalgia",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "Restore BG1 portraits and colors; SOD for Viconia"
+      },
+      "group": "Visual Nostalgia",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 43,
+      "name": {
+        "en": "Restore BG1 portraits and colors; SOD for Imoen and Viconia"
+      },
+      "group": "Visual Nostalgia",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Restore BG1 Item Icons and Appearance"
+      },
+      "group": "Visual Nostalgia",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Restore BG1 Flaming Fist appearance"
+      },
+      "group": "Visual Nostalgia"
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "Restore BG1 Amnian Guard appearance"
+      },
+      "group": "Visual Nostalgia",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "Restore BG1 Dimension Door Effect"
+      },
+      "group": "Visual Nostalgia",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 90,
+      "name": {
+        "en": "Undo EE changes"
+      },
+      "group": "Miscellaneous Nostalgia",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "nostalgiapack"
+  ]
+}

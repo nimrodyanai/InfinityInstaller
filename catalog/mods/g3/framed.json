@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "framed",
+  "name": "framed",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest"
+  ],
+  "summary": "Mod for BG1EE and EET that adds an alternative chapter 6 and allows Candlekeep to be a side quest. ",
+  "version": "v1.14",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/framed"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/framed/releases/download/v1.14/framed-v1.14.iemod",
+      "github_repo": "Gibberlings3/framed",
+      "release_tag": "v1.14",
+      "asset_glob": "framed-v1.14.iemod",
+      "archive_type": "iemod",
+      "sha256": "88b1ab23afb71f961011065c2ef8a4909d1945641dcdbcdfc62ee8a1f9ec2dbd",
+      "size_bytes": 1654717
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Use custom voice-overs for new chapter movies"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Framed: Provide multiple versions of chapter 6"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Leave out the custom chapter voice-overs"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Framed: Provide multiple versions of chapter 6"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

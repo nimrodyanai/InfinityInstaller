@@ -1,0 +1,615 @@
+{
+  "schema_version": 1,
+  "id": "talentsoffaerun",
+  "name": "TalentsOfFaerun",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "TalentsOfFaerun",
+  "version": "ToF-beta-15",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/TalentsOfFaerun"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/TalentsOfFaerun/releases/download/ToF-beta-15/dw_talents-beta-15.exe",
+      "github_repo": "Gibberlings3/TalentsOfFaerun",
+      "release_tag": "ToF-beta-15",
+      "asset_glob": "dw_talents-beta-15.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "68a71fb0e9a8776990163d8b5a51894c25da199ff79ad7a8dc4b8caadbc1daef",
+      "size_bytes": 60283932,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/TalentsOfFaerun/releases/download/ToF-beta-15/lin-dw_talents-beta-15.zip",
+      "github_repo": "Gibberlings3/TalentsOfFaerun",
+      "release_tag": "ToF-beta-15",
+      "asset_glob": "lin-dw_talents-beta-15.zip",
+      "archive_type": "zip",
+      "sha256": "ad63d61667edc178e0575494becbdeac8a1b3f9db9cbcb2e2022a2f0aff3f9b8",
+      "size_bytes": 60041022,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/TalentsOfFaerun/releases/download/ToF-beta-15/osx-dw_talents-beta-15.zip",
+      "github_repo": "Gibberlings3/TalentsOfFaerun",
+      "release_tag": "ToF-beta-15",
+      "asset_glob": "osx-dw_talents-beta-15.zip",
+      "archive_type": "zip",
+      "sha256": "b568a59af4f0b80adf2e0bd1162af70dc39a02e1f0fef2854e4d1e476de4f7fc",
+      "size_bytes": 61311321,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "Install in batch mode (ask about all components before starting installation). DO NOT USE WITH PROJECT INFINITY."
+      }
+    },
+    {
+      "designated": 1500,
+      "name": {
+        "en": "Include arcane spells from Icewind Dale: Enhanced Edition"
+      }
+    },
+    {
+      "designated": 1510,
+      "name": {
+        "en": "Include divine spells from Icewind Dale: Enhanced Edition"
+      }
+    },
+    {
+      "designated": 1520,
+      "name": {
+        "en": "Include bard songs from Icewind Dale: Enhanced Edition"
+      }
+    },
+    {
+      "designated": 1600,
+      "name": {
+        "en": "Use Baldur's Gate-style Insect Plague and Creeping Doom instead of Icewind Dale versions"
+      }
+    },
+    {
+      "designated": 1610,
+      "name": {
+        "en": "Use Baldur's Gate-style Mordenkainen's Sword in addition to Icewind Dale version"
+      }
+    },
+    {
+      "designated": 2000,
+      "name": {
+        "en": "Install all spell tweaks (if you don't select this, you will be given a chance to choose by category)"
+      }
+    },
+    {
+      "designated": 2010,
+      "name": {
+        "en": "Core Stratagems spell-system changes (assumed by Sword Coast Stratagems mod)"
+      }
+    },
+    {
+      "designated": 2020,
+      "name": {
+        "en": "Baldur's Gate-inspired tweaks to Icewind Dale spells"
+      }
+    },
+    {
+      "designated": 2030,
+      "name": {
+        "en": "Changes to Restoration"
+      }
+    },
+    {
+      "designated": 2040,
+      "name": {
+        "en": "Changes to shapeshift spells"
+      }
+    },
+    {
+      "designated": 2050,
+      "name": {
+        "en": "Icewind Dale-inspired tweaks to Baldur's Gate/Baldur's Gate II spells"
+      }
+    },
+    {
+      "designated": 2060,
+      "name": {
+        "en": "Rebalancings of slightly-too-powerful spells"
+      }
+    },
+    {
+      "designated": 2070,
+      "name": {
+        "en": "Spell school changes"
+      }
+    },
+    {
+      "designated": 2080,
+      "name": {
+        "en": "Spells increased in power"
+      }
+    },
+    {
+      "designated": 2500,
+      "name": {
+        "en": "Add 9 new arcane spells"
+      }
+    },
+    {
+      "designated": 2510,
+      "name": {
+        "en": "Add 6 new divine spells (some borrowed from Divine Remix)"
+      }
+    },
+    {
+      "designated": 2520,
+      "name": {
+        "en": "Revised Elementals"
+      }
+    },
+    {
+      "designated": 20000,
+      "name": {
+        "en": "Introduce new races and subraces"
+      }
+    },
+    {
+      "designated": 40000,
+      "name": {
+        "en": "Eliminate class/race restrictions and most class/ability score restrictions"
+      }
+    },
+    {
+      "designated": 40100,
+      "name": {
+        "en": "Revised class alignment rules"
+      }
+    },
+    {
+      "designated": 40150,
+      "name": {
+        "en": "Make Barbarian Into a Class"
+      }
+    },
+    {
+      "designated": 40160,
+      "name": {
+        "en": "Make Wizard Slayer Kit Available to Barbarians"
+      }
+    },
+    {
+      "designated": 40190,
+      "name": {
+        "en": "Revised Paladins and Blackguards"
+      }
+    },
+    {
+      "designated": 40200,
+      "name": {
+        "en": "Icewind Dale-style paladins and blackguards"
+      }
+    },
+    {
+      "designated": 40300,
+      "name": {
+        "en": "Revised Smite Evil"
+      }
+    },
+    {
+      "designated": 40310,
+      "name": {
+        "en": "Higher-level paladins get additional uses of Lay on Hands and Smite Evil"
+      }
+    },
+    {
+      "designated": 40400,
+      "name": {
+        "en": "Rangers use Icewind Dale-style spell memorisation"
+      }
+    },
+    {
+      "designated": 40450,
+      "name": {
+        "en": "Thieves gain the Evasion ability (on a successful save for half damage against abilities that require you to dodge, take no damage)"
+      }
+    },
+    {
+      "designated": 40460,
+      "name": {
+        "en": "Modified thief Evasion"
+      }
+    },
+    {
+      "designated": 40470,
+      "name": {
+        "en": "Rebalanced thief and bounty hunter traps at low levels"
+      }
+    },
+    {
+      "designated": 40500,
+      "name": {
+        "en": "Revised favored enemy for rangers: new enemy groups, and rangers reselect their favored enemy at 4th level and every third level thereafter"
+      }
+    },
+    {
+      "designated": 40600,
+      "name": {
+        "en": "Revised shapeshift powers for druids and avengers"
+      }
+    },
+    {
+      "designated": 40610,
+      "name": {
+        "en": "Druids use cleric XP and spell tables"
+      }
+    },
+    {
+      "designated": 40650,
+      "name": {
+        "en": "Revised speciality priests of Lathander/Helm/Talos/Tempus/Tyr"
+      }
+    },
+    {
+      "designated": 40660,
+      "name": {
+        "en": "Modified cleric stronghold quest for priests of any god except Lathander/Helm/Talos"
+      }
+    },
+    {
+      "designated": 40700,
+      "name": {
+        "en": "Allow monks to use staffs"
+      }
+    },
+    {
+      "designated": 40750,
+      "name": {
+        "en": "Use Baldur's Gate opposition schools"
+      }
+    },
+    {
+      "designated": 40751,
+      "name": {
+        "en": "Use Icewind Dale opposition schools"
+      }
+    },
+    {
+      "designated": 40752,
+      "name": {
+        "en": "Use pen-and-paper AD&D opposition schools"
+      }
+    },
+    {
+      "designated": 40753,
+      "name": {
+        "en": "Use custom opposition schools"
+      }
+    },
+    {
+      "designated": 40800,
+      "name": {
+        "en": "Require speciality mages to memorize at least one spell per level from their speciality school"
+      }
+    },
+    {
+      "designated": 40850,
+      "name": {
+        "en": "Speciality mages automatically get one speciality spell at each level (where possible)"
+      }
+    },
+    {
+      "designated": 40900,
+      "name": {
+        "en": "Allow multiclassed and dual-classed mages to become specialists and wild mages"
+      }
+    },
+    {
+      "designated": 40925,
+      "name": {
+        "en": "Bloodlines for sorcerers"
+      }
+    },
+    {
+      "designated": 40950,
+      "name": {
+        "en": "Dragon Disciples can be disciples of any chromatic dragon (Red/Blue/Green/Black/White)"
+      }
+    },
+    {
+      "designated": 41000,
+      "name": {
+        "en": "Default (affects all kits)"
+      }
+    },
+    {
+      "designated": 41001,
+      "name": {
+        "en": "Skip shapeshifters (use this if you want to use another mod that messes with shapeshifting)"
+      }
+    },
+    {
+      "designated": 50000,
+      "name": {
+        "en": "New wizard specializations: elemental specialists"
+      }
+    },
+    {
+      "designated": 50100,
+      "name": {
+        "en": "New wizard specialization: Force Mage"
+      }
+    },
+    {
+      "designated": 50200,
+      "name": {
+        "en": "New wizard kits: Militant Wizards"
+      }
+    },
+    {
+      "designated": 50300,
+      "name": {
+        "en": "New sorcerer kit: Bloodrager"
+      }
+    },
+    {
+      "designated": 50400,
+      "name": {
+        "en": "New choices of god / goddess for speciality priests"
+      }
+    },
+    {
+      "designated": 50500,
+      "name": {
+        "en": "New class: Favored Soul"
+      }
+    },
+    {
+      "designated": 50600,
+      "name": {
+        "en": "New blackguard kits"
+      }
+    },
+    {
+      "designated": 55000,
+      "name": {
+        "en": "Allow druids to multiclass as mages, rangers, and thieves"
+      }
+    },
+    {
+      "designated": 55100,
+      "name": {
+        "en": "Multiclass/dual-class barbarian/cleric and fighter/cleric kits"
+      }
+    },
+    {
+      "designated": 55200,
+      "name": {
+        "en": "Multiclass/dual-class barbarian/druid and fighter/druid kits"
+      }
+    },
+    {
+      "designated": 55300,
+      "name": {
+        "en": "Multiclass/dual-class fighter/mage kits"
+      }
+    },
+    {
+      "designated": 55400,
+      "name": {
+        "en": "Multiclass/dual-class fighter/thief kits"
+      }
+    },
+    {
+      "designated": 55500,
+      "name": {
+        "en": "Multiclass/dual-class cleric/mage kits"
+      }
+    },
+    {
+      "designated": 55600,
+      "name": {
+        "en": "Multiclass/dual-class cleric/ranger and druid/ranger kits"
+      }
+    },
+    {
+      "designated": 55700,
+      "name": {
+        "en": "Multiclass/dual-class cleric/thief and druid/thief kits"
+      }
+    },
+    {
+      "designated": 55800,
+      "name": {
+        "en": "Multiclass/dual-class mage/thief kits"
+      }
+    },
+    {
+      "designated": 55900,
+      "name": {
+        "en": "Multiclass fighter/mage/cleric kits"
+      }
+    },
+    {
+      "designated": 60100,
+      "name": {
+        "en": "Characters choose minor new abilities every three levels"
+      }
+    },
+    {
+      "designated": 60200,
+      "name": {
+        "en": "Revised and expanded high-level abilities system"
+      }
+    },
+    {
+      "designated": 60300,
+      "name": {
+        "en": "Improved NPC customisation and management"
+      }
+    },
+    {
+      "designated": 80000,
+      "name": {
+        "en": "Standard Talents of Faerun system (recommended)"
+      }
+    },
+    {
+      "designated": 80001,
+      "name": {
+        "en": "Strict pen-and-paper 3rd edition system"
+      }
+    },
+    {
+      "designated": 80100,
+      "name": {
+        "en": "Characters have 75 points to spend (e.g. 16,15,14,12,10,8)"
+      }
+    },
+    {
+      "designated": 80101,
+      "name": {
+        "en": "Characters have 80 points to spend (e.g. 18,16,15,13,10,8)"
+      }
+    },
+    {
+      "designated": 80102,
+      "name": {
+        "en": "Characters have 85 points to spend (e.g. 18,17,16,13,11,10)"
+      }
+    },
+    {
+      "designated": 80103,
+      "name": {
+        "en": "Characters have 90 points to spend (e.g. 18,18,17,15,12,10)"
+      }
+    },
+    {
+      "designated": 80104,
+      "name": {
+        "en": "Characters have a random number of points to spend (and can reroll that random number in character creation)"
+      }
+    },
+    {
+      "designated": 80150,
+      "name": {
+        "en": "3rd-edition-style THAC0s (somewhat faster progression for clerics/thieves/mages)"
+      }
+    },
+    {
+      "designated": 80160,
+      "name": {
+        "en": "Revised Shields"
+      },
+      "group": "Rule-system changes"
+    },
+    {
+      "designated": 80500,
+      "name": {
+        "en": "Remove intelligence-based restrictions on number and level of learnable spells"
+      }
+    },
+    {
+      "designated": 81000,
+      "name": {
+        "en": "Cleric/Rangers may become proficient with longbows and shortbows"
+      }
+    },
+    {
+      "designated": 81010,
+      "name": {
+        "en": "Multi-classed fighters can advance to Grand Mastery in any weapon"
+      }
+    },
+    {
+      "designated": 81011,
+      "name": {
+        "en": "Paladins, blackguards, and single-classed rangers can advance to Grand Mastery in any weapon"
+      }
+    },
+    {
+      "designated": 81012,
+      "name": {
+        "en": "All single- and multi-classed warriors (paladins, rangers, blackguards, fighters) can advance to Grand Mastery in any weapon"
+      }
+    },
+    {
+      "designated": 81020,
+      "name": {
+        "en": "Dual-class kitted characters must obey the weapon-proficiency restrictions of their kit"
+      }
+    },
+    {
+      "designated": 81030,
+      "name": {
+        "en": "Dual-class characters gain weapon proficiencies as for their current class"
+      }
+    },
+    {
+      "designated": 81100,
+      "name": {
+        "en": "Revised Weapon Proficiency System"
+      }
+    },
+    {
+      "designated": 81200,
+      "name": {
+        "en": "Revised Weapon Styles"
+      }
+    },
+    {
+      "designated": 90000,
+      "name": {
+        "en": "Tidy up class-selection menu"
+      }
+    },
+    {
+      "designated": 90100,
+      "name": {
+        "en": "Thieves gain skill points in multiples of five"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "dw_talents"
+  ]
+}

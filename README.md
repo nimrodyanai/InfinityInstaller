@@ -26,6 +26,7 @@ Infinity Installer **code and catalog metadata** are [MIT](LICENSE). That does *
 | `catalog/review-queue/` | Submit-for-review submissions (`installable: false`) |
 | `crates/catalog-validator` | Rust CLI: schema + DAG + bundle |
 | `scripts/generate_seed_catalog.py` | Regenerates seed JSON from official GitHub release pins |
+| `scripts/expand_catalog_batch.py` | Pins SHA-256 and DESIGNATED/LABEL trees for the G3/SHS/PPG/Artisan/Weasel batch |
 
 ## Validate
 

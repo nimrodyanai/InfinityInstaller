@@ -46,11 +46,403 @@
       "sha256": "2b649e01632b68f543d385d1036de7e9940f5e9273e438e1276b341023f01b5a"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "03_early_ui_framework",
   "default_order_weight": 40,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Install all Hidden Gameplay Options at once"
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-INSTALL_ALL",
+      "group": "Game Options"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Add in-game option \"Enable Debug Mode\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_ENABLE_DEBUG_MODE",
+      "group": "Game Options"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Add in-game option \"Enable UI Edit Mode\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_ENABLE_UI_EDIT_MODE",
+      "group": "Game Options"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Add in-game option \"Show Strrefs\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_SHOW_STRREFS",
+      "group": "Game Options"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Add in-game option \"Hotkeys On Tooltips\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_HOTKEYS_ON_TOOLTIPS",
+      "group": "Game Options"
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Add in-game option \"Show trigger icons on tab\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_SHOW_TRIGGER_ICONS_ON_TAB",
+      "group": "Game Options"
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Add in-game option \"Allow Spacebar in Dialogs\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_ALLOW_SPACEBAR_IN_DIALOGS",
+      "group": "Game Options"
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Add in-game option \"Limit druidic spells for Cleric/Ranger\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_LIMIT_DRUIDIC_SPELLS_FOR_CLERIC_RANGER",
+      "group": "Game Options"
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Add in-game option \"3E Sneak Attack\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_3E_SNEAK_ATTACK",
+      "group": "Game Options"
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Add in-game option \"Critical Hit Screen Shake\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_CRITICAL_HIT_SCREEN_SHAKE",
+      "group": "Game Options"
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Add in-game option \"Show extra combat info\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_SHOW_EXTRA_COMBAT_INFO",
+      "group": "Game Options"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Add in-game option \"Show Game Date and Time on Pause\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_SHOW_GAME_DATE_AND_TIME_ON_PAUSE",
+      "group": "Game Options"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Add in-game option \"Disable Area Map Zoom\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_DISABLE_AREA_MAP_ZOOM",
+      "group": "Game Options"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Add in-game option \"Reverse Mouse Wheel Zoom\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_REVERSE_MOUSE_WHEEL_ZOOM",
+      "group": "Game Options"
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Add in-game option \"Pause Game on Map Screen\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_PAUSE_GAME_ON_MAP_SCREEN",
+      "group": "Game Options"
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Add in-game option \"Enable Fog\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_ENABLE_FOG",
+      "group": "Game Options"
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Add in-game option \"Disable Movies\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_DISABLE_MOVIES",
+      "group": "Game Options"
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Add in-game option \"No Cosmetic Attacks\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_NO_COSMETIC_ATTACKS",
+      "group": "Game Options"
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Add in-game option \"XP Bonus in Nightmare Mode\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_XP_BONUS_IN_NIGHTMARE_MODE",
+      "group": "Game Options"
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "Add in-game option \"Trigger Bored Sounds\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_TRIGGER_BORED_SOUNDS",
+      "group": "Game Options"
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Add in-game option \"Frame Rate\" (experimental)"
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_FRAME_RATE",
+      "group": "Game Options",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Add in-game option \"Action Feedback\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_ACTION_FEEDBACK",
+      "group": "Game Options",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Add in-game option \"Display Level Up Icon\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_ENABLE_LEVEL_UP_ICON",
+      "group": "Game Options"
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Add in-game option \"Show Area of Effect Range\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_SHOW_AOE_RADIUS",
+      "group": "Game Options"
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Add in-game option \"Enhanced Path Search\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_ENHANCED_PATH_SEARCH",
+      "group": "Game Options"
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Add in-game option \"Expire Trap Highlights\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_EXPIRE_TRAP_HIGHLIGHTS",
+      "group": "Game Options"
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "Add in-game option \"Show Learnable Spells\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_SHOW_LEARNABLE_SPELLS",
+      "group": "Game Options"
+    },
+    {
+      "designated": 36,
+      "name": {
+        "en": "Add in-game option \"Render Search Map\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_RENDER_SEARCH_MAP",
+      "group": "Game Options"
+    },
+    {
+      "designated": 37,
+      "name": {
+        "en": "Add in-game option \"Render Dynamic Search Map\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_RENDER_DYNAMIC_SEARCH_MAP",
+      "group": "Game Options"
+    },
+    {
+      "designated": 38,
+      "name": {
+        "en": "Add in-game options for Tweak Anthology's \"Create Interval Saves\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_CREATE_INTERVAL_SAVES",
+      "group": "Game Options"
+    },
+    {
+      "designated": 39,
+      "name": {
+        "en": "Add in-game option \"Force Dialog Pause\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_FORCE_DIALOG_PAUSE",
+      "group": "Game Options"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Add in-game options for Tweaks Anthology's \"Restored Loading Hints\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-OPTION_RESTORED_LOADING_HINTS",
+      "group": "Game Options"
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Improved Cheat Menu"
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_CHEAT_MENU",
+      "group": "Cheat Menu"
+    },
+    {
+      "designated": 201,
+      "name": {
+        "en": "Update resource tables for \"Improved Cheat Menu\""
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_CHEAT_MENU_UPDATE",
+      "group": "Cheat Menu"
+    },
+    {
+      "designated": 300,
+      "name": {
+        "en": "Improved \"Death Screen\" options"
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_UI-DEATH",
+      "group": "GUI Improvements",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 301,
+      "name": {
+        "en": "Improved \"Quit Game\" options"
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_UI-QUIT",
+      "group": "GUI Improvements",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 302,
+      "name": {
+        "en": "Game Menu: Fire animation over SoD logo"
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_UI-GAME-FIRE",
+      "group": "GUI Improvements",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 303,
+      "name": {
+        "en": "Game Menu: Improved \"Quit Game\" options"
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_UI-GAME-QUIT",
+      "group": "GUI Improvements"
+    },
+    {
+      "designated": 304,
+      "name": {
+        "en": "Game Menu: Improved \"Load Game\" options"
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_UI-GAME-LOAD",
+      "group": "GUI Improvements",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 305,
+      "name": {
+        "en": "Remove Show/Hide toggles from Cheat Menu"
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_UI-SHOWHIDE-CHEATMENU",
+      "group": "GUI Improvements"
+    },
+    {
+      "designated": 306,
+      "name": {
+        "en": "Remove gray bars from the log window in SoD"
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-IMPROVED_UI-REMOVE-LOGWINDOW-BARS",
+      "group": "GUI Improvements",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 101,
+      "name": {
+        "en": "for priest spells only"
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-KEYBINDING_PRIEST",
+      "group": "Key Bindings",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "for mage spells only"
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-KEYBINDING_MAGE",
+      "group": "Key Bindings",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 103,
+      "name": {
+        "en": "for priest and mage spells"
+      },
+      "label": "A7-HIDDENGAMEPLAYOPTIONS-KEYBINDING_PRIEST_MAGE",
+      "group": "Key Bindings",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

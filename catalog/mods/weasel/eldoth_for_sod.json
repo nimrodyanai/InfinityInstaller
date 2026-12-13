@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "eldoth_for_sod",
+  "name": "Eldoth for SoD",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "ELDOTH FOR SOD INTRODUCTION: Eldoth Kron is back for the Siege of Dragonspear official DLC. He&#8217;s still as nasty as he used to be, but now, since he can no longer manipulate Skie Silvershield (only pester her on occasion, when they notice each other), he should have enough time to get on your n",
+  "version": "1.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/eldoth-for-sod/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/eldoth-for-sod/?wpdmdl=849",
+      "archive_type": "zip",
+      "sha256": "8a5970e1016131925634e7ccc7a641e78802e9448453e71fa12ee1bd148b9401",
+      "size_bytes": 1308262
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Eldoth for the Siege of Dragonspear"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

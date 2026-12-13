@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "yoshimos_remorse",
+  "name": "Yoshimos Remorse",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": " Was that truly the ending to Yoshimo's adventures with the Bhaalspawn? Is there simply no way to redeem himself or explain his actions to the PC?  Yoshimo's Remorse is a mod for BG2:ToB that makes Yoshimo a playable character in Throne of Bhaal. However, he is not what you expect him to be...",
+  "version": "v3.3",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Yoshimos_Remorse"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Yoshimos_Remorse/releases/download/v3.3/win-yoshimosremorse-v3.3.zip",
+      "github_repo": "Gibberlings3/Yoshimos_Remorse",
+      "release_tag": "v3.3",
+      "asset_glob": "win-yoshimosremorse-v3.3.zip",
+      "archive_type": "zip",
+      "sha256": "eb9414bf27701955fac37fcc0d41773f40138cbd6a4212f4892a1d2eb5c0ba3f",
+      "size_bytes": 6693860,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Yoshimos_Remorse/releases/download/v3.3/lin-yoshimosremorse-v3.3.zip",
+      "github_repo": "Gibberlings3/Yoshimos_Remorse",
+      "release_tag": "v3.3",
+      "asset_glob": "lin-yoshimosremorse-v3.3.zip",
+      "archive_type": "zip",
+      "sha256": "ee97e99165c6628d9c7e159668f90a3661c05b35c6ba16398078f9b2b97d2df7",
+      "size_bytes": 4374680,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Yoshimos_Remorse/releases/download/v3.3/mac-yoshimosremorse-v3.3.zip",
+      "github_repo": "Gibberlings3/Yoshimos_Remorse",
+      "release_tag": "v3.3",
+      "asset_glob": "mac-yoshimosremorse-v3.3.zip",
+      "archive_type": "zip",
+      "sha256": "40a0dbac0a716a2ba51acfa268745dd478ecc60bb789d8aca0ff664efdacd044",
+      "size_bytes": 6138561,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 1"
+      },
+      "label": "yoshimos_remorse_main",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 59"
+      },
+      "label": "yoshimos_remorse_dc_at_10",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 61"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Component 60"
+      },
+      "label": "yoshimos_remorse_dc_at_13",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 61"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "yoshimosremorse"
+  ]
+}

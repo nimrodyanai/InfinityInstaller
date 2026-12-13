@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "id": "gavin_bg2",
+  "name": "Gavin BG2",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "Gavin is an NPC mod for Baldur's Gate II, the BG2 portion of BGT, BGII:EE, and (the BG2 portion of) EET. He is a Morninglord of Lathander and can be found in the Temple of Ilmater on the roof of the Copper Coronet in the Slums. ",
+  "version": "v24",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Gavin_BG2"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Gavin_BG2/releases/download/v24/gavin-npc-mod-for-bg2ee-eet-bg2-or-bgt-v24.iemod",
+      "github_repo": "Gibberlings3/Gavin_BG2",
+      "release_tag": "v24",
+      "asset_glob": "gavin-npc-mod-for-bg2ee-eet-bg2-or-bgt-v24.iemod",
+      "archive_type": "iemod",
+      "sha256": "4e88e21260a57ca1a15d266de585db2834c2f1326f4f03558228663d303de1fd",
+      "size_bytes": 10901062
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Speed: 1 hour real time minimum between dialogues"
+      },
+      "label": "b!gavin_bg2_3600",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Gavin for BG2",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Speed: 45 minutes real time minimum between dialogues"
+      },
+      "label": "b!gavin_bg2_2700",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Gavin for BG2",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Speed: 30 minutes real time minimum between dialogues"
+      },
+      "label": "b!gavin_bg2_1800",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Gavin for BG2",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Speed: 15 minutes real time minimum between dialogues"
+      },
+      "label": "b!gavin_bg2_900",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Gavin for BG2",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Speed: 1 hour 30 minutes real time minimum between dialogues"
+      },
+      "label": "b!gavin_bg2_5400",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Gavin for BG2",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Speed: 2 hours real time minimum between dialogues"
+      },
+      "label": "b!gavin_bg2_7200",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Gavin for BG2",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Gavin heals the PC when below 50% health (Can be disabled or enabled via player-initiated dialogue)"
+      },
+      "label": "b!gavin_bg2_heal"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Normal romance kills"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Multi-romance cheat"
+      },
+      "label": "b!gavin_bg2_multiromance"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Dawnbringer, by Amaurea"
+      },
+      "label": "b!gavin_portrait_alt_1",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Portrait Selection (Default portrait is already installed)"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Dawn skies, by Kaeloree"
+      },
+      "label": "b!gavin_portrait_alt_2",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Portrait Selection (Default portrait is already installed)"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Grey skies, by Kaeloree"
+      },
+      "label": "b!gavin_portrait_alt_3",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Portrait Selection (Default portrait is already installed)"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Red tunic, by Miloch"
+      },
+      "label": "b!gavin_portrait_alt_4",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Portrait Selection (Default portrait is already installed)"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Original alternate, by Kaeloree"
+      },
+      "label": "b!gavin_portrait_alt_5",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Portrait Selection (Default portrait is already installed)"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Dragon Age style portrait by berelinde"
+      },
+      "label": "b!gavin_portrait_alt_6",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Portrait Selection (Default portrait is already installed)"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

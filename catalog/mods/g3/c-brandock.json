@@ -45,11 +45,126 @@
       "sha256": "8a223671edc16f53322b26f662543f8022e901029278874cfeefc30c628c828a"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "06_joinable_npcs",
   "default_order_weight": 80,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "COPY_EXISTING \"%area%.are\" override"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "BGEEFAKE"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "c#brmess"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Brandock the Mage: Crossmod Content"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Alternative #1: Friendly, by Acifer"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install Alternate Portrait"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Alternative #2: Mischievous, by Acifer"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install Alternate Portrait"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Alternative #3: Juvenile, by Acifer"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install Alternate Portrait"
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Default Portrait: Insecure, by Acifer (is included in the main component)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install Alternate Portrait"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Use Dialogue Style for Brandock's Banter in SoD"
+      }
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Cosmetic: integrate without changing original scribe scroll possibilities"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Integrate aTweaks \"Allow Mages to scribe memorized spells onto scrolls\" possibil",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "Substantial: integrate with changing original ability so Brandock can only scribe spells he knows (NOT recommended for classic BG2/BGT)"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Integrate aTweaks \"Allow Mages to scribe memorized spells onto scrolls\" possibil",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Use Short Cutscene in Thalantyr's Abode"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

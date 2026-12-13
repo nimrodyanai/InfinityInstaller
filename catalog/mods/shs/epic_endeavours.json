@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "epic_endeavours",
+  "name": "Epic Endeavours",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "Epic-Endeavours",
+  "version": "v1.0.5",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Epic-Endeavours"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Epic-Endeavours/releases/download/v1.0.5/EpicEndeavours1.0.5_MacOSX.zip",
+      "github_repo": "Spellhold-Studios/Epic-Endeavours",
+      "release_tag": "v1.0.5",
+      "asset_glob": "EpicEndeavours1.0.5_MacOSX.zip",
+      "archive_type": "zip",
+      "sha256": "800b95b6a3ab08a677385a2fd8e371109607f7acae3d4a09ae1db62b5b8e766a",
+      "size_bytes": 27343392,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 0"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "eeconv"
+  ]
+}

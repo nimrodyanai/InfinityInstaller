@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "walahnan_bg1ee",
+  "name": "Walahnan (BG1EE)",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "Walahnan is a powerful chronomancer and a man who suffers from germophobia. But worry not, he can prove to be more than useful.",
+  "version": "2.02",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/walahnan-bg1ee/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/walahnan-bg1ee/?wpdmdl=428",
+      "archive_type": "zip",
+      "sha256": "5b093e1ac40dd064c67ddc72d83523ee1fa31ed69c5bc7d30084a79e9a1f43c2",
+      "size_bytes": 6718316
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Walahnan NPC for BGEE"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

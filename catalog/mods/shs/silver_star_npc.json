@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "silver_star_npc",
+  "name": "Silver Star NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "This mod adds an elven neutral evil assassin who can first join the party in Irenicus' lovely underground hole. Silver Star is partially insane and chronically poisoned. She has crude and cruel dialogues, and banters with NPCs in SoA, but not in ToB.",
+  "version": "v2.0.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Silver-Star-NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Silver-Star-NPC/releases/download/v2.0.0/silver-star-npc-v2.0.0.iemod",
+      "github_repo": "Spellhold-Studios/Silver-Star-NPC",
+      "release_tag": "v2.0.0",
+      "asset_glob": "silver-star-npc-v2.0.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "bd568bbc798f6607f6941fd579dec20d99550c53bc0d196a15ccd307608a86f2",
+      "size_bytes": 3426700
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Silver Star NPC Mod for BGII:SoA"
+      },
+      "label": "d#_silverstar_npc_main",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "star"
+  ]
+}

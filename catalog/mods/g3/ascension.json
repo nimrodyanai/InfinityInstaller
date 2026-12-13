@@ -48,8 +48,195 @@
   "label_type": "designated_only",
   "default_phase": "12_tactical_ai_finalizers",
   "default_order_weight": 20,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Rewritten Final Chapter of Throne of Bhaal"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Balthazar can be redeemed"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Improved Sarevok-Player Interactions"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Improved Imoen-Player Interactions in Throne of Bhaal"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Restored Bhaalspawn Powers"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Improved Slayer Transformation"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "David Gaider's expanded epilogues for Bioware NPCs"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 61,
+      "name": {
+        "en": "Alternate epilogues by Shawne"
+      }
+    },
+    {
+      "designated": 1000,
+      "name": {
+        "en": "Tougher Abazigal"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1100,
+      "name": {
+        "en": "Tougher Balthazar"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1200,
+      "name": {
+        "en": "Tougher Demogorgon"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1300,
+      "name": {
+        "en": "Tougher Gromnir"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1400,
+      "name": {
+        "en": "Tougher Illasera"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1500,
+      "name": {
+        "en": "Tougher Yaga-Shura"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2000,
+      "name": {
+        "en": "Full-body portrait for Bodhi"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2100,
+      "name": {
+        "en": "Alternate Balthazar portrait, by Cuv"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2200,
+      "name": {
+        "en": "Extended Epilogues for additional Beamdog NPCs, by shawne"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2300,
+      "name": {
+        "en": "Sharper portraits of Abazigal and Gromnir for the Enhanced Edition, by DavidW"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2400,
+      "name": {
+        "en": "Slightly improved cutscenes, by DavidW"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

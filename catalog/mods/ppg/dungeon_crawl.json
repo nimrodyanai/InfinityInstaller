@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "dungeon_crawl",
+  "name": "Dungeon Crawl",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest"
+  ],
+  "summary": "A Quest Mod for Baldur's Gate II (BGII, BGT, BGII:EE, EET)!",
+  "version": "v13.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/Dungeon_Crawl"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/Dungeon_Crawl/releases/download/v13.1/DungeonCrawl_v13-1.zip",
+      "github_repo": "Pocket-Plane-Group/Dungeon_Crawl",
+      "release_tag": "v13.1",
+      "asset_glob": "DungeonCrawl_v13-1.zip",
+      "archive_type": "zip",
+      "sha256": "46d69a1e2fb5c45830d4f68b77c3725a28e60bd878c8e8936f0fd5801ba972db",
+      "size_bytes": 11617122
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Dungeon Crawl"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "dc"
+  ]
+}

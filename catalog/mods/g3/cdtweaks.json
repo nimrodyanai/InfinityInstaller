@@ -47,13 +47,5437 @@
       "sha256": "776212ec781ddf14071a9f74df075824fe8430a13302d2bea7d11fd91d179b17"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "11_rules_tweaks",
   "default_order_weight": 50,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Batch Installer -- EXPERIMENTAL, use at own risk. Check the readme."
+      },
+      "label": "cd_tweaks_batch_install",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Remove Helmet Animations"
+      },
+      "label": "cd_tweaks_remove_helmets",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Change Imoen's Avatar to Mage"
+      },
+      "label": "cd_tweaks_imoen_avatar_change",
+      "group": "Cosmetic Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Change Nalia's Avatar to Thief"
+      },
+      "label": "cd_tweaks_nalia_avatar_change",
+      "group": "Cosmetic Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Change Viconia's Skin Color to Dark Blue"
+      },
+      "label": "cd_tweaks_viconia_skin_color",
+      "group": "Cosmetic Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Avatar Morphing Script"
+      },
+      "label": "cd_tweaks_avatar_morphing_script",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Weapon Animation Tweaks"
+      },
+      "label": "cd_tweaks_weapon_animation_tweaks",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "Icewind Dale Casting Graphics [Andyr]"
+      },
+      "label": "cd_tweaks_iwd_casting_graphics",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 72,
+      "name": {
+        "en": "Baldur's Gate Casting Graphics [Andyr]"
+      },
+      "label": "cd_tweaks_bg_casting_graphics",
+      "group": "Cosmetic Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "Restore SoA Load Screen Logo"
+      },
+      "label": "cd_tweaks_restore_soa_loading_screen",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 82,
+      "name": {
+        "en": "Restore IWD Loading Screens [icelus]"
+      },
+      "label": "cd_tweaks_restore_iwd_loading_screen",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 90,
+      "name": {
+        "en": "Disable Portrait Icons Added by Equipped Items"
+      },
+      "label": "cd_tweaks_remove_portrait_icons",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Commoners Use Drab Colors"
+      },
+      "label": "cd_tweaks_drab_commoners",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Icon Improvements"
+      },
+      "label": "cd_tweaks_icon_improvements",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 120,
+      "name": {
+        "en": "Change Avatar When Wearing Robes or Armor [Galactygon]"
+      }
+    },
+    {
+      "designated": 130,
+      "name": {
+        "en": "Force All Dialogue to Pause Game"
+      },
+      "label": "cd_tweaks_force_all_dialogue_to_pause",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 140,
+      "name": {
+        "en": "Fix Boo's Squeak"
+      },
+      "label": "cd_tweaks_fix_boo_squeak",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 150,
+      "name": {
+        "en": "Remove \"+x\" From Unique Item Names"
+      },
+      "group": "Cosmetic Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 160,
+      "name": {
+        "en": "Make Magic Shields Glow [plainab/grogerson]"
+      },
+      "label": "cd_tweaks_glowing_magical_shields",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 170,
+      "name": {
+        "en": "Only replace icons that aren't already unique"
+      },
+      "label": "cd_tweaks_unique_icons",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 171,
+      "name": {
+        "en": "Replace all icons"
+      },
+      "label": "cd_tweaks_unique_icons_all",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 180,
+      "name": {
+        "en": "Fixes only"
+      },
+      "label": "cd_tweaks_unique_containers_fixes_only",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 181,
+      "name": {
+        "en": "Unique icons only"
+      },
+      "label": "cd_tweaks_unique_containers_fixes_and_icons",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 182,
+      "name": {
+        "en": "Unique icons and names"
+      },
+      "label": "cd_tweaks_unique_containers_full",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 190,
+      "name": {
+        "en": "For all shields and helmets"
+      },
+      "label": "cd_tweaks_char_colors_all_helms_shields",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 191,
+      "name": {
+        "en": "For non-magical shields and helmets"
+      },
+      "label": "cd_tweaks_char_colors_normal_helms_shields",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 192,
+      "name": {
+        "en": "For all helmets"
+      },
+      "label": "cd_tweaks_char_colors_all_helms",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 193,
+      "name": {
+        "en": "For non-magical helmets"
+      },
+      "label": "cd_tweaks_char_colors_normal_helms",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 194,
+      "name": {
+        "en": "For all shields"
+      },
+      "label": "cd_tweaks_char_colors_all_shields",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 195,
+      "name": {
+        "en": "For non-magical shields"
+      },
+      "label": "cd_tweaks_char_colors_normal_shields",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Remove blur effect"
+      },
+      "label": "cd_tweaks_remove_equipped_blur_effects",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3150,
+      "name": {
+        "en": "Remove spell trap and reflection effects"
+      },
+      "label": "cd_tweaks_remove_equipped_spell_trap_effects",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3151,
+      "name": {
+        "en": "Remove all of the above"
+      },
+      "label": "cd_tweaks_remove_equipped_blur_spell_trap_effects",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2010,
+      "name": {
+        "en": "Separate Resist Fire/Cold Icon into Separate Icons [Angel]"
+      },
+      "label": "cd_tweaks_replace_fire_cold_resist_icons",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 220,
+      "name": {
+        "en": "Enhanced Overlays for Colorblind Players [Fouinto]"
+      },
+      "label": "cd_tweaks_colorblind_overlays",
+      "group": "Cosmetic Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 230,
+      "name": {
+        "en": "Restore IWD Tooltips"
+      },
+      "label": "cd_tweaks_restore_iwd_tooltips",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 240,
+      "name": {
+        "en": "Add Black Outline"
+      },
+      "label": "cd_tweaks_outline_white_spell_icons_with_black",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 241,
+      "name": {
+        "en": "Add Gray Outline"
+      },
+      "label": "cd_tweaks_outline_white_spell_icons_with_gray",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 250,
+      "name": {
+        "en": "Normal brightness"
+      },
+      "label": "cd_tweaks_colorize_npc_names_brightness_normal",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 251,
+      "name": {
+        "en": "Slightly increased brightness"
+      },
+      "label": "cd_tweaks_colorize_npc_names_brightness_increased_slightly",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 252,
+      "name": {
+        "en": "Moderately increased brightness"
+      },
+      "label": "cd_tweaks_colorize_npc_names_brightness_increased_moderately",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 253,
+      "name": {
+        "en": "Slightly decreased brightness"
+      },
+      "label": "cd_tweaks_colorize_npc_names_brightness_decreased_slightly",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 254,
+      "name": {
+        "en": "Moderately decreased brightness"
+      },
+      "label": "cd_tweaks_colorize_npc_names_brightness_decreased_moderately",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 255,
+      "name": {
+        "en": "Original color"
+      },
+      "label": "cd_tweaks_colorize_npc_names_color_original",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 260,
+      "name": {
+        "en": "Hide Visual Effects from Invisible Enemies [Luke]"
+      },
+      "label": "cd_tweaks_hide_vfx_from_invisible_enemies",
+      "group": "Cosmetic Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 270,
+      "name": {
+        "en": "Visualize health and status changes"
+      },
+      "label": "cd_tweaks_static_pst_npc_portraits_status",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 271,
+      "name": {
+        "en": "Don't visualize health and status changes"
+      },
+      "label": "cd_tweaks_static_pst_npc_portraits_no_status",
+      "group": "Cosmetic Changes",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 1010,
+      "name": {
+        "en": "More Interjections"
+      },
+      "label": "cd_tweaks_more_interjections",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1020,
+      "name": {
+        "en": "Alter HP Triggers for NPC Wounded Dialogues"
+      },
+      "label": "cd_tweaks_alter_wounded_triggers",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1030,
+      "name": {
+        "en": "Reveal Wilderness Areas Before Chapter Six"
+      },
+      "label": "cd_tweaks_reveal_ch6_wilderness",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1035,
+      "name": {
+        "en": "First area only"
+      },
+      "label": "cd_tweaks_reveal_cloakwood_1",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1036,
+      "name": {
+        "en": "All of Cloakwood except the mines"
+      },
+      "label": "cd_tweaks_reveal_cloakwood_4",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1040,
+      "name": {
+        "en": "Improved Athkatlan City Guard"
+      },
+      "label": "cd_tweaks_improved_athkatla_guard",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1050,
+      "name": {
+        "en": "Gradual Drow Item Disintegration"
+      },
+      "label": "cd_tweaks_gradual_drow_item_disintegration",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1060,
+      "name": {
+        "en": "Breakable Iron Non-Magical Shields, Helms, and Armor"
+      },
+      "label": "cd_tweaks_breakable_armor_bg",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1061,
+      "name": {
+        "en": "Shields and helms break, armor degrades once"
+      },
+      "label": "cd_tweaks_breakable_armor_bg_degrade_once",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1062,
+      "name": {
+        "en": "Shields and helms break, armor progressively degrades and breaks"
+      },
+      "label": "cd_tweaks_breakable_armor_bg_degrade_progressively",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1070,
+      "name": {
+        "en": "Improved Multi-Player Kick-Out Dialogues"
+      },
+      "label": "cd_tweaks_mp_kickout_dialogue",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1075,
+      "name": {
+        "en": "Send BioWare NPCs to an Inn [DavidW/Zed Nocear]"
+      },
+      "label": "cd_tweaks_send_bg_npcs_to_inn",
+      "group": "Content Changes",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1080,
+      "name": {
+        "en": "Add Bags of Holding"
+      },
+      "label": "cd_tweaks_add_bags_of_holding",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1085,
+      "name": {
+        "en": "Portable Containers [Zed Nocear]"
+      },
+      "label": "cd_tweaks_portable_containers",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1090,
+      "name": {
+        "en": "Exotic Item Pack"
+      }
+    },
+    {
+      "designated": 1100,
+      "name": {
+        "en": "Reveal City Maps When Entering Area"
+      },
+      "label": "cd_tweaks_reveal_city_areas",
+      "group": "Content Changes",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1101,
+      "name": {
+        "en": "Do Not Reveal City Maps When Entering Area"
+      },
+      "label": "cd_tweaks_do_not_reveal_city_areas",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1110,
+      "name": {
+        "en": "Add Map Notes"
+      },
+      "label": "cd_tweaks_add_map_notes",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1120,
+      "name": {
+        "en": "Stores Sell Higher Stacks of Items"
+      },
+      "label": "cd_tweaks_stores_sell_higher_stacks",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1125,
+      "name": {
+        "en": "Infinite Non-Magical Ammo for Bows, Crossbows, and Slings"
+      },
+      "label": "cd_tweaks_infinite_nonmagical_ammo",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1130,
+      "name": {
+        "en": "Reputation Resets in BG2"
+      },
+      "label": "cd_tweaks_rep_reset_in_bg2",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1140,
+      "name": {
+        "en": "Gems and potions"
+      },
+      "label": "cd_tweaks_lore_for_gems_potions",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 1141,
+      "name": {
+        "en": "Just gems"
+      },
+      "label": "cd_tweaks_lore_for_gems",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 1142,
+      "name": {
+        "en": "Just potions"
+      },
+      "label": "cd_tweaks_lore_for_potions",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 1150,
+      "name": {
+        "en": "Shapeshifter Rebalancing [Weimer]"
+      },
+      "label": "cd_tweaks_weimer_shapeshifter_rebalancing",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1160,
+      "name": {
+        "en": "No restrictions"
+      },
+      "label": "cd_tweaks_multi_stronghold_no_restriction",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1161,
+      "name": {
+        "en": "Keep class restrictions"
+      },
+      "label": "cd_tweaks_multi_stronghold_class_restriction",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1340,
+      "name": {
+        "en": "Make the Planar Sphere Stronghold Available to All Classes"
+      },
+      "label": "cd_tweaks_sole_stronghold_mage",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1341,
+      "name": {
+        "en": "Make the de'Arnise Keep Stronghold Available to All Classes"
+      },
+      "label": "cd_tweaks_sole_stronghold_fighter",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1342,
+      "name": {
+        "en": "Make the Temple Strongholds Available to All Classes"
+      },
+      "label": "cd_tweaks_sole_stronghold_cleric",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1343,
+      "name": {
+        "en": "Make the Thieves Guild Stronghold Available to All Classes"
+      },
+      "label": "cd_tweaks_sole_stronghold_thief",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1344,
+      "name": {
+        "en": "Make the Playhouse Stronghold Available to All Classes"
+      },
+      "label": "cd_tweaks_sole_stronghold_bard",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1345,
+      "name": {
+        "en": "Make the Noble Order of the Radiant Heart Stronghold Available to All Classes"
+      },
+      "label": "cd_tweaks_sole_stronghold_paladin",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1346,
+      "name": {
+        "en": "Make the Druid Grove Stronghold Available to All Classes"
+      },
+      "label": "cd_tweaks_sole_stronghold_druid",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1347,
+      "name": {
+        "en": "Make the Imnesvale Cabin Stronghold Available to All Classes"
+      },
+      "label": "cd_tweaks_sole_stronghold_ranger",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1170,
+      "name": {
+        "en": "Bonus Merchants [Baldurdash]"
+      },
+      "label": "cd_tweaks_bonus_merchants",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1180,
+      "name": {
+        "en": "Female Edwina [Davide Carte, Wendy Yung, Weimer]"
+      },
+      "label": "cd_tweaks_edwina",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1190,
+      "name": {
+        "en": "Romance Bug Fixes [Sabre, Richardson]"
+      },
+      "label": "cd_tweaks_eou_romance_fixes",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1200,
+      "name": {
+        "en": "Imoen ToB Dialogue Fix [jcompton]"
+      },
+      "label": "cd_tweaks_tob_imoen_dialogue_fix",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1210,
+      "name": {
+        "en": "Use BG Walking Speeds"
+      },
+      "label": "cd_tweaks_use_bg_walking_speeds",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1220,
+      "name": {
+        "en": "Allow Cromwell to Upgrade Watcher's Keep Items"
+      },
+      "label": "cd_tweaks_cromwell_updates_wk_items",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1225,
+      "name": {
+        "en": "Instant forging (original BG2 default)"
+      },
+      "label": "cd_tweaks_cromwell_forge_time_0",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-12",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1226,
+      "name": {
+        "en": "Eight hours"
+      },
+      "label": "cd_tweaks_cromwell_forge_time_8",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-12",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1227,
+      "name": {
+        "en": "Full 24 hours (BG2EE default, includes sleep)"
+      },
+      "label": "cd_tweaks_cromwell_forge_time_24",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-12",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1230,
+      "name": {
+        "en": "Allow Cespenar to Use Cromwell Recipes"
+      },
+      "label": "cd_tweaks_cespenar_updates_soa_items",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1240,
+      "name": {
+        "en": "Friendly Arm Inn Hidden Container Restoration [plainab]"
+      },
+      "label": "cd_tweaks_fai_container_restoration",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1250,
+      "name": {
+        "en": "Move NPCs from Baldur's Gate"
+      }
+    },
+    {
+      "designated": 1257,
+      "name": {
+        "en": "Move NPCs to Convenient Locations: Alora, Eldoth, Quayle, Shar-Teel, Tiax, and Viconia"
+      },
+      "label": "cd_tweaks_move_bg_npcs_all",
+      "group": "Content Changes",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1251,
+      "name": {
+        "en": "Move NPCs to Convenient Locations: Move Alora to Gullykin"
+      },
+      "label": "cd_tweaks_move_bg_npcs_alora",
+      "group": "Content Changes",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1252,
+      "name": {
+        "en": "Move NPCs to Convenient Locations: Move Eldoth to the Coast Way"
+      },
+      "label": "cd_tweaks_move_bg_npcs_eldoth",
+      "group": "Content Changes",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1253,
+      "name": {
+        "en": "Move NPCs to Convenient Locations: Move Quayle to the Nashkel Carnival"
+      },
+      "label": "cd_tweaks_move_bg_npcs_quayle",
+      "group": "Content Changes",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1254,
+      "name": {
+        "en": "Move NPCs to Convenient Locations: Move Shar-Teel to North Nashkel Road"
+      },
+      "label": "cd_tweaks_move_bg_npcs_sharteel",
+      "group": "Content Changes",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1255,
+      "name": {
+        "en": "Move NPCs to Convenient Locations: Move Tiax to Beregost"
+      },
+      "label": "cd_tweaks_move_bg_npcs_tiax",
+      "group": "Content Changes",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1256,
+      "name": {
+        "en": "Move NPCs to Convenient Locations: Move Viconia to South Beregost Road"
+      },
+      "label": "cd_tweaks_move_bg_npcs_viconia",
+      "group": "Content Changes",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1260,
+      "name": {
+        "en": "Bardic Reputation Adjustment"
+      },
+      "label": "cd_tweaks_bardic_rep_adjustment",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1270,
+      "name": {
+        "en": "Change Cloakwood Mine Chapter End Change Trigger to Non-TotSC Behavior [plainab]"
+      },
+      "label": "cd_tweaks_change_cloakwood_trigger",
+      "group": "Content Changes",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1280,
+      "name": {
+        "en": "Game Ends When the Main Character Dies"
+      },
+      "label": "cd_tweaks_game_ends_with_player1",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1290,
+      "name": {
+        "en": "NPCs Respond to the Main Character, Not to Whichever Character Talks to Them"
+      },
+      "label": "cd_tweaks_protagonist_replacement",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1300,
+      "name": {
+        "en": "Make Heart of Winter Accessible at Any Level"
+      },
+      "label": "cd_tweaks_how_accessible_at_l1",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1310,
+      "name": {
+        "en": "Restore (Most) BG2 Spells and Make Scrolls Available WARNING: They will look very out of place"
+      },
+      "label": "cd_tweaks_restore_bg2_spells",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1330,
+      "name": {
+        "en": "NPCs Cannot Use Doors"
+      },
+      "label": "cd_tweaks_I_am_a_servant_of_the_Secret_Fire_wielder_of_the_flame_of_Anor_You_cannot_pass_The_dark_fire_will_not_avail_you_flame_of_Udun_Go_back_to_the_Shadow_You_cannot_pass",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1350,
+      "name": {
+        "en": "Remove Silver Weapon Requirement to Hit Karoug"
+      },
+      "label": "cd_tweaks_karoug_plus_one",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1351,
+      "name": {
+        "en": "Remove Silver Weapon Requirement to Hit Karoug, But Require +2 Weapons"
+      },
+      "label": "cd_tweaks_karoug_plus_two",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1352,
+      "name": {
+        "en": "NPCs With Wolfsbane Charm Can Harm Karoug"
+      },
+      "label": "cd_tweaks_karoug_wolfsbane",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1353,
+      "name": {
+        "en": "Options 1 AND 3"
+      },
+      "label": "cd_tweaks_karoug_plus_one_and_wolfsbane",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1354,
+      "name": {
+        "en": "Options 2 AND 3"
+      },
+      "label": "cd_tweaks_karoug_plus_two_and_wolfsbane",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-13",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1360,
+      "name": {
+        "en": "Don't change the main game"
+      },
+      "label": "cd_tweaks_iwd_to_how_transition_no_change",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-14",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 1361,
+      "name": {
+        "en": "Remove Hjollder from Kuldahar"
+      },
+      "label": "cd_tweaks_iwd_to_how_transition_no_hjollder",
+      "group": "Content Changes",
+      "choice_group": {
+        "group_id": "sub-14",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 1370,
+      "name": {
+        "en": "Allow Monks to Change Damage Types with Hand Weapons"
+      },
+      "label": "cd_tweaks_monk_weapons",
+      "group": "Content Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2020,
+      "name": {
+        "en": "Two-Handed Bastard Swords"
+      },
+      "label": "cd_tweaks_2h_bastard_swords",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2030,
+      "name": {
+        "en": "Two-Handed Katanas"
+      },
+      "label": "cd_tweaks_2h_katanas",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2035,
+      "name": {
+        "en": "Two-Handed Axes"
+      },
+      "label": "cd_tweaks_2h_axes",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2040,
+      "name": {
+        "en": "Universal Clubs"
+      },
+      "label": "cd_tweaks_universal_clubs",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2060,
+      "name": {
+        "en": "Weapon Styles for All"
+      },
+      "label": "cd_tweaks_weapon_styles_for_all",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2080,
+      "name": {
+        "en": "Delay High Level Abilities"
+      },
+      "label": "cd_tweaks_delay_hlas",
+      "group": "Rule Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2090,
+      "name": {
+        "en": "Remove experience cap"
+      },
+      "label": "cd_tweaks_remove_xp_cap",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-15",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2091,
+      "name": {
+        "en": "Level 20 experience point cap"
+      },
+      "label": "cd_tweaks_cap_xp_at_l20",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-15",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 2092,
+      "name": {
+        "en": "Level 30 experience point cap"
+      },
+      "label": "cd_tweaks_cap_xp_at_l30",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-15",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 2720,
+      "name": {
+        "en": "Yoshimo to Imoen Experience Transfer [dark0dave]"
+      },
+      "label": "cd_tweaks_yoshi_imoen_xp_transfer",
+      "group": "Rule Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2100,
+      "name": {
+        "en": "Allow Thieving and Stealth in Heavy Armor per PnP"
+      },
+      "label": "cd_tweaks_thieving_in_heavy_armor",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2120,
+      "name": {
+        "en": "Allow Arcane Spellcasting in Heavy Armor"
+      },
+      "label": "cd_tweaks_casting_in_armor",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2140,
+      "name": {
+        "en": "Expanded Dual-Class Options"
+      },
+      "label": "cd_tweaks_more_dual_classes",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2150,
+      "name": {
+        "en": "PnP restrictions"
+      },
+      "label": "cd_tweaks_protection_items_pnp",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-16",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2151,
+      "name": {
+        "en": "No restrictions"
+      },
+      "label": "cd_tweaks_protection_items_all",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-16",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2152,
+      "name": {
+        "en": "Allow armor plus one protection item [Angel]"
+      },
+      "label": "cd_tweaks_protection_items_armor_plus_one",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-16",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2160,
+      "name": {
+        "en": "Rebalanced weapon proficiencies"
+      },
+      "label": "cd_tweaks_alter_prof_rebalanced",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-17",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2161,
+      "name": {
+        "en": "BG-style weapon proficiencies, with weapon styles [the bigg]"
+      },
+      "label": "cd_tweaks_alter_prof_bg_with_styles",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-17",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2162,
+      "name": {
+        "en": "BG-style weapon proficiencies, without weapon styles [the bigg]"
+      },
+      "label": "cd_tweaks_alter_prof_bg_no_styles",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-17",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2163,
+      "name": {
+        "en": "IWD-style proficiencies with weapon styles"
+      },
+      "label": "cd_tweaks_alter_prof_iwd_with_styles",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-17",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2164,
+      "name": {
+        "en": "IWD-style proficiencies without weapon styles"
+      },
+      "label": "cd_tweaks_alter_prof_iwd_no_styles",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-17",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2170,
+      "name": {
+        "en": "Cast Spells from Scrolls (and Other Items) at Character Level"
+      },
+      "label": "cd_tweaks_item_spells_at_char_level",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2190,
+      "name": {
+        "en": "Only mage and bard storekeepers can identify items"
+      },
+      "label": "cd_tweaks_shopkeeper_id_mages",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-18",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2191,
+      "name": {
+        "en": "Identification ability is based on storekeeper's lore"
+      },
+      "label": "cd_tweaks_shopkeeper_id_lore",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-18",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2192,
+      "name": {
+        "en": "Hybrid of both methods"
+      },
+      "label": "cd_tweaks_shopkeeper_id_hybrid",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-18",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2200,
+      "name": {
+        "en": "Multi-Class Grandmastery [Weimer]"
+      },
+      "label": "cd_tweaks_multiclass_gm",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2210,
+      "name": {
+        "en": "True grandmastery [Baldurdash]"
+      },
+      "label": "cd_tweaks_grandmastery_bonus_true",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-19",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2211,
+      "name": {
+        "en": "BG2 grandmastery rules"
+      },
+      "label": "cd_tweaks_grandmastery_bonus_bg2",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-19",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2220,
+      "name": {
+        "en": "Change Magically Created Weapons to Zero Weight"
+      },
+      "label": "cd_tweaks_0_weight_created_weapons",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2230,
+      "name": {
+        "en": "Make +x/+y Weapons Consistent"
+      },
+      "label": "cd_tweaks_consistent_x_y_items",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2231,
+      "name": {
+        "en": "Description Updates for Make +x/+y Weapons Consistent Component"
+      }
+    },
+    {
+      "designated": 2240,
+      "name": {
+        "en": "Un-Nerfed THAC0 Table"
+      },
+      "label": "cd_tweaks_alter_thac0_table",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2250,
+      "name": {
+        "en": "Un-Nerfed Sorcerer Spell Progression Table"
+      },
+      "label": "cd_tweaks_sorc_spell_progression",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2260,
+      "name": {
+        "en": "Un-nerfed table [Blucher]"
+      },
+      "label": "cd_tweaks_mage_spell_progression_unnerfed",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-20",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2261,
+      "name": {
+        "en": "PnP table"
+      },
+      "label": "cd_tweaks_mage_spell_progression_pnp",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-20",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2270,
+      "name": {
+        "en": "Un-nerfed table [Blucher]"
+      },
+      "label": "cd_tweaks_bard_spell_progression_unnerfed",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-21",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2271,
+      "name": {
+        "en": "PnP table"
+      },
+      "label": "cd_tweaks_bard_spell_progression_pnp",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-21",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2280,
+      "name": {
+        "en": "Un-nerfed table [Blucher]"
+      },
+      "label": "cd_tweaks_cleric_spell_progression_unnerfed",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-22",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2281,
+      "name": {
+        "en": "PnP table"
+      },
+      "label": "cd_tweaks_cleric_spell_progression_pnp",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-22",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2288,
+      "name": {
+        "en": "No level progression changes, normal cleric spell table"
+      },
+      "label": "cd_tweaks_druid_spell_progression_cleric_druid_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2289,
+      "name": {
+        "en": "No level progression changes, un-nerfed cleric spell table [Blucher]"
+      },
+      "label": "cd_tweaks_druid_spell_progression_cleric_unnerfed_druid_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2290,
+      "name": {
+        "en": "No level progression changes, un-nerfed druid spell table only [Blucher]"
+      },
+      "label": "cd_tweaks_druid_spell_progression_unnerfed_druid_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2291,
+      "name": {
+        "en": "No level progression changes, PnP druid/cleric spell table only"
+      },
+      "label": "cd_tweaks_druid_spell_progression_pnp_druid_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2292,
+      "name": {
+        "en": "Use cleric level progression changes with normal druid spell table"
+      },
+      "label": "cd_tweaks_druid_spell_progression_unchanged_cleric_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2293,
+      "name": {
+        "en": "Use cleric level progression changes with un-nerfed druid spell table [Blucher]"
+      },
+      "label": "cd_tweaks_druid_spell_progression_unnerfed_cleric_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2294,
+      "name": {
+        "en": "Use cleric level progression changes with pnp druid/cleric spell table"
+      },
+      "label": "cd_tweaks_druid_spell_progression_pnp_cleric_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2295,
+      "name": {
+        "en": "Use cleric level progression changes with normal cleric spell table"
+      },
+      "label": "cd_tweaks_druid_spell_progression_cleric_normal_cleric_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2296,
+      "name": {
+        "en": "Use cleric level progression changes with un-nerfed cleric spell table [Blucher]"
+      },
+      "label": "cd_tweaks_druid_spell_progression_cleric_unnerfed_cleric_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2730,
+      "name": {
+        "en": "Use IWD druid level progression changes with normal druid spell table"
+      },
+      "label": "cd_tweaks_druid_spell_progression_unchanged_iwd_druid_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2731,
+      "name": {
+        "en": "Use IWD druid level progression changes with un-nerfed druid spell table [Blucher]"
+      },
+      "label": "cd_tweaks_druid_spell_progression_unnerfed_iwd_druid_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2732,
+      "name": {
+        "en": "Use IWD druid level progression changes with pnp druid/cleric spell table"
+      },
+      "label": "cd_tweaks_druid_spell_progression_pnp_iwd_druid_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2733,
+      "name": {
+        "en": "Use IWD druid level progression changes with normal cleric spell table"
+      },
+      "label": "cd_tweaks_druid_spell_progression_cleric_normal_iwd_druid_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2734,
+      "name": {
+        "en": "Use IWD druid level progression changes with un-nerfed cleric spell table [Blucher]"
+      },
+      "label": "cd_tweaks_druid_spell_progression_cleric_unnerfed_iwd_druid_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2735,
+      "name": {
+        "en": "Use BG/BG2 druid level progression changes with normal druid spell table"
+      },
+      "label": "cd_tweaks_druid_spell_progression_unchanged_bg2_druid_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2736,
+      "name": {
+        "en": "Use BG/BG2 druid level progression changes with un-nerfed druid spell table [Blucher]"
+      },
+      "label": "cd_tweaks_druid_spell_progression_unnerfed_bg2_druid_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2737,
+      "name": {
+        "en": "Use BG/BG2 druid level progression changes with pnp druid/cleric spell table"
+      },
+      "label": "cd_tweaks_druid_spell_progression_pnp_bg2_druid_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2738,
+      "name": {
+        "en": "Use BG/BG2 druid level progression changes with normal cleric spell table"
+      },
+      "label": "cd_tweaks_druid_spell_progression_cleric_normal_bg2_druid_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2739,
+      "name": {
+        "en": "Use BG/BG2 druid level progression changes with un-nerfed cleric spell table [Blucher]"
+      },
+      "label": "cd_tweaks_druid_spell_progression_cleric_unnerfed_bg2_druid_level",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-23",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2297,
+      "name": {
+        "en": "Use cleric level progression changes with normal druid spell table"
+      },
+      "label": "cd_tweaks_druid_spell_progression_unchanged_cleric_level_obg_version",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2580,
+      "name": {
+        "en": "Use PnP/PsT Table"
+      },
+      "label": "cd_tweaks_alter_wisdom-based_divine_bonus_spell_table_pnp",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-24",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2581,
+      "name": {
+        "en": "Use BG/BG2/IWD Table"
+      },
+      "label": "cd_tweaks_alter_wisdom-based_divine_bonus_spell_table_bg_bg2_iwd",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-24",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2300,
+      "name": {
+        "en": "Triple-Class HLA Tables"
+      },
+      "label": "cd_tweaks_triple_class_hla_table",
+      "group": "Rule Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2310,
+      "name": {
+        "en": "Arcane magic only"
+      },
+      "label": "cd_tweaks_arcane_save_penalties",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-25",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2311,
+      "name": {
+        "en": "Divine magic only"
+      },
+      "label": "cd_tweaks_divine_save_penalties",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-25",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2312,
+      "name": {
+        "en": "Arcane and divine magic"
+      },
+      "label": "cd_tweaks_arcane_divine_save_penalties",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-25",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2320,
+      "name": {
+        "en": "Trap Cap Removal [Ardanis/GeN1e]"
+      },
+      "label": "cd_tweaks_trap_cap_removal",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2330,
+      "name": {
+        "en": "Remove Delay for Magical Traps [Ardanis/GeN1e]"
+      },
+      "label": "cd_tweaks_remove_magical_trap_delay",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2339,
+      "name": {
+        "en": "Remove Summoning Cap for Regular Summons"
+      },
+      "label": "cd_tweaks_summoning_cap_removal",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2340,
+      "name": {
+        "en": "Remove Summoning Cap for Celestials [Ardanis/GeN1e]"
+      },
+      "label": "cd_tweaks_celestial_cap_removal",
+      "group": "Rule Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2360,
+      "name": {
+        "en": "Remove Racial Restrictions for Single-Classes"
+      },
+      "label": "cd_tweaks_remove_class_racial_restrictions",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2380,
+      "name": {
+        "en": "Remove Racial Restrictions for Kits"
+      },
+      "label": "cd_tweaks_remove_kit_racial_restrictions",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2371,
+      "name": {
+        "en": "Allow non-humans to dual-class"
+      },
+      "label": "cd_tweaks_alter_dualclass_humans_yes_nonhumans_yes",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-26",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2370,
+      "name": {
+        "en": "Humans can no longer dual-class"
+      },
+      "label": "cd_tweaks_alter_dualclass_humans_no_nonhumans_no",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-26",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2372,
+      "name": {
+        "en": "Both options: *only* non-humans can dual-class"
+      },
+      "label": "cd_tweaks_alter_dualclass_humans_no_nonhumans_yes",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-26",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2350,
+      "name": {
+        "en": "Allow humans to multi-class"
+      },
+      "label": "cd_tweaks_multiclass_allow_humans",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-27",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2351,
+      "name": {
+        "en": "Allow non-humans access to all multi-class combinations"
+      },
+      "label": "cd_tweaks_multiclass_allow_nonhumans_all",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-27",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2352,
+      "name": {
+        "en": "Install options one and two (everyone can multi-class anything)"
+      }
+    },
+    {
+      "designated": 2353,
+      "name": {
+        "en": "Allow non-humans access to a multi-classes only if they can access the single-classes"
+      },
+      "label": "cd_tweaks_multiclass_allow_nonhumans_limited",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-28",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2357,
+      "name": {
+        "en": "Install options one and two (everyone can multi-class anything)"
+      },
+      "label": "cd_tweaks_multiclass_allow_all_all",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-28",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2358,
+      "name": {
+        "en": "Install options one and three (everyone can multi-class anything they can single-class)"
+      },
+      "label": "cd_tweaks_multiclass_allow_all_limited",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-28",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2550,
+      "name": {
+        "en": "Keep gnome illusionist multi-class, enable all kits for single-class"
+      },
+      "label": "cd_tweaks_gnome_multiclass_illusionist_kits_all",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-29",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2551,
+      "name": {
+        "en": "Generic mage multi-class, keep only illusionist kit for single-class"
+      },
+      "label": "cd_tweaks_gnome_multiclass_mage_kits_illusionist",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-29",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2552,
+      "name": {
+        "en": "Generic mage multi-class, enable all kits for single-class"
+      },
+      "label": "cd_tweaks_gnome_multiclass_mage_kits_all",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-29",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2390,
+      "name": {
+        "en": "Paladins Use Icewind Dale-Heart of Winter Spell Tables [grogerson]"
+      },
+      "label": "cd_tweaks_paladin_spell_progression_iwd",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-30",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2391,
+      "name": {
+        "en": "BG2-Style Progression (Up To Level Six Spells) [TotoR]"
+      },
+      "label": "cd_tweaks_paladin_spell_progression_alt",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-30",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2400,
+      "name": {
+        "en": "Rangers Use Icewind Dale-Heart of Winter Spell Tables [grogerson]"
+      },
+      "label": "cd_tweaks_ranger_spell_progression_iwd",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-31",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2401,
+      "name": {
+        "en": "BG2-Style Progression (Up To Level Five Spells) [TotoR]"
+      },
+      "label": "cd_tweaks_ranger_spell_progression_alt",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-31",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2410,
+      "name": {
+        "en": "Druids Use 3E Alignment Restrictions"
+      },
+      "label": "cd_tweaks_druids_use_3e_alignment",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2420,
+      "name": {
+        "en": "Loosen Equipment Restrictions for Cleric Multi- and Dual-Classes"
+      },
+      "label": "cd_tweaks_cleric_multis_loosen_equipment_restrictions",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2430,
+      "name": {
+        "en": "Loosen equipment restrictions"
+      },
+      "label": "cd_tweaks_druid_multis_loosen_equipment_restrictions",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-32",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2431,
+      "name": {
+        "en": "Tighten equipment restrictions [Angel]"
+      },
+      "label": "cd_tweaks_druid_multis_tighten_equipment_restrictions",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-32",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2440,
+      "name": {
+        "en": "Everyone Gets Bonus APR from Specialization [subtledoctor]"
+      },
+      "label": "cd_tweaks_specialization_apr_bonus_for_all",
+      "group": "Rule Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2450,
+      "name": {
+        "en": "Enforce PnP Proficiency Rules on Dual-Classed Characters [subtledoctor]"
+      },
+      "label": "cd_tweaks_pnp_prof_restrictions_for_dualclasses",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2500,
+      "name": {
+        "en": "Exceptional Strength Weight Limit Changes [sarevok57]"
+      },
+      "label": "cd_tweaks_exceptional_strength_weight_limits",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2510,
+      "name": {
+        "en": "Level-Lock Spell Scrolls [Angel]"
+      },
+      "label": "cd_tweaks_level_locked_scrolls",
+      "group": "Rule Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2520,
+      "name": {
+        "en": "Allow Mages to Use Bucklers and Thieves to Use Small Shields [Angel]"
+      },
+      "label": "cd_tweaks_loosen_shield_restrictions",
+      "group": "Rule Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2530,
+      "name": {
+        "en": "Lightning Bolts Don't Bounce [Angel]"
+      },
+      "label": "cd_tweaks_lightning_bolts_pls_no_bouncerino",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2540,
+      "name": {
+        "en": "Speed Up de'Arnise Keep Stronghold Quests"
+      },
+      "label": "cd_tweaks_faster_dearnise_keep_timer",
+      "group": "Rule Changes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2560,
+      "name": {
+        "en": "Allow Monks to Wear Helmets"
+      },
+      "label": "cd_tweaks_allow_monks_to_wear_helmets",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-33",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2561,
+      "name": {
+        "en": "Allow Monks to Use Staves"
+      },
+      "label": "cd_tweaks_allow_monks_to_use_staves",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-33",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2562,
+      "name": {
+        "en": "Allow Monks to Wear Helmets and Use Staves"
+      },
+      "label": "cd_tweaks_allow_monks_to_use_helmets_and_staves",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-33",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2590,
+      "name": {
+        "en": "Thieves Can Backstab With More Weapons With \"Use Any Item\" or as Dual- and Multi-Classes"
+      },
+      "label": "cd_tweaks_thieves_backstab_uai",
+      "group": "Rule Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2620,
+      "name": {
+        "en": "Make Certain Creatures Immune to Backstab/Sneak Attack [Luke]"
+      },
+      "label": "cd_tweaks_backstab_immunity",
+      "group": "Rule Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2630,
+      "name": {
+        "en": "Improved Cure/Cause Wounds [Luke]"
+      },
+      "label": "cd_tweaks_nwn_cure_cause_wounds",
+      "group": "Rule Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2640,
+      "name": {
+        "en": "PnP Potions [Luke]"
+      },
+      "label": "cd_tweaks_pnp_potions",
+      "group": "Rule Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2650,
+      "name": {
+        "en": "Make Grease ignitable [Luke]"
+      },
+      "label": "cd_tweaks_make_grease_ignitable",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2660,
+      "name": {
+        "en": "Make Bears and Boars Continue Fighting after Reaching 0 Hit Points [Luke]"
+      },
+      "label": "cd_tweaks_bears_and_boars",
+      "group": "Rule Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2670,
+      "name": {
+        "en": "Limit Resting Mechanic [Luke]"
+      },
+      "label": "cd_tweaks_limit_resting_mechanic",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2680,
+      "name": {
+        "en": "Make Infravision Useful [Luke]"
+      },
+      "label": "cd_tweaks_infravision",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2690,
+      "name": {
+        "en": "v1 (check readme)"
+      },
+      "label": "cd_tweaks_alternate_concentration_check_v1",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-34",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2691,
+      "name": {
+        "en": "v2 (check readme)"
+      },
+      "label": "cd_tweaks_alternate_concentration_check_v2",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-34",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2692,
+      "name": {
+        "en": "v3 (check readme)"
+      },
+      "label": "cd_tweaks_alternate_concentration_check_v3",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-34",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2693,
+      "name": {
+        "en": "v4 (check readme)"
+      },
+      "label": "cd_tweaks_alternate_concentration_check_v4",
+      "group": "Rule Changes",
+      "choice_group": {
+        "group_id": "sub-34",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 2700,
+      "name": {
+        "en": "Revised Troll Regeneration [Luke]"
+      },
+      "label": "cd_tweaks_revised_troll_regeneration",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2710,
+      "name": {
+        "en": "NWN-Style Summons [Luke]"
+      },
+      "label": "cd_tweaks_nwn_summons",
+      "group": "Rule Changes"
+    },
+    {
+      "designated": 2740,
+      "name": {
+        "en": "Allow Shapeshifters to Wear Armor But Prevent Shapeshifting While Worn"
+      },
+      "label": "cd_tweaks_shapeshifter_armor",
+      "group": "Rule Changes",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2999,
+      "name": {
+        "en": "Max HP at Level One"
+      },
+      "label": "cd_tweaks_max_hp_at_l1",
+      "group": "Convenience Tweaks/Cheats"
+    },
+    {
+      "designated": 3000,
+      "name": {
+        "en": "Maximum"
+      },
+      "label": "cd_tweaks_higher_hp_at_levelup_max",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-35",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3001,
+      "name": {
+        "en": "NWN-style"
+      },
+      "label": "cd_tweaks_higher_hp_at_levelup_nwn",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-35",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3002,
+      "name": {
+        "en": "Average rolls"
+      },
+      "label": "cd_tweaks_higher_hp_at_levelup_average",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-35",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3003,
+      "name": {
+        "en": "Low variance rolls"
+      },
+      "label": "cd_tweaks_higher_hp_at_levelup_small",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-35",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3008,
+      "name": {
+        "en": "Allow HP Rolls Through Level 20 [Angel]"
+      },
+      "label": "cd_tweaks_extend_hp_rolls_to_l20",
+      "group": "Convenience Tweaks/Cheats"
+    },
+    {
+      "designated": 3010,
+      "name": {
+        "en": "For all creatures in game"
+      },
+      "label": "cd_tweaks_maximum_hp_npcs_all",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-36",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3011,
+      "name": {
+        "en": "For non-party-joinable NPCs only"
+      },
+      "label": "cd_tweaks_maximum_hp_npcs_nonjoinable",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-36",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3012,
+      "name": {
+        "en": "For party-joinable NPCs only"
+      },
+      "label": "cd_tweaks_maximum_hp_npcs_joinable",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-36",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3020,
+      "name": {
+        "en": "Identify All Items"
+      },
+      "label": "cd_tweaks_id_all_items",
+      "group": "Convenience Tweaks/Cheats"
+    },
+    {
+      "designated": 3030,
+      "name": {
+        "en": "100% learn spells"
+      },
+      "label": "cd_tweaks_easy_spell_learning_capped",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-37",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3031,
+      "name": {
+        "en": "100% learn spells and no maximum cap"
+      },
+      "label": "cd_tweaks_easy_spell_learning_no_cap",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-37",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3040,
+      "name": {
+        "en": "Make Bags of Holding Bottomless"
+      },
+      "label": "cd_tweaks_bottomless_bags",
+      "group": "Convenience Tweaks/Cheats"
+    },
+    {
+      "designated": 3050,
+      "name": {
+        "en": "Remove Fatigue from Restoration Spells"
+      },
+      "label": "cd_tweaks_restoration_no_fatigue",
+      "group": "Convenience Tweaks/Cheats"
+    },
+    {
+      "designated": 3060,
+      "name": {
+        "en": "Remove \"You Must Gather Your Party...\" Sound [Weimer]"
+      },
+      "label": "cd_tweaks_remove_you_must_gather",
+      "group": "Convenience Tweaks/Cheats"
+    },
+    {
+      "designated": 3070,
+      "name": {
+        "en": "Low Reputation Store Discount [Sabre]"
+      },
+      "label": "cd_tweaks_store_rep_low_rep_discount",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-38",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3071,
+      "name": {
+        "en": "Reputation has no effect, stores price fixed at 100% [Luiz]"
+      },
+      "label": "cd_tweaks_store_rep_no_rep_effect_100",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-38",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3072,
+      "name": {
+        "en": "Reputation has no effect, stores price fixed at 80% [Luiz]"
+      },
+      "label": "cd_tweaks_store_rep_no_rep_effect_80",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-38",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3073,
+      "name": {
+        "en": "Reputation has no effect, stores price fixed at 60% [Luiz]"
+      },
+      "label": "cd_tweaks_store_rep_no_rep_effect_60",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-38",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3080,
+      "name": {
+        "en": "Unlimited ammo stacking"
+      },
+      "label": "cd_tweaks_increase_ammo_stacks_infinite",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-39",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3081,
+      "name": {
+        "en": "Stacks of 40"
+      },
+      "label": "cd_tweaks_increase_ammo_stacks_40",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-39",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3082,
+      "name": {
+        "en": "Stacks of 80"
+      },
+      "label": "cd_tweaks_increase_ammo_stacks_80",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-39",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3083,
+      "name": {
+        "en": "Stacks of 120"
+      },
+      "label": "cd_tweaks_increase_ammo_stacks_120",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-39",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3090,
+      "name": {
+        "en": "Unlimited jewelry, gem, and miscellaneous item stacking"
+      },
+      "label": "cd_tweaks_increase_gem_stacks_infinite",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-40",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3091,
+      "name": {
+        "en": "Stacks of 40"
+      },
+      "label": "cd_tweaks_increase_gem_stacks_40",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-40",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3092,
+      "name": {
+        "en": "Stacks of 80"
+      },
+      "label": "cd_tweaks_increase_gem_stacks_80",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-40",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3093,
+      "name": {
+        "en": "Stacks of 120"
+      },
+      "label": "cd_tweaks_increase_gem_stacks_120",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-40",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3100,
+      "name": {
+        "en": "Unlimited potion stacking"
+      },
+      "label": "cd_tweaks_increase_potion_stacks_infinite",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-41",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3101,
+      "name": {
+        "en": "Stacks of 40"
+      },
+      "label": "cd_tweaks_increase_potion_stacks_40",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-41",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3102,
+      "name": {
+        "en": "Stacks of 80"
+      },
+      "label": "cd_tweaks_increase_potion_stacks_80",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-41",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3103,
+      "name": {
+        "en": "Stacks of 120"
+      },
+      "label": "cd_tweaks_increase_potion_stacks_120",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-41",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3110,
+      "name": {
+        "en": "Unlimited scroll stacking"
+      },
+      "label": "cd_tweaks_increase_scroll_stacks_infinite",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-42",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3111,
+      "name": {
+        "en": "Stacks of 40"
+      },
+      "label": "cd_tweaks_increase_scroll_stacks_40",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-42",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3112,
+      "name": {
+        "en": "Stacks of 80"
+      },
+      "label": "cd_tweaks_increase_scroll_stacks_80",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-42",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3113,
+      "name": {
+        "en": "Stacks of 120"
+      },
+      "label": "cd_tweaks_increase_scroll_stacks_120",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-42",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3115,
+      "name": {
+        "en": "Stackable Ankheg Shells, Winter Wolf Pelts and Wyvern Heads"
+      },
+      "label": "cd_tweaks_increase_pelt_stacks_infnite"
+    },
+    {
+      "designated": 3120,
+      "name": {
+        "en": "NPCs are never angry about reputation"
+      },
+      "label": "cd_tweaks_happy_patch_never_angry",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-43",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3121,
+      "name": {
+        "en": "NPCs can be angry about reputation but never leave [Salk]"
+      },
+      "label": "cd_tweaks_happy_patch_angry_never_leave",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-43",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3122,
+      "name": {
+        "en": "NPCs are always neutral about reputation [Anomaly]"
+      },
+      "label": "cd_tweaks_happy_patch_always_neutral",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-43",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3123,
+      "name": {
+        "en": "NPCs Don't Fight"
+      },
+      "label": "cd_tweaks_npcs_never_fight",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3124,
+      "name": {
+        "en": "Stop Haer'Dalis-Aerie Romance from Starting"
+      },
+      "label": "cd_tweaks_stop_hd_aerie_romance",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3125,
+      "name": {
+        "en": "Neutral Characters Make Happy Comments at Mid-Range Reputation [Luiz]"
+      },
+      "label": "cd_tweaks_happy_neutrals",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3130,
+      "name": {
+        "en": "Remove traps completely"
+      },
+      "label": "cd_tweaks_no_traps_or_locks",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-44",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3131,
+      "name": {
+        "en": "Remove only harmful trap effects"
+      },
+      "label": "cd_tweaks_no_trap_effects_or_locks",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-44",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3132,
+      "name": {
+        "en": "Remove harmful trap effects and creatures summoned by alarms"
+      },
+      "label": "cd_tweaks_no_trap_effects_alarms_or_locks",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-44",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3140,
+      "name": {
+        "en": "Originals from Ease-of-Use mod [Karzak, Blucher, aVENGER, Weimer]"
+      },
+      "label": "cd_tweaks_faster_ch1_cutscenes_eou",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-45",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3141,
+      "name": {
+        "en": "Non-silly version"
+      },
+      "label": "cd_tweaks_faster_ch1_cutscenes_nonsilly",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-45",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3160,
+      "name": {
+        "en": "Keep Drizzt's Loot, Disable Malchor Harpell [Weimer]"
+      },
+      "label": "cd_tweaks_disable_malchor",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 3170,
+      "name": {
+        "en": "No Drow Avatars On Party In Underdark [Weimer]"
+      },
+      "label": "cd_tweaks_no_drow_avatars_in_underdark",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 3175,
+      "name": {
+        "en": "Disable Romances"
+      },
+      "label": "cd_tweaks_disable_romances",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3176,
+      "name": {
+        "en": "Accelerate/Decelerate Romances"
+      },
+      "label": "cd_tweaks_change_romance_speed",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3183,
+      "name": {
+        "en": "Romance Cheats [Sabre, Richardson, Weimer]"
+      },
+      "label": "cd_tweaks_romance_cheats",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3190,
+      "name": {
+        "en": "Rest Anywhere [japheth]"
+      },
+      "label": "cd_tweaks_rest_anywhere",
+      "group": "Convenience Tweaks/Cheats"
+    },
+    {
+      "designated": 3191,
+      "name": {
+        "en": "Disable Non-Hostile Rest Spawns"
+      },
+      "label": "cd_tweaks_rest_spawns_alter_nonhostile_disable",
+      "group": "Convenience Tweaks/Cheats"
+    },
+    {
+      "designated": 3194,
+      "name": {
+        "en": "Disable completely"
+      },
+      "label": "cd_tweaks_rest_spawns_alter_hostile_disable",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-46",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3195,
+      "name": {
+        "en": "Decrease frequency by 50%"
+      },
+      "label": "cd_tweaks_rest_spawns_alter_hostile_50",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-46",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3196,
+      "name": {
+        "en": "Increase frequency by 50%"
+      },
+      "label": "cd_tweaks_rest_spawns_alter_hostile_150",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-46",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3197,
+      "name": {
+        "en": "Double frequency"
+      },
+      "label": "cd_tweaks_rest_spawns_alter_hostile_200",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-46",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3198,
+      "name": {
+        "en": "Quadruple frequency"
+      },
+      "label": "cd_tweaks_rest_spawns_alter_hostile_400",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-46",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3200,
+      "name": {
+        "en": "Sellable Items [icelus]"
+      },
+      "label": "cd_tweaks_sellable_items",
+      "group": "Convenience Tweaks/Cheats"
+    },
+    {
+      "designated": 3205,
+      "name": {
+        "en": "Stores Purchase All Item Types"
+      },
+      "label": "cd_tweaks_stores_buy_all_items",
+      "group": "Convenience Tweaks/Cheats"
+    },
+    {
+      "designated": 3210,
+      "name": {
+        "en": "Minimum Stats Cheat"
+      },
+      "label": "cd_tweaks_minimum_stats",
+      "group": "Convenience Tweaks/Cheats"
+    },
+    {
+      "designated": 3220,
+      "name": {
+        "en": "Sensible Entrance Points"
+      },
+      "label": "cd_tweaks_sensible_entrance_points",
+      "group": "Convenience Tweaks/Cheats"
+    },
+    {
+      "designated": 3230,
+      "name": {
+        "en": "Taerom Makes Additional Ankheg Armor [Icendoan/grogerson]"
+      },
+      "label": "cd_tweaks_taerom_makes_multiple_ankheg_armor",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3240,
+      "name": {
+        "en": "Randomize on reload"
+      },
+      "label": "cd_tweaks_friendly_random_drops_reload",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-47",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3241,
+      "name": {
+        "en": "Choose your drop"
+      },
+      "label": "cd_tweaks_friendly_random_drops_tokens",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-47",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3242,
+      "name": {
+        "en": "Exchange with merchants"
+      },
+      "label": "cd_tweaks_friendly_random_drops_merchant",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-47",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3250,
+      "name": {
+        "en": "Never Lose Access to Orrick's Trade Goods"
+      },
+      "label": "cd_tweaks_orrick_stock",
+      "group": "Convenience Tweaks/Cheats"
+    },
+    {
+      "designated": 3260,
+      "name": {
+        "en": "25% chance to recover after a successful hit"
+      },
+      "label": "cd_tweaks_recover_ammo_25",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-48",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3261,
+      "name": {
+        "en": "50% chance to recover after a successful hit"
+      },
+      "label": "cd_tweaks_recover_ammo_50",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-48",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3262,
+      "name": {
+        "en": "75% chance to recover after a successful hit"
+      },
+      "label": "cd_tweaks_recover_ammo_75",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-48",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3263,
+      "name": {
+        "en": "100% chance to recover after a successful hit"
+      },
+      "label": "cd_tweaks_recover_ammo_100",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-48",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3264,
+      "name": {
+        "en": "25% chance to recover after a successful hit, vs. enemies only"
+      },
+      "label": "cd_tweaks_recover_ammo_25_enemy_only",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-48",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3265,
+      "name": {
+        "en": "50% chance to recover after a successful hit, vs. enemies only"
+      },
+      "label": "cd_tweaks_recover_ammo_50_enemy_only",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-48",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3266,
+      "name": {
+        "en": "75% chance to recover after a successful hit, vs. enemies only"
+      },
+      "label": "cd_tweaks_recover_ammo_75_enemy_only",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-48",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3267,
+      "name": {
+        "en": "100% chance to recover after a successful hit, vs. enemies only"
+      },
+      "label": "cd_tweaks_recover_ammo_100_enemy_only",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-48",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3270,
+      "name": {
+        "en": "25% chance to recover after a successful hit"
+      },
+      "label": "cd_tweaks_recover_throwing_weapons_25",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-49",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3271,
+      "name": {
+        "en": "50% chance to recover after a successful hit"
+      },
+      "label": "cd_tweaks_recover_throwing_weapons_50",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-49",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3272,
+      "name": {
+        "en": "75% chance to recover after a successful hit"
+      },
+      "label": "cd_tweaks_recover_throwing_weapons_75",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-49",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3273,
+      "name": {
+        "en": "100% chance to recover after a successful hit"
+      },
+      "label": "cd_tweaks_recover_throwing_weapons_100",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-49",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3274,
+      "name": {
+        "en": "25% chance to recover after a successful hit, vs. enemies only"
+      },
+      "label": "cd_tweaks_recover_throwing_weapons_25_enemy_only",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-49",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3275,
+      "name": {
+        "en": "50% chance to recover after a successful hit, vs. enemies only"
+      },
+      "label": "cd_tweaks_recover_throwing_weapons_50_enemy_only",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-49",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3276,
+      "name": {
+        "en": "75% chance to recover after a successful hit, vs. enemies only"
+      },
+      "label": "cd_tweaks_recover_throwing_weapons_75_enemy_only",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-49",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3277,
+      "name": {
+        "en": "100% chance to recover after a successful hit, vs. enemies only"
+      },
+      "label": "cd_tweaks_recover_throwing_weapons_100_enemy_only",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-49",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3280,
+      "name": {
+        "en": "Give Every Class/Kit Four Weapon Slots"
+      },
+      "label": "cd_tweaks_universal_four_weapon_slots",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3290,
+      "name": {
+        "en": "Use scheme: 000000000-Protagonist-Save-Name"
+      },
+      "label": "cd_tweaks_personalize_savename_opt1",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-50",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3291,
+      "name": {
+        "en": "Use scheme: 000000000-Protagonist Save-Name"
+      },
+      "label": "cd_tweaks_personalize_savename_opt2",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-50",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3292,
+      "name": {
+        "en": "Use scheme: 000000000-(Protagonist)-Save-Name"
+      },
+      "label": "cd_tweaks_personalize_savename_opt3",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-50",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3293,
+      "name": {
+        "en": "Use scheme: 000000000-(Protagonist) Save-Name"
+      },
+      "label": "cd_tweaks_personalize_savename_opt4",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-50",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3294,
+      "name": {
+        "en": "Use scheme: 000000000-[Protagonist]-Save-Name"
+      },
+      "label": "cd_tweaks_personalize_savename_opt5",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-50",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3295,
+      "name": {
+        "en": "Use scheme: 000000000-[Protagonist] Save-Name"
+      },
+      "label": "cd_tweaks_personalize_savename_opt6",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-50",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3300,
+      "name": {
+        "en": "Death Cam"
+      },
+      "label": "cd_tweaks_death_cam",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3310,
+      "name": {
+        "en": "Start New Games with Party AI Turned Off"
+      },
+      "label": "cd_tweaks_new_game_disable_party_ai",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3320,
+      "name": {
+        "en": "No Depreciation in Stores"
+      },
+      "label": "cd_tweaks_no_store_depreciation",
+      "group": "Convenience Tweaks/Cheats"
+    },
+    {
+      "designated": 3330,
+      "name": {
+        "en": "Make Party Members Less Likely to Die Irreversibly"
+      },
+      "label": "cd_tweaks_reduced_party_chunking",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3340,
+      "name": {
+        "en": "Movement speed by 50 percent"
+      },
+      "label": "cd_tweaks_noncombat_speed_increase_50",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-51",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3341,
+      "name": {
+        "en": "Movement speed by 100 percent"
+      },
+      "label": "cd_tweaks_noncombat_speed_increase_100",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-51",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3342,
+      "name": {
+        "en": "Movement speed by 150 percent"
+      },
+      "label": "cd_tweaks_noncombat_speed_increase_150",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-51",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3343,
+      "name": {
+        "en": "Movement speed by 50 percent and casting speed"
+      },
+      "label": "cd_tweaks_noncombat_speed_casting_increase_50",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-51",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3344,
+      "name": {
+        "en": "Movement speed by 100 percent and casting speed"
+      },
+      "label": "cd_tweaks_noncombat_speed_casting_increase_100",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-51",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3345,
+      "name": {
+        "en": "Movement speed by 150 percent and casting speed"
+      },
+      "label": "cd_tweaks_noncombat_speed_casting_increase_150",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-51",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3346,
+      "name": {
+        "en": "Casting speed only"
+      },
+      "label": "cd_tweaks_noncombat_casting_increase_only",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-51",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3347,
+      "name": {
+        "en": "Customize (via cdtweaks.txt)"
+      },
+      "label": "cd_tweaks_noncombat_casting_increase_custom",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-51",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3350,
+      "name": {
+        "en": "Every 15 minutes (one save only)"
+      },
+      "label": "cd_tweaks_create_interval_one_save_15",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-52",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3351,
+      "name": {
+        "en": "Every 30 minutes (one save only)"
+      },
+      "label": "cd_tweaks_create_interval_one_save_30",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-52",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3352,
+      "name": {
+        "en": "Every 60 minutes (one save only)"
+      },
+      "label": "cd_tweaks_create_interval_one_save_60",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-52",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3353,
+      "name": {
+        "en": "Every 120 minutes (one save only)"
+      },
+      "label": "cd_tweaks_create_interval_one_save_120",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-52",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3354,
+      "name": {
+        "en": "Every 15 minutes (cycle through four saves)"
+      },
+      "label": "cd_tweaks_create_interval_four_saves_15",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-52",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3355,
+      "name": {
+        "en": "Every 30 minutes (cycle through four saves)"
+      },
+      "label": "cd_tweaks_create_interval_four_saves_30",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-52",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3356,
+      "name": {
+        "en": "Every 60 minutes (cycle through four saves)"
+      },
+      "label": "cd_tweaks_create_interval_four_saves_60",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-52",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3357,
+      "name": {
+        "en": "Every 120 minutes (cycle through four saves)"
+      },
+      "label": "cd_tweaks_create_interval_four_saves_120",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-52",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3358,
+      "name": {
+        "en": "Customize (via cdtweaks.txt)"
+      },
+      "label": "cd_tweaks_create_interval_save_custom",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-52",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3360,
+      "name": {
+        "en": "Reset UnderSigil Fog of War"
+      },
+      "label": "cd_tweaks_reset_undersigil_fow",
+      "group": "Convenience Tweaks/Cheats"
+    },
+    {
+      "designated": 3370,
+      "name": {
+        "en": "Automatic \"Chapter Saves\" in PsT:EE"
+      },
+      "label": "cd_tweaks_chapter_saves_in_pstee",
+      "group": "Convenience Tweaks/Cheats"
+    },
+    {
+      "designated": 3380,
+      "name": {
+        "en": "Sensible Regeneration When Traveling"
+      },
+      "label": "cd_tweaks_sensible_regeneration_when_traveling",
+      "group": "Convenience Tweaks/Cheats"
+    },
+    {
+      "designated": 3390,
+      "name": {
+        "en": "Automatic Use of Ranger Tracking Skill"
+      },
+      "label": "cd_tweaks_automatic_ranger_tracking",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3400,
+      "name": {
+        "en": "Restored Loading Hints"
+      },
+      "label": "cd_tweaks_restored_loading_hints",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3410,
+      "name": {
+        "en": "Mage and priest spells only"
+      },
+      "label": "cd_tweaks_casting_warnings_mp",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-53",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3411,
+      "name": {
+        "en": "Mage, priest, and innate spells only"
+      },
+      "label": "cd_tweaks_casting_warnings_mpi",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-53",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3412,
+      "name": {
+        "en": "All spells (check readme)"
+      },
+      "label": "cd_tweaks_casting_warnings_all",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-53",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3490,
+      "name": {
+        "en": "Start at 300k XP, select items below"
+      },
+      "label": "cd_tweaks_better_soa_start_300k",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-54",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3491,
+      "name": {
+        "en": "Start at 500k XP, select items below"
+      },
+      "label": "cd_tweaks_better_soa_start_500k",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-54",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3492,
+      "name": {
+        "en": "Start at 300k XP plus all items"
+      },
+      "label": "cd_tweaks_better_soa_start_300k_all_items",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-54",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3493,
+      "name": {
+        "en": "Start at 500k XP plus all items"
+      },
+      "label": "cd_tweaks_better_soa_start_500k_all_items",
+      "group": "Convenience Tweaks/Cheats",
+      "choice_group": {
+        "group_id": "sub-54",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3494,
+      "name": {
+        "en": "Better Shadows of Amn Start: Add All BG Tomes"
+      },
+      "label": "cd_tweaks_better_soa_start_tomes",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3495,
+      "name": {
+        "en": "Better Shadows of Amn Start: Add Golden Pantaloons"
+      },
+      "label": "cd_tweaks_better_soa_start_pantaloons",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3496,
+      "name": {
+        "en": "Better Shadows of Amn Start: Add Drizzt Items"
+      },
+      "label": "cd_tweaks_better_soa_start_drizzt",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3497,
+      "name": {
+        "en": "Better Shadows of Amn Start: Add Balduran's Cloak"
+      },
+      "label": "cd_tweaks_better_soa_start_balduran",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3420,
+      "name": {
+        "en": "More Sensible Cowled Wizards [Luke]"
+      },
+      "label": "cd_tweaks_more_sensible_cowled_wizards",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3430,
+      "name": {
+        "en": "More Stoneskin Feedback [Luke]"
+      },
+      "label": "cd_tweaks_more_stoneskin_feedback",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3450,
+      "name": {
+        "en": "More Sensible Fireshield [Luke]"
+      },
+      "label": "cd_tweaks_more_sensible_fireshield",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3460,
+      "name": {
+        "en": "More Sensible Blade Barrier [Luke]"
+      },
+      "label": "cd_tweaks_more_sensible_blade_barrier",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3470,
+      "name": {
+        "en": "Dynamic FPS Change [Luke]"
+      },
+      "label": "cd_tweaks_dynamic_fps_change",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3480,
+      "name": {
+        "en": "More Sensible Morentherene [Luke]"
+      },
+      "label": "cd_tweaks_more_sensible_morentherene",
+      "group": "Convenience Tweaks/Cheats",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 4000,
+      "name": {
+        "en": "Adjust Evil Joinable NPC Reaction Rolls"
+      },
+      "label": "cd_tweaks_adjust_evil_npc_reactions",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4010,
+      "name": {
+        "en": "Improved Fate Spirit Summoning"
+      },
+      "label": "cd_tweaks_improved_fate_spirit_summoning",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 4020,
+      "name": {
+        "en": "ToB-Style NPCs"
+      },
+      "label": "cd_tweaks_tob_style_npcs",
+      "group": "NPC Tweaks"
+    },
+    {
+      "designated": 4025,
+      "name": {
+        "en": "Allow NPC Pairs to Separate"
+      },
+      "label": "cd_tweaks_allow_npc_pairs_to_separate",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4030,
+      "name": {
+        "en": "Use BG values"
+      },
+      "label": "cd_tweaks_consistent_stats_edwin_bg",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-55",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4031,
+      "name": {
+        "en": "Use BG2 values"
+      },
+      "label": "cd_tweaks_consistent_stats_edwin_bg2",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-55",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4040,
+      "name": {
+        "en": "Use BG values"
+      },
+      "label": "cd_tweaks_consistent_stats_jaheira_bg",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-56",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4041,
+      "name": {
+        "en": "Use BG2 values"
+      },
+      "label": "cd_tweaks_consistent_stats_jaheira_bg2",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-56",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4050,
+      "name": {
+        "en": "Change Jaheira to Neutral Good Alignment"
+      },
+      "label": "cd_tweaks_ng_jaheira",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4060,
+      "name": {
+        "en": "Use BG values"
+      },
+      "label": "cd_tweaks_consistent_stats_minsc_bg",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-57",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4061,
+      "name": {
+        "en": "Use BG2 values"
+      },
+      "label": "cd_tweaks_consistent_stats_minsc_bg2",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-57",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4070,
+      "name": {
+        "en": "Use BG values"
+      },
+      "label": "cd_tweaks_consistent_stats_viconia_bg",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-58",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4071,
+      "name": {
+        "en": "Use BG2 values"
+      },
+      "label": "cd_tweaks_consistent_stats_viconia_bg2",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-58",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4080,
+      "name": {
+        "en": "Make Khalid a Fighter-Mage [Domi]"
+      },
+      "label": "cd_tweaks_make_khalid_fighter_mage",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4090,
+      "name": {
+        "en": "Make Montaron an Assassin [Andyr]"
+      },
+      "label": "cd_tweaks_make_montaron_assassin",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4100,
+      "name": {
+        "en": "Change Korgan to Neutral Evil Alignment"
+      },
+      "label": "cd_tweaks_ne_korgan",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4110,
+      "name": {
+        "en": "Give Kagain a Legal Constitution Score of 19"
+      },
+      "label": "cd_tweaks_kagain_legal_con",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4120,
+      "name": {
+        "en": "Give Coran a Legal Dexterity Score of 19"
+      },
+      "label": "cd_tweaks_coran_legal_dex",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4130,
+      "name": {
+        "en": "Make Xan a Generalist Mage [Mike1072]"
+      },
+      "label": "cd_tweaks_make_xan_generic_mage",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4131,
+      "name": {
+        "en": "Make Dynaheir a Generalist Mage [Angel]"
+      },
+      "label": "cd_tweaks_make_dynaheir_generic_mage",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4132,
+      "name": {
+        "en": "Make Xzar a Generalist Mage [Angel]"
+      },
+      "label": "cd_tweaks_make_xzar_generic_mage",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4133,
+      "name": {
+        "en": "Make Edwin a Generalist Mage [Angel]"
+      },
+      "label": "cd_tweaks_make_edwin_generic_mage",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4150,
+      "name": {
+        "en": "Move Boo Into Minsc's Pack"
+      },
+      "label": "cd_tweaks_move_boo_into_inventory",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4160,
+      "name": {
+        "en": "Allow Yeslick to Use Axes"
+      },
+      "label": "cd_tweaks_yeslick_can_use_axes",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4170,
+      "name": {
+        "en": "Ensure Shar-Teel Doesn't Die in the Original Challenge"
+      },
+      "label": "cd_tweaks_protect_sharteel",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4140,
+      "name": {
+        "en": "Don't Auto-Assign Advanced AI Scripting to Party"
+      },
+      "label": "cd_tweaks_disable_joinable_ai_scripts",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4180,
+      "name": {
+        "en": "Removable NPC Items"
+      },
+      "label": "cd_tweaks_removable_npc_items",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4190,
+      "name": {
+        "en": "Don't Color the PC's Name"
+      },
+      "label": "cd_tweaks_color_npc_names_pc_none",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-59",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4191,
+      "name": {
+        "en": "Also Color the PC's Name: Gray"
+      },
+      "label": "cd_tweaks_color_npc_names_pc_gray",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-59",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4192,
+      "name": {
+        "en": "Also Color the PC's Name: Brown"
+      },
+      "label": "cd_tweaks_color_npc_names_pc_brown",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-59",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4193,
+      "name": {
+        "en": "Also Color the PC's Name: Red"
+      },
+      "label": "cd_tweaks_color_npc_names_pc_red",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-59",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4194,
+      "name": {
+        "en": "Also Color the PC's Name: Purple"
+      },
+      "label": "cd_tweaks_color_npc_names_pc_purple",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-59",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4195,
+      "name": {
+        "en": "Also Color the PC's Name: Blue"
+      },
+      "label": "cd_tweaks_color_npc_names_pc_blue",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-59",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4196,
+      "name": {
+        "en": "Also Color the PC's Name: Green"
+      },
+      "label": "cd_tweaks_color_npc_names_pc_green",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-59",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4197,
+      "name": {
+        "en": "Also Color the PC's Name: Yellow"
+      },
+      "label": "cd_tweaks_color_npc_names_pc_yellow",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-59",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4198,
+      "name": {
+        "en": "Also Color the PC's Name: Orange"
+      },
+      "label": "cd_tweaks_color_npc_names_pc_orange",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-59",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4200,
+      "name": {
+        "en": "Make Rancor +1 a Bit More Reliable"
+      },
+      "label": "cd_tweaks_dorns_sword",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4210,
+      "name": {
+        "en": "To Thief level 5"
+      },
+      "label": "cd_tweaks_nalia_thief_level_5",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-60",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4211,
+      "name": {
+        "en": "To Thief level 6"
+      },
+      "label": "cd_tweaks_nalia_thief_level_6",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-60",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4212,
+      "name": {
+        "en": "To Thief level 7"
+      },
+      "label": "cd_tweaks_nalia_thief_level_7",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-60",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4213,
+      "name": {
+        "en": "To Thief level 8"
+      },
+      "label": "cd_tweaks_nalia_thief_level_8",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-60",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4220,
+      "name": {
+        "en": "Delay until the Nashkel mines are cleared"
+      },
+      "label": "cd_tweaks_neera_delay_till_mines",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-61",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4221,
+      "name": {
+        "en": "Delay until PC has 5000 XP"
+      },
+      "label": "cd_tweaks_neera_delay_till_5k_xp",
+      "group": "NPC Tweaks",
+      "choice_group": {
+        "group_id": "sub-61",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4230,
+      "name": {
+        "en": "Increase Yoshimo's Trapsetting Ability"
+      },
+      "label": "cd_tweaks_yoshimo_better_trapsetting",
+      "group": "NPC Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6000,
+      "name": {
+        "en": "Disarm Class Feat for Rogues [Luke]"
+      },
+      "label": "cd_tweaks_nwn_disarm",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6010,
+      "name": {
+        "en": "Knockdown Class Feat for Fighters and Monks [Luke]"
+      },
+      "label": "cd_tweaks_nwn_knockdown",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6020,
+      "name": {
+        "en": "Spellcaster Skill/Counterspell Class Talent [Luke]"
+      },
+      "label": "cd_tweaks_nwn_spellcraft_counterspell",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6030,
+      "name": {
+        "en": "Spontaneous Casting for Clerics [Luke]"
+      },
+      "label": "cd_tweaks_nwn_spontaneous_cast",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6040,
+      "name": {
+        "en": "Weapon Finesse Class Feat for Thieves [Luke]"
+      },
+      "label": "cd_tweaks_weapon_finesse",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6050,
+      "name": {
+        "en": "Dual-Wield Class Feat for Rangers [Luke]"
+      },
+      "label": "cd_tweaks_dual_wield",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6060,
+      "name": {
+        "en": "NWN-Style Armor vs. Dexterity [Luke]"
+      },
+      "label": "cd_tweaks_nwn-style_armor_vs_dex",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6070,
+      "name": {
+        "en": "Defensive Roll Class Feat for Thieves [Luke]"
+      },
+      "label": "cd_tweaks_defensive_roll",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6080,
+      "name": {
+        "en": "Divine Grace/Dark Blessing Feat for Paladins/Blackguards [Luke]"
+      },
+      "label": "cd_tweaks_divine_grace_dark_blessing",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6090,
+      "name": {
+        "en": "Good Aim Racial Feat for Halflings [Luke]"
+      },
+      "label": "cd_tweaks_good_aim",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6100,
+      "name": {
+        "en": "Cleave Class Feat for Fighters and Monks [Luke]"
+      },
+      "label": "cd_tweaks_cleave",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6110,
+      "name": {
+        "en": "Sneak Attack Class Feat for Blackguards [Luke]"
+      },
+      "label": "cd_tweaks_sneakatt_blackguard",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6120,
+      "name": {
+        "en": "Fearless Racial Feat for Halflings [Luke]"
+      },
+      "label": "cd_tweaks_fearless",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6130,
+      "name": {
+        "en": "Poison Save Class Feat for Assassins [Luke]"
+      },
+      "label": "cd_tweaks_poison_save",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6140,
+      "name": {
+        "en": "Planar Turning Class Feat for Clerics/Paladins [Luke]"
+      },
+      "label": "cd_tweaks_planar_turning",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6150,
+      "name": {
+        "en": "Circle Kick Class Feat for Monks [Luke]"
+      },
+      "label": "cd_tweaks_nwn_circle_kick",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6160,
+      "name": {
+        "en": "NWN-style Barbarian Rage [Luke]"
+      },
+      "label": "cd_tweaks_nwn_barbarian_rage",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6170,
+      "name": {
+        "en": "\"Force\" the Archer Kit to Use Bows [Luke]"
+      },
+      "label": "cd_tweaks_nwn_revised_archer",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6180,
+      "name": {
+        "en": "Blind Fight Innate Feat for Berserkers [Luke]"
+      },
+      "label": "cd_tweaks_nwn_blind_fight",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6190,
+      "name": {
+        "en": "Dirty Fighting Class Feat for Chaotic-Aligned Rogues [Luke]"
+      },
+      "label": "cd_tweaks_nwn_dirty_fighting",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6200,
+      "name": {
+        "en": "Overwhelming/Devastating Critical Class Feat for Trueclass Fighters [Luke]"
+      },
+      "label": "cd_tweaks_nwn_overwhelming_devastating_critical",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6210,
+      "name": {
+        "en": "Self Concealment Class Feat for Monks [Luke]"
+      },
+      "label": "cd_tweaks_nwn_self_concealment",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6220,
+      "name": {
+        "en": "Parry Mode Kit Feat for Blades and Swashbucklers [Luke]"
+      },
+      "label": "cd_tweaks_nwn_parry",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6230,
+      "name": {
+        "en": "Armored Caster Class Feat for Bards [Luke]"
+      },
+      "label": "cd_tweaks_nwn_armored_caster",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6240,
+      "name": {
+        "en": "Trackless Step Class Feat for Rangers [Luke]"
+      },
+      "label": "cd_tweaks_nwn_trackless_step",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6250,
+      "name": {
+        "en": "Nature Sense Class Feat for Druids [Luke]"
+      },
+      "label": "cd_tweaks_nwn_nature_sense",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6260,
+      "name": {
+        "en": "Uncanny Dodge Class Feat for Barbarians and Rogues [Luke]"
+      },
+      "label": "cd_tweaks_nwn_uncanny_dodge",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6270,
+      "name": {
+        "en": "NWN-style Sneak Attack/Crippling Strike Class Feat for Thieves and Stalkers [Luke]"
+      },
+      "label": "cd_tweaks_nwn_sneakatt_rogue",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6280,
+      "name": {
+        "en": "Evasion Class Feat for Monks and Rogues [Luke]"
+      },
+      "label": "cd_tweaks_nwn_evasion",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6290,
+      "name": {
+        "en": "Spell Penetration Class Feat for Spellcasters [Luke]"
+      },
+      "label": "cd_tweaks_nwn_spell_penetration",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6300,
+      "name": {
+        "en": "Smite Evil/Good Class Feat for Paladins/Blackguards [Luke]"
+      },
+      "label": "cd_tweaks_nwn_smite_evil_good",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6310,
+      "name": {
+        "en": "Woodland Stride Class Feat for Druids [Luke]"
+      },
+      "label": "cd_tweaks_nwn_woodland_stride",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6320,
+      "name": {
+        "en": "Bane of Enemies Class Feat for Rangers [Luke]"
+      },
+      "label": "cd_tweaks_nwn_bane_of_enemies",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6330,
+      "name": {
+        "en": "Cantrips Class Feat for Spellcasters [Luke]"
+      },
+      "label": "cd_tweaks_nwn_cantrips",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6340,
+      "name": {
+        "en": "Animal Companion Class Feat for Beastmasters [Luke]"
+      },
+      "label": "cd_tweaks_nwn_animal_companion",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6350,
+      "name": {
+        "en": "Opportunist Class Feat for Chaotic-Aligned Rogues [Luke]"
+      },
+      "label": "cd_tweaks_nwn_opportunist",
+      "group": "NWN-Style Feats",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host.",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
   "tp2_aliases": [
     "bg2_tweaks"
   ]

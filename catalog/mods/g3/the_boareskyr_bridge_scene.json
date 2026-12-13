@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "id": "the_boareskyr_bridge_scene",
+  "name": "The Boareskyr Bridge Scene",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "A mod for Siege of Dragonspear that gives more impact to the important scene at Boareskyr Bridge.",
+  "version": "v8",
+  "supported_games": [
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/The_Boareskyr_Bridge_Scene"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/The_Boareskyr_Bridge_Scene/releases/download/v8/the-boareskyr-bridge-scene-v8.iemod",
+      "github_repo": "Gibberlings3/The_Boareskyr_Bridge_Scene",
+      "release_tag": "v8",
+      "asset_glob": "the-boareskyr-bridge-scene-v8.iemod",
+      "archive_type": "iemod",
+      "sha256": "b7c0881a067e98458f69c96a23740f1c8be4d2b24f43ca298010ae1cd40dce9f",
+      "size_bytes": 2354337
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Scene at Boareskyr Bridge will be Acknowledged: Add NPC Reactions"
+      },
+      "label": "c#sodboabri_AcknowledgeSceneBoareskyrBridge",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Add Description Text to Original Scene at Bridge"
+      },
+      "label": "c#sodboabri_TescriptionText",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Bridge Scene has Different Choices"
+      },
+      "label": "c#sodboabri_DifferentChoices",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Add Stat Changes to Choices at Bridge"
+      },
+      "label": "c#sodboabri_StatChanges",
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

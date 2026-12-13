@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "id": "infinity_sounds",
+  "name": "Infinity Sounds",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "A mod for Baldur's Gate II that remedies audio-related issues and improves many sonic aspects of the game.",
+  "version": "v2.2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Infinity-Sounds"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Infinity-Sounds/releases/download/v2.2/infinitysounds-v2.2.iemod",
+      "github_repo": "Spellhold-Studios/Infinity-Sounds",
+      "release_tag": "v2.2",
+      "asset_glob": "infinitysounds-v2.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "d8444a24898938e3852f73233c913086637bbe554665f0e838074b76fcc5da38",
+      "size_bytes": 35210581
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "Restore BG1 Spellcasting Voices"
+      },
+      "label": "s@-IS-BG1-Spell-Voices",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Restore BG1 Spellcasting Sounds"
+      },
+      "label": "s@-IS-BG1-Spell-Sounds",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 120,
+      "name": {
+        "en": "Restore BG1 Weapon Sounds"
+      },
+      "label": "s@-IS-BG1-Weapon-Sounds",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 130,
+      "name": {
+        "en": "Restore BG1 Armor Sounds"
+      },
+      "label": "s@-IS-BG1-Armor-Sounds",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 140,
+      "name": {
+        "en": "Restore BG1 GUI Sounds"
+      },
+      "label": "s@-IS-BG1-GUI-Sounds",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 150,
+      "name": {
+        "en": "Restore BG1 PC Soundsets"
+      },
+      "label": "s@-IS-BG1-PC-Soundsets",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 160,
+      "name": {
+        "en": "Restore Gulp Sound"
+      },
+      "label": "s@-IS-Gulp-Sound",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 170,
+      "name": {
+        "en": "Restore Chunked Death Sound"
+      },
+      "label": "s@-IS-Chunked-Death-Sound",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 180,
+      "name": {
+        "en": "Tweak Sound Channel Volume Levels"
+      },
+      "label": "s@-IS-Tweak-Volume-Levels",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 189,
+      "name": {
+        "en": "Enable Footsteps During Combat"
+      },
+      "label": "s@-IS-Footsteps-Combat",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 190,
+      "name": {
+        "en": "Mute Reputation Change Sounds"
+      },
+      "label": "s@-IS-Mute-Rep-Sounds",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Mute Tooltip Paper Sound"
+      },
+      "label": "s@-IS-Mute-Tooltip-Sound",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 210,
+      "name": {
+        "en": "Restore BG1 Ambient Sounds"
+      },
+      "label": "s@-IS-BG1-Ambient-Sounds",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 220,
+      "name": {
+        "en": "Restore Environmental & Positional Audio"
+      },
+      "label": "s@-IS-Restore-EAX"
+    },
+    {
+      "designated": 221,
+      "name": {
+        "en": "Enhance Positional Audio"
+      },
+      "label": "s@-IS-Enhance-Pos-Audio"
+    },
+    {
+      "designated": 230,
+      "name": {
+        "en": "Restore & Tweak Soundsets"
+      },
+      "label": "s@-IS-Restore-Tweak-Soundsets",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 240,
+      "name": {
+        "en": "More Existence Sounds"
+      },
+      "label": "s@-IS-More-Existence-Sounds",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 250,
+      "name": {
+        "en": "Tweak Existence Sound Delay"
+      },
+      "label": "s@-IS-Tweak-Existence-Sound-Delay",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 265,
+      "name": {
+        "en": "Restore NPC Voiceovers"
+      },
+      "label": "s@-IS-Restore-NPC-Voiceovers",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 270,
+      "name": {
+        "en": "Additional NPC Voiceovers (by Salk)"
+      },
+      "label": "s@-IS-Salk-NPC-Voiceovers",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "infinitysounds"
+  ]
+}

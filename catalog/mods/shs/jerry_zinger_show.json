@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "jerry_zinger_show",
+  "name": "Jerry Zinger Show",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This mod allows the PC and his companions to view (and take part in) the live talk show of Jerry Zinger, well known Amnish celebrity! Shows are daily, and executed largely by cutscenes.",
+  "version": "v5.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Jerry-Zinger-Show"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Jerry-Zinger-Show/releases/download/v5.0/the-jerry-zinger-show-v5.0.iemod",
+      "github_repo": "Spellhold-Studios/Jerry-Zinger-Show",
+      "release_tag": "v5.0",
+      "asset_glob": "the-jerry-zinger-show-v5.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "edf43fbe176f367de086b9e76d3902af8f289aa373775d31ac970b2557044d8c",
+      "size_bytes": 22004153
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 0"
+      },
+      "label": "jz_main",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 19"
+      },
+      "label": "jz_remove_delay_between_episodes"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "jz"
+  ]
+}

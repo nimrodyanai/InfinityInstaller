@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "yoshimo_friendship",
+  "name": "Yoshimo Friendship",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter"
+  ],
+  "summary": "This mod adds a series of dialogues with Yoshimo, our favourite charming knave whom we meet in Irenicus Chateau at the beginning of the game. Spanning the length of the time he's in the party, the Yoshimo Friendship expands on the humorous rogue, adding to his story and giving the player a new perspective on the character.",
+  "version": "v5.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Yoshimo-Friendship"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Yoshimo-Friendship/releases/download/v5.0/yoshimo-friendship-v5.0.iemod",
+      "github_repo": "Spellhold-Studios/Yoshimo-Friendship",
+      "release_tag": "v5.0",
+      "asset_glob": "yoshimo-friendship-v5.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "0a05624ac96436c0577ab92c78fd14c7b38e229ee8c87059d8d15ab2d26c50f3",
+      "size_bytes": 2362827
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Przyjazn z Yoshimo dla BGII: SoA"
+      },
+      "label": "yoshimo_friendship",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "yoshimo"
+  ]
+}

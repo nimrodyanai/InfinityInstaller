@@ -12,7 +12,7 @@
     "artisan",
     "bg2"
   ],
-  "summary": "Drow ranger NPC for BG2EE. GitHub tag-only pending asset pin.",
+  "summary": "Drow ranger NPC for BG2EE.",
   "version": "v1.9",
   "supported_games": [
     "BG2EE",
@@ -35,17 +35,28 @@
   },
   "sources": [
     {
-      "kind": "manual_browser",
-      "url": "https://github.com/TheArtisanBG/Pai-Na-NPC-mod-for-BG2-EE/releases",
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/Pai-Na-NPC-mod-for-BG2-EE/archive/refs/tags/v1.9.zip",
       "github_repo": "TheArtisanBG/Pai-Na-NPC-mod-for-BG2-EE",
-      "release_tag": "v1.9"
+      "release_tag": "v1.9",
+      "asset_glob": "v1.9.zip",
+      "archive_type": "zip",
+      "sha256": "8b448170062e4dba39bcd23909228cc80131a526fc56ee7215a0a0e96540371c",
+      "size_bytes": 10772351
     }
   ],
   "label_type": "designated_only",
   "default_phase": "06_joinable_npcs",
-  "default_order_weight": 34,
-  "components": [],
+  "default_order_weight": 35,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Pai'Na NPC for BG2:EE"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

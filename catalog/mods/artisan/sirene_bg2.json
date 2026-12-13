@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "id": "sirene_bg2",
+  "name": "Sirene (BG2)",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "artisan",
+    "bg2"
+  ],
+  "summary": "Sirene NPC for BG2EE/EET.",
+  "version": "git-00beda909a4a",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/Sirene-NPC-for-BG2-EE/archive/00beda909a4a791a35016069b4ebb77f27279723.zip",
+      "github_repo": "TheArtisanBG/Sirene-NPC-for-BG2-EE",
+      "release_tag": "git-00beda909a4a",
+      "asset_glob": "00beda909a4a791a35016069b4ebb77f27279723.zip",
+      "archive_type": "zip",
+      "sha256": "1a6d517b7b02367d35df61931e168af4d9673c978c3bfc553bfdf138bd4cdcf8",
+      "size_bytes": 33874271
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 33,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Sirene NPC for BG2:EE"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "BG1 Default (sporeboy)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate portrait for Sirene?"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Alternate 1 (Sirick, Light Armor)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate portrait for Sirene?"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Alternate 1 (Sirick/Lava, Heavy Armor)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate portrait for Sirene?"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Alternate 2 (Lodaligae)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate portrait for Sirene?"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "True Paladin"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate class for Sirene?"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Cavalier"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate class for Sirene?"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Inquisitor"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate class for Sirene?"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Undead Hunter"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate class for Sirene?"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "bank_of_baldurs_gate",
+  "name": "Bank of Baldurs Gate",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This mod adds a bank in Baldur's Gate City, near the Iron Throne Headquarters. After opening an account, you can deposit and withdraw your money whenever you want.",
+  "version": "v0.3",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Bank-of-Baldurs-Gate"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Bank-of-Baldurs-Gate/releases/download/v0.3/bank-of-baldurs-gate-v0.3.iemod",
+      "github_repo": "Spellhold-Studios/Bank-of-Baldurs-Gate",
+      "release_tag": "v0.3",
+      "asset_glob": "bank-of-baldurs-gate-v0.3.iemod",
+      "archive_type": "iemod",
+      "sha256": "3ba68c508a4fd367cf24006b8040ae9c7e083639511bec5a1b121c4bba10cced",
+      "size_bytes": 2144519
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Bank of Baldur's Gate"
+      },
+      "label": "sh_bank_of_baldurs_gate",
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

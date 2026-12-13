@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "tethyr_forest_patch",
+  "name": "Tethyr Forest Patch",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "Tethyr-Forest-Patch",
+  "version": "v3b",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Tethyr-Forest-Patch"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Tethyr-Forest-Patch/releases/download/v3b/Tethyr_Forest_Patch_3b.7z",
+      "github_repo": "Spellhold-Studios/Tethyr-Forest-Patch",
+      "release_tag": "v3b",
+      "asset_glob": "Tethyr_Forest_Patch_3b.7z",
+      "archive_type": "7z",
+      "sha256": "33af711df8635622e43754f37a17c9ee3e6d7386dc50d10735ff5973ff5dab56",
+      "size_bytes": 558616
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Tethyr Forest Patch"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "tethyrforestpatch"
+  ]
+}

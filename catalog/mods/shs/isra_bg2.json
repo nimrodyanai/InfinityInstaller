@@ -47,8 +47,23 @@
   "label_type": "designated_only",
   "default_phase": "06_joinable_npcs",
   "default_order_weight": 55,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Isra for BGII"
+      },
+      "label": "isra_npc_for_bg2"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Isra Crossmod Content"
+      },
+      "label": "isra_npc_for_bg2_crossmod_content"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

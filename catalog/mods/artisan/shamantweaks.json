@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "shamantweaks",
+  "name": "Artisan's Shaman Tweaks",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "shaman",
+    "artisan"
+  ],
+  "summary": "Shaman tweaks from The Artisan.",
+  "version": "git-a442c97362ae",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/Artisans-Shaman-Tweaks/archive/a442c97362ae046bc60d9c7ce5a28d4b3b488dc5.zip",
+      "github_repo": "TheArtisanBG/Artisans-Shaman-Tweaks",
+      "release_tag": "git-a442c97362ae",
+      "asset_glob": "a442c97362ae046bc60d9c7ce5a28d4b3b488dc5.zip",
+      "archive_type": "zip",
+      "sha256": "2a8542d50e935e0890aa08249efbc2f4f85c613c1fd1fb1f9cf0c968f9d2f283",
+      "size_bytes": 1098200
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 48,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Artisan's Corner: Shaman Tweaks"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "artisansshamantweaks"
+  ]
+}

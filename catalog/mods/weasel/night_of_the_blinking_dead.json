@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "night_of_the_blinking_dead",
+  "name": "Night of the Blinking Dead",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "Are you looking for new dreadful places to investigate? Do you like the chilling adventures filled with the undead staring at you with their absent eyes?",
+  "version": "3.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/night-of-the-blinking-dead/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/night-of-the-blinking-dead/?wpdmdl=376",
+      "archive_type": "zip",
+      "sha256": "2e765e78b83051df0e8734e234caf0eb30661b1b924b5a65be2915c3a1e6c3b7",
+      "size_bytes": 10707885
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 1"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 2"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 3"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 2"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "of_paths_and_ways",
+  "name": "Of Paths and Ways",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "OF PATHS AND WAYS INTRODUCTION This mod adds some new kits for your characters to pick. They may seem a bit more unusual than the vanilla options; however, they were created for my future runs. I am unsure if these will be used in a different way, such as part of an NPC mod, but Read More",
+  "version": "1.9.2",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/of-paths-and-ways/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/of-paths-and-ways/?wpdmdl=763",
+      "archive_type": "zip",
+      "sha256": "789d05c2717d3a2196ac9136453665ff4db7c7a38b8d10f4123162b5ee4db485",
+      "size_bytes": 6593831
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Of Paths and Ways: Arcane Trickster (Thief Kit)"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Of Paths and Ways: Divine Trickster (Thief Kit)"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Of Paths and Ways: Wilderness' Trickster (Thief Kit)"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Of Paths and Ways: Arcane Chef (Bard Kit)"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Of Paths and Ways: Fleshshaper (Bard Kit)"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Of Paths and Ways: Honey-Sipper (Paladin Kit)"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Of Paths and Ways: Hallowed Reconnoitrer (Paladin Kit)"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Of Paths and Ways: Magivore-Infected (Sorcerer Kit)"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Of Paths and Ways: Rose Blade Monk (Monk Kit)"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Of Paths and Ways: Night Challenger (Ranger Kit)"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Of Paths and Ways: Decay Overseer (Druid Kit)"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Of Paths and Ways: Lucky Tusks (Thief Kit - Half-Orc Exclusive)"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Of Paths and Ways: 3-Foot-Tall Fury (Fighter Kit - Halfling Exclusive)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

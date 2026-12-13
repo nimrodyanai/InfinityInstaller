@@ -12,7 +12,7 @@
     "warrior",
     "rogue"
   ],
-  "summary": "Warrior/rogue kit overhaul. GitHub tag-only pending asset pin.",
+  "summary": "Warrior/rogue kit overhaul. Official GitHub tag zipball pin.",
   "version": "5.9.1",
   "supported_games": [
     "BGEE",
@@ -37,17 +37,343 @@
   },
   "sources": [
     {
-      "kind": "manual_browser",
-      "url": "https://github.com/UnearthedArcana/Might_and_Guile/releases",
+      "kind": "github_release",
+      "url": "https://github.com/UnearthedArcana/Might_and_Guile/archive/refs/tags/5.9.1.zip",
       "github_repo": "UnearthedArcana/Might_and_Guile",
-      "release_tag": "5.9.1"
+      "release_tag": "5.9.1",
+      "asset_glob": "5.9.1.zip",
+      "archive_type": "zip",
+      "sha256": "2e59af26dc451442fdc01a7658b874d91b93340c4b46b5c3c8fe008f2b41dccc",
+      "size_bytes": 5209938
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "10_kits_classes",
   "default_order_weight": 22,
-  "components": [],
+  "components": [
+    {
+      "designated": 50,
+      "name": {
+        "en": "Move the Cavalier to the Fighter Class"
+      },
+      "label": "D5_FIGHTER_CAVALIER"
+    },
+    {
+      "designated": 55,
+      "name": {
+        "en": "Add the Corsair (fighter kit)"
+      },
+      "label": "D5_CORSAIR_KIT",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Add the Sohei Warrior (fighter kit)"
+      },
+      "label": "D5_SAMURAI_KIT",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 65,
+      "name": {
+        "en": "Add the Ironsmith (fighter kit)"
+      },
+      "label": "D5_IRONSMITH_KIT",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 66,
+      "name": {
+        "en": "Give Breagar the Ironsmith kit"
+      },
+      "label": "D5_IRONSMITH_BREAGAR"
+    },
+    {
+      "designated": 75,
+      "name": {
+        "en": "Add the Barbarian/Thief (fighter/thief kit)"
+      },
+      "label": "D5_BARB_THIEF_KIT",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "Add the Tomb Runner (fighter/thief kit)"
+      },
+      "label": "D5_TOMB_RUNNER_KIT",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 85,
+      "name": {
+        "en": "Add the Thug (fighter/thief kit)"
+      },
+      "label": "D5_THUG_KIT",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 90,
+      "name": {
+        "en": "Add the Rake (thief kit) and revise the Swashbuckler"
+      },
+      "label": "D5_RAKE_KIT",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 96,
+      "name": {
+        "en": "Add the Ninja (thief kit)"
+      },
+      "label": "D5_NINJA_THIEF",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 97,
+      "name": {
+        "en": "Add the Ninja (fighter/thief kit)"
+      },
+      "label": "D5_NINJA_FIGHTER_THIEF",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 105,
+      "name": {
+        "en": "Add the Spellfilcher (mage/thief kit)"
+      },
+      "label": "D5_SPELLFILCHER_KIT",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Add the Loremaster (mage/thief kit)"
+      },
+      "label": "D5_LOREMASTER_KIT",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 120,
+      "name": {
+        "en": "Add Regional Ranger kits"
+      },
+      "label": "D5_REGIONAL_RANGERS",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 125,
+      "name": {
+        "en": "Add the Mage Hunter (ranger kit)"
+      },
+      "label": "D5_MAGE_HUNTER"
+    },
+    {
+      "designated": 130,
+      "name": {
+        "en": "Add the Barbarian Ranger (ranger kit)"
+      },
+      "label": "D5_BARBARIAN_RANGER"
+    },
+    {
+      "designated": 145,
+      "name": {
+        "en": "Add the Fake Multiclass Rangers"
+      }
+    },
+    {
+      "designated": 151,
+      "name": {
+        "en": "Move the Archer to the Fighter Class"
+      },
+      "label": "D5_MARKSMAN"
+    },
+    {
+      "designated": 155,
+      "name": {
+        "en": "Add the Elven Archer (ranger kit)"
+      },
+      "label": "D5_ELVEN_ARCHER"
+    },
+    {
+      "designated": 160,
+      "name": {
+        "en": "Add the Halfling Slinger (fighter/thief kit)"
+      },
+      "label": "D5_HALFLING_SLINGER"
+    },
+    {
+      "designated": 165,
+      "name": {
+        "en": "Add the Marksman (thief kit)"
+      },
+      "label": "D5_SNIPER_KIT"
+    },
+    {
+      "designated": 201,
+      "name": {
+        "en": "Improved Rangers"
+      },
+      "label": "D5_IMPROVED_RANGERS"
+    },
+    {
+      "designated": 210,
+      "name": {
+        "en": "Revised Movement Bonuses (Quickstride)"
+      },
+      "label": "D5_QUICKSTRIDE"
+    },
+    {
+      "designated": 220,
+      "name": {
+        "en": "Revised Ranger Spell Table"
+      },
+      "label": "D5_RANGER_SPELL_TABLE",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 225,
+      "name": {
+        "en": "Revised Archers"
+      },
+      "label": "D5_REVISED_ARCHERY"
+    },
+    {
+      "designated": 230,
+      "name": {
+        "en": "Revised Stalker"
+      },
+      "label": "D5_REVISED_STALKER"
+    },
+    {
+      "designated": 235,
+      "name": {
+        "en": "Revised Beastmaster"
+      },
+      "label": "D5_REVISED_BEASTMASTER"
+    },
+    {
+      "designated": 265,
+      "name": {
+        "en": "Revised Monk Fists"
+      },
+      "label": "D5_REVISED_MONK_FISTS"
+    },
+    {
+      "designated": 280,
+      "name": {
+        "en": "Revised Backstabbing"
+      },
+      "label": "D5_REVISED_BACKSTABS"
+    },
+    {
+      "designated": 290,
+      "name": {
+        "en": "Revised THAC0 Progression"
+      },
+      "label": "D5_REVISED_ROGUE_THAC0"
+    },
+    {
+      "designated": 400,
+      "name": {
+        "en": "Bard Overhaul: Multiclass Bards"
+      },
+      "label": "D5_REVISED_BARDS",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 450,
+      "name": {
+        "en": "Add the Jongleur (OG bard kit)"
+      },
+      "label": "D5_2E_JONGLEUR"
+    },
+    {
+      "designated": 460,
+      "name": {
+        "en": "Add the Loremaster (OG bard kit)"
+      },
+      "label": "D5_2E_LOREMASTER"
+    },
+    {
+      "designated": 470,
+      "name": {
+        "en": "Add the Gallant (OG bard kit)"
+      },
+      "label": "D5_2E_GALLANT"
+    },
+    {
+      "designated": 480,
+      "name": {
+        "en": "Add the Meistersinger (OG bard kit)"
+      },
+      "label": "D5_2E_MEISTERSINGER"
+    },
+    {
+      "designated": 490,
+      "name": {
+        "en": "Add the Loresinger (OG bard kit)"
+      },
+      "label": "D5_2E_LORESINGER"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

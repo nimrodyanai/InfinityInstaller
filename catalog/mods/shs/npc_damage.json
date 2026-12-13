@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "npc_damage",
+  "name": "NPC Damage",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "NPC-Damage",
+  "version": "v1.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/NPC-Damage"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/NPC-Damage/releases/download/v1.1/npcdamage_v1.1.exe",
+      "github_repo": "Spellhold-Studios/NPC-Damage",
+      "release_tag": "v1.1",
+      "asset_glob": "npcdamage_v1.1.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "1267cf674740749f4f165467236f2c650aca26c0e36caa2b7aaa72070f8b30bc",
+      "size_bytes": 3130739
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "NPCDamage for BGII SoA/ToB"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "npcdamage"
+  ]
+}

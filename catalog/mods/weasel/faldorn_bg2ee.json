@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "faldorn_bg2ee",
+  "name": "Faldorn BG2EE",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "FALDORN BG2EE INTRODUCTION: Welcome back Faldorn, the Shadow Druid, who may now join your group in Baldur&#8217;s Gate II: Enhanced Edition. However, you should remember that she\u2019s a wild one and won&#8217;t be as peaceful as most druids. On the contrary: she&#8217;s the wild spark that may start a ",
+  "version": "1.5.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/faldorn-bg2ee/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/faldorn-bg2ee/?wpdmdl=480",
+      "archive_type": "zip",
+      "sha256": "60ab5944d2e5faf39e658e8038854f473b723faa1f2e809d678347d7cca88533",
+      "size_bytes": 5494536
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Faldorn NPC for BG2EE"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "COUNT_2DA_ROWS numcolumns numrows"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Faldorn NPC for BG2EE: Player-Initiated Dialogues (PIDs)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

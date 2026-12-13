@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "yeslick_npc",
+  "name": "Yeslick NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "This mod brings Yeslick from Baldur's Gate to BGII: SoA and ToB, with an extensive variety of banters and interjections, a new kit (Alaghor of Clangeddin) as well as a number of PC dialogues throughout the game.",
+  "version": "v5.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Yeslick-NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Yeslick-NPC/releases/download/v5.0/yeslick-npc-v5.0.iemod",
+      "github_repo": "Spellhold-Studios/Yeslick-NPC",
+      "release_tag": "v5.0",
+      "asset_glob": "yeslick-npc-v5.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "7b8d22075727f6c615f37a941a65afbe8a781806a0cc4a847dc3c7bc80cfa5b0",
+      "size_bytes": 7471651
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Done? All ye can do is make things more complicated. Ye care only 'bout yer ambitions an' plans."
+      },
+      "label": "yeslick_npc_bg2_fighter-cleric",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Most matters are beyond your understanding, dwarf. Leave it to those who can act",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Hah! And that is why I succeed where you fail, dwarf. Now get out of my way."
+      },
+      "label": "yeslick_npc_bg2_alaghor_of_clangeddin",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Most matters are beyond your understanding, dwarf. Leave it to those who can act",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "yeslicknpc"
+  ]
+}

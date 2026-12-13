@@ -45,11 +45,67 @@
       "sha256": "b37467ced53f5ed53e1789a40e1c53bc302e4a84dbb99be53a8da7e687bf1d9d"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "04_big_quests",
   "default_order_weight": 50,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 1000001"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Component 1000026"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Component 1000028"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 1000027"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Component 1000029"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 1000027"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Component 1000030"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 1000027"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Component 1000009"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

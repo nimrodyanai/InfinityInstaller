@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "lhannd",
+  "name": "Lhannd",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "LHANND NPC INTRODUCTION: Meet Lhannd Valdove, a chaotic good fallen ranger. He hails from a once-noble Athkatlan family who lost their legacy and drowned in problems. Will you lend a hand in breaking what others perceive as a curse, or will the chain of unfortunate events continue? The mod comprises",
+  "version": "2.0",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/lhannd/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/lhannd/?wpdmdl=669",
+      "archive_type": "zip",
+      "sha256": "640d18573e249b35cb91937b743c922717029f86073d0b31cbd37aa7dc824938",
+      "size_bytes": 13151802
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Lhannd - Baldur's Gate 2: EE NPC"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Lhannd: Player-Initiated Dialogues (PIDs)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

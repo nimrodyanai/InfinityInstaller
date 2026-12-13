@@ -47,11 +47,73 @@
       "sha256": "ea7584fd7285330cfaa52cfc217677ef4f8cf8151fdec666ea8af199e479db0e"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "01_dlc_engine",
   "default_order_weight": 10,
-  "components": [],
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Merge \"Siege of Dragonspear\" DLC"
+      },
+      "label": "A7-DLCMERGER-MERGE_SOD",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Merge DLC into game",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Merge user-defined DLC"
+      },
+      "label": "A7-DLCMERGER-MERGE_CUSTOM_DLC",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Merge DLC into game",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Merge all available DLCs"
+      },
+      "label": "A7-DLCMERGER-MERGE_ALL_DLCS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Merge DLC into game",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "\"Siege of Dragonspear\" language selection fix"
+      },
+      "label": "A7-DLCMERGER-FIX_LANGUAGE_SELECTION",
+      "supported_games": [
+        "BGEE"
+      ]
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

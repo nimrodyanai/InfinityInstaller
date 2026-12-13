@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "gahesh",
+  "name": "Gahesh",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "Gahesh NPC mod introduces a new joinable NPC - a half-orc sorcerer of lawful good alignment. Grab the mod today and try it out.",
+  "version": "2.3",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/gahesh/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/gahesh/?wpdmdl=131",
+      "archive_type": "zip",
+      "sha256": "448a62c38dec7d0882434c0c30945901664b5c6d7439f5f65e2174338ff96f59",
+      "size_bytes": 9054989
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Indeed. You have a blood of a weakling. I can even say you disgust me in a way, sorcerer."
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

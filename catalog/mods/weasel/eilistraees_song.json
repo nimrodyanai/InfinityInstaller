@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "eilistraees_song",
+  "name": "Eilistraee&#039;s Song",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "This mods adds content for players who spared Solaufein's life. That means that your decision in Underdark has a consequence later in game.",
+  "version": "7.5.2",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/eilistraees-song/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/eilistraees-song/?wpdmdl=89",
+      "archive_type": "zip",
+      "sha256": "63c4e6562c6db724c74057332f034e94344d3754839f1cd45b4da5ea6920609e",
+      "size_bytes": 19096015
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Yes, but don't patch the existing save games"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Eilistraee's Song"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Yes, and patch the existing save games"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Eilistraee's Song"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

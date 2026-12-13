@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "rolles",
+  "name": "Rolles",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items"
+  ],
+  "summary": "A Baldur's Gate II mod that adds a new smith to Waukeen's Promenade above the entrance to the Adventurer Mart.",
+  "version": "v5.0.5",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Rolles"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Rolles/releases/download/v5.0.5/rolles-safyer-v5.0.5.iemod",
+      "github_repo": "Spellhold-Studios/Rolles",
+      "release_tag": "v5.0.5",
+      "asset_glob": "rolles-safyer-v5.0.5.iemod",
+      "archive_type": "iemod",
+      "sha256": "dc0f9d36a951ab72df187ee335484017da7f28088edef38e9ca3f72e99d29db8",
+      "size_bytes": 2648045
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Rolles Safyer"
+      },
+      "label": "rolles_safyer",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Bag of Holding in Irenicus Dungeon"
+      },
+      "label": "rolles_bag_of_holding_in_irenicus_dungeon",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "demon_summoning_ritual",
+  "name": "Demon Summoning Ritual",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This is a demon summoning ritual book, which is in possession of the master wizard Tolgerias (Planar sphere/Slums).",
+  "version": "v8.0.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Demon-Summoning-Ritual"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Demon-Summoning-Ritual/releases/download/v8.0.0/demon-summoning-ritual-v8.0.0.iemod",
+      "github_repo": "Spellhold-Studios/Demon-Summoning-Ritual",
+      "release_tag": "v8.0.0",
+      "asset_glob": "demon-summoning-ritual-v8.0.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "12f161558f850738b0a83bb4b63aad05c62b38d2c544b6aa21a93e46c8ec3ae4",
+      "size_bytes": 2277769
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Demon-summoning ritual (WeiDU)"
+      },
+      "label": "demon_summoning_ritual"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "dsr"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "dsotsc",
+  "name": "DSotSC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "A mod for Baldur's Gate Trilogy and EET",
+  "version": "v4.2",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/DSotSC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/DSotSC/releases/download/v4.2/dark-side-of-the-sword-coast-v4.2.iemod",
+      "github_repo": "Spellhold-Studios/DSotSC",
+      "release_tag": "v4.2",
+      "asset_glob": "dark-side-of-the-sword-coast-v4.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "60d24515bb4955393860a62bca8c93e6c71111e03149d84fcd6c9dab3978dfe8",
+      "size_bytes": 30274152
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Dark Side of the Sword Coast (DSotSC)"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "DSotSC Wizard spells"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "DSotSC Priest spells"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "More common encounters in vanilla areas"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Distribute DSotSC items also in vanilla content"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "ajocmod",
+  "name": "AjocMod",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest"
+  ],
+  "summary": "A mod for Baldur's Gate II that adds a medium-sized quest, along with new areas, monsters, and items.",
+  "version": "v1.7",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/AjocMod"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/AjocMod/releases/download/v1.7/AjocMod-v1.7.iemod",
+      "github_repo": "Spellhold-Studios/AjocMod",
+      "release_tag": "v1.7",
+      "asset_glob": "AjocMod-v1.7.iemod",
+      "archive_type": "iemod",
+      "sha256": "a0b24c3a2cd0e5f2bdfb75fbb703e5b59b660157c2412ef9a51ff541de683da3",
+      "size_bytes": 6502259
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "AjocMod"
+      },
+      "label": "Ajoc-Mod",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

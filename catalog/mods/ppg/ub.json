@@ -76,8 +76,165 @@
   "label_type": "designated_only",
   "default_phase": "05_quests_encounters",
   "default_order_weight": 50,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 0"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 20"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Component 47"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Component 25"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Component 26"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Component 27"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Component 28"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Component 29"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Component 48"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Component 52"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Component 66"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Component 71"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Component 30"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Component 70"
+      }
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Component 72"
+      }
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Component 49"
+      }
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Component 50"
+      }
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Component 53"
+      }
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Component 54"
+      }
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Component 68"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Component 73"
+      }
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Component 95"
+      }
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Component 81"
+      }
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Component 85"
+      }
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Component 1000"
+      }
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Component 1313"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

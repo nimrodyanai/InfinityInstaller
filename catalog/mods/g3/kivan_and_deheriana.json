@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "kivan_and_deheriana",
+  "name": "Kivan and Deheriana",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "This is a WeiDU mod which adds a joinable NPC from BG1, Kivan, and under certain circumstances, his elven wife, Deheriana, to the cast of BG2 actors. ",
+  "version": "v19",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Kivan_and_Deheriana"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Kivan_and_Deheriana/releases/download/v19/kivan-and-deheriana-companions-for-bg2-v19.iemod",
+      "github_repo": "Gibberlings3/Kivan_and_Deheriana",
+      "release_tag": "v19",
+      "asset_glob": "kivan-and-deheriana-companions-for-bg2-v19.iemod",
+      "archive_type": "iemod",
+      "sha256": "857a15f170e79122004300aeed7483a7b176c2692548b886cc234a4ba3606d88",
+      "size_bytes": 11007549
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "Kivan of Shilmista"
+      },
+      "label": "p#_kivan",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Wild Mage"
+      },
+      "label": "p#_kivan_deheriana_wildmage",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Change Deheriana's Class from Fighter/Mage/Cleric to:"
+    },
+    {
+      "designated": 201,
+      "name": {
+        "en": "Specialist-Mage, Enchanter"
+      },
+      "label": "p#_kivan_deheriana_enchanter",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Change Deheriana's Class from Fighter/Mage/Cleric to:"
+    },
+    {
+      "designated": 202,
+      "name": {
+        "en": "Specialist-Mage, Diviner"
+      },
+      "label": "p#_kivan_deheriana_diviner",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Change Deheriana's Class from Fighter/Mage/Cleric to:"
+    },
+    {
+      "designated": 300,
+      "name": {
+        "en": "Install Herd's Alternative Portrait for Kivan."
+      },
+      "label": "p#_kivan_portrait_alt"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "kivan"
+  ]
+}

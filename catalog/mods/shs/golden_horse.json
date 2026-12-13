@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "golden_horse",
+  "name": "Golden Horse",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "Protect a joinable NPC, Revan Artecratos, from assassins in Baldur's Gate II with a story tying it all together.",
+  "version": "1.9e",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Golden-Horse"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Golden-Horse/releases/download/1.9e/golden_horse-v1.9e.iemod",
+      "github_repo": "Spellhold-Studios/Golden-Horse",
+      "release_tag": "1.9e",
+      "asset_glob": "golden_horse-v1.9e.iemod",
+      "archive_type": "iemod",
+      "sha256": "7d704df0ddfc9ea44d7d2bed4a1dbbcd575e43fd42efe14a91395d92898de9cb",
+      "size_bytes": 4007787
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Golden Horse mercenary company Mod (Requires Throne of Bhaal)"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Change Revan's class from Mage/Thief >>> TO >>> Mage/Assassin multi-class"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Revan's class"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Change Revan's class from Mage/Thief >>> TO >>> Fighter/Mage/Thief multi-class"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Revan's class"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

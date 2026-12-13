@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "aurenaseph",
+  "name": "AurenAseph",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits"
+  ],
+  "summary": "Auren Aseph is a young and eager fighter from Beregost. She was born to a middle class merchant and his wife, and grew up a headstrong girl. Her father would tell her stories of adventurers he'd run into while on his caravan routes, and Auren became more and more interested at the thought of adventuring as she got older. She'd spend hours every week at the famous blacksmith Thunderhammer's shop, s",
+  "version": "v13",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/AurenAseph"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/AurenAseph/releases/download/v13/aurenaseph-v13.exe",
+      "github_repo": "Gibberlings3/AurenAseph",
+      "release_tag": "v13",
+      "asset_glob": "aurenaseph-v13.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "fd24ff80ab52a537aaa8275fede310f79d964eb816676acb97c3cfddeea3a2d9",
+      "size_bytes": 19732617,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/AurenAseph/releases/download/v13/lin-aurenaseph-v13.zip",
+      "github_repo": "Gibberlings3/AurenAseph",
+      "release_tag": "v13",
+      "asset_glob": "lin-aurenaseph-v13.zip",
+      "archive_type": "zip",
+      "sha256": "bd7f74caaab25c2b2f63665880f84119a35ce6fbf0d8d44ad4d5a97407be3056",
+      "size_bytes": 16427765,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/AurenAseph/releases/download/v13/mac-aurenaseph-v13.zip",
+      "github_repo": "Gibberlings3/AurenAseph",
+      "release_tag": "v13",
+      "asset_glob": "mac-aurenaseph-v13.zip",
+      "archive_type": "zip",
+      "sha256": "cc2ae0a6ab133e99a8e9539d5bcc65b24cc95dffe1594d2c4a8315ed12aefad8",
+      "size_bytes": 17698064,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Auren Aseph for BG2:ToB"
+      },
+      "label": "AurenAseph-main"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Portrait 1 (From Neverwinter Nights Vault)"
+      },
+      "label": "AurenAseph-Portrait_1",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Auren Portrait"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Portrait 2 (From Neverwinter Nights)"
+      },
+      "label": "AurenAseph-Portrait_2",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Auren Portrait"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

@@ -48,8 +48,258 @@
   "label_type": "designated_only",
   "default_phase": "05_quests_encounters",
   "default_order_weight": 40,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Restauraci\u00f3n del nivel 2 de la Isla de Hielo"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "El Recipiente Misterioso"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Encuentro de Elminster Adicional"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Angelo reconoce Shar-teel"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Busqueda de la Caravana de Kagain con Final"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Coran y los Wyverns"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Kivan y Tazok"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Branwen y Tranzig"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Safana Coquetea"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Recompensa de Albert y Rufie Apropiada"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Entar Escudo de Plata esta en su Casa"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Scar y la Hija de Sashenstar"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Quoningar, el Clerigo"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Shilo Chen y los Ogro magos"
+      }
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Edie, el Estudiante a Mercader de la Liga"
+      }
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Refuerzos Mercenarios del Pu\u00f1o Llameante"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Correcciones a Criaturas"
+      }
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Restauracion a Criaturas"
+      }
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Nombres de Criaturas Restaurados"
+      }
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Restauraciones Menores de Dialogo"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Restauraciones de Audio (ingles)"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Arreglos y Restauraciones a Tiendas y Tabernas"
+      }
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Correcciones y Restauraciones de Objetos"
+      }
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Correcciones y Restauraciones de Areas"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Cadaveres Permanentes"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Hechizado Elfico e Inmunidad Racial al Sue\u00f1o"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Correcciones a la Lista de Musica de la Saga Original"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Correcciones del Diario de Sarevok"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "Mejora a Prism y las esmeraldas"
+      }
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Duque Eltan en el Edificio del capit\u00e1n del puerto"
+      }
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Encuentro de Nim Alasplegadas"
+      }
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Pel\u00edcula de la Taberna Canci\u00f3n \u00c9lfica restaurada"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Svlast, el encuentro con el palad\u00edn ca\u00eddo"
+      }
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Mal-Kalen, el fantasma de Ulcaster"
+      }
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Restauraciones de di\u00e1logo del Cap\u00edtulo 6"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

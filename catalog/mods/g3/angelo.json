@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "angelo",
+  "name": "Angelo",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "Angelo Dosan is the fighter-turned-mage who served as your brother's henchman in Baldur's Gate. You may remember that he sentenced you to death and fought against you in the Undercity, and if you were lucky enough to mine the content, you may remember that he is Shar-Teel's father. Most likely he didn't survive your game, but people in this world seem to have a knack for not staying dead. ",
+  "version": "v9",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Angelo"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Angelo/releases/download/v9/angelo-v9.exe",
+      "github_repo": "Gibberlings3/Angelo",
+      "release_tag": "v9",
+      "asset_glob": "angelo-v9.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "aae922229614e8b737e595d454cf6d314c3beaf567c18836d4d8898b6eee5f46",
+      "size_bytes": 14420522,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Angelo/releases/download/v9/lin-angelo-v9.zip",
+      "github_repo": "Gibberlings3/Angelo",
+      "release_tag": "v9",
+      "asset_glob": "lin-angelo-v9.zip",
+      "archive_type": "zip",
+      "sha256": "dd896a65d692f0b81016327ac9e0b6d4a33e05ce2b010af47d1c5622d8e35f03",
+      "size_bytes": 11363711,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Angelo/releases/download/v9/osx-angelo-v9.zip",
+      "github_repo": "Gibberlings3/Angelo",
+      "release_tag": "v9",
+      "asset_glob": "osx-angelo-v9.zip",
+      "archive_type": "zip",
+      "sha256": "92061bcf2b995c85c3e1736afd253339ed3c0452d10b614a5ff43a35f6ce85fc",
+      "size_bytes": 13142879,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Angelo NPC MOD for Baldur's Gate II"
+      },
+      "label": "SisterVigilantes_Angelo-main"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Angelo's portrait, edited by SisterVigilante"
+      },
+      "label": "SisterVigilantes_Angelo-Portrait_SisterVigilante",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Angelo's alternative portraits"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Angelo's alternative portrait by Amaurea"
+      },
+      "label": "SisterVigilantes_Angelo-Portrait_Amaurea",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Angelo's alternative portraits"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Angelo's alternative portrait from http://cassinus.free.fr"
+      },
+      "label": "SisterVigilantes_Angelo-Portrait_cassinus_free_fr",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Angelo's alternative portraits"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

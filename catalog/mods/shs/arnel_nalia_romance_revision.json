@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "arnel_nalia_romance_revision",
+  "name": "Arnel Nalia Romance Revision",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter"
+  ],
+  "summary": "This mod adds a complete romance with Nalia, including the tree of life dialogs, beloved one in danger, Nalia's abduction by Bodhi, and other love related quests. It also adds some new quests and character interactions. We strongly recommend having Minsc in the party.",
+  "version": "v2.0.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Arnel-Nalia-Romance-Revision"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Arnel-Nalia-Romance-Revision/releases/download/v2.0.0/luvnalia-2.0.0.iemod",
+      "github_repo": "Spellhold-Studios/Arnel-Nalia-Romance-Revision",
+      "release_tag": "v2.0.0",
+      "asset_glob": "luvnalia-2.0.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "0ed71927761363cba17dba4a0789e416f8d1a755942855d4554e883f1725ba4f",
+      "size_bytes": 2460706
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Arnel's Nalia Romance Revision"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "luvnalia"
+  ]
+}

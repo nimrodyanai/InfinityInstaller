@@ -11,7 +11,7 @@
     "npc",
     "artisan"
   ],
-  "summary": "Priest of Tyr NPC. GitHub tag-only pending asset pin.",
+  "summary": "Priest of Tyr NPC for BG1/EET.",
   "version": "v1.7a",
   "supported_games": [
     "BGEE",
@@ -35,17 +35,64 @@
   },
   "sources": [
     {
-      "kind": "manual_browser",
-      "url": "https://github.com/TheArtisanBG/Drake/releases",
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/Drake/archive/refs/tags/v1.7a.zip",
       "github_repo": "TheArtisanBG/Drake",
-      "release_tag": "v1.7a"
+      "release_tag": "v1.7a",
+      "asset_glob": "v1.7a.zip",
+      "archive_type": "zip",
+      "sha256": "341fb5f032232754c86cce87ca27dc87f1b9fc992c97608de67f9b0f4c87c783",
+      "size_bytes": 25473632
     }
   ],
   "label_type": "designated_only",
   "default_phase": "06_joinable_npcs",
-  "default_order_weight": 33,
-  "components": [],
+  "default_order_weight": 34,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Default Portrait (The Artisan)"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "BG2-style (The Artisan)"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Beta Portrait (Lava Del'Vortel)"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "OPTIONAL: Install Universal Crossbows, Crossbow Proficiency for Drake?"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "OPTIONAL: Original Soundset by BillyYank"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

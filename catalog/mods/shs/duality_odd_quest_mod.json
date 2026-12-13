@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "id": "duality_odd_quest_mod",
+  "name": "Duality Odd Quest Mod",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest"
+  ],
+  "summary": "This Baldur's Gate II mod adds a challenging encounter taking place in Chapter 6 in the Umar Hills.",
+  "version": "v2.3b1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Duality-Odd-Quest-Mod"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Duality-Odd-Quest-Mod/releases/download/v2.3b1/imnesvale-v2.3b1.iemod",
+      "github_repo": "Spellhold-Studios/Duality-Odd-Quest-Mod",
+      "release_tag": "v2.3b1",
+      "asset_glob": "imnesvale-v2.3b1.iemod",
+      "archive_type": "iemod",
+      "sha256": "b91310e6ba1f8ac3720e845e264098922de1508bea0c5fc054313d2848240de5",
+      "size_bytes": 1001139
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Easy"
+      },
+      "label": "imnesvale_easy",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install Imnesvale Mod",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Hard"
+      },
+      "label": "imnesvale_hard",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install Imnesvale Mod",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Are You Out Of Your Freaking Mind?!"
+      },
+      "label": "imnesvale_impossible",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install Imnesvale Mod",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "imnesvale"
+  ]
+}

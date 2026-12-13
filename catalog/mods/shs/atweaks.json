@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "id": "atweaks",
+  "name": "aTweaks",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "PnP tweakpack for BG and BG2",
+  "version": "v4.53",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/aTweaks"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/aTweaks/releases/download/v4.53/atweaks-v453.zip",
+      "github_repo": "Spellhold-Studios/aTweaks",
+      "release_tag": "v4.53",
+      "asset_glob": "atweaks-v453.zip",
+      "archive_type": "zip",
+      "sha256": "9c2b90e2152d5a0d9d2b19d639ea3572dccc7e083dc44ddeb1409ca052258915",
+      "size_bytes": 3912023
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "Restore innate infravision to Half-Orc characters"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 101,
+      "name": {
+        "en": "Prevent skeletal and incorporeal undead from being affected by Illithids' Devour Brain attack"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "Change Spiritual Hammer into a ranged force weapon"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 103,
+      "name": {
+        "en": "Allow Dispel/Remove Magic to take down Globes of Invulnerability"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 104,
+      "name": {
+        "en": "PnP Color Spray"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 105,
+      "name": {
+        "en": "PnP Dimension Door"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Magical arrows and bolts deal bonus damage equal to their enchantment level"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 115,
+      "name": {
+        "en": "Scrolls can be scribed everywhere"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 117,
+      "name": {
+        "en": "Scrolls can only be scribed at inns and strongholds"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 120,
+      "name": {
+        "en": "Restore innate disease immunity to Paladins"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 125,
+      "name": {
+        "en": "Rangers' Animal Empathy improves with experience"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 130,
+      "name": {
+        "en": "Additional racial traits for Dwarves"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 140,
+      "name": {
+        "en": "Additional racial traits for Gnomes"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 150,
+      "name": {
+        "en": "Mod-added fiends are not affected"
+      },
+      "group": "PnP tweaks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 152,
+      "name": {
+        "en": "Mod-added fiends are also affected"
+      },
+      "group": "PnP tweaks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 153,
+      "name": {
+        "en": "Give aTweaks scripts to all fiends but do not alter statistics"
+      },
+      "group": "PnP tweaks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 155,
+      "name": {
+        "en": "Further Revised Fiend Summoning"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 156,
+      "name": {
+        "en": "Fiendish gating"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 160,
+      "name": {
+        "en": "PnP Undead"
+      },
+      "group": "PnP tweaks",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 180,
+      "name": {
+        "en": "PnP Mephits"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 185,
+      "name": {
+        "en": "PnP Fey creatures"
+      },
+      "group": "PnP tweaks",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 186,
+      "name": {
+        "en": "Revised Call Woodland Beings spell"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 190,
+      "name": {
+        "en": "PnP Elementals"
+      },
+      "group": "PnP tweaks",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 191,
+      "name": {
+        "en": "Increase the Hit Dice of Elemental Princes"
+      },
+      "group": "PnP tweaks"
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Allow Breach to take down Stoneskin effects applied by items"
+      },
+      "group": "Gameplay tweaks"
+    },
+    {
+      "designated": 201,
+      "name": {
+        "en": "Instant casting for warrior innates"
+      },
+      "group": "Gameplay tweaks"
+    },
+    {
+      "designated": 202,
+      "name": {
+        "en": "Enhance the Bhaalpowers and standardize their casting time"
+      },
+      "group": "Gameplay tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 241,
+      "name": {
+        "en": "Only standardize the Bhaalpowers' casting time"
+      },
+      "group": "Gameplay tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 218,
+      "name": {
+        "en": "Regain Bhaalpowers in ToB"
+      },
+      "group": "Gameplay tweaks"
+    },
+    {
+      "designated": 203,
+      "name": {
+        "en": "Make druidic shapeshifting uninterruptable"
+      },
+      "group": "Gameplay tweaks"
+    },
+    {
+      "designated": 204,
+      "name": {
+        "en": "Prevent Mislead clones from singing Bard songs"
+      },
+      "group": "Gameplay tweaks"
+    },
+    {
+      "designated": 205,
+      "name": {
+        "en": "Prevent Project Image and Simulacrum clones from using quickslot items"
+      },
+      "group": "Gameplay tweaks"
+    },
+    {
+      "designated": 211,
+      "name": {
+        "en": "Make Death Ward protect against Vorpal Hits"
+      },
+      "group": "Gameplay tweaks"
+    },
+    {
+      "designated": 210,
+      "name": {
+        "en": "Restore the Dispel Magic vulnerability to Nishruu and Hakeashars"
+      },
+      "group": "Gameplay tweaks"
+    },
+    {
+      "designated": 212,
+      "name": {
+        "en": "Make alignment detection spells more accurate"
+      },
+      "group": "Gameplay tweaks"
+    },
+    {
+      "designated": 213,
+      "name": {
+        "en": "Expanded saving throw bonus tables for Dwarves, Gnomes and Halflings"
+      },
+      "group": "Gameplay tweaks"
+    },
+    {
+      "designated": 216,
+      "name": {
+        "en": "Only the Jester song breaks invisibility"
+      },
+      "group": "Gameplay tweaks",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 217,
+      "name": {
+        "en": "All Bard songs break invisibility"
+      },
+      "group": "Gameplay tweaks",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 261,
+      "name": {
+        "en": "Improved (lowered) XP rewards from locks, traps and scrolls"
+      },
+      "group": "Gameplay tweaks"
+    },
+    {
+      "designated": 262,
+      "name": {
+        "en": "No XP rewards from locks, traps and scrolls"
+      },
+      "group": "Gameplay tweaks"
+    },
+    {
+      "designated": 270,
+      "name": {
+        "en": "Unbiased quest rewards"
+      },
+      "group": "Gameplay tweaks"
+    },
+    {
+      "designated": 220,
+      "name": {
+        "en": "Simple Thief script"
+      },
+      "group": "Gameplay tweaks"
+    },
+    {
+      "designated": 230,
+      "name": {
+        "en": "Simple Bard script"
+      },
+      "group": "Gameplay tweaks"
+    },
+    {
+      "designated": 239,
+      "name": {
+        "en": "Simple Cleric/Paladin script"
+      },
+      "group": "Gameplay tweaks"
+    },
+    {
+      "designated": 300,
+      "name": {
+        "en": "Fast animation speed (matches IWD)"
+      },
+      "group": "Cosmetic tweaks",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 322,
+      "name": {
+        "en": "Slow animation speed (matches BG2)"
+      },
+      "group": "Cosmetic tweaks",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 323,
+      "name": {
+        "en": "Use IWD animation for spells, retain BG2 animation for other visuals"
+      },
+      "group": "Cosmetic tweaks",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 324,
+      "name": {
+        "en": "Fast animation speed, shorter delay between animation start and creature appearance/disappearance"
+      },
+      "group": "Cosmetic tweaks",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 301,
+      "name": {
+        "en": "Change the appearance of Valygar's armor"
+      },
+      "group": "Cosmetic tweaks"
+    },
+    {
+      "designated": 302,
+      "name": {
+        "en": "Change the appearance of the Robe of Vecna"
+      },
+      "group": "Cosmetic tweaks"
+    },
+    {
+      "designated": 303,
+      "name": {
+        "en": "Give Shambling Mounds their proper soundset"
+      },
+      "group": "Cosmetic tweaks"
+    },
+    {
+      "designated": 304,
+      "name": {
+        "en": "Give Mariliths their Icewind Dale soundset"
+      },
+      "group": "Cosmetic tweaks"
+    },
+    {
+      "designated": 310,
+      "name": {
+        "en": "Distinctive creature coloring"
+      },
+      "group": "Cosmetic tweaks"
+    },
+    {
+      "designated": 315,
+      "name": {
+        "en": "Distinctive creature soundsets"
+      },
+      "group": "Cosmetic tweaks"
+    },
+    {
+      "designated": 500,
+      "name": {
+        "en": "Use the recommended storage capacity value (999)"
+      },
+      "group": "Miscellaneous tweaks",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 502,
+      "name": {
+        "en": "Manually enter the storage capacity value"
+      },
+      "group": "Miscellaneous tweaks",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 510,
+      "name": {
+        "en": "Expanded temple services"
+      },
+      "group": "Miscellaneous tweaks"
+    },
+    {
+      "designated": 999,
+      "name": {
+        "en": "BG2-style icons for aTweaks content"
+      },
+      "group": "Miscellaneous tweaks"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

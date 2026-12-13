@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "verrsza_bg2ee",
+  "name": "Verr&#039;Sza (BG2EE)",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "The mod brings back Verr'Sza, the rakshasa companion, to BG2EE. It's a continuation of BGEE and SoD NPC, written by the same author.",
+  "version": "2.3.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/verrsza-bg2ee/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/verrsza-bg2ee/?wpdmdl=122",
+      "archive_type": "zip",
+      "sha256": "9436e72d84998d00ad48f26dd268ceb6d20adb1b190500b5db78a703813648ab",
+      "size_bytes": 24233672
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Verr'Sza \u2013 the rakshasa NPC for BG2EE"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "SET \"num_abil\" = (\"%num_abil%\" - 1)"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "SET \"num_abil\" = (\"%num_abil%\" - 1)"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "SET \"num_abil\" = (\"%num_abil%\" - 1)"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "SET \"num_abil\" = (\"%num_abil%\" - 1)"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "SET \"num_abil\" = (\"%num_abil%\" - 1)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

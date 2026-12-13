@@ -11,7 +11,7 @@
     "kits",
     "cleric"
   ],
-  "summary": "Cleric/druid kit and sphere overhaul. GitHub tag-only pending asset pin.",
+  "summary": "Cleric/druid kit and sphere overhaul. Official GitHub tag zipball pin.",
   "version": "0.92",
   "supported_games": [
     "BGEE",
@@ -36,17 +36,267 @@
   },
   "sources": [
     {
-      "kind": "manual_browser",
-      "url": "https://github.com/UnearthedArcana/Faiths_and_Powers/releases",
+      "kind": "github_release",
+      "url": "https://github.com/UnearthedArcana/Faiths_and_Powers/archive/refs/tags/0.92.zip",
       "github_repo": "UnearthedArcana/Faiths_and_Powers",
-      "release_tag": "0.92"
+      "release_tag": "0.92",
+      "asset_glob": "0.92.zip",
+      "archive_type": "zip",
+      "sha256": "26ae7825c02fed64d13290051f1f533c9baf689b0588e1e0dd196bf35a646f03",
+      "size_bytes": 68193238
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "10_kits_classes",
   "default_order_weight": 20,
-  "components": [],
+  "components": [
+    {
+      "designated": 12,
+      "name": {
+        "en": "Faiths & Powers Table"
+      },
+      "label": "D5_FNP_CLERIC_SPELL_TABLE",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Cleric Spell Table"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "'Un-nerfed' Table"
+      },
+      "label": "D5_UNNERFED_CLERIC_SPELL_TABLE",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Cleric Spell Table"
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Druids Use Cleric Spell Table and XP Table"
+      },
+      "label": "D5_DRUID_ON_CLERIC_TABLES"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "oFnP: the original Faiths & Powers sphere system"
+      },
+      "label": "D5_FNP_SPHERE_SYSTEM",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a Sphere System",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "AD&D/DR: inspired by PnP and Divine Remix"
+      },
+      "label": "D5_PNP_SPHERE_SYSTEM",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a Sphere System"
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Vanilla: traditional spell lists, kits can cross the cleric/druid divide"
+      },
+      "label": "D5_VANILLA_SPHERE_SYSTEM",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a Sphere System",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "VPlus: traditional spell lists, kits get focus access to two FnP spheres"
+      },
+      "label": "D5_VPLUS_SPHERE_SYSTEM",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a Sphere System",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "nuFnP: a new sphere system (fewer spheres, more balanced, closer to PnP)"
+      },
+      "label": "D5_NU_FNP_SPHERE_SYSTEM",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a Sphere System",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Give Option to Cast Like Sorcerers (do not install if planning to use 5E casting)"
+      },
+      "label": "D5_FNP_SPONTANEOUS_CASTING_OPTION"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Install Cleric kits"
+      },
+      "label": "D5_FNP_CLERIC_KITS"
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Install Druid kits"
+      },
+      "label": "D5_FNP_DRUID_KITS",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "...for Tyr, Torm, Helm, Ilmater, Kelemvor, Sune"
+      },
+      "label": "D5_FNP_PALADIN_KITS",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Install Paladin kits",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 36,
+      "name": {
+        "en": "...for all those, PLUS Neutral/Evil/demihuman deities"
+      },
+      "label": "D5_FNP_BAD_PALADINS",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Install Paladin kits",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 45,
+      "name": {
+        "en": "Revised Paladin Spell Table"
+      },
+      "label": "D5_PALADIN_SPELL_TABLE"
+    },
+    {
+      "designated": 75,
+      "name": {
+        "en": "Alter Priests' Weapon/Armor Usability"
+      },
+      "label": "D5_FNP_WEAPON_USABILITY",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "Apply Sphere System (REQUIRED for the sphere system to work)"
+      },
+      "label": "D5_APPLY_SPHERE_SYSTEM",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 91,
+      "name": {
+        "en": "Multiclass Druids"
+      },
+      "label": "D5_FNP_MULTI_DRUID_KITS",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 92,
+      "name": {
+        "en": "Multiclass Shamans"
+      },
+      "label": "D5_FNP_MULTI_SHAMAN_KITS",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 95,
+      "name": {
+        "en": "Multiclass Cleric kits (install AFTER all other kit mods!!)"
+      },
+      "label": "D5_FNP_MULTI_CLERIC_KITS",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 99,
+      "name": {
+        "en": "Apply FnP Multiclass Kits to NPCs"
+      },
+      "label": "D5_FNP_KITS_TO_NPCS"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

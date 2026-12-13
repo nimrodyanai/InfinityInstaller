@@ -11,7 +11,7 @@
     "artisan",
     "tweaks"
   ],
-  "summary": "Artisan house-rule tweaks. GitHub tag-only pending asset pin.",
+  "summary": "Artisan house-rule tweaks for EE/EET.",
   "version": "v2.5a",
   "supported_games": [
     "BGEE",
@@ -36,17 +36,266 @@
   },
   "sources": [
     {
-      "kind": "manual_browser",
-      "url": "https://github.com/TheArtisanBG/House-Rule-Tweaks/releases",
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/House-Rule-Tweaks/archive/refs/tags/v2.5a.zip",
       "github_repo": "TheArtisanBG/House-Rule-Tweaks",
-      "release_tag": "v2.5a"
+      "release_tag": "v2.5a",
+      "asset_glob": "v2.5a.zip",
+      "archive_type": "zip",
+      "sha256": "8a8ad20eb033d519de3e9a6ec7c8d0e056807909da0ce88b719cfe77a92a5640",
+      "size_bytes": 57906066
     }
   ],
   "label_type": "designated_only",
   "default_phase": "11_rules_tweaks",
   "default_order_weight": 60,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "House Tweaks: Expanded Racial Enemies"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "House Tweaks: Expanded Shapeshifting"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "House Tweaks: Expanded Racial Bonuses"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "House Tweaks: Rebalanced Proficiencies"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "House Tweaks: Rebalanced Weapon Styles"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "House Tweaks: Rebalanced Attacks Per Round Progression"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "House Tweaks: Monk Can Use Quarterstaves"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Constitution Bonuses for All Classes + Regeneration Changes"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "House Tweaks: Increased Constitution Bonuses"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Regeneration Changes Only"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "House Tweaks: Increased Constitution Bonuses"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Constitution Bonuses for All Classes Only"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "House Tweaks: Increased Constitution Bonuses"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "House Tweaks: INT/WIS/CHA-based Bonus Spell Slots"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "House Tweaks: Warrior HLAs"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "House Tweaks: Improved Dialogues (BG:EE)"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "House Tweaks: Not-So-Indestructible Rats"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "House Tweaks: Good-Aligned Roleplay Rewards (BG2:EE)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "House Tweaks: Cloak of Dragomir only decreases stats in daylight"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "House Tweaks: Give Stat Bonuses to EENPCs in BG2 (except Hexxat)"
+      },
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "House Tweaks: Useful Plot Items"
+      },
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "House Tweaks: Faster Troll Unconsciousness"
+      }
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "House Tweaks: Restore Reputation Increase Sound Effect for BG2"
+      },
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "House Tweaks: Race Text Patch"
+      }
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "House Tweaks: Hoodless Thief Avatars"
+      }
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "House Tweaks: NPC Soundsets for Icewind Dale"
+      }
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "House Tweaks: Reputation Bonuses for Icewind Dale"
+      }
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "House Tweaks: Change Anomen's Soundset in SoA after his Trial (BG2:EE)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "House Tweaks: Experience Books"
+      }
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Bastard Sword"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "House Tweaks: Restored Blade of Aihonen Tweak"
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Two-Handed Sword"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "House Tweaks: Restored Blade of Aihonen Tweak"
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "Bastard Sword"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "House Tweaks: Sword of Myrloch Vale Tweak"
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Two-Handed Sword"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "House Tweaks: Sword of Myrloch Vale Tweak"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

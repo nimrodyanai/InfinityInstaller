@@ -45,11 +45,172 @@
       "sha256": "a9b7464dcb23f07e200c7430b1013cf695a815f8b327b62e33d3818b3d584ffa"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "05_quests_encounters",
   "default_order_weight": 60,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Calling: Mage - The Cursed Bracers"
+      },
+      "label": "cd_the_calling_mage",
+      "group": "Calling Quests",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Expanded Gnoll Stronghold"
+      },
+      "label": "cd_the_calling_fighter",
+      "group": "Calling Quests",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Use normal text"
+      },
+      "label": "cd_the_calling_shaman_normal_text",
+      "group": "Calling Quests",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 61,
+      "name": {
+        "en": "Use color in dialogue text"
+      },
+      "label": "cd_the_calling_shaman_golden_text",
+      "group": "Calling Quests",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "The Calling: Monk - Restoring Saiai no Hito"
+      },
+      "label": "cd_the_calling_monk",
+      "group": "Calling Quests",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "The Calling: Thief - The Bargain"
+      },
+      "label": "cd_the_calling_thief",
+      "group": "Calling Quests",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Make All Calling Quests Open to All Classes"
+      },
+      "label": "cd_the_calling_cheats",
+      "group": "Calling Quests",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 90,
+      "name": {
+        "en": "Same-Sex Durlyle/Delainy Subplot"
+      },
+      "label": "cd_the_calling_yaoi_yuri_ahead",
+      "group": "Additional Content",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Peaceful Werewolf Isle Resolution"
+      },
+      "label": "cd_the_calling_peaceful_kaishas_resolution",
+      "group": "Additional Content",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Add exotic items"
+      },
+      "label": "cd_the_calling_exotic_items",
+      "group": "Additional Content",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "Add exotic items and remove exotic items added by BGEE"
+      },
+      "label": "cd_the_calling_exotic_items_remove_bgee",
+      "group": "Additional Content",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Replace Bandit Scalps with Badges"
+      },
+      "label": "cd_the_calling_badges_for_scalps",
+      "group": "Additional Content",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

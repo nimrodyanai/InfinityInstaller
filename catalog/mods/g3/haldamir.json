@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "haldamir",
+  "name": "Haldamir",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "The mod adds an elven fighter to BG2, BGT, BGII:EE, or EET. Haldamir can be found inside the Den of the Seven Vales in Waukeen's Promenade. ",
+  "version": "v4",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Haldamir"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Haldamir/releases/download/v4/haldamir-v4.exe",
+      "github_repo": "Gibberlings3/Haldamir",
+      "release_tag": "v4",
+      "asset_glob": "haldamir-v4.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "14e66bcd21592f6fe514652d10e216dda7b5eb084e36d1f168fd86fe393c6ee0",
+      "size_bytes": 4059438,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Haldamir/releases/download/v4/lin-haldamir-v4.tar.gz",
+      "github_repo": "Gibberlings3/Haldamir",
+      "release_tag": "v4",
+      "asset_glob": "lin-haldamir-v4.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "bbe9d3ecfbbc24b56042aff633183a9febe934660cd309632796aa68aa5f6baf",
+      "size_bytes": 2260765,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Haldamir/releases/download/v4/osx-haldamir-v4.tar.gz",
+      "github_repo": "Gibberlings3/Haldamir",
+      "release_tag": "v4",
+      "asset_glob": "osx-haldamir-v4.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "22a359465dd5d517beb20452bea40652d1a510beacccbfbcae35c332232f6acc",
+      "size_bytes": 4040556,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Haldamir"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

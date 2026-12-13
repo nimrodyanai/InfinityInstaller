@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "keto",
+  "name": "Keto",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "Keto is an NPC mod for Baldur's Gate 2.",
+  "version": "v6",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/Keto"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/Keto/releases/download/v6/Keto-SoAv6.zip",
+      "github_repo": "Pocket-Plane-Group/Keto",
+      "release_tag": "v6",
+      "asset_glob": "Keto-SoAv6.zip",
+      "archive_type": "zip",
+      "sha256": "859c3b94746b23b48f6567fc77475205712303f16c60c1bd7af21f2807a24758",
+      "size_bytes": 27391373
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Keto-SOA NPC"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Keto/Kelsey Interaction (Requires Kelsey-SOA)"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Banter Accelerator"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

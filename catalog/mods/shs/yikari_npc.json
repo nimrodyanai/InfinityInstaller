@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "yikari_npc",
+  "name": "Yikari NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "Yikari-NPC",
+  "version": "v1.7",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Yikari-NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Yikari-NPC/releases/download/v1.7/Yikari-v1.7.exe",
+      "github_repo": "Spellhold-Studios/Yikari-NPC",
+      "release_tag": "v1.7",
+      "asset_glob": "Yikari-v1.7.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "6575495b202f617b698fc7eee170a0339907372f9cd7ca4f16592a0c10ce407f",
+      "size_bytes": 795102
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Yikari, a monk NPC"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Compatibility with Item Upgrade SoA"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Compatibility with Item Upgrade ToB"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Compatibility with Kuroisan (from Tactics or Big Picture)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "yikari"
+  ]
+}

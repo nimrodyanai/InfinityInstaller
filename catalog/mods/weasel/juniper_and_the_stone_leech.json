@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "juniper_and_the_stone_leech",
+  "name": "Juniper and the Stone Leech",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "THE DREADFUL TALES: JUNIPER AND THE STONE LEECH INTRODUCTION: Juniper and the Stone Leech is a new mod that introduces a new Throne of Bhaal adventure along with a new companion that will ask you to join her in the investigation of the otherworldly realm of Har&#8217;Akir, part of Ravenloft. Help Ju",
+  "version": "1.8.7",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/juniper-and-the-stone-leech/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/juniper-and-the-stone-leech/?wpdmdl=683",
+      "archive_type": "zip",
+      "sha256": "b1c958655ef74840564e4a5509288574ecd7f988c9407b9f3ce4ce3c6e2c9b75",
+      "size_bytes": 32953926
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Dreadful Tales: Juniper and the Stone Leech - companion and a quest mod for BG2EE ToB"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "The Dreadful Tales: Juniper and the Stone Leech - Player-Initiated Dialogues for Juniper"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

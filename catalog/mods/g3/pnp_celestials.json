@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "pnp_celestials",
+  "name": "PnP Celestials",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits"
+  ],
+  "summary": "This mod modifies the Devas and Planetars that are summoned by the player so they gain most of their Monster Manual abilities and stats. I have taken some small liberties in how I adapted some of these abilities. Since the devas and planetars that are summoned are level 25 creatures and the monster manual lists them as much lower level creatures, I have chosen a class for each of the creatures and",
+  "version": "v10",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/PnP_Celestials"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/PnP_Celestials/releases/download/v10/pp-celestials-v10.iemod",
+      "github_repo": "Gibberlings3/PnP_Celestials",
+      "release_tag": "v10",
+      "asset_glob": "pp-celestials-v10.iemod",
+      "archive_type": "iemod",
+      "sha256": "62ec218f45e1be6b609afa13689695bcd10467c4fe7d2129b5c9cdb86d28083c",
+      "size_bytes": 2157869
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "PnP Celestials"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Deva and Planetar Animations"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "celestials"
+  ]
+}

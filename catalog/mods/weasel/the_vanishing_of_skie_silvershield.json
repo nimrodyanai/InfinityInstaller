@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "the_vanishing_of_skie_silvershield",
+  "name": "The Vanishing of Skie Silvershield",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "The mod makes Eldoth and Skie available the moment you leave Candlekeep. It moves Eldoth to the Friendly Arm Inn and expands his quest.",
+  "version": "2.5",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/the-vanishing-of-skie-silvershield/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/the-vanishing-of-skie-silvershield/?wpdmdl=402",
+      "archive_type": "zip",
+      "sha256": "deefed5a24a7c82514f534fbece9d9efe96a77d3d4ad62ff8905ab1657f4143c",
+      "size_bytes": 2442895
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Vanishing of Skie Silvershield \u2013 a new quest for BGEE that lets Eldoth and Skie join your party sooner"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

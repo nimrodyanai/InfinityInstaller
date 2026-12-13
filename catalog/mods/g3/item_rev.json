@@ -79,8 +79,362 @@
   "label_type": "designated_only",
   "default_phase": "08_items_stores",
   "default_order_weight": 20,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Item Revisions by Demivrgvs"
+      }
+    },
+    {
+      "designated": 1010,
+      "name": {
+        "en": "ToBEx v20 (beta)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Executable Patch"
+    },
+    {
+      "designated": 1011,
+      "name": {
+        "en": "ToB_Hacks - Casting Level Modifier and Repeating EFF Fix (not compatible with ToBEx)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Executable Patch"
+    },
+    {
+      "designated": 1012,
+      "name": {
+        "en": "ToB_Hacks - Casting Level Modifier Fix (safe)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Executable Patch"
+    },
+    {
+      "designated": 1020,
+      "name": {
+        "en": "Potion Revisions"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Masterwork Weapons"
+      }
+    },
+    {
+      "designated": 1030,
+      "name": {
+        "en": "Store Revisions"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "With a Chance of Arcane Casting Failure"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Allow Spellcasting in Armor"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "With Casting Speed Penalties for Arcane Casters"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Allow Spellcasting in Armor"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "With Casting Speed Penalties for All Casters"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Allow Spellcasting in Armor"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Without Penalties"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Allow Spellcasting in Armor"
+    },
+    {
+      "designated": 1040,
+      "name": {
+        "en": "Movement Speed, Dexterity and Speed Factor Penalties"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Heavy Armor Encumbrance"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Movement Speed and Dexterity Penalties"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Heavy Armor Encumbrance"
+    },
+    {
+      "designated": 1041,
+      "name": {
+        "en": "Movement Speed and Speed Factor Penalties"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Heavy Armor Encumbrance"
+    },
+    {
+      "designated": 1042,
+      "name": {
+        "en": "Dexterity and Speed Factor Penalties"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Heavy Armor Encumbrance"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Movement Speed Penalties"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Heavy Armor Encumbrance"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Dexterity Penalties"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Heavy Armor Encumbrance"
+    },
+    {
+      "designated": 1043,
+      "name": {
+        "en": "Speed Factor Penalties"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Heavy Armor Encumbrance"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Stealth is Penalized by Armor"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Allow Thieving Skills in Armor"
+    },
+    {
+      "designated": 1101,
+      "name": {
+        "en": "Stealth is Penalized by Armor and Shields"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Allow Thieving Skills in Armor"
+    },
+    {
+      "designated": 1050,
+      "name": {
+        "en": "Revised Armor Bonuses"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Revised Shield Bonuses"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Dual Wielding Changes for Light and Heavy Weapons"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Items of Protection Can Be Worn with Magical Armor"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Halberds Can Slash, Too"
+      }
+    },
+    {
+      "designated": 1090,
+      "name": {
+        "en": "Clerics Only"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Remove Weapon Restrictions from Multi-classed Divine Spellcasters"
+    },
+    {
+      "designated": 1091,
+      "name": {
+        "en": "Clerics and Druids"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Remove Weapon Restrictions from Multi-classed Divine Spellcasters"
+    },
+    {
+      "designated": 1092,
+      "name": {
+        "en": "Clerics Only, With Halved Specialization"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Remove Weapon Restrictions from Multi-classed Divine Spellcasters"
+    },
+    {
+      "designated": 1093,
+      "name": {
+        "en": "Clerics and Druids, With Halved Specialization"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Remove Weapon Restrictions from Multi-classed Divine Spellcasters"
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Druids Only"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "PnP Equipment for Druids"
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Druids and Fighter/Druids"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "PnP Equipment for Druids"
+    },
+    {
+      "designated": 1060,
+      "name": {
+        "en": "Kensai Can Wear Bracers"
+      }
+    },
+    {
+      "designated": 1070,
+      "name": {
+        "en": "Thieves Can Use Wands"
+      }
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Weapon Changes"
+      }
+    },
+    {
+      "designated": 1080,
+      "name": {
+        "en": "Enchantment Doesn't Affect Speed Factor of Weapons"
+      }
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Backstabbing Penalties Only"
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Backstabbing Penalties for Inappropriate Weapons"
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Backstabbing Penalties with More Weapons Usable for Backstabbing"
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Backstabbing Penalties for Inappropriate Weapons"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "All Melee and Ranged Weapons Usable For Backstabbing"
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Backstabbing Penalties for Inappropriate Weapons"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

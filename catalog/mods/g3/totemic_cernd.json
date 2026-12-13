@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "totemic_cernd",
+  "name": "Totemic Cernd",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits"
+  ],
+  "summary": "Totemic Cernd is a minor modification to Baldur's Gate II (original or Enhanced Editions) that changes Cernd's druid kit from that of a Shapeshifter to a Totemic Druid. In the process, I also decided to increase Cernd's physical statistics somewhat to make him a reasonably attractive alternative to other clerics or druids, such as Jaheira or Anomen.",
+  "version": "v3",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Totemic_Cernd"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Totemic_Cernd/releases/download/v3/totemiccernd-v3.exe",
+      "github_repo": "Gibberlings3/Totemic_Cernd",
+      "release_tag": "v3",
+      "asset_glob": "totemiccernd-v3.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "5a652bd927fc546dd4e0509c5b011a77511f0f64f2842bc16f854605732c0c73",
+      "size_bytes": 1189166,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Totemic_Cernd/releases/download/v3/lin-totemiccernd-v3.tar.gz",
+      "github_repo": "Gibberlings3/Totemic_Cernd",
+      "release_tag": "v3",
+      "asset_glob": "lin-totemiccernd-v3.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "fe373a3612bd9bfc7d2d0c469a295d720ef725529a4a179fcfce9e06e0687cff",
+      "size_bytes": 72765,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Totemic_Cernd/releases/download/v3/osx-totemiccernd-v3.tar.gz",
+      "github_repo": "Gibberlings3/Totemic_Cernd",
+      "release_tag": "v3",
+      "asset_glob": "osx-totemiccernd-v3.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "041baf6dad86aa4c651f1498486e3cb83d2898f5b1249c83427847e1c5642792",
+      "size_bytes": 1092234,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 1"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "totemiccernd"
+  ]
+}

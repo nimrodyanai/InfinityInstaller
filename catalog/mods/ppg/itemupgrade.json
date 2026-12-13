@@ -44,11 +44,75 @@
       "sha256": "01519957029e8af728f72b375e629d6a562ec6a0584f42f2034ebd66376859aa"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "08_items_stores",
   "default_order_weight": 40,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Wersja oryginalna (nowe ulepszenia na liscie)"
+      },
+      "label": "c2_item_upgrade_soa_original",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Ulepszenia przedmiotow dla Cieni Amn"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Wersja poprawiona (nowe ulepszenia przedstawione w podobnym stylu, co dotychczasowe)"
+      },
+      "label": "c2_item_upgrade_soa_seamless",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Ulepszenia przedmiotow dla Cieni Amn"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Wersja oryginalna (nowe ulepszenia na liscie)"
+      },
+      "label": "c2_item_upgrade_tob_original",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Ulepszenia przedmiotow dla Tronu Bhaala",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Wersja poprawiona (nowe ulepszenia przedstawione w podobnym stylu, co dotychczasowe)"
+      },
+      "label": "c2_item_upgrade_tob_seamless",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Ulepszenia przedmiotow dla Tronu Bhaala",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Dodatkowe udzwiekowienie Cespenara"
+      },
+      "label": "c2_item_upgrade_cespenar_audio"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

@@ -46,11 +46,372 @@
       "sha256": "4f9ad460e4403792b4baf93bfce313be430c125a7f26806d0ae8acceeb30caea"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "07_npc_banters_crossmod",
   "default_order_weight": 40,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "SET strref = \"-1"
+      }
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Teen Version and Skip Components with Warnings."
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Main Component: Amount of -ahem- details and BG-style vs. description text! (Req",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 101,
+      "name": {
+        "en": "Teen Version and Show/Install all Components with Warnings."
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Main Component: Amount of -ahem- details and BG-style vs. description text! (Req",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "BG-style Version [Adult content] and Skip Components with Warnings."
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Main Component: Amount of -ahem- details and BG-style vs. description text! (Req",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 103,
+      "name": {
+        "en": "BG-style Version [Adult content] and Show/Install all Components with Warnings."
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Main Component: Amount of -ahem- details and BG-style vs. description text! (Req",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 104,
+      "name": {
+        "en": "Descriptive Version [Adult content] and Skip Components with Warnings."
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Main Component: Amount of -ahem- details and BG-style vs. description text! (Req",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 105,
+      "name": {
+        "en": "Descriptive Version [Adult content] and Show/Install all Components with Warnings."
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Main Component: Amount of -ahem- details and BG-style vs. description text! (Req",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Bardolan's Briefing, by berelinde"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Scar's Spare Time, by jastey"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Kim's Preoccupation, by jastey (WARNING - refer to the readme!)"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Extension of Bjornin Encounter (Personal Wound Treatment), by jastey"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "No Starch in the Maypole"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Duke Eltan's Spare Minute, by jastey"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Husam's Personal Preparation, by jastey"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Laurel's Post-Hunting, by jastey"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Bartus' Seduction, by jastey"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Lina's Massage, by jastey"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "First Night with Quentin, by Kulyok"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Chatting Niklos Up, by Kulyok (mature content. WARNING - refer to the readme!)"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Slythe and Krystin, by Kulyok (mature content. WARNING - refer to the readme!)"
+      }
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "No Regrets"
+      }
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Purchased Love, by Thimblerig"
+      }
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Hull: Heavy Duty, by Lava"
+      }
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Late Night with Jaheira, by Kulyok"
+      }
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Sil's Blessing, by Lava"
+      }
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Melicamp: The Poultry Boy, by Lava"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Reading with Rinnie, by Western Paladin"
+      }
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Molly the Husband-Grabber, by Kulyok"
+      }
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "The Mourning of Centeol, the Spider Lady, by Lava"
+      }
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "The Essential End, by Lava (WARNING - refer to the readme!)"
+      }
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "The Harvestmen Lair, by Lava (mature content)"
+      }
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "The Great Zudini, by Kulyok (mature content)"
+      }
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "The Messenger, by Thimblerig"
+      }
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Ender Sai, the Hero's Reward, by Thimblerig (WARNING - refer to the readme!)"
+      }
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "The Novelists, by Thimblerig"
+      }
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "The Honest Lies of Two Riversides, By Lava"
+      }
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Necromancer's Trouble, by jastey"
+      }
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Dinner with Thalantyr, by jastey"
+      }
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Girdle of Gender Reactions, by Thimblerig, Kulyok, Domi, Lava, Lastknightleft, Twani, Jastey, Daisy Ninja Girl"
+      }
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "The Surgeon's Dream, by Kulyok"
+      }
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "All That Left Was, by Lava and Thimblerig"
+      }
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "A Childhood Friend, by Kulyok"
+      }
+    },
+    {
+      "designated": 36,
+      "name": {
+        "en": "Arlene the Working Girl, by Kulyok"
+      }
+    },
+    {
+      "designated": 37,
+      "name": {
+        "en": "Della May from Thay, by Kulyok"
+      }
+    },
+    {
+      "designated": 38,
+      "name": {
+        "en": "A Dirty Guard in Candlekeep, by Kulyok (mature content. WARNING - refer to the readme!)"
+      }
+    },
+    {
+      "designated": 39,
+      "name": {
+        "en": "Phoenix Flame, by Kulyok (mature content)"
+      }
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Mikala the Monk, by Twani"
+      }
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "The Messenger 2: Rain or Snow or Gloom of Night, by Thimblerig and tibicina"
+      }
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "Camryn and Tamah, by tibicina"
+      }
+    },
+    {
+      "designated": 43,
+      "name": {
+        "en": "Minor Disclosures, by jastey"
+      }
+    },
+    {
+      "designated": 44,
+      "name": {
+        "en": "Cloakwood Lovers, by tibicina"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

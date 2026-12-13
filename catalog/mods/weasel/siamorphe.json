@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "siamorphe",
+  "name": "Siamorphe&#039;s Weaponry",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "ATHKATLAN GROUNDS: SIAMORPHE&#8217;S WEAPONRY INTRODUCTION: The mod adds a Shrine of Siamorphe to Athkatla&#8217;s Government District &#8211; and it is a perfect place for a place of worship of a deity of nobles and nobility in general. The Shrine, however, comes with more than just the usual templ",
+  "version": "1.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/siamorphes-weaponry/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/siamorphes-weaponry/?wpdmdl=935",
+      "archive_type": "zip",
+      "sha256": "4428eeabbf03cece3b3604f4c18bb565d42eed4d6c23b7e24bb508bc78feb7e4",
+      "size_bytes": 2061525
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Athkatlan Grounds: Siamorphe's Weaponry - a new shop with levelling weapons"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

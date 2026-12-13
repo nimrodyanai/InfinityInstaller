@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "turnabout",
+  "name": "Turnabout",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "Summon old friends for the final ToB battle! Ascension mod required.",
+  "version": "v1.8",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/Turnabout"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/Turnabout/releases/download/v1.8/turnabout-v1.8.iemod",
+      "github_repo": "Pocket-Plane-Group/Turnabout",
+      "release_tag": "v1.8",
+      "asset_glob": "turnabout-v1.8.iemod",
+      "archive_type": "iemod",
+      "sha256": "12fa897b08c066f22445c8ad19d9eebe30749da5603401e87013c2f15a4bda23",
+      "size_bytes": 8441389
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Ascension: Turnabout"
+      },
+      "label": "Turnabout-main",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Balthazar Epilogue Portrait, by Cliffette"
+      },
+      "label": "Turnabout-BalthazarPortrait"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

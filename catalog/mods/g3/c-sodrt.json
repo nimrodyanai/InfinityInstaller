@@ -43,11 +43,69 @@
       "sha256": "32589e3b016b0617c5c3f2abe239c4b9d8c606f2038ed4c302a047826132d8db"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "05_quests_encounters",
   "default_order_weight": 85,
-  "components": [],
+  "components": [
+    {
+      "designated": 80,
+      "name": {
+        "en": "SoD - Stat-based observations and quest options from Lauriel's Themed Tweaks Mod"
+      }
+    },
+    {
+      "designated": 0,
+      "name": {
+        "en": "Main Component: Tracking System"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Consistency Changes to Game Dialogues"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Officers Are Aware"
+      }
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Give PC Informed Reply Options"
+      }
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "PC Can Tell the Officers"
+      }
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Add Officers Reactions"
+      }
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Additional Info Points"
+      }
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "Add Additional Communication with Officers"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

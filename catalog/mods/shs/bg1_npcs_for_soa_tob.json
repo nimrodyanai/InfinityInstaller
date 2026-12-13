@@ -1,0 +1,394 @@
+{
+  "schema_version": 1,
+  "id": "bg1_npcs_for_soa_tob",
+  "name": "BG1 NPCs for SoA ToB",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "A mod for Baldur's Gate II that adds a new district in Athkatla and brings back your old companions from BG1.",
+  "version": "v.15.5",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/BG1-NPCs-for-SoA-ToB"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/BG1-NPCs-for-SoA-ToB/releases/download/v.15.5/bg1-npc-in-soatob-15.5.iemod",
+      "github_repo": "Spellhold-Studios/BG1-NPCs-for-SoA-ToB",
+      "release_tag": "v.15.5",
+      "asset_glob": "bg1-npc-in-soatob-15.5.iemod",
+      "archive_type": "iemod",
+      "sha256": "b8906f5c8959403b7f8df28ea0de2eb0f27f75f94d508fa98578fe259164ed03",
+      "size_bytes": 57363268
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Water Gardens. New Athkatla's district & new quests"
+      },
+      "group": "Main Mod",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "OPTIONAL component, NOT RECOMMENDED! Add unbalanced and non-lore items to merchant shops in Water Gardens?"
+      },
+      "group": "Main Mod"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Shar-Teel NPC in BG2. \"Nightbringer of Shar\" (SoA)"
+      },
+      "group": "Main Mod",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "New portrait of Shar-Teel (blonde, slightly older)"
+      },
+      "group": "Main Mod"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Yeslick Orothiar NPC in BG2 (SoA)"
+      },
+      "group": "Main Mod",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Brave Sir Garrick NPC in BG2 (SoA)"
+      },
+      "group": "Main Mod",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Skie & Eldoth NPCs in BG2 (SoA)"
+      },
+      "group": "Main Mod",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "COPY ~BG1NPCSoA/Cre/7Xcre6.cre~ ~override/7Xcre6.cre"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Branwen NPC in BG2 (SoA)"
+      },
+      "group": "Main Mod",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "ToB-part for Shar-Teel or/and Yeslick, Garrick, Branwen, Skie, Eldoth"
+      },
+      "group": "Main Mod",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Coran & Safana Chronicles (SoA & ToB)"
+      },
+      "group": "Main Mod",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Alora (SoA & ToB)"
+      },
+      "group": "Main Mod",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Store with crazy amount of magical items"
+      },
+      "group": "Main Mod",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "Store with Vanilla Items Only"
+      },
+      "group": "Main Mod",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Faldorn's New Leaf (SoA & ToB)"
+      },
+      "group": "Main Mod",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 45,
+      "name": {
+        "en": "Xzar and Monty Murder Mysteries (SoA & ToB) (R, 18+!)"
+      },
+      "group": "Main Mod",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Gnomes in the City: Quayle & Tiax (SoA & ToB)"
+      },
+      "group": "Main Mod",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 55,
+      "name": {
+        "en": "Expanded cirqus quest (Standard difficulty)"
+      },
+      "group": "Main Mod",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 56,
+      "name": {
+        "en": "Expanded cirqus quest - VERY difficult battles in circus (EXTREME difficulty)"
+      },
+      "group": "Main Mod",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Ajantis (SoA & ToB)"
+      },
+      "group": "Main Mod",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 65,
+      "name": {
+        "en": "Dynaheir (SoA)"
+      },
+      "group": "Unfinished NPCs (little content in components!!!)",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "Kivan (SoA & ToB)"
+      },
+      "group": "Unfinished NPCs (little content in components!!!)",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 75,
+      "name": {
+        "en": "Xan (SoA & ToB)"
+      },
+      "group": "Unfinished NPCs (little content in components!!!)",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "Make Branwen a Priest of Tempus"
+      },
+      "group": "Change NPC Kits",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 81,
+      "name": {
+        "en": "Make Eldoth a Jester"
+      },
+      "group": "Change NPC Kits",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 82,
+      "name": {
+        "en": "Make Faldorn an Avenger"
+      },
+      "group": "Change NPC Kits",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 83,
+      "name": {
+        "en": "Make Garrick a Skald"
+      },
+      "group": "Change NPC Kits",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 84,
+      "name": {
+        "en": "Make Montaron an Assasin"
+      },
+      "group": "Change NPC Kits",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 85,
+      "name": {
+        "en": "Make Safana a Swashbuckler"
+      },
+      "group": "Change NPC Kits",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 86,
+      "name": {
+        "en": "Make Skie a Shadowdancer"
+      },
+      "group": "Change NPC Kits",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 87,
+      "name": {
+        "en": "Inter Component Banter Pack"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "bg1npcsoa"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "leui",
+  "name": "lefreut's Enhanced UI (BG2EE skin)",
+  "publisher_id": "indie_github",
+  "authors": [
+    "lefreut"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "ui",
+    "leui"
+  ],
+  "summary": "BG2EE-skinned Enhanced UI for BGEE/SoD/BG2EE/EET.",
+  "version": "v4.9.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/r-e-d/LeUI"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/r-e-d/LeUI/releases/download/v4.9.1/lefreuts-enhanced-ui-bg2ee-skin-4.9.1.iemod",
+      "github_repo": "r-e-d/LeUI",
+      "release_tag": "v4.9.1",
+      "asset_glob": "lefreuts-enhanced-ui-bg2ee-skin-4.9.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "93f78e68f371e62acabbd22fb1f8eb84fa548f069e96f4c1fc2fe976ddd6644a",
+      "size_bytes": 19549249
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 20,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "lefreut's Enhanced UI - Core component"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET",
+        "SOD"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "lefreut's Enhanced UI - BG2 vanilla bams for spells"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET",
+        "SOD"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "lefreut's Enhanced UI - BG2 vanilla fonts for descriptions"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET",
+        "SOD"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

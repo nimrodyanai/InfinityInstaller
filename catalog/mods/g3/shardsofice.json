@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "shardsofice",
+  "name": "Shards of Ice",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest",
+    "bg2"
+  ],
+  "summary": "Two extra BG2 quests plus optional joke content.",
+  "version": "v8",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/quests/shards/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Shards_of_Ice/releases/download/v8/shards-of-ice-v8.iemod",
+      "github_repo": "Gibberlings3/Shards_of_Ice",
+      "release_tag": "v8",
+      "asset_glob": "shards-of-ice-v8.iemod",
+      "archive_type": "iemod",
+      "sha256": "171643b079991bb227e084b17bb3d5322c5fcd8a73fbba81ba057b70336d2e10",
+      "size_bytes": 954744
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 88,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Price Of Friendship"
+      },
+      "label": "u!_shards_price_of_friendship",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Some of My Best Friends Are Slimes"
+      },
+      "label": "u!_shards_best_friends_are_slimes",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "You Could Restore the Summon Cow Spell, But Why?"
+      },
+      "label": "u!_shards_summon_cow_spell",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

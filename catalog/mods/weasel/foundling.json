@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "foundling",
+  "name": "Foundling: Between the Shades",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "Foundling is the thrall of Thaxll'ssillvia, the Shadow Dragon found in the Temple Ruins. He is cold, calculating, and determined to be freed from his influence. He can never oppose his master on his own, but everything can change thanks to the influence of the Bhaalspawn. The quest starts with the d",
+  "version": "5.5.5",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/foundling-between-the-shades/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/foundling-between-the-shades/?wpdmdl=81",
+      "archive_type": "zip",
+      "sha256": "f50efc27c7683f97cf86dfe0781b08322a2121d5cfd459f34a005834e259e713",
+      "size_bytes": 52123227
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 768001"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 249"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 768002"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 249"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

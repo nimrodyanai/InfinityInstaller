@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "xulaye_npc",
+  "name": "Xulaye NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "Xulaye-NPC",
+  "version": "v2.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Xulaye-NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Xulaye-NPC/releases/download/v2.0/Xulaye-v2.0.zip",
+      "github_repo": "Spellhold-Studios/Xulaye-NPC",
+      "release_tag": "v2.0",
+      "asset_glob": "Xulaye-v2.0.zip",
+      "archive_type": "zip",
+      "sha256": "db15ebb05164f8182a3f6c834796ebf81d44ed30deba22b8dfadfede57ac64f7",
+      "size_bytes": 10604429
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Xulaye NPC Mod for BG2:SoA"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Xulaye's Player Initiated Dialogues"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Korgan Fights at the Pits"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "xulaye"
+  ]
+}

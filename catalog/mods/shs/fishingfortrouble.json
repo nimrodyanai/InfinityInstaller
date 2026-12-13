@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "fishingfortrouble",
+  "name": "FishingForTrouble",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest"
+  ],
+  "summary": "A huge new quest mod for Baldur's Gate II with a long, non-linear storyline.",
+  "version": "v3.2.11",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/FishingForTrouble"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/FishingForTrouble/releases/download/v3.2.11/fishing-for-trouble-v3.2.11.iemod",
+      "github_repo": "Spellhold-Studios/FishingForTrouble",
+      "release_tag": "v3.2.11",
+      "asset_glob": "fishing-for-trouble-v3.2.11.iemod",
+      "archive_type": "iemod",
+      "sha256": "d15977f81d4386cedf47ad4134a68f583bd25df2ee85f0c2cda9021c5ce8f042",
+      "size_bytes": 194278795
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "04_big_quests",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Fishing for Trouble by Yovaneth"
+      },
+      "label": "FishingForTrouble-Main",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Fishing for Trouble - Major character portraits"
+      },
+      "label": "FishingForTrouble-Portraits"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

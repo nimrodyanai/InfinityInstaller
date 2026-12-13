@@ -1,19 +1,21 @@
 {
   "schema_version": 1,
   "id": "southernedge",
-  "name": "The Southern Edge",
+  "name": "Southern Edge",
   "publisher_id": "weasel",
   "authors": [
     "Lava Del'Vortel"
   ],
   "primary_category": "quest_expansion",
   "tags": [
-    "athkatla",
+    "banter",
     "weasel"
   ],
-  "summary": "Athkatlan Grounds district. Official Weasel Mods page; SHA-256 pending guided download.",
-  "version": "unknown",
+  "summary": "Southern Edge is a new district of Athkatla. It's available from the beginning of the game. it becomes available once you hear Gaelan's offer.",
+  "version": "6.0",
   "supported_games": [
+    "BGEE",
+    "SOD",
     "BG2EE",
     "EET"
   ],
@@ -30,20 +32,45 @@
     }
   ],
   "links": {
-    "homepage": "https://weaselmods.net/the-southern-edge/"
+    "homepage": "https://downloads.weaselmods.net/download/southern-edge/"
   },
   "sources": [
     {
-      "kind": "manual_browser",
-      "url": "https://weaselmods.net/the-southern-edge/",
-      "archive_type": "zip"
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/southern-edge/?wpdmdl=36",
+      "archive_type": "zip",
+      "sha256": "9fe060abad6ccc92c004e1da7e2d8aab6170350f3441479a99079d8fbfab71a8",
+      "size_bytes": 39934282
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "04_big_quests",
-  "default_order_weight": 35,
-  "components": [],
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Yes, but don't patch the existing save games"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Southern Edge: the new district of Athkatla"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Yes, and patch the existing save games"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Southern Edge: the new district of Athkatla"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

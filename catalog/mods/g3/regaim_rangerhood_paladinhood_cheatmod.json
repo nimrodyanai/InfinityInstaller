@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "regaim_rangerhood_paladinhood_cheatmod",
+  "name": "Regaim Rangerhood Paladinhood Cheatmod",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits"
+  ],
+  "summary": "This mod restores the HC's class/kit if he has fallen as a Ranger or Paladin. The reputation of the party is simultaneously raised to 10 if it is lower than 10.  This is a cheat mod to reverse an unwanted oversight. It is meant not to be installed until you want to correct a fallen ranger/paladin PC in your game.",
+  "version": "v3",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gitjas/Regaim_Rangerhood_Paladinhood_Cheatmod"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gitjas/Regaim_Rangerhood_Paladinhood_Cheatmod/releases/download/v3/regain-rangerhood-paladinhood-cheatmod-3.iemod",
+      "github_repo": "Gitjas/Regaim_Rangerhood_Paladinhood_Cheatmod",
+      "release_tag": "v3",
+      "asset_glob": "regain-rangerhood-paladinhood-cheatmod-3.iemod",
+      "archive_type": "iemod",
+      "sha256": "b5572910a6381261bfe269fed8ef1268507fed157388adb169fe7b052305d383",
+      "size_bytes": 2254349
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Activate via Cheats"
+      },
+      "label": "RedeemFallenRanger-ViaCheats",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Redeem Fallen Ranger / Paladin (Cheatmod)"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Redeem automatically"
+      },
+      "label": "RedeemFallenRanger-Automatically",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Redeem Fallen Ranger / Paladin (Cheatmod)"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "regainrangerhood"
+  ]
+}

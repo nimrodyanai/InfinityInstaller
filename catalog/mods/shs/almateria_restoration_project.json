@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "id": "almateria_restoration_project",
+  "name": "Almateria Restoration Project",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This Baldur's Gate II mod restores things that were in the game but for some reason didn't make the final cut.",
+  "version": "v10.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Almateria-Restoration-Project"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Almateria-Restoration-Project/releases/download/v10.1/arestorationp-v10.1.iemod",
+      "github_repo": "Spellhold-Studios/Almateria-Restoration-Project",
+      "release_tag": "v10.1",
+      "asset_glob": "arestorationp-v10.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "f79f63554e56db85a9e18abf699536d3d1e86799794c484e74455d126a70e916",
+      "size_bytes": 1232350
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Locais Restaurados"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Personagens e Di\ufffdlogos Restaurados"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Sons Restaurados"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Itens Restaurados"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "COPY_EXISTING ~ar2018.are~ ~override"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "COPY_EXISTING ~ar2018.are~ ~override"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Op\ufffd\ufffdes de Desejos Restauradas"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "EXP para Coisas Menores Restaurada"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Lich Deril"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Encontros Aleat\ufffdrios Restaurados"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "OUTER_SPRINT wold \"arestorationp/baf/wilderness_d0_ee.baf\" END ELSE"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "OUTER_SPRINT wold \"arestorationp/baf/wilderness_scs2_ee.baf\" END ELSE"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "OUTER_SPRINT wold \"arestorationp/baf/wilderness_ee.baf\" END ELSE"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "OUTER_SPRINT wold \"arestorationp/baf/wilderness_d0.baf\" END ELSE"
+      }
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "OUTER_SPRINT wold \"arestorationp/baf/wilderness_scs2.baf\" END ELSE"
+      }
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "OUTER_SPRINT wold \"arestorationp/baf/wilderness_original.baf\" END"
+      }
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Restaura\ufffd\ufffdes Menores"
+      }
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Unnamed component"
+      }
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Melhor Importa\ufffd\ufffdo de Itens"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Restaurado o Sonho Final do Assassino"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "arestorationp"
+  ]
+}

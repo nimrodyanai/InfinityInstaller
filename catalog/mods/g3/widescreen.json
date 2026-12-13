@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "widescreen",
+  "name": "widescreen",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This mod allows playing of IE-based games at previously unsupported resolutions.",
+  "version": "v3.08",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/widescreen"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/widescreen/releases/download/v3.08/widescreen-v3.08.iemod",
+      "github_repo": "Gibberlings3/widescreen",
+      "release_tag": "v3.08",
+      "asset_glob": "widescreen-v3.08.iemod",
+      "archive_type": "iemod",
+      "sha256": "eb3ac3d69a49055ef4645333c853335ef65cdfcead7a7a11a00fde853fd0dce5",
+      "size_bytes": 162264
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Widescreen Mod"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

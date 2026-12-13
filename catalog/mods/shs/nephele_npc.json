@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "nephele_npc",
+  "name": "Nephele NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "A mod for Baldur's Gate II that introduces Nephele, a cheerful and motherly halfling cleric of Yondalla, as a joinable NPC.",
+  "version": "v.2.7",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Nephele-NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Nephele-NPC/releases/download/v.2.7/nephele-npc-v2.7.iemod",
+      "github_repo": "Spellhold-Studios/Nephele-NPC",
+      "release_tag": "v.2.7",
+      "asset_glob": "nephele-npc-v2.7.iemod",
+      "archive_type": "iemod",
+      "sha256": "8636ff9c5ff3d2006316a897ebea699ae6853ab33645295b2428b96236411c39",
+      "size_bytes": 2900683
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Nephele NPC Mod for BGII: SoA & ToB"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Install Haer'Dalis Romance crossmod content"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "nephele"
+  ]
+}

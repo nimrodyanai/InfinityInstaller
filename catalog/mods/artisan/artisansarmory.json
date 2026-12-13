@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "id": "artisansarmory",
+  "name": "The Artisan's Armory",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items",
+    "artisan"
+  ],
+  "summary": "Artisan item/armory pack.",
+  "version": "git-0f68637a0ff5",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/The-Artisan-s-Armory/archive/0f68637a0ff5f2a830013461896c101837ac0fce.zip",
+      "github_repo": "TheArtisanBG/The-Artisan-s-Armory",
+      "release_tag": "git-0f68637a0ff5",
+      "asset_glob": "0f68637a0ff5f2a830013461896c101837ac0fce.zip",
+      "archive_type": "zip",
+      "sha256": "87fbdd02aebef854efc6405a2a639b01f78d2542edd2723ae5e74c23b64935b2",
+      "size_bytes": 1408557
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 55,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Artisan's Armory - New Items"
+      },
+      "group": "New Items"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "The Artisan's Armory - Rebalanced Weapon Types"
+      },
+      "group": "Item Tweaks"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "The Artisan's Armory - Revised Armor, Shield and Dexterity Armor Class Bonuses"
+      },
+      "group": "Item Tweaks"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "The Artisan's Armory - Change Item Attribute Bonuses from Flat to Incremental"
+      },
+      "group": "Item Tweaks"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "(EEex) The Artisan's Armory - Speed/Attack Per Round Weapon Rework"
+      },
+      "group": "Item Tweaks"
+    },
+    {
+      "designated": 51,
+      "name": {
+        "en": "80% of original value"
+      },
+      "group": "Item Tweaks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 52,
+      "name": {
+        "en": "60% of original value"
+      },
+      "group": "Item Tweaks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 53,
+      "name": {
+        "en": "40% of original value"
+      },
+      "group": "Item Tweaks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 54,
+      "name": {
+        "en": "20% of original value"
+      },
+      "group": "Item Tweaks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 55,
+      "name": {
+        "en": "80% of original value"
+      },
+      "group": "Item Tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 56,
+      "name": {
+        "en": "60% of original value"
+      },
+      "group": "Item Tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 57,
+      "name": {
+        "en": "40% of original value"
+      },
+      "group": "Item Tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 58,
+      "name": {
+        "en": "20% of original value"
+      },
+      "group": "Item Tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 59,
+      "name": {
+        "en": "80% of original value"
+      },
+      "group": "Item Tweaks",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "60% of original value"
+      },
+      "group": "Item Tweaks",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 61,
+      "name": {
+        "en": "40% of original value"
+      },
+      "group": "Item Tweaks",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 62,
+      "name": {
+        "en": "20% of original value"
+      },
+      "group": "Item Tweaks",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "artisans_armory"
+  ]
+}

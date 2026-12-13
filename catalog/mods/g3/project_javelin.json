@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "project_javelin",
+  "name": "Project Javelin",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits"
+  ],
+  "summary": "  Project Javelin introduces a new class of weaponry to the game in the form of javelins: one-handed spears that can be throw or used in melee. They use the existing spear proficiency, providing a boost to a somewhat neglected class of weapons.",
+  "version": "Beta1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Project_Javelin"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Project_Javelin/releases/download/Beta1/project-anthology-beta-1.iemod",
+      "github_repo": "Gibberlings3/Project_Javelin",
+      "release_tag": "Beta1",
+      "asset_glob": "project-anthology-beta-1.iemod",
+      "archive_type": "iemod",
+      "sha256": "0764a1fc446c9fe08ff4738face0025298bb2275e262c9bb507cf04f7b72cc77",
+      "size_bytes": 2190281
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Project Javelin"
+      },
+      "label": "cd_project_javelin",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "cd_project_javelin"
+  ]
+}

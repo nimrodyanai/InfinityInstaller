@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "expanded_thief_stronghold",
+  "name": "Expanded Thief Stronghold",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This mod expands the thief stronghold to make it more interesting by adding new quests and importing Narlen Darkwalk and Black Lilly from the Baldur's Gate Shadow Thieves guild into Athkatla.",
+  "version": "v3.0.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Expanded-Thief-Stronghold"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Expanded-Thief-Stronghold/releases/download/v3.0.0/expanded-thief-stronghold-v3.0.0.iemod",
+      "github_repo": "Spellhold-Studios/Expanded-Thief-Stronghold",
+      "release_tag": "v3.0.0",
+      "asset_glob": "expanded-thief-stronghold-v3.0.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "75bc65c608f5c69c39dcc4ab40a7e3c6c6674a0a6ec25fe80fff34c1c1a11591",
+      "size_bytes": 5808565
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Expanded Thief Stronghold"
+      },
+      "label": "ts_expanded_thief_stronghold_main",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "gbthfkp"
+  ]
+}

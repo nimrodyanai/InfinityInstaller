@@ -46,11 +46,541 @@
       "sha256": "8e34f397e960b1b990350b5ef101562db066cbe91d8c35eda60baf24f452b1bc"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "07_npc_banters_crossmod",
   "default_order_weight": 20,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The BG1 NPC Project: Required Modifications"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "The BG1 NPC Project: Banters, Quests, and Interjections"
+      },
+      "group": "The BG1 NPC Project: Banters, Quests, and Interjections"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Speed: 1 hour real time (standard) minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Speed: 45 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Speed: 30 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Speed: 15 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Speed: 1 hour 30 minutes (extended) real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Speed: 1 hour real time (standard) minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Speed: 45 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Speed: 30 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Speed: 15 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Speed: 1 hour 30 minutes (extended) real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Speed: 1 hour real time (standard) minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "Speed: 45 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "Speed: 30 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 43,
+      "name": {
+        "en": "Speed: 15 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 44,
+      "name": {
+        "en": "Speed: 1 hour 30 minutes (extended) real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Speed: 1 hour real time (standard) minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 51,
+      "name": {
+        "en": "Speed: 45 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 52,
+      "name": {
+        "en": "Speed: 30 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 53,
+      "name": {
+        "en": "Speed: 15 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 54,
+      "name": {
+        "en": "Speed: 1 hour 30 minutes (extended) real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Speed: 1 hour real time (standard) minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 61,
+      "name": {
+        "en": "Speed: 45 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 62,
+      "name": {
+        "en": "Speed: 30 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 63,
+      "name": {
+        "en": "Speed: 15 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 64,
+      "name": {
+        "en": "Speed: 1 hour 30 minutes (extended) real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "Speed: 1 hour real time (standard) minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 71,
+      "name": {
+        "en": "Speed: 45 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 72,
+      "name": {
+        "en": "Speed: 30 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 73,
+      "name": {
+        "en": "Speed: 15 minutes real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 74,
+      "name": {
+        "en": "Speed: 1 hour 30 minutes (extended) real time minimum between LoveTalks"
+      },
+      "group": "The BG1 NPC Project: Romances",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "The BG1 NPC Project: Female Romance Challenges, Ajantis vs Xan vs Coran"
+      },
+      "group": "The BG1 NPC Project: Romances"
+    },
+    {
+      "designated": 90,
+      "name": {
+        "en": "The BG1 NPC Project: NPCs can be sent to wait in an inn"
+      },
+      "group": "The BG1 NPC Project: Tweaks",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Jason Compton's Accelerated Banter Script"
+      },
+      "group": "The BG1 NPC Project: Tweaks",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Banter Timing: Normal (about 27 minutes between banter dialogs)"
+      },
+      "group": "The BG1 NPC Project: Tweaks",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 111,
+      "name": {
+        "en": "Banter Timing: Fast (about 20 minutes between banter dialogs)"
+      },
+      "group": "The BG1 NPC Project: Tweaks",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 112,
+      "name": {
+        "en": "Banter Timing: Very fast (about 13 minutes between banter dialogs)"
+      },
+      "group": "The BG1 NPC Project: Tweaks",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 113,
+      "name": {
+        "en": "Banter Timing: Slow (about 40 minutes between banter dialogs)"
+      },
+      "group": "The BG1 NPC Project: Tweaks",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 114,
+      "name": {
+        "en": "Banter Timing: Very slow (about 55 minutes between banter dialogs)"
+      },
+      "group": "The BG1 NPC Project: Tweaks",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 120,
+      "name": {
+        "en": "The BG1 NPC Project: Bardic Reputation Adjustment"
+      },
+      "group": "The BG1 NPC Project: Tweaks"
+    },
+    {
+      "designated": 130,
+      "name": {
+        "en": "SixofSpades Extended Sarevok's Diary"
+      },
+      "group": "The BG1 NPC Project: Tweaks",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 131,
+      "name": {
+        "en": "Sarevok's Diary Date Changes only"
+      },
+      "group": "The BG1 NPC Project: Tweaks",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 240,
+      "name": {
+        "en": "Kivan uses spears"
+      },
+      "group": "The BG1 NPC Project: Tweaks",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 241,
+      "name": {
+        "en": "Kivan uses halberds"
+      },
+      "group": "The BG1 NPC Project: Tweaks",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 150,
+      "name": {
+        "en": "The BG1 NPC Project: Kivan's \"Kivan and Deheriana Companions\" portrait"
+      },
+      "group": "The BG1 NPC Project: Portrait Changes and Additions"
+    },
+    {
+      "designated": 155,
+      "name": {
+        "en": "The BG1 NPC Project: Give Coran his \"Murder in Baldur's Gate\" portrait"
+      },
+      "group": "The BG1 NPC Project: Portrait Changes and Additions"
+    },
+    {
+      "designated": 160,
+      "name": {
+        "en": "The BG1 NPC Project: Add Non-Joinable NPC portraits to quests and dialogues"
+      },
+      "group": "The BG1 NPC Project: Portrait Changes and Additions"
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "The BG1 NPC Project: Player-Initiated Dialogues"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "id": "bgspawn",
+  "name": "BGSpawn",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "Changes the random spawns you may find around the Sword Coast in BGT and EET with a completely new and challenging system.",
+  "version": "1.3.4",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/BGSpawn"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/BGSpawn/releases/download/1.3.4/bgspawn-system-1.3.4.iemod",
+      "github_repo": "Spellhold-Studios/BGSpawn",
+      "release_tag": "1.3.4",
+      "asset_glob": "bgspawn-system-1.3.4.iemod",
+      "archive_type": "iemod",
+      "sha256": "0fa0b8e53933d5ea4d2b36558b7709dd9c61c60801a710b1d97971e9cbf12f37",
+      "size_bytes": 5935383
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1000,
+      "name": {
+        "en": "BGSpawn system based on levels & party members"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2100,
+      "name": {
+        "en": "Re-spawn time = 8 hours (standard ad&d rules)"
+      }
+    },
+    {
+      "designated": 2200,
+      "name": {
+        "en": "Re-spawn time = 24 hours"
+      }
+    },
+    {
+      "designated": 2300,
+      "name": {
+        "en": "Re-spawn time = 10 days"
+      }
+    },
+    {
+      "designated": 2400,
+      "name": {
+        "en": "Re-spawn time = 50 days (eventually, no chance of re-spawned creatures)"
+      }
+    },
+    {
+      "designated": 3100,
+      "name": {
+        "en": "15%"
+      }
+    },
+    {
+      "designated": 3200,
+      "name": {
+        "en": "25%"
+      }
+    },
+    {
+      "designated": 3300,
+      "name": {
+        "en": "33%"
+      }
+    },
+    {
+      "designated": 3400,
+      "name": {
+        "en": "50%"
+      }
+    },
+    {
+      "designated": 3500,
+      "name": {
+        "en": "66%"
+      }
+    },
+    {
+      "designated": 3600,
+      "name": {
+        "en": "75%"
+      }
+    },
+    {
+      "designated": 3700,
+      "name": {
+        "en": "85%"
+      }
+    },
+    {
+      "designated": 3800,
+      "name": {
+        "en": "100%"
+      }
+    },
+    {
+      "designated": 4000,
+      "name": {
+        "en": "Vampiric Wolf Lord (inspired to DavidW Wolf of Ulcaster)"
+      }
+    },
+    {
+      "designated": 5000,
+      "name": {
+        "en": "BGSpawn random encounters between areas"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

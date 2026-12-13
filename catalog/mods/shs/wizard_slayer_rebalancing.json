@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "id": "wizard_slayer_rebalancing",
+  "name": "Wizard Slayer Rebalancing",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits"
+  ],
+  "summary": "This mod rebalances the Wizard Slayer kit in Baldur's Gate 2: Throne of Bhaal.",
+  "version": "v1.14",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Wizard-Slayer-Rebalancing"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Wizard-Slayer-Rebalancing/releases/download/v1.14/wsr_v114.exe",
+      "github_repo": "Spellhold-Studios/Wizard-Slayer-Rebalancing",
+      "release_tag": "v1.14",
+      "asset_glob": "wsr_v114.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "a8be0be674b7ac1c3075c12703cc2f653889843035edd4942866d78355ac4865",
+      "size_bytes": 1269121
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "Component 100"
+      }
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Component 200"
+      }
+    },
+    {
+      "designated": 301,
+      "name": {
+        "en": "Component 301"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 300"
+    },
+    {
+      "designated": 302,
+      "name": {
+        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.itm~ BEGIN"
+      }
+    },
+    {
+      "designated": 303,
+      "name": {
+        "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.itm~ BEGIN"
+      }
+    },
+    {
+      "designated": 999,
+      "name": {
+        "en": "Component 999"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "wsr"
+  ]
+}

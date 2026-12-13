@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "dorn_friendship",
+  "name": "Dorn Friendship",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter"
+  ],
+  "summary": "A mod for BG2:EE that adds a friendship with the half-orc Blackguard, Dorn.",
+  "version": "v1.2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Dorn-Friendship"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Dorn-Friendship/releases/download/v1.2/DornFriendship-v1.2.iemod",
+      "github_repo": "Spellhold-Studios/Dorn-Friendship",
+      "release_tag": "v1.2",
+      "asset_glob": "DornFriendship-v1.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "e14dc8e9b0b6e14cb4401c39357a13d8bee01cc2afa62b89e1b9fd2086e03069",
+      "size_bytes": 61924
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Dorn Friendship for BG2EE"
+      },
+      "label": "Dorn_friendship"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "dornfriendship"
+  ]
+}

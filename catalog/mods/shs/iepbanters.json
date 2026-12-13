@@ -47,8 +47,171 @@
   "label_type": "designated_only",
   "default_phase": "07_npc_banters_crossmod",
   "default_order_weight": 15,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Extended NPC-NPC Interaction SoA"
+      },
+      "label": "iep_banters",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Extended Minsc/Aerie Interaction ToB"
+      },
+      "label": "iep_banters_minsc_aerie_tob",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Imoen \"Retrospection\" dialogue for BGII: ToB"
+      },
+      "label": "iep_banters_imoen_restropection_tob",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Wake-Up dialogue for Anomen Romance (By David Gaider with additions from Kulyok)"
+      },
+      "label": "iep_banters_anomen_romance_wakeup",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "NPC Conflict Revisions"
+      },
+      "label": "iep_npc_conflicts_revision",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Restored Aerie/Jaheira/Anomen interjection in Underdark"
+      },
+      "label": "iep_restored_npc_interjection_underdark",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "10 Minutes"
+      },
+      "label": "iep_banter_accelerator_10",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install Banter Accelerator? How much time would you like in between NPC banters ",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "15 Minutes"
+      },
+      "label": "iep_banter_accelerator_15",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install Banter Accelerator? How much time would you like in between NPC banters ",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "20 Minutes"
+      },
+      "label": "iep_banter_accelerator_20",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install Banter Accelerator? How much time would you like in between NPC banters ",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "30 Minutes"
+      },
+      "label": "iep_banter_accelerator_30",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install Banter Accelerator? How much time would you like in between NPC banters ",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "45 Minutes"
+      },
+      "label": "iep_banter_accelerator_45",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install Banter Accelerator? How much time would you like in between NPC banters ",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "60 Minutes"
+      },
+      "label": "iep_banter_accelerator_60",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install Banter Accelerator? How much time would you like in between NPC banters ",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

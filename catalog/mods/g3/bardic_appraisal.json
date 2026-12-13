@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "bardic_appraisal",
+  "name": "Bardic Appraisal",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items"
+  ],
+  "summary": "The Bardic Appraisal mod is a small WeiDU mod that adds an ability to bards (including all kits) that allows them to appraise any identified item in the party. The value reported does not include markup or depreciation.",
+  "version": "v2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Bardic_Appraisal"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Bardic_Appraisal/releases/download/v2/bardic-appraisal-v2.iemod",
+      "github_repo": "Gibberlings3/Bardic_Appraisal",
+      "release_tag": "v2",
+      "asset_glob": "bardic-appraisal-v2.iemod",
+      "archive_type": "iemod",
+      "sha256": "a0d6477525dc824071b03cb66c12525e6ba721d711afbed571f2fefbdc185f42",
+      "size_bytes": 892844
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Bardic Appraising"
+      },
+      "label": "cd_bardic_appraisal"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "cd_appraiser"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "ishallneverforget",
+  "name": "I Shall Never Forget",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "I Shall Never Forget is a quest mod from the Colours of Infinity mod series. This BG2 mod allows you to work with a mage who has lost sense of his life.",
+  "version": "6.5.6",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/i-shall-never-forget/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/i-shall-never-forget/?wpdmdl=77",
+      "archive_type": "zip",
+      "sha256": "070b98733bf5a40730349c6d887da0e223c00fe623f84ef1bd245d70dabe2283",
+      "size_bytes": 25037879
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Colours of Infinity: I Shall Never Forget"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

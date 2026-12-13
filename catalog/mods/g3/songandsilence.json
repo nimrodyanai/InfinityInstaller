@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "id": "songandsilence",
+  "name": "SongAndSilence",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This mod adds many options for those who use thieves and bards in Baldur's Gate and Baldur's Gate II.",
+  "version": "v19",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/SongAndSilence"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/SongAndSilence/releases/download/v19/song-and-silence-a-mod-for-bards-and-thieves-v19.iemod",
+      "github_repo": "Gibberlings3/SongAndSilence",
+      "release_tag": "v19",
+      "asset_glob": "song-and-silence-a-mod-for-bards-and-thieves-v19.iemod",
+      "archive_type": "iemod",
+      "sha256": "bb471bab69f3de20a86e953ff2b3af54c2d7536142f5d92fcff9a67d49a17b28",
+      "size_bytes": 2741616
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Changes to trueclass bards and thieves, and unmodded game kits (required for other components)"
+      },
+      "label": "a!_sns_base_component"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Add new bardic store and thief items"
+      },
+      "label": "a!_sns_items"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Install Acrobat bard kit"
+      },
+      "label": "a!_sns_kit_acrobat"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "ACTION_IF (FILE_EXISTS_IN_GAME ~%item%.itm~) BEGIN"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Install Dirgesinger bard kit"
+      },
+      "label": "a!_sns_kit_dirgesinger"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Install Luring Piper bard kit"
+      },
+      "label": "a!_sns_kit_luring_piper"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Install Adventurer thief kit"
+      },
+      "label": "a!_sns_kit_adventurer"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Install Burglar thief kit"
+      },
+      "label": "a!_sns_kit_burglar"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Install Soulknife thief kit"
+      },
+      "label": "a!_sns_kit_soulknife"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Install Sharpshooter thief kit"
+      },
+      "label": "a!_sns_kit_sharpshooter"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Install Shadowdancer thief kit"
+      },
+      "label": "a!_sns_kit_shadowdancer",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "song_and_silence"
+  ]
+}

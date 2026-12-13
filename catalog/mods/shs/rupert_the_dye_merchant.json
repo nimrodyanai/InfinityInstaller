@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "rupert_the_dye_merchant",
+  "name": "Rupert the Dye Merchant",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items"
+  ],
+  "summary": "This mod adds a new merchant who sells various dyes and new outfits.",
+  "version": "v3.0.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Rupert-the-Dye-Merchant"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Rupert-the-Dye-Merchant/releases/download/v3.0.0/rupert-the-dye-merchant-v3.0.0.iemod",
+      "github_repo": "Spellhold-Studios/Rupert-the-Dye-Merchant",
+      "release_tag": "v3.0.0",
+      "asset_glob": "rupert-the-dye-merchant-v3.0.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "65ecc356be199642110df165a2f646ba2f77deb0006741cde5c54c5537d5ce08",
+      "size_bytes": 2634274
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Rupert the Dye Merchant"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "rupert"
+  ]
+}

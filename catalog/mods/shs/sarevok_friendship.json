@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "sarevok_friendship",
+  "name": "Sarevok Friendship",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter"
+  ],
+  "summary": "This mod adds a series of dialogues with Sarevok, the PC's brother, expanding on Sarevok's experiences and struggles.",
+  "version": "v2.7",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Sarevok-Friendship"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Sarevok-Friendship/releases/download/v2.7/sarevok-friendship-v2.7.iemod",
+      "github_repo": "Spellhold-Studios/Sarevok-Friendship",
+      "release_tag": "v2.7",
+      "asset_glob": "sarevok-friendship-v2.7.iemod",
+      "archive_type": "iemod",
+      "sha256": "b8af91fa7af8a47ec16c80f8e27a2e98d66d19ae4bf33974613ca9194b4b172c",
+      "size_bytes": 867353
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Sarevok Friendship for BGII: ToB"
+      },
+      "label": "sarevok_friendship"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "sarevokfriendship"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "xan_bg1_friendship",
+  "name": "Xan BG1 Friendship",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter"
+  ],
+  "summary": "This mod provides a friendship path for Xan NPC in Baldur's Gate I.",
+  "version": "v11",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/Xan_BG1_Friendship"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/Xan_BG1_Friendship/releases/download/v11/xanbg1friend_v11.zip",
+      "github_repo": "Pocket-Plane-Group/Xan_BG1_Friendship",
+      "release_tag": "v11",
+      "asset_glob": "xanbg1friend_v11.zip",
+      "archive_type": "zip",
+      "sha256": "4309420a5b585e249aae0a6ca1444d4c93f2b1b00d474aa9a0a8cf8c91525298",
+      "size_bytes": 6700740
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Xan's friendship path for BG1"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "xanbg1friend"
+  ]
+}

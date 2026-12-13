@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "khalid_bg2",
+  "name": "Khalid BG2",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "The mod allows players to decide who is going to stay with them for the entire Baldur's Gate 2: EE and ToB game.",
+  "version": "1.08",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/khalid-bg2/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/khalid-bg2/?wpdmdl=449",
+      "archive_type": "zip",
+      "sha256": "adb25bf310ad8d9be5bb0eebcca5af8a11738d9630a006557e169c29b60ff21f",
+      "size_bytes": 13752244
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Khalid for BG2EE"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "COUNT_2DA_ROWS numcolumns numrows"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Khalid for BG2EE: Player-Initiated Dialogues"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

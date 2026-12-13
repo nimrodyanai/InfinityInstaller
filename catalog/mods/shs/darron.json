@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "darron",
+  "name": "Darron",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "A mod for Baldur's Gate II that introduces Darron, a salesman offering new items created especially for rogues, found in the Shadow Thieves' cellar.",
+  "version": "v2.0.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Darron"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Darron/releases/download/v2.0.0/darron-v2.0.0.iemod",
+      "github_repo": "Spellhold-Studios/Darron",
+      "release_tag": "v2.0.0",
+      "asset_glob": "darron-v2.0.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "8d0ae5a050e4df2ece0b135058a4fffcb4a00ab8ba6881eec59cb26a595e0bbf",
+      "size_bytes": 2588803
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Darron"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

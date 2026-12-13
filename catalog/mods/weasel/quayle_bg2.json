@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "quayle_bg2",
+  "name": "Quayle BG2",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "QUAYLE BG2(EE) INTRODUCTION: This mod introduces Quayle from BG1 as a party joinable NPC. But the condition is &#8230; Aerie&#8217;s death. A mini quest (including a small new area) is provided, where you decide who you prefer to travel with. The mod includes time-triggered and scenery talks for bot",
+  "version": "7.6",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/quayle-bg2/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/quayle-bg2/?wpdmdl=127",
+      "archive_type": "zip",
+      "sha256": "853d05c0654571d7160798b8c5ce85cec1dc94a0502b487044690913c9a617df",
+      "size_bytes": 6807266
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "...and stab yourself with that sword you like so much."
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Oh, I'm already quite excited...!"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "spellhold_gauntlet",
+  "name": "Spellhold Gauntlet",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "Spellhold-Gauntlet",
+  "version": "v1.16",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Spellhold-Gauntlet"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Spellhold-Gauntlet/releases/download/v1.16/spgaunt.zip",
+      "github_repo": "Spellhold-Studios/Spellhold-Gauntlet",
+      "release_tag": "v1.16",
+      "asset_glob": "spgaunt.zip",
+      "archive_type": "zip",
+      "sha256": "0d71136d9b72990600501e73a0a84ab1c619e3c9e8ca9b997ddb74c60e45d2a2",
+      "size_bytes": 475427
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Spellhold Gauntlet"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Irenicus Waiting in Spellhold"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Shortened Spellhold Cutscenes and Dream"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Interjections for Spellhold Gauntlet (dialogue by Liam)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "spgaunt"
+  ]
+}

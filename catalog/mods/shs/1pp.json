@@ -49,8 +49,218 @@
   "label_type": "designated_only",
   "default_phase": "03_early_ui_framework",
   "default_order_weight": 80,
-  "components": [],
+  "components": [
+    {
+      "designated": 101,
+      "name": {
+        "en": "1ppv4: Core paperdolls (main component)"
+      }
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "Compatibility install only"
+      }
+    },
+    {
+      "designated": 103,
+      "name": {
+        "en": "Full install (recommended)"
+      }
+    },
+    {
+      "designated": 104,
+      "name": {
+        "en": "1ppv4: GUI additions for BGII"
+      }
+    },
+    {
+      "designated": 105,
+      "name": {
+        "en": "1ppv4: Avatar fixes"
+      }
+    },
+    {
+      "designated": 106,
+      "name": {
+        "en": "Separate Avatars for Female Dwarves - Baldur's Gate II"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "@1060 (GAME_IS ~bg2 tob bgt tutu tutu_totsc ca~)"
+    },
+    {
+      "designated": 107,
+      "name": {
+        "en": "Separate Avatars for Female Dwarves - Icewind Dale II"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "@1060 (GAME_IS ~iwd2~)"
+    },
+    {
+      "designated": 108,
+      "name": {
+        "en": "Separate Avatars for Female Dwarves - Icewind Dale II EU"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "@1060 (GAME_IS ~iwd2~)"
+    },
+    {
+      "designated": 109,
+      "name": {
+        "en": "Separate Avatars for Female Dwarves - Icewind Dale I HoW"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "@1060 (GAME_IS ~totlm how~)"
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "IWD HoW/TotLM - Unique Thief Avatars"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "@1100 (GAME_IS ~totlm how~ AND (MOD_IS_INSTALLED ~1pp.tp2~ 109) AND (MOD_IS_INST"
+    },
+    {
+      "designated": 111,
+      "name": {
+        "en": "BGII - Unique Thief Avatars"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "@1100 (GAME_IS ~bg2 tob tutu tutu_totsc ca~ AND (MOD_IS_INSTALLED ~1pp.tp2~ 106)"
+    },
+    {
+      "designated": 112,
+      "name": {
+        "en": "IWDII - Unique Thief Avatars"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "@1100 (GAME_IS ~iwd2~)"
+    },
+    {
+      "designated": 113,
+      "name": {
+        "en": "1ppv4: Smart Avatar & Armour Switching"
+      }
+    },
+    {
+      "designated": 114,
+      "name": {
+        "en": "1ppv4: Softer Spell Effects"
+      }
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "1ppv4: Core content patches"
+      }
+    },
+    {
+      "designated": 201,
+      "name": {
+        "en": "1ppv4: Consistent spell and scroll icons"
+      }
+    },
+    {
+      "designated": 202,
+      "name": {
+        "en": "1ppv4: Spell tweaks"
+      }
+    },
+    {
+      "designated": 203,
+      "name": {
+        "en": "1ppv4: Restored flame sword animations"
+      }
+    },
+    {
+      "designated": 204,
+      "name": {
+        "en": "1ppv4: Colourable Quarterstaves"
+      }
+    },
+    {
+      "designated": 205,
+      "name": {
+        "en": "1ppv4: Legacy Shields"
+      }
+    },
+    {
+      "designated": 206,
+      "name": {
+        "en": "1ppv4: Additional Shield Animations (core)"
+      }
+    },
+    {
+      "designated": 207,
+      "name": {
+        "en": "1ppv4: Wizards' Staves (core)"
+      }
+    },
+    {
+      "designated": 208,
+      "name": {
+        "en": "1ppv4: Additional Helmet Animations (core)"
+      }
+    },
+    {
+      "designated": 209,
+      "name": {
+        "en": "1ppv4: Attachable wings (core)"
+      }
+    },
+    {
+      "designated": 210,
+      "name": {
+        "en": "1ppv4: Increased paperdoll object variety (core)"
+      }
+    },
+    {
+      "designated": 400,
+      "name": {
+        "en": "1ppv4: Core updates and item patches"
+      }
+    },
+    {
+      "designated": 401,
+      "name": {
+        "en": "1ppv4: Improved projectile effects"
+      }
+    },
+    {
+      "designated": 300,
+      "name": {
+        "en": "1ppv4: Fixed animations for solars and elementals"
+      }
+    },
+    {
+      "designated": 301,
+      "name": {
+        "en": "1ppv4: Miscellaneous content fixes"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

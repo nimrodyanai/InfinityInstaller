@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "branwen_for_bgii",
+  "name": "Branwen for BGII",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "A playable modding tutorial NPC mod for BGII!",
+  "version": "v8",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/Branwen_for_BGII"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/Branwen_for_BGII/releases/download/v8/branwen-v8pre.iemod",
+      "github_repo": "Pocket-Plane-Group/Branwen_for_BGII",
+      "release_tag": "v8",
+      "asset_glob": "branwen-v8pre.iemod",
+      "archive_type": "iemod",
+      "sha256": "a5fd405add6154c1538ac0e030132822b38e97eea36bc79c232898e57c058250",
+      "size_bytes": 11390189
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Branwen BG2 NPC mod for players and modders"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "COPY ~Branwen/Characters/O#Bran25.cre~ ~override/O#Bran25.cre"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "branwen"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "husam_npc",
+  "name": "Husam NPC",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "Adds Husam, the Shadow Thief from BG1, as a joinable NPC in SoD and BGII.",
+  "version": "vBeta_231118",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gitjas/Husam_NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gitjas/Husam_NPC/releases/download/vBeta_231118/husam-npc-beta_231118.iemod",
+      "github_repo": "Gitjas/Husam_NPC",
+      "release_tag": "vBeta_231118",
+      "asset_glob": "husam-npc-beta_231118.iemod",
+      "archive_type": "iemod",
+      "sha256": "6be484c39465fb3d815abc362f793a740aafd98b3220ad9016ca6a861608baf9",
+      "size_bytes": 4006034
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Husam NPC for SoD, BGT, BGII:EE, BGII:ToB, and EET"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Assign the mod's portrait and soundset to the original Husam in game"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Husam NPC: Crossmod Content"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Alternative #1, by Acifer"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install Alternate Portrait"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Default, by Acifer (included in main component)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install Alternate Portrait"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

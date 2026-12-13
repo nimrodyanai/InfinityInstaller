@@ -11,7 +11,7 @@
     "npc",
     "artisan"
   ],
-  "summary": "Tiefling paladin NPC for BG1. GitHub tag-only pending asset pin.",
+  "summary": "Tiefling paladin NPC for BG1.",
   "version": "v3.1",
   "supported_games": [
     "BGEE",
@@ -35,17 +35,127 @@
   },
   "sources": [
     {
-      "kind": "manual_browser",
-      "url": "https://github.com/TheArtisanBG/Sirene-BG1/releases",
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/Sirene-BG1/archive/refs/tags/v3.1.zip",
       "github_repo": "TheArtisanBG/Sirene-BG1",
-      "release_tag": "v3.1"
+      "release_tag": "v3.1",
+      "asset_glob": "v3.1.zip",
+      "archive_type": "zip",
+      "sha256": "9a5c2cc050803f165b5488537fd72624be65e4a2468c6870271d3333970ec0a7",
+      "size_bytes": 5686075
     }
   ],
   "label_type": "designated_only",
   "default_phase": "06_joinable_npcs",
   "default_order_weight": 32,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Sirene NPC for Baldur's Gate: Enhanced Edition"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "BG2 Default (Isandir)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate portrait for Sirene?"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Original BG1 Default (sporeboy)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate portrait for Sirene?"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Alternate 1 (Sirick, Light Armor)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate portrait for Sirene?"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Alternate 1 (Sirick/Lava, Heavy Armor)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate portrait for Sirene?"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Alternate 2 (Lodaligae)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate portrait for Sirene?"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "True Paladin"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate class for Sirene?"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Cavalier"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate class for Sirene?"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Inquisitor"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate class for Sirene?"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Undead Hunter"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate class for Sirene?"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

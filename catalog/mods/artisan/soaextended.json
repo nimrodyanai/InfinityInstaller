@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "soaextended",
+  "name": "SoA Extended",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "bg2",
+    "artisan"
+  ],
+  "summary": "Shadows of Amn content expansion from The Artisan.",
+  "version": "git-6b986412e2dc",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/SoAExtended/archive/6b986412e2dc302ec7175cd1a55d5713fdb25e90.zip",
+      "github_repo": "TheArtisanBG/SoAExtended",
+      "release_tag": "git-6b986412e2dc",
+      "asset_glob": "6b986412e2dc302ec7175cd1a55d5713fdb25e90.zip",
+      "archive_type": "zip",
+      "sha256": "a6e85ea7df07eccf573a2530e8f4bb6a9a30a618dc38e57516bb2b657772bfbe",
+      "size_bytes": 1162988
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 58,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Shadows of Amn Extended: Book 1 - Quiet Before the Storm"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "reunion",
+  "name": "Reunion",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "A Questmod for BG2:ToB!",
+  "version": "v7",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/Reunion"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/Reunion/releases/download/v7/the-reunion-v7.iemod",
+      "github_repo": "Pocket-Plane-Group/Reunion",
+      "release_tag": "v7",
+      "asset_glob": "the-reunion-v7.iemod",
+      "archive_type": "iemod",
+      "sha256": "eccbd8e04f7500d3c823538028746cd1e3649332d3a61f60c918f007534a98d3",
+      "size_bytes": 5335682
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Reunion mod for Baldur's Gate II"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "haerdalis_romance",
+  "name": "HaerDalis Romance",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter"
+  ],
+  "summary": "HaerDalis-Romance",
+  "version": "v2.2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/HaerDalis-Romance"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/HaerDalis-Romance/releases/download/v2.2/HaerDalis-Romance-v2.2.zip",
+      "github_repo": "Spellhold-Studios/HaerDalis-Romance",
+      "release_tag": "v2.2",
+      "asset_glob": "HaerDalis-Romance-v2.2.zip",
+      "archive_type": "zip",
+      "sha256": "c39266c19b6b9308a7ee4ce10314358cd300ce5267824c71c1a299fd0346f4a4",
+      "size_bytes": 3650178
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Haer'Dalis Romance (SoA & ToB)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "haerdalisromance"
+  ]
+}

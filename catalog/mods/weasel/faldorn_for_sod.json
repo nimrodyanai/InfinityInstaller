@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "faldorn_for_sod",
+  "name": "Faldorn for SoD",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "FALDORN FOR SOD INTRODUCTION: Faldorn returns as a possible companion for the Siege of Dragonspear official DLC. She may now be encountered in Baldur&#8217;s Gate, near the Iron Throne building. Convince her she should join your group, and you will be able to keep her for the whole DLC. She comes wi",
+  "version": "1.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/faldorn-for-sod/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/faldorn-for-sod/?wpdmdl=851",
+      "archive_type": "zip",
+      "sha256": "ebfd77e2661a7e499a88cb626510a1e91d32a01214e8ea39e1b92d6c237e558f",
+      "size_bytes": 1312071
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Faldorn for Siege of Dragonspear"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "valygar_friendship",
+  "name": "Valygar Friendship",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter"
+  ],
+  "summary": "This mod adds a series of dialogues with Valygar.",
+  "version": "v1.5",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Valygar-Friendship"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Valygar-Friendship/releases/download/v1.5/valygar-friendship-v1.5.iemod",
+      "github_repo": "Spellhold-Studios/Valygar-Friendship",
+      "release_tag": "v1.5",
+      "asset_glob": "valygar-friendship-v1.5.iemod",
+      "archive_type": "iemod",
+      "sha256": "1256db4f73d0af83b7221a5982f75100c782374878d6b5b1ffd79ac2911e7347",
+      "size_bytes": 2383229
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Valygar Corthala Friendship"
+      },
+      "label": "valygar_friendship"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "valygarfriendship"
+  ]
+}

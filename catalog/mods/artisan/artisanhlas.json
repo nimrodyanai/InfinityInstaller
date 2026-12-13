@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "artisanhlas",
+  "name": "Artisan HLAs",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "hla",
+    "artisan"
+  ],
+  "summary": "Artisan high-level ability revisions.",
+  "version": "git-502302f258e2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/Artisan-HLAs/archive/502302f258e2615f7604efacb0add6d4b9869d89.zip",
+      "github_repo": "TheArtisanBG/Artisan-HLAs",
+      "release_tag": "git-502302f258e2",
+      "asset_glob": "502302f258e2615f7604efacb0add6d4b9869d89.zip",
+      "archive_type": "zip",
+      "sha256": "2c76f01b5865e6fbfa8aa661b85fee3301deddcedea06d3e9a657b508915cfba",
+      "size_bytes": 1431368
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 70,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Artisan's Corner\u2014High Level Abilities"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "artisans_hlas"
+  ]
+}

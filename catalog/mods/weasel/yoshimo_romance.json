@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "yoshimo_romance",
+  "name": "Yoshimo Romance",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "Yoshimo Romance is a mod for BG2: SoA & ToB (EE) that makes Yoshimo, an infamous bounty hunter from original BG2 game, romanceable.",
+  "version": "8.0",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/yoshimo-romance/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/yoshimo-romance/?wpdmdl=115",
+      "archive_type": "zip",
+      "sha256": "f363d11632f6e0d678c568f7799cd92ce565e1ec317b050a66309dec432a1ebf",
+      "size_bytes": 44766390
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Yoshimo Romance and additional friendship talks for BG2 / BG2EE"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Improved portrait #1 for Yoshimo"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Yoshimo Portraits"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Improved portrait #2 for Yoshimo"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Yoshimo Portraits"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "New portrait by MiLeah"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Yoshimo Portraits"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Restored old portrait for Yoshimo"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Yoshimo Portraits"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Restored and improved old portrait for Yoshimo"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Yoshimo Portraits"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

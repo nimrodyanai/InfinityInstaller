@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "edwin_romance",
+  "name": "Edwin Romance",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter"
+  ],
+  "summary": "A Baldur's Gate II mod that allows the player to carry out a romantic relationship with Edwin Odesseiron, the Red Wizard of Thay.",
+  "version": "v4.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Edwin-Romance"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Edwin-Romance/releases/download/v4.0/edwin-romance-v4.0.iemod",
+      "github_repo": "Spellhold-Studios/Edwin-Romance",
+      "release_tag": "v4.0",
+      "asset_glob": "edwin-romance-v4.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "dcf03a46f717e558b7f352be32829e677700d718167a193cc40490080582efdb",
+      "size_bytes": 12978929
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Edwin Romance"
+      },
+      "label": "LaufeysEdwinRomance-Main",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Restore Edwin's BG1 portrait"
+      },
+      "label": "LaufeysEdwinRomance-RestoreBG1Portrait"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Edwin flirts"
+      },
+      "label": "LaufeysEdwinRomance-Flirts"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "New ending for Viconia Romance by Laufey"
+      },
+      "label": "LaufeysNewViconiaEnding-Main",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Give Edwina a Portrait"
+      },
+      "label": "LaufeysEdwinRomance-EdwinaPortrait",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "edwinromance"
+  ]
+}

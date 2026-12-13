@@ -45,11 +45,103 @@
       "sha256": "197a533e7bb2f82270672ddd26f5be95dfc06e07cfa22f70c72a3829f64b7d85"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "06_joinable_npcs",
   "default_order_weight": 60,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Adrian is a Sorcerer"
+      },
+      "label": "adrian_sorcerer",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Adrian for BGII"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Change Adrian's class to Cleric/Mage"
+      },
+      "label": "adrian_cleric_mage",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Adrian for BGII"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Change Adrian's class to Mage/Thief"
+      },
+      "label": "adrian_mage_thief",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Adrian for BGII"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Phaelin's soundset"
+      },
+      "label": "adrian_phaelin_soundset",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Install optional soundset for Adrian (only in English)"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Tatterdemalion's soundset"
+      },
+      "label": "adrian_tatterdemalion_soundset",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Install optional soundset for Adrian (only in English)"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Crossmod content"
+      },
+      "label": "adrian_crossmod_content"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Always"
+      },
+      "label": "adrian_tolerates_high_reputation-always",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Adrian Tolerates High Reputation"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "For Active Romance or Friendship"
+      },
+      "label": "adrian_tolerates_high_reputation-active_romance",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Adrian Tolerates High Reputation"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

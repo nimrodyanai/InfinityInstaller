@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "ruad_rofhessa_item_upgrade",
+  "name": "Ruad Rofhessa Item Upgrade",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items"
+  ],
+  "summary": "A mod for Baldur's Gate II that introduces Ruad, a smith who forges and improves items, found in Waukeen's Promenade.",
+  "version": "v29.4.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Ruad-Rofhessa-Item-Upgrade"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Ruad-Rofhessa-Item-Upgrade/releases/download/v29.4.0/ruad-rofhessa-item-upgrade-v29.4.0.iemod",
+      "github_repo": "Spellhold-Studios/Ruad-Rofhessa-Item-Upgrade",
+      "release_tag": "v29.4.0",
+      "asset_glob": "ruad-rofhessa-item-upgrade-v29.4.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "a486c96f4b897e428bfa4354ea85c7609381f6b0d90ddd12ef9208587fc2dc75",
+      "size_bytes": 2779060
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Ruad Ro'fhessa (SoA)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Ruad Ro'fhessa (ToB)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "ruad"
+  ]
+}

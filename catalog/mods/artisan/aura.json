@@ -11,8 +11,8 @@
     "npc",
     "artisan"
   ],
-  "summary": "Artificer NPC for BG1/BG2/EET. Official Artisan GitHub; tag-only release pending asset pin.",
-  "version": "unknown",
+  "summary": "Artificer NPC for BG1/BG2/EET.",
+  "version": "git-bf04e8c9ab43",
   "supported_games": [
     "BGEE",
     "SOD",
@@ -36,20 +36,166 @@
   },
   "sources": [
     {
-      "kind": "manual_browser",
-      "url": "https://github.com/TheArtisanBG/Aura_BG1_BG2_EET/releases",
-      "github_repo": "TheArtisanBG/Aura_BG1_BG2_EET"
-    },
-    {
-      "kind": "manual_browser",
-      "url": "https://theartisanbg.github.io/The-Artisans-Corner/"
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/Aura_BG1_BG2_EET/archive/bf04e8c9ab43651753a560add52e94c875a126ee.zip",
+      "github_repo": "TheArtisanBG/Aura_BG1_BG2_EET",
+      "release_tag": "git-bf04e8c9ab43",
+      "asset_glob": "bf04e8c9ab43651753a560add52e94c875a126ee.zip",
+      "archive_type": "zip",
+      "sha256": "42eeef57557d362d9fc6c5a6975702a05cc5cfdfaede2f98289b123f73cc106a",
+      "size_bytes": 643161974
     }
   ],
   "label_type": "designated_only",
   "default_phase": "06_joinable_npcs",
   "default_order_weight": 30,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Aura NPC for Baldur's Gate: Enhanced Edition"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Aura NPC for Baldur's Gate 2: Enhanced Edition"
+      },
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Aura NPC for Baldur's Gate: Enhanced Edition Trilogy"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Artificer (Thief)"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Illusionist / Artificer (Mage / Thief)"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Priestess / Artificer (Cleric / Thief)"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Artificer (Bard, EEex required)"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Aura NPC for Baldur's Gate 2: Enhanced Edition-NPC Portraits"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Alternate 1 (Omar Diaz)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate portrait for Aura:"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Alternate 2 (Pantalion)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate portrait for Aura:"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Alternate 3 (The Artisan, edited from Neverwinter Nights)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate portrait for Aura:"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Original BG1 Default (Lava Del'Vortel)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate portrait for Aura:"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Second BG1 Default (Lava Del'Vortel)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate portrait for Aura:"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Original BG2 Default (The Artisan)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose an alternate portrait for Aura:"
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Aura NPC for Baldur's Gate 2: Enhanced Edition-Import BG1 upgrades into BG2"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "aura_bg1_2_eet"
+  ]
 }

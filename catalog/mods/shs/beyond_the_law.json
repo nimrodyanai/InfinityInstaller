@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "beyond_the_law",
+  "name": "Beyond the Law",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "This mod lights up the unusual relationship between two people who cannot be more differently: Kova, a magician/thief with an unsavory background and a good heart, and Kiyone, a law-enforcing archer. The mod points out more about the power play between the Shadow Thieves and the Cowled Wizards in Athkatla, and why certain things happened to certain",
+  "version": "v2.0.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Beyond-the-Law"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Beyond-the-Law/releases/download/v2.0.0/beyond-the-law-v2.0.0.iemod",
+      "github_repo": "Spellhold-Studios/Beyond-the-Law",
+      "release_tag": "v2.0.0",
+      "asset_glob": "beyond-the-law-v2.0.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "69bc200c4370ec5cee2f24ef3dbfb86768eb9f4cb7617da7fc92181b11ed07dc",
+      "size_bytes": 9342266
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Beyond the Law with Kiyone original sound set"
+      },
+      "label": "z#_btl_main",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Beyond the Law - Kova & Kiyone",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Beyond the Law with alternate sound set for Kiyone (Female4)"
+      },
+      "label": "z#_btl_main_vanilla_soundset",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Beyond the Law - Kova & Kiyone",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Portraits for minor non-joinable BTL NPCs"
+      },
+      "label": "z#_btl_better_balanced_items"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "btl"
+  ]
+}

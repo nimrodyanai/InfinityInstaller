@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "check_the_bodies",
+  "name": "Check the Bodies",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "A classic Baldur's Gate II mega-mod that adds the city of Hlondeth, new quests, locations, spells, and items.",
+  "version": "v3.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Check-the-Bodies"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Check-the-Bodies/releases/download/v3.0/check-the-bodies-3.0.iemod",
+      "github_repo": "Spellhold-Studios/Check-the-Bodies",
+      "release_tag": "v3.0",
+      "asset_glob": "check-the-bodies-3.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "435a0d071d2be034af4f3286f211ee459f96ad26f8c7ca0977fa96cf1c704f4e",
+      "size_bytes": 304538986
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Check The Bodies"
+      },
+      "label": "check_the_bodies"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Candlekeep Chores"
+      },
+      "label": "ctb_candlekeep_chores"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Candlekeep Chores Fast Forward (for CtB v2.2 or later)"
+      },
+      "label": "ctb_candlekeep_chores_ff"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Other Improvements"
+      },
+      "label": "ctb_improvements"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "ctb"
+  ]
+}

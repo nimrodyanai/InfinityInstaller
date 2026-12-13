@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "leui_bg1ee",
+  "name": "lefreut's Enhanced UI (BG1EE skin)",
+  "publisher_id": "indie_github",
+  "authors": [
+    "lefreut"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "ui",
+    "leui"
+  ],
+  "summary": "BG1EE-skinned Enhanced UI for BGEE/SoD/BG2EE/EET.",
+  "version": "v4.9.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/r-e-d/LeUI-BG1EE"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/r-e-d/LeUI-BG1EE/releases/download/v4.9.1/lefreuts-enhanced-ui-bg1ee-skin-4.9.1.iemod",
+      "github_repo": "r-e-d/LeUI-BG1EE",
+      "release_tag": "v4.9.1",
+      "asset_glob": "lefreuts-enhanced-ui-bg1ee-skin-4.9.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "d22adb826f6da924aca3ab46b772bf8813832b509aba0bfb1bbf113abacfcb74",
+      "size_bytes": 22061365
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 21,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "lefreut's Enhanced UI (BG1EE skin) - Core component"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET",
+        "SOD"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "lefreut's Enhanced UI (BG1EE skin) - BG2 vanilla bams for spells"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET",
+        "SOD"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "lefreut's Enhanced UI (BG1EE skin) - BG2 vanilla fonts for descriptions"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET",
+        "SOD"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "leui-bg1ee"
+  ]
+}

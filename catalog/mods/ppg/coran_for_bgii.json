@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "coran_for_bgii",
+  "name": "Coran for BGII",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "An NPC Mod for Baldur's Gate II (BGII, BGT, BGII:EE, EET)!",
+  "version": "v9",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/Coran_for_BGII"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/Coran_for_BGII/releases/download/v9/coran-npc-mod-for-baldurs-gate-ii-v9.iemod",
+      "github_repo": "Pocket-Plane-Group/Coran_for_BGII",
+      "release_tag": "v9",
+      "asset_glob": "coran-npc-mod-for-baldurs-gate-ii-v9.iemod",
+      "archive_type": "iemod",
+      "sha256": "18f1b0192a57f7a40e50b84c48714f84240fb88c4f8e9a96e8a6f029d40d8baf",
+      "size_bytes": 5698450
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Coran NPC MOD for Baldur's Gate II"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "COPY ~Coran/Characters/O#Cor25.cre~ ~override/O#Cor25.cre"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Delete old Coran from the Forest of Tethyr (RECOMMENDED)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "coran"
+  ]
+}

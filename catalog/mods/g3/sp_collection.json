@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "id": "sp_collection",
+  "name": "SP Collection",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items"
+  ],
+  "summary": "This is a collection of kits and an item pack from Sorcerer's Place. The mods were originally in an older, harder-to-install format and have been converted to use a WeiDU installer. Item restrictions are also applied dynamically, meaning that the item restrictions for the Arcane Fist and Archer of Sylvanus kits will be implemented across all items in the game, including those added or altered by o",
+  "version": "v17",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/SP_Collection"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/SP_Collection/releases/download/v17/the-sorcerers-place-collection-v17.iemod",
+      "github_repo": "Gibberlings3/SP_Collection",
+      "release_tag": "v17",
+      "asset_glob": "the-sorcerers-place-collection-v17.iemod",
+      "archive_type": "iemod",
+      "sha256": "d623c001d49ecc045a07952973ec63d07eb418cf36d9e187ec7e96fe6472d737",
+      "size_bytes": 1321652
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Sylvan Mystic Kit, by Polar Bear"
+      },
+      "label": "cd_spc_sylvan_mystic"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Blade Master Kit, by Drizzt1180"
+      },
+      "label": "cd_spc_blade_master"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Death Knight Kit, by Drizzt1180"
+      },
+      "label": "cd_spc_death_knight"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Wushi Ninja Kit, by Drizzt1180"
+      },
+      "label": "cd_spc_wushi_ninja"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Archer of Sylvanus, by Drizzt1180"
+      },
+      "label": "cd_spc_archer_of_sylvanus"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Arcane Fist, by Drizzt1180"
+      },
+      "label": "cd_spc_arcane_fist"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Creslyn's BG2 Item Pack"
+      },
+      "label": "cd_spc_creslyn_item_pack",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "spstuff"
+  ]
+}

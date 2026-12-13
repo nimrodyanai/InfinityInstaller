@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "ninde_npc",
+  "name": "Ninde NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter"
+  ],
+  "summary": "Lady Ninde Amblecrown, the evil Necromancer with a tongue like a guillotine, formidable magical skill and a matching ego, can be found in Bodhi's lair only if the PC sides with Aran Linvail. Her romance boasts some more mature content.",
+  "version": "v3.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Ninde-NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Ninde-NPC/releases/download/v3.0/ninde-npc-for-bgii-v3.0.iemod",
+      "github_repo": "Spellhold-Studios/Ninde-NPC",
+      "release_tag": "v3.0",
+      "asset_glob": "ninde-npc-for-bgii-v3.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "c22e1a7c79bb6403d1d6ef3ba97b31c82ed81108731af0fcf7438c9289b2efe7",
+      "size_bytes": 4899420
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Ninde NPC Mod for BGII"
+      },
+      "label": "ninde_npc_for_bg2"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "ninde"
+  ]
+}

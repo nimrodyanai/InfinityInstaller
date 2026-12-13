@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "indira_npc",
+  "name": "Indira NPC",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "The Indira One-Day NPC for BG. Indira is a half-elven, lawful good fighter/mage from an area just east of the Baldur's Gate region. She has banters with all BG1 NPCs except Branwen, Coran, Ajantis, Faldorn, and Skie, for a grand total of 20... I think.",
+  "version": "v15.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/Indira_NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/Indira_NPC/releases/download/v15.1/indira-npc-v15.1.iemod",
+      "github_repo": "Pocket-Plane-Group/Indira_NPC",
+      "release_tag": "v15.1",
+      "asset_glob": "indira-npc-v15.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "23770f055de2835407e646101b02cb9cf1dd16e78e913ed88df452f856169128",
+      "size_bytes": 6028778
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Indira NPC"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Install Interjections for Indira (BETA)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "indinpc"
+  ]
+}

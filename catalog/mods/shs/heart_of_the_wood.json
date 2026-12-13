@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "heart_of_the_wood",
+  "name": "Heart of the Wood",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "A druidic wand that summons some powerful forest monsters and creatures",
+  "version": "v7.0.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Heart-of-the-Wood"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Heart-of-the-Wood/releases/download/v7.0.0/heart-of-the-wood-7.0.0.iemod",
+      "github_repo": "Spellhold-Studios/Heart-of-the-Wood",
+      "release_tag": "v7.0.0",
+      "asset_glob": "heart-of-the-wood-7.0.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "aa78d30c2c1c2c2ca27acef7422ee7201baf556daf1bf4c6284faddf9e74a698",
+      "size_bytes": 2286252
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Heart of the Wood (WeiDU version)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "heartwood"
+  ]
+}

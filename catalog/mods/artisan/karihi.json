@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "karihi",
+  "name": "Karihi",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "artisan"
+  ],
+  "summary": "Karihi NPC from The Artisan.",
+  "version": "v1.02",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/KarihiNPC/archive/refs/tags/v1.02.zip",
+      "github_repo": "TheArtisanBG/KarihiNPC",
+      "release_tag": "v1.02",
+      "asset_glob": "v1.02.zip",
+      "archive_type": "zip",
+      "sha256": "1491d118bb4100d4c707b1eed0072407e580b63af4f3e426721b8d61ad342722",
+      "size_bytes": 6785704
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 37,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Karihi NPC for Icewind Dale: Enhanced Edition"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "karihinpc"
+  ]
+}

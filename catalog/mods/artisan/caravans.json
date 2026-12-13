@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "caravans",
+  "name": "Caravans of Faer\u00fbn",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "rules_tweaks",
+  "tags": [
+    "travel",
+    "artisan"
+  ],
+  "summary": "Paid Sword Coast caravan travel for BGEE.",
+  "version": "git-711c0dc0d5dc",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/Caravans-of-Faerun/archive/711c0dc0d5dc57e074f6226a9eba5a025c929b4e.zip",
+      "github_repo": "TheArtisanBG/Caravans-of-Faerun",
+      "release_tag": "git-711c0dc0d5dc",
+      "asset_glob": "711c0dc0d5dc57e074f6226a9eba5a025c929b4e.zip",
+      "archive_type": "zip",
+      "sha256": "7bd7c16fd9ac18a3a028e813048d3f8cb2a06e4c8742e25f2e592bee1ea78622",
+      "size_bytes": 1275486
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "11_rules_tweaks",
+  "default_order_weight": 55,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Caravans of Faer\u00fbn: A Better Way to Travel"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "artisanscaravans"
+  ]
+}

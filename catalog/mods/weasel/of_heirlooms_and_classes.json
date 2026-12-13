@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "of_heirlooms_and_classes",
+  "name": "Of Heirlooms and Classes",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "The mod adds 11 artifacts (heirlooms) to BG2EE you may restore with Cromwell's help... and after paying some gold, of course.",
+  "version": "2.3",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/of-heirlooms-and-classes/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/of-heirlooms-and-classes/?wpdmdl=541",
+      "archive_type": "zip",
+      "sha256": "4a78d37d890a5be06773c687c7ecf69bdb2435c3ee8e47d8265820da5f171e7d",
+      "size_bytes": 1527775
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Of Heirlooms and Classes - new forgeable artifacts for different classes"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

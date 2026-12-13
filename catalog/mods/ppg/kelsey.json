@@ -47,8 +47,92 @@
   "label_type": "designated_only",
   "default_phase": "06_joinable_npcs",
   "default_order_weight": 70,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Kelsey"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Kelsey/Solaufein Content: Banter and Romance Conflict OPTIONAL, RECOMMENDED ONLY for use with Solaufein V60 AND ABOVE"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Install Alternate Kelsey portrait set #1, by Karse Soze (hooded Kelsey)?"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate portraits"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Install Alternate Kelsey portrait set #2, by Frida"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate portraits"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Install Alternate Kelsey portrait set #3, by Indi"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate portraits"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Install Alternate Kelsey portrait set #4, by Wynne Lurty"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate portraits"
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Install Alternate Kelsey portrait set #5, by Cliffette"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate portraits"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Install Banter Accelerator script? (Increases the frequency of interparty banter both from Kelsey and other NPCs)"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Ascension-specific dialogue (Requires WeiDU Ascension, v1.4.12 or greater recommended)"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

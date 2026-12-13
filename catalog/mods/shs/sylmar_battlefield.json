@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "sylmar_battlefield",
+  "name": "Sylmar Battlefield",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "Sylmar-Battlefield",
+  "version": "v1.03a",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Sylmar-Battlefield"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Sylmar-Battlefield/releases/download/v1.03a/1SylmAlphaUP.zip",
+      "github_repo": "Spellhold-Studios/Sylmar-Battlefield",
+      "release_tag": "v1.03a",
+      "asset_glob": "1SylmAlphaUP.zip",
+      "archive_type": "zip",
+      "sha256": "584c076941978451326084db3116a85c5eb59e630a0f9b11239bed0c1e5176ca",
+      "size_bytes": 4136467
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Sylmar - Elves vs Orcs"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "1sylm"
+  ]
+}

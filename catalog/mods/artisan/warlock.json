@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "warlock",
+  "name": "Warlock",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "warlock",
+    "artisan"
+  ],
+  "summary": "Warlock class/kit for EE/EET.",
+  "version": "v2.51",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/Warlock/archive/refs/tags/v2.51.zip",
+      "github_repo": "TheArtisanBG/Warlock",
+      "release_tag": "v2.51",
+      "asset_glob": "v2.51.zip",
+      "archive_type": "zip",
+      "sha256": "40cbb40a55d6b740cfc094277e9fe1299d7005a21d31c01c46f22c25620c4fbc",
+      "size_bytes": 53632160
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 44,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Warlock Kit"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "c0warlock"
+  ]
+}

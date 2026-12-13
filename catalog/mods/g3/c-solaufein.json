@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "c#solaufein",
+  "name": "Solaufein's Rescue",
+  "publisher_id": "g3",
+  "authors": [
+    "jastey"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bg2"
+  ],
+  "summary": "Joinable Solaufein NPC and Underdark quest.",
+  "version": "v5",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/npcs/solaufein/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gitjas/Solaufeins_Rescue_NPC/releases/download/v5/solaufeins-rescue-jasteys-solaufein-npc-mod-for-bgii-5.0.iemod",
+      "github_repo": "Gitjas/Solaufeins_Rescue_NPC",
+      "release_tag": "v5",
+      "asset_glob": "solaufeins-rescue-jasteys-solaufein-npc-mod-for-bgii-5.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "e1b62bd832e389965c0a8e1373cbcff9cfa7e33fb5cd10804d18f4e89d2a45c3",
+      "size_bytes": 38817283
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 85,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Solaufein's Rescue: Jastey's Solaufein NPC for BGII"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Give Solaufein in Ust Natha the Mod's Portrait"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Enable Drider Animations in this Mod"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Install alternative portrait #2 from Chinasky"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Install Detection for Drow PC"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

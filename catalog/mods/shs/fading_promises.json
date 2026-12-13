@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "fading_promises",
+  "name": "Fading Promises",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest"
+  ],
+  "summary": "This Baldur's Gate II mod adds a quest and a series of encounters with a talkative ghost, Aidan, a fallen paladin of Amaunator.",
+  "version": "v9",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Fading-Promises"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Fading-Promises/releases/download/v9/fading-promises-v9.iemod",
+      "github_repo": "Spellhold-Studios/Fading-Promises",
+      "release_tag": "v9",
+      "asset_glob": "fading-promises-v9.iemod",
+      "archive_type": "iemod",
+      "sha256": "d28c94aa9303fc5a1912c1e820d7cf1abe6e114674437b1264c4dc2d5dd7e384",
+      "size_bytes": 7893303
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Fading Promises"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "fadingpromises"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "tiax_for_bgii",
+  "name": "Tiax for BGII",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "An NPC mod for Baldur's Gate II (BGII, BGT, BGII:EE, EET)!",
+  "version": "v6",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/Tiax_for_BGII"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/Tiax_for_BGII/releases/download/v6/Tiax_v6.zip",
+      "github_repo": "Pocket-Plane-Group/Tiax_for_BGII",
+      "release_tag": "v6",
+      "asset_glob": "Tiax_v6.zip",
+      "archive_type": "zip",
+      "sha256": "6a1769928345d3a2641145bb67bdfe2c242b0f63e6340673362e7d1d4b6f3274",
+      "size_bytes": 8304518
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Tiax NPC MOD for Baldur's Gate II"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "COPY ~Tiax/Characters/O#Tiax25.cre~ ~override/O#Tiax25.cre"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "tiax"
+  ]
+}

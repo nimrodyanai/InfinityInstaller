@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "korgan_friendship",
+  "name": "Korgan Friendship",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter"
+  ],
+  "summary": "This mod adds a series of dialogues with Korgan.",
+  "version": "v1.6",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Korgan-Friendship"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Korgan-Friendship/releases/download/v1.6/korgan-friendship-v1.6.iemod",
+      "github_repo": "Spellhold-Studios/Korgan-Friendship",
+      "release_tag": "v1.6",
+      "asset_glob": "korgan-friendship-v1.6.iemod",
+      "archive_type": "iemod",
+      "sha256": "a33788068a8035ac857bcc2669ee6444cd9787ca4bd4e7cc2609367eafe1d6ca",
+      "size_bytes": 876801
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 1"
+      },
+      "label": "korgan_friendship"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "korganfriendship"
+  ]
+}

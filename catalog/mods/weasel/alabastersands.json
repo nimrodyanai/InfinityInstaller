@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "alabastersands",
+  "name": "Alabaster Sands",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "ATHKATLAN GROUNDS: ALABASTER SANDS INTRODUCTION: Alabaster Sands is a small quest mod from the Athkatlan Grounds quest mod series, which adds new areas and quests to Shadow of Amn&#8217;s main city location. There is one main quest, and a few smaller ones, all oriented around the titular area, which",
+  "version": "2.0",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/alabaster-sands/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/alabaster-sands/?wpdmdl=593",
+      "archive_type": "zip",
+      "sha256": "dd7d2d5b6d660f6bb392c7241270516c5f664b50fd478a96d03dda3a1edeafbc",
+      "size_bytes": 16286597
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "04_big_quests",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 1001"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 1000"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 1002"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 1000"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

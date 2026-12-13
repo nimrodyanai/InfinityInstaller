@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "spell50",
+  "name": "spell50",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "Quite a few priest, druid and mage spells are extended (linearly) in all respects up to 50th level. For example, a 50th level mage casting Fireball does 50d6 damage (save for half). A 50th level mage casting Blur gains the blur benefits for 150 rounds. Note that this applies to you and to your enemies.",
+  "version": "v8",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/spell50"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/spell50/releases/download/v8/spell50-v8.iemod",
+      "github_repo": "Pocket-Plane-Group/spell50",
+      "release_tag": "v8",
+      "asset_glob": "spell50-v8.iemod",
+      "archive_type": "iemod",
+      "sha256": "18aa2560cf4ec4a3b67707b59737e97959c324a4cf4691d7766ab4065e1aaaa6",
+      "size_bytes": 894582
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "50"
+      },
+      "label": "ww_spell-50",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Set the Spell Level Cap to:"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "40"
+      },
+      "label": "ww_spell-40",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Set the Spell Level Cap to:"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "30 [IWD default]"
+      },
+      "label": "ww_spell-30",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Set the Spell Level Cap to:"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "20 [BG/BG2 default]"
+      },
+      "label": "ww_spell-20",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Set the Spell Level Cap to:"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "1"
+      },
+      "label": "ww_spell-1",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Set the Spell Level Cap to:"
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Use Custom Spell Cap"
+      },
+      "label": "ww_spell-custom",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Set the Spell Level Cap to:"
+    },
+    {
+      "designated": 10000,
+      "name": {
+        "en": "Internal Info Tool"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

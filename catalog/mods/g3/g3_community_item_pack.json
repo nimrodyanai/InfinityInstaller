@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "g3_community_item_pack",
+  "name": "G3 Community Item Pack",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items"
+  ],
+  "summary": "Welcome to the G3 Community Item Pack, a WeiDU compilation of items submitted by players, and created (for the most part) live on stream to showcase how to make Infinity Engine mods. The items are intended for Baldur's Gate II, original or Enhanced Edition. ",
+  "version": "v2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/G3_Community_Item_Pack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/G3_Community_Item_Pack/releases/download/v2/g3cip-v2.iemod",
+      "github_repo": "Gibberlings3/G3_Community_Item_Pack",
+      "release_tag": "v2",
+      "asset_glob": "g3cip-v2.iemod",
+      "archive_type": "iemod",
+      "sha256": "fcb8d990b7b75168a6feb71bcca34abdd0ac42b12167b5985b6e82eec1d8ade1",
+      "size_bytes": 1439406
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Items can summon Cowled Wizards"
+      },
+      "label": "g3_community_item_pack_yes_cw",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "G3 Community Item Pack",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Items do not summon Cowled Wizards"
+      },
+      "label": "g3_community_item_pack_no_cw",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "G3 Community Item Pack",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "g3cip"
+  ]
+}

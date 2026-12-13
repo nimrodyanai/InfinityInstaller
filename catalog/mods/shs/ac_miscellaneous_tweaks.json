@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "id": "ac_miscellaneous_tweaks",
+  "name": "AC Miscellaneous Tweaks",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": "A motley collection of tweaks for all Baldur's Gate games, classic or enhanced.",
+  "version": "v1.25",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/AC-Miscellaneous-Tweaks"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/AC-Miscellaneous-Tweaks/releases/download/v1.25/AC-Miscellaneous-v1.25.iemod",
+      "github_repo": "Spellhold-Studios/AC-Miscellaneous-Tweaks",
+      "release_tag": "v1.25",
+      "asset_glob": "AC-Miscellaneous-v1.25.iemod",
+      "archive_type": "iemod",
+      "sha256": "3601445656a4d601826ebdf9a9e4e2441b31e61e0d9e75a183f21c44372b61c0",
+      "size_bytes": 37619444
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "Miscellaneous Tweaks"
+      }
+    },
+    {
+      "designated": 201,
+      "name": {
+        "en": "Restore BG1 portraits and colors for all"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Use BG/SOD Portraits in SoA/ToB"
+    },
+    {
+      "designated": 202,
+      "name": {
+        "en": "Restore BG1 portraits and colors; SOD for Imoen"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Use BG/SOD Portraits in SoA/ToB"
+    },
+    {
+      "designated": 203,
+      "name": {
+        "en": "Restore BG1 portraits and colors; SOD for Viconia"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Use BG/SOD Portraits in SoA/ToB"
+    },
+    {
+      "designated": 204,
+      "name": {
+        "en": "Restore BG1 portraits and colors; SOD for Imoen and Viconia"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Use BG/SOD Portraits in SoA/ToB"
+    },
+    {
+      "designated": 1300,
+      "name": {
+        "en": "EE Character Portraits for SoA/ToB and BGT"
+      }
+    },
+    {
+      "designated": 1200,
+      "name": {
+        "en": "EE Soundsets for BGT"
+      }
+    },
+    {
+      "designated": 300,
+      "name": {
+        "en": "Use original portraits for EE NPCs"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1600,
+      "name": {
+        "en": "Pure SoD soundset"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "SoD soundset for BG:EE",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1700,
+      "name": {
+        "en": "Mixed SoD/BG:EE soundset"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "SoD soundset for BG:EE",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 400,
+      "name": {
+        "en": "Use EE colors for joinable NPCs"
+      }
+    },
+    {
+      "designated": 500,
+      "name": {
+        "en": "EE-style descriptions"
+      }
+    },
+    {
+      "designated": 1400,
+      "name": {
+        "en": "EE Slings"
+      }
+    },
+    {
+      "designated": 600,
+      "name": {
+        "en": "BG-style archery for SoA/ToB"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 700,
+      "name": {
+        "en": "Restore BG/BGII inventory icons and colors"
+      }
+    },
+    {
+      "designated": 800,
+      "name": {
+        "en": "Restore BG Flaming Fist & Amnian Soldier appearance"
+      }
+    },
+    {
+      "designated": 1100,
+      "name": {
+        "en": "Dragon Breath Fix"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1000,
+      "name": {
+        "en": "Random Stuff No-one Wants"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1500,
+      "name": {
+        "en": "Revenant Animation Fix"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "miscellaneous"
+  ]
+}

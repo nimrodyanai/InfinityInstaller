@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "sarah",
+  "name": "Sarah",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content"
+  ],
+  "summary": " This mod will add Sarah, a young but independent ranger to Baldur's Gate II.",
+  "version": "v8",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Sarah"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Sarah/releases/download/v8/sarah-npc-romance-mod-for-bg2-tob-v8.iemod",
+      "github_repo": "Gibberlings3/Sarah",
+      "release_tag": "v8",
+      "asset_glob": "sarah-npc-romance-mod-for-bg2-tob-v8.iemod",
+      "archive_type": "iemod",
+      "sha256": "061b1da90d8cd58caf7ef3c3f8f4ab225dce2c6b2e528eec656a9465b0d33811",
+      "size_bytes": 58496710
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Use original audio"
+      },
+      "label": "c#_sarah_original_audio",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Sarah NPC Romance Mod for BG2:ToB",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Use revised audio from HalmyLyseas"
+      },
+      "label": "c#_sarah_revised_audio",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Sarah NPC Romance Mod for BG2:ToB",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "sarahtob"
+  ]
+}

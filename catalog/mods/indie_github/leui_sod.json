@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "leui_sod",
+  "name": "lefreut's Enhanced UI (SoD skin)",
+  "publisher_id": "indie_github",
+  "authors": [
+    "lefreut"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "ui",
+    "leui",
+    "sod"
+  ],
+  "summary": "Siege of Dragonspear-skinned Enhanced UI for BGEE/SoD/BG2EE/EET.",
+  "version": "v4.9.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/r-e-d/LeUI-SoD"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/r-e-d/LeUI-SoD/releases/download/v4.9.1/lefreuts-enhanced-ui-sod-skin-4.9.1.iemod",
+      "github_repo": "r-e-d/LeUI-SoD",
+      "release_tag": "v4.9.1",
+      "asset_glob": "lefreuts-enhanced-ui-sod-skin-4.9.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "09de7721be81fc0df25564ec050d0f9187708fa061a3d69ac846f5f9bacfbbc0",
+      "size_bytes": 19539697
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 22,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "lefreut's Enhanced UI (SoD skin) - Core component"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET",
+        "SOD"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "lefreut's Enhanced UI (SoD skin) - BG2 vanilla bams for spells"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET",
+        "SOD"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "lefreut's Enhanced UI (SoD skin) - BG2 vanilla fonts for descriptions"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET",
+        "SOD"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "leui-sod"
+  ]
+}

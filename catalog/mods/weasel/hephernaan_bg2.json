@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "hephernaan_bg2",
+  "name": "Hephernaan BG2",
+  "publisher_id": "weasel",
+  "authors": [
+    "Lava Del'Vortel"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "weasel"
+  ],
+  "summary": "Welcome back Hephernaan, a devil known from the Siege of Dragonspear campaign. Are you ready to make a great risk and let the evil puppetmaster into your group?",
+  "version": "4.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/hephernaan-bg2/"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://downloads.weaselmods.net/download/hephernaan-bg2/?wpdmdl=281",
+      "archive_type": "zip",
+      "sha256": "8cf4735a1b17a982973f9723ed4c1bfce1c009bd38ba658cd547e8d3254e5ef8",
+      "size_bytes": 12064810
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Return of Hephernaan - a Baldur's Gate 2: EE NPC mod"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Player-Initiated Dialogues for Hephernaan"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+}

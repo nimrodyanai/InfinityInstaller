@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "candlekeeprevisited",
+  "name": "Candlekeep Revisited",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "bg1",
+    "artisan"
+  ],
+  "summary": "Expands the BG1 Candlekeep tutorial chapter.",
+  "version": "git-97bb6d38e06e",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/Candlekeep-Revisited/archive/97bb6d38e06e4f11e689247f22dc2ef688c6f382.zip",
+      "github_repo": "TheArtisanBG/Candlekeep-Revisited",
+      "release_tag": "git-97bb6d38e06e",
+      "asset_glob": "97bb6d38e06e4f11e689247f22dc2ef688c6f382.zip",
+      "archive_type": "zip",
+      "sha256": "6509aab4f643a58b471481b516b44adb9dd95fb5e19cc61c49457a6395722b44",
+      "size_bytes": 6663480
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 25,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Candlekeep Revisited: BG1 Prologue Expansion"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Candlekeep Revisited: BG1 Expanded Starting Sequence"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Candlekeep Revisited: Osprey joinable NPC for SoD"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Candlekeep Revisited: New Portraits for Arkanis, Canderous, Deder, Mordaine, Osprey"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Candlekeep Revisited: Osprey for SoD - Crossmod with Lava's Arkanis"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "candlekeep_revisited"
+  ]
+}

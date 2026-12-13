@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "hexxat_friendship",
+  "name": "Hexxat Friendship",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter"
+  ],
+  "summary": "A mod for BG2:EE that adds a friendship with the mysterious thief, Hexxat.",
+  "version": "v1.2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Hexxat-Friendship"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Hexxat-Friendship/releases/download/v1.2/HexxatFriendship-v1.2.iemod",
+      "github_repo": "Spellhold-Studios/Hexxat-Friendship",
+      "release_tag": "v1.2",
+      "asset_glob": "HexxatFriendship-v1.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "280b5d8e288d1de8de2bbe31ec4b5a36accb9427d906ec8de25a649fc89f2608",
+      "size_bytes": 46282
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Hexxat Friendship for BG2EE"
+      },
+      "label": "hexxat_friendship"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "hexxatfriendship"
+  ]
+}

@@ -45,11 +45,74 @@
       "sha256": "e1fb57a4996046295fa18689aa44557c961a3239e7d779c8c3c759ff644e41e6"
     }
   ],
-  "label_type": "designated_only",
+  "label_type": "globally_unique",
   "default_phase": "06_joinable_npcs",
   "default_order_weight": 75,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Grey The Dog NPC"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "C#GREY"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "c#greyJ"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Grey the Dog: Crossmod Content"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Alternative #1: Original with Red Bandana, by Rabain"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Grey the Dog: Alternate Portrait"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Alternative #2: Original with Black Bandana, by Rabain (edited by Acifer)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Grey the Dog: Alternate Portrait"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Default Portrait: Newly Done with Collar, by Acifer (is included in the main component)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Grey the Dog: Alternate Portrait"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Component DESIGNATED/LABEL lists are filled after live tp2 reconciliation (Milestone 1). Link-only: archives stay on the publisher host."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
 }

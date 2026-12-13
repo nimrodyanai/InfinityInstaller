@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "darian_npc",
+  "name": "Darian NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc"
+  ],
+  "summary": "A mod for Baldur's Gate II that introduces Darian, an aloof warrior from the enigmatic Avariel elves, as a joinable NPC.",
+  "version": "v2.5",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Darian-NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Darian-NPC/releases/download/v2.5/darian-v2.5.iemod",
+      "github_repo": "Spellhold-Studios/Darian-NPC",
+      "release_tag": "v2.5",
+      "asset_glob": "darian-v2.5.iemod",
+      "archive_type": "iemod",
+      "sha256": "dc857e0091240107d6f0dcbd0bb872e98917c78e803fef085a25593d18722f2e",
+      "size_bytes": 6058506
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Darian NPC Mod for BGII: SoA & ToB"
+      },
+      "label": "t1-Darian-Main",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Change Darian's class to Trueclass Ranger"
+      },
+      "label": "t1-Darian-Ranger",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install alternate class for Darian?"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Change Darian's class to Ranger/Cleric"
+      },
+      "label": "t1-Darian-Ranger-Cleric",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install alternate class for Darian?"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Change Darian's class to Stalker"
+      },
+      "label": "t1-Darian-Stalker",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install alternate class for Darian?"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Sarah NPC Crossmod"
+      },
+      "label": "t1-Darian-Sarah-Crossmod"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "darian"
+  ]
+}

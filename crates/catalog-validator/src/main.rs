@@ -264,12 +264,12 @@ fn validate_cmd(
         }
     }
 
-    if mods.len() < 50 || mods.len() > 75 {
+    if mods.len() < 50 {
         findings.push(Finding {
             level: "warning",
             path: "catalog/mods".into(),
             message: format!(
-                "Milestone 0 target is 50–75 seed mods; found {}",
+                "Catalog is below the Milestone 0 floor of 50 reviewed mods; found {}",
                 mods.len()
             ),
         });
@@ -737,7 +737,7 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: {que
 
 | Metric | Value |
 | --- | --- |
-| Seed mods | {mod_count} |
+| Mods | {mod_count} |
 | Errors | {errors} |
 | Warnings | {warnings} |
 | Sources missing SHA-256 | {missing_sha} |
@@ -758,8 +758,10 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: {que
 
 ## Remaining catalog gaps
 
-- Full WeiDU `DESIGNATED`/`LABEL` component trees are intentionally sparse until live `.tp2` reconciliation (Milestone 1).
-- Some GitHub-hosted mods (Artisan, Unearthed Arcana, Weasel) ship via homepage or tag-only releases; those entries use `manual_browser` until an official asset SHA-256 is recorded.
+- Component `DESIGNATED`/`LABEL` trees are filled from official GitHub `.tp2` and publisher zips when those files are obtainable. A few self-extracting SHS archives still have sparse English names until live WeiDU JSON in Milestone 1.
+- Portrait packs, IWD/PST-only mods, original-engine tools, BGT-WeiDU, BG2 Fixpack, and BWS/BWP archives remain out of this batch.
+- Forum-only or tokenized hosts without a stable GitHub Release / Weasel `wpdmdl` URL still need a later pin (Beamdog, Morpheus, some SHS forum mirrors).
+- Further independent GitHub authors (Skitia, BGforgeNet, Black-Wyrm-Lair, and remaining Argent77/Gitjas utilities) are not in this batch.
 - BWS/BWP `Connections` are not imported as truth; use `catalog-validator import-bws` and mark `unverified`.
 - Ed25519 catalog signatures are Milestone 1.
 "#,

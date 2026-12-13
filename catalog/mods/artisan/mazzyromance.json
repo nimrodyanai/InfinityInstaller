@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "mazzyromance",
+  "name": "Mazzy Romance",
+  "publisher_id": "artisan",
+  "authors": [
+    "The Artisan"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "mazzy",
+    "artisan"
+  ],
+  "summary": "Mazzy romance for BG2EE.",
+  "version": "git-a70bb801f968",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://artisans-corner.com/"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/TheArtisanBG/Mazzy-Romance-BG2EE/archive/a70bb801f9687a32ffc635189bbeaec5570bccb7.zip",
+      "github_repo": "TheArtisanBG/Mazzy-Romance-BG2EE",
+      "release_tag": "git-a70bb801f968",
+      "asset_glob": "a70bb801f9687a32ffc635189bbeaec5570bccb7.zip",
+      "archive_type": "zip",
+      "sha256": "fea332b5b8dafa817cdc7a6f4b17f0bfc7342361c0e61ab6a35d8c692b772784",
+      "size_bytes": 2383138
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 62,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Mazzy Romance for Baldur's Gate II by The Artisan"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "tp2_aliases": [
+    "artisans_mazzyrom"
+  ]
+}
