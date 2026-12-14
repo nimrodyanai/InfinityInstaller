@@ -35,15 +35,21 @@ fn emit_line(on_line: Option<&ProgressLineFn>, logger: &Logger, msg: &str) {
 }
 
 /// Human-readable download progress for Logs UI (throttled by caller).
-pub fn format_download_progress(written: u64, size_bytes: Option<u64>) -> String {
+///
+/// `label` should identify the mod/tool and archive, e.g. `eet · lin-EET-v15.0.zip`.
+pub fn format_download_progress(
+    label: &str,
+    written: u64,
+    size_bytes: Option<u64>,
+) -> String {
     let mb = written as f64 / (1024.0 * 1024.0);
     match size_bytes {
         Some(total) if total > 0 => {
             let total_mb = total as f64 / (1024.0 * 1024.0);
             let pct = ((written as f64 / total as f64) * 100.0).min(100.0);
-            format!("Download progress: {mb:.1}/{total_mb:.1} MB ({pct:.0}%)")
+            format!("Download progress [{label}]: {mb:.1}/{total_mb:.1} MB ({pct:.0}%)")
         }
-        _ => format!("Download progress: {mb:.1} MB"),
+        _ => format!("Download progress [{label}]: {mb:.1} MB"),
     }
 }
 
@@ -316,6 +322,7 @@ fn download_url(
     logger: &Logger,
     size_bytes: Option<u64>,
     on_line: Option<&ProgressLineFn>,
+    progress_label: &str,
 ) -> Result<()> {
     net_guard::preflight_https_url(url)?;
     if let Some(parent) = dest.parent() {
@@ -329,7 +336,7 @@ fn download_url(
     emit_line(
         on_line,
         logger,
-        &format!("Downloading {url} (stream cap {cap} bytes)"),
+        &format!("Downloading [{progress_label}] {url} (stream cap {cap} bytes)"),
     );
     let response = net_guard::https_get(
         url,
@@ -352,6 +359,10 @@ fn download_url(
     let mut written: u64 = 0;
     let mut last_emit = Instant::now();
     let mut last_emit_bytes: u64 = 0;
+    let mut last_file_flush = Instant::now();
+    // Emit the first progress line as soon as bytes land so Logs are not quiet
+    // for the first half-second of a multi-minute fetch.
+    let mut emitted_progress = false;
     loop {
         let n = reader
             .read(&mut buf)
@@ -377,15 +388,26 @@ fn download_url(
             return Err(BgmmError::Io(e));
         }
         // Throttled progress keeps the Logs UI alive during multi-minute downloads
-        // without flooding IPC (≤ ~2 Hz, or every 2 MiB).
-        let due = written.saturating_sub(last_emit_bytes) >= DOWNLOAD_PROGRESS_BYTES
+        // without flooding IPC (≤ ~2 Hz, or every 2 MiB). Always log + emit so the
+        // live panel and bgmm-*.log stay in sync (prior bug: UI-only progress).
+        let due = !emitted_progress
+            || written.saturating_sub(last_emit_bytes) >= DOWNLOAD_PROGRESS_BYTES
             || last_emit.elapsed() >= DOWNLOAD_PROGRESS_EVERY;
         if due {
-            if let Some(cb) = on_line {
-                cb(&format_download_progress(written, size_bytes));
-            }
+            emit_line(
+                on_line,
+                logger,
+                &format_download_progress(progress_label, written, size_bytes),
+            );
+            emitted_progress = true;
             last_emit = Instant::now();
             last_emit_bytes = written;
+            // Batch INFO flush is every 64 lines; force ~2s so bgmm-*.log
+            // mirrors live progress during multi-minute GitHub fetches.
+            if last_file_flush.elapsed() >= Duration::from_secs(2) {
+                logger.flush();
+                last_file_flush = Instant::now();
+            }
         }
     }
     if let Err(e) = file.flush() {
@@ -416,34 +438,37 @@ fn download_url(
     emit_line(
         on_line,
         logger,
-        &format!("Download complete: {mb:.1} MB → {}", dest.display()),
+        &format!("Download complete [{progress_label}]: {mb:.1} MB → {}", dest.display()),
     );
     Ok(())
 }
 
 /// Ensure the archive is present under `downloads_dir` and matches the pinned SHA-256.
+///
+/// `progress_label` is shown in live Log / file log progress lines (mod id + filename).
 pub fn ensure_downloaded(
     downloads_dir: &Path,
     source: &DownloadSource,
     logger: &Logger,
     on_line: Option<&ProgressLineFn>,
+    progress_label: &str,
 ) -> Result<(PathBuf, PrepareStep)> {
     fs::create_dir_all(downloads_dir)?;
     let dest = download_path(downloads_dir, source);
+    let file_name = filename_for(source);
     if dest.is_file() {
-        if let Some(cb) = on_line {
-            cb(&format!(
-                "Verifying cached download {}",
-                filename_for(source)
-            ));
-        }
+        emit_line(
+            on_line,
+            logger,
+            &format!("Verifying cached download [{progress_label}] {file_name}"),
+        );
         match verify_sha256(&dest, &source.sha256) {
             Ok(()) => {
                 return Ok((
                     dest.clone(),
                     PrepareStep {
                         kind: "download".into(),
-                        id: filename_for(source),
+                        id: file_name,
                         status: "cached".into(),
                         message: format!("Reused verified download {}", dest.display()),
                         path: Some(dest.display().to_string()),
@@ -458,10 +483,17 @@ pub fn ensure_downloaded(
             }
         }
     }
-    download_url(&source.url, &dest, logger, source.size_bytes, on_line)?;
+    download_url(
+        &source.url,
+        &dest,
+        logger,
+        source.size_bytes,
+        on_line,
+        progress_label,
+    )?;
     if artifact_missing_or_unreadable(&dest) {
         return Err(av_block_missing_artifact(
-            &format!("Download `{}`", filename_for(source)),
+            &format!("Download `{file_name}`"),
             &dest,
             Some(&source.sha256),
         ));
@@ -470,24 +502,23 @@ pub fn ensure_downloaded(
         if let Ok(meta) = fs::metadata(&dest) {
             if meta.len() == 0 || (expected_size > 0 && meta.len() < expected_size / 4) {
                 return Err(av_block_missing_artifact(
-                    &format!("Download `{}`", filename_for(source)),
+                    &format!("Download `{file_name}`"),
                     &dest,
                     Some(&source.sha256),
                 ));
             }
         }
     }
-    if let Some(cb) = on_line {
-        cb(&format!(
-            "Verifying SHA-256 for {}",
-            filename_for(source)
-        ));
-    }
+    emit_line(
+        on_line,
+        logger,
+        &format!("Verifying SHA-256 for [{progress_label}] {file_name}"),
+    );
     verify_sha256(&dest, &source.sha256).map_err(|e| {
         // File vanished between write and hash — treat as likely quarantine, not a pin typo.
         if artifact_missing_or_unreadable(&dest) {
             return av_block_missing_artifact(
-                &format!("Download `{}`", filename_for(source)),
+                &format!("Download `{file_name}`"),
                 &dest,
                 Some(&source.sha256),
             );
@@ -499,7 +530,7 @@ pub fn ensure_downloaded(
         dest.clone(),
         PrepareStep {
             kind: "download".into(),
-            id: filename_for(source),
+            id: file_name,
             status: "downloaded".into(),
             message: format!("Downloaded and verified {}", dest.display()),
             path: Some(dest.display().to_string()),
@@ -1049,8 +1080,14 @@ pub fn ensure_weidu_tool(
     }
 
     // Tools stay in portable bgmm-data; mod archives go under the Active copy.
-    let (archive, dl_step) =
-        ensure_downloaded(&paths.downloads_dir(), &source, logger, on_line)?;
+    let weidu_label = format!("weidu · {}", filename_for(&source));
+    let (archive, dl_step) = ensure_downloaded(
+        &paths.downloads_dir(),
+        &source,
+        logger,
+        on_line,
+        &weidu_label,
+    )?;
     steps.push(dl_step);
 
     if artifact_missing_or_unreadable(&archive) {
@@ -1142,7 +1179,9 @@ pub fn prepare_one_mod(
         &format!("Preparing mod `{mod_id}` for install"),
     );
     let source = mod_sources(bundle, mod_id)?;
-    let (archive, dl_step) = ensure_downloaded(&downloads_dir, &source, logger, on_line)?;
+    let progress_label = format!("{mod_id} · {}", filename_for(&source));
+    let (archive, dl_step) =
+        ensure_downloaded(&downloads_dir, &source, logger, on_line, &progress_label)?;
     let mut steps = vec![PrepareStep {
         kind: "download".into(),
         id: mod_id.to_string(),
@@ -1249,11 +1288,19 @@ mod tests {
 
     #[test]
     fn download_progress_format_includes_percent_when_sized() {
-        let with_total = format_download_progress(50 * 1024 * 1024, Some(200 * 1024 * 1024));
+        let with_total = format_download_progress(
+            "eet · lin-EET-v15.0.zip",
+            50 * 1024 * 1024,
+            Some(200 * 1024 * 1024),
+        );
+        assert!(with_total.contains("eet · lin-EET-v15.0.zip"));
         assert!(with_total.contains("50.0/200.0 MB"));
         assert!(with_total.contains("(25%)"));
-        let unknown = format_download_progress(3 * 1024 * 1024, None);
-        assert_eq!(unknown, "Download progress: 3.0 MB");
+        let unknown = format_download_progress("weidu · weidu.zip", 3 * 1024 * 1024, None);
+        assert_eq!(
+            unknown,
+            "Download progress [weidu · weidu.zip]: 3.0 MB"
+        );
         assert!(DOWNLOAD_PROGRESS_EVERY >= Duration::from_millis(250));
         assert!(DOWNLOAD_PROGRESS_BYTES >= 1024 * 1024);
     }
