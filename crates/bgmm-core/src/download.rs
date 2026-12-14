@@ -15,6 +15,10 @@ use sha2::{Digest, Sha256};
 use crate::catalog::CatalogBundle;
 use crate::error::{BgmmError, Result};
 use crate::game::{assert_not_original, require_originals_for_live_install, SourcePaths};
+use crate::local_pins::{
+    commit_local_pin, fetch_github_latest_release, github_repo_from_source,
+    is_github_release_source, plan_github_pin_refresh, LocalSourcePin, LocalSourcePinStore,
+};
 use crate::logging::Logger;
 use crate::net_guard::{self, stream_size_cap, GLOBAL_DOWNLOAD_MAX_BYTES};
 use crate::path_guard::{assert_configured_clone, safe_archive_rel_path};
@@ -86,6 +90,15 @@ pub struct DownloadSource {
     pub size_bytes: Option<u64>,
     pub platform_filter: Vec<String>,
     pub asset_glob: Option<String>,
+    /// `owner/repo` when `kind` is `github_release` (optional; may be inferred from URL).
+    pub github_repo: Option<String>,
+    pub release_tag: Option<String>,
+}
+
+/// Optional context: on SHA-256 mismatch, try a GitHub latest-release local pin refresh.
+pub struct GithubPinRefreshCtx<'a> {
+    pub paths: &'a PortablePaths,
+    pub mod_id: &'a str,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -189,6 +202,14 @@ fn parse_source(src: &Value) -> Result<DownloadSource> {
             .get("asset_glob")
             .and_then(|v| v.as_str())
             .map(|s| s.to_string()),
+        github_repo: src
+            .get("github_repo")
+            .and_then(|v| v.as_str())
+            .map(|s| s.to_string()),
+        release_tag: src
+            .get("release_tag")
+            .and_then(|v| v.as_str())
+            .map(|s| s.to_string()),
     })
 }
 
@@ -234,13 +255,42 @@ fn mod_entry<'a>(bundle: &'a CatalogBundle, mod_id: &str) -> Result<&'a Value> {
         .ok_or_else(|| BgmmError::NotCatalogReviewed(mod_id.into()))
 }
 
-fn mod_sources(bundle: &CatalogBundle, mod_id: &str) -> Result<DownloadSource> {
+fn mod_sources(
+    bundle: &CatalogBundle,
+    mod_id: &str,
+    paths: Option<&PortablePaths>,
+) -> Result<DownloadSource> {
     let entry = mod_entry(bundle, mod_id)?;
     let sources = entry
         .get("sources")
         .and_then(|v| v.as_array())
         .ok_or_else(|| BgmmError::msg(format!("mod `{mod_id}` has no sources")))?;
-    pick_source(sources).map_err(|e| BgmmError::msg(format!("mod `{mod_id}`: {e}")))
+    let mut source =
+        pick_source(sources).map_err(|e| BgmmError::msg(format!("mod `{mod_id}`: {e}")))?;
+    if let Some(paths) = paths {
+        if let Ok(store) = LocalSourcePinStore::load(paths) {
+            if let Some(pin) = store.find_for_mod(mod_id, &source.platform_filter) {
+                if !pin.sha256.is_empty() {
+                    apply_local_pin_to_download_source(&mut source, pin);
+                }
+            }
+        }
+    }
+    Ok(source)
+}
+
+fn apply_local_pin_to_download_source(source: &mut DownloadSource, pin: &LocalSourcePin) {
+    source.url = pin.url.clone();
+    source.sha256 = pin.sha256.to_ascii_lowercase();
+    if let Some(size) = pin.size_bytes {
+        source.size_bytes = Some(size);
+    }
+    if let Some(tag) = &pin.release_tag {
+        source.release_tag = Some(tag.clone());
+    }
+    if let Some(glob) = &pin.asset_glob {
+        source.asset_glob = Some(glob.clone());
+    }
 }
 
 fn tool_sources(bundle: &CatalogBundle, tool_id: &str) -> Result<DownloadSource> {
@@ -676,12 +726,25 @@ fn download_url_with_av_retry(
 /// Ensure the archive is present under `downloads_dir` and matches the pinned SHA-256.
 ///
 /// `progress_label` is shown in live Log / file log progress lines (mod id + filename).
+/// When `pin_refresh` is set (mods only) and the source is GitHub, a SHA mismatch may
+/// refresh a **local** pin from the latest matching release asset and retry once.
 pub fn ensure_downloaded(
     downloads_dir: &Path,
     source: &DownloadSource,
     logger: &Logger,
     on_line: Option<&ProgressLineFn>,
     progress_label: &str,
+) -> Result<(PathBuf, PrepareStep)> {
+    ensure_downloaded_inner(downloads_dir, source, logger, on_line, progress_label, None)
+}
+
+fn ensure_downloaded_inner(
+    downloads_dir: &Path,
+    source: &DownloadSource,
+    logger: &Logger,
+    on_line: Option<&ProgressLineFn>,
+    progress_label: &str,
+    pin_refresh: Option<&GithubPinRefreshCtx<'_>>,
 ) -> Result<(PathBuf, PrepareStep)> {
     fs::create_dir_all(downloads_dir)?;
     let dest = download_path(downloads_dir, source);
@@ -737,41 +800,244 @@ pub fn ensure_downloaded(
         logger,
         &format!("Verifying SHA-256 for [{progress_label}] {file_name}"),
     );
-    verify_sha256(&dest, &source.sha256).map_err(|e| {
-        // File vanished between write and hash — treat as likely quarantine, not a pin typo.
-        if artifact_missing_or_unreadable(&dest) {
-            return av_block_missing_artifact(
-                &format!("Download `{file_name}`"),
-                &dest,
-                Some(&source.sha256),
-            );
-        }
-        // Re-check HTML in case sniff missed a variant; still not AV.
-        if let Ok(prefix) = read_file_prefix(&dest, 1024) {
-            if looks_like_html_or_challenge(&prefix) {
-                let _ = fs::remove_file(&dest);
-                return BgmmError::msg(format!(
-                    "download blocked by host/WAF for `{file_name}`: HTML challenge page failed SHA-256 verify (expected {}). Open the publisher page in a browser, save the real archive, then retry.",
-                    source.sha256
+    match verify_sha256(&dest, &source.sha256) {
+        Ok(()) => Ok((
+            dest.clone(),
+            PrepareStep {
+                kind: "download".into(),
+                id: file_name,
+                status: "downloaded".into(),
+                message: format!("Downloaded and verified {}", dest.display()),
+                path: Some(dest.display().to_string()),
+            },
+        )),
+        Err(e) => {
+            // File vanished between write and hash — treat as likely quarantine, not a pin typo.
+            if artifact_missing_or_unreadable(&dest) {
+                return Err(av_block_missing_artifact(
+                    &format!("Download `{file_name}`"),
+                    &dest,
+                    Some(&source.sha256),
                 ));
             }
+            // Re-check HTML in case sniff missed a variant; still not AV / not a pin refresh.
+            if let Ok(prefix) = read_file_prefix(&dest, 1024) {
+                if looks_like_html_or_challenge(&prefix) {
+                    let _ = fs::remove_file(&dest);
+                    return Err(BgmmError::msg(format!(
+                        "download blocked by host/WAF for `{file_name}`: HTML challenge page failed SHA-256 verify (expected {}). Open the publisher page in a browser, save the real archive, then retry.",
+                        source.sha256
+                    )));
+                }
+            }
+
+            // GitHub-only: before a hard error, check latest release for a matching asset.
+            if let Some(ctx) = pin_refresh {
+                match try_github_pin_refresh_after_hash_mismatch(
+                    downloads_dir,
+                    source,
+                    &dest,
+                    &file_name,
+                    logger,
+                    on_line,
+                    progress_label,
+                    ctx,
+                ) {
+                    Ok(step) => return Ok(step),
+                    Err(refresh_err) => {
+                        logger.info(&format!(
+                            "GitHub pin refresh not applied for `{}`: {refresh_err}",
+                            ctx.mod_id
+                        ));
+                    }
+                }
+            }
+
+            // Clearer retry path: drop the bad cache so the next attempt re-fetches.
+            let _ = fs::remove_file(&dest);
+            Err(BgmmError::msg(format!(
+                "{e}. Cached file was removed; retry the download. If this repeats, the catalog pin or remote file may be wrong."
+            )))
         }
-        // Clearer retry path: drop the bad cache so the next attempt re-fetches.
-        let _ = fs::remove_file(&dest);
-        BgmmError::msg(format!(
-            "{e}. Cached file was removed; retry the download. If this repeats, the catalog pin or remote file may be wrong."
-        ))
-    })?;
+    }
+}
+
+/// On SHA mismatch for a GitHub mod source: match latest release asset, refresh local pin, retry once.
+fn try_github_pin_refresh_after_hash_mismatch(
+    downloads_dir: &Path,
+    source: &DownloadSource,
+    dest: &Path,
+    file_name: &str,
+    logger: &Logger,
+    on_line: Option<&ProgressLineFn>,
+    _progress_label: &str,
+    ctx: &GithubPinRefreshCtx<'_>,
+) -> Result<(PathBuf, PrepareStep)> {
+    if !is_github_release_source(&source.kind, &source.url) {
+        return Err(BgmmError::msg(
+            "source is not GitHub; curated catalog pin unchanged",
+        ));
+    }
+    let actual_sha = sha256_file(dest)?;
+    let actual_size = fs::metadata(dest).map(|m| m.len()).unwrap_or(0);
+    let repo = github_repo_from_source(source.github_repo.as_deref(), &source.url).ok_or_else(
+        || BgmmError::msg("cannot resolve github_repo for pin refresh"),
+    )?;
+
+    emit_line(
+        on_line,
+        logger,
+        &format!(
+            "SHA-256 mismatch for `{file_name}` — checking GitHub latest release for `{repo}` before failing…"
+        ),
+    );
+
+    let release = fetch_github_latest_release(&repo)?;
+    let planned = plan_github_pin_refresh(
+        ctx.mod_id,
+        &source.kind,
+        &source.url,
+        &source.sha256,
+        &actual_sha,
+        actual_size,
+        &source.platform_filter,
+        source.asset_glob.as_deref(),
+        source.github_repo.as_deref(),
+        &release,
+    )?;
+
+    emit_line(on_line, logger, &planned.user_message);
+
+    // Same URL rewrite: adopt actual hash, keep bytes, rewrite content-addressed path.
+    if !planned.pin.sha256.is_empty() {
+        commit_local_pin(ctx.paths, planned.pin.clone(), logger, &planned.user_message)?;
+        let mut refreshed = source.clone();
+        apply_local_pin_to_download_source(&mut refreshed, &planned.pin);
+        let new_dest = download_path(downloads_dir, &refreshed);
+        if new_dest != dest {
+            if let Some(parent) = new_dest.parent() {
+                fs::create_dir_all(parent)?;
+            }
+            if new_dest.exists() {
+                let _ = fs::remove_file(&new_dest);
+            }
+            fs::rename(dest, &new_dest)?;
+        }
+        verify_sha256(&new_dest, &refreshed.sha256)?;
+        return Ok((
+            new_dest.clone(),
+            PrepareStep {
+                kind: "download".into(),
+                id: filename_for(&refreshed),
+                status: "pin_refreshed".into(),
+                message: format!(
+                    "{} Verified {}",
+                    planned.user_message,
+                    new_dest.display()
+                ),
+                path: Some(new_dest.display().to_string()),
+            },
+        ));
+    }
+
+    // New asset URL: drop mismatched bytes, re-download, then commit pin with verified hash.
+    let _ = fs::remove_file(dest);
+    let mut refreshed = source.clone();
+    refreshed.url = planned.pin.url.clone();
+    refreshed.size_bytes = planned.pin.size_bytes.or(source.size_bytes);
+    refreshed.release_tag = planned.pin.release_tag.clone().or(source.release_tag.clone());
+    refreshed.asset_glob = planned
+        .pin
+        .asset_glob
+        .clone()
+        .or(source.asset_glob.clone());
+    // Temporary sha so download_path has a stable prefix; replaced after verify.
+    refreshed.sha256 = "0".repeat(64);
+
+    let retry_dest = download_path(downloads_dir, &refreshed);
+    let retry_name = filename_for(&refreshed);
+    let retry_label = format!("{} · {retry_name}", ctx.mod_id);
+    download_url_with_av_retry(
+        &refreshed.url,
+        &retry_dest,
+        logger,
+        refreshed.size_bytes,
+        on_line,
+        &retry_label,
+        None,
+    )?;
+    if artifact_missing_or_unreadable(&retry_dest) {
+        return Err(av_block_missing_artifact(
+            &format!("Download `{retry_name}` (after pin refresh)"),
+            &retry_dest,
+            None,
+        ));
+    }
+    // Build a temporary source for payload checks (sha unused for size/html).
+    reject_bad_download_payload(&retry_dest, &refreshed, &retry_name)?;
+    let new_sha = sha256_file(&retry_dest)?;
+    let new_size = fs::metadata(&retry_dest).map(|m| m.len()).unwrap_or(0);
+
+    let mut final_pin = planned.pin.clone();
+    final_pin.sha256 = new_sha.clone();
+    if final_pin.size_bytes.is_none() && new_size > 0 {
+        final_pin.size_bytes = Some(new_size);
+    }
+    let final_msg = format!(
+        "Local pin refreshed for `{}`: SHA-256 {} → {new_sha} (GitHub {} asset {}). Curated catalog pin unchanged; retry download verified.",
+        ctx.mod_id,
+        source.sha256,
+        final_pin.release_tag.as_deref().unwrap_or("latest"),
+        final_pin.asset_glob.as_deref().unwrap_or(retry_name.as_str())
+    );
+    commit_local_pin(ctx.paths, final_pin.clone(), logger, &final_msg)?;
+    emit_line(on_line, logger, &final_msg);
+
+    refreshed.sha256 = new_sha;
+    refreshed.size_bytes = final_pin.size_bytes;
+    let final_dest = download_path(downloads_dir, &refreshed);
+    if final_dest != retry_dest {
+        if let Some(parent) = final_dest.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        if final_dest.exists() {
+            let _ = fs::remove_file(&final_dest);
+        }
+        fs::rename(&retry_dest, &final_dest)?;
+    }
+    verify_sha256(&final_dest, &refreshed.sha256)?;
+
     Ok((
-        dest.clone(),
+        final_dest.clone(),
         PrepareStep {
             kind: "download".into(),
-            id: file_name,
-            status: "downloaded".into(),
-            message: format!("Downloaded and verified {}", dest.display()),
-            path: Some(dest.display().to_string()),
+            id: filename_for(&refreshed),
+            status: "pin_refreshed".into(),
+            message: format!("{final_msg} Verified {}", final_dest.display()),
+            path: Some(final_dest.display().to_string()),
         },
     ))
+}
+
+/// Like [`ensure_downloaded`], but enables GitHub local-pin refresh on SHA mismatch.
+pub fn ensure_downloaded_for_mod(
+    downloads_dir: &Path,
+    source: &DownloadSource,
+    logger: &Logger,
+    on_line: Option<&ProgressLineFn>,
+    progress_label: &str,
+    paths: &PortablePaths,
+    mod_id: &str,
+) -> Result<(PathBuf, PrepareStep)> {
+    let ctx = GithubPinRefreshCtx { paths, mod_id };
+    ensure_downloaded_inner(
+        downloads_dir,
+        source,
+        logger,
+        on_line,
+        progress_label,
+        Some(&ctx),
+    )
 }
 
 fn clear_dir(path: &Path) -> Result<()> {
@@ -1414,10 +1680,17 @@ pub fn prepare_one_mod(
         logger,
         &format!("Preparing mod `{mod_id}` for install"),
     );
-    let source = mod_sources(bundle, mod_id)?;
+    let source = mod_sources(bundle, mod_id, Some(paths))?;
     let progress_label = format!("{mod_id} · {}", filename_for(&source));
-    let (archive, dl_step) =
-        ensure_downloaded(&downloads_dir, &source, logger, on_line, &progress_label)?;
+    let (archive, dl_step) = ensure_downloaded_for_mod(
+        &downloads_dir,
+        &source,
+        logger,
+        on_line,
+        &progress_label,
+        paths,
+        mod_id,
+    )?;
     let mut steps = vec![PrepareStep {
         kind: "download".into(),
         id: mod_id.to_string(),
@@ -1461,7 +1734,6 @@ pub fn prepare_one_mod(
         path: Some(staged_tp2.display().to_string()),
     });
     emit_line(on_line, logger, &format!("staged_tp2 {mod_id}={rel}"));
-    let _ = paths;
     Ok(steps)
 }
 
@@ -1634,6 +1906,8 @@ mod tests {
             size_bytes: Some(16286597),
             platform_filter: vec![],
             asset_glob: None,
+            github_repo: None,
+            release_tag: None,
         };
         let name = filename_for(&weasel);
         assert_eq!(name, "alabaster-sands.zip");
@@ -1667,6 +1941,8 @@ mod tests {
             size_bytes: None,
             platform_filter: vec![],
             asset_glob: None,
+            github_repo: None,
+            release_tag: None,
         };
         assert_eq!(filename_for(&plain), "FooMod-v1.zip");
     }
@@ -1692,6 +1968,8 @@ mod tests {
             size_bytes: Some(16_286_597),
             platform_filter: vec![],
             asset_glob: None,
+            github_repo: None,
+            release_tag: None,
         };
         let err = reject_bad_download_payload(&path, &src, "alabaster-sands.zip").unwrap_err();
         assert!(!err.is_antivirus_likely_blocked());
@@ -1717,6 +1995,8 @@ mod tests {
             size_bytes: Some(10_000_000),
             platform_filter: vec![],
             asset_glob: None,
+            github_repo: None,
+            release_tag: None,
         };
         let err = reject_bad_download_payload(&path, &src, "mod.zip").unwrap_err();
         assert!(!err.is_antivirus_likely_blocked());

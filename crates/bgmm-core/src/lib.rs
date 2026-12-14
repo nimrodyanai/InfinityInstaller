@@ -16,6 +16,7 @@ pub mod download;
 pub mod error;
 pub mod game;
 pub mod link_health;
+pub mod local_pins;
 pub mod logging;
 pub mod net_guard;
 pub mod path_guard;
