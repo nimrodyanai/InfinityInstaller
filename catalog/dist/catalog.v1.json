@@ -100593,6 +100593,203 @@
       "index": 12
     }
   ],
+  "prepare_patches": [
+    {
+      "applies_when": {
+        "engine_has_get_ui_string": true
+      },
+      "attribution": "DragonspearUI issue #3 approach; reviewed for Infinity Installer prepare",
+      "id": "dragonspear_ui-t-alias-27",
+      "mod_id": "dragonspear_ui",
+      "operations": [
+        {
+          "after": true,
+          "anchor": "\\A`\\r?\\n",
+          "files": "**/*.menu",
+          "op": "insert",
+          "text": "if t == nil and getUiString ~= nil then t = getUiString end -- Infinity Installer: 2.7 compat alias\n"
+        }
+      ],
+      "reason": "EE 2.7 renamed UI t() to getUiString(); Dragonspear UI++ labels can render empty without an alias.",
+      "schema_version": 1,
+      "source_url": "https://github.com/Renegade0/DragonspearUI/issues/3",
+      "versions": "any"
+    },
+    {
+      "applies_when": {
+        "engine_has_get_ui_string": true
+      },
+      "attribution": "InfinityUI 1.24 release notes / 2.7 compat; reviewed for Infinity Installer prepare",
+      "id": "infinity_ui-t-alias-27",
+      "mod_id": "infinity_ui",
+      "operations": [
+        {
+          "after": true,
+          "anchor": "\\A`\\r?\\n",
+          "files": "content/UI.MENU",
+          "op": "insert",
+          "text": "if t == nil and getUiString ~= nil then t = getUiString end -- Infinity Installer: 2.7 compat alias\n"
+        }
+      ],
+      "reason": "Infinity UI++ ≤1.23 calls t(); EE 2.7 renamed it getUiString().",
+      "schema_version": 1,
+      "source_url": "https://github.com/Renegade0/InfinityUI/releases/tag/v1.24",
+      "versions": "<=1.23"
+    },
+    {
+      "applies_when": {},
+      "attribution": "Candlekeep WeiDU 251 Detectable Spells fix; reviewed for Infinity Installer prepare",
+      "id": "item_rev-ds-sort-stats-weidu251",
+      "mod_id": "item_rev",
+      "operations": [
+        {
+          "after": true,
+          "anchor": "DEFINE_ACTION_MACRO ds_sort_stats_ids BEGIN\\r?\\n",
+          "files": "ds/ds.tph",
+          "op": "insert",
+          "text": "ACTION_CLEAR_ARRAY stats // Infinity Installer: WeiDU 251 fix\n"
+        },
+        {
+          "files": "ds/ds.tph",
+          "op": "replace",
+          "pattern": "READ_2DA_ENTRIES_NOW stats 2(\\s+FOR \\(i=0;i<)stats(;i\\+=1\\) BEGIN\\s+READ_2DA_ENTRY_FORMER )stats( i 0 num\\s+READ_2DA_ENTRY_FORMER )stats( i 1 str)",
+          "with": "READ_2DA_ENTRIES_NOW ds_rows 2${1}ds_rows${2}ds_rows${3}ds_rows${4}"
+        }
+      ],
+      "reason": "WeiDU 251 Detectable Spells ds_sort_stats_ids corrupts STATS.IDS; clear/read via a separate array.",
+      "schema_version": 1,
+      "source_url": null,
+      "versions": "any"
+    },
+    {
+      "applies_when": {
+        "engine_has_get_ui_string": true
+      },
+      "attribution": "Candlekeep/IEX COMPAT_26 item H approach; reviewed for Infinity Installer prepare",
+      "id": "iwdification-sfo-specialist-anchor-27",
+      "mod_id": "iwdification",
+      "operations": [
+        {
+          "files": "**/ui_spell_system.tph",
+          "op": "replace",
+          "pattern": "REPLACE_TEXTUALLY EXACT_MATCH ~text lua \\\"t\\('SPECIALIST_SPELL_REQ'\\)\\\"~",
+          "with": "REPLACE_TEXTUALLY EXACT_MATCH ~text lua \"getUiString('SPECIALIST_SPELL_REQ')\"~"
+        }
+      ],
+      "reason": "IWDification SFO specialist anchor still targets t(); EE 2.7 uses getUiString().",
+      "schema_version": 1,
+      "source_url": null,
+      "versions": "any"
+    },
+    {
+      "applies_when": {
+        "engine_has_get_ui_string": true
+      },
+      "attribution": "LeUI PR #10 / EE Fixpack approach; reviewed for Infinity Installer prepare",
+      "id": "leui-t-alias-27",
+      "mod_id": "leui",
+      "operations": [
+        {
+          "after": true,
+          "anchor": "\\A`\\r?\\n",
+          "files": "copy/UI.menu",
+          "op": "insert",
+          "text": "if t == nil and getUiString ~= nil then t = getUiString end -- Infinity Installer: 2.7 compat alias\n"
+        }
+      ],
+      "reason": "EE 2.7 renamed UI t() to getUiString(); LeUI labels render empty without an alias.",
+      "schema_version": 1,
+      "source_url": "https://github.com/r-e-d/LeUI/pull/10",
+      "versions": "<=4.9.1"
+    },
+    {
+      "applies_when": {
+        "engine_has_get_ui_string": true
+      },
+      "attribution": "LeUI PR #10 / EE Fixpack approach; reviewed for Infinity Installer prepare",
+      "id": "leui_bg1ee-t-alias-27",
+      "mod_id": "leui_bg1ee",
+      "operations": [
+        {
+          "after": true,
+          "anchor": "\\A`\\r?\\n",
+          "files": "copy/UI.menu",
+          "op": "insert",
+          "text": "if t == nil and getUiString ~= nil then t = getUiString end -- Infinity Installer: 2.7 compat alias\n"
+        }
+      ],
+      "reason": "EE 2.7 renamed UI t() to getUiString(); LeUI BG1EE skin labels render empty without an alias.",
+      "schema_version": 1,
+      "source_url": "https://github.com/r-e-d/LeUI/pull/10",
+      "versions": "<=4.9.1"
+    },
+    {
+      "applies_when": {
+        "engine_has_get_ui_string": true
+      },
+      "attribution": "LeUI PR #10 / EE Fixpack approach; reviewed for Infinity Installer prepare",
+      "id": "leui_sod-t-alias-27",
+      "mod_id": "leui_sod",
+      "operations": [
+        {
+          "after": true,
+          "anchor": "\\A`\\r?\\n",
+          "files": "copy/UI.menu",
+          "op": "insert",
+          "text": "if t == nil and getUiString ~= nil then t = getUiString end -- Infinity Installer: 2.7 compat alias\n"
+        }
+      ],
+      "reason": "EE 2.7 renamed UI t() to getUiString(); LeUI SoD skin labels render empty without an alias.",
+      "schema_version": 1,
+      "source_url": "https://github.com/r-e-d/LeUI/pull/10",
+      "versions": "<=4.9.1"
+    },
+    {
+      "applies_when": {},
+      "attribution": "Candlekeep WeiDU 251 Detectable Spells fix; reviewed for Infinity Installer prepare",
+      "id": "spell_rev-ds-sort-stats-weidu251",
+      "mod_id": "spell_rev",
+      "operations": [
+        {
+          "after": true,
+          "anchor": "DEFINE_ACTION_MACRO ds_sort_stats_ids BEGIN\\r?\\n",
+          "files": "lib/ds.tph",
+          "op": "insert",
+          "text": "ACTION_CLEAR_ARRAY stats // Infinity Installer: WeiDU 251 fix\n"
+        },
+        {
+          "files": "lib/ds.tph",
+          "op": "replace",
+          "pattern": "READ_2DA_ENTRIES_NOW stats 2(\\s+FOR \\(i=0;i<)stats(;i\\+=1\\) BEGIN\\s+READ_2DA_ENTRY_FORMER )stats( i 0 num\\s+READ_2DA_ENTRY_FORMER )stats( i 1 str)",
+          "with": "READ_2DA_ENTRIES_NOW ds_rows 2${1}ds_rows${2}ds_rows${3}ds_rows${4}"
+        }
+      ],
+      "reason": "WeiDU 251 Detectable Spells ds_sort_stats_ids corrupts STATS.IDS; clear/read via a separate array.",
+      "schema_version": 1,
+      "source_url": null,
+      "versions": "any"
+    },
+    {
+      "applies_when": {
+        "engine_has_get_ui_string": true
+      },
+      "attribution": "Candlekeep/IEX COMPAT_26 item H approach; reviewed for Infinity Installer prepare",
+      "id": "stratagems-sfo-specialist-anchor-27",
+      "mod_id": "stratagems",
+      "operations": [
+        {
+          "files": "**/ui_spell_system.tph",
+          "op": "replace",
+          "pattern": "REPLACE_TEXTUALLY EXACT_MATCH ~text lua \\\"t\\('SPECIALIST_SPELL_REQ'\\)\\\"~",
+          "with": "REPLACE_TEXTUALLY EXACT_MATCH ~text lua \"getUiString('SPECIALIST_SPELL_REQ')\"~"
+        }
+      ],
+      "reason": "SFO ui_spell_system.tph anchors on t('SPECIALIST_SPELL_REQ'); EE 2.7 wrote getUiString(...), so the edit misses.",
+      "schema_version": 1,
+      "source_url": null,
+      "versions": "any"
+    }
+  ],
   "publishers": {
     "publishers": [
       {

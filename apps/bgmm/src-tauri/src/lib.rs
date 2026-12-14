@@ -31,6 +31,10 @@ use bgmm_core::download::{
     import_browser_downloaded_archive, open_mod_download_page, BrowserAssistRecovery,
     PrepareStep,
 };
+use bgmm_core::snapshot::{
+    check_disk_space, create_snapshot, delete_snapshot, list_snapshots, restore_latest_snapshot,
+    restore_snapshot, DiskSpaceReport, SnapshotInfo,
+};
 use bgmm_core::weidu::{
     install_mods, uninstall_mods, InstallRunResult, UninstallRunResult, WeiduStdinSlot,
 };
@@ -749,6 +753,77 @@ const READ_LOGS_MAX_LINES: usize = 2000;
 const READ_LOGS_DEFAULT_LINES: usize = 120;
 
 #[tauri::command]
+fn list_active_snapshots(
+    state: State<'_, AppState>,
+    clone_game_dir: String,
+) -> Result<Vec<SnapshotInfo>, String> {
+    let cfg = state.config.lock().map_err(|e| e.to_string())?.clone();
+    let game_dir = PathBuf::from(clone_game_dir);
+    bgmm_core::game::assert_not_original(&game_dir, &cfg.sources).map_err(map_err)?;
+    bgmm_core::path_guard::assert_configured_clone(&game_dir, &cfg.sources).map_err(map_err)?;
+    list_snapshots(&game_dir).map_err(map_err)
+}
+
+#[tauri::command]
+fn check_snapshot_disk_space(
+    state: State<'_, AppState>,
+    clone_game_dir: String,
+) -> Result<DiskSpaceReport, String> {
+    let cfg = state.config.lock().map_err(|e| e.to_string())?.clone();
+    let game_dir = PathBuf::from(clone_game_dir);
+    bgmm_core::game::assert_not_original(&game_dir, &cfg.sources).map_err(map_err)?;
+    bgmm_core::path_guard::assert_configured_clone(&game_dir, &cfg.sources).map_err(map_err)?;
+    check_disk_space(&game_dir).map_err(map_err)
+}
+
+#[tauri::command]
+fn create_active_snapshot(
+    state: State<'_, AppState>,
+    clone_game_dir: String,
+    label: Option<String>,
+) -> Result<SnapshotInfo, String> {
+    let cfg = state.config.lock().map_err(|e| e.to_string())?.clone();
+    let game_dir = PathBuf::from(clone_game_dir);
+    let retention = cfg.snapshot_retention.max(1) as usize;
+    create_snapshot(
+        &game_dir,
+        &cfg.sources,
+        label.as_deref().unwrap_or("manual"),
+        retention,
+    )
+    .map_err(map_err)
+}
+
+#[tauri::command]
+fn restore_active_snapshot(
+    state: State<'_, AppState>,
+    clone_game_dir: String,
+    snapshot_id: Option<String>,
+) -> Result<SnapshotInfo, String> {
+    let cfg = state.config.lock().map_err(|e| e.to_string())?.clone();
+    let game_dir = PathBuf::from(clone_game_dir);
+    match snapshot_id {
+        Some(id) if !id.trim().is_empty() => {
+            restore_snapshot(&game_dir, &cfg.sources, id.trim()).map_err(map_err)
+        }
+        _ => restore_latest_snapshot(&game_dir, &cfg.sources).map_err(map_err),
+    }
+}
+
+#[tauri::command]
+fn delete_active_snapshot(
+    state: State<'_, AppState>,
+    clone_game_dir: String,
+    snapshot_id: String,
+) -> Result<(), String> {
+    let cfg = state.config.lock().map_err(|e| e.to_string())?.clone();
+    let game_dir = PathBuf::from(clone_game_dir);
+    bgmm_core::game::assert_not_original(&game_dir, &cfg.sources).map_err(map_err)?;
+    bgmm_core::path_guard::assert_configured_clone(&game_dir, &cfg.sources).map_err(map_err)?;
+    delete_snapshot(&game_dir, &snapshot_id).map_err(map_err)
+}
+
+#[tauri::command]
 fn read_logs(state: State<'_, AppState>, max_lines: Option<usize>) -> Result<String, String> {
     let capped = max_lines
         .unwrap_or(READ_LOGS_DEFAULT_LINES)
@@ -808,6 +883,11 @@ pub fn run() {
             analyze_mod_selection,
             apply_conflict_skip,
             plan_clone_changes,
+            list_active_snapshots,
+            check_snapshot_disk_space,
+            create_active_snapshot,
+            restore_active_snapshot,
+            delete_active_snapshot,
             read_logs,
             open_logs_dir,
         ])

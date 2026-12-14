@@ -524,6 +524,7 @@ fn validate_cmd(
     let warnings = findings.iter().filter(|f| f.level == "warning").count();
 
     let rules_value = load_value(&catalog.join("rules/compatibility.json"))?;
+    let prepare_patches = load_prepare_patches(catalog, &mod_ids, &mut findings);
     let bundle_obj = compile_bundle(
         &publishers,
         &phases,
@@ -533,6 +534,7 @@ fn validate_cmd(
         &rules_value,
         rules.rules.len(),
         &order,
+        &prepare_patches,
     )?;
     if let Some(parent) = bundle_path.parent() {
         fs::create_dir_all(parent)?;
@@ -630,6 +632,94 @@ fn topo_sort(
     (order, None)
 }
 
+fn load_prepare_patches(
+    catalog: &Path,
+    mod_ids: &HashSet<String>,
+    findings: &mut Vec<Finding>,
+) -> Vec<Value> {
+    let root = catalog.join("prepare-patches");
+    if !root.is_dir() {
+        return Vec::new();
+    }
+    let mut patches = Vec::new();
+    let mut ids = HashSet::new();
+    let mut entries: Vec<_> = WalkDir::new(&root)
+        .into_iter()
+        .filter_map(|e| e.ok())
+        .filter(|e| {
+            e.file_type().is_file()
+                && e.path().extension().and_then(|s| s.to_str()) == Some("json")
+        })
+        .collect();
+    entries.sort_by_key(|e| e.path().to_path_buf());
+    for entry in entries {
+        let path = entry.path();
+        let value = match load_value(path) {
+            Ok(v) => v,
+            Err(e) => {
+                findings.push(error(path, &format!("prepare-patch JSON: {e}")));
+                continue;
+            }
+        };
+        let id = value
+            .get("id")
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .to_string();
+        let mod_id = value
+            .get("mod_id")
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .to_string();
+        let reason = value.get("reason").and_then(|v| v.as_str()).unwrap_or("");
+        let attribution = value
+            .get("attribution")
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
+        let ops = value
+            .get("operations")
+            .and_then(|v| v.as_array())
+            .cloned()
+            .unwrap_or_default();
+        if id.is_empty() {
+            findings.push(error(path, "prepare-patch missing id"));
+            continue;
+        }
+        if !ids.insert(id.clone()) {
+            findings.push(error(path, &format!("duplicate prepare-patch id `{id}`")));
+            continue;
+        }
+        if mod_id.is_empty() || !mod_ids.contains(&mod_id) {
+            findings.push(error(
+                path,
+                &format!("prepare-patch `{id}` references unknown mod_id `{mod_id}`"),
+            ));
+            continue;
+        }
+        if reason.trim().is_empty() || attribution.trim().is_empty() {
+            findings.push(error(
+                path,
+                &format!("prepare-patch `{id}` requires non-empty reason and attribution"),
+            ));
+            continue;
+        }
+        if ops.is_empty() {
+            findings.push(error(
+                path,
+                &format!("prepare-patch `{id}` must declare at least one operation"),
+            ));
+            continue;
+        }
+        patches.push(value);
+    }
+    patches.sort_by(|a, b| {
+        a.get("id")
+            .and_then(|v| v.as_str())
+            .cmp(&b.get("id").and_then(|v| v.as_str()))
+    });
+    patches
+}
+
 fn compile_bundle(
     publishers: &PublishersFile,
     phases: &PhasesFile,
@@ -639,6 +729,7 @@ fn compile_bundle(
     rules_value: &Value,
     rules_count: usize,
     order: &[String],
+    prepare_patches: &[Value],
 ) -> Result<Value> {
     let mut catalog_mods = Vec::new();
     for (_p, v) in mods {
@@ -678,6 +769,7 @@ fn compile_bundle(
         "tools": tools,
         "mods": catalog_mods,
         "rules": rules_value,
+        "prepare_patches": prepare_patches,
         "canonical_phase_order_example": order,
         "_rules_count": rules_count
     }))

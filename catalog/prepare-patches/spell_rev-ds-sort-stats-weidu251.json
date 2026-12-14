@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "spell_rev-ds-sort-stats-weidu251",
+  "mod_id": "spell_rev",
+  "versions": "any",
+  "reason": "WeiDU 251 Detectable Spells ds_sort_stats_ids corrupts STATS.IDS; clear/read via a separate array.",
+  "attribution": "Candlekeep WeiDU 251 Detectable Spells fix; reviewed for Infinity Installer prepare",
+  "source_url": null,
+  "applies_when": {},
+  "operations": [
+    {
+      "op": "insert",
+      "files": "lib/ds.tph",
+      "anchor": "DEFINE_ACTION_MACRO ds_sort_stats_ids BEGIN\\r?\\n",
+      "after": true,
+      "text": "ACTION_CLEAR_ARRAY stats // Infinity Installer: WeiDU 251 fix\n"
+    },
+    {
+      "op": "replace",
+      "files": "lib/ds.tph",
+      "pattern": "READ_2DA_ENTRIES_NOW stats 2(\\s+FOR \\(i=0;i<)stats(;i\\+=1\\) BEGIN\\s+READ_2DA_ENTRY_FORMER )stats( i 0 num\\s+READ_2DA_ENTRY_FORMER )stats( i 1 str)",
+      "with": "READ_2DA_ENTRIES_NOW ds_rows 2${1}ds_rows${2}ds_rows${3}ds_rows${4}"
+    }
+  ]
+}

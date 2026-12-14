@@ -21,10 +21,12 @@ pub mod logging;
 pub mod net_guard;
 pub mod path_guard;
 pub mod paths;
+pub mod prepare_patches;
 pub mod presets;
 pub mod profile;
 pub mod resolve;
 pub mod review;
+pub mod snapshot;
 pub mod weidu;
 pub mod weidulog;
 
@@ -50,6 +52,10 @@ pub use link_health::{
     LinkHealthSnapshot, LinkStatus, ModLinkProbe,
 };
 pub use paths::PortablePaths;
+pub use prepare_patches::{
+    apply_prepare_patches_for_mod, load_prepare_patches, prepare_steps_from_patch_results,
+    PreparePatch, PreparePatchApplyResult,
+};
 pub use presets::{builtin_presets, MegaModPreset};
 pub use profile::{ChangePlan, ChangeSelection, DestinationScan};
 pub use resolve::{
@@ -57,6 +63,10 @@ pub use resolve::{
     SelectionAnalysis,
 };
 pub use review::{ReviewReportResult, ReviewSubmission, SubmitReviewResult};
+pub use snapshot::{
+    check_disk_space, create_snapshot, delete_snapshot, list_snapshots, restore_latest_snapshot,
+    restore_snapshot, DiskSpaceReport, SnapshotInfo, DEFAULT_RETENTION,
+};
 pub use weidu::{
     abort_remaining_mod_ids, abort_uninstall_targets, eet_sod_preflight_decision, install_mods,
     mod_needs_bgee_path, resolve_eet_bgee_path, uninstall_mods, weidu_extra_args_for_mod,
