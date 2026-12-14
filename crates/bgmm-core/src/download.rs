@@ -539,9 +539,23 @@ fn download_partial_path(dest: &Path) -> PathBuf {
     PathBuf::from(os)
 }
 
-/// Mod archives live under the Active copy: `{clone}/mods-download/`.
+/// Default mod archive cache under the Active copy: `{clone}/mods-download/`.
 pub fn clone_downloads_dir(game_dir: &Path) -> PathBuf {
     game_dir.join("mods-download")
+}
+
+/// Resolve the mod download/cache root for installs.
+///
+/// When [`SourcePaths::mod_download_library`] is set to a non-empty path, that folder
+/// is used (shared across copies). Otherwise falls back to [`clone_downloads_dir`].
+pub fn resolve_mod_downloads_dir(game_dir: &Path, sources: &SourcePaths) -> PathBuf {
+    if let Some(lib) = sources.mod_download_library.as_ref() {
+        let trimmed = lib.to_string_lossy();
+        if !trimmed.trim().is_empty() {
+            return lib.clone();
+        }
+    }
+    clone_downloads_dir(game_dir)
 }
 
 /// Extract scratch under the Active copy: `{clone}/mods-staging/`.
@@ -962,9 +976,15 @@ fn ensure_downloaded_inner(
             }
             Err(e) => {
                 logger.info(&format!(
-                    "Cached download failed hash check; re-downloading: {e}"
+                    "SHA-256 mismatch for cached library file {}; deleting bad file and re-downloading from catalog URL: {e}",
+                    dest.display()
                 ));
-                let _ = fs::remove_file(&dest);
+                if let Err(remove_err) = fs::remove_file(&dest) {
+                    logger.info(&format!(
+                        "Could not delete bad cached file {} ({remove_err}); ignoring and re-downloading",
+                        dest.display()
+                    ));
+                }
             }
         }
     }
@@ -1045,9 +1065,18 @@ fn ensure_downloaded_inner(
             }
 
             // Clearer retry path: drop the bad cache so the next attempt re-fetches.
-            let _ = fs::remove_file(&dest);
+            logger.info(&format!(
+                "SHA-256 mismatch after download for {}; deleting bad file so the next attempt re-downloads from the catalog URL: {e}",
+                dest.display()
+            ));
+            if let Err(remove_err) = fs::remove_file(&dest) {
+                logger.info(&format!(
+                    "Could not delete bad download {} ({remove_err}); ignoring for retry",
+                    dest.display()
+                ));
+            }
             Err(BgmmError::msg(format!(
-                "{e}. Cached file was removed; retry the download. If this repeats, the catalog pin or remote file may be wrong."
+                "{e}. Bad file was removed; retry the download. If this repeats, the catalog pin or remote file may be wrong."
             )))
         }
     }
@@ -1333,7 +1362,7 @@ pub fn import_browser_downloaded_archive(
         ))
     })?;
 
-    let downloads_dir = clone_downloads_dir(game_dir);
+    let downloads_dir = resolve_mod_downloads_dir(game_dir, sources);
     fs::create_dir_all(&downloads_dir)?;
     let dest = download_path(&downloads_dir, &source);
     if let Some(parent) = dest.parent() {
@@ -2102,7 +2131,7 @@ pub fn prepare_one_mod(
     require_originals_for_live_install(game_dir, sources)?;
     assert_not_original(game_dir, sources)?;
     assert_configured_clone(game_dir, sources)?;
-    let downloads_dir = clone_downloads_dir(game_dir);
+    let downloads_dir = resolve_mod_downloads_dir(game_dir, sources);
     let staging_root = clone_staging_dir(game_dir);
     fs::create_dir_all(&downloads_dir)?;
     fs::create_dir_all(&staging_root)?;
@@ -2263,8 +2292,9 @@ pub fn prepare_one_mod(
 
 /// Download, verify, extract, and stage each catalog mod into the clone game dir.
 ///
-/// Mod archives land in `{clone}/mods-download/`; extract scratch in
-/// `{clone}/mods-staging/`. WeiDU itself stays under portable `bgmm-data/tools/`.
+/// Mod archives land in the configured mod download library when set, otherwise
+/// `{clone}/mods-download/`. Extract scratch stays in `{clone}/mods-staging/`.
+/// WeiDU itself stays under portable `bgmm-data/tools/`.
 pub fn prepare_mods_for_install(
     paths: &PortablePaths,
     sources: &SourcePaths,
@@ -2368,6 +2398,97 @@ mod tests {
         assert!(err.is_cancelled());
         assert!(!dest.exists());
         assert!(!download_partial_path(&dest).exists());
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn resolve_mod_downloads_dir_defaults_and_override() {
+        let clone = PathBuf::from("/games/BG2EE-copy");
+        let default_sources = SourcePaths::default();
+        assert_eq!(
+            resolve_mod_downloads_dir(&clone, &default_sources),
+            clone.join("mods-download")
+        );
+
+        let empty_lib = SourcePaths {
+            mod_download_library: Some(PathBuf::from("   ")),
+            ..SourcePaths::default()
+        };
+        assert_eq!(
+            resolve_mod_downloads_dir(&clone, &empty_lib),
+            clone.join("mods-download")
+        );
+
+        let library = PathBuf::from("/shared/mod-library");
+        let shared = SourcePaths {
+            mod_download_library: Some(library.clone()),
+            ..SourcePaths::default()
+        };
+        assert_eq!(resolve_mod_downloads_dir(&clone, &shared), library);
+    }
+
+    #[test]
+    fn cached_sha_mismatch_logs_deletes_and_attempts_catalog_redownload() {
+        let dir = temp_dir().join(format!("bgmm-lib-mismatch-{}", uuid::Uuid::new_v4()));
+        let library = dir.join("shared-library");
+        fs::create_dir_all(&library).unwrap();
+        // Pin expects different bytes than the planted corrupt cache.
+        let mut hasher = Sha256::new();
+        hasher.update(b"expected-catalog-bytes");
+        let sha = hex::encode(hasher.finalize());
+
+        let source = DownloadSource {
+            kind: "direct_url".into(),
+            url: "https://example.invalid/mod/library.zip".into(),
+            archive_type: Some("zip".into()),
+            sha256: sha,
+            binary_sha256: None,
+            size_bytes: Some(22),
+            platform_filter: vec![],
+            asset_glob: None,
+            github_repo: None,
+            release_tag: None,
+        };
+        let dest = download_path(&library, &source);
+        fs::write(&dest, b"tampered-or-corrupt-cache").unwrap();
+        assert!(dest.is_file());
+
+        let paths = PortablePaths::resolve(Some(dir.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = crate::logging::Logger::open(&paths).unwrap();
+        let err = ensure_downloaded(
+            &library,
+            &source,
+            &logger,
+            "beta · library.zip",
+            ProgressHooks::none(),
+        )
+        .expect_err("corrupt cache must not be reused; redownload should be attempted");
+        assert!(
+            !dest.exists(),
+            "bad library file must be deleted before redownload attempt"
+        );
+        assert!(
+            err.to_string().contains("download failed")
+                || err.to_string().contains("example.invalid")
+                || err.to_string().to_ascii_lowercase().contains("failed"),
+            "after deleting the bad cache, fetch from catalog URL should run; got {err}"
+        );
+
+        logger.flush();
+        let log_text = fs::read_to_string(logger.path()).unwrap_or_default();
+        assert!(
+            log_text.contains("SHA-256 mismatch for cached library file")
+                && log_text.contains("re-downloading from catalog URL"),
+            "mismatch must be logged clearly; log was:\n{log_text}"
+        );
+
+        let clone = dir.join("clone");
+        let sources = SourcePaths {
+            mod_download_library: Some(library.clone()),
+            ..SourcePaths::default()
+        };
+        assert_eq!(resolve_mod_downloads_dir(&clone, &sources), library);
         let _ = fs::remove_dir_all(dir);
     }
 
@@ -2717,6 +2838,7 @@ mod tests {
             bg2ee_original: Some(original.clone()),
             bgee_clone: Some(clone.clone()),
             bg2ee_clone: Some(clone.clone()),
+            mod_download_library: None,
         };
 
         let html = root.join("challenge.html");

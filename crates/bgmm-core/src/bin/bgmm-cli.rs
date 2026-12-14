@@ -174,6 +174,7 @@ fn run() -> bgmm_core::Result<()> {
                 bg2ee_original,
                 bgee_clone,
                 bg2ee_clone,
+                mod_download_library: None,
             };
             let req = CloneRequest {
                 clone_bgee: sources.bgee_original.is_some() && sources.bgee_clone.is_some(),
@@ -195,6 +196,7 @@ fn run() -> bgmm_core::Result<()> {
                 bg2ee_original,
                 bgee_clone,
                 bg2ee_clone,
+                mod_download_library: None,
             };
             let scan = scan_destinations(&sources)?;
             println!("{}", serde_json::to_string_pretty(&scan)?);
@@ -265,6 +267,7 @@ fn run() -> bgmm_core::Result<()> {
                 // Attach clone path so assert_not_original can distinguish originals.
                 bgee_clone: bgee_original.as_ref().map(|_| clone_game_dir.clone()),
                 bg2ee_clone: Some(clone_game_dir.clone()),
+                mod_download_library: None,
             };
             let mod_ids: Vec<String> = mods
                 .split(',')
@@ -305,6 +308,7 @@ fn run() -> bgmm_core::Result<()> {
                 bg2ee_original,
                 bgee_clone: None,
                 bg2ee_clone: Some(clone_game_dir.clone()),
+                mod_download_library: None,
             };
             // Temporarily attach clone path for assert_not_original context only.
             let mut sources = sources;

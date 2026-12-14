@@ -102,3 +102,38 @@ pub fn default_preferred_install_language() -> String {
 pub fn default_force_default_selections() -> bool {
     true
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::env::temp_dir;
+    use std::path::{Path, PathBuf};
+
+    #[test]
+    fn config_roundtrips_mod_download_library() {
+        let root = temp_dir().join(format!("bgmm-cfg-lib-{}", uuid::Uuid::new_v4()));
+        let paths = PortablePaths::resolve(Some(root.clone())).unwrap();
+        paths.ensure_layout().unwrap();
+
+        let mut cfg = AppConfig::default();
+        cfg.sources.mod_download_library = Some(PathBuf::from("/shared/mods"));
+        cfg.save(&paths).unwrap();
+
+        let loaded = AppConfig::load(&paths).unwrap();
+        assert_eq!(
+            loaded.sources.mod_download_library.as_deref(),
+            Some(Path::new("/shared/mods"))
+        );
+
+        // Clearing the optional library persists as omitted/None.
+        let mut cleared = loaded;
+        cleared.sources.mod_download_library = None;
+        cleared.save(&paths).unwrap();
+        let text = fs::read_to_string(paths.config_file()).unwrap();
+        assert!(!text.contains("mod_download_library"));
+        let again = AppConfig::load(&paths).unwrap();
+        assert!(again.sources.mod_download_library.is_none());
+
+        let _ = fs::remove_dir_all(root);
+    }
+}

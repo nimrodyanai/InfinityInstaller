@@ -217,6 +217,13 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+.path-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
 .check {
   grid-column: 1 / -1;
   font-size: 0.86rem;

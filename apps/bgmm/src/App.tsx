@@ -39,6 +39,8 @@ interface SourcePaths {
   bg2ee_original?: string | null;
   bgee_clone?: string | null;
   bg2ee_clone?: string | null;
+  /** Shared mod download/cache root; empty = `{active copy}/mods-download/`. */
+  mod_download_library?: string | null;
 }
 
 interface AppConfig {
@@ -402,7 +404,11 @@ type AvBlockKind = "mod_download" | "weidu" | "generic";
 
 function classifyAvBlockDetail(detail: string): AvBlockKind {
   const lower = detail.toLowerCase();
-  if (lower.includes("mods-download") || lower.includes("not weidu")) {
+  if (
+    lower.includes("mods-download") ||
+    lower.includes("download library") ||
+    lower.includes("not weidu")
+  ) {
     return "mod_download";
   }
   if (lower.includes("weidu") || lower.includes("tools/weidu")) {
@@ -414,7 +420,7 @@ function classifyAvBlockDetail(detail: string): AvBlockKind {
 function avBlockHint(detail: string): string {
   switch (classifyAvBlockDetail(detail)) {
     case "mod_download":
-      return "A mod archive under the Active copy's mods-download/ folder was missing or unreadable after fetch. Windows Defender sometimes quarantines third-party mod downloads — this is not WeiDU.";
+      return "A mod archive under the Mod download library (or the Active copy's mods-download/ folder) was missing or unreadable after fetch. Windows Defender sometimes quarantines third-party mod downloads — this is not WeiDU.";
     case "weidu":
       return "A required WeiDU/tool download was missing or unreadable after fetch. Windows Defender sometimes false-positives known tools (for example Suschil on WeiDU).";
     default:
@@ -425,7 +431,7 @@ function avBlockHint(detail: string): string {
 function avBlockExclusionStep(detail: string): string {
   switch (classifyAvBlockDetail(detail)) {
     case "mod_download":
-      return "Only if restore is unavailable, add a narrow Windows Security exclusion for this Active copy's mods-download/ folder (not the whole drive) — then retry. Do not disable antivirus globally.";
+      return "Only if restore is unavailable, add a narrow Windows Security exclusion for the Mod download library or this Active copy's mods-download/ folder (not the whole drive) — then retry. Do not disable antivirus globally.";
     case "weidu":
       return "Only if restore is unavailable, consider a narrow exclusion for bgmm-data/tools (or the specific WeiDU path) — then retry. Do not disable antivirus globally.";
     default:
@@ -1543,12 +1549,21 @@ function App() {
     return scan;
   }
 
+  async function clearModDownloadLibrary() {
+    if (!config) return;
+    await persistConfig({
+      ...config,
+      sources: { ...config.sources, mod_download_library: null },
+    });
+  }
+
   async function pickFolder(
     field:
       | "bgee_original"
       | "bg2ee_original"
       | "bgee_clone"
-      | "bg2ee_clone",
+      | "bg2ee_clone"
+      | "mod_download_library",
   ) {
     const titles: Record<typeof field, string> = {
       bgee_original: "Select your original BG:EE game folder",
@@ -1557,6 +1572,8 @@ function App() {
         "Select a parent folder, empty folder, or existing BG:EE copy",
       bg2ee_clone:
         "Select a parent folder, empty folder, or existing BG2:EE copy",
+      mod_download_library:
+        "Select a shared folder for mod downloads (cache library)",
     };
     const selectedPath = await open({
       directory: true,
@@ -1564,6 +1581,14 @@ function App() {
       title: titles[field],
     });
     if (!selectedPath || Array.isArray(selectedPath) || !config) return;
+
+    if (field === "mod_download_library") {
+      await persistConfig({
+        ...config,
+        sources: { ...config.sources, mod_download_library: selectedPath },
+      });
+      return;
+    }
 
     // Copy destinations: validate before persist so a parent (e.g. F:\) resolves to
     // parent/<original folder name> and that nested path is what we store.
@@ -3508,7 +3533,7 @@ function App() {
           </p>
           <PathRow
             label="BG:EE copy"
-            tip="Pick a parent (e.g. F:\\) to create the whole game folder inside, an empty folder, or an existing copy. Mod downloads go into mods-download/ inside the copy."
+            tip="Pick a parent (e.g. F:\\) to create the whole game folder inside, an empty folder, or an existing copy. Unless you set Mod download library below, mod downloads go into mods-download/ inside the copy."
             value={config.sources.bgee_clone}
             onBrowse={() => void pickFolder("bgee_clone")}
             check={bgeeCloneCheck}
@@ -3516,7 +3541,7 @@ function App() {
           />
           <PathRow
             label="BG2:EE copy"
-            tip="Pick a parent (e.g. F:\\) to create the whole game folder inside, an empty folder, or an existing copy. Mod downloads go into mods-download/ inside the copy."
+            tip="Pick a parent (e.g. F:\\) to create the whole game folder inside, an empty folder, or an existing copy. Unless you set Mod download library below, mod downloads go into mods-download/ inside the copy."
             value={config.sources.bg2ee_clone}
             onBrowse={() => void pickFolder("bg2ee_clone")}
             check={bg2CloneCheck}
@@ -3561,6 +3586,25 @@ function App() {
               ))}
             </div>
           )}
+
+          <h2>Mod download library</h2>
+          <p className="hint">
+            Optional shared folder for mod archives. Empty keeps the default
+            (mods-download under the active game copy). Every file is SHA-256
+            verified; a mismatch deletes the bad file and redownloads from the
+            catalog URL.
+          </p>
+          <PathRow
+            label="Download library"
+            tip="Browse to a folder used as the download/cache root for all installs. Clear returns to mods-download under the active copy. Hash checks are never skipped."
+            value={config.sources.mod_download_library}
+            onBrowse={() => void pickFolder("mod_download_library")}
+            onClear={
+              config.sources.mod_download_library
+                ? () => void clearModDownloadLibrary()
+                : undefined
+            }
+          />
 
           <h3>Installed on this copy</h3>
           <label className="field">
@@ -4048,7 +4092,7 @@ function App() {
               onClick={() => beginInstallConfirm(false)}
             >
               Install
-              <InfoTip text="Confirms uninstalls, then Skip/Reinstall for remaining installed mods. Downloads each selected (or reinstall) mod into the Active copy's mods-download/ folder (WeiDU stays in bgmm-data/tools), verifies SHA-256, extracts via mods-staging/, then runs WeiDU. Never writes to originals. During the run you can Abort (downloads stop immediately; only an in-progress WeiDU install of the current mod finishes, then the rest are skipped; optionally uninstall what this run installed). On failure you get why it failed, suggested fixes, and Abort (uninstall this run), Skip (plus dependents), or Try again." />
+              <InfoTip text="Confirms uninstalls, then Skip/Reinstall for remaining installed mods. Downloads each selected (or reinstall) mod into the Mod download library when set, otherwise the Active copy's mods-download/ folder (WeiDU stays in bgmm-data/tools), verifies SHA-256 (never skipped; mismatch deletes and redownloads), extracts via mods-staging/, then runs WeiDU. Never writes to originals. During the run you can Abort (downloads stop immediately; only an in-progress WeiDU install of the current mod finishes, then the rest are skipped; optionally uninstall what this run installed). On failure you get why it failed, suggested fixes, and Abort (uninstall this run), Skip (plus dependents), or Try again." />
             </button>
           </div>
           {changePlan && (
@@ -4360,6 +4404,7 @@ function PathRow({
   tip,
   value,
   onBrowse,
+  onClear,
   check,
   clonePending,
 }: {
@@ -4367,6 +4412,8 @@ function PathRow({
   tip?: string;
   value?: string | null;
   onBrowse: () => void;
+  /** Optional Clear control (e.g. Mod download library → default cache). */
+  onClear?: () => void;
   check?: GameValidation | null;
   /** When true, an OK path still needs Create / refresh copies before Next. */
   clonePending?: boolean;
@@ -4393,9 +4440,16 @@ function PathRow({
         {tip && <InfoTip text={tip} />}
       </div>
       <div className="path-value">{value || "— not set —"}</div>
-      <button type="button" onClick={onBrowse}>
-        Browse…
-      </button>
+      <div className="path-actions">
+        <button type="button" onClick={onBrowse}>
+          Browse…
+        </button>
+        {onClear && (
+          <button type="button" className="secondary" onClick={onClear}>
+            Clear
+          </button>
+        )}
+      </div>
       {check && (
         <div className={checkClass}>
           {checkLabel}: {check.messages.join("; ") || "ready"}
