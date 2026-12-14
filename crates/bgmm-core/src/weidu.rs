@@ -370,12 +370,39 @@ pub struct InstallRunResult {
     /// Present when install stopped on a recoverable per-mod failure.
     #[serde(default)]
     pub failure: Option<InstallFailure>,
+    /// Cooperative mid-install Abort finished the current mod and skipped the rest.
+    #[serde(default)]
+    pub cancelled: bool,
     /// Mods that completed WeiDU successfully during this invoke.
     #[serde(default)]
     pub installed_this_run: Vec<String>,
-    /// Mods not yet attempted after the failed mod (excludes the failed mod).
+    /// Mods not yet attempted after the failed/cancelled mod (excludes that mod).
     #[serde(default)]
     pub remaining_mod_ids: Vec<String>,
+}
+
+/// Mods still queued after cooperative abort finishes the mod at `finished_index`.
+///
+/// `ordered` is the install-order queue; `finished_index` is the mod that was
+/// allowed to finish (prepare or WeiDU). Subsequent ids are skipped.
+pub fn abort_remaining_mod_ids(ordered: &[String], finished_index: usize) -> Vec<String> {
+    ordered
+        .get(finished_index.saturating_add(1)..)
+        .map(|s| s.to_vec())
+        .unwrap_or_default()
+}
+
+/// Session installs to roll back when the user chose uninstall-after-abort.
+///
+/// Order is preserved; [`uninstall_mods`] applies its own reverse-WeiDU.log order.
+pub fn abort_uninstall_targets(installed_this_session: &[String]) -> Vec<String> {
+    installed_this_session.to_vec()
+}
+
+fn cancel_requested(cancel: Option<&AtomicBool>) -> bool {
+    cancel
+        .map(|flag| flag.load(Ordering::SeqCst))
+        .unwrap_or(false)
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -613,6 +640,37 @@ fn failure_run_result(
         ok: false,
         summary,
         failure: Some(failure),
+        cancelled: false,
+        installed_this_run,
+        remaining_mod_ids,
+    }
+}
+
+fn cancelled_run_result(
+    prepare: Option<PrepareResult>,
+    weidu: WeiduRunResult,
+    installed_this_run: Vec<String>,
+    remaining_mod_ids: Vec<String>,
+) -> InstallRunResult {
+    let summary = if remaining_mod_ids.is_empty() {
+        format!(
+            "Install aborted after the current mod. {} mod(s) installed in this run.",
+            installed_this_run.len()
+        )
+    } else {
+        format!(
+            "Install aborted after the current mod. Skipped {} remaining mod(s). {} mod(s) installed in this run.",
+            remaining_mod_ids.len(),
+            installed_this_run.len()
+        )
+    };
+    InstallRunResult {
+        prepare,
+        weidu,
+        ok: false,
+        summary,
+        failure: None,
+        cancelled: true,
         installed_this_run,
         remaining_mod_ids,
     }
@@ -847,6 +905,12 @@ pub enum RunPlanOutcome {
         /// Batches not attempted after the failed mod.
         remaining_mod_ids: Vec<String>,
     },
+    /// Cooperative Abort: current WeiDU finished; remaining batches skipped.
+    Cancelled {
+        weidu: WeiduRunResult,
+        installed_before: Vec<String>,
+        remaining_mod_ids: Vec<String>,
+    },
 }
 
 /// Execute planned WeiDU batches.
@@ -856,6 +920,7 @@ pub enum RunPlanOutcome {
 ///   as [`RunPlanOutcome::Failed`] so the UI can offer Abort / Skip / Retry.
 /// - Stdout/stderr are streamed into `logger` and optional `on_line` (no separate
 ///   WeiDU console windows). Interactive installs register stdin on `stdin_slot`.
+/// - `cancel`: when set between batches, finish nothing mid-tp2 — skip the rest.
 pub fn run_plan(
     paths: &PortablePaths,
     plan: &WeiduPlan,
@@ -863,6 +928,7 @@ pub fn run_plan(
     dry_run: bool,
     on_line: Option<&WeiduLineFn>,
     stdin_slot: Option<&WeiduStdinSlot>,
+    cancel: Option<&AtomicBool>,
 ) -> Result<RunPlanOutcome> {
     paths.ensure_layout()?;
     let mut executed = Vec::new();
@@ -876,6 +942,25 @@ pub fn run_plan(
     };
 
     for (idx, (batch, command)) in plan.batches.iter().zip(plan.commands.iter()).enumerate() {
+        if !dry_run && cancel_requested(cancel) {
+            let remaining_mod_ids: Vec<String> = plan.batches[idx..]
+                .iter()
+                .map(|b| b.mod_id.clone())
+                .collect();
+            emit(&format!(
+                "Install abort requested — skipping {} remaining WeiDU step(s).",
+                remaining_mod_ids.len()
+            ));
+            return Ok(RunPlanOutcome::Cancelled {
+                weidu: WeiduRunResult {
+                    plan: plan.clone(),
+                    dry_run,
+                    executed,
+                },
+                installed_before,
+                remaining_mod_ids,
+            });
+        }
         emit(&format!("WeiDU plan: {command}"));
         if dry_run {
             executed.push(WeiduExecStatus {
@@ -1174,6 +1259,10 @@ pub fn run_plan(
 /// Recoverable per-mod failures return `Ok` with `ok: false` and `failure` set so
 /// the UI can offer Abort / Skip / Try again. Catastrophic setup errors still `Err`.
 ///
+/// Cooperative Abort (`cancel`): checked between prepare steps and between WeiDU
+/// batches (and at the prepare→WeiDU boundary). The current download/prepare or
+/// WeiDU tp2 is allowed to finish; remaining mods are skipped (`cancelled: true`).
+///
 /// `force_defaults`: when true, `--force-install-list` uses catalog/WeiDU default
 /// components. When false, WeiDU is interactive (answers via `stdin_slot` / Logs UI).
 pub fn install_mods(
@@ -1187,6 +1276,7 @@ pub fn install_mods(
     force_defaults: bool,
     on_line: Option<&WeiduLineFn>,
     stdin_slot: Option<&WeiduStdinSlot>,
+    cancel: Option<&AtomicBool>,
 ) -> Result<InstallRunResult> {
     require_originals_for_live_install(game_dir, sources)?;
     assert_not_original(game_dir, sources)?;
@@ -1213,10 +1303,11 @@ pub fn install_mods(
             preferred_language,
             force_defaults,
         )?;
-        let outcome = run_plan(paths, &plan, logger, true, on_line, None)?;
+        let outcome = run_plan(paths, &plan, logger, true, on_line, None, None)?;
         let weidu = match outcome {
             RunPlanOutcome::Completed(w) => w,
             RunPlanOutcome::Failed { weidu, .. } => weidu,
+            RunPlanOutcome::Cancelled { weidu, .. } => weidu,
         };
         return Ok(InstallRunResult {
             prepare: None,
@@ -1227,6 +1318,7 @@ pub fn install_mods(
             ok: true,
             weidu,
             failure: None,
+            cancelled: false,
             installed_this_run: Vec::new(),
             remaining_mod_ids: Vec::new(),
         });
@@ -1303,6 +1395,25 @@ pub fn install_mods(
         std::collections::BTreeMap::new();
     let total_mods = ordered.len();
     for (idx, mod_id) in ordered.iter().enumerate() {
+        if cancel_requested(cancel) {
+            // Finish-current already applied to the previous prepare; skip this
+            // and all later prepares + WeiDU (nothing WeiDU-installed yet).
+            let remaining_mod_ids = ordered[idx..].to_vec();
+            emit(&format!(
+                "Install abort requested — skipping prepare/install for {} remaining mod(s).",
+                remaining_mod_ids.len()
+            ));
+            return Ok(cancelled_run_result(
+                Some(PrepareResult {
+                    steps,
+                    staged_mod_ids: staged_mod_ids.clone(),
+                    weidu_bin: weidu_bin.clone(),
+                }),
+                empty_weidu_result(game_dir, false),
+                Vec::new(),
+                remaining_mod_ids,
+            ));
+        }
         emit(&format!(
             "Prepare {}/{}: `{mod_id}`",
             idx + 1,
@@ -1330,7 +1441,7 @@ pub fn install_mods(
                 staged_mod_ids.push(mod_id.clone());
             }
             Err(e) => {
-                let remaining_mod_ids = ordered[idx + 1..].to_vec();
+                let remaining_mod_ids = abort_remaining_mod_ids(&ordered, idx);
                 return Ok(failure_run_result(
                     Some(PrepareResult {
                         steps,
@@ -1344,6 +1455,24 @@ pub fn install_mods(
                 ));
             }
         }
+    }
+
+    // Prepare → WeiDU boundary: honor Abort before starting any tp2.
+    if cancel_requested(cancel) {
+        emit(&format!(
+            "Install abort requested after prepare — skipping WeiDU for {} staged mod(s).",
+            staged_mod_ids.len()
+        ));
+        return Ok(cancelled_run_result(
+            Some(PrepareResult {
+                steps: steps.clone(),
+                staged_mod_ids: staged_mod_ids.clone(),
+                weidu_bin: weidu_bin.clone(),
+            }),
+            empty_weidu_result(game_dir, false),
+            Vec::new(),
+            staged_mod_ids.clone(),
+        ));
     }
 
     let prepare = PrepareResult {
@@ -1380,7 +1509,15 @@ pub fn install_mods(
         .collect();
 
     let interactive_slot = if force_defaults { None } else { stdin_slot };
-    match run_plan(paths, &plan, logger, false, on_line, interactive_slot)? {
+    match run_plan(
+        paths,
+        &plan,
+        logger,
+        false,
+        on_line,
+        interactive_slot,
+        cancel,
+    )? {
         RunPlanOutcome::Completed(weidu) => {
             let summary = format!(
                 "Install finished: downloaded/staged {} mod(s), ran {} WeiDU step(s).",
@@ -1394,6 +1531,7 @@ pub fn install_mods(
                 ok: true,
                 summary,
                 failure: None,
+                cancelled: false,
                 installed_this_run: staged_mod_ids,
                 remaining_mod_ids: Vec::new(),
             })
@@ -1408,6 +1546,16 @@ pub fn install_mods(
             Some(prepare),
             weidu,
             classify_install_failure(&error, &failed_mod_id),
+            installed_before,
+            remaining_mod_ids,
+        )),
+        RunPlanOutcome::Cancelled {
+            weidu,
+            installed_before,
+            remaining_mod_ids,
+        } => Ok(cancelled_run_result(
+            Some(prepare),
+            weidu,
             installed_before,
             remaining_mod_ids,
         )),
@@ -1734,6 +1882,75 @@ mod tests {
     use super::*;
     use crate::game::SourcePaths;
     use std::env::temp_dir;
+
+    #[test]
+    fn abort_remaining_skips_after_current() {
+        let ordered = vec!["a".into(), "b".into(), "c".into(), "d".into()];
+        assert_eq!(
+            abort_remaining_mod_ids(&ordered, 1),
+            vec!["c".to_string(), "d".to_string()]
+        );
+        assert!(abort_remaining_mod_ids(&ordered, 3).is_empty());
+        assert!(abort_remaining_mod_ids(&ordered, 99).is_empty());
+    }
+
+    #[test]
+    fn abort_uninstall_targets_preserves_session_ids() {
+        let installed = vec!["a".into(), "c".into()];
+        assert_eq!(abort_uninstall_targets(&installed), installed);
+        assert!(abort_uninstall_targets(&[]).is_empty());
+    }
+
+    #[test]
+    fn run_plan_honors_cancel_between_batches() {
+        let base = temp_dir().join(format!("bgmm-cancel-{}", uuid::Uuid::new_v4()));
+        let clone = base.join("clone");
+        fs::create_dir_all(&clone).unwrap();
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let plan = WeiduPlan {
+            game_dir: clone,
+            weidu_bin: paths.weidu_dir().join("missing-weidu"),
+            batches: vec![
+                WeiduBatch {
+                    mod_id: "first".into(),
+                    tp2_rel_path: "first/first.tp2".into(),
+                    components: vec![0],
+                    language_index: 0,
+                    game_lang: "en_US".into(),
+                    force_install: true,
+                },
+                WeiduBatch {
+                    mod_id: "second".into(),
+                    tp2_rel_path: "second/second.tp2".into(),
+                    components: vec![0],
+                    language_index: 0,
+                    game_lang: "en_US".into(),
+                    force_install: true,
+                },
+            ],
+            commands: vec!["cmd1".into(), "cmd2".into()],
+            notes: Vec::new(),
+        };
+        let logger = Logger::open(&paths).unwrap();
+        let cancel = AtomicBool::new(true);
+        let outcome = run_plan(&paths, &plan, &logger, false, None, None, Some(&cancel)).unwrap();
+        match outcome {
+            RunPlanOutcome::Cancelled {
+                installed_before,
+                remaining_mod_ids,
+                ..
+            } => {
+                assert!(installed_before.is_empty());
+                assert_eq!(
+                    remaining_mod_ids,
+                    vec!["first".to_string(), "second".to_string()]
+                );
+            }
+            other => panic!("expected Cancelled, got {other:?}"),
+        }
+        let _ = fs::remove_dir_all(base);
+    }
 
     #[test]
     fn classify_uninstall_exit_is_recoverable() {

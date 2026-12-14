@@ -1,5 +1,6 @@
 use std::collections::HashSet;
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc;
 use std::sync::{Arc, Mutex};
 use std::thread;
@@ -41,6 +42,8 @@ struct AppState {
     last_scan: Mutex<Option<DestinationScan>>,
     /// Active WeiDU stdin for interactive (Force Default Selections off) installs.
     weidu_stdin: Arc<WeiduStdinSlot>,
+    /// Cooperative mid-install Abort: finish current prepare/WeiDU, skip the rest.
+    install_cancel: Arc<AtomicBool>,
 }
 
 /// ~15 Hz / 16 KiB batches for `weidu-output` so WebView IPC stays responsive.
@@ -455,12 +458,20 @@ async fn weidu_smoke(
         bundle.ensure_mod_reviewed(id).map_err(map_err)?;
     }
     state.weidu_stdin.clear();
+    // Fresh cancel flag for this invoke (UI may set it mid-run via request_install_abort).
+    state.install_cancel.store(false, Ordering::SeqCst);
     let force_defaults = cfg.force_default_selections;
     let paths = state.paths.clone();
     let logger = Arc::clone(&state.logger);
     let stdin_slot = Arc::clone(&state.weidu_stdin);
+    let install_cancel = Arc::clone(&state.install_cancel);
     let sources = cfg.sources.clone();
     let lang = cfg.preferred_language_code().to_string();
+    let cancel_flag = if dry_run {
+        None
+    } else {
+        Some(install_cancel)
+    };
 
     // Long download/extract/WeiDU must not sit on the UI/async thread — that is
     // what made Windows mark the window Not Responding during large prepares.
@@ -475,6 +486,7 @@ async fn weidu_smoke(
         } else {
             Some(stdin_slot.as_ref())
         };
+        let cancel = cancel_flag.as_deref();
         // Live install: download → SHA-256 → extract/stage → WeiDU.
         // Progress + stdout stream via batched `weidu-output` events.
         let result = install_mods(
@@ -488,6 +500,7 @@ async fn weidu_smoke(
             force_defaults,
             Some(&on_line),
             stdin,
+            cancel,
         );
         bridge.finish();
         logger.flush();
@@ -495,6 +508,16 @@ async fn weidu_smoke(
     })
     .await
     .map_err(|e| format!("install task join failed: {e}"))?
+}
+
+/// Signal cooperative Abort: finish the current prepare/WeiDU step, skip the rest.
+#[tauri::command]
+fn request_install_abort(state: State<'_, AppState>) -> Result<(), String> {
+    state.install_cancel.store(true, Ordering::SeqCst);
+    state
+        .logger
+        .info("Install Abort requested — finishing current mod, then skipping remaining.");
+    Ok(())
 }
 
 #[tauri::command]
@@ -685,6 +708,7 @@ pub fn run() {
             config: Mutex::new(config),
             last_scan: Mutex::new(None),
             weidu_stdin: Arc::new(WeiduStdinSlot::new()),
+            install_cancel: Arc::new(AtomicBool::new(false)),
         })
         .invoke_handler(tauri::generate_handler![
             get_app_info,
@@ -703,6 +727,7 @@ pub fn run() {
             submit_for_review,
             list_review_queue,
             weidu_smoke,
+            request_install_abort,
             uninstall_session_mods,
             uninstall_clone_mods,
             send_weidu_input,

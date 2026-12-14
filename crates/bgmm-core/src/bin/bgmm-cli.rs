@@ -279,6 +279,7 @@ fn run() -> bgmm_core::Result<()> {
                 force_defaults,
                 None,
                 None,
+                None,
             )?;
             println!("{}", serde_json::to_string_pretty(&result)?);
         }
