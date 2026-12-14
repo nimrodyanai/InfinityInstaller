@@ -972,6 +972,16 @@ function App() {
     [activeScan],
   );
   const installedModCount = installedModIds.size;
+  /** Counts for Catalog view checkboxes — same buckets as `visibleMods` filters. */
+  const installedViewCount = useMemo(
+    () => mods.reduce((n, m) => n + (installedModIds.has(m.id) ? 1 : 0), 0),
+    [mods, installedModIds],
+  );
+  const selectedViewCount = useMemo(
+    () => mods.reduce((n, m) => n + (selected.has(m.id) ? 1 : 0), 0),
+    [mods, selected],
+  );
+  const unselectedViewCount = mods.length - selectedViewCount;
 
   const visibleMods = useMemo(() => {
     if (viewFilter === "installed") {
@@ -3683,7 +3693,7 @@ function App() {
                 checked={viewFilter === "installed"}
                 onChange={() => toggleViewFilter("installed")}
               />
-              Already installed
+              Already installed ({installedViewCount})
             </label>
             <label className="filter-toggle">
               <input
@@ -3691,7 +3701,7 @@ function App() {
                 checked={viewFilter === "selected"}
                 onChange={() => toggleViewFilter("selected")}
               />
-              Selected
+              Selected ({selectedViewCount})
             </label>
             <label className="filter-toggle">
               <input
@@ -3699,7 +3709,7 @@ function App() {
                 checked={viewFilter === "unselected"}
                 onChange={() => toggleViewFilter("unselected")}
               />
-              Not selected
+              Not selected ({unselectedViewCount})
             </label>
           </div>
           {viewFilter === "installed" &&
