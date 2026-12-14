@@ -20,10 +20,11 @@ use bgmm_core::profile::{
     plan_destination_changes, scan_destinations, ChangePlan, ChangeSelection, DestinationScan,
 };
 use bgmm_core::resolve::{
-    analyze_selection, resolve_conflict_step, ConflictDecision, SelectionAnalysis,
+    analyze_selection, install_failure_skip_set, resolve_conflict_step, ConflictDecision,
+    SelectionAnalysis,
 };
 use bgmm_core::review::{self, ReviewSubmission};
-use bgmm_core::weidu::{install_mods, InstallRunResult};
+use bgmm_core::weidu::{install_mods, uninstall_mods, InstallRunResult, UninstallRunResult};
 use bgmm_core::weidulog::InstalledComponent;
 use serde::Serialize;
 use tauri::State;
@@ -365,6 +366,7 @@ fn weidu_smoke(
     }
     // Live install: download → SHA-256 → extract/stage into the Active copy
     // folder → WeiDU. Never writes originals; missing downloads/hashes error out.
+    // Recoverable per-mod failures return ok:false + failure for Abort/Skip/Retry.
     install_mods(
         &state.paths,
         &cfg.sources,
@@ -373,6 +375,40 @@ fn weidu_smoke(
         cfg.preferred_language_code(),
         &state.logger,
         dry_run,
+    )
+    .map_err(map_err)
+}
+
+#[tauri::command]
+fn uninstall_session_mods(
+    state: State<'_, AppState>,
+    clone_game_dir: String,
+    mod_ids: Vec<String>,
+) -> Result<UninstallRunResult, String> {
+    let cfg = state.config.lock().map_err(|e| e.to_string())?.clone();
+    uninstall_mods(
+        &state.paths,
+        &cfg.sources,
+        PathBuf::from(clone_game_dir).as_path(),
+        &mod_ids,
+        cfg.preferred_language_code(),
+        &state.logger,
+    )
+    .map_err(map_err)
+}
+
+#[tauri::command]
+fn install_failure_skip_mods(
+    skip_mod_id: String,
+    pending_mod_ids: Vec<String>,
+    available_mod_ids: Vec<String>,
+    game: Option<String>,
+) -> Result<Vec<String>, String> {
+    install_failure_skip_set(
+        &skip_mod_id,
+        &pending_mod_ids,
+        &available_mod_ids,
+        game.as_deref(),
     )
     .map_err(map_err)
 }
@@ -507,6 +543,8 @@ pub fn run() {
             submit_for_review,
             list_review_queue,
             weidu_smoke,
+            uninstall_session_mods,
+            install_failure_skip_mods,
             analyze_mod_selection,
             apply_conflict_skip,
             plan_clone_changes,

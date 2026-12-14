@@ -666,6 +666,62 @@ pub fn ensure_weidu_tool(paths: &PortablePaths, logger: &Logger) -> Result<(Path
     Ok((bin, steps))
 }
 
+/// Download, verify, extract, and stage a single catalog mod into the clone.
+pub fn prepare_one_mod(
+    paths: &PortablePaths,
+    sources: &SourcePaths,
+    game_dir: &Path,
+    mod_id: &str,
+    bundle: &CatalogBundle,
+    logger: &Logger,
+) -> Result<Vec<PrepareStep>> {
+    assert_not_original(game_dir, sources)?;
+    let downloads_dir = clone_downloads_dir(game_dir);
+    let staging_root = clone_staging_dir(game_dir);
+    fs::create_dir_all(&downloads_dir)?;
+    fs::create_dir_all(&staging_root)?;
+
+    CatalogBundle::ensure_reviewed(mod_id)?;
+    logger.info(&format!("Preparing mod `{mod_id}` for install"));
+    let source = mod_sources(bundle, mod_id)?;
+    let (archive, dl_step) = ensure_downloaded(&downloads_dir, &source, logger)?;
+    let mut steps = vec![PrepareStep {
+        kind: "download".into(),
+        id: mod_id.to_string(),
+        status: dl_step.status,
+        message: dl_step.message,
+        path: dl_step.path,
+    }];
+
+    let extract_dir = staging_root.join(mod_id);
+    extract_archive(
+        &archive,
+        source.archive_type.as_deref(),
+        &extract_dir,
+        logger,
+    )?;
+    steps.push(PrepareStep {
+        kind: "extract".into(),
+        id: mod_id.to_string(),
+        status: "extracted".into(),
+        message: format!("Extracted `{mod_id}` to {}", extract_dir.display()),
+        path: Some(extract_dir.display().to_string()),
+    });
+
+    let staged_tp2 = stage_mod_into_game(&extract_dir, game_dir, mod_id, sources)?;
+    let rel = relative_tp2(game_dir, &staged_tp2)?;
+    steps.push(PrepareStep {
+        kind: "stage".into(),
+        id: mod_id.to_string(),
+        status: "staged".into(),
+        message: format!("Staged `{mod_id}` → {rel}"),
+        path: Some(staged_tp2.display().to_string()),
+    });
+    logger.info(&format!("staged_tp2 {mod_id}={rel}"));
+    let _ = paths;
+    Ok(steps)
+}
+
 /// Download, verify, extract, and stage each catalog mod into the clone game dir.
 ///
 /// Mod archives land in `{clone}/mods-download/`; extract scratch in
@@ -685,10 +741,6 @@ pub fn prepare_mods_for_install(
         )));
     }
     paths.ensure_layout()?;
-    let downloads_dir = clone_downloads_dir(game_dir);
-    let staging_root = clone_staging_dir(game_dir);
-    fs::create_dir_all(&downloads_dir)?;
-    fs::create_dir_all(&staging_root)?;
     let bundle = CatalogBundle::load_embedded()?;
     let mut steps = Vec::new();
 
@@ -696,52 +748,10 @@ pub fn prepare_mods_for_install(
     steps.extend(weidu_steps);
 
     let mut staged_mod_ids = Vec::new();
-    let mut staged_tp2_rels = Vec::new();
-
     for mod_id in mod_ids {
-        CatalogBundle::ensure_reviewed(mod_id)?;
-        logger.info(&format!("Preparing mod `{mod_id}` for install"));
-        let source = mod_sources(&bundle, mod_id)?;
-        let (archive, dl_step) = ensure_downloaded(&downloads_dir, &source, logger)?;
-        steps.push(PrepareStep {
-            kind: "download".into(),
-            id: mod_id.clone(),
-            status: dl_step.status,
-            message: dl_step.message,
-            path: dl_step.path,
-        });
-
-        let extract_dir = staging_root.join(mod_id);
-        extract_archive(
-            &archive,
-            source.archive_type.as_deref(),
-            &extract_dir,
-            logger,
-        )?;
-        steps.push(PrepareStep {
-            kind: "extract".into(),
-            id: mod_id.clone(),
-            status: "extracted".into(),
-            message: format!("Extracted `{mod_id}` to {}", extract_dir.display()),
-            path: Some(extract_dir.display().to_string()),
-        });
-
-        let staged_tp2 = stage_mod_into_game(&extract_dir, game_dir, mod_id, sources)?;
-        let rel = relative_tp2(game_dir, &staged_tp2)?;
-        staged_tp2_rels.push((mod_id.clone(), rel.clone()));
-        steps.push(PrepareStep {
-            kind: "stage".into(),
-            id: mod_id.clone(),
-            status: "staged".into(),
-            message: format!("Staged `{mod_id}` → {rel}"),
-            path: Some(staged_tp2.display().to_string()),
-        });
+        let mod_steps = prepare_one_mod(paths, sources, game_dir, mod_id, &bundle, logger)?;
+        steps.extend(mod_steps);
         staged_mod_ids.push(mod_id.clone());
-    }
-
-    // Stash relative tp2 paths for the WeiDU planner via notes in logger.
-    for (id, rel) in &staged_tp2_rels {
-        logger.info(&format!("staged_tp2 {id}={rel}"));
     }
 
     Ok(PrepareResult {

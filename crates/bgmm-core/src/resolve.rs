@@ -252,6 +252,63 @@ pub fn resolve_conflict_step(
     Ok((decisions, analysis))
 }
 
+/// Mods in `pending` that (transitively) require `skip_root` via catalog `requires`
+/// rules, for install-failure **Skip**. Alternatives in `any_of` that remain in
+/// `available` (already installed / still pending and not skipped) keep the subject.
+///
+/// Returns `skip_root` first, then cascaded dependents (stable sort by id).
+pub fn install_failure_skip_set(
+    skip_root: &str,
+    pending: &[String],
+    available: &[String],
+    game: Option<&str>,
+) -> Result<Vec<String>> {
+    let bundle = CatalogBundle::load_embedded()?;
+    let rules = load_rules(&bundle)?;
+    let pending_set: HashSet<String> = pending.iter().cloned().collect();
+    let mut skip: HashSet<String> = HashSet::new();
+    if pending_set.contains(skip_root) || skip_root == "weidu" {
+        skip.insert(skip_root.to_string());
+    } else {
+        skip.insert(skip_root.to_string());
+    }
+
+    let mut changed = true;
+    while changed {
+        changed = false;
+        let mut avail: HashSet<String> = available.iter().cloned().collect();
+        for id in &pending_set {
+            if !skip.contains(id) {
+                avail.insert(id.clone());
+            }
+        }
+        for r in &rules.requires {
+            if !game_ok(&r.games, game) {
+                continue;
+            }
+            if !pending_set.contains(&r.subject) || skip.contains(&r.subject) {
+                continue;
+            }
+            let satisfied = r.any_of.iter().any(|t| avail.contains(t));
+            if !satisfied {
+                skip.insert(r.subject.clone());
+                changed = true;
+            }
+        }
+    }
+
+    let mut out: Vec<String> = skip.into_iter().collect();
+    out.sort();
+    // Keep the failed mod first for UX lists when present.
+    if let Some(pos) = out.iter().position(|id| id == skip_root) {
+        out.swap(0, pos);
+        if out.len() > 1 {
+            out[1..].sort();
+        }
+    }
+    Ok(out)
+}
+
 fn load_rules(bundle: &CatalogBundle) -> Result<RuleSet> {
     let rules_val = bundle
         .rules
@@ -691,6 +748,25 @@ mod tests {
             .iter()
             .any(|r| r.subject_mod == "eet_end" && r.missing_any_of.iter().any(|m| m == "eet")));
         assert!(analysis.hard_blocking);
+    }
+
+    #[test]
+    fn install_failure_skip_cascades_dependents() {
+        // eet_end requires eet — skipping eet while both are pending drops eet_end.
+        let pending = vec!["eet".into(), "eet_end".into(), "cdtweaks".into()];
+        let skip = install_failure_skip_set("eet", &pending, &[], Some("EET")).unwrap();
+        assert!(skip.iter().any(|id| id == "eet"));
+        assert!(skip.iter().any(|id| id == "eet_end"));
+        assert!(!skip.iter().any(|id| id == "cdtweaks"));
+    }
+
+    #[test]
+    fn install_failure_skip_keeps_subject_when_alt_available() {
+        // If an alternative satisfier is already available, do not cascade-skip.
+        let pending = vec!["eet_end".into()];
+        let skip =
+            install_failure_skip_set("missing_dep", &pending, &["eet".into()], Some("EET")).unwrap();
+        assert_eq!(skip, vec!["missing_dep".to_string()]);
     }
 
     #[test]

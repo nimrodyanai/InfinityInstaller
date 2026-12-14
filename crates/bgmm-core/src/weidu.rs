@@ -146,11 +146,33 @@ pub struct WeiduRunResult {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct InstallFailure {
+    /// Catalog mod id that failed, or `weidu` for tool/binary failures.
+    pub mod_id: String,
+    /// `antivirus` | `download` | `extract` | `path` | `weidu` | `conflict` | `other`
+    pub kind: String,
+    pub message: String,
+    pub suggestions: Vec<String>,
+    pub exit_code: Option<i32>,
+    /// True when the backend used the stable `AV_BLOCK:` path.
+    pub antivirus: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct InstallRunResult {
     pub prepare: Option<PrepareResult>,
     pub weidu: WeiduRunResult,
     pub ok: bool,
     pub summary: String,
+    /// Present when install stopped on a recoverable per-mod failure.
+    #[serde(default)]
+    pub failure: Option<InstallFailure>,
+    /// Mods that completed WeiDU successfully during this invoke.
+    #[serde(default)]
+    pub installed_this_run: Vec<String>,
+    /// Mods not yet attempted after the failed mod (excludes the failed mod).
+    #[serde(default)]
+    pub remaining_mod_ids: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -160,6 +182,171 @@ pub struct WeiduExecStatus {
     pub exit_code: Option<i32>,
     pub skipped: bool,
     pub message: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UninstallRunResult {
+    pub ok: bool,
+    pub summary: String,
+    pub executed: Vec<WeiduExecStatus>,
+}
+
+/// Classify a backend error into a user-facing install failure with suggestions.
+pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure {
+    let message = err.to_string();
+    let antivirus = err.is_antivirus_likely_blocked();
+    let lower = message.to_ascii_lowercase();
+
+    let (kind, suggestions) = if antivirus {
+        (
+            "antivirus",
+            vec![
+                "Open Windows Security → Virus & threat protection → Protection history, and restore the quarantined item only if you decide to.".into(),
+                "Or add a folder exclusion for this app's bgmm-data downloads / tools folders (and the Active copy's mods-download/ folder), then retry.".into(),
+                "Retry install from Infinity Installer after restoring or excluding.".into(),
+                "Disclaimer: Infinity Installer is not liable for restores or exclusions you make. Allowing a quarantined file could harm your computer. You act at your own risk.".into(),
+            ],
+        )
+    } else if lower.contains("sha-256")
+        || lower.contains("sha256")
+        || lower.contains("hash")
+        || lower.contains("download")
+        || lower.contains("http")
+        || lower.contains("manual_browser")
+    {
+        (
+            "download",
+            vec![
+                "Check your network connection and retry.".into(),
+                "If the catalog pin is stale, report a broken download link from Catalog.".into(),
+                "For manual_browser mods, download from the official page into the expected folder, then retry.".into(),
+            ],
+        )
+    } else if lower.contains("extract") || lower.contains("zip") || lower.contains("archive") {
+        (
+            "extract",
+            vec![
+                "Delete the cached archive under the Active copy's mods-download/ folder and retry.".into(),
+                "Confirm disk space is available on the drive that holds your game copy.".into(),
+            ],
+        )
+    } else if lower.contains("path")
+        || lower.contains("clone game dir")
+        || lower.contains("not a valid")
+        || lower.contains("permission")
+        || lower.contains("refusing to write")
+    {
+        (
+            "path",
+            vec![
+                "Confirm the Active copy folder exists and is writable.".into(),
+                "Do not point install at an original Steam/GOG folder — use the copy path from Paths.".into(),
+                "Close other programs that may lock files in the game copy.".into(),
+            ],
+        )
+    } else if lower.contains("hard conflict") || lower.contains("unmet require") {
+        (
+            "conflict",
+            vec![
+                "Return to Catalog and resolve hard conflicts or unmet requirements.".into(),
+                "Skip this mod (and dependents) to continue the rest of the install.".into(),
+            ],
+        )
+    } else if lower.contains("weidu") || lower.contains("exit=") || lower.contains("tp2") {
+        let mut tips = vec![
+            "Open Logs for the WeiDU debug / stdio output for this mod.".into(),
+            "Check whether another mod conflict or missing component caused the WeiDU failure.".into(),
+        ];
+        if let Some(code) = exit_code_from_message(&message) {
+            tips.insert(
+                0,
+                format!("WeiDU exited with code {code}. Non-zero means the mod install did not complete cleanly."),
+            );
+        }
+        tips.push("Try again after fixing the underlying issue, or skip this mod and its dependents.".into());
+        ("weidu", tips)
+    } else {
+        (
+            "other",
+            vec![
+                "See Logs for details.".into(),
+                "Try again, skip this mod (and dependents), or abort and roll back mods installed in this run.".into(),
+            ],
+        )
+    };
+
+    InstallFailure {
+        mod_id: mod_id.to_string(),
+        kind: kind.into(),
+        message: if antivirus {
+            message
+                .strip_prefix("AV_BLOCK:")
+                .map(|s| s.trim().to_string())
+                .unwrap_or(message)
+        } else {
+            message
+        },
+        suggestions,
+        exit_code: exit_code_from_message(&err.to_string()),
+        antivirus,
+    }
+}
+
+fn exit_code_from_message(message: &str) -> Option<i32> {
+    let marker = "exit=Some(";
+    if let Some(start) = message.find(marker) {
+        let rest = &message[start + marker.len()..];
+        let digits: String = rest.chars().take_while(|c| c.is_ascii_digit() || *c == '-').collect();
+        return digits.parse().ok();
+    }
+    let marker2 = "exit=";
+    if let Some(start) = message.find(marker2) {
+        let rest = &message[start + marker2.len()..];
+        let token: String = rest
+            .chars()
+            .take_while(|c| c.is_ascii_digit() || *c == '-')
+            .collect();
+        if !token.is_empty() {
+            return token.parse().ok();
+        }
+    }
+    None
+}
+
+fn empty_weidu_result(game_dir: &Path, dry_run: bool) -> WeiduRunResult {
+    WeiduRunResult {
+        plan: WeiduPlan {
+            game_dir: game_dir.to_path_buf(),
+            weidu_bin: PathBuf::new(),
+            batches: Vec::new(),
+            commands: Vec::new(),
+            notes: Vec::new(),
+        },
+        dry_run,
+        executed: Vec::new(),
+    }
+}
+
+fn failure_run_result(
+    prepare: Option<PrepareResult>,
+    weidu: WeiduRunResult,
+    failure: InstallFailure,
+    installed_this_run: Vec<String>,
+    remaining_mod_ids: Vec<String>,
+) -> InstallRunResult {
+    let summary = format!(
+        "Install paused: `{}` failed ({}) — choose Abort, Skip, or Try again.",
+        failure.mod_id, failure.kind
+    );
+    InstallRunResult {
+        prepare,
+        weidu,
+        ok: false,
+        summary,
+        failure: Some(failure),
+        installed_this_run,
+        remaining_mod_ids,
+    }
 }
 
 /// Resolve pinned WeiDU binary under `bgmm-data/tools/weidu/`.
@@ -342,20 +529,37 @@ pub fn format_weidu_command(
     )
 }
 
+/// Outcome of running WeiDU batches — either completed or stopped on a failure.
+#[derive(Debug)]
+pub enum RunPlanOutcome {
+    Completed(WeiduRunResult),
+    Failed {
+        weidu: WeiduRunResult,
+        error: BgmmError,
+        failed_mod_id: String,
+        /// Mods successfully installed before the failure in this plan run.
+        installed_before: Vec<String>,
+        /// Batches not attempted after the failed mod.
+        remaining_mod_ids: Vec<String>,
+    },
+}
+
 /// Execute planned WeiDU batches.
 ///
 /// - `dry_run`: log commands only (no download, no WeiDU).
-/// - Live: missing WeiDU or staged tp2 is a **hard error** (no silent skip).
+/// - Live: missing WeiDU or staged tp2 is a **hard stop** (no silent skip) returned
+///   as [`RunPlanOutcome::Failed`] so the UI can offer Abort / Skip / Retry.
 pub fn run_plan(
     paths: &PortablePaths,
     plan: &WeiduPlan,
     logger: &Logger,
     dry_run: bool,
-) -> Result<WeiduRunResult> {
+) -> Result<RunPlanOutcome> {
     paths.ensure_layout()?;
     let mut executed = Vec::new();
+    let mut installed_before = Vec::new();
 
-    for (batch, command) in plan.batches.iter().zip(plan.commands.iter()) {
+    for (idx, (batch, command)) in plan.batches.iter().zip(plan.commands.iter()).enumerate() {
         logger.info(&format!("WeiDU plan: {command}"));
         if dry_run {
             executed.push(WeiduExecStatus {
@@ -371,19 +575,49 @@ pub fn run_plan(
         if !plan.weidu_bin.is_file()
             || crate::download::artifact_missing_or_unreadable(&plan.weidu_bin)
         {
-            return Err(BgmmError::antivirus_likely_blocked(format!(
+            let error = BgmmError::antivirus_likely_blocked(format!(
                 "WeiDU missing or unreadable at {} — antivirus may have quarantined it after download.",
                 plan.weidu_bin.display()
-            )));
+            ));
+            let remaining_mod_ids: Vec<String> = plan.batches[idx + 1..]
+                .iter()
+                .map(|b| b.mod_id.clone())
+                .collect();
+            return Ok(RunPlanOutcome::Failed {
+                weidu: WeiduRunResult {
+                    plan: plan.clone(),
+                    dry_run,
+                    executed,
+                },
+                error,
+                failed_mod_id: "weidu".into(),
+                installed_before,
+                remaining_mod_ids,
+            });
         }
 
         let tp2 = plan.game_dir.join(&batch.tp2_rel_path);
         if !tp2.is_file() {
-            return Err(BgmmError::msg(format!(
+            let error = BgmmError::msg(format!(
                 "staged tp2 missing for `{}` at {} — download/extract failed or was skipped",
                 batch.mod_id,
                 tp2.display()
-            )));
+            ));
+            let remaining_mod_ids: Vec<String> = plan.batches[idx + 1..]
+                .iter()
+                .map(|b| b.mod_id.clone())
+                .collect();
+            return Ok(RunPlanOutcome::Failed {
+                weidu: WeiduRunResult {
+                    plan: plan.clone(),
+                    dry_run,
+                    executed,
+                },
+                error,
+                failed_mod_id: batch.mod_id.clone(),
+                installed_before,
+                remaining_mod_ids,
+            });
         }
 
         let comps: Vec<String> = batch.components.iter().map(|c| c.to_string()).collect();
@@ -408,21 +642,44 @@ pub fn run_plan(
             .arg(&log_path)
             .arg(&tp2);
 
-        let output = cmd.output().map_err(|e| {
-            use std::io::ErrorKind;
-            if matches!(
-                e.kind(),
-                ErrorKind::NotFound | ErrorKind::PermissionDenied
-            ) || crate::download::artifact_missing_or_unreadable(&plan.weidu_bin)
-            {
-                BgmmError::antivirus_likely_blocked(format!(
-                    "Could not run WeiDU at {} ({e}). Antivirus may have blocked or removed the binary.",
-                    plan.weidu_bin.display()
-                ))
-            } else {
-                BgmmError::msg(format!("failed to spawn WeiDU: {e}"))
+        let output = match cmd.output() {
+            Ok(o) => o,
+            Err(e) => {
+                use std::io::ErrorKind;
+                let error = if matches!(
+                    e.kind(),
+                    ErrorKind::NotFound | ErrorKind::PermissionDenied
+                ) || crate::download::artifact_missing_or_unreadable(&plan.weidu_bin)
+                {
+                    BgmmError::antivirus_likely_blocked(format!(
+                        "Could not run WeiDU at {} ({e}). Antivirus may have blocked or removed the binary.",
+                        plan.weidu_bin.display()
+                    ))
+                } else {
+                    BgmmError::msg(format!("failed to spawn WeiDU: {e}"))
+                };
+                let remaining_mod_ids: Vec<String> = plan.batches[idx + 1..]
+                    .iter()
+                    .map(|b| b.mod_id.clone())
+                    .collect();
+                let failed_mod_id = if error.is_antivirus_likely_blocked() {
+                    "weidu".into()
+                } else {
+                    batch.mod_id.clone()
+                };
+                return Ok(RunPlanOutcome::Failed {
+                    weidu: WeiduRunResult {
+                        plan: plan.clone(),
+                        dry_run,
+                        executed,
+                    },
+                    error,
+                    failed_mod_id,
+                    installed_before,
+                    remaining_mod_ids,
+                });
             }
-        })?;
+        };
         let code = output.status.code();
         let message = format!(
             "exit={code:?} stdout_bytes={} stderr_bytes={}",
@@ -440,37 +697,49 @@ pub fn run_plan(
                 String::from_utf8_lossy(&output.stderr)
             ),
         );
-        if code != Some(0) {
-            executed.push(WeiduExecStatus {
-                mod_id: batch.mod_id.clone(),
-                command: command.clone(),
-                exit_code: code,
-                skipped: false,
-                message: message.clone(),
-            });
-            return Err(BgmmError::msg(format!(
-                "WeiDU failed for `{}` ({message}). See logs under bgmm-data/logs/.",
-                batch.mod_id
-            )));
-        }
         executed.push(WeiduExecStatus {
             mod_id: batch.mod_id.clone(),
             command: command.clone(),
             exit_code: code,
             skipped: false,
-            message,
+            message: message.clone(),
         });
+        if code != Some(0) {
+            let error = BgmmError::msg(format!(
+                "WeiDU failed for `{}` ({message}). See logs under bgmm-data/logs/.",
+                batch.mod_id
+            ));
+            let remaining_mod_ids: Vec<String> = plan.batches[idx + 1..]
+                .iter()
+                .map(|b| b.mod_id.clone())
+                .collect();
+            return Ok(RunPlanOutcome::Failed {
+                weidu: WeiduRunResult {
+                    plan: plan.clone(),
+                    dry_run,
+                    executed,
+                },
+                error,
+                failed_mod_id: batch.mod_id.clone(),
+                installed_before,
+                remaining_mod_ids,
+            });
+        }
+        installed_before.push(batch.mod_id.clone());
     }
 
-    Ok(WeiduRunResult {
+    Ok(RunPlanOutcome::Completed(WeiduRunResult {
         plan: plan.clone(),
         dry_run,
         executed,
-    })
+    }))
 }
 
 /// Full install: download → SHA-256 → extract/stage into clone → WeiDU.
 /// Preview (`dry_run`) only builds the plan (no network, no writes beyond logs).
+///
+/// Recoverable per-mod failures return `Ok` with `ok: false` and `failure` set so
+/// the UI can offer Abort / Skip / Try again. Catastrophic setup errors still `Err`.
 pub fn install_mods(
     paths: &PortablePaths,
     sources: &SourcePaths,
@@ -489,7 +758,11 @@ pub fn install_mods(
 
     if dry_run {
         let plan = plan_smoke_install(paths, sources, game_dir, mod_ids, preferred_language)?;
-        let weidu = run_plan(paths, &plan, logger, true)?;
+        let outcome = run_plan(paths, &plan, logger, true)?;
+        let weidu = match outcome {
+            RunPlanOutcome::Completed(w) => w,
+            RunPlanOutcome::Failed { weidu, .. } => weidu,
+        };
         return Ok(InstallRunResult {
             prepare: None,
             summary: format!(
@@ -498,6 +771,9 @@ pub fn install_mods(
             ),
             ok: true,
             weidu,
+            failure: None,
+            installed_this_run: Vec::new(),
+            remaining_mod_ids: Vec::new(),
         });
     }
 
@@ -506,10 +782,97 @@ pub fn install_mods(
         mod_ids.len(),
         game_dir.display()
     ));
-    let prepare = download::prepare_mods_for_install(paths, sources, game_dir, mod_ids, logger)?;
-    let mut plan = plan_smoke_install(paths, sources, game_dir, mod_ids, preferred_language)?;
-    plan.weidu_bin = prepare.weidu_bin.clone();
-    // Refresh commands with the real WeiDU path + staged tp2 paths.
+
+    // Order first so prepare + WeiDU follow the same sequence and remaining ids
+    // after a failure match what the user expected to install next.
+    let analysis = crate::resolve::analyze_selection(mod_ids, &[], None)?;
+    if analysis.hard_blocking {
+        return Ok(failure_run_result(
+            None,
+            empty_weidu_result(game_dir, false),
+            classify_install_failure(
+                &BgmmError::msg(
+                    "hard conflicts or unmet requires block the WeiDU plan — resolve keep/skip in the UI first",
+                ),
+                mod_ids.first().map(|s| s.as_str()).unwrap_or("selection"),
+            ),
+            Vec::new(),
+            mod_ids[1..].to_vec(),
+        ));
+    }
+    if analysis.cycle.is_some() {
+        return Err(BgmmError::msg(
+            "install-order cycle detected — adjust selection before running WeiDU",
+        ));
+    }
+    let ordered: Vec<String> = if analysis.install_order.is_empty() {
+        mod_ids.to_vec()
+    } else {
+        analysis.install_order.clone()
+    };
+
+    paths.ensure_layout()?;
+    if !game_dir.is_dir() {
+        return Err(BgmmError::msg(format!(
+            "clone game dir missing: {}",
+            game_dir.display()
+        )));
+    }
+
+    let bundle = CatalogBundle::load_embedded()?;
+    let mut steps: Vec<PrepareStep> = Vec::new();
+    let weidu_bin = match download::ensure_weidu_tool(paths, logger) {
+        Ok((bin, weidu_steps)) => {
+            steps.extend(weidu_steps);
+            bin
+        }
+        Err(e) => {
+            return Ok(failure_run_result(
+                Some(PrepareResult {
+                    steps,
+                    staged_mod_ids: Vec::new(),
+                    weidu_bin: paths.weidu_dir().join("weidu"),
+                }),
+                empty_weidu_result(game_dir, false),
+                classify_install_failure(&e, "weidu"),
+                Vec::new(),
+                ordered.clone(),
+            ));
+        }
+    };
+
+    let mut staged_mod_ids = Vec::new();
+    for (idx, mod_id) in ordered.iter().enumerate() {
+        match download::prepare_one_mod(paths, sources, game_dir, mod_id, &bundle, logger) {
+            Ok(mod_steps) => {
+                steps.extend(mod_steps);
+                staged_mod_ids.push(mod_id.clone());
+            }
+            Err(e) => {
+                let remaining_mod_ids = ordered[idx + 1..].to_vec();
+                return Ok(failure_run_result(
+                    Some(PrepareResult {
+                        steps,
+                        staged_mod_ids: staged_mod_ids.clone(),
+                        weidu_bin: weidu_bin.clone(),
+                    }),
+                    empty_weidu_result(game_dir, false),
+                    classify_install_failure(&e, mod_id),
+                    Vec::new(),
+                    remaining_mod_ids,
+                ));
+            }
+        }
+    }
+
+    let prepare = PrepareResult {
+        steps,
+        staged_mod_ids: staged_mod_ids.clone(),
+        weidu_bin: weidu_bin.clone(),
+    };
+
+    let mut plan = plan_smoke_install(paths, sources, game_dir, &ordered, preferred_language)?;
+    plan.weidu_bin = weidu_bin;
     for batch in &mut plan.batches {
         if let Some(rel) = download::find_staged_tp2_rel(game_dir, &batch.mod_id) {
             batch.tp2_rel_path = rel;
@@ -521,28 +884,221 @@ pub fn install_mods(
         .map(|b| format_weidu_command(&plan.weidu_bin, game_dir, b, paths))
         .collect();
 
-    let weidu = run_plan(paths, &plan, logger, false)?;
-    let failed = weidu
-        .executed
-        .iter()
-        .filter(|e| e.skipped || e.exit_code != Some(0))
-        .count();
-    if failed > 0 {
-        return Err(BgmmError::msg(format!(
-            "Install incomplete: {failed} WeiDU step(s) did not succeed"
-        )));
+    match run_plan(paths, &plan, logger, false)? {
+        RunPlanOutcome::Completed(weidu) => {
+            let summary = format!(
+                "Install finished: downloaded/staged {} mod(s), ran {} WeiDU step(s).",
+                prepare.staged_mod_ids.len(),
+                weidu.executed.len()
+            );
+            logger.info(&summary);
+            Ok(InstallRunResult {
+                prepare: Some(prepare),
+                weidu,
+                ok: true,
+                summary,
+                failure: None,
+                installed_this_run: staged_mod_ids,
+                remaining_mod_ids: Vec::new(),
+            })
+        }
+        RunPlanOutcome::Failed {
+            weidu,
+            error,
+            failed_mod_id,
+            installed_before,
+            remaining_mod_ids,
+        } => Ok(failure_run_result(
+            Some(prepare),
+            weidu,
+            classify_install_failure(&error, &failed_mod_id),
+            installed_before,
+            remaining_mod_ids,
+        )),
     }
-    let summary = format!(
-        "Install finished: downloaded/staged {} mod(s), ran {} WeiDU step(s).",
-        prepare.staged_mod_ids.len(),
-        weidu.executed.len()
-    );
+}
+
+/// Live-uninstall mods from a clone using WeiDU.log component lists (reverse order).
+/// Used by install-failure **Abort** to roll back mods installed in the current session.
+pub fn uninstall_mods(
+    paths: &PortablePaths,
+    sources: &SourcePaths,
+    game_dir: &Path,
+    mod_ids: &[String],
+    preferred_language: &str,
+    logger: &Logger,
+) -> Result<UninstallRunResult> {
+    assert_not_original(game_dir, sources)?;
+    if mod_ids.is_empty() {
+        return Ok(UninstallRunResult {
+            ok: true,
+            summary: "Nothing to uninstall from this install session.".into(),
+            executed: Vec::new(),
+        });
+    }
+    paths.ensure_layout()?;
+    let weidu_bin = download::ensure_weidu_tool(paths, logger)
+        .map(|(bin, _)| bin)
+        .or_else(|_| find_weidu(paths))?;
+
+    let log_path = game_dir.join("WeiDU.log");
+    let snapshot = if log_path.is_file() {
+        crate::weidulog::parse_weidu_log(&log_path)?
+    } else {
+        return Ok(UninstallRunResult {
+            ok: true,
+            summary: "No WeiDU.log yet — nothing to uninstall.".into(),
+            executed: Vec::new(),
+        });
+    };
+
+    let want: std::collections::HashSet<String> = mod_ids
+        .iter()
+        .map(|id| id.to_ascii_lowercase())
+        .collect();
+    let mut uninstall: Vec<crate::weidulog::InstalledComponent> = snapshot
+        .components
+        .into_iter()
+        .filter(|c| want.contains(&c.mod_id.to_ascii_lowercase()))
+        .collect();
+    uninstall.sort_by(|a, b| b.line_index.cmp(&a.line_index));
+
+    let mut seen = std::collections::HashSet::new();
+    let mut grouped: Vec<(String, Vec<u32>, String, u32)> = Vec::new();
+    for comp in &uninstall {
+        if seen.insert(comp.mod_id.clone()) {
+            let comps: Vec<u32> = uninstall
+                .iter()
+                .filter(|c| c.mod_id == comp.mod_id)
+                .map(|c| c.component)
+                .collect();
+            grouped.push((
+                comp.mod_id.clone(),
+                comps,
+                comp.tp2_path.clone(),
+                comp.language_index,
+            ));
+        }
+    }
+
+    if grouped.is_empty() {
+        return Ok(UninstallRunResult {
+            ok: true,
+            summary: format!(
+                "No WeiDU.log components matched session mods ({}).",
+                mod_ids.join(", ")
+            ),
+            executed: Vec::new(),
+        });
+    }
+
+    let game_lang = game_lang_for_code(preferred_language);
+    let mut executed = Vec::new();
+    let mut failures = 0usize;
+    for (mod_id, components, tp2_rel, language_index) in grouped {
+        let comps: Vec<String> = components.iter().map(|c| c.to_string()).collect();
+        let debug_log = paths
+            .logs_dir()
+            .join(format!("weidu_uninstall_{mod_id}.debug"));
+        let tp2 = game_dir.join(&tp2_rel);
+        let command = format!(
+            "\"{bin}\" --game \"{game}\" --use-lang \"{lang}\" --language {lang_idx} --force-uninstall-list {comps} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{tp2}\"",
+            bin = weidu_bin.display(),
+            game = game_dir.display(),
+            lang = game_lang,
+            lang_idx = language_index,
+            comps = comps.join(" "),
+            log = debug_log.display(),
+            tp2 = tp2.display(),
+        );
+        logger.info(&format!("WeiDU uninstall: {command}"));
+
+        if !weidu_bin.is_file()
+            || crate::download::artifact_missing_or_unreadable(&weidu_bin)
+        {
+            return Err(BgmmError::antivirus_likely_blocked(format!(
+                "WeiDU missing or unreadable at {} — cannot abort/uninstall.",
+                weidu_bin.display()
+            )));
+        }
+        if !tp2.is_file() {
+            executed.push(WeiduExecStatus {
+                mod_id: mod_id.clone(),
+                command,
+                exit_code: None,
+                skipped: true,
+                message: format!("tp2 missing at {} — skipped uninstall", tp2.display()),
+            });
+            failures += 1;
+            continue;
+        }
+
+        let mut cmd = Command::new(&weidu_bin);
+        cmd.arg("--game")
+            .arg(game_dir)
+            .arg("--use-lang")
+            .arg(&game_lang)
+            .arg("--language")
+            .arg(language_index.to_string())
+            .arg("--force-uninstall-list");
+        for c in &comps {
+            cmd.arg(c);
+        }
+        cmd.arg("--no-exit-pause")
+            .arg("--skip-at-view")
+            .arg("--safe-exit")
+            .arg("--log")
+            .arg(&debug_log)
+            .arg(&tp2);
+
+        let output = cmd.output().map_err(|e| {
+            BgmmError::msg(format!("failed to spawn WeiDU uninstall for `{mod_id}`: {e}"))
+        })?;
+        let code = output.status.code();
+        let message = format!(
+            "exit={code:?} stdout_bytes={} stderr_bytes={}",
+            output.stdout.len(),
+            output.stderr.len()
+        );
+        logger.info(&format!("WeiDU uninstall {mod_id} -> {message}"));
+        let _ = fs::write(
+            paths
+                .logs_dir()
+                .join(format!("weidu_uninstall_{mod_id}_stdio.log")),
+            format!(
+                "=== stdout ===\n{}\n=== stderr ===\n{}",
+                String::from_utf8_lossy(&output.stdout),
+                String::from_utf8_lossy(&output.stderr)
+            ),
+        );
+        if code != Some(0) {
+            failures += 1;
+        }
+        executed.push(WeiduExecStatus {
+            mod_id,
+            command,
+            exit_code: code,
+            skipped: false,
+            message,
+        });
+    }
+
+    let ok = failures == 0;
+    let summary = if ok {
+        format!(
+            "Aborted install session: uninstalled {} mod(s).",
+            executed.iter().filter(|e| !e.skipped).count()
+        )
+    } else {
+        format!(
+            "Abort finished with {failures} uninstall issue(s). See Logs.",
+        )
+    };
     logger.info(&summary);
-    Ok(InstallRunResult {
-        prepare: Some(prepare),
-        weidu,
-        ok: true,
+    Ok(UninstallRunResult {
+        ok,
         summary,
+        executed,
     })
 }
 
@@ -554,6 +1110,24 @@ mod tests {
     use super::*;
     use crate::game::SourcePaths;
     use std::env::temp_dir;
+
+    #[test]
+    fn classify_surfaces_weidu_exit_and_av() {
+        let weidu_err = BgmmError::msg(
+            "WeiDU failed for `cdtweaks` (exit=Some(2) stdout_bytes=1 stderr_bytes=0). See logs under bgmm-data/logs/.",
+        );
+        let f = classify_install_failure(&weidu_err, "cdtweaks");
+        assert_eq!(f.mod_id, "cdtweaks");
+        assert_eq!(f.kind, "weidu");
+        assert_eq!(f.exit_code, Some(2));
+        assert!(!f.suggestions.is_empty());
+
+        let av = BgmmError::antivirus_likely_blocked("WeiDU missing after download");
+        let f2 = classify_install_failure(&av, "weidu");
+        assert!(f2.antivirus);
+        assert_eq!(f2.kind, "antivirus");
+        assert!(!f2.message.starts_with("AV_BLOCK:"));
+    }
 
     #[test]
     fn plan_rejects_original_as_game_dir() {

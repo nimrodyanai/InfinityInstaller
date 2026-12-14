@@ -123,6 +123,15 @@ interface WeiduExecStatus {
   message: string;
 }
 
+interface InstallFailure {
+  mod_id: string;
+  kind: string;
+  message: string;
+  suggestions: string[];
+  exit_code?: number | null;
+  antivirus: boolean;
+}
+
 interface InstallRunResult {
   prepare?: {
     steps: PrepareStep[];
@@ -135,6 +144,19 @@ interface InstallRunResult {
   };
   ok: boolean;
   summary: string;
+  failure?: InstallFailure | null;
+  installed_this_run?: string[];
+  remaining_mod_ids?: string[];
+}
+
+/** Live install session paused on a per-mod failure (Abort / Skip / Retry). */
+interface InstallFailureSession {
+  cloneDir: string;
+  failure: InstallFailure;
+  /** Mods WeiDU-installed during this Install click (across retries). */
+  installedThisSession: string[];
+  /** Failed mod + not-yet-attempted mods. */
+  pending: string[];
 }
 
 interface InstalledComponent {
@@ -504,8 +526,11 @@ function App() {
   /** Ask once per completed probe that found broken links. */
   const [brokenReportOpen, setBrokenReportOpen] = useState(false);
   const brokenReportPromptedRef = useRef<number>(0);
-  /** Antivirus likely quarantined a download (WeiDU / archive). */
+  /** Antivirus likely quarantined a download outside the install-failure flow. */
   const [avWarnOpen, setAvWarnOpen] = useState(false);
+  /** Install paused: show why + suggestions + Abort / Skip / Try again. */
+  const [installFailure, setInstallFailure] =
+    useState<InstallFailureSession | null>(null);
   /** Catalog list view: exclusive quick filters (checkbox UI, radio behavior). */
   const [viewFilter, setViewFilter] = useState<
     "all" | "installed" | "selected" | "unselected"
@@ -1565,6 +1590,88 @@ function App() {
     }
   }
 
+  async function runInstallQueue(
+    cloneDir: string,
+    modIds: string[],
+    dryRun: boolean,
+    priorInstalled: string[],
+  ) {
+    setBusy(true);
+    setInstallFailure(null);
+    setStatus(
+      dryRun
+        ? "Building install preview…"
+        : `Downloading + verifying + installing ${modIds.length} mod(s) into the ${
+            activeGame === "BGEE" ? "BG:EE" : "BG2:EE"
+          } copy…`,
+    );
+    try {
+      const result = await invoke<InstallRunResult>("weidu_smoke", {
+        cloneGameDir: cloneDir,
+        modIds,
+        dryRun,
+      });
+      const installedThisRun = result.installed_this_run ?? [];
+      const sessionInstalled = [
+        ...new Set([...priorInstalled, ...installedThisRun]),
+      ];
+
+      if (!dryRun && result.failure) {
+        // Tool failures use mod_id "weidu" — retry the remaining catalog queue,
+        // not a fake catalog id.
+        const remaining = result.remaining_mod_ids ?? [];
+        const pending =
+          result.failure.mod_id === "weidu"
+            ? remaining
+            : [result.failure.mod_id, ...remaining].filter(
+                (id, i, arr) => arr.indexOf(id) === i,
+              );
+        setInstallFailure({
+          cloneDir,
+          failure: result.failure,
+          installedThisSession: sessionInstalled,
+          pending,
+        });
+        setStatus(result.summary || result.failure.message, true);
+        if (result.prepare?.steps?.length) {
+          setChangePlan(null);
+        }
+        await refreshLogs().catch(() => undefined);
+        return;
+      }
+
+      const skipped = result.weidu.executed.filter((e) => e.skipped).length;
+      const failed = result.weidu.executed.filter(
+        (e) => !e.skipped && e.exit_code != null && e.exit_code !== 0,
+      ).length;
+      if (!dryRun && (failed > 0 || (!result.ok && skipped > 0))) {
+        setStatus(
+          result.summary ||
+            `Install failed (${failed} WeiDU failure(s), ${skipped} skipped). See Logs.`,
+          true,
+        );
+      } else {
+        setStatus(result.summary);
+      }
+      if (result.prepare?.steps?.length) {
+        setChangePlan(null);
+      }
+      await refreshLogs();
+      setTab("logs");
+    } catch (e) {
+      if (looksLikeAvBlock(e)) {
+        setAvWarnOpen(true);
+        setStatus(avBlockStatusMessage(e), true);
+      } else {
+        setStatus(String(e), true);
+      }
+      await refreshLogs().catch(() => undefined);
+      setTab("logs");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function executeInstall(
     dryRun: boolean,
     reinstallIds: ReadonlySet<string>,
@@ -1620,38 +1727,41 @@ function App() {
       );
       return;
     }
+    await runInstallQueue(cloneDir, modIds, dryRun, []);
+  }
+
+  async function abortInstallSession() {
+    if (!installFailure) return;
+    const { cloneDir, installedThisSession } = installFailure;
     setBusy(true);
-    setStatus(
-      dryRun
-        ? "Building install preview…"
-        : `Downloading + verifying + installing ${modIds.length} mod(s) into the ${
-            activeGame === "BGEE" ? "BG:EE" : "BG2:EE"
-          } copy…`,
-    );
+    setInstallFailure(null);
     try {
-      const result = await invoke<InstallRunResult>("weidu_smoke", {
+      if (installedThisSession.length === 0) {
+        setStatus("Install aborted. No mods from this run needed uninstalling.");
+        await refreshLogs().catch(() => undefined);
+        setTab("logs");
+        return;
+      }
+      setStatus(
+        `Aborting: uninstalling ${installedThisSession.length} mod(s) from this install run…`,
+      );
+      const result = await invoke<{
+        ok: boolean;
+        summary: string;
+      }>("uninstall_session_mods", {
         cloneGameDir: cloneDir,
-        modIds,
-        dryRun,
+        modIds: installedThisSession,
       });
-      const skipped = result.weidu.executed.filter((e) => e.skipped).length;
-      const failed = result.weidu.executed.filter(
-        (e) => !e.skipped && e.exit_code != null && e.exit_code !== 0,
-      ).length;
-      if (!dryRun && (failed > 0 || (!result.ok && skipped > 0))) {
-        setStatus(
-          result.summary ||
-            `Install failed (${failed} WeiDU failure(s), ${skipped} skipped). See Logs.`,
-          true,
-        );
-      } else {
-        setStatus(result.summary);
-      }
-      if (result.prepare?.steps?.length) {
-        setChangePlan(null);
-      }
+      setStatus(result.summary, !result.ok);
       await refreshLogs();
       setTab("logs");
+      // Refresh clone scan so Catalog reflects uninstalls.
+      try {
+        const scan = await invoke<DestinationScan>("scan_clone_destinations");
+        setDestScan(scan);
+      } catch {
+        /* ignore */
+      }
     } catch (e) {
       if (looksLikeAvBlock(e)) {
         setAvWarnOpen(true);
@@ -1664,6 +1774,73 @@ function App() {
     } finally {
       setBusy(false);
     }
+  }
+
+  async function skipFailedInstallMod() {
+    if (!installFailure) return;
+    const { cloneDir, failure, installedThisSession, pending } = installFailure;
+    setBusy(true);
+    try {
+      // WeiDU/tool failure: Skip stops the rest of this run. Continuing would
+      // hit the same missing binary. Mod-level AV can still skip + cascade.
+      if (failure.mod_id === "weidu") {
+        setInstallFailure(null);
+        setStatus(
+          "Skipped remaining mods — WeiDU is unavailable. Fix the tool issue or Try again.",
+        );
+        await refreshLogs().catch(() => undefined);
+        setTab("logs");
+        setBusy(false);
+        return;
+      }
+      const available = [
+        ...installedThisSession,
+        ...Array.from(installedModIds),
+      ];
+      const skipIds = await invoke<string[]>("install_failure_skip_mods", {
+        skipModId: failure.mod_id,
+        pendingModIds: pending,
+        availableModIds: available,
+        game: activeGame,
+      });
+      const skipSet = new Set(skipIds);
+      const next = pending.filter((id) => !skipSet.has(id));
+      const skippedLabel = skipIds.map((id) => modLabel(id)).join(", ");
+      if (next.length === 0) {
+        setInstallFailure(null);
+        setStatus(
+          `Skipped ${skippedLabel}. No mods left in this install run.`,
+        );
+        await refreshLogs().catch(() => undefined);
+        setTab("logs");
+        setBusy(false);
+        return;
+      }
+      setStatus(
+        `Skipped ${skippedLabel}. Continuing with ${next.length} remaining mod(s)…`,
+      );
+      // runInstallQueue owns busy for the continuation.
+      await runInstallQueue(cloneDir, next, false, installedThisSession);
+    } catch (e) {
+      setStatus(String(e), true);
+      setBusy(false);
+    }
+  }
+
+  async function retryFailedInstallMod() {
+    if (!installFailure) return;
+    const { cloneDir, failure, installedThisSession, pending } = installFailure;
+    if (pending.length === 0) {
+      setStatus("Nothing left to retry in this install run.", true);
+      setInstallFailure(null);
+      return;
+    }
+    const label =
+      failure.mod_id === "weidu"
+        ? "WeiDU / remaining mods"
+        : modLabel(pending[0] ?? failure.mod_id);
+    setStatus(`Retrying ${label}…`);
+    await runInstallQueue(cloneDir, pending, false, installedThisSession);
   }
 
   const tabLede =
@@ -1880,6 +2057,87 @@ function App() {
                 onClick={() => setAvWarnOpen(false)}
               >
                 Got it
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {installFailure && (
+        <div className="modal-backdrop" role="presentation">
+          <div
+            className="modal modal-wide"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="install-failure-title"
+          >
+            <h2 id="install-failure-title">
+              {installFailure.failure.antivirus
+                ? "Antivirus may have blocked a file"
+                : `Install failed: ${modLabel(installFailure.failure.mod_id)}`}
+            </h2>
+            <p className="hint">
+              {installFailure.failure.antivirus
+                ? "A required download (often WeiDU) was missing or unreadable after fetch. Windows Defender sometimes false-positives known tools."
+                : "Installation stopped on this mod. Choose how to continue."}
+            </p>
+            <p className="install-failure-why" role="status">
+              {installFailure.failure.message}
+              {installFailure.failure.exit_code != null
+                ? ` (exit code ${installFailure.failure.exit_code})`
+                : ""}
+            </p>
+            {installFailure.failure.suggestions.length > 0 && (
+              <>
+                <p className="hint">Suggested solutions</p>
+                <ol className="modal-steps">
+                  {installFailure.failure.suggestions.map((tip) => (
+                    <li key={tip}>{tip}</li>
+                  ))}
+                </ol>
+              </>
+            )}
+            {installFailure.failure.antivirus && (
+              <p className="modal-disclaimer" role="note">
+                Disclaimer: Infinity Installer is not liable or responsible for
+                any approvals, restores, or exclusions you make. Allowing a
+                quarantined file could harm your computer. We do not claim WeiDU
+                or any flagged file is safe — only that Defender sometimes
+                false-positives known tools. You act at your own risk.
+              </p>
+            )}
+            {installFailure.installedThisSession.length > 0 && (
+              <p className="hint">
+                Mods installed in this run (rolled back on Abort):{" "}
+                {installFailure.installedThisSession
+                  .map((id) => modLabel(id))
+                  .join(", ")}
+              </p>
+            )}
+            <div className="modal-footer">
+              <button
+                type="button"
+                className="danger"
+                disabled={busy}
+                onClick={() => void abortInstallSession()}
+              >
+                Abort entire installation
+              </button>
+              <button
+                type="button"
+                className="secondary"
+                disabled={busy}
+                onClick={() => void skipFailedInstallMod()}
+              >
+                Skip mod
+              </button>
+              <button
+                type="button"
+                className="primary"
+                disabled={busy}
+                onClick={() => void retryFailedInstallMod()}
+              >
+                Try again
               </button>
             </div>
           </div>
@@ -2599,7 +2857,7 @@ function App() {
               onClick={() => beginInstallConfirm(false)}
             >
               Install
-              <InfoTip text="Confirms uninstalls, then Skip/Reinstall for remaining installed mods. Downloads each selected (or reinstall) mod into the Active copy's mods-download/ folder (WeiDU stays in bgmm-data/tools), verifies SHA-256, extracts via mods-staging/, then runs WeiDU. Never writes to originals. Failures are reported — steps are not silently skipped." />
+              <InfoTip text="Confirms uninstalls, then Skip/Reinstall for remaining installed mods. Downloads each selected (or reinstall) mod into the Active copy's mods-download/ folder (WeiDU stays in bgmm-data/tools), verifies SHA-256, extracts via mods-staging/, then runs WeiDU. Never writes to originals. On failure you get why it failed, suggested fixes, and Abort (uninstall this run), Skip (plus dependents), or Try again." />
             </button>
           </div>
           {changePlan && (
