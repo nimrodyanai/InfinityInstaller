@@ -2287,6 +2287,25 @@ pub fn prepare_one_mod(
         path: Some(staged_tp2.display().to_string()),
     });
     emit_line(on_line, logger, &format!("staged_tp2 {mod_id}={rel}"));
+
+    // Reviewed catalog prepare-patches (attributed); applied on the staged tree.
+    let staged_mod_root = staged_tp2
+        .parent()
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| game_dir.to_path_buf());
+    let patch_results = crate::prepare_patches::apply_prepare_patches_for_mod(
+        bundle,
+        mod_id,
+        game_dir,
+        &staged_mod_root,
+    )?;
+    for r in &patch_results {
+        emit_line(on_line, logger, &r.message);
+    }
+    steps.extend(crate::prepare_patches::prepare_steps_from_patch_results(
+        &patch_results,
+    ));
+
     Ok(steps)
 }
 

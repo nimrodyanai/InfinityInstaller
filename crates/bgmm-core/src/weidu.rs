@@ -570,6 +570,12 @@ pub struct InstallRunResult {
     /// Mods not yet attempted after the failed/cancelled mod (excludes that mod).
     #[serde(default)]
     pub remaining_mod_ids: Vec<String>,
+    /// Pre-batch Active-copy snapshot created before prepare/WeiDU (live installs).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub snapshot: Option<crate::snapshot::SnapshotInfo>,
+    /// Disk-space check reported before snapshot / install.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub disk_space: Option<crate::snapshot::DiskSpaceReport>,
 }
 
 /// Mods still queued after cooperative abort finishes the mod at `finished_index`.
@@ -756,6 +762,19 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
             );
         }
         ("path", tips)
+    } else if lower.contains("insufficient free disk")
+        || lower.contains("disk for a safe")
+        || lower.contains("active-copy snapshot")
+        || mod_id == "snapshot"
+    {
+        (
+            "disk",
+            vec![
+                "Free space on the drive that holds the Active copy, or delete older snapshots from Games & copies.".into(),
+                "Snapshots never touch originals — only the Active copy restore points under bgmm-snapshots/.".into(),
+                "Hardlinks reduce space when available; the warning uses a worst-case full-copy estimate.".into(),
+            ],
+        )
     } else if lower.contains("extract") || lower.contains("zip") || lower.contains("archive") {
         (
             "extract",
@@ -912,6 +931,8 @@ fn failure_run_result(
         cancelled: false,
         installed_this_run,
         remaining_mod_ids,
+        snapshot: None,
+        disk_space: None,
     }
 }
 
@@ -942,7 +963,19 @@ fn cancelled_run_result(
         cancelled: true,
         installed_this_run,
         remaining_mod_ids,
+        snapshot: None,
+        disk_space: None,
     }
+}
+
+fn attach_snapshot_meta(
+    mut result: InstallRunResult,
+    snapshot: Option<crate::snapshot::SnapshotInfo>,
+    disk_space: Option<crate::snapshot::DiskSpaceReport>,
+) -> InstallRunResult {
+    result.snapshot = snapshot;
+    result.disk_space = disk_space;
+    result
 }
 
 /// Resolve the catalog-pinned, content-addressed WeiDU binary (re-hashes on success).
@@ -1854,6 +1887,8 @@ pub fn install_mods(
             cancelled: false,
             installed_this_run: Vec::new(),
             remaining_mod_ids: Vec::new(),
+            snapshot: None,
+            disk_space: None,
         });
     }
 
@@ -1899,6 +1934,64 @@ pub fn install_mods(
         )));
     }
 
+    // Pre-batch Active-copy snapshot + disk-space gate (never originals).
+    let disk_space = match crate::snapshot::check_disk_space(game_dir) {
+        Ok(report) => {
+            emit(&report.message);
+            Some(report)
+        }
+        Err(e) => {
+            emit(&format!("Disk space check skipped: {e}"));
+            None
+        }
+    };
+    if let Some(report) = disk_space.as_ref() {
+        if !report.sufficient {
+            return Ok(attach_snapshot_meta(
+                failure_run_result(
+                    None,
+                    empty_weidu_result(game_dir, false),
+                    classify_install_failure(&BgmmError::msg(&report.message), "snapshot"),
+                    Vec::new(),
+                    ordered.clone(),
+                ),
+                None,
+                disk_space,
+            ));
+        }
+    }
+    let snapshot = match crate::snapshot::create_snapshot(
+        game_dir,
+        sources,
+        &format!("pre-batch ({} mods)", ordered.len()),
+        crate::snapshot::DEFAULT_RETENTION,
+    ) {
+        Ok(info) => {
+            emit(&format!(
+                "Active-copy snapshot `{}` saved ({}, {} files).",
+                info.id, info.method, info.files
+            ));
+            Some(info)
+        }
+        Err(e) => {
+            return Ok(attach_snapshot_meta(
+                failure_run_result(
+                    None,
+                    empty_weidu_result(game_dir, false),
+                    classify_install_failure(&e, "snapshot"),
+                    Vec::new(),
+                    ordered.clone(),
+                ),
+                None,
+                disk_space,
+            ));
+        }
+    };
+
+    let finish = |result: InstallRunResult| {
+        attach_snapshot_meta(result, snapshot.clone(), disk_space.clone())
+    };
+
     let bundle = CatalogBundle::load_embedded()?;
     let mut steps: Vec<PrepareStep> = Vec::new();
     let progress = download::ProgressHooks::new(on_line, cancel);
@@ -1909,7 +2002,7 @@ pub fn install_mods(
         }
         Err(e) if e.is_cancelled() => {
             emit("Install abort requested — WeiDU tool download/prepare stopped.");
-            return Ok(cancelled_run_result(
+            return Ok(finish(cancelled_run_result(
                 Some(PrepareResult {
                     steps,
                     staged_mod_ids: Vec::new(),
@@ -1918,10 +2011,10 @@ pub fn install_mods(
                 empty_weidu_result(game_dir, false),
                 Vec::new(),
                 ordered.clone(),
-            ));
+            )));
         }
         Err(e) => {
-            return Ok(failure_run_result(
+            return Ok(finish(failure_run_result(
                 Some(PrepareResult {
                     steps,
                     staged_mod_ids: Vec::new(),
@@ -1931,7 +2024,7 @@ pub fn install_mods(
                 classify_install_failure(&e, "weidu"),
                 Vec::new(),
                 ordered.clone(),
-            ));
+            )));
         }
     };
 
@@ -1950,7 +2043,7 @@ pub fn install_mods(
                 "Install abort requested — skipping prepare/install for {} remaining mod(s).",
                 remaining_mod_ids.len()
             ));
-            return Ok(cancelled_run_result(
+            return Ok(finish(cancelled_run_result(
                 Some(PrepareResult {
                     steps,
                     staged_mod_ids: staged_mod_ids.clone(),
@@ -1959,7 +2052,7 @@ pub fn install_mods(
                 empty_weidu_result(game_dir, false),
                 Vec::new(),
                 remaining_mod_ids,
-            ));
+            )));
         }
         emit(&format!(
             "Prepare {}/{}: `{mod_id}`",
@@ -1994,7 +2087,7 @@ pub fn install_mods(
                     "Install abort requested — downloads/prepare stopped. Skipping {} remaining mod(s).",
                     remaining_mod_ids.len()
                 ));
-                return Ok(cancelled_run_result(
+                return Ok(finish(cancelled_run_result(
                     Some(PrepareResult {
                         steps,
                         staged_mod_ids: staged_mod_ids.clone(),
@@ -2003,11 +2096,11 @@ pub fn install_mods(
                     empty_weidu_result(game_dir, false),
                     Vec::new(),
                     remaining_mod_ids,
-                ));
+                )));
             }
             Err(e) => {
                 let remaining_mod_ids = abort_remaining_mod_ids(&ordered, idx);
-                return Ok(failure_run_result(
+                return Ok(finish(failure_run_result(
                     Some(PrepareResult {
                         steps,
                         staged_mod_ids: staged_mod_ids.clone(),
@@ -2017,7 +2110,7 @@ pub fn install_mods(
                     classify_install_failure(&e, mod_id),
                     Vec::new(),
                     remaining_mod_ids,
-                ));
+                )));
             }
         }
     }
@@ -2028,7 +2121,7 @@ pub fn install_mods(
             "Install abort requested after prepare — skipping WeiDU for {} staged mod(s).",
             staged_mod_ids.len()
         ));
-        return Ok(cancelled_run_result(
+        return Ok(finish(cancelled_run_result(
             Some(PrepareResult {
                 steps: steps.clone(),
                 staged_mod_ids: staged_mod_ids.clone(),
@@ -2037,7 +2130,7 @@ pub fn install_mods(
             empty_weidu_result(game_dir, false),
             Vec::new(),
             staged_mod_ids.clone(),
-        ));
+        )));
     }
 
     let prepare = PrepareResult {
@@ -2091,7 +2184,7 @@ pub fn install_mods(
                 weidu.executed.len()
             );
             emit(&summary);
-            Ok(InstallRunResult {
+            Ok(finish(InstallRunResult {
                 prepare: Some(prepare),
                 weidu,
                 ok: true,
@@ -2100,7 +2193,9 @@ pub fn install_mods(
                 cancelled: false,
                 installed_this_run: staged_mod_ids,
                 remaining_mod_ids: Vec::new(),
-            })
+                snapshot: None,
+                disk_space: None,
+            }))
         }
         RunPlanOutcome::Failed {
             weidu,
@@ -2108,23 +2203,23 @@ pub fn install_mods(
             failed_mod_id,
             installed_before,
             remaining_mod_ids,
-        } => Ok(failure_run_result(
+        } => Ok(finish(failure_run_result(
             Some(prepare),
             weidu,
             classify_install_failure(&error, &failed_mod_id),
             installed_before,
             remaining_mod_ids,
-        )),
+        ))),
         RunPlanOutcome::Cancelled {
             weidu,
             installed_before,
             remaining_mod_ids,
-        } => Ok(cancelled_run_result(
+        } => Ok(finish(cancelled_run_result(
             Some(prepare),
             weidu,
             installed_before,
             remaining_mod_ids,
-        )),
+        ))),
     }
 }
 

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "stratagems-sfo-specialist-anchor-27",
+  "mod_id": "stratagems",
+  "versions": "any",
+  "reason": "SFO ui_spell_system.tph anchors on t('SPECIALIST_SPELL_REQ'); EE 2.7 wrote getUiString(...), so the edit misses.",
+  "attribution": "Candlekeep/IEX COMPAT_26 item H approach; reviewed for Infinity Installer prepare",
+  "source_url": null,
+  "applies_when": {
+    "engine_has_get_ui_string": true
+  },
+  "operations": [
+    {
+      "op": "replace",
+      "files": "**/ui_spell_system.tph",
+      "pattern": "REPLACE_TEXTUALLY EXACT_MATCH ~text lua \\\"t\\('SPECIALIST_SPELL_REQ'\\)\\\"~",
+      "with": "REPLACE_TEXTUALLY EXACT_MATCH ~text lua \"getUiString('SPECIALIST_SPELL_REQ')\"~"
+    }
+  ]
+}

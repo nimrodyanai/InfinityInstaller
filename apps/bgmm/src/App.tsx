@@ -52,6 +52,28 @@ interface AppConfig {
   preferred_install_language?: string;
   /** Checked = --force-install-list with catalog/WeiDU defaults. */
   force_default_selections?: boolean;
+  /** Max Active-copy snapshots retained (oldest pruned). */
+  snapshot_retention?: number;
+}
+
+interface SnapshotInfo {
+  id: string;
+  created_unix_s: number;
+  label: string;
+  game_dir: string;
+  method: string;
+  files: number;
+  bytes_logical: number;
+  bytes_copied: number;
+  bytes_hardlinked: number;
+}
+
+interface DiskSpaceReport {
+  path: string;
+  free_bytes: number;
+  estimated_snapshot_bytes: number;
+  sufficient: boolean;
+  message: string;
 }
 
 interface GameValidation {
@@ -196,6 +218,8 @@ interface InstallRunResult {
   cancelled?: boolean;
   installed_this_run?: string[];
   remaining_mod_ids?: string[];
+  snapshot?: SnapshotInfo | null;
+  disk_space?: DiskSpaceReport | null;
 }
 
 /** Live install session paused on a per-mod failure (Abort / Skip / Retry). */
@@ -529,6 +553,7 @@ function FailureActionModal({
   onAbort,
   onSkip,
   onRetry,
+  onRestoreSnapshot,
   onOpenDownloadPage,
   onChooseDownloadedFile,
 }: {
@@ -543,6 +568,8 @@ function FailureActionModal({
   onAbort: () => void;
   onSkip: () => void;
   onRetry: () => void;
+  /** Restore Active copy from latest pre-batch snapshot (install failures). */
+  onRestoreSnapshot?: () => void;
   onOpenDownloadPage?: () => void;
   onChooseDownloadedFile?: () => void;
 }) {
@@ -631,6 +658,16 @@ function FailureActionModal({
           >
             {skipLabel}
           </button>
+          {onRestoreSnapshot && (
+            <button
+              type="button"
+              className="secondary"
+              disabled={busy}
+              onClick={onRestoreSnapshot}
+            >
+              Restore snapshot
+            </button>
+          )}
           <button
             type="button"
             className="primary"
@@ -962,6 +999,9 @@ function App() {
   const [abortRequested, setAbortRequested] = useState(false);
   /** After cooperative cancel returns, run uninstall for session installs. */
   const uninstallAfterAbortRef = useRef(false);
+  /** Active-copy restore points (pre-batch / manual). */
+  const [snapshots, setSnapshots] = useState<SnapshotInfo[]>([]);
+  const [snapshotDisk, setSnapshotDisk] = useState<DiskSpaceReport | null>(null);
   const [queue, setQueue] = useState<ReviewSubmission[]>([]);
   const liveLogRef = useRef<HTMLPreElement | null>(null);
   const [reviewForm, setReviewForm] = useState({
@@ -1275,6 +1315,11 @@ function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeScan?.path, config?.active_clone_game, catalogIds]);
 
+  useEffect(() => {
+    void refreshSnapshots(activeScan?.path);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeScan?.path]);
+
   function modLabel(id: string) {
     return modNames.get(id) ?? id;
   }
@@ -1518,6 +1563,86 @@ function App() {
   async function refreshQueue() {
     const rows = await invoke<ReviewSubmission[]>("list_review_queue");
     setQueue(rows);
+  }
+
+  async function refreshSnapshots(cloneDir?: string | null) {
+    const path = cloneDir ?? activeScan?.path;
+    if (!path) {
+      setSnapshots([]);
+      setSnapshotDisk(null);
+      return;
+    }
+    try {
+      const [rows, disk] = await Promise.all([
+        invoke<SnapshotInfo[]>("list_active_snapshots", {
+          cloneGameDir: path,
+        }),
+        invoke<DiskSpaceReport>("check_snapshot_disk_space", {
+          cloneGameDir: path,
+        }).catch(() => null),
+      ]);
+      setSnapshots(rows);
+      setSnapshotDisk(disk);
+    } catch {
+      setSnapshots([]);
+      setSnapshotDisk(null);
+    }
+  }
+
+  async function createManualSnapshot() {
+    if (!activeScan?.path) return;
+    setBusy(true);
+    try {
+      const snap = await invoke<SnapshotInfo>("create_active_snapshot", {
+        cloneGameDir: activeScan.path,
+        label: "manual",
+      });
+      await refreshSnapshots(activeScan.path);
+      setStatus(`Snapshot ${snap.id} saved (${snap.method}).`);
+    } catch (e) {
+      setStatus(String(e), true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function restoreSnapshotById(snapshotId?: string | null) {
+    const path = activeScan?.path ?? installFailure?.cloneDir;
+    if (!path) return;
+    setBusy(true);
+    try {
+      const snap = await invoke<SnapshotInfo>("restore_active_snapshot", {
+        cloneGameDir: path,
+        snapshotId: snapshotId ?? null,
+      });
+      setInstallFailure(null);
+      await refreshDestScan();
+      await refreshSnapshots(path);
+      setStatus(
+        `Restored Active copy from snapshot ${snap.id}. Downloads/staging folders were kept.`,
+      );
+    } catch (e) {
+      setStatus(String(e), true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function deleteSnapshotById(snapshotId: string) {
+    if (!activeScan?.path) return;
+    setBusy(true);
+    try {
+      await invoke("delete_active_snapshot", {
+        cloneGameDir: activeScan.path,
+        snapshotId,
+      });
+      await refreshSnapshots(activeScan.path);
+      setStatus(`Deleted snapshot ${snapshotId}.`);
+    } catch (e) {
+      setStatus(String(e), true);
+    } finally {
+      setBusy(false);
+    }
   }
 
   /** Re-read WeiDU.log / clone scan so Catalog “Already installed” stays current. */
@@ -3207,6 +3332,7 @@ function App() {
           onAbort={() => void abortInstallSession()}
           onSkip={() => void skipFailedInstallMod()}
           onRetry={() => void retryFailedInstallMod()}
+          onRestoreSnapshot={() => void restoreSnapshotById(null)}
           onOpenDownloadPage={
             installFailure.failure.browser_assist
               ? () => void openWafDownloadPage()
@@ -3695,6 +3821,80 @@ function App() {
               </p>
               <div className="muted small">{activeScan.path}</div>
             </>
+          )}
+
+          <h2>Active-copy snapshots</h2>
+          <p className="hint">
+            Before each install batch, Infinity Installer saves a restore point
+            of this Active copy (never originals). Prefer hardlinks for large
+            media when the filesystem allows; mutable game files are always
+            copied. Retention keeps the newest{" "}
+            {config.snapshot_retention ?? 3} snapshots.
+          </p>
+          {snapshotDisk && (
+            <p
+              className={
+                snapshotDisk.sufficient
+                  ? "installed-summary"
+                  : "hint status-bad"
+              }
+              role="status"
+            >
+              {snapshotDisk.message}
+            </p>
+          )}
+          <div className="row">
+            <button
+              type="button"
+              className="secondary"
+              disabled={busy || !activeScan?.path}
+              onClick={() => void createManualSnapshot()}
+            >
+              Snapshot now
+            </button>
+            <button
+              type="button"
+              className="secondary"
+              disabled={busy || snapshots.length === 0 || !activeScan?.path}
+              onClick={() => void restoreSnapshotById(null)}
+            >
+              Restore latest
+            </button>
+          </div>
+          {snapshots.length === 0 ? (
+            <p className="hint">No snapshots yet for this Active copy.</p>
+          ) : (
+            <ul className="snapshot-list">
+              {snapshots.map((s) => (
+                <li key={s.id}>
+                  <div>
+                    <code>{s.id}</code>
+                    <span className="muted small">
+                      {" "}
+                      · {s.label} · {s.method} · {s.files} files
+                    </span>
+                  </div>
+                  <div className="row">
+                    <button
+                      type="button"
+                      className="secondary"
+                      disabled={busy}
+                      onClick={() => void restoreSnapshotById(s.id)}
+                    >
+                      Restore
+                    </button>
+                    <button
+                      type="button"
+                      className="danger"
+                      disabled={busy}
+                      onClick={() => void deleteSnapshotById(s.id)}
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
           )}
 
           {cloneResult && (

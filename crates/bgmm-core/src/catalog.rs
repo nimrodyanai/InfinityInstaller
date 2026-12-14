@@ -25,6 +25,9 @@ pub struct CatalogBundle {
     pub rules: Value,
     pub tools: Value,
     pub install_policy: Option<Value>,
+    /// Reviewed prepare-time remediations (explicit, attributed). Optional for older bundles.
+    #[serde(default)]
+    pub prepare_patches: Vec<Value>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -604,6 +607,11 @@ fn parse_bundle(text: &str) -> Result<CatalogBundle> {
         rules: v.get("rules").cloned().unwrap_or(Value::Null),
         tools: v.get("tools").cloned().unwrap_or(Value::Null),
         install_policy: v.get("install_policy").cloned(),
+        prepare_patches: v
+            .get("prepare_patches")
+            .and_then(|m| m.as_array())
+            .cloned()
+            .unwrap_or_default(),
     })
 }
 
@@ -616,6 +624,28 @@ pub fn write_cache_from_path(paths: &PortablePaths, catalog_json: &Path) -> Resu
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn embedded_catalog_includes_prepare_patches() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        assert!(
+            !bundle.prepare_patches.is_empty(),
+            "compiled catalog must embed reviewed prepare_patches"
+        );
+        assert!(bundle.prepare_patches.iter().any(|p| {
+            p.get("id").and_then(|v| v.as_str()) == Some("leui-t-alias-27")
+        }));
+        assert!(bundle.prepare_patches.iter().all(|p| {
+            p.get("attribution")
+                .and_then(|v| v.as_str())
+                .map(|s| !s.trim().is_empty())
+                .unwrap_or(false)
+                && p.get("reason")
+                    .and_then(|v| v.as_str())
+                    .map(|s| !s.trim().is_empty())
+                    .unwrap_or(false)
+        }));
+    }
 
     #[test]
     fn embedded_catalog_loads_and_filters() {

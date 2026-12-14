@@ -390,6 +390,10 @@ textarea {
   cursor: pointer;
 }
 
+.status-bad {
+  color: var(--bad);
+}
+
 .installed-summary {
   font-size: 1.05rem;
   font-weight: 600;
@@ -1141,6 +1145,25 @@ button.linkish {
 .orphan-list code {
   color: var(--ink);
   font-size: 0.9rem;
+}
+
+.snapshot-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.snapshot-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.55);
 }
 
 .order-preview {

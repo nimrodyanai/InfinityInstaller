@@ -24,6 +24,9 @@ pub struct AppConfig {
     /// default components. When false, WeiDU runs interactively (answers via Logs UI).
     #[serde(default = "default_force_default_selections")]
     pub force_default_selections: bool,
+    /// Max Active-copy snapshots to keep (oldest pruned after each new pre-batch snapshot).
+    #[serde(default = "default_snapshot_retention")]
+    pub snapshot_retention: u32,
 }
 
 impl Default for AppConfig {
@@ -36,6 +39,7 @@ impl Default for AppConfig {
             active_clone_game: Some("BG2EE".into()),
             preferred_install_language: default_preferred_install_language(),
             force_default_selections: default_force_default_selections(),
+            snapshot_retention: default_snapshot_retention(),
         }
     }
 }
@@ -101,6 +105,10 @@ pub fn default_preferred_install_language() -> String {
 
 pub fn default_force_default_selections() -> bool {
     true
+}
+
+pub fn default_snapshot_retention() -> u32 {
+    crate::snapshot::DEFAULT_RETENTION as u32
 }
 
 #[cfg(test)]

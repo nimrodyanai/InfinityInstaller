@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "infinity_ui-t-alias-27",
+  "mod_id": "infinity_ui",
+  "versions": "<=1.23",
+  "reason": "Infinity UI++ \u22641.23 calls t(); EE 2.7 renamed it getUiString().",
+  "attribution": "InfinityUI 1.24 release notes / 2.7 compat; reviewed for Infinity Installer prepare",
+  "source_url": "https://github.com/Renegade0/InfinityUI/releases/tag/v1.24",
+  "applies_when": {
+    "engine_has_get_ui_string": true
+  },
+  "operations": [
+    {
+      "op": "insert",
+      "files": "content/UI.MENU",
+      "anchor": "\\A`\\r?\\n",
+      "after": true,
+      "text": "if t == nil and getUiString ~= nil then t = getUiString end -- Infinity Installer: 2.7 compat alias\n"
+    }
+  ]
+}
