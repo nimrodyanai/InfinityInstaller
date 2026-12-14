@@ -225,6 +225,7 @@ mod tests {
             bg2ee_original: None,
             bgee_clone: Some(clone.clone()),
             bg2ee_clone: None,
+            mod_download_library: None,
         };
         assert!(assert_configured_clone(&clone, &sources).is_ok());
         assert!(assert_configured_clone(&other, &sources).is_err());

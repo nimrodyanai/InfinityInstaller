@@ -1,6 +1,7 @@
 //! WeiDU orchestration helpers.
 //!
-//! Live install downloads pinned archives into `{clone}/mods-download/`, verifies
+//! Live install downloads pinned archives into the configured mod download library
+//! (or `{clone}/mods-download/` by default), verifies
 //! SHA-256, extracts via `{clone}/mods-staging/` into the **clone** game folder,
 //! then runs WeiDU. WeiDU binary stays under portable `bgmm-data/tools/`.
 //! Missing tools or mod files are hard errors — never silent skips.
@@ -553,7 +554,7 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
         }
         if is_mod_download {
             tips.push(
-                "This is a mod archive under the Active copy's mods-download/ folder — not WeiDU. Defender sometimes quarantines third-party mod binaries.".into(),
+                "This is a mod archive under the Mod download library (or Active copy mods-download/) — not WeiDU. Defender sometimes quarantines third-party mod binaries.".into(),
             );
         } else if is_weidu_tool {
             tips.push(
@@ -568,7 +569,7 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
         );
         if is_mod_download {
             tips.push(
-                "If restore is unavailable, add a narrow Windows Security exclusion for only this Active copy's mods-download/ folder (not the whole drive, and do not turn AV off) — then retry.".into(),
+                "If restore is unavailable, add a narrow Windows Security exclusion for only the Mod download library or this Active copy's mods-download/ folder (not the whole drive, and do not turn AV off) — then retry.".into(),
             );
         } else if is_weidu_tool {
             tips.push(
@@ -630,7 +631,7 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
         (
             "extract",
             vec![
-                "Delete the cached archive under the Active copy's mods-download/ folder and retry.".into(),
+                "Delete the cached archive under the Mod download library (or Active copy mods-download/) and retry.".into(),
                 "Confirm disk space is available on the drive that holds your game copy.".into(),
             ],
         )
@@ -2312,6 +2313,7 @@ mod tests {
             bg2ee_original: None,
             bgee_clone: Some(base.join("clone")),
             bg2ee_clone: None,
+            mod_download_library: None,
         };
         let err = plan_smoke_install(
             &paths,
@@ -2340,6 +2342,7 @@ mod tests {
             bg2ee_original: None,
             bgee_clone: Some(clone.clone()),
             bg2ee_clone: None,
+            mod_download_library: None,
         };
         let plan = plan_smoke_install(
             &paths,
@@ -2405,6 +2408,7 @@ mod tests {
             bg2ee_original: None,
             bgee_clone: Some(clone),
             bg2ee_clone: None,
+            mod_download_library: None,
         };
         let err2 = plan_smoke_install(
             &paths,
@@ -2588,6 +2592,7 @@ mod tests {
             bg2ee_original: None,
             bgee_clone: None,
             bg2ee_clone: None,
+            mod_download_library: None,
         };
         let err = resolve_eet_bgee_path(&missing).unwrap_err();
         assert!(
@@ -2604,6 +2609,7 @@ mod tests {
             bg2ee_original: None,
             bgee_clone: Some(no_movie),
             bg2ee_clone: None,
+            mod_download_library: None,
         };
         let err2 = resolve_eet_bgee_path(&sources_no_movie).unwrap_err();
         assert!(
@@ -2617,6 +2623,7 @@ mod tests {
             bg2ee_original: None,
             bgee_clone: Some(bgee.clone()),
             bg2ee_clone: None,
+            mod_download_library: None,
         };
         assert_eq!(resolve_eet_bgee_path(&ok_sources).unwrap(), bgee);
         let _ = fs::remove_dir_all(base);
@@ -2637,6 +2644,7 @@ mod tests {
             bg2ee_original: Some(original),
             bgee_clone: Some(bgee.clone()),
             bg2ee_clone: Some(clone.clone()),
+            mod_download_library: None,
         };
         // Originals only need to exist for safety compare when matching clone.
         fs::create_dir_all(sources.bgee_original.as_ref().unwrap()).unwrap();
@@ -2675,6 +2683,7 @@ mod tests {
             bg2ee_original: sources.bg2ee_original.clone(),
             bgee_clone: None,
             bg2ee_clone: sources.bg2ee_clone.clone(),
+            mod_download_library: None,
         };
         let err = plan_smoke_install(
             &paths,
@@ -2702,6 +2711,7 @@ mod tests {
             bg2ee_original: None,
             bgee_clone: Some(bgee.clone()),
             bg2ee_clone: None,
+            mod_download_library: None,
         };
         assert!(weidu_extra_args_for_mod("eefixpack", &sources)
             .unwrap()

@@ -316,6 +316,7 @@ mod tests {
             bg2ee_original: None,
             bgee_clone: None,
             bg2ee_clone: Some(clone.clone()),
+            mod_download_library: None,
         };
         let scan = scan_destinations(&sources).unwrap();
         let bg2 = scan.bg2ee.unwrap();
@@ -371,6 +372,7 @@ mod tests {
             bg2ee_original: None,
             bgee_clone: None,
             bg2ee_clone: Some(clone),
+            mod_download_library: None,
         };
         let scan = scan_destinations(&sources).unwrap();
         let bg2 = scan.bg2ee.unwrap();
@@ -402,6 +404,7 @@ mod tests {
             bg2ee_original: None,
             bgee_clone: Some(dest),
             bg2ee_clone: None,
+            mod_download_library: None,
         };
         let scan = scan_destinations(&sources).unwrap();
         assert!(scan.bgee.unwrap().weidu_log.components.is_empty());
@@ -418,6 +421,7 @@ mod tests {
             bg2ee_original: None,
             bgee_clone: Some(original),
             bg2ee_clone: None,
+            mod_download_library: None,
         };
         let err = scan_destinations(&sources).unwrap_err();
         assert!(matches!(err, BgmmError::WouldMutateOriginal(_)));

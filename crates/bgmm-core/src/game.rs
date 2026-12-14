@@ -38,6 +38,11 @@ pub struct SourcePaths {
     pub bgee_clone: Option<PathBuf>,
     /// BG2:EE copy destination (clone root). Selecting it auto-scans WeiDU.log.
     pub bg2ee_clone: Option<PathBuf>,
+    /// Optional shared mod download/cache library. When unset/empty, archives land in
+    /// `{active_copy}/mods-download/`. When set, that folder is the download root for
+    /// all installs (SHA-256 pin verification is always required).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mod_download_library: Option<PathBuf>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -675,6 +680,7 @@ mod tests {
             bg2ee_original: None,
             bgee_clone: Some(sibling.clone()),
             bg2ee_clone: None,
+            mod_download_library: None,
         };
         assert!(assert_not_original(&original, &sources).is_err());
         assert!(assert_not_original(&under, &sources).is_err());
@@ -694,6 +700,7 @@ mod tests {
             bg2ee_original: None,
             bgee_clone: Some(sibling.clone()),
             bg2ee_clone: None,
+            mod_download_library: None,
         };
         assert!(require_originals_for_live_install(&sibling, &no_orig).is_err());
         let _ = fs::remove_dir_all(root);
