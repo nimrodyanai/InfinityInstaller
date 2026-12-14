@@ -271,19 +271,6 @@ interface ReviewSubmission {
 }
 
 /** Unique raw WeiDU.log mod ids (includes non-catalog / smoke installs). */
-/** Backend `BgmmError::AntivirusLikelyBlocked` uses a stable `AV_BLOCK:` prefix. */
-function looksLikeAvBlock(err: unknown): boolean {
-  return String(err).startsWith("AV_BLOCK:");
-}
-
-function avBlockStatusMessage(err: unknown): string {
-  const raw = String(err);
-  if (raw.startsWith("AV_BLOCK:")) {
-    return raw.slice("AV_BLOCK:".length).trim();
-  }
-  return raw;
-}
-
 function uniqueWeiduModIds(scan?: CloneScan | null): Set<string> {
   const ids = new Set<string>();
   for (const c of scan?.weidu_log.components ?? []) {
@@ -504,8 +491,6 @@ function App() {
   /** Ask once per completed probe that found broken links. */
   const [brokenReportOpen, setBrokenReportOpen] = useState(false);
   const brokenReportPromptedRef = useRef<number>(0);
-  /** Antivirus likely quarantined a download (WeiDU / archive). */
-  const [avWarnOpen, setAvWarnOpen] = useState(false);
   /** Catalog list view: exclusive quick filters (checkbox UI, radio behavior). */
   const [viewFilter, setViewFilter] = useState<
     "all" | "installed" | "selected" | "unselected"
@@ -1640,12 +1625,7 @@ function App() {
       await refreshLogs();
       setTab("logs");
     } catch (e) {
-      if (looksLikeAvBlock(e)) {
-        setAvWarnOpen(true);
-        setStatus(avBlockStatusMessage(e));
-      } else {
-        setStatus(String(e));
-      }
+      setStatus(String(e));
       await refreshLogs().catch(() => undefined);
       setTab("logs");
     } finally {
