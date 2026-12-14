@@ -1,11 +1,13 @@
 //! HTTPS-only fetch policy and SSRF hardening for outbound HTTP(S).
 
+use std::io::Read;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, ToSocketAddrs};
 use std::time::Duration;
 
 use crate::error::{BgmmError, Result};
 
-/// Max redirects when probing / downloading (each hop re-validated).
+/// Max redirects when probing / downloading. Each hop is re-validated
+/// (`preflight_https_url`) — automatic ureq redirect following is disabled.
 pub const MAX_REDIRECTS: u32 = 3;
 
 /// Absolute ceiling for a single download when `size_bytes` is absent (2 GiB).
@@ -168,12 +170,194 @@ pub fn preflight_https_url(url: &str) -> Result<()> {
     assert_public_https_destination(url)
 }
 
-pub fn http_agent(timeout_ms: u64, max_redirects: u32) -> ureq::Agent {
+/// Agent with **no** automatic redirects — callers must use [`follow_https`] /
+/// [`https_get`] / [`https_head`] so every hop is policy-checked.
+pub fn http_agent(timeout_ms: u64) -> ureq::Agent {
     ureq::AgentBuilder::new()
         .timeout_connect(Duration::from_millis(timeout_ms))
         .timeout_read(Duration::from_millis(timeout_ms))
-        .redirects(max_redirects)
+        .redirects(0)
         .build()
+}
+
+/// Resolve a `Location` header against `base` into an absolute `https://` URL
+/// and run [`preflight_https_url`] on the result.
+pub fn resolve_redirect_url(base: &str, location: &str) -> Result<String> {
+    let loc = location.trim();
+    if loc.is_empty() {
+        return Err(BgmmError::msg(format!(
+            "redirect from {base} had empty Location"
+        )));
+    }
+    let lower = loc.to_ascii_lowercase();
+    if lower.starts_with("https://") {
+        preflight_https_url(loc)?;
+        return Ok(loc.to_string());
+    }
+    if lower.starts_with("http://") {
+        return Err(BgmmError::msg(format!(
+            "refusing cleartext redirect from {base} → {loc}"
+        )));
+    }
+    if loc.contains("://") {
+        return Err(BgmmError::msg(format!(
+            "refusing non-HTTPS redirect scheme from {base} → {loc}"
+        )));
+    }
+    // Protocol-relative: //host/path → https://host/path
+    if let Some(rest) = loc.strip_prefix("//") {
+        let abs = format!("https://{rest}");
+        preflight_https_url(&abs)?;
+        return Ok(abs);
+    }
+
+    let base = base.trim();
+    require_https_url(base)?;
+    let after_scheme = base
+        .strip_prefix("https://")
+        .or_else(|| base.strip_prefix("HTTPS://"))
+        .ok_or_else(|| BgmmError::msg(format!("invalid HTTPS base URL: {base}")))?;
+    let slash = after_scheme.find('/').unwrap_or(after_scheme.len());
+    let origin = format!("https://{}", &after_scheme[..slash]);
+    let base_path = if slash < after_scheme.len() {
+        &after_scheme[slash..]
+    } else {
+        "/"
+    };
+
+    let abs = if loc.starts_with('/') {
+        format!("{origin}{loc}")
+    } else {
+        // Relative to the last path segment's directory.
+        let dir = match base_path.rfind('/') {
+            Some(i) => &base_path[..=i],
+            None => "/",
+        };
+        format!("{origin}{dir}{loc}")
+    };
+    preflight_https_url(&abs)?;
+    Ok(abs)
+}
+
+fn is_redirect_status(status: u16) -> bool {
+    matches!(status, 301 | 302 | 303 | 307 | 308)
+}
+
+fn apply_headers<'a>(
+    mut req: ureq::Request,
+    headers: &[(&str, &str)],
+) -> ureq::Request {
+    for (k, v) in headers {
+        req = req.set(k, v);
+    }
+    req
+}
+
+/// Perform GET/HEAD with manual redirect following and per-hop SSRF policy.
+///
+/// Returns the final non-redirect response (including 4xx/5xx transported as
+/// `ureq::Error::Status` — same as a direct ureq call).
+pub fn follow_https(
+    method: &str,
+    url: &str,
+    timeout_ms: u64,
+    headers: &[(&str, &str)],
+) -> std::result::Result<ureq::Response, ureq::Error> {
+    let agent = http_agent(timeout_ms);
+    let mut current = url.to_string();
+    let mut hops: u32 = 0;
+    loop {
+        if let Err(e) = preflight_https_url(&current) {
+            return Err(ureq::Error::from(std::io::Error::new(
+                std::io::ErrorKind::PermissionDenied,
+                e.to_string(),
+            )));
+        }
+        let req = match method {
+            "HEAD" => apply_headers(agent.head(&current), headers),
+            _ => apply_headers(agent.get(&current), headers),
+        };
+        match req.call() {
+            Ok(resp) => {
+                let status = resp.status();
+                if is_redirect_status(status) {
+                    if hops >= MAX_REDIRECTS {
+                        return Err(ureq::Error::from(std::io::Error::new(
+                            std::io::ErrorKind::InvalidData,
+                            format!(
+                                "too many HTTPS redirects (>{MAX_REDIRECTS}) starting at {url}"
+                            ),
+                        )));
+                    }
+                    let loc = resp
+                        .header("Location")
+                        .ok_or_else(|| {
+                            ureq::Error::from(std::io::Error::new(
+                                std::io::ErrorKind::InvalidData,
+                                format!("redirect {status} from {current} missing Location"),
+                            ))
+                        })?
+                        .to_string();
+                    // Drain body so the connection can be reused cleanly.
+                    let mut reader = resp.into_reader();
+                    let mut sink = [0u8; 1024];
+                    while reader.read(&mut sink).unwrap_or(0) > 0 {}
+                    current = resolve_redirect_url(&current, &loc).map_err(|e| {
+                        ureq::Error::from(std::io::Error::new(
+                            std::io::ErrorKind::PermissionDenied,
+                            e.to_string(),
+                        ))
+                    })?;
+                    hops += 1;
+                    continue;
+                }
+                return Ok(resp);
+            }
+            Err(ureq::Error::Status(code, resp)) if is_redirect_status(code) => {
+                // Some ureq paths surface 3xx as Status errors when redirects=0.
+                if hops >= MAX_REDIRECTS {
+                    return Err(ureq::Error::from(std::io::Error::new(
+                        std::io::ErrorKind::InvalidData,
+                        format!("too many HTTPS redirects (>{MAX_REDIRECTS}) starting at {url}"),
+                    )));
+                }
+                let loc = resp
+                    .header("Location")
+                    .ok_or_else(|| {
+                        ureq::Error::from(std::io::Error::new(
+                            std::io::ErrorKind::InvalidData,
+                            format!("redirect {code} from {current} missing Location"),
+                        ))
+                    })?
+                    .to_string();
+                current = resolve_redirect_url(&current, &loc).map_err(|e| {
+                    ureq::Error::from(std::io::Error::new(
+                        std::io::ErrorKind::PermissionDenied,
+                        e.to_string(),
+                    ))
+                })?;
+                hops += 1;
+                continue;
+            }
+            Err(e) => return Err(e),
+        }
+    }
+}
+
+pub fn https_get(
+    url: &str,
+    timeout_ms: u64,
+    headers: &[(&str, &str)],
+) -> std::result::Result<ureq::Response, ureq::Error> {
+    follow_https("GET", url, timeout_ms, headers)
+}
+
+pub fn https_head(
+    url: &str,
+    timeout_ms: u64,
+    headers: &[(&str, &str)],
+) -> std::result::Result<ureq::Response, ureq::Error> {
+    follow_https("HEAD", url, timeout_ms, headers)
 }
 
 #[cfg(test)]
@@ -216,5 +400,29 @@ mod tests {
         let capped = stream_size_cap(Some(1000));
         assert!(capped >= 1000 + 1024 * 1024);
         assert!(capped <= GLOBAL_DOWNLOAD_MAX_BYTES);
+    }
+
+    #[test]
+    fn resolve_redirect_rejects_private_and_cleartext() {
+        let base = "https://example.com/mods/a.zip";
+        let err = resolve_redirect_url(base, "https://127.0.0.1/secret").unwrap_err();
+        assert!(
+            err.to_string().contains("blocked") || err.to_string().contains("refusing"),
+            "{err}"
+        );
+        assert!(resolve_redirect_url(base, "http://example.com/x").is_err());
+        assert!(resolve_redirect_url(base, "file:///etc/passwd").is_err());
+        assert!(resolve_redirect_url(base, "//169.254.169.254/latest").is_err());
+    }
+
+    #[test]
+    fn resolve_redirect_joins_relative_https() {
+        let abs = resolve_redirect_url("https://example.com/mods/a.zip", "/dl/b.zip").unwrap();
+        assert_eq!(abs, "https://example.com/dl/b.zip");
+        let rel = resolve_redirect_url("https://example.com/mods/a.zip", "b.zip").unwrap();
+        assert_eq!(rel, "https://example.com/mods/b.zip");
+        // Public IP literal is allowed by policy (not private).
+        let ip = resolve_redirect_url("https://example.com/a", "https://1.1.1.1/x").unwrap();
+        assert_eq!(ip, "https://1.1.1.1/x");
     }
 }

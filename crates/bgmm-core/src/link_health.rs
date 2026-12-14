@@ -17,7 +17,7 @@ use serde_json::Value;
 
 use crate::catalog::CatalogBundle;
 use crate::error::{BgmmError, Result};
-use crate::net_guard::{self, MAX_REDIRECTS};
+use crate::net_guard;
 use crate::paths::PortablePaths;
 
 const CACHE_SCHEMA: u32 = 1;
@@ -249,15 +249,14 @@ fn classify_http(status: u16) -> (LinkStatus, String) {
 
 /// Lightweight probe: HEAD, then Range GET bytes=0-0 on method failure.
 ///
-/// HTTPS-only; private/link-local/metadata destinations are refused; redirects capped.
+/// HTTPS-only; private/link-local/metadata destinations are refused; each
+/// redirect hop is re-validated (no automatic ureq redirect following).
 pub fn probe_url(url: &str) -> (LinkStatus, Option<u16>, String) {
     if let Err(e) = net_guard::preflight_https_url(url) {
         return (LinkStatus::Broken, None, format!("URL policy: {e}"));
     }
 
-    let agent = net_guard::http_agent(PROBE_TIMEOUT_MS, MAX_REDIRECTS);
-
-    match agent.head(url).set("User-Agent", USER_AGENT).call() {
+    match net_guard::https_head(url, PROBE_TIMEOUT_MS, &[("User-Agent", USER_AGENT)]) {
         Ok(resp) => {
             let status = resp.status();
             let (st, detail) = classify_http(status);
@@ -269,17 +268,26 @@ pub fn probe_url(url: &str) -> (LinkStatus, Option<u16>, String) {
                 return (st, Some(code), detail);
             }
         }
-        Err(_) => {
+        Err(e) => {
+            let msg = e.to_string();
+            // Policy / SSRF failures from redirect hops surface as I/O errors.
+            if msg.contains("refusing")
+                || msg.contains("blocked")
+                || msg.contains("non-HTTPS")
+                || msg.contains("URL policy")
+                || msg.contains("PermissionDenied")
+            {
+                return (LinkStatus::Broken, None, format!("URL policy: {msg}"));
+            }
             // Fall through to Range GET — some hosts reject HEAD.
         }
     }
 
-    match agent
-        .get(url)
-        .set("User-Agent", USER_AGENT)
-        .set("Range", "bytes=0-0")
-        .call()
-    {
+    match net_guard::https_get(
+        url,
+        PROBE_TIMEOUT_MS,
+        &[("User-Agent", USER_AGENT), ("Range", "bytes=0-0")],
+    ) {
         Ok(resp) => {
             let status = resp.status();
             // Consume at most a tiny body so connections close cleanly.
