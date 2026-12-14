@@ -1,4 +1,11 @@
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import {
+  memo,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { open } from "@tauri-apps/plugin-dialog";
@@ -379,6 +386,132 @@ function sameIdSet(a: Iterable<string>, b: Iterable<string>): boolean {
 
 const EMPTY_CONFLICTS: ConflictHit[] = [];
 const EMPTY_REQUIRES: RequireHit[] = [];
+
+/** Collapse very long WeiDU / backend error text; full detail stays in Logs. */
+const FAILURE_MESSAGE_COLLAPSE_AT = 360;
+
+function FailureErrorText({
+  message,
+  exitCode,
+}: {
+  message: string;
+  exitCode?: number | null;
+}) {
+  const full =
+    exitCode != null ? `${message} (exit code ${exitCode})` : message;
+  const lineCount = full.split("\n").length;
+  const collapse =
+    full.length > FAILURE_MESSAGE_COLLAPSE_AT || lineCount > 6;
+  if (!collapse) {
+    return (
+      <p className="install-failure-why" role="status">
+        {full}
+      </p>
+    );
+  }
+  const preview = `${full.slice(0, 280).trimEnd()}…`;
+  return (
+    <div className="install-failure-why" role="status">
+      <p className="install-failure-summary">{preview}</p>
+      <details className="install-failure-details">
+        <summary>Show full error (also in Logs)</summary>
+        <pre className="install-failure-full">{full}</pre>
+      </details>
+    </div>
+  );
+}
+
+function FailureActionModal({
+  titleId,
+  title,
+  hint,
+  failure,
+  sessionHints,
+  abortLabel,
+  skipLabel,
+  busy,
+  onAbort,
+  onSkip,
+  onRetry,
+}: {
+  titleId: string;
+  title: string;
+  hint: string;
+  failure: InstallFailure;
+  sessionHints?: ReactNode;
+  abortLabel: string;
+  skipLabel: string;
+  busy: boolean;
+  onAbort: () => void;
+  onSkip: () => void;
+  onRetry: () => void;
+}) {
+  return (
+    <div className="modal-backdrop" role="presentation">
+      <div
+        className="modal modal-wide"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+      >
+        <h2 id={titleId}>{title}</h2>
+        <div className="modal-body">
+          <p className="hint">{hint}</p>
+          <FailureErrorText
+            message={failure.message}
+            exitCode={failure.exit_code}
+          />
+          {failure.suggestions.length > 0 && (
+            <>
+              <p className="hint">Suggested solutions</p>
+              <ol className="modal-steps">
+                {failure.suggestions.map((tip) => (
+                  <li key={tip}>{tip}</li>
+                ))}
+              </ol>
+            </>
+          )}
+          {failure.antivirus && (
+            <p className="modal-disclaimer" role="note">
+              Disclaimer: Infinity Installer is not liable or responsible for
+              any approvals, restores, or exclusions you make. Allowing a
+              quarantined file could harm your computer. We do not claim WeiDU
+              or any flagged file is safe — only that Defender sometimes
+              false-positives known tools. You act at your own risk.
+            </p>
+          )}
+          {sessionHints}
+        </div>
+        <div className="modal-footer">
+          <button
+            type="button"
+            className="danger"
+            disabled={busy}
+            onClick={onAbort}
+          >
+            {abortLabel}
+          </button>
+          <button
+            type="button"
+            className="secondary"
+            disabled={busy}
+            onClick={onSkip}
+          >
+            {skipLabel}
+          </button>
+          <button
+            type="button"
+            className="primary"
+            disabled={busy}
+            onClick={onRetry}
+          >
+            Try again
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 type CatalogModRowProps = {
   mod: ModSummary;
@@ -2281,6 +2414,22 @@ function App() {
     }
   }, [tab, catalogLocked, installLocked]);
 
+  // Escape = Abort on install/uninstall failure dialogs (buttons stay reachable via sticky footer).
+  useEffect(() => {
+    if (!installFailure && !uninstallFailure) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      if (installFailure) {
+        void abortInstallSession();
+      } else if (uninstallFailure) {
+        void abortUninstallSession();
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [installFailure, uninstallFailure]);
+
   function tabControl(
     id: TabId,
     label: string,
@@ -2486,179 +2635,87 @@ function App() {
       )}
 
       {installFailure && (
-        <div className="modal-backdrop" role="presentation">
-          <div
-            className="modal modal-wide"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="install-failure-title"
-          >
-            <h2 id="install-failure-title">
-              {installFailure.failure.antivirus
-                ? "Antivirus may have blocked a file"
-                : `Install failed: ${modLabel(installFailure.failure.mod_id)}`}
-            </h2>
-            <p className="hint">
-              {installFailure.failure.antivirus
-                ? "A required download (often WeiDU) was missing or unreadable after fetch. Windows Defender sometimes false-positives known tools."
-                : "Installation stopped on this mod. Choose how to continue."}
-            </p>
-            <p className="install-failure-why" role="status">
-              {installFailure.failure.message}
-              {installFailure.failure.exit_code != null
-                ? ` (exit code ${installFailure.failure.exit_code})`
-                : ""}
-            </p>
-            {installFailure.failure.suggestions.length > 0 && (
-              <>
-                <p className="hint">Suggested solutions</p>
-                <ol className="modal-steps">
-                  {installFailure.failure.suggestions.map((tip) => (
-                    <li key={tip}>{tip}</li>
-                  ))}
-                </ol>
-              </>
-            )}
-            {installFailure.failure.antivirus && (
-              <p className="modal-disclaimer" role="note">
-                Disclaimer: Infinity Installer is not liable or responsible for
-                any approvals, restores, or exclusions you make. Allowing a
-                quarantined file could harm your computer. We do not claim WeiDU
-                or any flagged file is safe — only that Defender sometimes
-                false-positives known tools. You act at your own risk.
-              </p>
-            )}
-            {installFailure.installedThisSession.length > 0 && (
+        <FailureActionModal
+          titleId="install-failure-title"
+          title={
+            installFailure.failure.antivirus
+              ? "Antivirus may have blocked a file"
+              : `Install failed: ${modLabel(installFailure.failure.mod_id)}`
+          }
+          hint={
+            installFailure.failure.antivirus
+              ? "A required download (often WeiDU) was missing or unreadable after fetch. Windows Defender sometimes false-positives known tools."
+              : "Installation stopped on this mod. Choose how to continue."
+          }
+          failure={installFailure.failure}
+          sessionHints={
+            installFailure.installedThisSession.length > 0 ? (
               <p className="hint">
                 Mods installed in this run (rolled back on Abort):{" "}
                 {installFailure.installedThisSession
                   .map((id) => modLabel(id))
                   .join(", ")}
               </p>
-            )}
-            <div className="modal-footer">
-              <button
-                type="button"
-                className="danger"
-                disabled={busy}
-                onClick={() => void abortInstallSession()}
-              >
-                Abort entire installation
-              </button>
-              <button
-                type="button"
-                className="secondary"
-                disabled={busy}
-                onClick={() => void skipFailedInstallMod()}
-              >
-                Skip mod
-              </button>
-              <button
-                type="button"
-                className="primary"
-                disabled={busy}
-                onClick={() => void retryFailedInstallMod()}
-              >
-                Try again
-              </button>
-            </div>
-          </div>
-        </div>
+            ) : null
+          }
+          abortLabel="Abort entire installation"
+          skipLabel="Skip mod"
+          busy={busy}
+          onAbort={() => void abortInstallSession()}
+          onSkip={() => void skipFailedInstallMod()}
+          onRetry={() => void retryFailedInstallMod()}
+        />
       )}
 
       {uninstallFailure && (
-        <div className="modal-backdrop" role="presentation">
-          <div
-            className="modal modal-wide"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="uninstall-failure-title"
-          >
-            <h2 id="uninstall-failure-title">
-              {uninstallFailure.failure.antivirus
-                ? "Antivirus may have blocked a file"
-                : `Uninstall failed: ${modLabel(uninstallFailure.failure.mod_id)}`}
-            </h2>
-            <p className="hint">
-              {uninstallFailure.failure.antivirus
-                ? "WeiDU was missing or unreadable. Windows Defender sometimes false-positives known tools."
-                : uninstallFailure.mode === "before-install"
-                  ? "Uninstall stopped before install. Skip this mod’s uninstall to continue remaining uninstalls and then install, retry, or abort the whole run."
-                  : "Uninstall stopped on this mod. Choose how to continue."}
-            </p>
-            <p className="install-failure-why" role="status">
-              {uninstallFailure.failure.message}
-              {uninstallFailure.failure.exit_code != null
-                ? ` (exit code ${uninstallFailure.failure.exit_code})`
-                : ""}
-            </p>
-            {uninstallFailure.failure.suggestions.length > 0 && (
-              <>
-                <p className="hint">Suggested solutions</p>
-                <ol className="modal-steps">
-                  {uninstallFailure.failure.suggestions.map((tip) => (
-                    <li key={tip}>{tip}</li>
-                  ))}
-                </ol>
-              </>
-            )}
-            {uninstallFailure.failure.antivirus && (
-              <p className="modal-disclaimer" role="note">
-                Disclaimer: Infinity Installer is not liable or responsible for
-                any approvals, restores, or exclusions you make. Allowing a
-                quarantined file could harm your computer. We do not claim WeiDU
-                or any flagged file is safe — only that Defender sometimes
-                false-positives known tools. You act at your own risk.
-              </p>
-            )}
-            {uninstallFailure.uninstalledThisSession.length > 0 && (
-              <p className="hint">
-                Already uninstalled in this run:{" "}
-                {uninstallFailure.uninstalledThisSession
-                  .map((id) => modLabel(id))
-                  .join(", ")}
-              </p>
-            )}
-            {uninstallFailure.mode === "before-install" &&
-              uninstallFailure.continueInstallIds.length > 0 && (
+        <FailureActionModal
+          titleId="uninstall-failure-title"
+          title={
+            uninstallFailure.failure.antivirus
+              ? "Antivirus may have blocked a file"
+              : `Uninstall failed: ${modLabel(uninstallFailure.failure.mod_id)}`
+          }
+          hint={
+            uninstallFailure.failure.antivirus
+              ? "WeiDU was missing or unreadable. Windows Defender sometimes false-positives known tools."
+              : uninstallFailure.mode === "before-install"
+                ? "Uninstall stopped before install. Skip this mod’s uninstall to continue remaining uninstalls and then install, retry, or abort the whole run."
+                : "Uninstall stopped on this mod. Choose how to continue."
+          }
+          failure={uninstallFailure.failure}
+          sessionHints={
+            <>
+              {uninstallFailure.uninstalledThisSession.length > 0 && (
                 <p className="hint">
-                  After uninstall finishes (or you skip remaining), install will
-                  continue with:{" "}
-                  {uninstallFailure.continueInstallIds
+                  Already uninstalled in this run:{" "}
+                  {uninstallFailure.uninstalledThisSession
                     .map((id) => modLabel(id))
                     .join(", ")}
                 </p>
               )}
-            <div className="modal-footer">
-              <button
-                type="button"
-                className="danger"
-                disabled={busy}
-                onClick={() => void abortUninstallSession()}
-              >
-                {uninstallFailure.mode === "before-install"
-                  ? "Abort entire run"
-                  : "Abort uninstall"}
-              </button>
-              <button
-                type="button"
-                className="secondary"
-                disabled={busy}
-                onClick={() => void skipFailedUninstallMod()}
-              >
-                Skip uninstall
-              </button>
-              <button
-                type="button"
-                className="primary"
-                disabled={busy}
-                onClick={() => void retryFailedUninstallMod()}
-              >
-                Try again
-              </button>
-            </div>
-          </div>
-        </div>
+              {uninstallFailure.mode === "before-install" &&
+                uninstallFailure.continueInstallIds.length > 0 && (
+                  <p className="hint">
+                    After uninstall finishes (or you skip remaining), install
+                    will continue with:{" "}
+                    {uninstallFailure.continueInstallIds
+                      .map((id) => modLabel(id))
+                      .join(", ")}
+                  </p>
+                )}
+            </>
+          }
+          abortLabel={
+            uninstallFailure.mode === "before-install"
+              ? "Abort entire run"
+              : "Abort uninstall"
+          }
+          skipLabel="Skip uninstall"
+          busy={busy}
+          onAbort={() => void abortUninstallSession()}
+          onSkip={() => void skipFailedUninstallMod()}
+          onRetry={() => void retryFailedUninstallMod()}
+        />
       )}
 
       {installWizard?.step === "uninstall" && (
