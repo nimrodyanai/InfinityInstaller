@@ -13,8 +13,9 @@ use sha2::{Digest, Sha256};
 
 use crate::catalog::CatalogBundle;
 use crate::error::{BgmmError, Result};
-use crate::game::{assert_not_original, SourcePaths};
+use crate::game::{assert_not_original, require_originals_for_live_install, SourcePaths};
 use crate::logging::Logger;
+use crate::net_guard::{self, stream_size_cap, GLOBAL_DOWNLOAD_MAX_BYTES, MAX_REDIRECTS};
 use crate::path_guard::{assert_configured_clone, safe_archive_rel_path};
 use crate::paths::PortablePaths;
 
@@ -34,6 +35,8 @@ pub struct DownloadSource {
     pub url: String,
     pub archive_type: Option<String>,
     pub sha256: String,
+    /// Catalog-pinned SHA-256 of the extracted WeiDU (or other tool) binary.
+    pub binary_sha256: Option<String>,
     pub size_bytes: Option<u64>,
     pub platform_filter: Vec<String>,
     pub asset_glob: Option<String>,
@@ -81,6 +84,14 @@ fn source_matches_platform(src: &Value) -> bool {
     true
 }
 
+fn parse_hex_sha256(raw: &str, label: &str) -> Result<String> {
+    let sha = raw.to_ascii_lowercase();
+    if sha.len() != 64 || !sha.chars().all(|c| c.is_ascii_hexdigit()) {
+        return Err(BgmmError::msg(format!("invalid SHA-256 pin for {label}: {sha}")));
+    }
+    Ok(sha)
+}
+
 fn parse_source(src: &Value) -> Result<DownloadSource> {
     let kind = src
         .get("kind")
@@ -97,16 +108,17 @@ fn parse_source(src: &Value) -> Result<DownloadSource> {
         .and_then(|v| v.as_str())
         .ok_or_else(|| BgmmError::msg("source missing url"))?
         .to_string();
-    let sha256 = src
-        .get("sha256")
-        .and_then(|v| v.as_str())
-        .ok_or_else(|| BgmmError::msg(format!("source has no SHA-256 pin: {url}")))?
-        .to_ascii_lowercase();
-    if sha256.len() != 64 || !sha256.chars().all(|c| c.is_ascii_hexdigit()) {
-        return Err(BgmmError::msg(format!(
-            "invalid SHA-256 pin for {url}: {sha256}"
-        )));
-    }
+    net_guard::require_https_url(&url)?;
+    let sha256 = parse_hex_sha256(
+        src.get("sha256")
+            .and_then(|v| v.as_str())
+            .ok_or_else(|| BgmmError::msg(format!("source has no SHA-256 pin: {url}")))?,
+        &url,
+    )?;
+    let binary_sha256 = match src.get("binary_sha256").and_then(|v| v.as_str()) {
+        Some(raw) => Some(parse_hex_sha256(raw, &format!("binary_sha256 for {url}"))?),
+        None => None,
+    };
     let platform_filter = src
         .get("platform_filter")
         .and_then(|v| v.as_array())
@@ -124,6 +136,7 @@ fn parse_source(src: &Value) -> Result<DownloadSource> {
             .and_then(|v| v.as_str())
             .map(|s| s.to_string()),
         sha256,
+        binary_sha256,
         size_bytes: src.get("size_bytes").and_then(|v| v.as_u64()),
         platform_filter,
         asset_glob: src
@@ -258,14 +271,19 @@ pub fn artifact_missing_or_unreadable(path: &Path) -> bool {
     }
 }
 
-fn av_block_missing_artifact(label: &str, path: &Path) -> BgmmError {
+fn av_block_missing_artifact(label: &str, path: &Path, expected_sha: Option<&str>) -> BgmmError {
+    let sha_note = match expected_sha {
+        Some(sha) => format!(" Restore only a file matching expected SHA-256: {sha}."),
+        None => String::new(),
+    };
     BgmmError::antivirus_likely_blocked(format!(
-        "{label} is missing or unreadable at {}. Antivirus (for example Windows Defender) may have quarantined it.",
+        "{label} is missing or unreadable at {}. Antivirus (for example Windows Defender) may have quarantined it.{sha_note}",
         path.display()
     ))
 }
 
-fn download_url(url: &str, dest: &Path, logger: &Logger) -> Result<()> {
+fn download_url(url: &str, dest: &Path, logger: &Logger, size_bytes: Option<u64>) -> Result<()> {
+    net_guard::preflight_https_url(url)?;
     if let Some(parent) = dest.parent() {
         fs::create_dir_all(parent)?;
     }
@@ -273,9 +291,15 @@ fn download_url(url: &str, dest: &Path, logger: &Logger) -> Result<()> {
     if tmp.exists() {
         let _ = fs::remove_file(&tmp);
     }
-    logger.info(&format!("Downloading {url}"));
-    let response = ureq::get(url)
-        .set("User-Agent", "InfinityInstaller/0.1 (+https://github.com/nimrodyanai/InfinityInstaller)")
+    let cap = stream_size_cap(size_bytes);
+    logger.info(&format!("Downloading {url} (stream cap {cap} bytes)"));
+    let agent = net_guard::http_agent(60_000, MAX_REDIRECTS);
+    let response = agent
+        .get(url)
+        .set(
+            "User-Agent",
+            "InfinityInstaller/0.1 (+https://github.com/nimrodyanai/InfinityInstaller)",
+        )
         .call()
         .map_err(|e| BgmmError::msg(format!("download failed for {url}: {e}")))?;
     if !(200..300).contains(&response.status()) {
@@ -287,6 +311,7 @@ fn download_url(url: &str, dest: &Path, logger: &Logger) -> Result<()> {
     let mut reader = response.into_reader();
     let mut file = File::create(&tmp)?;
     let mut buf = [0u8; 1024 * 64];
+    let mut written: u64 = 0;
     loop {
         let n = reader
             .read(&mut buf)
@@ -294,11 +319,20 @@ fn download_url(url: &str, dest: &Path, logger: &Logger) -> Result<()> {
         if n == 0 {
             break;
         }
+        written = written.saturating_add(n as u64);
+        if written > cap {
+            drop(file);
+            let _ = fs::remove_file(&tmp);
+            return Err(BgmmError::msg(format!(
+                "download aborted for {url}: exceeded size cap ({cap} bytes; catalog size_bytes={:?}, global max={GLOBAL_DOWNLOAD_MAX_BYTES})",
+                size_bytes
+            )));
+        }
         if let Err(e) = file.write_all(&buf[..n]) {
             // Defender often removes the `.partial` mid-write (Suschil on WeiDU).
             drop(file);
             if artifact_missing_or_unreadable(&tmp) {
-                return Err(av_block_missing_artifact("Download temp file", &tmp));
+                return Err(av_block_missing_artifact("Download temp file", &tmp, None));
             }
             return Err(BgmmError::Io(e));
         }
@@ -306,13 +340,13 @@ fn download_url(url: &str, dest: &Path, logger: &Logger) -> Result<()> {
     if let Err(e) = file.flush() {
         drop(file);
         if artifact_missing_or_unreadable(&tmp) {
-            return Err(av_block_missing_artifact("Download temp file", &tmp));
+            return Err(av_block_missing_artifact("Download temp file", &tmp, None));
         }
         return Err(BgmmError::Io(e));
     }
     drop(file);
     if artifact_missing_or_unreadable(&tmp) {
-        return Err(av_block_missing_artifact("Download temp file", &tmp));
+        return Err(av_block_missing_artifact("Download temp file", &tmp, None));
     }
     if dest.exists() {
         fs::remove_file(dest)?;
@@ -320,12 +354,12 @@ fn download_url(url: &str, dest: &Path, logger: &Logger) -> Result<()> {
     if let Err(e) = fs::rename(&tmp, dest) {
         // Only blame AV when the temp file disappeared under us.
         if artifact_missing_or_unreadable(&tmp) {
-            return Err(av_block_missing_artifact("Downloaded file", dest));
+            return Err(av_block_missing_artifact("Downloaded file", dest, None));
         }
         return Err(BgmmError::Io(e));
     }
     if artifact_missing_or_unreadable(dest) {
-        return Err(av_block_missing_artifact("Downloaded file", dest));
+        return Err(av_block_missing_artifact("Downloaded file", dest, None));
     }
     Ok(())
 }
@@ -360,11 +394,12 @@ pub fn ensure_downloaded(
             }
         }
     }
-    download_url(&source.url, &dest, logger)?;
+    download_url(&source.url, &dest, logger, source.size_bytes)?;
     if artifact_missing_or_unreadable(&dest) {
         return Err(av_block_missing_artifact(
             &format!("Download `{}`", filename_for(source)),
             &dest,
+            Some(&source.sha256),
         ));
     }
     if let Some(expected_size) = source.size_bytes {
@@ -373,6 +408,7 @@ pub fn ensure_downloaded(
                 return Err(av_block_missing_artifact(
                     &format!("Download `{}`", filename_for(source)),
                     &dest,
+                    Some(&source.sha256),
                 ));
             }
         }
@@ -383,6 +419,7 @@ pub fn ensure_downloaded(
             return av_block_missing_artifact(
                 &format!("Download `{}`", filename_for(source)),
                 &dest,
+                Some(&source.sha256),
             );
         }
         let _ = fs::remove_file(&dest);
@@ -706,15 +743,27 @@ fn weidu_manifest_path(content_dir: &Path) -> PathBuf {
     content_dir.join(WEIDU_PIN_MANIFEST)
 }
 
-fn write_weidu_manifest(content_dir: &Path, archive_sha256: &str, bin: &Path) -> Result<()> {
+fn write_weidu_manifest(
+    content_dir: &Path,
+    archive_sha256: &str,
+    bin: &Path,
+    catalog_binary_sha256: &str,
+) -> Result<()> {
     let rel = bin
         .strip_prefix(content_dir)
         .map_err(|_| BgmmError::msg("WeiDU binary outside content-addressed extract dir"))?;
-    let binary_sha256 = sha256_file(bin)?;
+    let observed = sha256_file(bin)?;
+    if observed != catalog_binary_sha256 {
+        return Err(BgmmError::msg(format!(
+            "WeiDU binary SHA-256 mismatch vs embedded catalog pin: expected {catalog_binary_sha256}, got {observed} ({})",
+            bin.display()
+        )));
+    }
     let manifest = WeiduPinManifest {
         archive_sha256: archive_sha256.to_ascii_lowercase(),
         binary_rel: rel.to_string_lossy().replace('\\', "/"),
-        binary_sha256,
+        // Persist the catalog pin (not a TOFU of whatever was on disk alone).
+        binary_sha256: catalog_binary_sha256.to_ascii_lowercase(),
     };
     let text = serde_json::to_string_pretty(&manifest)?;
     fs::write(weidu_manifest_path(content_dir), text)?;
@@ -790,12 +839,32 @@ pub fn refuse_unexpected_weidu_binaries(paths: &PortablePaths, archive_sha256: &
     Ok(())
 }
 
-fn load_verified_weidu_from_pin(content_dir: &Path, archive_sha256: &str) -> Result<PathBuf> {
+fn catalog_weidu_binary_sha(source: &DownloadSource) -> Result<&str> {
+    source.binary_sha256.as_deref().ok_or_else(|| {
+        BgmmError::msg(
+            "embedded catalog WeiDU source is missing required binary_sha256 pin",
+        )
+    })
+}
+
+fn load_verified_weidu_from_pin(
+    content_dir: &Path,
+    archive_sha256: &str,
+    catalog_binary_sha256: &str,
+) -> Result<PathBuf> {
     let manifest = read_weidu_manifest(content_dir)?;
     if manifest.archive_sha256 != archive_sha256.to_ascii_lowercase() {
         return Err(BgmmError::msg(format!(
             "WeiDU pin manifest archive SHA mismatch: expected {archive_sha256}, got {}",
             manifest.archive_sha256
+        )));
+    }
+    let catalog_bin = catalog_binary_sha256.to_ascii_lowercase();
+    // Manifest must agree with the embedded catalog pin (not local TOFU alone).
+    if manifest.binary_sha256 != catalog_bin {
+        return Err(BgmmError::msg(format!(
+            "WeiDU pin manifest binary SHA does not match embedded catalog pin: catalog {catalog_bin}, manifest {}",
+            manifest.binary_sha256
         )));
     }
     // Confine binary_rel under content_dir (reject absolute / .. in manifest).
@@ -804,11 +873,9 @@ fn load_verified_weidu_from_pin(content_dir: &Path, archive_sha256: &str) -> Res
         return Err(BgmmError::WeiduMissing(bin.display().to_string()));
     }
     let actual = sha256_file(&bin)?;
-    if actual != manifest.binary_sha256 {
+    if actual != catalog_bin {
         return Err(BgmmError::msg(format!(
-            "WeiDU binary SHA-256 mismatch before run: expected {}, got {} ({})",
-            manifest.binary_sha256,
-            actual,
+            "WeiDU binary SHA-256 mismatch before run (catalog pin): expected {catalog_bin}, got {actual} ({})",
             bin.display()
         )));
     }
@@ -819,9 +886,10 @@ fn load_verified_weidu_from_pin(content_dir: &Path, archive_sha256: &str) -> Res
 pub fn resolve_verified_weidu(paths: &PortablePaths) -> Result<PathBuf> {
     let bundle = CatalogBundle::load_embedded()?;
     let source = tool_sources(&bundle, "weidu")?;
+    let catalog_bin = catalog_weidu_binary_sha(&source)?;
     refuse_unexpected_weidu_binaries(paths, &source.sha256)?;
     let content_dir = weidu_content_dir(paths, &source.sha256);
-    load_verified_weidu_from_pin(&content_dir, &source.sha256)
+    load_verified_weidu_from_pin(&content_dir, &source.sha256, catalog_bin)
 }
 
 /// Re-verify the on-disk WeiDU binary against the content-addressed pin + catalog archive SHA.
@@ -845,12 +913,13 @@ pub fn ensure_weidu_tool(paths: &PortablePaths, logger: &Logger) -> Result<(Path
     let mut steps = Vec::new();
     let bundle = CatalogBundle::load_embedded()?;
     let source = tool_sources(&bundle, "weidu")?;
+    let catalog_bin = catalog_weidu_binary_sha(&source)?.to_string();
     let content_dir = weidu_content_dir(paths, &source.sha256);
     fs::create_dir_all(paths.weidu_dir())?;
 
-    // Prefer an already-verified content-addressed extract (re-hash binary).
+    // Prefer an already-verified content-addressed extract (re-hash vs catalog pin).
     if content_dir.is_dir() {
-        match load_verified_weidu_from_pin(&content_dir, &source.sha256) {
+        match load_verified_weidu_from_pin(&content_dir, &source.sha256, &catalog_bin) {
             Ok(existing) => {
                 purge_unexpected_weidu_binaries(paths, &source.sha256, logger)?;
                 refuse_unexpected_weidu_binaries(paths, &source.sha256)?;
@@ -859,7 +928,7 @@ pub fn ensure_weidu_tool(paths: &PortablePaths, logger: &Logger) -> Result<(Path
                     id: "weidu".into(),
                     status: "ready".into(),
                     message: format!(
-                        "WeiDU re-verified (SHA-256) at {}",
+                        "WeiDU re-verified against catalog binary SHA-256 at {}",
                         existing.display()
                     ),
                     path: Some(existing.display().to_string()),
@@ -880,7 +949,11 @@ pub fn ensure_weidu_tool(paths: &PortablePaths, logger: &Logger) -> Result<(Path
     steps.push(dl_step);
 
     if artifact_missing_or_unreadable(&archive) {
-        return Err(av_block_missing_artifact("WeiDU download archive", &archive));
+        return Err(av_block_missing_artifact(
+            "WeiDU download archive",
+            &archive,
+            Some(&source.sha256),
+        ));
     }
 
     clear_dir(&content_dir)?;
@@ -892,7 +965,7 @@ pub fn ensure_weidu_tool(paths: &PortablePaths, logger: &Logger) -> Result<(Path
     )
     .map_err(|e| {
         if artifact_missing_or_unreadable(&archive) {
-            av_block_missing_artifact("WeiDU download archive", &archive)
+            av_block_missing_artifact("WeiDU download archive", &archive, Some(&source.sha256))
         } else {
             e
         }
@@ -909,22 +982,30 @@ pub fn ensure_weidu_tool(paths: &PortablePaths, logger: &Logger) -> Result<(Path
         av_block_missing_artifact(
             "WeiDU binary (after download/extract)",
             &content_dir,
+            Some(&catalog_bin),
         )
     })?;
     if artifact_missing_or_unreadable(&bin) {
-        return Err(av_block_missing_artifact("WeiDU binary", &bin));
+        return Err(av_block_missing_artifact(
+            "WeiDU binary",
+            &bin,
+            Some(&catalog_bin),
+        ));
     }
-    write_weidu_manifest(&content_dir, &source.sha256, &bin)?;
+    write_weidu_manifest(&content_dir, &source.sha256, &bin, &catalog_bin)?;
     purge_unexpected_weidu_binaries(paths, &source.sha256, logger)?;
     refuse_unexpected_weidu_binaries(paths, &source.sha256)?;
 
     // Re-hash once after writing the pin (matches "before every run").
-    let verified = load_verified_weidu_from_pin(&content_dir, &source.sha256)?;
+    let verified = load_verified_weidu_from_pin(&content_dir, &source.sha256, &catalog_bin)?;
     steps.push(PrepareStep {
         kind: "tool".into(),
         id: "weidu".into(),
         status: "ready".into(),
-        message: format!("WeiDU ready and pinned at {}", verified.display()),
+        message: format!(
+            "WeiDU ready and catalog-pinned at {} (binary SHA-256 {catalog_bin})",
+            verified.display()
+        ),
         path: Some(verified.display().to_string()),
     });
     Ok((verified, steps))
@@ -939,6 +1020,7 @@ pub fn prepare_one_mod(
     bundle: &CatalogBundle,
     logger: &Logger,
 ) -> Result<Vec<PrepareStep>> {
+    require_originals_for_live_install(game_dir, sources)?;
     assert_not_original(game_dir, sources)?;
     assert_configured_clone(game_dir, sources)?;
     let downloads_dir = clone_downloads_dir(game_dir);
@@ -998,6 +1080,7 @@ pub fn prepare_mods_for_install(
     mod_ids: &[String],
     logger: &Logger,
 ) -> Result<PrepareResult> {
+    require_originals_for_live_install(game_dir, sources)?;
     assert_not_original(game_dir, sources)?;
     assert_configured_clone(game_dir, sources)?;
     if !game_dir.is_dir() {
@@ -1101,11 +1184,39 @@ mod tests {
 
     #[test]
     fn antivirus_error_uses_stable_av_block_prefix() {
-        let err = av_block_missing_artifact("WeiDU download archive", Path::new("bgmm-data/downloads/x.zip"));
+        let err = av_block_missing_artifact(
+            "WeiDU download archive",
+            Path::new("bgmm-data/downloads/x.zip"),
+            Some("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"),
+        );
         assert!(err.is_antivirus_likely_blocked());
         let text = err.to_string();
         assert!(text.starts_with("AV_BLOCK:"));
         assert!(text.contains("Windows Defender") || text.contains("quarantined"));
+        assert!(text.contains("expected SHA-256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"));
+    }
+
+    #[test]
+    fn parse_source_requires_https() {
+        let bad = serde_json::json!({
+            "kind": "direct_url",
+            "url": "http://example.com/mod.zip",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        });
+        let err = parse_source(&bad).unwrap_err();
+        assert!(err.to_string().contains("HTTPS"));
+
+        let good = serde_json::json!({
+            "kind": "direct_url",
+            "url": "https://example.com/mod.zip",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "binary_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        });
+        let src = parse_source(&good).unwrap();
+        assert_eq!(
+            src.binary_sha256.as_deref(),
+            Some("bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb")
+        );
     }
 
     #[test]
@@ -1192,20 +1303,33 @@ mod tests {
         fs::create_dir_all(&content_dir).unwrap();
         let bin = content_dir.join("weidu");
         fs::write(&bin, b"good-weidu-bytes").unwrap();
-        write_weidu_manifest(&content_dir, archive_sha, &bin).unwrap();
+        let catalog_bin = sha256_file(&bin).unwrap();
+        write_weidu_manifest(&content_dir, archive_sha, &bin, &catalog_bin).unwrap();
 
-        // Happy path re-hash
-        let ok = load_verified_weidu_from_pin(&content_dir, archive_sha).unwrap();
+        // Happy path re-hash against catalog pin
+        let ok = load_verified_weidu_from_pin(&content_dir, archive_sha, &catalog_bin).unwrap();
         assert_eq!(ok, bin);
 
         // Tamper binary
         fs::write(&bin, b"evil-weidu-bytes").unwrap();
-        let err = load_verified_weidu_from_pin(&content_dir, archive_sha).unwrap_err();
+        let err = load_verified_weidu_from_pin(&content_dir, archive_sha, &catalog_bin).unwrap_err();
         assert!(err.to_string().contains("SHA-256 mismatch"));
 
-        // Restore + plant unexpected binary at tools/weidu root
+        // Restore binary but rewrite local manifest to a fake SHA → catalog pin still wins
         fs::write(&bin, b"good-weidu-bytes").unwrap();
-        write_weidu_manifest(&content_dir, archive_sha, &bin).unwrap();
+        let mut forged = read_weidu_manifest(&content_dir).unwrap();
+        forged.binary_sha256 =
+            "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff".into();
+        fs::write(
+            weidu_manifest_path(&content_dir),
+            serde_json::to_string_pretty(&forged).unwrap(),
+        )
+        .unwrap();
+        let forged_err =
+            load_verified_weidu_from_pin(&content_dir, archive_sha, &catalog_bin).unwrap_err();
+        assert!(forged_err.to_string().contains("catalog pin"));
+
+        write_weidu_manifest(&content_dir, archive_sha, &bin, &catalog_bin).unwrap();
         let unexpected = paths.weidu_dir().join("weidu");
         fs::write(&unexpected, b"planted").unwrap();
         let refuse = refuse_unexpected_weidu_binaries(&paths, archive_sha).unwrap_err();

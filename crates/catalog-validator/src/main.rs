@@ -276,6 +276,38 @@ fn validate_cmd(
     }
 
     let sha_re = Regex::new(r"^[a-f0-9]{64}$").unwrap();
+
+    // WeiDU tool sources must pin extracted binary SHA-256 (not archive-only / local TOFU).
+    let tools_path = catalog.join("tools.json");
+    if let Some(arr) = tools.get("tools").and_then(|v| v.as_array()) {
+        for tool in arr {
+            if tool.get("id").and_then(|v| v.as_str()) != Some("weidu") {
+                continue;
+            }
+            let Some(sources) = tool.get("sources").and_then(|v| v.as_array()) else {
+                findings.push(error(&tools_path, "weidu tool is missing sources[]"));
+                continue;
+            };
+            for (i, src) in sources.iter().enumerate() {
+                match src.get("binary_sha256").and_then(|v| v.as_str()) {
+                    Some(h) if sha_re.is_match(h) => {}
+                    Some(_) => findings.push(error(
+                        &tools_path,
+                        &format!(
+                            "weidu sources[{i}] binary_sha256 must be 64 lowercase hex chars"
+                        ),
+                    )),
+                    None => findings.push(error(
+                        &tools_path,
+                        &format!(
+                            "weidu sources[{i}] must include binary_sha256 (extracted binary pin)"
+                        ),
+                    )),
+                }
+            }
+        }
+    }
+
     let mut mod_ids: HashSet<String> = HashSet::new();
     let mut id_to_phase: HashMap<String, String> = HashMap::new();
     let mut id_to_weight: HashMap<String, i64> = HashMap::new();

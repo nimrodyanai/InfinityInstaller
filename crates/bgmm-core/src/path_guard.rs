@@ -146,7 +146,7 @@ pub fn assert_configured_clone(candidate: &Path, sources: &SourcePaths) -> Resul
     )))
 }
 
-fn normalize_for_compare(path: &Path) -> PathBuf {
+pub fn normalize_for_compare(path: &Path) -> PathBuf {
     let mut out = PathBuf::new();
     for comp in path.components() {
         match comp {
@@ -160,10 +160,15 @@ fn normalize_for_compare(path: &Path) -> PathBuf {
     out
 }
 
-fn path_starts_with(path: &Path, prefix: &Path) -> bool {
+pub fn path_starts_with(path: &Path, prefix: &Path) -> bool {
     let path_c: Vec<_> = path.components().collect();
     let prefix_c: Vec<_> = prefix.components().collect();
     path_c.starts_with(&prefix_c)
+}
+
+/// True when `path` equals `root` or is a descendant of `root` (component-wise).
+pub fn path_is_equal_or_under(path: &Path, root: &Path) -> bool {
+    path_starts_with(path, root)
 }
 
 #[cfg(test)]

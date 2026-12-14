@@ -36,6 +36,11 @@
                 "asset_glob": { "type": "string" },
                 "archive_type": { "enum": ["zip", "7z", "tar_gz", "tar_xz", "sfx_exe"] },
                 "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+                "binary_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$",
+                  "description": "SHA-256 of the extracted helper binary (required for WeiDU; compared before every spawn)."
+                },
                 "size_bytes": { "type": "integer", "minimum": 1 },
                 "platform": { "enum": ["windows", "linux", "macos"] }
               }

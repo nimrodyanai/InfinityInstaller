@@ -7,7 +7,7 @@
       "vendor": "WeiDUorg",
       "version": "v251.00",
       "license_url": "https://github.com/WeiDUorg/weidu/blob/master/COPYING",
-      "notes": "Official WeiDUorg release only. Confirm license before bundling in a future app zip. SHA-256 checked before every run in Milestone 1.",
+      "notes": "Official WeiDUorg release only. Archive SHA-256 verified on download; binary_sha256 (extracted weidu/weidu.exe) is pinned in this catalog and re-checked before every spawn.",
       "sources": [
         {
           "kind": "github_release",
@@ -17,6 +17,7 @@
           "asset_glob": "WeiDU-Windows-251.zip",
           "archive_type": "zip",
           "sha256": "a54c6198d6ebed8139793fcacb225500d563657c23fc775b840383f9750493d8",
+          "binary_sha256": "0d17e26e3f3ef5b36796eb0ee8ae73cb851d8b62c9702c2e224da2945caafb75",
           "size_bytes": 2322613,
           "platform": "windows"
         },
@@ -28,6 +29,7 @@
           "asset_glob": "WeiDU-Linux-251.zip",
           "archive_type": "zip",
           "sha256": "3e1a34ec5d6e934b1d4a34541a1312d0170b120c6efe903a732415acde3bd3c0",
+          "binary_sha256": "881c6b62e031480c305b11cbdd6acabf8403d5550661d17e505872ccc4c7415d",
           "size_bytes": 2723764,
           "platform": "linux"
         },
@@ -39,6 +41,7 @@
           "asset_glob": "WeiDU-Mac-ARM-251.zip",
           "archive_type": "zip",
           "sha256": "ba050f5a02f56865667adee7ec1c525a34313928182301081b5ec278c29096be",
+          "binary_sha256": "7cb0bcff7410a669a5aeddaaba5f28703856f446cb9dd514953fc78e3e528768",
           "size_bytes": 2436465,
           "platform": "macos"
         }

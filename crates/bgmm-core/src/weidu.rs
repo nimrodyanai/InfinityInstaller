@@ -9,15 +9,17 @@ use std::fs;
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
 use std::process::{ChildStdin, Command, Stdio};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;
 use std::thread;
+use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 
 use crate::catalog::{CatalogBundle, ModLanguage};
 use crate::download::{self, PrepareResult, PrepareStep};
 use crate::error::{BgmmError, Result};
-use crate::game::{assert_not_original, SourcePaths};
+use crate::game::{assert_not_original, require_originals_for_live_install, SourcePaths};
 use crate::logging::Logger;
 use crate::path_guard::{assert_configured_clone, confine_under_root};
 use crate::paths::PortablePaths;
@@ -25,10 +27,18 @@ use crate::paths::PortablePaths;
 /// Live line from WeiDU stdout/stderr (and installer notes), for Logs UI streaming.
 pub type WeiduLineFn<'a> = dyn Fn(&str) + Send + Sync + 'a;
 
+/// Max bytes accepted for one WeiDU stdin answer (IPC abuse cap).
+pub const WEIDU_STDIN_MAX_LINE_BYTES: usize = 256;
+/// Minimum gap between accepted stdin writes.
+pub const WEIDU_STDIN_MIN_INTERVAL: Duration = Duration::from_millis(200);
+
 /// Holds the active WeiDU child stdin so the UI can answer interactive prompts.
 #[derive(Default)]
 pub struct WeiduStdinSlot {
     inner: Mutex<Option<ChildStdin>>,
+    /// Set when recent WeiDU output looks like it is waiting for input.
+    prompt_expected: AtomicBool,
+    last_write: Mutex<Option<Instant>>,
 }
 
 impl WeiduStdinSlot {
@@ -40,16 +50,56 @@ impl WeiduStdinSlot {
         if let Ok(mut g) = self.inner.lock() {
             *g = None;
         }
+        self.prompt_expected.store(false, Ordering::SeqCst);
     }
 
     pub fn set(&self, stdin: ChildStdin) {
         if let Ok(mut g) = self.inner.lock() {
             *g = Some(stdin);
         }
+        // Do not accept IPC answers until output looks like a prompt.
+        self.prompt_expected.store(false, Ordering::SeqCst);
     }
 
-    /// Write one answer line (appends `\n` when missing). Returns false if no active WeiDU.
+    /// Observe a WeiDU stdout/stderr line; arm stdin only when a prompt is likely.
+    pub fn note_output_line(&self, line: &str) {
+        if looks_like_weidu_prompt(line) {
+            self.prompt_expected.store(true, Ordering::SeqCst);
+        }
+    }
+
+    /// Write one answer line (appends `\n` when missing).
+    ///
+    /// Returns false when no active WeiDU, no prompt is expected, the line is too long,
+    /// or writes are rate-limited.
     pub fn write_line(&self, line: &str) -> std::io::Result<bool> {
+        let trimmed_for_len = line.strip_suffix('\n').unwrap_or(line);
+        if trimmed_for_len.len() > WEIDU_STDIN_MAX_LINE_BYTES {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::InvalidInput,
+                format!(
+                    "WeiDU answer exceeds {WEIDU_STDIN_MAX_LINE_BYTES} byte limit"
+                ),
+            ));
+        }
+        if !self.prompt_expected.load(Ordering::SeqCst) {
+            return Ok(false);
+        }
+        {
+            let mut last = self
+                .last_write
+                .lock()
+                .map_err(|e| std::io::Error::other(e.to_string()))?;
+            if let Some(prev) = *last {
+                if prev.elapsed() < WEIDU_STDIN_MIN_INTERVAL {
+                    return Err(std::io::Error::new(
+                        std::io::ErrorKind::TimedOut,
+                        "WeiDU stdin rate-limited — wait before answering again",
+                    ));
+                }
+            }
+            *last = Some(Instant::now());
+        }
         let mut g = self
             .inner
             .lock()
@@ -63,8 +113,41 @@ impl WeiduStdinSlot {
             writeln!(stdin, "{line}")?;
         }
         stdin.flush()?;
+        // Consume the prompt arm until the next prompt-looking line.
+        self.prompt_expected.store(false, Ordering::SeqCst);
         Ok(true)
     }
+}
+
+fn looks_like_weidu_prompt(line: &str) -> bool {
+    // Strip our streaming prefixes when present.
+    let raw = line
+        .strip_prefix("[weidu:stdout] ")
+        .or_else(|| line.strip_prefix("[weidu:stderr] "))
+        .unwrap_or(line)
+        .trim();
+    if raw.is_empty() {
+        return false;
+    }
+    let lower = raw.to_ascii_lowercase();
+    if lower.contains("[y]es")
+        || lower.contains("[n]o")
+        || lower.contains("(y/n)")
+        || lower.contains("[q]uit")
+        || lower.contains("enter the number")
+        || lower.contains("please enter")
+        || lower.contains("please make a choice")
+        || lower.contains("install component")
+        || lower.contains("would you like to")
+    {
+        return true;
+    }
+    // Common WeiDU choice menus end with a question mark after actionable text.
+    if raw.ends_with('?') && (lower.contains("install") || lower.contains("choose") || lower.contains("select"))
+    {
+        return true;
+    }
+    false
 }
 
 fn apply_no_window(cmd: &mut Command) {
@@ -263,16 +346,28 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
     let antivirus = err.is_antivirus_likely_blocked();
     let lower = message.to_ascii_lowercase();
 
+    let expected_sha = extract_expected_sha256(&message);
     let (kind, suggestions) = if antivirus {
-        (
-            "antivirus",
-            vec![
-                "Open Windows Security → Virus & threat protection → Protection history, and restore the quarantined item only if you decide to.".into(),
-                "Or add a folder exclusion for this app's bgmm-data downloads / tools folders (and the Active copy's mods-download/ folder), then retry.".into(),
-                "Retry install from Infinity Installer after restoring or excluding.".into(),
-                "Disclaimer: Infinity Installer is not liable for restores or exclusions you make. Allowing a quarantined file could harm your computer. You act at your own risk.".into(),
-            ],
-        )
+        let mut tips = Vec::new();
+        if let Some(sha) = &expected_sha {
+            tips.push(format!(
+                "Expected SHA-256 for the blocked file (restore only a file that matches this hash): {sha}"
+            ));
+        }
+        tips.push(
+            "Open Windows Security → Virus & threat protection → Protection history, and restore the quarantined item only if its SHA-256 matches the expected catalog pin.".into(),
+        );
+        tips.push(
+            "Prefer restoring the hash-matched file over adding broad folder exclusions. Do not disable antivirus globally.".into(),
+        );
+        tips.push(
+            "If restore is unavailable, a narrow exclusion for only the specific pinned download/tool path may be needed — then retry.".into(),
+        );
+        tips.push("Retry install from Infinity Installer after a hash-matched restore.".into());
+        tips.push(
+            "Disclaimer: Infinity Installer is not liable for restores or exclusions you make. Allowing a quarantined file could harm your computer. You act at your own risk.".into(),
+        );
+        ("antivirus", tips)
     } else if lower.contains("sha-256")
         || lower.contains("sha256")
         || lower.contains("hash")
@@ -358,6 +453,30 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
     }
 }
 
+fn extract_expected_sha256(message: &str) -> Option<String> {
+    // Prefer explicit "expected SHA-256: <hex>" markers from AV_BLOCK messages.
+    for marker in ["expected SHA-256: ", "expected sha-256: ", "SHA-256 "] {
+        if let Some(pos) = message.to_ascii_lowercase().find(&marker.to_ascii_lowercase()) {
+            let rest = &message[pos + marker.len()..];
+            let hex: String = rest
+                .chars()
+                .take_while(|c| c.is_ascii_hexdigit())
+                .collect();
+            if hex.len() == 64 {
+                return Some(hex.to_ascii_lowercase());
+            }
+        }
+    }
+    // Fallback: first standalone 64-char hex token.
+    for token in message.split_whitespace() {
+        let t = token.trim_matches(|c: char| !c.is_ascii_hexdigit());
+        if t.len() == 64 && t.chars().all(|c| c.is_ascii_hexdigit()) {
+            return Some(t.to_ascii_lowercase());
+        }
+    }
+    None
+}
+
 fn exit_code_from_message(message: &str) -> Option<i32> {
     let marker = "exit=Some(";
     if let Some(start) = message.find(marker) {
@@ -431,6 +550,7 @@ pub fn plan_smoke_install(
     preferred_language: &str,
     force_defaults: bool,
 ) -> Result<WeiduPlan> {
+    require_originals_for_live_install(game_dir, sources)?;
     assert_not_original(game_dir, sources)?;
     assert_configured_clone(game_dir, sources)?;
     if !game_dir.is_dir() {
@@ -656,7 +776,7 @@ pub fn run_plan(
                 || download::artifact_missing_or_unreadable(&plan.weidu_bin)
             {
                 BgmmError::antivirus_likely_blocked(format!(
-                    "WeiDU missing, unreadable, or failed hash re-verify at {} ({e}) — antivirus may have quarantined it after download.",
+                    "WeiDU missing, unreadable, or failed hash re-verify at {} ({e}) — antivirus may have quarantined it after download. Prefer restoring a file that matches the catalog binary SHA-256 pin.",
                     plan.weidu_bin.display()
                 ))
             } else {
@@ -840,6 +960,9 @@ pub fn run_plan(
         // Drain lines until both reader threads finish (senders drop → disconnect).
         let mut stdio_dump = String::new();
         while let Ok(line) = out_rx.recv() {
+            if let Some(slot) = stdin_slot {
+                slot.note_output_line(&line);
+            }
             emit(&line);
             stdio_dump.push_str(&line);
             stdio_dump.push('\n');
@@ -941,6 +1064,7 @@ pub fn install_mods(
     on_line: Option<&WeiduLineFn>,
     stdin_slot: Option<&WeiduStdinSlot>,
 ) -> Result<InstallRunResult> {
+    require_originals_for_live_install(game_dir, sources)?;
     assert_not_original(game_dir, sources)?;
     assert_configured_clone(game_dir, sources)?;
     if mod_ids.is_empty() {
@@ -1150,6 +1274,7 @@ pub fn uninstall_mods(
             cb(msg);
         }
     };
+    require_originals_for_live_install(game_dir, sources)?;
     assert_not_original(game_dir, sources)?;
     assert_configured_clone(game_dir, sources)?;
     if mod_ids.is_empty() {
@@ -1385,11 +1510,28 @@ mod tests {
         assert_eq!(f.exit_code, Some(2));
         assert!(!f.suggestions.is_empty());
 
-        let av = BgmmError::antivirus_likely_blocked("WeiDU missing after download");
+        let av = BgmmError::antivirus_likely_blocked(
+            "WeiDU missing after download; expected SHA-256: 881c6b62e031480c305b11cbdd6acabf8403d5550661d17e505872ccc4c7415d",
+        );
         let f2 = classify_install_failure(&av, "weidu");
         assert!(f2.antivirus);
         assert_eq!(f2.kind, "antivirus");
         assert!(!f2.message.starts_with("AV_BLOCK:"));
+        assert!(f2.suggestions.iter().any(|s| s.contains("881c6b62")));
+        assert!(f2.suggestions.iter().any(|s| s.contains("hash-matched")));
+    }
+
+    #[test]
+    fn weidu_stdin_caps_and_requires_prompt() {
+        let slot = WeiduStdinSlot::new();
+        // No active stdin / no prompt → false
+        assert_eq!(slot.write_line("1").unwrap(), false);
+        assert!(looks_like_weidu_prompt(
+            "[weidu:stdout] Install Component [Foo]?"
+        ));
+        assert!(!looks_like_weidu_prompt("[weidu:stdout] Copying files..."));
+        let long = "x".repeat(WEIDU_STDIN_MAX_LINE_BYTES + 1);
+        assert!(slot.write_line(&long).is_err());
     }
 
     #[test]
@@ -1466,8 +1608,10 @@ mod tests {
     #[test]
     fn plan_rejects_unconfigured_or_mismatched_clone() {
         let base = temp_dir().join(format!("bgmm-weidu-clone-{}", uuid::Uuid::new_v4()));
+        let original = base.join("original");
         let clone = base.join("clone");
         let other = base.join("other");
+        fs::create_dir_all(&original).unwrap();
         fs::create_dir_all(&clone).unwrap();
         fs::create_dir_all(&other).unwrap();
         let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
@@ -1484,13 +1628,14 @@ mod tests {
         )
         .unwrap_err();
         assert!(
-            err.to_string().contains("no Active copy")
+            err.to_string().contains("original")
+                || err.to_string().contains("no Active copy")
                 || err.to_string().contains("configured"),
             "unexpected: {err}"
         );
 
         let sources = SourcePaths {
-            bgee_original: None,
+            bgee_original: Some(original),
             bg2ee_original: None,
             bgee_clone: Some(clone),
             bg2ee_clone: None,
