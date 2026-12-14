@@ -94,8 +94,8 @@ function ModRow({
 /**
  * Dashboard above the WeiDU / log console:
  * overall summary → per-mod phase rows (logs stay below in the parent).
- * Per-mod list is pipeline order (active top, download-finish order below) —
- * not alphabetical; see `orderItemsByPipeline` in downloadProgress.ts.
+ * Per-mod list: finishing download/install moves that row to the bottom
+ * (completion order); starting a phase does not jump it to the top.
  */
 export const InstallProgressDashboard = memo(function InstallProgressDashboard({
   state,
@@ -108,7 +108,6 @@ export const InstallProgressDashboard = memo(function InstallProgressDashboard({
 
   const counts = installProgressCounts(state);
   const total = counts.total || state.items.length;
-  // items[] is kept in pipeline order by applyInstallProgressLine / upsert.
   const rows = state.items;
 
   return (

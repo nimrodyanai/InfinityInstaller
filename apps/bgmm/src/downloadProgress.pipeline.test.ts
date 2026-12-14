@@ -1,76 +1,93 @@
 import assert from "node:assert/strict";
 import {
   applyInstallProgressLine,
-  orderItemsByPipeline,
+  moveItemToBottom,
   seedInstallProgress,
-  type ModProgressItem,
+  shouldMoveToBottomOnPhaseChange,
 } from "./downloadProgress.ts";
 
 function ids(state: { items: { id: string }[] }) {
   return state.items.map((it) => it.id);
 }
 
+assert.equal(shouldMoveToBottomOnPhaseChange("queued", "downloading"), false);
+assert.equal(shouldMoveToBottomOnPhaseChange("downloading", "downloaded"), true);
+assert.equal(shouldMoveToBottomOnPhaseChange("downloaded", "installing"), false);
+assert.equal(shouldMoveToBottomOnPhaseChange("installing", "installed"), true);
+assert.equal(shouldMoveToBottomOnPhaseChange("downloaded", "downloaded"), false);
+
 let state = seedInstallProgress(["zeta", "alpha", "mu"]);
 assert.deepEqual(ids(state), ["zeta", "alpha", "mu"], "seed keeps caller order");
 
+// Active download must NOT jump to the top.
 state = applyInstallProgressLine(state, "Downloading [alpha · a.zip]");
-assert.equal(state.items[0]!.id, "alpha");
-assert.equal(state.items[0]!.phase, "downloading");
-assert.deepEqual(ids(state).slice(1), ["zeta", "mu"]);
+assert.deepEqual(
+  ids(state),
+  ["zeta", "alpha", "mu"],
+  "starting download keeps position",
+);
+assert.equal(state.items[1]!.phase, "downloading");
 
 state = applyInstallProgressLine(
   state,
   "Download complete [alpha · a.zip]: ok",
 );
 assert.equal(state.items.find((it) => it.id === "alpha")?.phase, "downloaded");
-assert.equal(state.items[state.items.length - 1]!.id, "alpha", "finished download moves to bottom");
-assert.equal(state.items[state.items.length - 1]!.downloadDoneOrder, 0);
+assert.deepEqual(
+  ids(state),
+  ["zeta", "mu", "alpha"],
+  "finished download moves to bottom",
+);
 
 state = applyInstallProgressLine(state, "Downloading [mu · m.zip]");
-assert.equal(state.items[0]!.id, "mu");
-assert.equal(state.items[state.items.length - 1]!.id, "alpha");
+assert.deepEqual(ids(state), ["zeta", "mu", "alpha"], "active install stays put");
 
 state = applyInstallProgressLine(state, "Download complete [mu · m.zip]: ok");
-assert.deepEqual(
-  state.items.filter((it) => it.phase === "downloaded").map((it) => it.id),
-  ["alpha", "mu"],
-  "finish order preserved among downloaded",
-);
+assert.deepEqual(ids(state), ["zeta", "alpha", "mu"]);
 
 state = applyInstallProgressLine(state, "Downloading [zeta · z.zip]");
 state = applyInstallProgressLine(state, "Download complete [zeta · z.zip]: ok");
 assert.deepEqual(
   ids(state),
   ["alpha", "mu", "zeta"],
-  "all downloaded → finish order, not alphabetical",
+  "download completion order, not alphabetical",
+);
+
+// Install: finish moves to bottom again; starting install does not float.
+state = applyInstallProgressLine(state, "Installing `alpha`");
+assert.deepEqual(ids(state), ["alpha", "mu", "zeta"]);
+assert.equal(state.items[0]!.phase, "installing");
+
+state = applyInstallProgressLine(state, "SUCCESSFULLY INSTALLED `alpha`");
+assert.deepEqual(
+  ids(state),
+  ["mu", "zeta", "alpha"],
+  "finished install moves to bottom",
 );
 
 state = applyInstallProgressLine(state, "Installing `mu`");
-assert.equal(state.items[0]!.id, "mu");
-assert.equal(state.items[0]!.phase, "installing");
-assert.deepEqual(
-  state.items.slice(1).map((it) => it.id),
-  ["alpha", "zeta"],
-);
-
+assert.deepEqual(ids(state), ["mu", "zeta", "alpha"]);
 state = applyInstallProgressLine(state, "SUCCESSFULLY INSTALLED `mu`");
-assert.equal(state.items.find((it) => it.id === "mu")?.phase, "installed");
+assert.deepEqual(ids(state), ["zeta", "alpha", "mu"]);
+
+state = applyInstallProgressLine(state, "Installing `zeta`");
+state = applyInstallProgressLine(state, "SUCCESSFULLY INSTALLED `zeta`");
 assert.deepEqual(
-  state.items.map((it) => it.id),
-  ["alpha", "zeta", "mu"],
-  "installed returns to finish-order terminal section",
+  ids(state),
+  ["alpha", "mu", "zeta"],
+  "install completion order matches download finish order",
 );
 
-const reshuffled = orderItemsByPipeline([
-  { id: "c", archiveLabel: "", phase: "installed", downloadDoneOrder: 2 },
-  { id: "a", archiveLabel: "", phase: "downloading" },
-  { id: "b", archiveLabel: "", phase: "downloaded", downloadDoneOrder: 0 },
-  { id: "d", archiveLabel: "", phase: "queued" },
-] satisfies ModProgressItem[]);
 assert.deepEqual(
-  reshuffled.map((it) => it.id),
-  ["a", "d", "b", "c"],
+  moveItemToBottom(
+    [
+      { id: "a", archiveLabel: "", phase: "queued" },
+      { id: "b", archiveLabel: "", phase: "queued" },
+      { id: "c", archiveLabel: "", phase: "queued" },
+    ],
+    "a",
+  ).map((it) => it.id),
+  ["b", "c", "a"],
 );
 
 console.log("downloadProgress.pipeline.test.ts: ok");
-
