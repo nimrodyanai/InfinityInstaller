@@ -9,6 +9,17 @@ import {
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { open } from "@tauri-apps/plugin-dialog";
+import { ChangePlanSummary, LiveInstallView } from "./LiveInstallView";
+import {
+  applyInstallProgressLine,
+  deactivateInstallProgress,
+  emptyInstallProgress,
+  markModFailed,
+  markRemainingSkipped,
+  seedInstallProgress,
+  stripLiveTs,
+  type InstallProgressState,
+} from "./downloadProgress";
 
 type TabId = "paths" | "catalog" | "review" | "install" | "logs";
 
@@ -851,6 +862,9 @@ function App() {
   const [logs, setLogs] = useState("");
   /** Live WeiDU stream buffer (also mirrored into bgmm log files). */
   const [liveLog, setLiveLog] = useState("");
+  /** Per-mod install dashboard (above WeiDU console). */
+  const [installProgress, setInstallProgress] =
+    useState<InstallProgressState>(emptyInstallProgress);
   const [weiduAnswer, setWeiduAnswer] = useState("");
   const [weiduInteractive, setWeiduInteractive] = useState(false);
   /** Allows Install tab while running Catalog → Uninstall with empty selection. */
@@ -951,6 +965,7 @@ function App() {
   // Stream install progress + WeiDU stdout into Logs. Backend already batches
   // ~15 Hz; coalesce here too so React does not re-render on every chunk.
   // Download progress updates overwrite one live line (not append a flood).
+  // The same lines drive the per-mod dashboard (~2 Hz throttle upstream).
   useEffect(() => {
     let unlisten: (() => void) | undefined;
     const pending: string[] = [];
@@ -960,6 +975,13 @@ function App() {
       if (pending.length === 0) return;
       const lines = pending.splice(0, pending.length);
       setLiveLog((prev) => mergeLiveLogLines(prev, lines));
+      setInstallProgress((prev) => {
+        let next = prev;
+        for (const line of lines) {
+          next = applyInstallProgressLine(next, stripLiveTs(line));
+        }
+        return next === prev ? prev : next;
+      });
     };
     const schedule = () => {
       if (timer !== undefined) return;
@@ -2106,6 +2128,9 @@ function App() {
     setBusy(true);
     setInstallFailure(null);
     setLiveLog("");
+    setInstallProgress(
+      dryRun ? emptyInstallProgress() : seedInstallProgress(modIds),
+    );
     setAbortRequested(false);
     setAbortConfirmOpen(false);
     uninstallAfterAbortRef.current = false;
@@ -2137,6 +2162,7 @@ function App() {
         setAbortRequested(false);
         setAbortConfirmOpen(false);
         setLiveInstallActive(false);
+        setInstallProgress((prev) => markRemainingSkipped(prev));
         if (result.prepare?.steps?.length) {
           setChangePlan(null);
         }
@@ -2191,6 +2217,11 @@ function App() {
           installedThisSession: sessionInstalled,
           pending,
         });
+        setInstallProgress((prev) =>
+          deactivateInstallProgress(
+            markModFailed(prev, result.failure!.mod_id),
+          ),
+        );
         setStatus(result.summary || result.failure.message, true);
         if (result.prepare?.steps?.length) {
           setChangePlan(null);
@@ -2215,6 +2246,7 @@ function App() {
       if (result.prepare?.steps?.length) {
         setChangePlan(null);
       }
+      setInstallProgress((prev) => deactivateInstallProgress(prev));
       await refreshLogs();
       if (!dryRun) setTab("logs");
     } catch (e) {
@@ -2224,6 +2256,9 @@ function App() {
         setStatus(avBlockStatusMessage(e), true);
       } else {
         setStatus(String(e), true);
+      }
+      if (!dryRun) {
+        setInstallProgress((prev) => deactivateInstallProgress(prev));
       }
       await refreshLogs().catch(() => undefined);
       if (!dryRun) setTab("logs");
@@ -3731,7 +3766,7 @@ function App() {
             </button>
           </div>
           {changePlan && (
-            <pre className="code">{JSON.stringify(changePlan, null, 2)}</pre>
+            <ChangePlanSummary plan={changePlan} modLabel={modLabel} />
           )}
           {facets?.smoke_set && facets.smoke_set.length > 0 && (
             <div className="hint">
@@ -3746,65 +3781,52 @@ function App() {
 
       {tab === "logs" && (
         <section className="panel">
-          <div className="row">
-            <h2>Logs</h2>
-            <button type="button" onClick={() => void refreshLogs()}>
-              Refresh
-            </button>
-            {liveInstallActive && !installFailure && (
-              <button
-                type="button"
-                className="danger"
-                disabled={abortRequested || abortConfirmOpen}
-                onClick={() => {
-                  setAbortUninstallAlso(false);
-                  setAbortConfirmOpen(true);
-                }}
-              >
-                {abortRequested ? "Aborting…" : "Abort install"}
-              </button>
-            )}
-          </div>
-          <p className="hint">
-            Live download/prepare progress and WeiDU output stream at the bottom
-            (local timestamps). Each download keeps one progress line that
-            updates in place. App log file is above for history. During a live
-            install, Abort finishes the current mod then skips the rest (optional
-            uninstall of mods this run installed).
-          </p>
-          {weiduInteractive && (
-            <div className="weidu-answer-row">
-              <label className="field weidu-answer-field">
-                <span>Answer WeiDU prompt</span>
-                <input
-                  value={weiduAnswer}
-                  disabled={busy === false && !weiduInteractive}
-                  placeholder="Type Y / N / component number / text, then Send"
-                  onChange={(e) => setWeiduAnswer(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                      void sendWeiduAnswer();
-                    }
-                  }}
-                />
-              </label>
-              <button
-                type="button"
-                className="primary"
-                disabled={!busy && !weiduInteractive}
-                onClick={() => void sendWeiduAnswer()}
-              >
-                Send
-              </button>
-            </div>
+          {installProgress.items.length > 0 || liveInstallActive ? (
+            <LiveInstallView
+              live={liveInstallActive && !installFailure}
+              abortRequested={abortRequested}
+              abortDisabled={abortRequested || abortConfirmOpen}
+              onAbort={() => {
+                setAbortUninstallAlso(false);
+                setAbortConfirmOpen(true);
+              }}
+              weiduInteractive={weiduInteractive}
+              weiduAnswer={weiduAnswer}
+              onWeiduAnswerChange={setWeiduAnswer}
+              onSendWeiduAnswer={() => void sendWeiduAnswer()}
+              progress={installProgress}
+              modLabel={modLabel}
+            >
+              <div className="row live-log-tools">
+                <button type="button" onClick={() => void refreshLogs()}>
+                  Refresh
+                </button>
+              </div>
+              <pre className="code log" ref={liveLogRef}>
+                {/* Live stream last so stick-to-bottom shows newest progress. */}
+                {[logs, liveLog].filter(Boolean).join("\n\n— live —\n\n") ||
+                  "(empty)"}
+              </pre>
+            </LiveInstallView>
+          ) : (
+            <>
+              <div className="row">
+                <h2>Logs</h2>
+                <button type="button" onClick={() => void refreshLogs()}>
+                  Refresh
+                </button>
+              </div>
+              <p className="hint">
+                App log history and live WeiDU output. During Install, a per-mod
+                progress dashboard appears above this console (download →
+                install status); the log stream stays here.
+              </p>
+              <pre className="code log" ref={liveLogRef}>
+                {[logs, liveLog].filter(Boolean).join("\n\n— live —\n\n") ||
+                  "(empty)"}
+              </pre>
+            </>
           )}
-          <pre className="code log" ref={liveLogRef}>
-            {/* Live stream last so stick-to-bottom shows newest progress, not a
-                frozen app-log tail (PR #25 gap during multi-minute downloads). */}
-            {[logs, liveLog].filter(Boolean).join("\n\n— live —\n\n") ||
-              "(empty)"}
-          </pre>
         </section>
       )}
 

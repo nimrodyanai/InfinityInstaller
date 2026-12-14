@@ -1009,6 +1009,12 @@ pub fn run_plan(
                 remaining_mod_ids,
             });
         }
+        emit(&format!(
+            "Installing `{}` ({}/{})…",
+            batch.mod_id,
+            idx + 1,
+            plan.batches.len()
+        ));
         emit(&format!("WeiDU plan: {command}"));
         if dry_run {
             executed.push(WeiduExecStatus {
@@ -1257,6 +1263,9 @@ pub fn run_plan(
             "exit={code:?} stdout_bytes={stdout_bytes} stderr_bytes={stderr_bytes}"
         );
         emit(&format!("WeiDU {} -> {message}", batch.mod_id));
+        if code == Some(0) {
+            emit(&format!("SUCCESSFULLY INSTALLED `{}`", batch.mod_id));
+        }
         let _ = fs::write(
             paths
                 .logs_dir()

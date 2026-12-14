@@ -1601,6 +1601,7 @@ pub fn ensure_weidu_tool(
     }
 
     clear_dir(&content_dir)?;
+    emit_line(on_line, logger, "Extracting `weidu`…");
     extract_archive(
         &archive,
         source.archive_type.as_deref(),
@@ -1621,6 +1622,11 @@ pub fn ensure_weidu_tool(
         message: format!("Extracted WeiDU into {}", content_dir.display()),
         path: Some(content_dir.display().to_string()),
     });
+    emit_line(
+        on_line,
+        logger,
+        &format!("Extracted WeiDU into {}", content_dir.display()),
+    );
 
     let bin = find_weidu_binary_in(&content_dir).map_err(|_| {
         av_block_missing_artifact(
