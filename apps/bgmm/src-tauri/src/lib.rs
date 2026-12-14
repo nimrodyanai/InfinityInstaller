@@ -113,8 +113,15 @@ impl WeiduOutputBridge {
 }
 
 fn push_weidu_line(tx: &mpsc::SyncSender<Option<String>>, line: &str) {
-    // Drop when the UI is behind rather than blocking downloads forever.
-    let _ = tx.try_send(Some(line.to_string()));
+    // Prefer non-blocking send so downloads never stall on a slow WebView.
+    // If the queue is momentarily full, retry once after a short yield so
+    // throttled download-progress lines are not silently dropped.
+    let payload = Some(line.to_string());
+    if tx.try_send(payload.clone()).is_ok() {
+        return;
+    }
+    thread::sleep(Duration::from_millis(5));
+    let _ = tx.try_send(payload);
 }
 
 fn sources_equal(a: &SourcePaths, b: &SourcePaths) -> bool {

@@ -676,6 +676,33 @@ function trimLiveLog(text: string): string {
   return nl >= 0 ? sliced.slice(nl + 1) : sliced;
 }
 
+/** Local wall-clock stamp so new vs old live lines are obvious (uses OS timezone). */
+function formatLiveLogTs(d = new Date()): string {
+  try {
+    // Prefer ISO-like local with offset when available (Asia/Jerusalem → +02:00 / +03:00).
+    const iso = d.toISOString();
+    const local = new Date(d.getTime() - d.getTimezoneOffset() * 60_000)
+      .toISOString()
+      .slice(0, 19);
+    const offsetMin = -d.getTimezoneOffset();
+    const sign = offsetMin >= 0 ? "+" : "-";
+    const abs = Math.abs(offsetMin);
+    const hh = String(Math.floor(abs / 60)).padStart(2, "0");
+    const mm = String(abs % 60).padStart(2, "0");
+    void iso;
+    return `${local}${sign}${hh}:${mm}`;
+  } catch {
+    return d.toLocaleTimeString();
+  }
+}
+
+function stampLiveLogLines(chunk: string, ts: string): string[] {
+  return chunk
+    .split("\n")
+    .filter((line) => line.length > 0)
+    .map((line) => `[${ts}] ${line}`);
+}
+
 function App() {
   const [tab, setTab] = useState<TabId>("paths");
   const [info, setInfo] = useState<AppInfo | null>(null);
@@ -842,6 +869,7 @@ function App() {
 
   // Stream install progress + WeiDU stdout into Logs. Backend already batches
   // ~15 Hz; coalesce here too so React does not re-render on every chunk.
+  // Each line gets a local timestamp so mid-download progress is clearly "new".
   useEffect(() => {
     let unlisten: (() => void) | undefined;
     const pending: string[] = [];
@@ -857,9 +885,10 @@ function App() {
       timer = setTimeout(flush, 66);
     };
     void listen<string>("weidu-output", (event) => {
-      const line = event.payload ?? "";
-      if (!line) return;
-      pending.push(line);
+      const payload = event.payload ?? "";
+      if (!payload) return;
+      const ts = formatLiveLogTs();
+      pending.push(...stampLiveLogLines(payload, ts));
       schedule();
     }).then((fn) => {
       unlisten = fn;
@@ -1871,7 +1900,10 @@ function App() {
         setStatus("No active WeiDU prompt to answer.", true);
         return;
       }
-      setLiveLog((prev) => `${prev}\n> ${line}`);
+      setLiveLog((prev) => {
+        const stamped = `[${formatLiveLogTs()}] > ${line}`;
+        return trimLiveLog(prev ? `${prev}\n${stamped}` : stamped);
+      });
       setWeiduAnswer("");
     } catch (e) {
       setStatus(String(e), true);
@@ -3508,9 +3540,9 @@ function App() {
             </button>
           </div>
           <p className="hint">
-            Download/prepare progress and WeiDU output stream here (no separate
-            console windows). Updates are throttled so the window stays
-            responsive during large installs.
+            Live download/prepare progress and WeiDU output stream at the bottom
+            (local timestamps). App log file is above for history. Updates are
+            throttled so the window stays responsive during large installs.
           </p>
           {weiduInteractive && (
             <div className="weidu-answer-row">
@@ -3540,7 +3572,9 @@ function App() {
             </div>
           )}
           <pre className="code log" ref={liveLogRef}>
-            {[liveLog, logs].filter(Boolean).join("\n\n— app log —\n\n") ||
+            {/* Live stream last so stick-to-bottom shows newest progress, not a
+                frozen app-log tail (PR #25 gap during multi-minute downloads). */}
+            {[logs, liveLog].filter(Boolean).join("\n\n— live —\n\n") ||
               "(empty)"}
           </pre>
         </section>
