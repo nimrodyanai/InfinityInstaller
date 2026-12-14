@@ -758,6 +758,10 @@ def parse_tp2_components(tp2: str, tra: dict[int, str]) -> tuple[list[dict], str
         if gm:
             gtok = re.split(r"(?i)\s+\b(?:DESIGNATED|LABEL)\b", gm.group(1).strip(), maxsplit=1)[0]
             entry["group"] = resolve_name(gtok.strip(), tra)[:120]
+        if re.search(r"(?im)^\s*INSTALL_BY_DEFAULT\b", block) or re.search(
+            r"(?i)\bINSTALL_BY_DEFAULT\b", first_line
+        ):
+            entry["install_by_default"] = True
         if sm:
             stok = re.split(r"(?i)\s+\b(?:DESIGNATED|LABEL)\b", sm.group(1).strip(), maxsplit=1)[0]
             key = resolve_name(stok.strip(), tra)[:80]

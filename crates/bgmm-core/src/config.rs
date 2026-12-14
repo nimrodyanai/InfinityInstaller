@@ -20,6 +20,10 @@ pub struct AppConfig {
     /// Preferred WeiDU install language code (catalog `languages[].code`), e.g. `en`.
     /// Per mod: use this if listed, else English, else index 0.
     pub preferred_install_language: String,
+    /// When true, WeiDU uses `--force-install-list` with each mod's catalog/WeiDU
+    /// default components. When false, WeiDU runs interactively (answers via Logs UI).
+    #[serde(default = "default_force_default_selections")]
+    pub force_default_selections: bool,
 }
 
 impl Default for AppConfig {
@@ -31,6 +35,7 @@ impl Default for AppConfig {
             selected_mod_ids: default_smoke_selection(),
             active_clone_game: Some("BG2EE".into()),
             preferred_install_language: default_preferred_install_language(),
+            force_default_selections: default_force_default_selections(),
         }
     }
 }
@@ -92,4 +97,8 @@ pub fn default_smoke_selection() -> Vec<String> {
 
 pub fn default_preferred_install_language() -> String {
     "en".into()
+}
+
+pub fn default_force_default_selections() -> bool {
+    true
 }

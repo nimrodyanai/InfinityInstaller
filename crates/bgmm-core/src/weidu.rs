@@ -6,8 +6,11 @@
 //! Missing tools or mod files are hard errors — never silent skips.
 
 use std::fs;
+use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::process::{ChildStdin, Command, Stdio};
+use std::sync::Mutex;
+use std::thread;
 
 use serde::{Deserialize, Serialize};
 
@@ -17,6 +20,61 @@ use crate::error::{BgmmError, Result};
 use crate::game::{assert_not_original, SourcePaths};
 use crate::logging::Logger;
 use crate::paths::PortablePaths;
+
+/// Live line from WeiDU stdout/stderr (and installer notes), for Logs UI streaming.
+pub type WeiduLineFn<'a> = dyn Fn(&str) + Send + Sync + 'a;
+
+/// Holds the active WeiDU child stdin so the UI can answer interactive prompts.
+#[derive(Default)]
+pub struct WeiduStdinSlot {
+    inner: Mutex<Option<ChildStdin>>,
+}
+
+impl WeiduStdinSlot {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn clear(&self) {
+        if let Ok(mut g) = self.inner.lock() {
+            *g = None;
+        }
+    }
+
+    pub fn set(&self, stdin: ChildStdin) {
+        if let Ok(mut g) = self.inner.lock() {
+            *g = Some(stdin);
+        }
+    }
+
+    /// Write one answer line (appends `\n` when missing). Returns false if no active WeiDU.
+    pub fn write_line(&self, line: &str) -> std::io::Result<bool> {
+        let mut g = self
+            .inner
+            .lock()
+            .map_err(|e| std::io::Error::other(e.to_string()))?;
+        let Some(stdin) = g.as_mut() else {
+            return Ok(false);
+        };
+        if line.ends_with('\n') {
+            stdin.write_all(line.as_bytes())?;
+        } else {
+            writeln!(stdin, "{line}")?;
+        }
+        stdin.flush()?;
+        Ok(true)
+    }
+}
+
+fn apply_no_window(cmd: &mut Command) {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        cmd.creation_flags(CREATE_NO_WINDOW);
+    }
+    let _ = cmd;
+}
 
 /// Pick a WeiDU `--language` index from catalog `languages[]`.
 /// Order: preferred code → English → index `0`.
@@ -127,6 +185,13 @@ pub struct WeiduBatch {
     pub components: Vec<u32>,
     pub language_index: u32,
     pub game_lang: String,
+    /// When true, pass `--force-install-list` with `components`.
+    #[serde(default = "default_true")]
+    pub force_install: bool,
+}
+
+fn default_true() -> bool {
+    true
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -388,6 +453,7 @@ pub fn plan_smoke_install(
     game_dir: &Path,
     mod_ids: &[String],
     preferred_language: &str,
+    force_defaults: bool,
 ) -> Result<WeiduPlan> {
     assert_not_original(game_dir, sources)?;
     if !game_dir.is_dir() {
@@ -437,22 +503,30 @@ pub fn plan_smoke_install(
             .as_ref()
             .map(|c| c.languages_for(id))
             .unwrap_or_default();
-        let mut batch = smoke_batch_for(id, preferred_language, &langs);
+        let defaults = catalog
+            .as_ref()
+            .map(|c| c.default_force_components(id))
+            .unwrap_or_else(|| vec![0]);
+        let mut batch = smoke_batch_for(id, preferred_language, &langs, &defaults, force_defaults);
         if let Some(rel) = download::find_staged_tp2_rel(game_dir, id) {
             batch.tp2_rel_path = rel;
             notes.push(format!(
-                "mod `{id}` language --language {} (--use-lang {}) via {}; staged tp2 {}",
+                "mod `{id}` language --language {} (--use-lang {}) via {}; force={} comps={:?}; staged tp2 {}",
                 batch.language_index,
                 batch.game_lang,
                 resolve_install_language(preferred_language, &langs).source,
+                batch.force_install,
+                batch.components,
                 batch.tp2_rel_path
             ));
         } else {
             notes.push(format!(
-                "mod `{id}` language --language {} (--use-lang {}) via {}; will download/stage before live WeiDU",
+                "mod `{id}` language --language {} (--use-lang {}) via {}; force={} comps={:?}; will download/stage before live WeiDU",
                 batch.language_index,
                 batch.game_lang,
-                resolve_install_language(preferred_language, &langs).source
+                resolve_install_language(preferred_language, &langs).source,
+                batch.force_install,
+                batch.components
             ));
         }
         batches.push(batch);
@@ -473,24 +547,35 @@ pub fn plan_smoke_install(
 }
 
 pub fn smoke_batch_for_pub(mod_id: &str, preferred_language: &str) -> WeiduBatch {
-    let langs = CatalogBundle::load_embedded()
+    let catalog = CatalogBundle::load_embedded().ok();
+    let langs = catalog
+        .as_ref()
         .map(|c| c.languages_for(mod_id))
         .unwrap_or_default();
-    smoke_batch_for(mod_id, preferred_language, &langs)
+    let defaults = catalog
+        .as_ref()
+        .map(|c| c.default_force_components(mod_id))
+        .unwrap_or_else(|| vec![0]);
+    smoke_batch_for(mod_id, preferred_language, &langs, &defaults, true)
 }
 
 fn smoke_batch_for(
     mod_id: &str,
     preferred_language: &str,
     languages: &[ModLanguage],
+    default_components: &[u32],
+    force_defaults: bool,
 ) -> WeiduBatch {
-    // Minimal component lists for the smoke set. Live DESIGNATED reconciliation
-    // via `weidu --list-components-json` is the next hardening step.
-    let (tp2, components) = match mod_id {
-        "dlcmerger" => ("dlcmerger/dlcmerger.tp2".into(), vec![0u32]),
-        "eefixpack" => ("eefixpack/eefixpack.tp2".into(), vec![0]),
-        "eet" => ("EET/EET.tp2".into(), vec![0]),
-        other => (format!("{other}/{other}.tp2"), vec![0]),
+    let tp2 = match mod_id {
+        "dlcmerger" => "dlcmerger/dlcmerger.tp2".into(),
+        "eefixpack" => "eefixpack/eefixpack.tp2".into(),
+        "eet" => "EET/EET.tp2".into(),
+        other => format!("{other}/{other}.tp2"),
+    };
+    let components = if default_components.is_empty() {
+        vec![0]
+    } else {
+        default_components.to_vec()
     };
     let resolved = resolve_install_language(preferred_language, languages);
     WeiduBatch {
@@ -499,6 +584,7 @@ fn smoke_batch_for(
         components,
         language_index: resolved.language_index,
         game_lang: resolved.game_lang,
+        force_install: force_defaults,
     }
 }
 
@@ -511,19 +597,24 @@ pub fn format_weidu_command(
     let log_path = paths
         .logs_dir()
         .join(format!("weidu_{}.debug", batch.mod_id));
-    let comps = batch
-        .components
-        .iter()
-        .map(|c| c.to_string())
-        .collect::<Vec<_>>()
-        .join(" ");
+    let force = if batch.force_install {
+        let comps = batch
+            .components
+            .iter()
+            .map(|c| c.to_string())
+            .collect::<Vec<_>>()
+            .join(" ");
+        format!(" --force-install-list {comps}")
+    } else {
+        String::new()
+    };
     format!(
-        "\"{bin}\" --game \"{game}\" --use-lang \"{lang}\" --language {lang_idx} --force-install-list {comps} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{game}/{tp2}\"",
+        "\"{bin}\" --game \"{game}\" --use-lang \"{lang}\" --language {lang_idx}{force} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{game}/{tp2}\"",
         bin = weidu_bin.display(),
         game = game_dir.display(),
         lang = batch.game_lang,
         lang_idx = batch.language_index,
-        comps = comps,
+        force = force,
         log = log_path.display(),
         tp2 = batch.tp2_rel_path,
     )
@@ -549,18 +640,29 @@ pub enum RunPlanOutcome {
 /// - `dry_run`: log commands only (no download, no WeiDU).
 /// - Live: missing WeiDU or staged tp2 is a **hard stop** (no silent skip) returned
 ///   as [`RunPlanOutcome::Failed`] so the UI can offer Abort / Skip / Retry.
+/// - Stdout/stderr are streamed into `logger` and optional `on_line` (no separate
+///   WeiDU console windows). Interactive installs register stdin on `stdin_slot`.
 pub fn run_plan(
     paths: &PortablePaths,
     plan: &WeiduPlan,
     logger: &Logger,
     dry_run: bool,
+    on_line: Option<&WeiduLineFn>,
+    stdin_slot: Option<&WeiduStdinSlot>,
 ) -> Result<RunPlanOutcome> {
     paths.ensure_layout()?;
     let mut executed = Vec::new();
     let mut installed_before = Vec::new();
 
+    let emit = |msg: &str| {
+        logger.info(msg);
+        if let Some(cb) = on_line {
+            cb(msg);
+        }
+    };
+
     for (idx, (batch, command)) in plan.batches.iter().zip(plan.commands.iter()).enumerate() {
-        logger.info(&format!("WeiDU plan: {command}"));
+        emit(&format!("WeiDU plan: {command}"));
         if dry_run {
             executed.push(WeiduExecStatus {
                 mod_id: batch.mod_id.clone(),
@@ -620,7 +722,6 @@ pub fn run_plan(
             });
         }
 
-        let comps: Vec<String> = batch.components.iter().map(|c| c.to_string()).collect();
         let log_path = paths
             .logs_dir()
             .join(format!("weidu_{}.debug", batch.mod_id));
@@ -630,20 +731,26 @@ pub fn run_plan(
             .arg("--use-lang")
             .arg(&batch.game_lang)
             .arg("--language")
-            .arg(batch.language_index.to_string())
-            .arg("--force-install-list");
-        for c in &comps {
-            cmd.arg(c);
+            .arg(batch.language_index.to_string());
+        if batch.force_install {
+            cmd.arg("--force-install-list");
+            for c in &batch.components {
+                cmd.arg(c.to_string());
+            }
         }
         cmd.arg("--no-exit-pause")
             .arg("--skip-at-view")
             .arg("--safe-exit")
             .arg("--log")
             .arg(&log_path)
-            .arg(&tp2);
+            .arg(&tp2)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped());
+        apply_no_window(&mut cmd);
 
-        let output = match cmd.output() {
-            Ok(o) => o,
+        let mut child = match cmd.spawn() {
+            Ok(c) => c,
             Err(e) => {
                 use std::io::ErrorKind;
                 let error = if matches!(
@@ -680,22 +787,98 @@ pub fn run_plan(
                 });
             }
         };
-        let code = output.status.code();
+
+        if let Some(slot) = stdin_slot {
+            if let Some(stdin) = child.stdin.take() {
+                slot.set(stdin);
+            }
+        } else {
+            // Non-interactive: drop stdin handle so WeiDU sees EOF on unexpected prompts.
+            drop(child.stdin.take());
+        }
+
+        let stdout = child.stdout.take();
+        let stderr = child.stderr.take();
+        let (out_tx, out_rx) = std::sync::mpsc::channel::<String>();
+        let out_tx2 = out_tx.clone();
+        let stdout_handle = thread::spawn(move || {
+            let mut bytes = 0usize;
+            if let Some(pipe) = stdout {
+                let reader = BufReader::new(pipe);
+                for line in reader.lines() {
+                    match line {
+                        Ok(l) => {
+                            bytes = bytes.saturating_add(l.len().saturating_add(1));
+                            let _ = out_tx.send(format!("[weidu:stdout] {l}"));
+                        }
+                        Err(_) => break,
+                    }
+                }
+            }
+            bytes
+        });
+        let stderr_handle = thread::spawn(move || {
+            let mut bytes = 0usize;
+            if let Some(pipe) = stderr {
+                let reader = BufReader::new(pipe);
+                for line in reader.lines() {
+                    match line {
+                        Ok(l) => {
+                            bytes = bytes.saturating_add(l.len().saturating_add(1));
+                            let _ = out_tx2.send(format!("[weidu:stderr] {l}"));
+                        }
+                        Err(_) => break,
+                    }
+                }
+            }
+            bytes
+        });
+
+        // Drain lines until both reader threads finish (senders drop → disconnect).
+        let mut stdio_dump = String::new();
+        while let Ok(line) = out_rx.recv() {
+            emit(&line);
+            stdio_dump.push_str(&line);
+            stdio_dump.push('\n');
+        }
+        let stdout_bytes = stdout_handle.join().unwrap_or(0);
+        let stderr_bytes = stderr_handle.join().unwrap_or(0);
+
+        if let Some(slot) = stdin_slot {
+            slot.clear();
+        }
+
+        let status = match child.wait() {
+            Ok(s) => s,
+            Err(e) => {
+                let error = BgmmError::msg(format!("failed waiting for WeiDU `{}`: {e}", batch.mod_id));
+                let remaining_mod_ids: Vec<String> = plan.batches[idx + 1..]
+                    .iter()
+                    .map(|b| b.mod_id.clone())
+                    .collect();
+                return Ok(RunPlanOutcome::Failed {
+                    weidu: WeiduRunResult {
+                        plan: plan.clone(),
+                        dry_run,
+                        executed,
+                    },
+                    error,
+                    failed_mod_id: batch.mod_id.clone(),
+                    installed_before,
+                    remaining_mod_ids,
+                });
+            }
+        };
+        let code = status.code();
         let message = format!(
-            "exit={code:?} stdout_bytes={} stderr_bytes={}",
-            output.stdout.len(),
-            output.stderr.len()
+            "exit={code:?} stdout_bytes={stdout_bytes} stderr_bytes={stderr_bytes}"
         );
-        logger.info(&format!("WeiDU {} -> {message}", batch.mod_id));
+        emit(&format!("WeiDU {} -> {message}", batch.mod_id));
         let _ = fs::write(
             paths
                 .logs_dir()
                 .join(format!("weidu_{}_stdio.log", batch.mod_id)),
-            format!(
-                "=== stdout ===\n{}\n=== stderr ===\n{}",
-                String::from_utf8_lossy(&output.stdout),
-                String::from_utf8_lossy(&output.stderr)
-            ),
+            stdio_dump,
         );
         executed.push(WeiduExecStatus {
             mod_id: batch.mod_id.clone(),
@@ -740,6 +923,9 @@ pub fn run_plan(
 ///
 /// Recoverable per-mod failures return `Ok` with `ok: false` and `failure` set so
 /// the UI can offer Abort / Skip / Try again. Catastrophic setup errors still `Err`.
+///
+/// `force_defaults`: when true, `--force-install-list` uses catalog/WeiDU default
+/// components. When false, WeiDU is interactive (answers via `stdin_slot` / Logs UI).
 pub fn install_mods(
     paths: &PortablePaths,
     sources: &SourcePaths,
@@ -748,6 +934,9 @@ pub fn install_mods(
     preferred_language: &str,
     logger: &Logger,
     dry_run: bool,
+    force_defaults: bool,
+    on_line: Option<&WeiduLineFn>,
+    stdin_slot: Option<&WeiduStdinSlot>,
 ) -> Result<InstallRunResult> {
     assert_not_original(game_dir, sources)?;
     if mod_ids.is_empty() {
@@ -756,9 +945,23 @@ pub fn install_mods(
         ));
     }
 
+    let emit = |msg: &str| {
+        logger.info(msg);
+        if let Some(cb) = on_line {
+            cb(msg);
+        }
+    };
+
     if dry_run {
-        let plan = plan_smoke_install(paths, sources, game_dir, mod_ids, preferred_language)?;
-        let outcome = run_plan(paths, &plan, logger, true)?;
+        let plan = plan_smoke_install(
+            paths,
+            sources,
+            game_dir,
+            mod_ids,
+            preferred_language,
+            force_defaults,
+        )?;
+        let outcome = run_plan(paths, &plan, logger, true, on_line, None)?;
         let weidu = match outcome {
             RunPlanOutcome::Completed(w) => w,
             RunPlanOutcome::Failed { weidu, .. } => weidu,
@@ -777,8 +980,8 @@ pub fn install_mods(
         });
     }
 
-    logger.info(&format!(
-        "Install starting: {} mod(s) → {}",
+    emit(&format!(
+        "Install starting: {} mod(s) → {} (force_defaults={force_defaults})",
         mod_ids.len(),
         game_dir.display()
     ));
@@ -871,7 +1074,14 @@ pub fn install_mods(
         weidu_bin: weidu_bin.clone(),
     };
 
-    let mut plan = plan_smoke_install(paths, sources, game_dir, &ordered, preferred_language)?;
+    let mut plan = plan_smoke_install(
+        paths,
+        sources,
+        game_dir,
+        &ordered,
+        preferred_language,
+        force_defaults,
+    )?;
     plan.weidu_bin = weidu_bin;
     for batch in &mut plan.batches {
         if let Some(rel) = download::find_staged_tp2_rel(game_dir, &batch.mod_id) {
@@ -884,14 +1094,15 @@ pub fn install_mods(
         .map(|b| format_weidu_command(&plan.weidu_bin, game_dir, b, paths))
         .collect();
 
-    match run_plan(paths, &plan, logger, false)? {
+    let interactive_slot = if force_defaults { None } else { stdin_slot };
+    match run_plan(paths, &plan, logger, false, on_line, interactive_slot)? {
         RunPlanOutcome::Completed(weidu) => {
             let summary = format!(
                 "Install finished: downloaded/staged {} mod(s), ran {} WeiDU step(s).",
                 prepare.staged_mod_ids.len(),
                 weidu.executed.len()
             );
-            logger.info(&summary);
+            emit(&summary);
             Ok(InstallRunResult {
                 prepare: Some(prepare),
                 weidu,
@@ -927,7 +1138,14 @@ pub fn uninstall_mods(
     mod_ids: &[String],
     preferred_language: &str,
     logger: &Logger,
+    on_line: Option<&WeiduLineFn>,
 ) -> Result<UninstallRunResult> {
+    let emit = |msg: &str| {
+        logger.info(msg);
+        if let Some(cb) = on_line {
+            cb(msg);
+        }
+    };
     assert_not_original(game_dir, sources)?;
     if mod_ids.is_empty() {
         return Ok(UninstallRunResult {
@@ -1011,7 +1229,7 @@ pub fn uninstall_mods(
             log = debug_log.display(),
             tp2 = tp2.display(),
         );
-        logger.info(&format!("WeiDU uninstall: {command}"));
+        emit(&format!("WeiDU uninstall: {command}"));
 
         if !weidu_bin.is_file()
             || crate::download::artifact_missing_or_unreadable(&weidu_bin)
@@ -1049,27 +1267,62 @@ pub fn uninstall_mods(
             .arg("--safe-exit")
             .arg("--log")
             .arg(&debug_log)
-            .arg(&tp2);
+            .arg(&tp2)
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped());
+        apply_no_window(&mut cmd);
 
-        let output = cmd.output().map_err(|e| {
+        let mut child = cmd.spawn().map_err(|e| {
             BgmmError::msg(format!("failed to spawn WeiDU uninstall for `{mod_id}`: {e}"))
         })?;
-        let code = output.status.code();
+        let stdout = child.stdout.take();
+        let stderr = child.stderr.take();
+        let (out_tx, out_rx) = std::sync::mpsc::channel::<String>();
+        let out_tx2 = out_tx.clone();
+        let stdout_handle = thread::spawn(move || {
+            let mut bytes = 0usize;
+            if let Some(pipe) = stdout {
+                for line in BufReader::new(pipe).lines() {
+                    let Ok(line) = line else { break };
+                    bytes = bytes.saturating_add(line.len().saturating_add(1));
+                    let _ = out_tx.send(format!("[weidu:stdout] {line}"));
+                }
+            }
+            bytes
+        });
+        let stderr_handle = thread::spawn(move || {
+            let mut bytes = 0usize;
+            if let Some(pipe) = stderr {
+                for line in BufReader::new(pipe).lines() {
+                    let Ok(line) = line else { break };
+                    bytes = bytes.saturating_add(line.len().saturating_add(1));
+                    let _ = out_tx2.send(format!("[weidu:stderr] {line}"));
+                }
+            }
+            bytes
+        });
+        let mut stdio_dump = String::new();
+        while let Ok(line) = out_rx.recv() {
+            emit(&line);
+            stdio_dump.push_str(&line);
+            stdio_dump.push('\n');
+        }
+        let stdout_bytes = stdout_handle.join().unwrap_or(0);
+        let stderr_bytes = stderr_handle.join().unwrap_or(0);
+        let code = child
+            .wait()
+            .map_err(|e| BgmmError::msg(format!("failed waiting for WeiDU uninstall `{mod_id}`: {e}")))?
+            .code();
         let message = format!(
-            "exit={code:?} stdout_bytes={} stderr_bytes={}",
-            output.stdout.len(),
-            output.stderr.len()
+            "exit={code:?} stdout_bytes={stdout_bytes} stderr_bytes={stderr_bytes}"
         );
-        logger.info(&format!("WeiDU uninstall {mod_id} -> {message}"));
+        emit(&format!("WeiDU uninstall {mod_id} -> {message}"));
         let _ = fs::write(
             paths
                 .logs_dir()
                 .join(format!("weidu_uninstall_{mod_id}_stdio.log")),
-            format!(
-                "=== stdout ===\n{}\n=== stderr ===\n{}",
-                String::from_utf8_lossy(&output.stdout),
-                String::from_utf8_lossy(&output.stderr)
-            ),
+            stdio_dump,
         );
         if code != Some(0) {
             failures += 1;
@@ -1086,15 +1339,13 @@ pub fn uninstall_mods(
     let ok = failures == 0;
     let summary = if ok {
         format!(
-            "Aborted install session: uninstalled {} mod(s).",
+            "Uninstalled {} mod(s).",
             executed.iter().filter(|e| !e.skipped).count()
         )
     } else {
-        format!(
-            "Abort finished with {failures} uninstall issue(s). See Logs.",
-        )
+        format!("Uninstall finished with {failures} issue(s). See Logs.")
     };
-    logger.info(&summary);
+    emit(&summary);
     Ok(UninstallRunResult {
         ok,
         summary,
@@ -1148,6 +1399,7 @@ mod tests {
             &original,
             &["dlcmerger".into()],
             "en",
+            true,
         )
         .unwrap_err();
         assert!(matches!(err, BgmmError::WouldMutateOriginal(_)));
@@ -1175,12 +1427,27 @@ mod tests {
             &clone,
             &["dlcmerger".into(), "eefixpack".into()],
             "en",
+            true,
         )
         .unwrap();
         assert_eq!(plan.batches.len(), 2);
         assert!(plan.commands[0].contains("--force-install-list"));
+        assert!(
+            !plan.commands[0].contains("--force-install-list 0"),
+            "dlcmerger must not force DESIGNATED 0"
+        );
         assert!(plan.commands[0].contains("--game"));
         assert!(plan.commands[0].contains("--language "));
+        let interactive = plan_smoke_install(
+            &paths,
+            &sources,
+            &clone,
+            &["dlcmerger".into(), "eefixpack".into()],
+            "en",
+            false,
+        )
+        .unwrap();
+        assert!(!interactive.commands[0].contains("--force-install-list"));
         let _ = fs::remove_dir_all(base);
     }
 

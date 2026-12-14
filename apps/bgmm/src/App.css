@@ -145,9 +145,38 @@ h1 {
 .tab-next-row {
   display: flex;
   justify-content: flex-end;
+  gap: 0.55rem;
   margin-top: 1.25rem;
   padding-top: 0.85rem;
   border-top: 1px solid var(--line);
+}
+
+.force-default-check {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.35rem 0 0.85rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.force-default-check input {
+  width: 1rem;
+  height: 1rem;
+}
+
+.weidu-answer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: flex-end;
+  margin: 0.65rem 0 0.85rem;
+}
+
+.weidu-answer-field {
+  flex: 1 1 16rem;
+  margin: 0;
 }
 
 .next-btn.locked,

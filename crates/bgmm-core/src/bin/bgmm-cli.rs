@@ -212,6 +212,7 @@ fn run() -> bgmm_core::Result<()> {
                 publisher_id: publisher,
                 category_id: category,
                 game,
+                ..CatalogFilter::default()
             });
             println!("catalog mods matching: {} (showing up to {limit})", rows.len());
             for row in rows.into_iter().take(limit) {
@@ -264,6 +265,9 @@ fn run() -> bgmm_core::Result<()> {
             let preferred = AppConfig::load(&paths)
                 .map(|c| c.preferred_install_language)
                 .unwrap_or_else(|_| "en".into());
+            let force_defaults = AppConfig::load(&paths)
+                .map(|c| c.force_default_selections)
+                .unwrap_or(true);
             let result = install_mods(
                 &paths,
                 &sources,
@@ -272,6 +276,9 @@ fn run() -> bgmm_core::Result<()> {
                 &preferred,
                 &logger,
                 dry_run,
+                force_defaults,
+                None,
+                None,
             )?;
             println!("{}", serde_json::to_string_pretty(&result)?);
         }

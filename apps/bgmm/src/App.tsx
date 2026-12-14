@@ -1,5 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import { open } from "@tauri-apps/plugin-dialog";
 
 type TabId = "paths" | "catalog" | "review" | "install" | "logs";
@@ -26,6 +27,8 @@ interface AppConfig {
   selected_mod_ids: string[];
   active_clone_game?: string | null;
   preferred_install_language?: string;
+  /** Checked = --force-install-list with catalog/WeiDU defaults. */
+  force_default_selections?: boolean;
 }
 
 interface GameValidation {
@@ -268,9 +271,10 @@ type ReinstallChoice = "skip" | "reinstall";
 /**
  * Install Confirm wizard: uninstall Confirm (when needed), then one
  * Skip/Reinstall screen for remaining installed mods — not a prior mode picker.
+ * `uninstallOnly` skips Skip/Reinstall and install-next after uninstall.
  */
 type InstallWizard =
-  | { step: "uninstall"; dryRun: boolean }
+  | { step: "uninstall"; dryRun: boolean; uninstallOnly?: boolean }
   | {
       step: "reinstall";
       dryRun: boolean;
@@ -569,7 +573,14 @@ function App() {
     null,
   );
   const [logs, setLogs] = useState("");
+  /** Live WeiDU stream buffer (also mirrored into bgmm log files). */
+  const [liveLog, setLiveLog] = useState("");
+  const [weiduAnswer, setWeiduAnswer] = useState("");
+  const [weiduInteractive, setWeiduInteractive] = useState(false);
+  /** Allows Install tab while running Catalog → Uninstall with empty selection. */
+  const [uninstallOnlySession, setUninstallOnlySession] = useState(false);
   const [queue, setQueue] = useState<ReviewSubmission[]>([]);
+  const liveLogRef = useRef<HTMLPreElement | null>(null);
   const [reviewForm, setReviewForm] = useState({
     official_download_url: "",
     homepage_url: "",
@@ -650,6 +661,29 @@ function App() {
   useEffect(() => {
     void bootstrap();
   }, []);
+
+  // Stream WeiDU stdout/stderr into the Logs panel (no separate console windows).
+  useEffect(() => {
+    let unlisten: (() => void) | undefined;
+    void listen<string>("weidu-output", (event) => {
+      const line = event.payload ?? "";
+      setLiveLog((prev) => {
+        const next = prev ? `${prev}\n${line}` : line;
+        return next.length > 400_000 ? next.slice(-350_000) : next;
+      });
+    }).then((fn) => {
+      unlisten = fn;
+    });
+    return () => {
+      unlisten?.();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (liveLogRef.current) {
+      liveLogRef.current.scrollTop = liveLogRef.current.scrollHeight;
+    }
+  }, [liveLog, logs]);
 
   // Live catalog filters (search + dropdowns + Active copy) — no Filter button.
   useEffect(() => {
@@ -951,13 +985,19 @@ function App() {
       // Strip non-catalog / Active-copy-incompatible / broken-link-excluded ids.
       const cleanedIds = cfg.selected_mod_ids.filter((id) => visibleIds.has(id));
       const preferred = cfg.preferred_install_language?.trim() || "en";
+      const forceDefault =
+        cfg.force_default_selections === undefined
+          ? true
+          : Boolean(cfg.force_default_selections);
       const needsPersist =
         cleanedIds.length !== cfg.selected_mod_ids.length ||
-        preferred !== (cfg.preferred_install_language ?? "");
+        preferred !== (cfg.preferred_install_language ?? "") ||
+        forceDefault !== cfg.force_default_selections;
       const cleaned: AppConfig = {
         ...cfg,
         selected_mod_ids: cleanedIds,
         preferred_install_language: preferred,
+        force_default_selections: forceDefault,
       };
       setConfig(cleaned);
       if (needsPersist) {
@@ -1470,11 +1510,17 @@ function App() {
 
   function cancelInstallWizard() {
     setInstallWizard(null);
+    setUninstallOnlySession(false);
   }
 
   function continueUninstallConfirm() {
     if (!installWizard || installWizard.step !== "uninstall") return;
-    const { dryRun } = installWizard;
+    const { dryRun, uninstallOnly } = installWizard;
+    if (uninstallOnly) {
+      setInstallWizard(null);
+      void executeUninstallOnly(dryRun);
+      return;
+    }
     const kept = keptInstalledModIds();
     if (kept.length > 0) {
       openReinstallStep(dryRun, kept);
@@ -1482,6 +1528,115 @@ function App() {
     }
     setInstallWizard(null);
     void executeInstall(dryRun, new Set());
+  }
+
+  /** Catalog Uninstall: run uninstall path only, then return to Catalog. */
+  function beginUninstallOnly() {
+    if (!config) return;
+    if (analysis?.hard_blocking) {
+      setStatus("Resolve conflicts in Catalog before uninstalling.", true);
+      return;
+    }
+    const uninstallIds = uniqueUninstallModIds();
+    if (uninstallIds.length === 0) {
+      setStatus(
+        "Nothing to uninstall — uncheck installed catalog mods first (or leave all unchecked to remove everything).",
+        true,
+      );
+      return;
+    }
+    setUninstallOnlySession(true);
+    setTab("install");
+    setInstallWizard({ step: "uninstall", dryRun: false, uninstallOnly: true });
+  }
+
+  async function executeUninstallOnly(dryRun: boolean) {
+    if (!config) return;
+    const cloneDir =
+      (activeGame === "BGEE"
+        ? config.sources.bgee_clone
+        : config.sources.bg2ee_clone) ||
+      config.sources.bg2ee_clone ||
+      config.sources.bgee_clone;
+    if (!cloneDir) {
+      setStatus("Set a BG:EE or BG2:EE copy folder first.", true);
+      setUninstallOnlySession(false);
+      return;
+    }
+    const components = uninstallComponents();
+    // Prefer WeiDU.log stems so aliased catalog ids still match.
+    const weiduModIds = [
+      ...new Set(components.map((c) => c.mod_id).filter(Boolean)),
+    ];
+    if (weiduModIds.length === 0) {
+      setStatus("Nothing to uninstall.", true);
+      setUninstallOnlySession(false);
+      setTab("catalog");
+      return;
+    }
+    if (dryRun) {
+      await buildChangePlan();
+      setStatus(
+        `Preview: would uninstall ${weiduModIds.length} mod(s). See change plan.`,
+      );
+      setUninstallOnlySession(false);
+      return;
+    }
+    setBusy(true);
+    setLiveLog("");
+    setWeiduInteractive(false);
+    setTab("logs");
+    setStatus(`Uninstalling ${weiduModIds.length} mod(s)…`);
+    try {
+      const result = await invoke<{ ok: boolean; summary: string }>(
+        "uninstall_clone_mods",
+        {
+          cloneGameDir: cloneDir,
+          modIds: weiduModIds,
+        },
+      );
+      setStatus(result.summary, !result.ok);
+      await refreshLogs().catch(() => undefined);
+      try {
+        const scan = await invoke<DestinationScan>("scan_clone_destinations");
+        setDestScan(scan);
+      } catch {
+        /* ignore */
+      }
+      if (result.ok) {
+        setUninstallOnlySession(false);
+        setTab("catalog");
+      }
+    } catch (e) {
+      if (looksLikeAvBlock(e)) {
+        setAvWarnOpen(true);
+        setStatus(avBlockStatusMessage(e), true);
+      } else {
+        setStatus(String(e), true);
+      }
+      await refreshLogs().catch(() => undefined);
+    } finally {
+      setBusy(false);
+      setUninstallOnlySession(false);
+    }
+  }
+
+  async function sendWeiduAnswer() {
+    const line = weiduAnswer;
+    if (!line.trim() && line !== "0") {
+      // Allow empty? WeiDU sometimes wants blank — still send newline via backend.
+    }
+    try {
+      const ok = await invoke<boolean>("send_weidu_input", { line });
+      if (!ok) {
+        setStatus("No active WeiDU prompt to answer.", true);
+        return;
+      }
+      setLiveLog((prev) => `${prev}\n> ${line}`);
+      setWeiduAnswer("");
+    } catch (e) {
+      setStatus(String(e), true);
+    }
   }
 
   function continueReinstallConfirm() {
@@ -1598,6 +1753,10 @@ function App() {
   ) {
     setBusy(true);
     setInstallFailure(null);
+    setLiveLog("");
+    const interactive = !(config?.force_default_selections ?? true);
+    setWeiduInteractive(interactive && !dryRun);
+    if (!dryRun) setTab("logs");
     setStatus(
       dryRun
         ? "Building install preview…"
@@ -1657,7 +1816,7 @@ function App() {
         setChangePlan(null);
       }
       await refreshLogs();
-      setTab("logs");
+      if (!dryRun) setTab("logs");
     } catch (e) {
       if (looksLikeAvBlock(e)) {
         setAvWarnOpen(true);
@@ -1666,9 +1825,10 @@ function App() {
         setStatus(String(e), true);
       }
       await refreshLogs().catch(() => undefined);
-      setTab("logs");
+      if (!dryRun) setTab("logs");
     } finally {
       setBusy(false);
+      setWeiduInteractive(false);
     }
   }
 
@@ -1712,20 +1872,83 @@ function App() {
       }
     }
     const modIds = additionsToInstall(reinstallIds);
-    const uninstallIds = uniqueUninstallModIds(
-      uninstallComponents(reinstallIds),
-    );
-    if (!dryRun && modIds.length === 0 && uninstallIds.length === 0) {
+    const uninstallComps = uninstallComponents(reinstallIds);
+    const weiduUninstallIds = [
+      ...new Set(uninstallComps.map((c) => c.mod_id).filter(Boolean)),
+    ];
+    if (!dryRun && modIds.length === 0 && weiduUninstallIds.length === 0) {
       setStatus("Nothing to change — pick catalog mods first.", true);
       return;
     }
     if (modIds.length === 0) {
-      setStatus(
-        dryRun
-          ? "Preview: uninstall-only plan ready (no new installs). See change plan."
-          : "Uninstall-only changes are listed in the change plan. Live uninstall execution is not run from Install yet.",
-      );
+      if (dryRun) {
+        setStatus(
+          "Preview: uninstall-only plan ready (no new installs). See change plan.",
+        );
+        return;
+      }
+      // Live uninstall-only from Install confirm (no Skip/Reinstall follow-up).
+      setBusy(true);
+      setLiveLog("");
+      setWeiduInteractive(false);
+      setTab("logs");
+      setStatus(`Uninstalling ${weiduUninstallIds.length} mod(s)…`);
+      try {
+        const result = await invoke<{ ok: boolean; summary: string }>(
+          "uninstall_clone_mods",
+          { cloneGameDir: cloneDir, modIds: weiduUninstallIds },
+        );
+        setStatus(result.summary, !result.ok);
+        await refreshLogs().catch(() => undefined);
+        try {
+          const scan = await invoke<DestinationScan>("scan_clone_destinations");
+          setDestScan(scan);
+        } catch {
+          /* ignore */
+        }
+        if (result.ok) setTab("catalog");
+      } catch (e) {
+        if (looksLikeAvBlock(e)) {
+          setAvWarnOpen(true);
+          setStatus(avBlockStatusMessage(e), true);
+        } else {
+          setStatus(String(e), true);
+        }
+        await refreshLogs().catch(() => undefined);
+      } finally {
+        setBusy(false);
+      }
       return;
+    }
+    if (!dryRun && weiduUninstallIds.length > 0) {
+      setBusy(true);
+      setLiveLog("");
+      setTab("logs");
+      setStatus(`Uninstalling ${weiduUninstallIds.length} mod(s) before install…`);
+      try {
+        const result = await invoke<{ ok: boolean; summary: string }>(
+          "uninstall_clone_mods",
+          { cloneGameDir: cloneDir, modIds: weiduUninstallIds },
+        );
+        if (!result.ok) {
+          setStatus(result.summary, true);
+          await refreshLogs().catch(() => undefined);
+          setBusy(false);
+          return;
+        }
+        setStatus(`${result.summary} Continuing install…`);
+      } catch (e) {
+        if (looksLikeAvBlock(e)) {
+          setAvWarnOpen(true);
+          setStatus(avBlockStatusMessage(e), true);
+        } else {
+          setStatus(String(e), true);
+        }
+        await refreshLogs().catch(() => undefined);
+        setBusy(false);
+        return;
+      }
+      setBusy(false);
     }
     await runInstallQueue(cloneDir, modIds, dryRun, []);
   }
@@ -1863,7 +2086,7 @@ function App() {
   const pathsReady = pathsSet && originalsValid && copiesValid;
   const hasSelection = (config?.selected_mod_ids?.length ?? 0) > 0;
   const catalogLocked = !pathsReady;
-  const installLocked = !hasSelection;
+  const installLocked = !hasSelection && !uninstallOnlySession;
   const catalogLockReason = (() => {
     if (!pathsSet) {
       return "Set all four paths first: BG:EE original, BG2:EE original, BG:EE copy, and BG2:EE copy.";
@@ -1951,9 +2174,39 @@ function App() {
     target: TabId,
     locked: boolean,
     reason: string | undefined,
+    opts?: { showUninstall?: boolean },
   ) {
+    const uninstallLocked = busy || catalogLocked;
     return (
       <div className="tab-next-row">
+        {opts?.showUninstall && (
+          <span
+            className={uninstallLocked ? "tab-wrap locked" : "tab-wrap"}
+            title={
+              uninstallLocked
+                ? catalogLockReason
+                : "Uninstall Catalog-unchecked installed mods (no Skip/Reinstall / install)."
+            }
+          >
+            <button
+              type="button"
+              className={
+                uninstallLocked
+                  ? "secondary next-btn locked"
+                  : "secondary next-btn"
+              }
+              aria-disabled={uninstallLocked || undefined}
+              tabIndex={uninstallLocked ? -1 : undefined}
+              disabled={uninstallLocked}
+              onClick={() => {
+                if (uninstallLocked) return;
+                beginUninstallOnly();
+              }}
+            >
+              Uninstall
+            </button>
+          </span>
+        )}
         <span
           className={locked ? "tab-wrap locked" : "tab-wrap"}
           title={locked ? reason : undefined}
@@ -2685,7 +2938,9 @@ function App() {
             modLabel={modLabel}
           />
 
-          {nextControl("install", installLocked, installLockReason)}
+          {nextControl("install", installLocked, installLockReason, {
+            showUninstall: true,
+          })}
         </section>
       )}
 
@@ -2819,6 +3074,25 @@ function App() {
             </select>
           </label>
 
+          <label className="force-default-check">
+            <input
+              type="checkbox"
+              checked={config.force_default_selections ?? true}
+              disabled={busy}
+              onChange={(e) => {
+                const next = {
+                  ...config,
+                  force_default_selections: e.target.checked,
+                };
+                void persistConfig(next);
+              }}
+            />
+            <span>
+              Force Default Selections
+              <InfoTip text="This will force-install all mods with their default selection values. If you wish to manually select for each mod, uncheck this box." />
+            </span>
+          </label>
+
           <ConflictPanel
             analysis={analysis}
             busy={busy}
@@ -2882,7 +3156,41 @@ function App() {
               Refresh
             </button>
           </div>
-          <pre className="code log">{logs || "(empty)"}</pre>
+          <p className="hint">
+            WeiDU runs inside this panel (no separate console windows). Live
+            output streams below while installs or uninstalls are running.
+          </p>
+          {weiduInteractive && (
+            <div className="weidu-answer-row">
+              <label className="field weidu-answer-field">
+                <span>Answer WeiDU prompt</span>
+                <input
+                  value={weiduAnswer}
+                  disabled={busy === false && !weiduInteractive}
+                  placeholder="Type Y / N / component number / text, then Send"
+                  onChange={(e) => setWeiduAnswer(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      void sendWeiduAnswer();
+                    }
+                  }}
+                />
+              </label>
+              <button
+                type="button"
+                className="primary"
+                disabled={!busy && !weiduInteractive}
+                onClick={() => void sendWeiduAnswer()}
+              >
+                Send
+              </button>
+            </div>
+          )}
+          <pre className="code log" ref={liveLogRef}>
+            {[liveLog, logs].filter(Boolean).join("\n\n— app log —\n\n") ||
+              "(empty)"}
+          </pre>
         </section>
       )}
 

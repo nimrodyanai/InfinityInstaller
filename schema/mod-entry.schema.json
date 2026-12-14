@@ -176,6 +176,10 @@
           "required": ["en"]
         },
         "group": { "type": "string" },
+        "install_by_default": {
+          "type": "boolean",
+          "description": "True when the .tp2 marks this component INSTALL_BY_DEFAULT (WeiDU interactive default = Yes)."
+        },
         "choice_group": {
           "type": "object",
           "additionalProperties": false,
