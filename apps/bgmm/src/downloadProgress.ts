@@ -22,6 +22,12 @@ export interface ModProgressItem {
   totalMb?: number;
   /** 0–100 when size is known during download. */
   percent?: number | null;
+  /**
+   * Monotonic order when this mod finished downloading (or was treated as
+   * download-done via cache / skip / fail). Drives per-mod list order — not
+   * alphabetical and not catalog seed order.
+   */
+  downloadDoneOrder?: number;
 }
 
 export interface InstallProgressState {
@@ -29,6 +35,8 @@ export interface InstallProgressState {
   prepareIndex: number;
   prepareTotal: number;
   active: boolean;
+  /** Next value for `downloadDoneOrder` when a mod leaves the download queue. */
+  nextDownloadDoneOrder: number;
 }
 
 export function emptyInstallProgress(): InstallProgressState {
@@ -37,6 +45,7 @@ export function emptyInstallProgress(): InstallProgressState {
     prepareIndex: 0,
     prepareTotal: 0,
     active: false,
+    nextDownloadDoneOrder: 0,
   };
 }
 
@@ -51,6 +60,7 @@ export function seedInstallProgress(modIds: string[]): InstallProgressState {
     prepareIndex: 0,
     prepareTotal: modIds.length,
     active: modIds.length > 0,
+    nextDownloadDoneOrder: 0,
   };
 }
 
@@ -62,26 +72,102 @@ function unwrapWeiduChannel(bare: string): string {
   return bare.replace(/^\[weidu:(?:stdout|stderr)\]\s*/i, "").trim();
 }
 
-function upsertItem(
+/** Phases that count as “download finished” for the overall download bar. */
+const DOWNLOAD_DONE: ReadonlySet<ModInstallPhase> = new Set([
+  "downloaded",
+  "installing",
+  "installed",
+  "failed",
+  "skipped",
+]);
+
+/**
+ * Per-mod list order for the Install progress dashboard:
+ * 1. currently downloading / installing (active) at top
+ * 2. still queued
+ * 3. download finished, waiting to install — in download-finish order
+ * 4. terminal (installed / failed / skipped) — same finish order
+ *
+ * Not alphabetical. Finishing a download appends that mod to the bottom
+ * of the finished section so install tracking follows the same sequence.
+ */
+export function pipelineRank(phase: ModInstallPhase): number {
+  switch (phase) {
+    case "downloading":
+    case "installing":
+      return 0;
+    case "queued":
+      return 1;
+    case "downloaded":
+      return 2;
+    case "installed":
+    case "failed":
+    case "skipped":
+      return 3;
+    default:
+      return 2;
+  }
+}
+
+export function orderItemsByPipeline(
   items: ModProgressItem[],
+): ModProgressItem[] {
+  return items
+    .map((it, index) => ({ it, index }))
+    .sort((a, b) => {
+      const rankDiff = pipelineRank(a.it.phase) - pipelineRank(b.it.phase);
+      if (rankDiff !== 0) return rankDiff;
+      const ao = a.it.downloadDoneOrder;
+      const bo = b.it.downloadDoneOrder;
+      if (ao != null && bo != null && ao !== bo) return ao - bo;
+      if (ao != null && bo == null) return -1;
+      if (ao == null && bo != null) return 1;
+      return a.index - b.index;
+    })
+    .map(({ it }) => it);
+}
+
+function upsertItem(
+  prev: InstallProgressState,
   id: string,
   patch: Partial<ModProgressItem>,
-): ModProgressItem[] {
-  const idx = items.findIndex((it) => it.id === id);
-  if (idx < 0) {
-    return [
-      ...items,
-      {
-        id,
-        archiveLabel: "",
-        phase: "queued",
-        ...patch,
-      },
-    ];
+): InstallProgressState {
+  const idx = prev.items.findIndex((it) => it.id === id);
+  const existing =
+    idx >= 0
+      ? prev.items[idx]!
+      : ({
+          id,
+          archiveLabel: "",
+          phase: "queued" as const,
+        } satisfies ModProgressItem);
+
+  let nextDownloadDoneOrder = prev.nextDownloadDoneOrder ?? 0;
+  const merged: ModProgressItem = { ...existing, ...patch };
+  // First time this mod counts as download-done → stamp finish order (bottom).
+  if (
+    DOWNLOAD_DONE.has(merged.phase) &&
+    existing.downloadDoneOrder == null &&
+    patch.downloadDoneOrder == null
+  ) {
+    merged.downloadDoneOrder = nextDownloadDoneOrder;
+    nextDownloadDoneOrder += 1;
   }
-  const next = items.slice();
-  next[idx] = { ...next[idx]!, ...patch };
-  return next;
+
+  const items =
+    idx >= 0
+      ? (() => {
+          const next = prev.items.slice();
+          next[idx] = merged;
+          return next;
+        })()
+      : [...prev.items, merged];
+
+  return {
+    ...prev,
+    nextDownloadDoneOrder,
+    items: orderItemsByPipeline(items),
+  };
 }
 
 function parseProgressLabel(label: string): { id: string; archive: string } {
@@ -144,36 +230,29 @@ export function applyInstallProgressLine(
         ? existing.phase
         : "downloading";
     return {
-      ...prev,
+      ...upsertItem(prev, id, { phase }),
       active: true,
       prepareIndex,
       prepareTotal: Math.max(prev.prepareTotal, prepareTotal),
-      items: upsertItem(prev.items, id, { phase }),
     };
   }
 
   m = RE_PREPARING_MOD.exec(bare);
   if (m) {
-    const id = m[1]!;
-    return {
-      ...prev,
-      active: true,
-      items: upsertItem(prev.items, id, { phase: "downloading" }),
-    };
+    return { ...upsertItem(prev, m[1]!, { phase: "downloading" }), active: true };
   }
 
   m = RE_DOWNLOADING.exec(bare);
   if (m) {
     const { id, archive } = parseProgressLabel(m[1]!);
     return {
-      ...prev,
-      active: true,
-      items: upsertItem(prev.items, id, {
+      ...upsertItem(prev, id, {
         archiveLabel: withArchive(prev.items, id, archive),
         phase: "downloading",
         percent: 0,
         writtenMb: 0,
       }),
+      active: true,
     };
   }
 
@@ -181,15 +260,14 @@ export function applyInstallProgressLine(
   if (m) {
     const { id, archive } = parseProgressLabel(m[1]!);
     return {
-      ...prev,
-      active: true,
-      items: upsertItem(prev.items, id, {
+      ...upsertItem(prev, id, {
         archiveLabel: withArchive(prev.items, id, archive),
         phase: "downloading",
         writtenMb: Number(m[2]),
         totalMb: Number(m[3]),
         percent: Math.min(100, Number(m[4])),
       }),
+      active: true,
     };
   }
 
@@ -197,14 +275,13 @@ export function applyInstallProgressLine(
   if (m) {
     const { id, archive } = parseProgressLabel(m[1]!);
     return {
-      ...prev,
-      active: true,
-      items: upsertItem(prev.items, id, {
+      ...upsertItem(prev, id, {
         archiveLabel: withArchive(prev.items, id, archive),
         phase: "downloading",
         writtenMb: Number(m[2]),
         percent: null,
       }),
+      active: true,
     };
   }
 
@@ -212,13 +289,12 @@ export function applyInstallProgressLine(
   if (m) {
     const { id, archive } = parseProgressLabel(m[1]!);
     return {
-      ...prev,
-      active: true,
-      items: upsertItem(prev.items, id, {
+      ...upsertItem(prev, id, {
         archiveLabel: withArchive(prev.items, id, archive),
         phase: "downloaded",
         percent: 100,
       }),
+      active: true,
     };
   }
 
@@ -227,13 +303,12 @@ export function applyInstallProgressLine(
     const { id, archive } = parseProgressLabel(m[1]!);
     // Cached archive → treat as downloaded (no re-fetch).
     return {
-      ...prev,
-      active: true,
-      items: upsertItem(prev.items, id, {
+      ...upsertItem(prev, id, {
         archiveLabel: withArchive(prev.items, id, archive),
         phase: "downloaded",
         percent: 100,
       }),
+      active: true,
     };
   }
 
@@ -241,12 +316,11 @@ export function applyInstallProgressLine(
   if (m) {
     const { id, archive } = parseProgressLabel(m[1]!);
     return {
-      ...prev,
-      active: true,
-      items: upsertItem(prev.items, id, {
+      ...upsertItem(prev, id, {
         archiveLabel: withArchive(prev.items, id, archive),
         phase: "downloading",
       }),
+      active: true,
     };
   }
 
@@ -254,68 +328,62 @@ export function applyInstallProgressLine(
   if (m) {
     // Extract is post-download prep; surface as downloaded until WeiDU starts.
     return {
-      ...prev,
-      active: true,
-      items: upsertItem(prev.items, m[1]!, {
+      ...upsertItem(prev, m[1]!, {
         phase: "downloaded",
         percent: 100,
       }),
+      active: true,
     };
   }
 
   m = RE_STAGING.exec(bare);
   if (m) {
     return {
-      ...prev,
-      active: true,
-      items: upsertItem(prev.items, m[1]!, {
+      ...upsertItem(prev, m[1]!, {
         phase: "downloaded",
         percent: 100,
       }),
+      active: true,
     };
   }
 
   m = RE_STAGED.exec(bare);
   if (m) {
     return {
-      ...prev,
-      active: true,
-      items: upsertItem(prev.items, m[1]!.trim(), {
+      ...upsertItem(prev, m[1]!.trim(), {
         phase: "downloaded",
         percent: 100,
       }),
+      active: true,
     };
   }
 
   if (/^Extracted WeiDU\b/.test(bare) || /^WeiDU ready\b/.test(bare)) {
     return {
-      ...prev,
-      active: true,
-      items: upsertItem(prev.items, "weidu", {
+      ...upsertItem(prev, "weidu", {
         phase: "installed",
         percent: 100,
       }),
+      active: true,
     };
   }
 
   m = RE_INSTALLING.exec(bare);
   if (m) {
     return {
-      ...prev,
+      ...upsertItem(prev, m[1]!, { phase: "installing", percent: null }),
       active: true,
-      items: upsertItem(prev.items, m[1]!, { phase: "installing", percent: null }),
     };
   }
 
   m = RE_SUCCESS_MOD.exec(bare);
   if (m) {
     return {
-      ...prev,
-      active: true,
-      items: upsertItem(prev.items, m[1]!, {
+      ...upsertItem(prev, m[1]!, {
         phase: "installed",
         percent: 100,
       }),
+      active: true,
     };
   }
 
@@ -324,12 +392,11 @@ export function applyInstallProgressLine(
     const id = m[1]!;
     const ok = /exit=Some\(0\)/.test(bare);
     return {
-      ...prev,
-      active: true,
-      items: upsertItem(prev.items, id, {
+      ...upsertItem(prev, id, {
         phase: ok ? "installed" : "failed",
         percent: ok ? 100 : undefined,
       }),
+      active: true,
     };
   }
 
@@ -351,27 +418,24 @@ export function markModFailed(
   modId: string,
 ): InstallProgressState {
   if (!modId) return prev;
-  return {
-    ...prev,
-    items: upsertItem(prev.items, modId, { phase: "failed" }),
-  };
+  return upsertItem(prev, modId, { phase: "failed" });
 }
 
 /** Mark still-queued / in-flight leftovers after cancel. */
 export function markRemainingSkipped(
   prev: InstallProgressState,
 ): InstallProgressState {
-  return {
-    ...prev,
-    active: false,
-    items: prev.items.map((it) =>
+  let next = { ...prev, active: false };
+  for (const it of prev.items) {
+    if (
       it.phase === "queued" ||
       it.phase === "downloading" ||
       it.phase === "installing"
-        ? { ...it, phase: "skipped" as const }
-        : it,
-    ),
-  };
+    ) {
+      next = upsertItem(next, it.id, { phase: "skipped" });
+    }
+  }
+  return next;
 }
 
 export function deactivateInstallProgress(
@@ -437,15 +501,6 @@ export function formatDownloadBytes(item: ModProgressItem): string {
   }
   return "";
 }
-
-/** Phases that count as “download finished” for the overall download bar. */
-const DOWNLOAD_DONE: ReadonlySet<ModInstallPhase> = new Set([
-  "downloaded",
-  "installing",
-  "installed",
-  "failed",
-  "skipped",
-]);
 
 export function installProgressCounts(state: InstallProgressState): {
   total: number;
