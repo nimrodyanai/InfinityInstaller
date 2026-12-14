@@ -22623,31 +22623,19 @@
         "homepage": "https://www.gibberlings3.net/mods/other/eet/"
       },
       "name": "Enhanced Edition Trilogy",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official lin-EET-v15.0.zip (library-extractable); EET-v15.0.exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "core_prerequisite",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "EET-v15.0.exe",
-          "github_repo": "Gibberlings3/EET",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v15.0",
-          "sha256": "f723a6acd4b91cf66c8cd4516a1ee9b5d8880143eec98e23d081dc73bc86caee",
-          "size_bytes": 207758683,
-          "url": "https://github.com/Gibberlings3/EET/releases/download/v15.0/EET-v15.0.exe"
-        },
-        {
           "archive_type": "zip",
           "asset_glob": "lin-EET-v15.0.zip",
           "github_repo": "Gibberlings3/EET",
           "kind": "github_release",
           "platform_filter": [
+            "windows",
             "linux"
           ],
           "release_tag": "v15.0",
@@ -22719,31 +22707,19 @@
         "homepage": "https://www.gibberlings3.net/mods/other/eet/"
       },
       "name": "EET End",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Same archive pin as eet: Windows/Linux use lin-EET-v15.0.zip (EET-v15.0.exe is PE, not 7z SFX).",
       "primary_category": "post_finalizer",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "EET-v15.0.exe",
-          "github_repo": "Gibberlings3/EET",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v15.0",
-          "sha256": "f723a6acd4b91cf66c8cd4516a1ee9b5d8880143eec98e23d081dc73bc86caee",
-          "size_bytes": 207758683,
-          "url": "https://github.com/Gibberlings3/EET/releases/download/v15.0/EET-v15.0.exe"
-        },
-        {
           "archive_type": "zip",
           "asset_glob": "lin-EET-v15.0.zip",
           "github_repo": "Gibberlings3/EET",
           "kind": "github_release",
           "platform_filter": [
+            "windows",
             "linux"
           ],
           "release_tag": "v15.0",
