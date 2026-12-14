@@ -26,7 +26,7 @@ use bgmm_core::resolve::{
     analyze_selection, install_failure_skip_set, resolve_conflict_step, ConflictDecision,
     SelectionAnalysis,
 };
-use bgmm_core::review::{self, ReviewSubmission};
+use bgmm_core::review::{self, ReviewSubmission, SubmitReviewResult};
 use bgmm_core::download::{
     import_browser_downloaded_archive, open_mod_download_page, BrowserAssistRecovery,
     PrepareStep,
@@ -425,8 +425,8 @@ fn submit_for_review(
     publisher: String,
     game: String,
     notes: Option<String>,
-) -> Result<ReviewSubmission, String> {
-    let entry = review::submit(
+) -> Result<SubmitReviewResult, String> {
+    let result = review::submit(
         &state.paths,
         official_download_url,
         homepage_url,
@@ -436,10 +436,16 @@ fn submit_for_review(
         notes,
     )
     .map_err(map_err)?;
-    state
-        .logger
-        .info(&format!("submit-for-review queued {}", entry.id));
-    Ok(entry)
+    state.logger.info(&format!(
+        "submit-for-review queued {} via {}",
+        result.submission.id, result.report.method
+    ));
+    if let Some(ref url) = result.report.url {
+        state
+            .logger
+            .info(&format!("submit-for-review report {url}"));
+    }
+    Ok(result)
 }
 
 #[tauri::command]

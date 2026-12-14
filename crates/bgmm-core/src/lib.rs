@@ -55,7 +55,7 @@ pub use resolve::{
     analyze_selection, install_failure_skip_set, resolve_conflict_step, ConflictDecision,
     SelectionAnalysis,
 };
-pub use review::ReviewSubmission;
+pub use review::{ReviewReportResult, ReviewSubmission, SubmitReviewResult};
 pub use weidu::{
     abort_remaining_mod_ids, abort_uninstall_targets, install_mods, uninstall_mods, InstallFailure,
     InstallRunResult, UninstallRunResult, WeiduStdinSlot,
