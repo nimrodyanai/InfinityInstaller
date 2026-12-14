@@ -234,26 +234,6 @@ fn verify_sha256(path: &Path, expected: &str) -> Result<()> {
     Ok(())
 }
 
-/// True when a just-fetched path is gone, empty, or unreadable — typical after AV quarantine.
-pub fn artifact_missing_or_unreadable(path: &Path) -> bool {
-    match fs::metadata(path) {
-        Ok(meta) => {
-            if !meta.is_file() || meta.len() == 0 {
-                return true;
-            }
-            File::open(path).is_err()
-        }
-        Err(_) => true,
-    }
-}
-
-fn av_block_missing_artifact(label: &str, path: &Path) -> BgmmError {
-    BgmmError::antivirus_likely_blocked(format!(
-        "{label} is missing or unreadable at {}. Antivirus (for example Windows Defender) may have quarantined it.",
-        path.display()
-    ))
-}
-
 fn download_url(url: &str, dest: &Path, logger: &Logger) -> Result<()> {
     if let Some(parent) = dest.parent() {
         fs::create_dir_all(parent)?;
@@ -283,39 +263,14 @@ fn download_url(url: &str, dest: &Path, logger: &Logger) -> Result<()> {
         if n == 0 {
             break;
         }
-        if let Err(e) = file.write_all(&buf[..n]) {
-            // Defender often removes the `.partial` mid-write (Suschil on WeiDU).
-            drop(file);
-            if artifact_missing_or_unreadable(&tmp) {
-                return Err(av_block_missing_artifact("Download temp file", &tmp));
-            }
-            return Err(BgmmError::Io(e));
-        }
+        file.write_all(&buf[..n])?;
     }
-    if let Err(e) = file.flush() {
-        drop(file);
-        if artifact_missing_or_unreadable(&tmp) {
-            return Err(av_block_missing_artifact("Download temp file", &tmp));
-        }
-        return Err(BgmmError::Io(e));
-    }
+    file.flush()?;
     drop(file);
-    if artifact_missing_or_unreadable(&tmp) {
-        return Err(av_block_missing_artifact("Download temp file", &tmp));
-    }
     if dest.exists() {
         fs::remove_file(dest)?;
     }
-    if let Err(e) = fs::rename(&tmp, dest) {
-        // Only blame AV when the temp file disappeared under us.
-        if artifact_missing_or_unreadable(&tmp) {
-            return Err(av_block_missing_artifact("Downloaded file", dest));
-        }
-        return Err(BgmmError::Io(e));
-    }
-    if artifact_missing_or_unreadable(dest) {
-        return Err(av_block_missing_artifact("Downloaded file", dest));
-    }
+    fs::rename(&tmp, dest)?;
     Ok(())
 }
 
@@ -350,30 +305,7 @@ pub fn ensure_downloaded(
         }
     }
     download_url(&source.url, &dest, logger)?;
-    if artifact_missing_or_unreadable(&dest) {
-        return Err(av_block_missing_artifact(
-            &format!("Download `{}`", filename_for(source)),
-            &dest,
-        ));
-    }
-    if let Some(expected_size) = source.size_bytes {
-        if let Ok(meta) = fs::metadata(&dest) {
-            if meta.len() == 0 || (expected_size > 0 && meta.len() < expected_size / 4) {
-                return Err(av_block_missing_artifact(
-                    &format!("Download `{}`", filename_for(source)),
-                    &dest,
-                ));
-            }
-        }
-    }
     verify_sha256(&dest, &source.sha256).map_err(|e| {
-        // File vanished between write and hash — treat as likely quarantine, not a pin typo.
-        if artifact_missing_or_unreadable(&dest) {
-            return av_block_missing_artifact(
-                &format!("Download `{}`", filename_for(source)),
-                &dest,
-            );
-        }
         let _ = fs::remove_file(&dest);
         e
     })?;
@@ -620,10 +552,6 @@ pub fn ensure_weidu_tool(paths: &PortablePaths, logger: &Logger) -> Result<(Path
     let (archive, dl_step) = ensure_downloaded(&paths.downloads_dir(), &source, logger)?;
     steps.push(dl_step);
 
-    if artifact_missing_or_unreadable(&archive) {
-        return Err(av_block_missing_artifact("WeiDU download archive", &archive));
-    }
-
     let extract_to = paths.weidu_dir();
     clear_dir(&extract_to)?;
     extract_archive(
@@ -631,14 +559,7 @@ pub fn ensure_weidu_tool(paths: &PortablePaths, logger: &Logger) -> Result<(Path
         source.archive_type.as_deref(),
         &extract_to,
         logger,
-    )
-    .map_err(|e| {
-        if artifact_missing_or_unreadable(&archive) {
-            av_block_missing_artifact("WeiDU download archive", &archive)
-        } else {
-            e
-        }
-    })?;
+    )?;
     steps.push(PrepareStep {
         kind: "extract".into(),
         id: "weidu".into(),
@@ -647,15 +568,7 @@ pub fn ensure_weidu_tool(paths: &PortablePaths, logger: &Logger) -> Result<(Path
         path: Some(extract_to.display().to_string()),
     });
 
-    let bin = crate::weidu::find_weidu(paths).map_err(|_| {
-        av_block_missing_artifact(
-            "WeiDU binary (after download/extract)",
-            &extract_to,
-        )
-    })?;
-    if artifact_missing_or_unreadable(&bin) {
-        return Err(av_block_missing_artifact("WeiDU binary", &bin));
-    }
+    let bin = crate::weidu::find_weidu(paths)?;
     steps.push(PrepareStep {
         kind: "tool".into(),
         id: "weidu".into(),
@@ -804,31 +717,5 @@ mod tests {
         let tp2 = find_tp2_in(&extract, "dlcmerger").unwrap();
         assert!(tp2.ends_with("dlcmerger.tp2"));
         let _ = fs::remove_dir_all(dir);
-    }
-
-    #[test]
-    fn artifact_missing_or_unreadable_detects_absent_and_empty() {
-        let dir = temp_dir().join(format!("bgmm-av-{}", uuid::Uuid::new_v4()));
-        fs::create_dir_all(&dir).unwrap();
-        let missing = dir.join("gone.bin");
-        assert!(artifact_missing_or_unreadable(&missing));
-
-        let empty = dir.join("empty.bin");
-        fs::write(&empty, b"").unwrap();
-        assert!(artifact_missing_or_unreadable(&empty));
-
-        let ok = dir.join("ok.bin");
-        fs::write(&ok, b"weidu").unwrap();
-        assert!(!artifact_missing_or_unreadable(&ok));
-        let _ = fs::remove_dir_all(dir);
-    }
-
-    #[test]
-    fn antivirus_error_uses_stable_av_block_prefix() {
-        let err = av_block_missing_artifact("WeiDU download archive", Path::new("bgmm-data/downloads/x.zip"));
-        assert!(err.is_antivirus_likely_blocked());
-        let text = err.to_string();
-        assert!(text.starts_with("AV_BLOCK:"));
-        assert!(text.contains("Windows Defender") || text.contains("quarantined"));
     }
 }

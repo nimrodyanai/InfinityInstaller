@@ -24,23 +24,10 @@ pub enum BgmmError {
 
     #[error("WeiDU binary not found at {0}; place pinned WeiDU under bgmm-data/tools/weidu/")]
     WeiduMissing(String),
-
-    /// Stable `AV_BLOCK:` prefix so the UI can open the antivirus recovery dialog.
-    /// Does not assert that the flagged file is safe — only that removal looks like AV quarantine.
-    #[error("AV_BLOCK: {0}")]
-    AntivirusLikelyBlocked(String),
 }
 
 impl BgmmError {
     pub fn msg(s: impl Into<String>) -> Self {
         Self::Message(s.into())
-    }
-
-    pub fn antivirus_likely_blocked(summary: impl Into<String>) -> Self {
-        Self::AntivirusLikelyBlocked(summary.into())
-    }
-
-    pub fn is_antivirus_likely_blocked(&self) -> bool {
-        matches!(self, Self::AntivirusLikelyBlocked(_))
     }
 }
