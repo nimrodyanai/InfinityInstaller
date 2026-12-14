@@ -46,7 +46,7 @@ struct AppState {
     last_scan: Mutex<Option<DestinationScan>>,
     /// Active WeiDU stdin for interactive (Force Default Selections off) installs.
     weidu_stdin: Arc<WeiduStdinSlot>,
-    /// Cooperative mid-install Abort: finish current prepare/WeiDU, skip the rest.
+    /// Mid-install Abort: stop downloads immediately; finish in-progress WeiDU only.
     install_cancel: Arc<AtomicBool>,
 }
 
@@ -548,13 +548,13 @@ async fn weidu_smoke(
     .map_err(|e| format!("install task join failed: {e}"))?
 }
 
-/// Signal cooperative Abort: finish the current prepare/WeiDU step, skip the rest.
+/// Signal Abort: stop downloads immediately; let an in-progress WeiDU tp2 finish, then skip the rest.
 #[tauri::command]
 fn request_install_abort(state: State<'_, AppState>) -> Result<(), String> {
     state.install_cancel.store(true, Ordering::SeqCst);
-    state
-        .logger
-        .info("Install Abort requested — finishing current mod, then skipping remaining.");
+    state.logger.info(
+        "Install Abort requested — stopping downloads immediately; if WeiDU is running for the current mod it will finish, then remaining mods are skipped.",
+    );
     Ok(())
 }
 
