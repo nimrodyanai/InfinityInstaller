@@ -309,6 +309,14 @@ function avBlockStatusMessage(err: unknown): string {
   return raw;
 }
 
+/** Pull a catalog SHA-256 out of an AV_BLOCK / install-failure message when present. */
+function extractExpectedSha256(text: string): string | null {
+  const marked = text.match(/expected SHA-256:\s*([a-fA-F0-9]{64})/i);
+  if (marked?.[1]) return marked[1].toLowerCase();
+  const bare = text.match(/\b([a-fA-F0-9]{64})\b/);
+  return bare?.[1]?.toLowerCase() ?? null;
+}
+
 /** Unique raw WeiDU.log mod ids (includes non-catalog / smoke installs). */
 function uniqueWeiduModIds(scan?: CloneScan | null): Set<string> {
   const ids = new Set<string>();
@@ -532,6 +540,7 @@ function App() {
   const brokenReportPromptedRef = useRef<number>(0);
   /** Antivirus likely quarantined a download outside the install-failure flow. */
   const [avWarnOpen, setAvWarnOpen] = useState(false);
+  const [avWarnDetail, setAvWarnDetail] = useState<string>("");
   /** Install paused: show why + suggestions + Abort / Skip / Try again. */
   const [installFailure, setInstallFailure] =
     useState<InstallFailureSession | null>(null);
@@ -1609,6 +1618,7 @@ function App() {
       }
     } catch (e) {
       if (looksLikeAvBlock(e)) {
+        setAvWarnDetail(avBlockStatusMessage(e));
         setAvWarnOpen(true);
         setStatus(avBlockStatusMessage(e), true);
       } else {
@@ -1819,6 +1829,7 @@ function App() {
       if (!dryRun) setTab("logs");
     } catch (e) {
       if (looksLikeAvBlock(e)) {
+        setAvWarnDetail(avBlockStatusMessage(e));
         setAvWarnOpen(true);
         setStatus(avBlockStatusMessage(e), true);
       } else {
@@ -1909,6 +1920,7 @@ function App() {
         if (result.ok) setTab("catalog");
       } catch (e) {
         if (looksLikeAvBlock(e)) {
+          setAvWarnDetail(avBlockStatusMessage(e));
           setAvWarnOpen(true);
           setStatus(avBlockStatusMessage(e), true);
         } else {
@@ -1939,6 +1951,7 @@ function App() {
         setStatus(`${result.summary} Continuing install…`);
       } catch (e) {
         if (looksLikeAvBlock(e)) {
+          setAvWarnDetail(avBlockStatusMessage(e));
           setAvWarnOpen(true);
           setStatus(avBlockStatusMessage(e), true);
         } else {
@@ -1987,6 +2000,7 @@ function App() {
       }
     } catch (e) {
       if (looksLikeAvBlock(e)) {
+        setAvWarnDetail(avBlockStatusMessage(e));
         setAvWarnOpen(true);
         setStatus(avBlockStatusMessage(e), true);
       } else {
@@ -2283,16 +2297,31 @@ function App() {
               fetch. Windows Defender sometimes false-positives known tools (for
               example Suschil on WeiDU).
             </p>
-            <p>If you choose to recover, typical steps are:</p>
+            {extractExpectedSha256(avWarnDetail) && (
+              <p className="install-failure-why" role="status">
+                Expected SHA-256 (restore only a file that matches this hash):{" "}
+                <code>{extractExpectedSha256(avWarnDetail)}</code>
+              </p>
+            )}
+            {avWarnDetail && !extractExpectedSha256(avWarnDetail) && (
+              <p className="install-failure-why" role="status">
+                {avWarnDetail}
+              </p>
+            )}
+            <p>If you choose to recover, prefer these steps:</p>
             <ol className="modal-steps">
               <li>
                 Open Windows Security → Virus &amp; threat protection →
-                Protection history, and restore the quarantined item only if you
-                decide to.
+                Protection history, and restore the quarantined item only if its
+                SHA-256 matches the expected catalog pin above.
               </li>
               <li>
-                Or add a folder exclusion for this app&apos;s{" "}
-                <code>bgmm-data</code> downloads / tools folders, then retry.
+                Prefer restoring the hash-matched file over adding broad folder
+                exclusions. Do not disable antivirus globally.
+              </li>
+              <li>
+                Only if restore is unavailable, consider a narrow exclusion for
+                the specific pinned download/tool path — then retry.
               </li>
               <li>Retry download/install from Infinity Installer.</li>
             </ol>
@@ -2307,7 +2336,10 @@ function App() {
               <button
                 type="button"
                 className="primary"
-                onClick={() => setAvWarnOpen(false)}
+                onClick={() => {
+                  setAvWarnOpen(false);
+                  setAvWarnDetail("");
+                }}
               >
                 Got it
               </button>

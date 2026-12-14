@@ -17,6 +17,7 @@ use serde_json::Value;
 
 use crate::catalog::CatalogBundle;
 use crate::error::{BgmmError, Result};
+use crate::net_guard::{self, MAX_REDIRECTS};
 use crate::paths::PortablePaths;
 
 const CACHE_SCHEMA: u32 = 1;
@@ -247,17 +248,16 @@ fn classify_http(status: u16) -> (LinkStatus, String) {
 }
 
 /// Lightweight probe: HEAD, then Range GET bytes=0-0 on method failure.
+///
+/// HTTPS-only; private/link-local/metadata destinations are refused; redirects capped.
 pub fn probe_url(url: &str) -> (LinkStatus, Option<u16>, String) {
-    let agent = ureq::AgentBuilder::new()
-        .timeout_connect(Duration::from_millis(PROBE_TIMEOUT_MS))
-        .timeout_read(Duration::from_millis(PROBE_TIMEOUT_MS))
-        .build();
+    if let Err(e) = net_guard::preflight_https_url(url) {
+        return (LinkStatus::Broken, None, format!("URL policy: {e}"));
+    }
 
-    match agent
-        .head(url)
-        .set("User-Agent", USER_AGENT)
-        .call()
-    {
+    let agent = net_guard::http_agent(PROBE_TIMEOUT_MS, MAX_REDIRECTS);
+
+    match agent.head(url).set("User-Agent", USER_AGENT).call() {
         Ok(resp) => {
             let status = resp.status();
             let (st, detail) = classify_http(status);
@@ -776,5 +776,24 @@ mod tests {
         assert!(md.contains("`foo`"));
         assert!(md.contains("https://example.com/foo.zip"));
         assert!(md.contains("`bar`"));
+    }
+
+    #[test]
+    fn probe_url_rejects_non_https_and_private_ips() {
+        let (st, code, detail) = probe_url("http://example.com/mod.zip");
+        assert_eq!(st, LinkStatus::Broken);
+        assert!(code.is_none());
+        assert!(detail.to_ascii_lowercase().contains("https"));
+
+        let (st2, _, detail2) = probe_url("https://127.0.0.1/secret");
+        assert_eq!(st2, LinkStatus::Broken);
+        assert!(
+            detail2.to_ascii_lowercase().contains("blocked")
+                || detail2.to_ascii_lowercase().contains("refusing")
+        );
+
+        let (st3, _, detail3) = probe_url("https://169.254.169.254/latest/meta-data/");
+        assert_eq!(st3, LinkStatus::Broken);
+        assert!(detail3.to_ascii_lowercase().contains("blocked") || detail3.contains("169.254"));
     }
 }

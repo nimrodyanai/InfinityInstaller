@@ -254,22 +254,139 @@ pub fn validate_clone_destination(
     })
 }
 
-/// Assert `candidate` is not equal to either original folder (clone-first safety).
+fn canonicalize_fail_closed(path: &Path, label: &str) -> Result<PathBuf> {
+    fs::canonicalize(path).map_err(|e| {
+        BgmmError::msg(format!(
+            "cannot canonicalize {label} path {} (fail closed): {e}",
+            path.display()
+        ))
+    })
+}
+
+/// Compare path for originals checks: existing paths canonicalize (fail closed);
+/// not-yet-created candidates use absolute + component normalize so clone create still works.
+fn path_for_safety_compare(path: &Path, label: &str) -> Result<PathBuf> {
+    if path.exists() {
+        return canonicalize_fail_closed(path, label);
+    }
+    let abs = if path.is_absolute() {
+        path.to_path_buf()
+    } else {
+        std::env::current_dir()
+            .map_err(|e| BgmmError::msg(format!("cannot resolve cwd for {label}: {e}")))?
+            .join(path)
+    };
+    Ok(crate::path_guard::normalize_for_compare(&abs))
+}
+
+/// Assert `candidate` is not an original install **or any descendant** of one.
+///
+/// Configured originals must canonicalize; failure is hard-error (fail closed).
+/// Also rejects when an original sits under `candidate` (clone root swallowing original).
 pub fn assert_not_original(candidate: &Path, sources: &SourcePaths) -> Result<()> {
-    let canon = |p: &Path| fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf());
-    let target = canon(candidate);
+    use crate::path_guard::path_is_equal_or_under;
+
+    let target = path_for_safety_compare(candidate, "candidate")?;
     for (label, opt) in [
         ("BGEE original", sources.bgee_original.as_ref()),
         ("BG2EE original", sources.bg2ee_original.as_ref()),
     ] {
-        if let Some(orig) = opt {
-            if canon(orig) == target {
-                return Err(BgmmError::WouldMutateOriginal(format!(
-                    "{} ({})",
-                    label,
-                    orig.display()
-                )));
+        let Some(orig) = opt else {
+            continue;
+        };
+        if orig.as_os_str().is_empty() {
+            continue;
+        }
+        // Configured originals: fail closed if they cannot be verified.
+        let orig_c = canonicalize_fail_closed(orig, label)?;
+        if path_is_equal_or_under(&target, &orig_c) {
+            return Err(BgmmError::WouldMutateOriginal(format!(
+                "{} ({}) — refusing write to original or a path under it ({})",
+                label,
+                orig.display(),
+                candidate.display()
+            )));
+        }
+        // Candidate is an ancestor of the original (dangerous overlap).
+        if target != orig_c && path_is_equal_or_under(&orig_c, &target) {
+            return Err(BgmmError::WouldMutateOriginal(format!(
+                "{} ({}) is under candidate {} — refusing overlapping trees",
+                label,
+                orig.display(),
+                candidate.display()
+            )));
+        }
+    }
+    Ok(())
+}
+
+/// Require the matching original path(s) to be configured before live install/uninstall.
+///
+/// For a configured Active copy that equals `game_dir`, the corresponding original must
+/// be set and canonicalize. If `game_dir` matches neither clone binding, still require at
+/// least one original when any clone is configured (defense in depth with H4).
+pub fn require_originals_for_live_install(game_dir: &Path, sources: &SourcePaths) -> Result<()> {
+    let target = path_for_safety_compare(game_dir, "clone game dir")?;
+
+    let mut matched = false;
+    if let Some(clone) = sources.bgee_clone.as_ref() {
+        if !clone.as_os_str().is_empty() {
+            // Only match bindings that exist / can be compared; skip missing clone slots.
+            if let Ok(clone_c) = path_for_safety_compare(clone, "BGEE clone") {
+                if clone_c == target {
+                    matched = true;
+                    let Some(orig) = sources.bgee_original.as_ref() else {
+                        return Err(BgmmError::msg(
+                            "BGEE original must be set in Paths before live install/uninstall",
+                        ));
+                    };
+                    if orig.as_os_str().is_empty() {
+                        return Err(BgmmError::msg(
+                            "BGEE original must be set in Paths before live install/uninstall",
+                        ));
+                    }
+                    let _ = canonicalize_fail_closed(orig, "BGEE original")?;
+                }
             }
+        }
+    }
+    if let Some(clone) = sources.bg2ee_clone.as_ref() {
+        if !clone.as_os_str().is_empty() {
+            if let Ok(clone_c) = path_for_safety_compare(clone, "BG2EE clone") {
+                if clone_c == target {
+                    matched = true;
+                    let Some(orig) = sources.bg2ee_original.as_ref() else {
+                        return Err(BgmmError::msg(
+                            "BG2EE original must be set in Paths before live install/uninstall",
+                        ));
+                    };
+                    if orig.as_os_str().is_empty() {
+                        return Err(BgmmError::msg(
+                            "BG2EE original must be set in Paths before live install/uninstall",
+                        ));
+                    }
+                    let _ = canonicalize_fail_closed(orig, "BG2EE original")?;
+                }
+            }
+        }
+    }
+
+    if !matched {
+        // No clone matched yet — still refuse live work with zero originals configured.
+        let any_original = sources
+            .bgee_original
+            .as_ref()
+            .map(|p| !p.as_os_str().is_empty())
+            .unwrap_or(false)
+            || sources
+                .bg2ee_original
+                .as_ref()
+                .map(|p| !p.as_os_str().is_empty())
+                .unwrap_or(false);
+        if !any_original {
+            return Err(BgmmError::msg(
+                "original game folder(s) must be set in Paths before live install/uninstall",
+            ));
         }
     }
     Ok(())
@@ -315,6 +432,43 @@ mod tests {
         assert!(ok.ok);
         let bad = validate_clone_destination(&junk, GameId::Bgee, &sources).unwrap();
         assert!(!bad.ok);
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn assert_not_original_rejects_descendant_and_fails_closed() {
+        let root = temp_dir().join(format!("bgmm-orig-{}", uuid::Uuid::new_v4()));
+        let original = root.join("original");
+        let under = original.join("override");
+        let sibling = root.join("clone");
+        fs::create_dir_all(&under).unwrap();
+        fs::create_dir_all(&sibling).unwrap();
+        let sources = SourcePaths {
+            bgee_original: Some(original.clone()),
+            bg2ee_original: None,
+            bgee_clone: Some(sibling.clone()),
+            bg2ee_clone: None,
+        };
+        assert!(assert_not_original(&original, &sources).is_err());
+        assert!(assert_not_original(&under, &sources).is_err());
+        assert!(assert_not_original(&sibling, &sources).is_ok());
+
+        let missing = root.join("missing-original");
+        let sources_bad = SourcePaths {
+            bgee_original: Some(missing),
+            ..sources.clone()
+        };
+        // Fail closed: configured original that cannot canonicalize.
+        assert!(assert_not_original(&sibling, &sources_bad).is_err());
+
+        require_originals_for_live_install(&sibling, &sources).unwrap();
+        let no_orig = SourcePaths {
+            bgee_original: None,
+            bg2ee_original: None,
+            bgee_clone: Some(sibling.clone()),
+            bg2ee_clone: None,
+        };
+        assert!(require_originals_for_live_install(&sibling, &no_orig).is_err());
         let _ = fs::remove_dir_all(root);
     }
 }

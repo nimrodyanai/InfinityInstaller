@@ -545,9 +545,15 @@ fn plan_clone_changes(
     .map_err(map_err)
 }
 
+const READ_LOGS_MAX_LINES: usize = 2000;
+const READ_LOGS_DEFAULT_LINES: usize = 120;
+
 #[tauri::command]
 fn read_logs(state: State<'_, AppState>, max_lines: Option<usize>) -> Result<String, String> {
-    Logger::tail(&state.paths, max_lines.unwrap_or(120)).map_err(map_err)
+    let capped = max_lines
+        .unwrap_or(READ_LOGS_DEFAULT_LINES)
+        .clamp(1, READ_LOGS_MAX_LINES);
+    Logger::tail(&state.paths, capped).map_err(map_err)
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
