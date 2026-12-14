@@ -2537,6 +2537,30 @@ mod tests {
     }
 
     #[test]
+    fn find_tp2_uses_alias_for_restored_rhynn_lanthorn() {
+        let dir = temp_dir().join(format!("bgmm-tp2-lanthorn-{}", uuid::Uuid::new_v4()));
+        let nested = dir.join("dw_lanthorn");
+        fs::create_dir_all(&nested).unwrap();
+        let tp2_path = nested.join("dw_lanthorn.tp2");
+        fs::write(&tp2_path, b"BACKUP ~dw_lanthorn/backup~\n").unwrap();
+
+        assert!(find_tp2_in(&dir, "restored_rhynn_lanthorn", &[]).is_none());
+        let aliases = mod_tp2_aliases(
+            &CatalogBundle::load_embedded().unwrap(),
+            "restored_rhynn_lanthorn",
+        );
+        assert!(
+            aliases
+                .iter()
+                .any(|a| a.eq_ignore_ascii_case("dw_lanthorn")),
+            "embedded catalog must pin tp2_aliases for restored_rhynn_lanthorn"
+        );
+        let found = find_tp2_in(&dir, "restored_rhynn_lanthorn", &aliases).unwrap();
+        assert_eq!(found, tp2_path);
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
     fn artifact_missing_or_unreadable_detects_absent_and_empty() {
         let dir = temp_dir().join(format!("bgmm-av-{}", uuid::Uuid::new_v4()));
         fs::create_dir_all(&dir).unwrap();
