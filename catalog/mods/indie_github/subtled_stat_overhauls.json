@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "id": "subtled_stat_overhauls",
+  "name": "SubtleD's Stat Overhauls",
+  "publisher_id": "indie_github",
+  "authors": [
+    "subtledoctor"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "SubtleD's Stat Overhauls (SubtleD_Stat_Overhauls). Discovered via BIO public index; pinned from official host.",
+  "version": "1.8.2",
+  "supported_games": [
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/subtledoctor/SubtleD_Stat_Overhauls"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/subtledoctor/SubtleD_Stat_Overhauls/archive/refs/tags/1.8.2.zip",
+      "github_repo": "subtledoctor/SubtleD_Stat_Overhauls",
+      "release_tag": "1.8.2",
+      "asset_glob": "1.8.2.zip",
+      "archive_type": "zip",
+      "sha256": "c7a936b9ac6009b1b5e79843ad19a764edc85b309fb2e21a6f1928b77956b927",
+      "size_bytes": 1701493
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "Ability Score Overhaul"
+      },
+      "label": "D5_REVISED_ABILITY_SCORES"
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Stat-based Bonus Spell Slots"
+      },
+      "label": "D5_ABILITY_SCORE_SPELL_SLOTS"
+    },
+    {
+      "designated": 121,
+      "name": {
+        "en": "bonuses for memorization slots AND casting slots"
+      },
+      "label": "D5_SBO_5E_MEM_PLUS_CASTING_SLOTS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Stat-based Bonus Spells for 5E Casters"
+    },
+    {
+      "designated": 122,
+      "name": {
+        "en": "bonuses only for casting slots"
+      },
+      "label": "D5_SBO_5E_CASTING_SLOTS_ONLY_",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Stat-based Bonus Spells for 5E Casters"
+    },
+    {
+      "designated": 130,
+      "name": {
+        "en": "Full Strength for 2-Hand Weapons Only"
+      },
+      "label": "D5_1_HAND_STR_PENALTY"
+    },
+    {
+      "designated": 140,
+      "name": {
+        "en": "Plinkification"
+      },
+      "label": "D5_PLINKIFICATION"
+    },
+    {
+      "designated": 151,
+      "name": {
+        "en": "Generous (above-average) hit points"
+      },
+      "label": "D5_REVISED_HD",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Hit Dice Overhaul"
+    },
+    {
+      "designated": 152,
+      "name": {
+        "en": "Closer to average hit points"
+      },
+      "label": "D5_HARDCORE_HD",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Hit Dice Overhaul"
+    },
+    {
+      "designated": 153,
+      "name": {
+        "en": "Reduced hit points"
+      },
+      "label": "D5_REDUCED_HD",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Hit Dice Overhaul"
+    },
+    {
+      "designated": 160,
+      "name": {
+        "en": "Saving Throw Overhaul"
+      },
+      "label": "D5_REVISED_SAVING_THROW_TABLES"
+    },
+    {
+      "designated": 180,
+      "name": {
+        "en": "Lower Dual-Class Requirements"
+      },
+      "label": "D5_REVISED_DUAL_CLASS_REQS"
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Slower, Standardized XP Tables"
+      },
+      "label": "D5_UNIFORM_XP_TABLES"
+    },
+    {
+      "designated": 211,
+      "name": {
+        "en": "kills give 1/8th XP"
+      },
+      "label": "D5_EIGHTH_CREATURE_XP",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "No Murder XP"
+    },
+    {
+      "designated": 212,
+      "name": {
+        "en": "kills give 1/4th XP"
+      },
+      "label": "D5_QUARTER_CREATURE_XP",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "No Murder XP"
+    },
+    {
+      "designated": 213,
+      "name": {
+        "en": "kills give half XP"
+      },
+      "label": "D5_HALF_CREATURE_XP",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "No Murder XP"
+    },
+    {
+      "designated": 221,
+      "name": {
+        "en": "65,000"
+      },
+      "label": "D5_START_SOD_65K",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Choose SoD Starting XP"
+    },
+    {
+      "designated": 222,
+      "name": {
+        "en": "90,000"
+      },
+      "label": "D5_START_SOD_90K",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Choose SoD Starting XP"
+    },
+    {
+      "designated": 223,
+      "name": {
+        "en": "125,000"
+      },
+      "label": "D5_START_SOD_125K",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Choose SoD Starting XP"
+    },
+    {
+      "designated": 224,
+      "name": {
+        "en": "161,000"
+      },
+      "label": "D5_START_SOD_161K",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Choose SoD Starting XP"
+    },
+    {
+      "designated": 231,
+      "name": {
+        "en": "90,000"
+      },
+      "label": "D5_START_SOA_90K",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Choose SoA Starting XP",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 232,
+      "name": {
+        "en": "161,000"
+      },
+      "label": "D5_START_SOA_161K",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Choose SoA Starting XP"
+    },
+    {
+      "designated": 233,
+      "name": {
+        "en": "240,000"
+      },
+      "label": "D5_START_SOA_240K",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Choose SoA Starting XP"
+    },
+    {
+      "designated": 234,
+      "name": {
+        "en": "400,000"
+      },
+      "label": "D5_START_SOA_400K",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Choose SoA Starting XP"
+    },
+    {
+      "designated": 251,
+      "name": {
+        "en": "Replace Magic Resistance with Other Effects"
+      },
+      "label": "D5_REVISED_MR",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Magic Resistance Overhaul"
+    },
+    {
+      "designated": 252,
+      "name": {
+        "en": "Reduce Magic Resistance"
+      },
+      "label": "D5_REDUCED_MR",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Magic Resistance Overhaul"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

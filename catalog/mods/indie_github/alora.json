@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "alora",
+  "name": "Alora NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "GwendolyneFreddy"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Alora NPC (Alora). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/GwendolyneFreddy/Alora-NPC-for-BG2"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/GwendolyneFreddy/Alora-NPC-for-BG2/releases/download/v2.0/alora-npc-for-bg2-2.0.iemod",
+      "github_repo": "GwendolyneFreddy/Alora-NPC-for-BG2",
+      "release_tag": "v2.0",
+      "asset_glob": "alora-npc-for-bg2-2.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "e076307513d399e6b58c6f5e0494cdeac805797721a6dff48445c54279fd8d40",
+      "size_bytes": 8974258
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Chosen of Mystra's Alora NPC Mod (Requires Throne of Bhaal)"
+      },
+      "label": "alora_npc_for_bg2"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

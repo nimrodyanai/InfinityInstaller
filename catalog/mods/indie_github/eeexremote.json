@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "eeexremote",
+  "name": "EEex Remote Console",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Chrizhermann"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "EEex Remote Console (eeexremote). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.2.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Chrizhermann/eeex-remote-console"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Chrizhermann/eeex-remote-console/archive/refs/tags/v0.2.1.zip",
+      "github_repo": "Chrizhermann/eeex-remote-console",
+      "release_tag": "v0.2.1",
+      "asset_glob": "v0.2.1.zip",
+      "archive_type": "zip",
+      "sha256": "6cedf595df07f876aaf0594bbacad966bea6725b2848759db88e5c1d97215b66",
+      "size_bytes": 32949
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "EEex Remote Console"
+      },
+      "label": "EEexRemote-Main",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

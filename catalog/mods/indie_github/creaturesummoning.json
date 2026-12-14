@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "creaturesummoning",
+  "name": "Creature Summoning",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Penguincha"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Creature Summoning (CreatureSummoning). Discovered via BIO public index; pinned from official host.",
+  "version": "0.1.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Penguincha/CreatureSummoning"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Penguincha/CreatureSummoning/archive/refs/tags/0.1.1.zip",
+      "github_repo": "Penguincha/CreatureSummoning",
+      "release_tag": "0.1.1",
+      "asset_glob": "0.1.1.zip",
+      "archive_type": "zip",
+      "sha256": "482e8bf89c3a8f9da1b523b737a159af6e7ffc2df09b8891ae5684837c2ff6b0",
+      "size_bytes": 178240375
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 500,
+      "name": {
+        "en": "Animations and Sounds"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 501,
+      "name": {
+        "en": "Add Sounds"
+      },
+      "group": "Animations and Sounds",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 502,
+      "name": {
+        "en": "Just Monsters"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install Creature Summoning",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 503,
+      "name": {
+        "en": "Monsters and Basic Races"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Install Creature Summoning",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 504,
+      "name": {
+        "en": "Store Alterations"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

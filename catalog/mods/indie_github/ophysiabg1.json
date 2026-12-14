@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "ophysiabg1",
+  "name": "Ophysia BG1",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Llewren"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Ophysia BG1 (OphysiaBG1). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.4.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Llewren/OphysiaBG1"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Llewren/OphysiaBG1/releases/download/v1.4.1/OphysiaBG1.zip",
+      "github_repo": "Llewren/OphysiaBG1",
+      "release_tag": "v1.4.1",
+      "asset_glob": "OphysiaBG1.zip",
+      "archive_type": "zip",
+      "sha256": "7b57f835efdf1b167fdc5a787f03a533a888235c14f6e88632d35ed01a9434f1",
+      "size_bytes": 10717995
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Ophysia, a Skald companion for BG:EE and SoD"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Optional: Give Ophysia interjections throughout BG1 content?"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

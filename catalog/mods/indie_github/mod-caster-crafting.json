@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "id": "mod-caster-crafting",
+  "name": "Caster Crafting",
+  "publisher_id": "indie_github",
+  "authors": [
+    "BardezAnAvatar"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Caster Crafting (mod-caster-crafting). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.7.6",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/BardezAnAvatar/BGEE-Caster-Crafting"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/BardezAnAvatar/BGEE-Caster-Crafting/releases/download/v0.7.6/modcastercrafting-v0.7.6.iemod",
+      "github_repo": "BardezAnAvatar/BGEE-Caster-Crafting",
+      "release_tag": "v0.7.6",
+      "asset_glob": "modcastercrafting-v0.7.6.iemod",
+      "archive_type": "iemod",
+      "sha256": "12d6ae9f01b816c076e91671e781bdd3c0006e38c49286937e0c39e66244257b",
+      "size_bytes": 36831073
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 11,
+      "name": {
+        "en": "Add in missing arcane spell scrolls"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Missing Spell Scrolls"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Add in missing priest spell scrolls"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Missing Spell Scrolls"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Add in missing arcane and priest spell scrolls"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Missing Spell Scrolls"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Leveled Scrolls: craft scrolls at higher caster levels"
+      }
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Copy Spells from Party Member Spellbooks"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Caster Crafting: Scribing Tools"
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Scribe scrolls"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Caster Crafting: Scribing Tools"
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Copy Spells from Party Member Spellbooks AND Scribe scrolls"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Caster Crafting: Scribing Tools"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Potions for existing Spells"
+      }
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Leveled Potions: craft potions at higher caster levels"
+      }
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Wands for existing Spells"
+      }
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "Leveled Wands: craft wands at higher caster levels"
+      }
+    },
+    {
+      "designated": 81,
+      "name": {
+        "en": "Brew potions"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Caster Crafting: Crafting Station"
+    },
+    {
+      "designated": 82,
+      "name": {
+        "en": "Craft wands (Not yet implemented)"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Caster Crafting: Crafting Station"
+    },
+    {
+      "designated": 83,
+      "name": {
+        "en": "Both brew potions and craft wands (Not yet implemented)"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Caster Crafting: Crafting Station"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

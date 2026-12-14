@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "kimnpc",
+  "name": "Kim NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "11jo"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "bio_discovery"
+  ],
+  "summary": "Kim NPC (kimnpc). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.7",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/11jo/Kim_NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/11jo/Kim_NPC/releases/download/v1.7/kimnpc-v1.7.iemod",
+      "github_repo": "11jo/Kim_NPC",
+      "release_tag": "v1.7",
+      "asset_glob": "kimnpc-v1.7.iemod",
+      "archive_type": "iemod",
+      "sha256": "bbe0ec88e9abc0002ecd8ef364a90de30b0e503ba645a4ad09c6c5106ba3d7ec",
+      "size_bytes": 3562970
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Kim for BG2:SOA (ToB: required) version 1.62d"
+      },
+      "label": "Grenouillebleue-Kim_Main"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Installation of the Mystic Axe of Entropy readjusted (adds a saving throw of -4 against its effects)"
+      },
+      "label": "Grenouillebleue-Kim_Axe"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

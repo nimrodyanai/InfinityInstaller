@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "militiaofficer",
+  "name": "Militia Officer",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Raduziel"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Militia Officer (militiaofficer). Discovered via BIO public index; pinned from official host.",
+  "version": "1.8",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Raduziel/MilitiaOfficer-Kit"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Raduziel/MilitiaOfficer-Kit/archive/refs/tags/1.8.zip",
+      "github_repo": "Raduziel/MilitiaOfficer-Kit",
+      "release_tag": "1.8",
+      "asset_glob": "1.8.zip",
+      "archive_type": "zip",
+      "sha256": "2e870badfc23934d03de528fe7457c697f83e2c53e7934608a35e1aca626c000",
+      "size_bytes": 923271
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Install Militia Officer kit for Fighters"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Khalid, the Militia Officer."
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

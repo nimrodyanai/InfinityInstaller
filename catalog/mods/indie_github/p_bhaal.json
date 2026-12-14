@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "p_bhaal",
+  "name": "Pr\u00eatre de Bhaal",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Pr\u00eatre de Bhaal (P!Bhaal). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.6",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/KIT_Bhaal"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/KIT_Bhaal/releases/download/v1.6/lin-P.Bhaal.zip",
+      "github_repo": "Plutonium-X/KIT_Bhaal",
+      "release_tag": "v1.6",
+      "asset_glob": "lin-P.Bhaal.zip",
+      "archive_type": "zip",
+      "sha256": "d349fa608025f47e1585ac4d549efbaf7ef18251d7b0cfaaac9ddc0c145dbd7e",
+      "size_bytes": 1682237,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/KIT_Bhaal/releases/download/v1.6/mac-P.Bhaal.zip",
+      "github_repo": "Plutonium-X/KIT_Bhaal",
+      "release_tag": "v1.6",
+      "asset_glob": "mac-P.Bhaal.zip",
+      "archive_type": "zip",
+      "sha256": "3de047702fc524d4d284ad11c1f2ae196ac89fc214a9e1786ad6802171579240",
+      "size_bytes": 1799412,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Priest of Bhaal"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "p!bhaal"
+  ]
+}

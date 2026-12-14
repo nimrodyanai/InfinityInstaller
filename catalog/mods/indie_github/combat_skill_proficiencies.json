@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "combat_skill_proficiencies",
+  "name": "Combat Skills and Proficiencies",
+  "publisher_id": "indie_github",
+  "authors": [
+    "subtledoctor"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Combat Skills and Proficiencies (Combat_Skill_Proficiencies). Discovered via BIO public index; pinned from official host.",
+  "version": "1.5.5",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/subtledoctor/Combat_Skill_Proficiencies"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/subtledoctor/Combat_Skill_Proficiencies/archive/refs/tags/1.5.5.zip",
+      "github_repo": "subtledoctor/Combat_Skill_Proficiencies",
+      "release_tag": "1.5.5",
+      "asset_glob": "1.5.5.zip",
+      "archive_type": "zip",
+      "sha256": "bcbbadf239a491a0ddeba155f665e46ce27534088af4976bfa29ed18869a76e6",
+      "size_bytes": 1685763
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Revised Proficiency System"
+      },
+      "label": "D5_REVISED_PROFICIENCIES",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Combat Skill Points"
+      },
+      "label": "D5_COMBAT_SKILLS",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Weapon Category Grouping"
+      },
+      "label": "D5_COMBINED_WEAPON_CATEGORIES"
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "Fighting Style Changes"
+      },
+      "label": "D5_REVISED_WEAPON_STYLES",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 90,
+      "name": {
+        "en": "APR on Spec"
+      },
+      "label": "D5_EE_WSPATCK_FOR_ALL",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "chiara",
+  "name": "Chiara NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Chiara NPC (Chiara). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.05",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/1D_NPC_Chiara"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/1D_NPC_Chiara/releases/download/v1.05/chiara.iemod",
+      "github_repo": "Plutonium-X/1D_NPC_Chiara",
+      "release_tag": "v1.05",
+      "asset_glob": "chiara.iemod",
+      "archive_type": "iemod",
+      "sha256": "5f45cf4d71f4d71202727d0ebe14074744a0a2f48dfd9972b51085aa1cc3b6aa",
+      "size_bytes": 2865795
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Chiara - A character from the Rosenranken Forum"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

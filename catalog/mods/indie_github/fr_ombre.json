@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "fr_ombre",
+  "name": "Rodeur de l'ombre",
+  "publisher_id": "indie_github",
+  "authors": [
+    "GwendolyneFreddy"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Rodeur de l'ombre (fr_ombre). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.2",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/GwendolyneFreddy/Rodeur_Ombre"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/GwendolyneFreddy/Rodeur_Ombre/releases/download/v1.2/rodeur-de-lombre-v1.2.iemod",
+      "github_repo": "GwendolyneFreddy/Rodeur_Ombre",
+      "release_tag": "v1.2",
+      "asset_glob": "rodeur-de-lombre-v1.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "e4b94669d483ef5743b5148c0da8d608674b2f556d7c720fcda94757c6d32dfb",
+      "size_bytes": 2763071
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Shadow Ranger Kit"
+      },
+      "label": "rodeur_de_l_ombre",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

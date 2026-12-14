@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "relievewizardslayer",
+  "name": "Relieve Wizard Slayer",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Raduziel"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Relieve Wizard Slayer (relievewizardslayer). Discovered via BIO public index; pinned from official host.",
+  "version": "1.7",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Raduziel/Relieve-Wizard-Slayer"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Raduziel/Relieve-Wizard-Slayer/archive/refs/tags/1.7.zip",
+      "github_repo": "Raduziel/Relieve-Wizard-Slayer",
+      "release_tag": "1.7",
+      "asset_glob": "1.7.zip",
+      "archive_type": "zip",
+      "sha256": "9c6b5f6bd5206ed217f8020570c92e80bb49d3c6dcc31e3167f11f25edbce0b1",
+      "size_bytes": 909794
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Relieve Wizard Slayer"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Valygar, the Wizard Slayer"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

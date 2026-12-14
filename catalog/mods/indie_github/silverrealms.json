@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "silverrealms",
+  "name": "Silverrealms",
+  "publisher_id": "indie_github",
+  "authors": [
+    "AciferBG"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Silverrealms (Setup-silverrealms). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.910",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/AciferBG/Silverrealms"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/AciferBG/Silverrealms/archive/refs/tags/v0.910.zip",
+      "github_repo": "AciferBG/Silverrealms",
+      "release_tag": "v0.910",
+      "asset_glob": "v0.910.zip",
+      "archive_type": "zip",
+      "sha256": "a30b7dcadb9b4c198a1934f21978de89ef280d82ae04a8be47cd1c7505162e6e",
+      "size_bytes": 998030113
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Silverrealms - deutsche Open Beta"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "setup-silverrealms"
+  ]
+}

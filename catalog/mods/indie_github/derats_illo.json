@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "derats_illo",
+  "name": "Derat's Illo",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Derat's Illo (Derats_Illo). Discovered via BIO public index; pinned from official host.",
+  "version": "v6.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Tatoos"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/Tatoos/releases/download/v6.1/Derats_Illo-v6.1.iemod",
+      "github_repo": "Deratiseur/Tatoos",
+      "release_tag": "v6.1",
+      "asset_glob": "Derats_Illo-v6.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "a6d0a22e3c5edf1a30486a993aae2f20987c2f352780e85a1276e852fe94a241",
+      "size_bytes": 1128785
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Illo the Tattoo artist"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Divide the price of tattoos by two (cheating)"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Decrease the price even more"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

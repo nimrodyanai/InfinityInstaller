@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "standard-awesome-modpack",
+  "name": "Standard Awesome Modpack",
+  "publisher_id": "indie_github",
+  "authors": [
+    "StandardAwesome"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Standard Awesome Modpack (standard-awesome-modpack). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.1.0",
+  "supported_games": [
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/StandardAwesome/bgee-modpack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/StandardAwesome/bgee-modpack/releases/download/v1.1.0/standard-awesome-modpack-v1.1.0.zip",
+      "github_repo": "StandardAwesome/bgee-modpack",
+      "release_tag": "v1.1.0",
+      "asset_glob": "standard-awesome-modpack-v1.1.0.zip",
+      "archive_type": "zip",
+      "sha256": "0a10bd95643d477179b54fd2bc6e5c899841a9d433c6b975a4565e7d6a1b6c03",
+      "size_bytes": 1494079
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Install Magical Books Merchant in Baldur's Gate (Torvael's Tomes)"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "More Content for Potion Merchant"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Additional Assassins"
+      }
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Install Intelligence Requirement to Read Stat Tomes"
+      }
+    },
+    {
+      "designated": 101,
+      "name": {
+        "en": "Install Extra Spell Sequencers"
+      }
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "Install More Cursed items"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

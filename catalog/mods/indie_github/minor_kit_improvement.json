@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "id": "minor_kit_improvement",
+  "name": "Minor Kit Improvement",
+  "publisher_id": "indie_github",
+  "authors": [
+    "shohysie"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "bio_discovery"
+  ],
+  "summary": "Minor Kit Improvement (Minor_Kit_Improvement). Discovered via BIO public index; pinned from official host.",
+  "version": "V0.4",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/shohysie/Minor_Kit_Improvement"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/shohysie/Minor_Kit_Improvement/releases/download/V0.4/Minor_Kit_Improvement.v0.4.7z",
+      "github_repo": "shohysie/Minor_Kit_Improvement",
+      "release_tag": "V0.4",
+      "asset_glob": "Minor_Kit_Improvement.v0.4.7z",
+      "archive_type": "7z",
+      "sha256": "17d77288daa50d03920c9cfbbd1b5c3c673ac7b72e8515c77e80c01baf81e319",
+      "size_bytes": 13847482
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Drunken Master"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Only improves the base class monk with no kit"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Improve monk with Balthazar' abilities",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Improves all monk kits, including installed monk kit MODs"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Improve monk with Balthazar' abilities",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Work as a new kit, the Honed Monk"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Improve monk with Balthazar' abilities",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Allowing monks to become Specialized (2 slots) with allowed weapons"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Allowing monks to use two-handed light weapons (staves and spears), supports mon"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Allowing monks to become Grand Master (5 slots) with allowed weapons"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Allowing monks to use two-handed light weapons (staves and spears), supports mon"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Allowing all bare-handed skills (e.g. Stunning Blow and Quivering Palm) of monks to be effective also on melee weapons. Supports monk kit MODs installed already"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Improved Wizard Slayer"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Allows Wizard Slayers to use potions normally"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Allows Wizard Slayers to wear bracers, belts, cloaks, and all items unusable by mages but equippable by pure-class warriors"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Shaman Hauler"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Enables manual control of Shaman-summoned spirits for a certain degree, and the shaman can immediately stop dancing to perform other actions"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Improved Beastmaster"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Dragon Disciple Reincarnation (Transforms into specified class and kit, disables original spellcasting, retains passive draconic traits: AC bonuses, Constitution, fire resistance, etc.)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Overhauls Dragon Disciple's passive progression rewards to align with 3rd Edition rules"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

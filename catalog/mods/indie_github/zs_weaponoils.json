@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "zs_weaponoils",
+  "name": "Weapon Oils",
+  "publisher_id": "indie_github",
+  "authors": [
+    "szaumoor"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items",
+    "bio_discovery"
+  ],
+  "summary": "Weapon Oils (zs_weaponoils). Discovered via BIO public index; pinned from official host.",
+  "version": "1.4.4a",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/szaumoor/ZS_WeaponOils"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/szaumoor/ZS_WeaponOils/releases/download/1.4.4a/ZS_WeaponOils_1.4.4a.zip",
+      "github_repo": "szaumoor/ZS_WeaponOils",
+      "release_tag": "1.4.4a",
+      "asset_glob": "ZS_WeaponOils_1.4.4a.zip",
+      "archive_type": "zip",
+      "sha256": "79a9275fe028c1d1e3dd9150ddf94d3e48bb85f82873cbbeea126dabdf21eac4",
+      "size_bytes": 1376801
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "Install oils and insert them into the world"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

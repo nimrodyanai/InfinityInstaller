@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "isaac_s_missile_storm",
+  "name": "Isaac's missile storm",
+  "publisher_id": "indie_github",
+  "authors": [
+    "shohysie"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Isaac's missile storm (Isaac's_Missile_Storm). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.8",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/shohysie/Isaac-s_Missile_Storm"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/shohysie/Isaac-s_Missile_Storm/archive/refs/tags/v0.8.zip",
+      "github_repo": "shohysie/Isaac-s_Missile_Storm",
+      "release_tag": "v0.8",
+      "asset_glob": "v0.8.zip",
+      "archive_type": "zip",
+      "sha256": "7d85d44e159dccb73cb70795d94681ef16d492c08f75a5de74bf0d65e1f9f7a4",
+      "size_bytes": 2079339
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Isaac's Missile Storm for BGEE series"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "isaac's_missile_storm"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "lfgp",
+  "name": "Lunia for Good Parties",
+  "publisher_id": "indie_github",
+  "authors": [
+    "bucketfulofsunshine"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Lunia for Good Parties (lfgp). Discovered via BIO public index; pinned from official host.",
+  "version": "V1.9.2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/bucketfulofsunshine/Lunia-For-Good-Parties"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/bucketfulofsunshine/Lunia-For-Good-Parties/archive/refs/tags/V1.9.2.zip",
+      "github_repo": "bucketfulofsunshine/Lunia-For-Good-Parties",
+      "release_tag": "V1.9.2",
+      "asset_glob": "V1.9.2.zip",
+      "archive_type": "zip",
+      "sha256": "f3ff4c736cd7bbf64abf68a34ebb813ced5b2d0fb888da71b5f89e16e0116f72",
+      "size_bytes": 5133769
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Lunia for Good Parties"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

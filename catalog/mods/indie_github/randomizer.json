@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "randomizer",
+  "name": "Randomizer",
+  "publisher_id": "indie_github",
+  "authors": [
+    "EIEIEI1903"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Randomizer (randomizer). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.1.0",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/EIEIEI1903/Baldurs-Gate-EE-RANDOMIZER"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/EIEIEI1903/Baldurs-Gate-EE-RANDOMIZER/releases/download/v0.1.0/Randomizer.-.Windows.v0.1.zip",
+      "github_repo": "EIEIEI1903/Baldurs-Gate-EE-RANDOMIZER",
+      "release_tag": "v0.1.0",
+      "asset_glob": "Randomizer.-.Windows.v0.1.zip",
+      "archive_type": "zip",
+      "sha256": "be99cf242175d6fa34b7b6803d8414bf45281f879d93260e240b650ca861c238",
+      "size_bytes": 5167350,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/EIEIEI1903/Baldurs-Gate-EE-RANDOMIZER/releases/download/v0.1.0/Randomizer.-.Linux.v0.1.zip",
+      "github_repo": "EIEIEI1903/Baldurs-Gate-EE-RANDOMIZER",
+      "release_tag": "v0.1.0",
+      "asset_glob": "Randomizer.-.Linux.v0.1.zip",
+      "archive_type": "zip",
+      "sha256": "9570cd904d97aced84972b4d7bdf7e35349ee1e321636ed5f4e20e7e26930a08",
+      "size_bytes": 5962500,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/EIEIEI1903/Baldurs-Gate-EE-RANDOMIZER/releases/download/v0.1.0/Randomizer.-.MacOS.v0.1.zip",
+      "github_repo": "EIEIEI1903/Baldurs-Gate-EE-RANDOMIZER",
+      "release_tag": "v0.1.0",
+      "asset_glob": "Randomizer.-.MacOS.v0.1.zip",
+      "archive_type": "zip",
+      "sha256": "1261254739959928e3fbf68d3a23b78716759d9d664cc3ac25585e384f143ebc",
+      "size_bytes": 4267227,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

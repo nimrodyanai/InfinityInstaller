@@ -1,0 +1,769 @@
+{
+  "schema_version": 1,
+  "id": "deitiesoffaerun",
+  "name": "Deities of Faerun",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Raduziel"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Deities of Faerun (DeitiesOffaerun). Discovered via BIO public index; pinned from official host.",
+  "version": "2.0",
+  "supported_games": [
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Raduziel/Deities-Of-Faerun"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Raduziel/Deities-Of-Faerun/archive/refs/tags/2.0.zip",
+      "github_repo": "Raduziel/Deities-Of-Faerun",
+      "release_tag": "2.0",
+      "asset_glob": "2.0.zip",
+      "archive_type": "zip",
+      "sha256": "d69e658c3df37c7c7cc340833aa4815c8d4b80f95a64c1f0e245e79905de55fe",
+      "size_bytes": 42165305
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Base Cleric Changes (required for all components)"
+      },
+      "label": "DeitiesOfFaerun-Main"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Use Kits' Colors"
+      },
+      "label": "DeitiesOfFaerun-KitsColors"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Spheres System (by Kjeron)"
+      },
+      "label": "DeitiesOfFaerun-SphereSystem"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Install kit: Heartwarder of Sune"
+      },
+      "label": "DeitiesOfFaerun-HeartwarderOfSune"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Install kit: Battleguard of Tempus"
+      },
+      "label": "DeitiesOfFaerun-BattleguardOfTempus"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Install kit: Strifeleader of Cyric"
+      },
+      "label": "DeitiesOfFaerun-StrifeleaderOfCyric",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Install kit: Nightcloak of Shar"
+      },
+      "label": "DeitiesOfFaerun-NightcloakOfShar"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Install kit: Alaghor of Clangeddin"
+      },
+      "label": "DeitiesOfFaerun-AlaghorOfClangeddin"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Install kit: Hoodwinker of Baravar"
+      },
+      "label": "DeitiesOfFaerun-HoodwinkerOfBaravar"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Install kit: Fastpaw of Baervan"
+      },
+      "label": "DeitiesOfFaerun-FastpawOfBaervan"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Install kit: Watcher of Helm"
+      },
+      "label": "DeitiesOfFaerun-WatcherOfHelm"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Install kit: Stormcaller of Talos"
+      },
+      "label": "DeitiesOfFaerun-StormcallerOfTalos"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Install kit: Dawnbringer of Lathander"
+      },
+      "label": "DeitiesOfFaerun-DawnbringerOfLathander"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Install kit: Holy Justice of Tyr"
+      },
+      "label": "DeitiesOfFaerun-HolyJusticeOfTyr"
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Install kit: Lorekeeper of Oghma"
+      },
+      "label": "DeitiesOfFaerun-LorekeeperOfOghma"
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Install kit: Painbearer of Ilmater"
+      },
+      "label": "DeitiesOfFaerun-PainbearerOfIlmater"
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Install kit: Dweomerkeeper of Mystra"
+      },
+      "label": "DeitiesOfFaerun-DweomerkeeperOfMystra"
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Install kit: Holy Champion of Torm"
+      },
+      "label": "DeitiesOfFaerun-HolyChampionOfTorm"
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Install kit: Silentwalker of Mask"
+      },
+      "label": "DeitiesOfFaerun-SilentwalkerOfMask"
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Install kit: Icevassal of Auril"
+      },
+      "label": "DeitiesOfFaerun-IcevassalOfAuril"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Install kit: Talon of Malar"
+      },
+      "label": "DeitiesOfFaerun-TalonOfMalar"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Install kit: Waveservant of Umberlee"
+      },
+      "label": "DeitiesOfFaerun-WaveservantOfUmberlee"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Install kit: Silverstar of Selune"
+      },
+      "label": "DeitiesOfFaerun-SilverstarOfSelune"
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Install kit: Malagent of Talona"
+      },
+      "label": "DeitiesOfFaerun-MalagentOfTalona"
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Install kit: Pain of Loviatar"
+      },
+      "label": "DeitiesOfFaerun-PainOfLoviatar"
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Install kit: Dreadruler of Bane"
+      },
+      "label": "DeitiesOfFaerun-DreadrulerOfBane"
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Install kit: Deathstalker of Bhaal"
+      },
+      "label": "DeitiesOfFaerun-DeathstalkerOfBhaal"
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Install kit: Gray One of Myrkul"
+      },
+      "label": "DeitiesOfFaerun-GrayOneOfMyrkul"
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "Install kit: Doomguide of Kelemvor"
+      },
+      "label": "DeitiesOfFaerun-DoomguideOfKelemvor",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Install kit: Magistrati of Azuth"
+      },
+      "label": "DeitiesOfFaerun-MagistratiOfAzuth"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Install kit: Doomscribe of Jergal"
+      },
+      "label": "DeitiesOfFaerun-DoomscribeOfJergal"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Install kit: Holy Strategist of The Red Knight"
+      },
+      "label": "DeitiesOfFaerun-HolyStrategistOfTheRedKnight",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Install kit: Bloodreaver of Garagos"
+      },
+      "label": "DeitiesOfFaerun-BloodreaverOfGaragos"
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Install kit: Seer of Savras"
+      },
+      "label": "DeitiesOfFaerun-SeerOfSavras"
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Install kit: Necrophant of Velsharoon"
+      },
+      "label": "DeitiesOfFaerun-NecrophantOfVelsharoon",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "Install kit: Mistcaller of Leira"
+      },
+      "label": "DeitiesOfFaerun-MistcallerOfLeira"
+    },
+    {
+      "designated": 36,
+      "name": {
+        "en": "Install kit: Luckbringer of Tymora"
+      },
+      "label": "DeitiesOfFaerun-LuckbringerOfTymora"
+    },
+    {
+      "designated": 37,
+      "name": {
+        "en": "Install kit: Black Finger of Beshaba"
+      },
+      "label": "DeitiesOfFaerun-BlackFingerOfBeshaba"
+    },
+    {
+      "designated": 38,
+      "name": {
+        "en": "Install kit: Doombringer of Hoar"
+      },
+      "label": "DeitiesOfFaerun-DoombringerOfHoar"
+    },
+    {
+      "designated": 39,
+      "name": {
+        "en": "Install kit: Windwalker of Shaundakul"
+      },
+      "label": "DeitiesOfFaerun-WindwalkerOfShaundakul"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Install kit: Wavetamer of Valkur"
+      },
+      "label": "DeitiesOfFaerun-WavetamerOfValkur"
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "Install kit: Darkwalker of Ibrandul"
+      },
+      "label": "DeitiesOfFaerun-DarkwalkerOfIbrandul"
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "Install kit: Pacifist of Eldath"
+      },
+      "label": "DeitiesOfFaerun-PacifistOfEldath"
+    },
+    {
+      "designated": 43,
+      "name": {
+        "en": "Install kit: Iceguardian of Ulutiu"
+      },
+      "label": "DeitiesOfFaerun-IceguardianOfUlutiu"
+    },
+    {
+      "designated": 44,
+      "name": {
+        "en": "Install kit: Woodwife of Shiallia"
+      },
+      "label": "DeitiesOfFaerun-WoodwifeOfShiallia"
+    },
+    {
+      "designated": 45,
+      "name": {
+        "en": "Install kit: Glyphscriber of Deneir"
+      },
+      "label": "DeitiesOfFaerun-GlyphscriberOfDeneir"
+    },
+    {
+      "designated": 46,
+      "name": {
+        "en": "Install kit: Trailblazer of Marthammor"
+      },
+      "label": "DeitiesOfFaerun-TrailblazerOfMarthammor"
+    },
+    {
+      "designated": 47,
+      "name": {
+        "en": "Install kit: Hawkeye of Solonor"
+      },
+      "label": "DeitiesOfFaerun-HawkeyeOfSolonor"
+    },
+    {
+      "designated": 48,
+      "name": {
+        "en": "Install kit: Horn Guard of Yondalla"
+      },
+      "label": "DeitiesOfFaerun-HornGuardOfYondalla"
+    },
+    {
+      "designated": 49,
+      "name": {
+        "en": "Install kit: Bloodstalker of Urdlen"
+      },
+      "label": "DeitiesOfFaerun-BloodstalkerOfUrdlen"
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Install kit: Luckmaiden of Haela"
+      },
+      "label": "DeitiesOfFaerun-LuckmaidenOfHaela"
+    },
+    {
+      "designated": 51,
+      "name": {
+        "en": "Install kit: Truesword of Arvoreen"
+      },
+      "label": "DeitiesOfFaerun-TrueswordOfArvoreen"
+    },
+    {
+      "designated": 52,
+      "name": {
+        "en": "Install kit: Glitterbright of Garl"
+      },
+      "label": "DeitiesOfFaerun-GlitterbrightOfGarl"
+    },
+    {
+      "designated": 53,
+      "name": {
+        "en": "Install kit: Arachne of Lolth"
+      },
+      "label": "DeitiesOfFaerun-ArachneOfLolth"
+    },
+    {
+      "designated": 54,
+      "name": {
+        "en": "Install kit: Bloodspear of Gruumsh"
+      },
+      "label": "DeitiesOfFaerun-EyeOfGruumsh"
+    },
+    {
+      "designated": 55,
+      "name": {
+        "en": "Install kit: Feywarden of Corellon"
+      },
+      "label": "DeitiesOfFaerun-FeywardenOfCorellon"
+    },
+    {
+      "designated": 56,
+      "name": {
+        "en": "Install kit: Sonnlinor of Moradin"
+      },
+      "label": "DeitiesOfFaerun-SonnlinorOfMoradin"
+    },
+    {
+      "designated": 57,
+      "name": {
+        "en": "Aerie, the Fastpaw of Baervan"
+      },
+      "label": "DeitiesOfFaerun-FaspawnOfBaervan-Aerie",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 58,
+      "name": {
+        "en": "Quayle, the Hoodwinker of Baravar"
+      },
+      "label": "DeitiesOfFaerun-HoodwinkerOfBaravar-Quayle",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 59,
+      "name": {
+        "en": "Glint, the Hoodwinker of Baravar"
+      },
+      "label": "DeitiesOfFaerun-HoodwinkerOfBaravar-Glint"
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Yeslick, the Alaghar of Clangeddin"
+      },
+      "label": "DeitiesOfFaerun-AlagharOfClangeddin-Yeslick",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 61,
+      "name": {
+        "en": "Tiax, the Strifeleader of Cyric"
+      },
+      "label": "DeitiesOfFaerun-StrifeleaderOfCyric-Tiax",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 62,
+      "name": {
+        "en": "Anomen, the Watcher of Helm"
+      },
+      "label": "DeitiesOfFaerun-WatcherOfHelm-Anomen",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 63,
+      "name": {
+        "en": "Branwen, the Battleguard of Tempus"
+      },
+      "label": "DeitiesOfFaerun-BattleguardOfTempus-Branwen",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 64,
+      "name": {
+        "en": "Viconia, the Nightcloak of Shar"
+      },
+      "label": "DeitiesOfFaerun-NightcloakOfShar-Viconia",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 65,
+      "name": {
+        "en": "Tenya, the Waveservant of Umberlee"
+      },
+      "label": "DeitiesOfFaerun-WaveservantOfUmberlee-Tenya",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 66,
+      "name": {
+        "en": "Drake, the Holy Justice of Tyr"
+      },
+      "label": "DeitiesOfFaerun-HolyJusticeOfTyr-Drake",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 67,
+      "name": {
+        "en": "Shar-Teel, the Bloodreaver of Garagos"
+      },
+      "label": "DeitiesOfFaerun-BloodreaverOfGaragos-Shar-Teel",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 68,
+      "name": {
+        "en": "Gavin, the Dawnbringer of Lathander"
+      },
+      "label": "DeitiesOfFaerun-DawnbringerOfLathander-Gavin",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 69,
+      "name": {
+        "en": "Dusky, the Silentwalker of Mask"
+      },
+      "label": "DeitiesOfFaerun-SilentwalkerOfMask-Dusky"
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "Yvette, the Heartwarder of Sune"
+      },
+      "label": "DeitiesOfFaerun-HeartwarderOfSune-Yvette",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 71,
+      "name": {
+        "en": "Helarine, the Doomguide of Kelemvor"
+      },
+      "label": "DeitiesOfFaerun-DoomguideOfKelemvor-Helarine",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 72,
+      "name": {
+        "en": "Finch, the Glyphscriber of Deneir"
+      },
+      "label": "DeitiesOfFaerun-GlyphscriberOfDeneir-Finch",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 73,
+      "name": {
+        "en": "Turald, the Trailblazer of Marthammor"
+      },
+      "label": "DeitiesOfFaerun-TrailblazerOfMarthammor-Turald"
+    },
+    {
+      "designated": 74,
+      "name": {
+        "en": "Korin, the Hawkeye of Solonor Thelandira"
+      },
+      "label": "DeitiesOfFaerun-HawkeyeOfSolonor-Korin"
+    },
+    {
+      "designated": 75,
+      "name": {
+        "en": "Nephele, the Horn Guard of Yondalla"
+      },
+      "label": "DeitiesOfFaerun-HornGuardOfYondalla-Nephele",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 76,
+      "name": {
+        "en": "Helga, the Luckmaiden of Haela"
+      },
+      "label": "DeitiesOfFaerun-LuckmaidenOfHaela-Helga",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 77,
+      "name": {
+        "en": "Mazzy, the Truesword of Arvoreen"
+      },
+      "label": "DeitiesOfFaerun-TrueswordOfArvoreen-Mazzy",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 78,
+      "name": {
+        "en": "Dave, the Stormcaller of Talos"
+      },
+      "label": "DeitiesOfFaerun-StormcallerOfTalos-Dave",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 79,
+      "name": {
+        "en": "Jetlaya, the Dawnbringer of Lathander"
+      },
+      "label": "DeitiesOfFaerun-DawnbringerOfLathander-Jetlaya",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "T'viy, the Bloodstalker of Urdlen"
+      },
+      "label": "DeitiesOfFaerun-BloodstalkerOfUrdlen-Tviy"
+    },
+    {
+      "designated": 81,
+      "name": {
+        "en": "Athanasios, the Battleguard of Tempus"
+      },
+      "label": "DeitiesOfFaerun-BattleguardOfTempus-Athanasios"
+    },
+    {
+      "designated": 82,
+      "name": {
+        "en": "Osprey, the Glyphscriber of Deneir"
+      },
+      "label": "DeitiesOfFaerun-GlyphscriberOfDeneir-Osprey",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 83,
+      "name": {
+        "en": "Cassia, the Watcher of Helm"
+      },
+      "label": "DeitiesOfFaerun-WatcherOfHelm-Cassia"
+    },
+    {
+      "designated": 84,
+      "name": {
+        "en": "Strongholds Alterings (by Kjeron) - Requires the respective kit component"
+      },
+      "label": "DeitiesOfFaerun-StrongholdAlterings",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 85,
+      "name": {
+        "en": "PnP Dragon Armor"
+      },
+      "label": "DeitiesOfFaerun-PnPDragonArmor"
+    },
+    {
+      "designated": 86,
+      "name": {
+        "en": "Kit's Restrictions"
+      },
+      "label": "DeitiesOfFaerun-KitsRestrictions"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

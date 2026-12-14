@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "nerfed_ankheg_armor",
+  "name": "Nerfed Ankheg Armor",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Erg-os"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Nerfed Ankheg Armor (Nerfed_Ankheg_Armor). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.1",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Erg-os/Nerfed_Ankheg_Armor"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Erg-os/Nerfed_Ankheg_Armor/releases/download/v1.1/Nerfed_Ankheg_Armor_v1_1.zip",
+      "github_repo": "Erg-os/Nerfed_Ankheg_Armor",
+      "release_tag": "v1.1",
+      "asset_glob": "Nerfed_Ankheg_Armor_v1_1.zip",
+      "archive_type": "zip",
+      "sha256": "55dcbfe2ed41ca0c24ce06ee977c151f7547c490a0f90a0978860b3b9e213e73",
+      "size_bytes": 889252
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Plain Ankheg Armor"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Nerfed Ankheg Armor",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Ankheg Armor +1"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Nerfed Ankheg Armor",
+      "supported_games": [
+        "BGEE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

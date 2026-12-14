@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "improvedanvil",
+  "name": "Improved Anvil",
+  "publisher_id": "indie_github",
+  "authors": [
+    "critto-bg"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Improved Anvil (ImprovedAnvil). Discovered via BIO public index; pinned from official host.",
+  "version": "7.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/critto-bg/ImprovedAnvil"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/critto-bg/ImprovedAnvil/archive/refs/tags/7.0.zip",
+      "github_repo": "critto-bg/ImprovedAnvil",
+      "release_tag": "7.0",
+      "asset_glob": "7.0.zip",
+      "archive_type": "zip",
+      "sha256": "69b503f324f7ab94de02394c1488f19d0be05a2b9697a6f76295b45dca2a1844",
+      "size_bytes": 70659122
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Improved Anvil"
+      },
+      "supported_games": [
+        "BG2EE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

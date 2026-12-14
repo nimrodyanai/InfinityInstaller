@@ -1,0 +1,2584 @@
+{
+  "schema_version": 1,
+  "id": "zstweaks",
+  "name": "ZSTweaks",
+  "publisher_id": "indie_github",
+  "authors": [
+    "szaumoor"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "ZSTweaks (ZSTweaks). Discovered via BIO public index; pinned from official host.",
+  "version": "1.7.0c",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/szaumoor/ZSTweaks"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/szaumoor/ZSTweaks/releases/download/1.7.0c/win-ZSTweaks-1.7.0c.zip",
+      "github_repo": "szaumoor/ZSTweaks",
+      "release_tag": "1.7.0c",
+      "asset_glob": "win-ZSTweaks-1.7.0c.zip",
+      "archive_type": "zip",
+      "sha256": "3fd4012c753a45bf44bc717a7fcd30d54d79d842eb7e3efb08234bbdd6a76c13",
+      "size_bytes": 3991639,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/szaumoor/ZSTweaks/releases/download/1.7.0c/lin-ZSTweaks-1.7.0c.zip",
+      "github_repo": "szaumoor/ZSTweaks",
+      "release_tag": "1.7.0c",
+      "asset_glob": "lin-ZSTweaks-1.7.0c.zip",
+      "archive_type": "zip",
+      "sha256": "be60b1c8307bdbc7d2987f2211198d9ed0942885e1eda5f07534496508e344ba",
+      "size_bytes": 2723763,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/szaumoor/ZSTweaks/releases/download/1.7.0c/mac-ZSTweaks-1.7.0c.zip",
+      "github_repo": "szaumoor/ZSTweaks",
+      "release_tag": "1.7.0c",
+      "asset_glob": "mac-ZSTweaks-1.7.0c.zip",
+      "archive_type": "zip",
+      "sha256": "1903c8f14f5e978cf9a2845f059c0e0e9954805c2bae7ff897183d4d614693de",
+      "size_bytes": 2723763,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 103,
+      "name": {
+        "en": "Install user-selected components in the General group"
+      },
+      "label": "zs_tw_general"
+    },
+    {
+      "designated": 120,
+      "name": {
+        "en": "Make conjured magical weapons grant 2 APR by default"
+      },
+      "label": "zs_tw_magic_weapons"
+    },
+    {
+      "designated": 443,
+      "name": {
+        "en": "Make \"Symbol, X\" spells slightly more powerful and rebalance the enemy versions"
+      },
+      "label": "zs_tw_symbol_spells"
+    },
+    {
+      "designated": 1120,
+      "name": {
+        "en": "Make some weapon categories suffer penalties to backstabbing for balance"
+      },
+      "label": "zs_tw_bs_penalties"
+    },
+    {
+      "designated": 1121,
+      "name": {
+        "en": "Make flails and morning stars always inflict some piercing damage"
+      },
+      "label": "zs_tw_flails"
+    },
+    {
+      "designated": 1150,
+      "name": {
+        "en": "Make some weapon categories adjust their damage configuration"
+      },
+      "label": "zs_tw_wpn_dice"
+    },
+    {
+      "designated": 1361,
+      "name": {
+        "en": "Make axes or halberds deal extra damage on critical hits"
+      },
+      "label": "zs_tw_ax_halberd"
+    },
+    {
+      "designated": 1362,
+      "name": {
+        "en": "Make maces, clubs, and hammers damage the target's AC temporarily"
+      },
+      "label": "zs_tw_blunt_ac"
+    },
+    {
+      "designated": 1435,
+      "name": {
+        "en": "Make darts faster and with longer range"
+      },
+      "label": "zs_tw_darts"
+    },
+    {
+      "designated": 1440,
+      "name": {
+        "en": "Make daggers get extra features to compensate for low damage"
+      },
+      "label": "zs_tw_dagger_boost"
+    },
+    {
+      "designated": 1450,
+      "name": {
+        "en": "Make thief weapons able to do 'Finesse' damage when used by pure rogues"
+      },
+      "label": "zs_tw_finesse"
+    },
+    {
+      "designated": 1533,
+      "name": {
+        "en": "Make some wands more balanced"
+      },
+      "label": "zs_tw_wands"
+    },
+    {
+      "designated": 1534,
+      "name": {
+        "en": "Make some potions more balanced or useful"
+      },
+      "label": "zs_tw_potions"
+    },
+    {
+      "designated": 1537,
+      "name": {
+        "en": "Make poison-curing spells cast instantly & protect vs. poison briefly"
+      },
+      "label": "zs_tw_cure_poison_spl"
+    },
+    {
+      "designated": 1650,
+      "name": {
+        "en": "Make mage robes without cloaks cloaked"
+      },
+      "label": "zs_tw_robe_appearance"
+    },
+    {
+      "designated": 1541,
+      "name": {
+        "en": "Make vorpal hits fail if target has stoneskins"
+      },
+      "label": "zs_tw_vorpal"
+    },
+    {
+      "designated": 1538,
+      "name": {
+        "en": "Make jewelry more valuable"
+      },
+      "label": "zs_tw_jewelry"
+    },
+    {
+      "designated": 1539,
+      "name": {
+        "en": "Make more classes able to use scrolls freely"
+      },
+      "label": "zs_tw_scroll_usability"
+    },
+    {
+      "designated": 1544,
+      "name": {
+        "en": "Make scrolls always cast at the character level regardless of class"
+      },
+      "label": "zs_tw_scroll_char_lvl"
+    },
+    {
+      "designated": 1545,
+      "name": {
+        "en": "Make character stats more streamlined or interesting"
+      },
+      "label": "zs_char_stats"
+    },
+    {
+      "designated": 1546,
+      "name": {
+        "en": "Make shield types more distinct and change shield usability"
+      },
+      "label": "zs_tw_shields"
+    },
+    {
+      "designated": 1547,
+      "name": {
+        "en": "Make Protection from Undead more balanced"
+      },
+      "label": "zs_tw_prot_undead"
+    },
+    {
+      "designated": 1600,
+      "name": {
+        "en": "Make everyone able to perform omnidirectional backstabs"
+      },
+      "label": "zs_tw_backstab_rules"
+    },
+    {
+      "designated": 1360,
+      "name": {
+        "en": "Make Light Crossbows get +1/2 more APR"
+      },
+      "label": "zs_tw_light_xbows"
+    },
+    {
+      "designated": 1329,
+      "name": {
+        "en": "Make disrupt undead weapons more balanced and closer to PnP rules"
+      },
+      "label": "zs_tw_disrupt_wpns"
+    },
+    {
+      "designated": 1397,
+      "name": {
+        "en": "Make rangers, thieves, and monks hit harder with ranged weapons if invisible"
+      },
+      "label": "zs_tw_ranged_sneak"
+    },
+    {
+      "designated": 1548,
+      "name": {
+        "en": "Make Void-weapons slightly more effective and logical"
+      },
+      "label": "zs_tw_voidweapons"
+    },
+    {
+      "designated": 1532,
+      "name": {
+        "en": "Make bracers, belts and boots grant +1 HP, so even unenchanted variants have an actual use"
+      },
+      "label": "zs_tw_unenchanted_gear"
+    },
+    {
+      "designated": 1559,
+      "name": {
+        "en": "Make Protection From Magic scroll not a cheesy way to dispel all magic from an enemy"
+      },
+      "label": "zs_tw_prot_magic"
+    },
+    {
+      "designated": 582,
+      "name": {
+        "en": "Make True Sight dispel illusions once per second instead of once per round"
+      },
+      "label": "zs_tw_true_sight"
+    },
+    {
+      "designated": 592,
+      "name": {
+        "en": "Make created characters susceptible to morale failure instead of fearless by default"
+      },
+      "label": "zs_tw_morale_failure"
+    },
+    {
+      "designated": 1001,
+      "name": {
+        "en": "Install user-selected components in the Gear group"
+      },
+      "label": "zs_tw_gear"
+    },
+    {
+      "designated": 1170,
+      "name": {
+        "en": "Make Shadow Dragon Scale behave less like a Black Dragon Scale"
+      },
+      "label": "zs_tw_shadow_dragon_armor"
+    },
+    {
+      "designated": 1171,
+      "name": {
+        "en": "Make Silver Dragon Scale also grant 40% cold resistance"
+      },
+      "label": "zs_tw_silver_dragon_armor"
+    },
+    {
+      "designated": 1172,
+      "name": {
+        "en": "Make Rings of Elemental Control more powerful"
+      },
+      "label": "zs_tw_rings_elem_control"
+    },
+    {
+      "designated": 1173,
+      "name": {
+        "en": "Make Ring of Gaxx's improved haste last 2 rounds"
+      },
+      "label": "zs_tw_gaxx_rings"
+    },
+    {
+      "designated": 1174,
+      "name": {
+        "en": "Make Heartwood Ring grant spell slots and regeneration"
+      },
+      "label": "zs_tw_heartwood_ring"
+    },
+    {
+      "designated": 1180,
+      "name": {
+        "en": "Make Ring of Danger Sense grant defensive traits"
+      },
+      "label": "zs_tw_ring_danger_sense"
+    },
+    {
+      "designated": 1316,
+      "name": {
+        "en": "Make Mercykiller Ring more useful for pure thieves and rangers"
+      },
+      "label": "zs_tw_mercykiller_ring"
+    },
+    {
+      "designated": 1317,
+      "name": {
+        "en": "Make the basic arcane robes more remarkable"
+      },
+      "label": "zs_tw_mage_robes_buff"
+    },
+    {
+      "designated": 1560,
+      "name": {
+        "en": "Make Belt of Skillful Blade also improve piercing damage"
+      },
+      "label": "zs_tw_belt_blade"
+    },
+    {
+      "designated": 1561,
+      "name": {
+        "en": "Make Cloak of the Stars more useful"
+      },
+      "label": "zs_tw_cloak_star"
+    },
+    {
+      "designated": 1570,
+      "name": {
+        "en": "Make Eyes of the Beholder better and grant immunity to matching rays"
+      },
+      "label": "zs_tw_eyes_beholder"
+    },
+    {
+      "designated": 1610,
+      "name": {
+        "en": "Make Robe of Invocation increase elemental damage and defense"
+      },
+      "label": "zs_tw_robe_invocation"
+    },
+    {
+      "designated": 1620,
+      "name": {
+        "en": "Make Thayan Circlet more interesting for wild mages"
+      },
+      "label": "zs_tw_thayan_circlet"
+    },
+    {
+      "designated": 1651,
+      "name": {
+        "en": "Make Studded Leather of Thorns cause some piercing damage too"
+      },
+      "label": "zs_tw_leather_thorns"
+    },
+    {
+      "designated": 1652,
+      "name": {
+        "en": "Make Grandmaster's Armor better and grant perks to backstabbers"
+      },
+      "label": "zs_tw_grandmaster_armor"
+    },
+    {
+      "designated": 1653,
+      "name": {
+        "en": "Make Thieves' Hood better and grant perks to single-classed thieves"
+      },
+      "label": "zs_tw_thieves_hood"
+    },
+    {
+      "designated": 1654,
+      "name": {
+        "en": "Make Star-Strewn Boots better and favor Inquisitors too"
+      },
+      "label": "zs_tw_star_strewn_boots"
+    },
+    {
+      "designated": 1655,
+      "name": {
+        "en": "Make Crown of Lies more consequential when used"
+      },
+      "label": "zs_tw_crown_lies"
+    },
+    {
+      "designated": 1656,
+      "name": {
+        "en": "Make the Helmet of Dumathoin slightly more powerful"
+      },
+      "label": "zs_tw_helm_dumathoin"
+    },
+    {
+      "designated": 1657,
+      "name": {
+        "en": "Make The Visage grant Aura of Despair once per day and improve powers"
+      },
+      "label": "zs_tw_visage"
+    },
+    {
+      "designated": 1658,
+      "name": {
+        "en": "Make Dragon Helm add protection against acid and saves vs. breath"
+      },
+      "label": "zs_tw_dragon_helm"
+    },
+    {
+      "designated": 1659,
+      "name": {
+        "en": "Make the Helm of the Rock more protective and commanding"
+      },
+      "label": "zs_tw_helm_rock"
+    },
+    {
+      "designated": 1661,
+      "name": {
+        "en": "Make Cloak of the Sewers also protect vs. poison"
+      },
+      "label": "zs_tw_cloak_sewers"
+    },
+    {
+      "designated": 1662,
+      "name": {
+        "en": "Make Montolio's Cloak grant extra perks to rangers"
+      },
+      "label": "zs_tw_montolio_cloak"
+    },
+    {
+      "designated": 1663,
+      "name": {
+        "en": "Make Sandthief Ring consistently grant one use of invisibility per day"
+      },
+      "label": "zs_tw_sandthief_ring_bgee"
+    },
+    {
+      "designated": 1664,
+      "name": {
+        "en": "Make ioun stones and/or circlets protect vs. critical hits"
+      },
+      "label": "zs_tw_ioun_stone_circlets_crits"
+    },
+    {
+      "designated": 1665,
+      "name": {
+        "en": "Make ioun stones and circlets a bit more interesting or powerful"
+      },
+      "label": "zs_tw_ioun_stone_overhaul"
+    },
+    {
+      "designated": 1666,
+      "name": {
+        "en": "Make Bracers of Blinding more generally useful for everyone"
+      },
+      "label": "zs_tw_blinding_bracers"
+    },
+    {
+      "designated": 1667,
+      "name": {
+        "en": "Make Xarrnous's Second Sword Arm also add +1 damage"
+      },
+      "label": "zs_tw_xarrnous_2nd_sword_arm"
+    },
+    {
+      "designated": 1668,
+      "name": {
+        "en": "Make The Dale's Protector slightly more powerful and open to all classes"
+      },
+      "label": "zs_tw_dales_protector"
+    },
+    {
+      "designated": 1669,
+      "name": {
+        "en": "Make Gauntlets of Extraordinary Specialization improve THAC0 by 2 and open to all classes"
+      },
+      "label": "zs_tw_gauntlets_extra_spec"
+    },
+    {
+      "designated": 1671,
+      "name": {
+        "en": "Make The Eyes of Truth add a bonus to Detect Illusions and Find Traps"
+      },
+      "label": "zs_tw_helm_truth"
+    },
+    {
+      "designated": 1672,
+      "name": {
+        "en": "Make Stalker Gauntlets also benefit Bounty Hunters and Shadowdancers"
+      },
+      "label": "zs_tw_stalker_gauntlets"
+    },
+    {
+      "designated": 1673,
+      "name": {
+        "en": "Make Blessed Bracers more powerful"
+      },
+      "label": "zs_tw_blessed_bracers"
+    },
+    {
+      "designated": 1674,
+      "name": {
+        "en": "Make Whispers of Silence improve stealth and damage from stealth"
+      },
+      "label": "zs_tw_whispers_silence"
+    },
+    {
+      "designated": 1675,
+      "name": {
+        "en": "Make Cloak of Displacement add +5% damage resistance"
+      },
+      "label": "zs_tw_cloak_displacement"
+    },
+    {
+      "designated": 1676,
+      "name": {
+        "en": "Make Skull of Death add casting of Finger of Death and protect vs. necromantic death effects"
+      },
+      "label": "zs_tw_skull_death"
+    },
+    {
+      "designated": 1677,
+      "name": {
+        "en": "Make Wondrous Gloves Wondrous"
+      },
+      "label": "zs_tw_wondrous_gloves"
+    },
+    {
+      "designated": 1678,
+      "name": {
+        "en": "Make Senses of the Cat imbue the user with more cat-like features"
+      },
+      "label": "zs_tw_boots_senses_cat"
+    },
+    {
+      "designated": 1679,
+      "name": {
+        "en": "Make the Horn of Kazgaroth more useful and unique"
+      },
+      "label": "zs_tw_horn_kazgaroth"
+    },
+    {
+      "designated": 1190,
+      "name": {
+        "en": "Make Rod of Lordly Might usable by any class and more powerful"
+      },
+      "label": "zs_tw_rod_might"
+    },
+    {
+      "designated": 1195,
+      "name": {
+        "en": "Make Gloves of Healing worth more than what you get by selling them"
+      },
+      "label": "zs_tw_gloves_healing"
+    },
+    {
+      "designated": 1197,
+      "name": {
+        "en": "Make a number of quest items functionally useful"
+      },
+      "label": "zs_tw_misc_items_functional_additions"
+    },
+    {
+      "designated": 1198,
+      "name": {
+        "en": "Make Ring of the Crusade grant combat bonuses vs. demons and devils"
+      },
+      "label": "zs_tw_ring_crusade"
+    },
+    {
+      "designated": 1203,
+      "name": {
+        "en": "Make Girdle of Fortitude more generally useful"
+      },
+      "label": "zs_tw_girdle_fortitude"
+    },
+    {
+      "designated": 1204,
+      "name": {
+        "en": "Make Rhino Beetle Gear have a more balanced set of resistances"
+      },
+      "label": "zs_tw_rhino_beetle_gear"
+    },
+    {
+      "designated": 1206,
+      "name": {
+        "en": "Make Ring of Purity benefit the good-aligned more"
+      },
+      "label": "zs_tw_ring_purity"
+    },
+    {
+      "designated": 1207,
+      "name": {
+        "en": "Make Protector of the Second more powerful when used by rangers"
+      },
+      "label": "zs_tw_protector_second"
+    },
+    {
+      "designated": 1208,
+      "name": {
+        "en": "Make Karajah's Life and Death more unique inspired by the description"
+      },
+      "label": "zs_tw_karajah_leather_armor"
+    },
+    {
+      "designated": 1209,
+      "name": {
+        "en": "Make The Night's Gift +5 a bit more interesting as an armor"
+      },
+      "label": "zs_tw_night_gift_armor"
+    },
+    {
+      "designated": 1211,
+      "name": {
+        "en": "Make Orc Leathers grant special bonuses to half-orc wearers"
+      },
+      "label": "zs_tw_orc_leathers"
+    },
+    {
+      "designated": 1212,
+      "name": {
+        "en": "Make Skin of the Ghoul +4 protect against all kinds of paralysis"
+      },
+      "label": "zs_tw_skin_ghoul"
+    },
+    {
+      "designated": 1213,
+      "name": {
+        "en": "Make Armor of Deep Night +4 more unique inspired by the backstory"
+      },
+      "label": "zs_tw_armor_deep_night"
+    },
+    {
+      "designated": 1214,
+      "name": {
+        "en": "Make Armor of the Viper more interesting"
+      },
+      "label": "zs_tw_armor_viper"
+    },
+    {
+      "designated": 1215,
+      "name": {
+        "en": "Make Aeger's Hide more powerful when used by Barbarians"
+      },
+      "label": "zs_tw_aegers_hide"
+    },
+    {
+      "designated": 1216,
+      "name": {
+        "en": "Make Ankheg's Plate grant 20% acid resistance"
+      },
+      "label": "zs_tw_ankhegs_plate"
+    },
+    {
+      "designated": 1217,
+      "name": {
+        "en": "Make Hayes' Robe grant +1 to Armor Class and casting speed to wild mages"
+      },
+      "label": "zs_tw_hayes_robe"
+    },
+    {
+      "designated": 1218,
+      "name": {
+        "en": "Make the Plate of the Dark not just a generic +1 full plate"
+      },
+      "label": "zs_tw_plate_dark"
+    },
+    {
+      "designated": 1271,
+      "name": {
+        "en": "Make the belt of gender inversion give a bonus vs. the original gender"
+      },
+      "label": "zs_tw_girdle_gender"
+    },
+    {
+      "designated": 1291,
+      "name": {
+        "en": "Make Shakti Figurine last longer and more powerful"
+      },
+      "label": "zs_tw_shakti_figurine"
+    },
+    {
+      "designated": 1331,
+      "name": {
+        "en": "Make Doomplate an armor for those that want to RIP. AND. TEAR."
+      },
+      "label": "zs_tw_doomplate"
+    },
+    {
+      "designated": 1333,
+      "name": {
+        "en": "Make the Robe of Vecna the Robe of Larloch"
+      },
+      "label": "zs_tw_robe_vecna"
+    },
+    {
+      "designated": 1334,
+      "name": {
+        "en": "Make Ashen Scales more unique beyond enchantment level"
+      },
+      "label": "zs_tw_ashen_scales"
+    },
+    {
+      "designated": 1335,
+      "name": {
+        "en": "Make Crimson Chain more unique beyond enchantment level"
+      },
+      "label": "zs_tw_crimson_chain"
+    },
+    {
+      "designated": 1336,
+      "name": {
+        "en": "Make Cowl of the Stars more useful"
+      },
+      "label": "zs_tw_cowl_stars"
+    },
+    {
+      "designated": 1351,
+      "name": {
+        "en": "Make Tzu-Zan's bracers a better competitor to Gauntlets of Crushing"
+      },
+      "label": "zs_tw_tzu_zan_bracers"
+    },
+    {
+      "designated": 1365,
+      "name": {
+        "en": "Make Shield of Balduran less of an auto-win item"
+      },
+      "label": "zs_tw_shield_balduran"
+    },
+    {
+      "designated": 1366,
+      "name": {
+        "en": "Make Helm of Balduran work as it does in BG3"
+      },
+      "label": "zs_tw_helm_balduran"
+    },
+    {
+      "designated": 1369,
+      "name": {
+        "en": "Make Fallorain's Plate +1 more distinctive"
+      },
+      "label": "zs_tw_fallorain_plate"
+    },
+    {
+      "designated": 1373,
+      "name": {
+        "en": "Make Pride of the Legion +2 more distinctive"
+      },
+      "label": "zs_tw_pride_legion"
+    },
+    {
+      "designated": 1375,
+      "name": {
+        "en": "Make Armor of the Hart +3 more distinctive"
+      },
+      "label": "zs_tw_armor_hart"
+    },
+    {
+      "designated": 1385,
+      "name": {
+        "en": "Make T'rachie's Plate +5 more distinctive"
+      },
+      "label": "zs_tw_trachies_plate"
+    },
+    {
+      "designated": 1404,
+      "name": {
+        "en": "Make Jester's Chain +4 more distinctive"
+      },
+      "label": "zs_tw_jester_chain"
+    },
+    {
+      "designated": 999,
+      "name": {
+        "en": "Install user-selected components in the Daggers group"
+      },
+      "label": "zs_tw_daggers"
+    },
+    {
+      "designated": 1000,
+      "name": {
+        "en": "Make throwing poisoned daggers less rare and more likely to poison enemies"
+      },
+      "label": "zs_tw_poisoned_throw_dagg"
+    },
+    {
+      "designated": 1130,
+      "name": {
+        "en": "Make Bone Blade not just a plain +4 dagger"
+      },
+      "label": "zs_tw_bone_blade"
+    },
+    {
+      "designated": 1140,
+      "name": {
+        "en": "Make Dagger of the Star more powerful"
+      },
+      "label": "zs_tw_dagger_star"
+    },
+    {
+      "designated": 1490,
+      "name": {
+        "en": "Make Neb's Nasty Cutter never run out of poison"
+      },
+      "label": "zs_tw_nebs_dagger"
+    },
+    {
+      "designated": 1630,
+      "name": {
+        "en": "Make The Jade's Fang more powerful"
+      },
+      "label": "zs_tw_jade_fang"
+    },
+    {
+      "designated": 1660,
+      "name": {
+        "en": "Make Heart of the Golem +2 more unique based on the description"
+      },
+      "label": "zs_tw_heart_golem"
+    },
+    {
+      "designated": 1670,
+      "name": {
+        "en": "Make Werebane more effective vs. lycanthropes"
+      },
+      "label": "zs_tw_werebane"
+    },
+    {
+      "designated": 1680,
+      "name": {
+        "en": "Make Stiletto of Demarchess more sadistically powerful"
+      },
+      "label": "zs_tw_stiletto_demarchess"
+    },
+    {
+      "designated": 1681,
+      "name": {
+        "en": "Make Elements' Fury more powerful"
+      },
+      "label": "zs_tw_elements_fury"
+    },
+    {
+      "designated": 1682,
+      "name": {
+        "en": "Make Acid-Etched Dagger a more powerful +3 weapon"
+      },
+      "label": "zs_tw_acid_etched_dagger"
+    },
+    {
+      "designated": 1683,
+      "name": {
+        "en": "Make Gemblade more worth hanging onto for wizards"
+      },
+      "label": "zs_tw_gemblade"
+    },
+    {
+      "designated": 1684,
+      "name": {
+        "en": "Make basic throwing daggers usable as melee weapons"
+      },
+      "label": "zs_tw_throw_dagg_melee"
+    },
+    {
+      "designated": 1686,
+      "name": {
+        "en": "Make Life-Stealer +4 a more powerful cursed weapon"
+      },
+      "label": "zs_tw_life_stealer"
+    },
+    {
+      "designated": 1530,
+      "name": {
+        "en": "Make throwing dagger's damage standardized"
+      },
+      "label": "zs_tw_throw_dagg_dice_fix"
+    },
+    {
+      "designated": 1563,
+      "name": {
+        "en": "Make Dagger of Venom slightly more powerful"
+      },
+      "label": "zs_tw_dagger_venom"
+    },
+    {
+      "designated": 1199,
+      "name": {
+        "en": "Install user-selected components in the Two-handed group"
+      },
+      "label": "zs_tw_two_handed_weapons"
+    },
+    {
+      "designated": 1200,
+      "name": {
+        "en": "Make Ixil's Spike allow Haste and Improved Haste and improve it slightly"
+      },
+      "label": "zs_tw_ixils_spike"
+    },
+    {
+      "designated": 1201,
+      "name": {
+        "en": "Make Lilarcor have a chance of causing confusion on hit"
+      },
+      "label": "zs_tw_lilarcor"
+    },
+    {
+      "designated": 1202,
+      "name": {
+        "en": "Make Warblade slightly more unique and potent when used by barbarians"
+      },
+      "label": "zs_tw_warblade"
+    },
+    {
+      "designated": 1280,
+      "name": {
+        "en": "Make Carsomyr more balanced and affect all evil"
+      },
+      "label": "zs_tw_carsomyr"
+    },
+    {
+      "designated": 1300,
+      "name": {
+        "en": "Make Silver Sword more unique"
+      },
+      "label": "zs_tw_silver_sword"
+    },
+    {
+      "designated": 1318,
+      "name": {
+        "en": "Make Flame of the North able to kill trolls and affect all evil"
+      },
+      "label": "zs_tw_flame_north"
+    },
+    {
+      "designated": 1390,
+      "name": {
+        "en": "Make Staff of the Magi more balanced"
+      },
+      "label": "zs_tw_staff_magi"
+    },
+    {
+      "designated": 1410,
+      "name": {
+        "en": "Make Ir'revrykal more powerful"
+      },
+      "label": "zs_tw_unholy_reaver"
+    },
+    {
+      "designated": 1460,
+      "name": {
+        "en": "Make Spear of Withering able to poison on contact"
+      },
+      "label": "zs_tw_spear_withering"
+    },
+    {
+      "designated": 1540,
+      "name": {
+        "en": "Make Wave slightly more powerful"
+      },
+      "label": "zs_tw_wave"
+    },
+    {
+      "designated": 1587,
+      "name": {
+        "en": "Make Rod of Terror inspire less Terror by not just being awful"
+      },
+      "label": "zs_tw_rod_terror"
+    },
+    {
+      "designated": 1590,
+      "name": {
+        "en": "Make Blackmist more blinding and grant immunity to blindness"
+      },
+      "label": "zs_tw_blackmist"
+    },
+    {
+      "designated": 1591,
+      "name": {
+        "en": "Make Soul Reaver more balanced and deal 1d12 damage"
+      },
+      "label": "zs_tw_soul_reaver"
+    },
+    {
+      "designated": 1593,
+      "name": {
+        "en": "Make Sword of Ruin slightly more powerful"
+      },
+      "label": "zs_tw_sword_ruin"
+    },
+    {
+      "designated": 1594,
+      "name": {
+        "en": "Make Cleric's staff more unique and benefit clerics"
+      },
+      "label": "zs_tw_staff_cleric"
+    },
+    {
+      "designated": 1595,
+      "name": {
+        "en": "Make Halcyon a bit more powerful"
+      },
+      "label": "zs_tw_halcyon"
+    },
+    {
+      "designated": 1597,
+      "name": {
+        "en": "Make Staff of Rhynn actually unique"
+      },
+      "label": "zs_tw_staff_rhynn"
+    },
+    {
+      "designated": 1599,
+      "name": {
+        "en": "Make Psion's Blade more powerful vs. illithids"
+      },
+      "label": "zs_tw_psions_blade"
+    },
+    {
+      "designated": 1602,
+      "name": {
+        "en": "Make Dragon's Bane act as a +6 weapon vs. dragons and wyverns"
+      },
+      "label": "zs_tw_dragons_bane_halb"
+    },
+    {
+      "designated": 1603,
+      "name": {
+        "en": "Make Dragon's Breath act damage-wise as a +4 weapon"
+      },
+      "label": "zs_tw_dragons_breath_halb"
+    },
+    {
+      "designated": 1604,
+      "name": {
+        "en": "Make Duskblade more imbued with the essence of necromancy"
+      },
+      "label": "zs_tw_duskblade_halb"
+    },
+    {
+      "designated": 1606,
+      "name": {
+        "en": "Make the Ravager halberd more balanced"
+      },
+      "label": "zs_tw_ravager_halb"
+    },
+    {
+      "designated": 1607,
+      "name": {
+        "en": "Make Gram, the Sword of Grief able to become +6 and rebalance effects"
+      },
+      "label": "zs_tw_gram_grief"
+    },
+    {
+      "designated": 1608,
+      "name": {
+        "en": "Make Aule's Staff more effective for non-fighter wizards and sorcerers"
+      },
+      "label": "zs_tw_aules_martial_staff"
+    },
+    {
+      "designated": 1609,
+      "name": {
+        "en": "Make the Impaler slightly more scary"
+      },
+      "label": "zs_tw_impaler"
+    },
+    {
+      "designated": 1696,
+      "name": {
+        "en": "Make Harbinger more convenient"
+      },
+      "label": "zs_tw_harbinger"
+    },
+    {
+      "designated": 1708,
+      "name": {
+        "en": "Make Sword of Chaos reflect BG3's take on it"
+      },
+      "label": "zs_tw_sword_chaos"
+    },
+    {
+      "designated": 1124,
+      "name": {
+        "en": "Install user-selected components in the One-handed Swords group"
+      },
+      "label": "zs_tw_one_handed_swords"
+    },
+    {
+      "designated": 1125,
+      "name": {
+        "en": "Make Ninjat\u00f4 of the Scarlet Brotherhood better and more available"
+      },
+      "label": "zs_tw_scarlet_brotherhood"
+    },
+    {
+      "designated": 1126,
+      "name": {
+        "en": "Make Blackrazor able to hit targets immune to +3"
+      },
+      "label": "zs_tw_blackrazor"
+    },
+    {
+      "designated": 1127,
+      "name": {
+        "en": "Make Peridan more powerful vs. dragons and wyverns with a better description"
+      },
+      "label": "zs_tw_peridan"
+    },
+    {
+      "designated": 1210,
+      "name": {
+        "en": "Make The Equalizer slightly more powerful"
+      },
+      "label": "zs_tw_equalizer"
+    },
+    {
+      "designated": 1220,
+      "name": {
+        "en": "Make Ras, the Dancing Sword slightly better"
+      },
+      "label": "zs_tw_ras_sword"
+    },
+    {
+      "designated": 1230,
+      "name": {
+        "en": "Make Short Sword of Mask +5 slightly more powerful"
+      },
+      "label": "zs_tw_sword_mask"
+    },
+    {
+      "designated": 1240,
+      "name": {
+        "en": "Make Purifier's powers better and affect all evil"
+      },
+      "label": "zs_tw_purifier"
+    },
+    {
+      "designated": 1250,
+      "name": {
+        "en": "Make Yamato's passive abilities more substantial"
+      },
+      "label": "zs_tw_yamato"
+    },
+    {
+      "designated": 1260,
+      "name": {
+        "en": "Make Usuno's Blade slightly more electrically powerful"
+      },
+      "label": "zs_tw_usuno_blade"
+    },
+    {
+      "designated": 1270,
+      "name": {
+        "en": "Make Spectral Brand slightly better"
+      },
+      "label": "zs_tw_spectral_brand"
+    },
+    {
+      "designated": 1315,
+      "name": {
+        "en": "Make Dak'kon's Zerth Blade behave as a +3 weapon"
+      },
+      "label": "zs_tw_dakkon_katana"
+    },
+    {
+      "designated": 1319,
+      "name": {
+        "en": "Make Holy Sword of Tyr affect all evil"
+      },
+      "label": "zs_tw_holy_sword_tyr"
+    },
+    {
+      "designated": 1341,
+      "name": {
+        "en": "Make Hindo's Doom a +4 and +5 weapon and inflict extra damage to undead"
+      },
+      "label": "zs_tw_hindos_doom"
+    },
+    {
+      "designated": 1470,
+      "name": {
+        "en": "Make Adjatha the Drinker thirstier"
+      },
+      "label": "zs_tw_adjatha_drinker"
+    },
+    {
+      "designated": 1550,
+      "name": {
+        "en": "Make Drizzt's weapons slightly more worth stealing in BG2"
+      },
+      "label": "zs_tw_drizzt_weapons"
+    },
+    {
+      "designated": 1580,
+      "name": {
+        "en": "Make Hawksight slightly more passively powerful with a unique description"
+      },
+      "label": "zs_tw_hawksight"
+    },
+    {
+      "designated": 1582,
+      "name": {
+        "en": "Make Vexation more powerful"
+      },
+      "label": "zs_tw_vexation"
+    },
+    {
+      "designated": 1583,
+      "name": {
+        "en": "Make Kachiko's Wakizashi more unique with an upgrade path for Cespenar"
+      },
+      "label": "zs_tw_kachiko"
+    },
+    {
+      "designated": 1584,
+      "name": {
+        "en": "Make The Brass Blade cast better fireball spells"
+      },
+      "label": "zs_tw_brass_blade"
+    },
+    {
+      "designated": 1585,
+      "name": {
+        "en": "Make Arbane's Sword of Agility's Haste last 1 turn"
+      },
+      "label": "zs_tw_arbane_sword"
+    },
+    {
+      "designated": 1586,
+      "name": {
+        "en": "Make Blade of Searing more Searing"
+      },
+      "label": "zs_tw_blade_searing"
+    },
+    {
+      "designated": 1588,
+      "name": {
+        "en": "Make Water's Edge unique in function"
+      },
+      "label": "zs_tw_waters_edge"
+    },
+    {
+      "designated": 1589,
+      "name": {
+        "en": "Make Rashad's Talon unique in function"
+      },
+      "label": "zs_tw_rashads_talon"
+    },
+    {
+      "designated": 1596,
+      "name": {
+        "en": "Make The Shadow Blade unique in function"
+      },
+      "label": "zs_tw_shadow_blade"
+    },
+    {
+      "designated": 1598,
+      "name": {
+        "en": "Make Cutthroat unique in function"
+      },
+      "label": "zs_tw_cutthroat"
+    },
+    {
+      "designated": 1605,
+      "name": {
+        "en": "Make The Burning Earth better and improve the misleading description"
+      },
+      "label": "zs_tw_burning_earth"
+    },
+    {
+      "designated": 1701,
+      "name": {
+        "en": "Make Ilbratha give the wielder a chance to activate Blur when attacked"
+      },
+      "label": "zs_tw_ilbratha"
+    },
+    {
+      "designated": 1705,
+      "name": {
+        "en": "Make Balduran's Swords better and draw inspiration from BG3"
+      },
+      "label": "zs_tw_swords_balduran"
+    },
+    {
+      "designated": 1301,
+      "name": {
+        "en": "Install user-selected components in the Axes & Blunt group"
+      },
+      "label": "zs_tw_axes_blunt_weapons"
+    },
+    {
+      "designated": 1310,
+      "name": {
+        "en": "Make Defender of Easthaven damage reduction a little more moderate"
+      },
+      "label": "zs_tw_flail_easthaven"
+    },
+    {
+      "designated": 1311,
+      "name": {
+        "en": "Make Krotan's Skullcrusher slightly less generic"
+      },
+      "label": "zs_tw_krotan_mace"
+    },
+    {
+      "designated": 1312,
+      "name": {
+        "en": "Make Skullcrusher slightly more crushy"
+      },
+      "label": "zs_tw_skullcrusher"
+    },
+    {
+      "designated": 1313,
+      "name": {
+        "en": "Make Gnasher slightly more painful"
+      },
+      "label": "zs_tw_gnasher"
+    },
+    {
+      "designated": 1314,
+      "name": {
+        "en": "Make Jerrod's Mace behave as a +3 weapon"
+      },
+      "label": "zs_tw_mace_jerrod"
+    },
+    {
+      "designated": 1320,
+      "name": {
+        "en": "Make Flail of Ages +5 allow Haste and Improved Haste and improve it slightly"
+      },
+      "label": "zs_tw_flail_ages"
+    },
+    {
+      "designated": 1321,
+      "name": {
+        "en": "Make Bone Club reflect the description better and improve it slightly"
+      },
+      "label": "zs_tw_bone_club_undead"
+    },
+    {
+      "designated": 1324,
+      "name": {
+        "en": "Make Wyvern's Tail more venomous"
+      },
+      "label": "zs_tw_wyvern_tail"
+    },
+    {
+      "designated": 1325,
+      "name": {
+        "en": "Make Borok's Fist different from Ashideena"
+      },
+      "label": "zs_tw_boroks_fist"
+    },
+    {
+      "designated": 1327,
+      "name": {
+        "en": "Make Club of Detonation better and its fireball power class-agnostic"
+      },
+      "label": "zs_tw_club_detonation"
+    },
+    {
+      "designated": 1328,
+      "name": {
+        "en": "Make Storm Star more shockingly electrifying"
+      },
+      "label": "zs_tw_storm_star"
+    },
+    {
+      "designated": 1009,
+      "name": {
+        "en": "Install user-selected components in the Ranged group"
+      },
+      "label": "zs_tw_ranged_weapons"
+    },
+    {
+      "designated": 1010,
+      "name": {
+        "en": "Make Asp's Nest darts more dangerous"
+      },
+      "label": "zs_tw_asp_nest"
+    },
+    {
+      "designated": 1330,
+      "name": {
+        "en": "Make Darkfire Bow slightly more remarkable"
+      },
+      "label": "zs_tw_darkfire_bow"
+    },
+    {
+      "designated": 1340,
+      "name": {
+        "en": "Make Taralash slightly more remarkable"
+      },
+      "label": "zs_tw_taralash"
+    },
+    {
+      "designated": 1342,
+      "name": {
+        "en": "Make Protector of the Dryads deal +2 damage to orcs, ogres, gnolls, and goblinoids"
+      },
+      "label": "zs_tw_protector_dryads"
+    },
+    {
+      "designated": 1343,
+      "name": {
+        "en": "Make Mana bow more magical and more deadly against arcane casters"
+      },
+      "label": "zs_tw_mana_bow"
+    },
+    {
+      "designated": 1344,
+      "name": {
+        "en": "Make Arrows of Biting apply poison faster and improve the misleading description"
+      },
+      "label": "zs_tw_arrow_biting"
+    },
+    {
+      "designated": 1345,
+      "name": {
+        "en": "Make Arrows of Fire cause fire damage always, same as Arrows of Ice"
+      },
+      "label": "zs_tw_arrow_fire"
+    },
+    {
+      "designated": 1346,
+      "name": {
+        "en": "Make Arrows of Piercing always cause at least half of the extra piercing damage"
+      },
+      "label": "zs_tw_arrow_piercing"
+    },
+    {
+      "designated": 1347,
+      "name": {
+        "en": "Make Bolts of Biting slightly more deadly"
+      },
+      "label": "zs_tw_bolts_biting"
+    },
+    {
+      "designated": 1348,
+      "name": {
+        "en": "Make projectiles from Shortbow of Gesen as fast as regular arrows"
+      },
+      "label": "zs_tw_gesen_projectile"
+    },
+    {
+      "designated": 1371,
+      "name": {
+        "en": "Make Arrows of Dispelling force a Save vs. Spell at -2 for them to work"
+      },
+      "label": "zs_tw_arrows_dispelling"
+    },
+    {
+      "designated": 1388,
+      "name": {
+        "en": "Make Acid Arrow's extra damage not subject to Magic Resistance"
+      },
+      "label": "zs_tw_arrows_acid"
+    },
+    {
+      "designated": 1011,
+      "name": {
+        "en": "Make basic ammunition more expensive"
+      },
+      "label": "zs_tw_basic_ammo_price"
+    },
+    {
+      "designated": 1379,
+      "name": {
+        "en": "Install user-selected components in the Joinable Characters group"
+      },
+      "label": "zs_tw_joinable_characters"
+    },
+    {
+      "designated": 1380,
+      "name": {
+        "en": "Make Chaos and Entropy grant 1/2 APR each and improve them slightly"
+      },
+      "label": "zs_tw_haerdalis_weapons"
+    },
+    {
+      "designated": 1480,
+      "name": {
+        "en": "Make Yoshimo's Katana more unique and powerful"
+      },
+      "label": "zs_tw_yoshimo_katana"
+    },
+    {
+      "designated": 1500,
+      "name": {
+        "en": "Make Mazzy's weapons more powerful"
+      },
+      "label": "zs_tw_mazzy_weapons"
+    },
+    {
+      "designated": 1510,
+      "name": {
+        "en": "Make Delryn's family shield become a +2 shield"
+      },
+      "label": "zs_tw_anomen_shield"
+    },
+    {
+      "designated": 1520,
+      "name": {
+        "en": "Make Keldorn's unique gear a bit more effective and convenient"
+      },
+      "label": "zs_tw_keldorn_gear"
+    },
+    {
+      "designated": 1640,
+      "name": {
+        "en": "Make Abyssal Blades more powerful"
+      },
+      "label": "zs_tw_dorn_blades"
+    },
+    {
+      "designated": 1641,
+      "name": {
+        "en": "Make the item creation abilities of vanilla NPCs slightly better"
+      },
+      "label": "zs_tw_item_creation_npc"
+    },
+    {
+      "designated": 1642,
+      "name": {
+        "en": "Make Nalia's ring more powerful"
+      },
+      "label": "zs_tw_nalias_ring"
+    },
+    {
+      "designated": 1643,
+      "name": {
+        "en": "Make Corthala family blade more powerful and more effective against wizards"
+      },
+      "label": "zs_tw_corthalas_blade"
+    },
+    {
+      "designated": 1644,
+      "name": {
+        "en": "Make NPC gear no longer bound to unnecessary stat restrictions"
+      },
+      "label": "zs_tw_npc_gear"
+    },
+    {
+      "designated": 1645,
+      "name": {
+        "en": "Make Cernd's cloak more powerful"
+      },
+      "label": "zs_tw_cernd_cloak"
+    },
+    {
+      "designated": 1646,
+      "name": {
+        "en": "Make Sarevok's Deathbringer assault a bit more balanced"
+      },
+      "label": "zs_tw_sarevok_deathbringer"
+    },
+    {
+      "designated": 1647,
+      "name": {
+        "en": "Make Shar-Teel especially effective when fighting men and equivalent"
+      },
+      "label": "zs_tw_sharteel_bonus"
+    },
+    {
+      "designated": 2240,
+      "name": {
+        "en": "Make Hexxat's Blood Drain have a cooldown instead of being usable once per day"
+      },
+      "label": "zs_tw_hexxat_blood_drain"
+    },
+    {
+      "designated": 2250,
+      "name": {
+        "en": "Make Edwin's amulet nuanced in the privileges it grants to that snake"
+      },
+      "label": "zs_tw_edwin_amulet"
+    },
+    {
+      "designated": 1556,
+      "name": {
+        "en": "Make minor improvements to Jaheira-specific items"
+      },
+      "label": "zs_tw_jaheira_items"
+    },
+    {
+      "designated": 1381,
+      "name": {
+        "en": "Make Handmaiden's Mace +2 reflect BG3's take on it"
+      },
+      "label": "zs_tw_handmaiden_mace"
+    },
+    {
+      "designated": 139,
+      "name": {
+        "en": "Install user-selected components in the Arcane Magic group"
+      },
+      "label": "zs_tw_arcane_spells"
+    },
+    {
+      "designated": 140,
+      "name": {
+        "en": "Make Finger of Death's magical damage on a successful save standardized"
+      },
+      "label": "zs_tw_finger_death_std"
+    },
+    {
+      "designated": 145,
+      "name": {
+        "en": "Make Luck last longer and benefit more"
+      },
+      "label": "zs_tw_luck_boost"
+    },
+    {
+      "designated": 160,
+      "name": {
+        "en": "Make Black Blade of Disaster and golem iron fist unsuitable for backstabs"
+      },
+      "label": "zs_tw_bbod_goliro"
+    },
+    {
+      "designated": 170,
+      "name": {
+        "en": "Make Wail of the Banshee more generally effective"
+      },
+      "label": "zs_tw_wail_banshee"
+    },
+    {
+      "designated": 180,
+      "name": {
+        "en": "Make Meteor Swarm do more minimum damage and bypass Magic Resistance"
+      },
+      "label": "zs_tw_meteor_swarm"
+    },
+    {
+      "designated": 210,
+      "name": {
+        "en": "Make Horror an Enchantment spell"
+      },
+      "label": "zs_tw_horror_ench"
+    },
+    {
+      "designated": 220,
+      "name": {
+        "en": "Make Ice Storm do more damage, including piercing damage"
+      },
+      "label": "zs_tw_ice_storm"
+    },
+    {
+      "designated": 370,
+      "name": {
+        "en": "Make Ray of Enfeeblement a Necromancy spell"
+      },
+      "label": "zs_tw_ray_enfeeblement_necro"
+    },
+    {
+      "designated": 380,
+      "name": {
+        "en": "Make Contagion cause 4 points of Strength and Dexterity damage"
+      },
+      "label": "zs_tw_contagion"
+    },
+    {
+      "designated": 390,
+      "name": {
+        "en": "Make Death Fog better and closer to PnP somewhat"
+      },
+      "label": "zs_tw_acid_fog"
+    },
+    {
+      "designated": 400,
+      "name": {
+        "en": "Make Energy Drain significantly more powerful"
+      },
+      "label": "zs_tw_energy_drain"
+    },
+    {
+      "designated": 405,
+      "name": {
+        "en": "Make Maze bypass Magic Resistance and make minotaurs immune to it"
+      },
+      "label": "zs_tw_maze"
+    },
+    {
+      "designated": 407,
+      "name": {
+        "en": "Make base Imp familiars have 12/24 HP like the other familiars"
+      },
+      "label": "zs_tw_familiar_imp"
+    },
+    {
+      "designated": 410,
+      "name": {
+        "en": "Make Horrid Wilting more effective vs. plants and Water Elementals and increase minimum damage"
+      },
+      "label": "zs_tw_horrid_wilting"
+    },
+    {
+      "designated": 430,
+      "name": {
+        "en": "Make Grease bypass Magic Resistance and more useful tactically"
+      },
+      "label": "zs_tw_grease"
+    },
+    {
+      "designated": 440,
+      "name": {
+        "en": "Make Comet bypass Magic Resistance and deal a mix of cold, fire, and crushing damage"
+      },
+      "label": "zs_tw_comet"
+    },
+    {
+      "designated": 441,
+      "name": {
+        "en": "Make Tenser's Transformation grant a THAC0 of 0 at max level and APR at the appropriate levels"
+      },
+      "label": "zs_tw_tenser"
+    },
+    {
+      "designated": 444,
+      "name": {
+        "en": "Make Flesh to Stone and Stone to Flesh more unique"
+      },
+      "label": "zs_tw_flesh_stone"
+    },
+    {
+      "designated": 445,
+      "name": {
+        "en": "Make Bigby's spells more powerful"
+      },
+      "label": "zs_tw_bigbys_spells"
+    },
+    {
+      "designated": 446,
+      "name": {
+        "en": "Make fireball-type spells improve more with level and/or improve explosion animations"
+      },
+      "label": "zs_tw_fireball_scaling"
+    },
+    {
+      "designated": 447,
+      "name": {
+        "en": "Make Melf's Acid Arrow have a chance of splashing enemies and bypass Magic Resistance"
+      },
+      "label": "zs_tw_melfs_acid_arrow"
+    },
+    {
+      "designated": 448,
+      "name": {
+        "en": "Make Decastave grant one extra proficiency point with staves while it's held"
+      },
+      "label": "zs_tw_decastave"
+    },
+    {
+      "designated": 449,
+      "name": {
+        "en": "Make Otiluke's Freezing Sphere deal half damage on save"
+      },
+      "label": "zs_tw_freezing_sphere"
+    },
+    {
+      "designated": 451,
+      "name": {
+        "en": "Make Chain Lightning scale more strongly and spread faster to enemies"
+      },
+      "label": "zs_tw_chain_lightning"
+    },
+    {
+      "designated": 452,
+      "name": {
+        "en": "Make Icelance upgrade damage every 2 levels up to 10d6"
+      },
+      "label": "zs_tw_icelance"
+    },
+    {
+      "designated": 499,
+      "name": {
+        "en": "Make Seven Eyes' granted abilities more powerful"
+      },
+      "label": "zs_tw_seven_eyes"
+    },
+    {
+      "designated": 500,
+      "name": {
+        "en": "Make Control Undead bypass Magic Resistance and have a -2 penalty to the Saving Throw"
+      },
+      "label": "zs_tw_control_undead"
+    },
+    {
+      "designated": 502,
+      "name": {
+        "en": "Make Hold Undead bypass Magic Resistance"
+      },
+      "label": "zs_tw_hold_undead"
+    },
+    {
+      "designated": 522,
+      "name": {
+        "en": "Make Disintegrate cause damage and slow some golems, as per PnP"
+      },
+      "label": "zs_tw_disintegrate"
+    },
+    {
+      "designated": 555,
+      "name": {
+        "en": "Make Chromatic Orb more interesting by providing party-only chromatic varieties"
+      },
+      "label": "zs_tw_chromatic_orb"
+    },
+    {
+      "designated": 558,
+      "name": {
+        "en": "Make Agannazar's Scorcher not pause the caster"
+      },
+      "label": "zs_tw_agannazar"
+    },
+    {
+      "designated": 561,
+      "name": {
+        "en": "Make Web force saves vs. Breath at +0 instead of saves vs. Spell at -2 for balance"
+      },
+      "label": "zs_tw_web"
+    },
+    {
+      "designated": 562,
+      "name": {
+        "en": "Make Imprisonment prevent movement while the animation plays out"
+      },
+      "label": "zs_tw_imprisonment"
+    },
+    {
+      "designated": 572,
+      "name": {
+        "en": "Make Magic Missiles inflict 1d5+2 magic damage when cast by Invokers"
+      },
+      "label": "zs_tw_magic_missile_invoker"
+    },
+    {
+      "designated": 577,
+      "name": {
+        "en": "Make Haste and Improved Haste more balanced through much shorter durations"
+      },
+      "label": "zs_tw_haste_nerf"
+    },
+    {
+      "designated": 585,
+      "name": {
+        "en": "Make Power Word, Kill more effective as a 9th-level spell"
+      },
+      "label": "zs_tw_pw_kill"
+    },
+    {
+      "designated": 487,
+      "name": {
+        "en": "Make Otiluke's Resilient Sphere protect NPCs marked as innocents"
+      },
+      "label": "zs_tw_otiluke_sphere"
+    },
+    {
+      "designated": 99,
+      "name": {
+        "en": "Install user-selected components in the Divine Magic group"
+      },
+      "label": "zs_tw_divine_spells"
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Make Glyph of Warding do damage on a failed save and extend damage up to level 20"
+      },
+      "label": "zs_tw_glyph_warding"
+    },
+    {
+      "designated": 101,
+      "name": {
+        "en": "Make Flame Blade be more effective vs. undead, and last for as long as it does in IWDEE"
+      },
+      "label": "zs_tw_flame_blade_bonus"
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Make Bless and Curse last longer and increase the casting speed from 6 to 3"
+      },
+      "label": "zs_tw_bless_curse"
+    },
+    {
+      "designated": 130,
+      "name": {
+        "en": "Make Hold Person Saving Throw penalties standardized at -1"
+      },
+      "label": "zs_tw_hold_person_std"
+    },
+    {
+      "designated": 190,
+      "name": {
+        "en": "Make Holy Power grant a THAC0 of 0 at max level and APR at the appropriate levels"
+      },
+      "label": "zs_tw_holy_power"
+    },
+    {
+      "designated": 230,
+      "name": {
+        "en": "Make Cloak of Fear work as a temporary aura of fear"
+      },
+      "label": "zs_tw_cloak_fear"
+    },
+    {
+      "designated": 240,
+      "name": {
+        "en": "Make Goodberries more genuinely useful"
+      },
+      "label": "zs_tw_goodberry"
+    },
+    {
+      "designated": 250,
+      "name": {
+        "en": "Make Earthquake more effective and disable annoyances"
+      },
+      "label": "zs_tw_earthquake"
+    },
+    {
+      "designated": 260,
+      "name": {
+        "en": "Make Negative Plane Protection's duration increase somewhat as you level up"
+      },
+      "label": "zs_tw_negative_plane_prot"
+    },
+    {
+      "designated": 270,
+      "name": {
+        "en": "Make Entangle more powerful and relevant for druids and shamans"
+      },
+      "label": "zs_tw_entangle"
+    },
+    {
+      "designated": 280,
+      "name": {
+        "en": "Make Poison spell do half damage on a failed save"
+      },
+      "label": "zs_tw_cleric_poison"
+    },
+    {
+      "designated": 300,
+      "name": {
+        "en": "Make Iron Skins cast as fast a Stoneskin"
+      },
+      "label": "zs_tw_iron_skins"
+    },
+    {
+      "designated": 310,
+      "name": {
+        "en": "Make Fire Seeds markedly more useful and powerful"
+      },
+      "label": "zs_tw_fireseeds"
+    },
+    {
+      "designated": 320,
+      "name": {
+        "en": "Make Nature's Beauty better and more logical"
+      },
+      "label": "zs_tw_natures_beauty"
+    },
+    {
+      "designated": 330,
+      "name": {
+        "en": "Make Cleric's level 7 version of confusion act like Chaos"
+      },
+      "label": "zs_tw_cleric_confusion"
+    },
+    {
+      "designated": 420,
+      "name": {
+        "en": "Make Armor of Faith also add Armor Class and poison damage resistance"
+      },
+      "label": "zs_tw_armor_faith"
+    },
+    {
+      "designated": 450,
+      "name": {
+        "en": "Make cure and cause wound spells other than Heal/Harm more worth using"
+      },
+      "label": "zs_tw_cure_cause_wounds"
+    },
+    {
+      "designated": 461,
+      "name": {
+        "en": "Make Bolt of Glory slightly more effective and reorganize the damage distribution per type of enemy"
+      },
+      "label": "zs_tw_bolt_glory"
+    },
+    {
+      "designated": 462,
+      "name": {
+        "en": "Make Magical Stone bypass Magic Resistance and deal both magic and missile damage"
+      },
+      "label": "zs_tw_magical_stone"
+    },
+    {
+      "designated": 463,
+      "name": {
+        "en": "Make Dolorous Decay more powerful"
+      },
+      "label": "zs_tw_dolorous_decay"
+    },
+    {
+      "designated": 464,
+      "name": {
+        "en": "Make Wondrous Recall also recall wizard spells, and a higher number of them"
+      },
+      "label": "zs_tw_wondrous_recall"
+    },
+    {
+      "designated": 466,
+      "name": {
+        "en": "Make Shield of Archons absorb more spell levels and closer to PnP"
+      },
+      "label": "zs_tw_shield_archons"
+    },
+    {
+      "designated": 467,
+      "name": {
+        "en": "Make Sunray and False Dawn less OP and/or more balanced"
+      },
+      "label": "zs_tw_sunray_false_dawn"
+    },
+    {
+      "designated": 468,
+      "name": {
+        "en": "Make Call Lightning's damage and scaling more balanced"
+      },
+      "label": "zs_tw_call_lightning"
+    },
+    {
+      "designated": 505,
+      "name": {
+        "en": "Make Repulse Undead more useful by causing damage and Slow when they're repulsed"
+      },
+      "label": "zs_tw_repulse_undead"
+    },
+    {
+      "designated": 506,
+      "name": {
+        "en": "Make Wall of Moonlight more effective"
+      },
+      "label": "zs_tw_wall_moonlight"
+    },
+    {
+      "designated": 507,
+      "name": {
+        "en": "Make Aid a party buff and optionally disable the character glow"
+      },
+      "label": "zs_tw_aid"
+    },
+    {
+      "designated": 508,
+      "name": {
+        "en": "Make Restoration-type spells restore stat draining and make Greater version an area of effect spell"
+      },
+      "label": "zs_tw_restoration"
+    },
+    {
+      "designated": 509,
+      "name": {
+        "en": "Make Silence 15ft Radius party-friendly"
+      },
+      "label": "zs_tw_silence_15ft"
+    },
+    {
+      "designated": 510,
+      "name": {
+        "en": "Make Righteous Wrath of the Faithful slightly better"
+      },
+      "label": "zs_tw_righteous_wrath_faithful"
+    },
+    {
+      "designated": 511,
+      "name": {
+        "en": "Make Unfailing Endurance an area spell that cures the fatigue of the whole party"
+      },
+      "label": "zs_tw_unfailing_endurance"
+    },
+    {
+      "designated": 512,
+      "name": {
+        "en": "Make Alicorn Lance more effective by increasing damage by 1 dice every 2 levels, up to 8d6"
+      },
+      "label": "zs_tw_alicorn_lance"
+    },
+    {
+      "designated": 477,
+      "name": {
+        "en": "Make Smashing Wave a bit more powerful and bypass Magic Resistance"
+      },
+      "label": "zs_tw_smashing_wave"
+    },
+    {
+      "designated": 479,
+      "name": {
+        "en": "Make Static Charge electrocute twice as often, but for half the damage"
+      },
+      "label": "zs_tw_static_charge"
+    },
+    {
+      "designated": 485,
+      "name": {
+        "en": "Make Cloudburst last longer and less horrendously bad"
+      },
+      "label": "zs_tw_cloudburst"
+    },
+    {
+      "designated": 488,
+      "name": {
+        "en": "Make Thorn Spray more powerful and scale with level"
+      },
+      "label": "zs_tw_thorn_spray"
+    },
+    {
+      "designated": 491,
+      "name": {
+        "en": "Make Spike Stones strictly more effective than Spike Growth"
+      },
+      "label": "zs_tw_spike_stones"
+    },
+    {
+      "designated": 492,
+      "name": {
+        "en": "Make Barkskin last longer, cast faster, and block the first weapon attack"
+      },
+      "label": "zs_tw_barkskin"
+    },
+    {
+      "designated": 496,
+      "name": {
+        "en": "Make Doom cast faster"
+      },
+      "label": "zs_tw_doom"
+    },
+    {
+      "designated": 513,
+      "name": {
+        "en": "Make Whirlwind more effective and able to damage more creatures before dissipating"
+      },
+      "label": "zs_tw_whirlwind"
+    },
+    {
+      "designated": 497,
+      "name": {
+        "en": "Make Produce Fire a much more effective spell"
+      },
+      "label": "zs_tw_produce_fire"
+    },
+    {
+      "designated": 515,
+      "name": {
+        "en": "Make Aura of Flaming Death increase fire resistance instead of setting it to 90%"
+      },
+      "label": "zs_tw_aura_flaming_death"
+    },
+    {
+      "designated": 539,
+      "name": {
+        "en": "Make Holy and Unholy Word more effective"
+      },
+      "label": "zs_tw_holy_unholy_word"
+    },
+    {
+      "designated": 5400,
+      "name": {
+        "en": "Make Sanctuary match the IWD version"
+      },
+      "label": "zs_tw_sanctuary"
+    },
+    {
+      "designated": 5402,
+      "name": {
+        "en": "Make Hold Animal affect many more beast types"
+      },
+      "label": "zs_tw_hold_animal"
+    },
+    {
+      "designated": 5440,
+      "name": {
+        "en": "Make Cloud of Pestilence more effective and closer to its PnP version"
+      },
+      "label": "zs_tw_cloud_pestilence"
+    },
+    {
+      "designated": 359,
+      "name": {
+        "en": "Install user-selected components in the Classes group"
+      },
+      "label": "zs_tw_class_kits"
+    },
+    {
+      "designated": 2100,
+      "name": {
+        "en": "Make Sun Soul Ray and Sun Soulbeam more powerful"
+      },
+      "label": "zs_tw_sun_soul_monk"
+    },
+    {
+      "designated": 360,
+      "name": {
+        "en": "Make Shaman's unique spells more powerful"
+      },
+      "label": "zs_tw_shaman_abilities"
+    },
+    {
+      "designated": 2120,
+      "name": {
+        "en": "Make War Cry significantly more useful"
+      },
+      "label": "zs_tw_warcry"
+    },
+    {
+      "designated": 2130,
+      "name": {
+        "en": "Make some Thief HLAs more effective"
+      },
+      "label": "zs_tw_thief_hla"
+    },
+    {
+      "designated": 2150,
+      "name": {
+        "en": "Make a selection of HLAs unable to be breached"
+      },
+      "label": "zs_tw_non_breachable_hla"
+    },
+    {
+      "designated": 2160,
+      "name": {
+        "en": "Make Quivering Palm's slightly better and scale with level"
+      },
+      "label": "zs_tw_quivering_palm"
+    },
+    {
+      "designated": 2170,
+      "name": {
+        "en": "Make the THAC0 progression of Thieves and Bards better and more streamlined"
+      },
+      "label": "zs_tw_thac0_rogues"
+    },
+    {
+      "designated": 2171,
+      "name": {
+        "en": "Make vanilla Swashbuckler THAC0 consistent if Thief THAC0 improvement is installed"
+      },
+      "label": "zs_tw_swashbuckler_thaco"
+    },
+    {
+      "designated": 2190,
+      "name": {
+        "en": "Make Poison Weapon improve twice more every 4 levels"
+      },
+      "label": "zs_tw_poison_weapon"
+    },
+    {
+      "designated": 2200,
+      "name": {
+        "en": "Make Blackguards able to backstab as if they had a 2x multiplier"
+      },
+      "label": "zs_tw_blackguard_backstab"
+    },
+    {
+      "designated": 3500,
+      "name": {
+        "en": "Make Shadowstep impossible to use while in the Shadow Plane"
+      },
+      "label": "zs_tw_shadowstep_area"
+    },
+    {
+      "designated": 2230,
+      "name": {
+        "en": "Make RR's Crippling strike no longer able to increase Strength"
+      },
+      "label": "zs_tw_rr_crippling_strike"
+    },
+    {
+      "designated": 2231,
+      "name": {
+        "en": "Make Dragon Disciples able to access most arcane fire spells automatically and increase fire damage dealt"
+      },
+      "label": "zs_tw_dragon_disciple"
+    },
+    {
+      "designated": 2232,
+      "name": {
+        "en": "Make Called Shot directly increase ranged weapon damage"
+      },
+      "label": "zs_tw_called_shot"
+    },
+    {
+      "designated": 2260,
+      "name": {
+        "en": "Make Blades, Skalds, and Swashbucklers, and Priests of Tempus get more warrior-type benefits"
+      },
+      "label": "zs_tw_blade_skald_swash_tempus_apr"
+    },
+    {
+      "designated": 2265,
+      "name": {
+        "en": "Make Defensive Spin protect against backstabs for its duration and allow very slow movement"
+      },
+      "label": "zs_tw_defensive_spin"
+    },
+    {
+      "designated": 2270,
+      "name": {
+        "en": "Make Whirlwind and Evasion grant once 3 uses of the Improved variants"
+      },
+      "label": "zs_tw_evasion_whirlwind"
+    },
+    {
+      "designated": 2280,
+      "name": {
+        "en": "Make single-classed thieves and bards able to throw sand in the enemy's eyes"
+      },
+      "label": "zs_tw_throw_sand"
+    },
+    {
+      "designated": 2290,
+      "name": {
+        "en": "Make single-classed thieves, bards, and monks able to briefly avoid damaging AoE and projectiles once per day"
+      },
+      "label": "zs_tw_thief_bard_monk_evasion"
+    },
+    {
+      "designated": 2300,
+      "name": {
+        "en": "Make Defensive Stance slightly more balanced"
+      },
+      "label": "zs_tw_defensive_stance"
+    },
+    {
+      "designated": 2350,
+      "name": {
+        "en": "Make all single-classed thieves apply a Sneak Attack Crippling strike on backstabs"
+      },
+      "label": "zs_tw_bs_crippling_strike"
+    },
+    {
+      "designated": 2400,
+      "name": {
+        "en": "Make multi-classed thieves always incur in a -1 backstab multiplier for balance"
+      },
+      "label": "zs_tw_multiclass_backstab"
+    },
+    {
+      "designated": 2405,
+      "name": {
+        "en": "Make Seeking Sword scale with level without disabling spellcasting"
+      },
+      "label": "zs_tw_seeking_sword"
+    },
+    {
+      "designated": 2408,
+      "name": {
+        "en": "Make Priests of Talos able to cast all electricity spells and deal slightly more electricity damage"
+      },
+      "label": "zs_tw_priest_talos"
+    },
+    {
+      "designated": 3190,
+      "name": {
+        "en": "Make Divine Favor's duration scale slowly with level"
+      },
+      "label": "zs_tw_priest_tyr"
+    },
+    {
+      "designated": 3200,
+      "name": {
+        "en": "Make Boon of Lathander improve slightly with level"
+      },
+      "label": "zs_tw_priest_lathander"
+    },
+    {
+      "designated": 3000,
+      "name": {
+        "en": "Install user-selected components in the Creatures group"
+      },
+      "label": "zs_tw_creatures"
+    },
+    {
+      "designated": 3010,
+      "name": {
+        "en": "Make inappropriately aligned creatures more correct"
+      },
+      "label": "zs_tw_improper_alignment"
+    },
+    {
+      "designated": 3020,
+      "name": {
+        "en": "Make summoned demons grant XP to the party when they kill something"
+      },
+      "label": "zs_tw_summoned_demons_xp"
+    },
+    {
+      "designated": 3030,
+      "name": {
+        "en": "Make celestial summons more powerful or balanced"
+      },
+      "label": "zs_tw_celestial_summons"
+    },
+    {
+      "designated": 3050,
+      "name": {
+        "en": "Make the Balor's vorpal attack not guaranteed to succeed but affected by a Saving Throw"
+      },
+      "label": "zs_tw_balor"
+    },
+    {
+      "designated": 3060,
+      "name": {
+        "en": "Make that dumb Mencar Pebblemuncher a fair fighter for his level"
+      },
+      "label": "zs_tw_mencar"
+    },
+    {
+      "designated": 3070,
+      "name": {
+        "en": "Make lions and other cat creatures not slow as molasses"
+      },
+      "label": "zs_tw_feline_creatures"
+    },
+    {
+      "designated": 3080,
+      "name": {
+        "en": "Make creature abilities that should be natural not behave as magical attacks"
+      },
+      "label": "zs_tw_natural_attacks"
+    },
+    {
+      "designated": 3090,
+      "name": {
+        "en": "Make Spectral creatures slightly more dangerous"
+      },
+      "label": "zs_tw_shadow_creatures"
+    },
+    {
+      "designated": 3100,
+      "name": {
+        "en": "Make Beetles more resistant to non-crushing weapons"
+      },
+      "label": "zs_tw_beetles_resistances"
+    },
+    {
+      "designated": 3110,
+      "name": {
+        "en": "Make Yuan-ti slightly more powerful"
+      },
+      "label": "zs_tw_yuanti"
+    },
+    {
+      "designated": 3120,
+      "name": {
+        "en": "Make some golem creatures more unique"
+      },
+      "label": "zs_tw_golems"
+    },
+    {
+      "designated": 3130,
+      "name": {
+        "en": "Make minotaurs tougher and more dangerous"
+      },
+      "label": "zs_tw_minotaurs"
+    },
+    {
+      "designated": 3140,
+      "name": {
+        "en": "Make ogre / oni mages regenerating fiends, as per PnP"
+      },
+      "label": "zs_tw_ogre_mages"
+    },
+    {
+      "designated": 3150,
+      "name": {
+        "en": "Make drow Magic Resistance lower (configurable)"
+      },
+      "label": "zs_tw_drow_mr"
+    },
+    {
+      "designated": 3160,
+      "name": {
+        "en": "Make the effects on-hit of Otyugh attacks nonmagical and subject to Saving Throws"
+      },
+      "label": "zs_tw_otyugh"
+    },
+    {
+      "designated": 3165,
+      "name": {
+        "en": "Make familiars use female voices when casting spells"
+      },
+      "label": "zs_tw_familiar_female_voice"
+    },
+    {
+      "designated": 3170,
+      "name": {
+        "en": "Make succubi and erinyes use the female winged-elf animation"
+      },
+      "label": "zs_tw_demoness_animations"
+    },
+    {
+      "designated": 3180,
+      "name": {
+        "en": "Make certain creatures immune to Thief Trap exploits"
+      },
+      "label": "zs_tw_no_trap_cheese"
+    },
+    {
+      "designated": 3210,
+      "name": {
+        "en": "Make Pit Fiends comparable to Balors in power, improving the Gate spell"
+      },
+      "label": "zs_tw_pit_fiends"
+    },
+    {
+      "designated": 10012,
+      "name": {
+        "en": "Install user-selected components in the End-of-install-order group"
+      },
+      "label": "zs_tw_end_install"
+    },
+    {
+      "designated": 2370,
+      "name": {
+        "en": "Make IWD evasion balanced"
+      },
+      "label": "zs_tw_evasion_tweak"
+    },
+    {
+      "designated": 1531,
+      "name": {
+        "en": "Make a selection of spells ignore Magic Resistance"
+      },
+      "label": "zs_tw_selective_spells_mr_bypass"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "s#mage",
+  "name": "Singing Mage",
+  "publisher_id": "indie_github",
+  "authors": [
+    "hybridgame"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Singing Mage (s#mage). Discovered via BIO public index; pinned from official host.",
+  "version": "20191024-fix",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/hybridgame/SingingMage"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/hybridgame/SingingMage/archive/refs/tags/20191024-fix.zip",
+      "github_repo": "hybridgame/SingingMage",
+      "release_tag": "20191024-fix",
+      "asset_glob": "20191024-fix.zip",
+      "archive_type": "zip",
+      "sha256": "d0735d182e58e43bcded486b8d7c2a4fa593b3d5e18ba0644185138a1f263139",
+      "size_bytes": 922074
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Singing mage kit for Mage/Thief"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

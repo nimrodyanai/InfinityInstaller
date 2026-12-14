@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "tlol",
+  "name": "Un souhait inhabituel",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Un souhait inhabituel (Tlol). Discovered via BIO public index; pinned from official host.",
+  "version": "v4",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/QUETE_WISH"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/QUETE_WISH/releases/download/v4/TLol-v4.iemod",
+      "github_repo": "Plutonium-X/QUETE_WISH",
+      "release_tag": "v4",
+      "asset_glob": "TLol-v4.iemod",
+      "archive_type": "iemod",
+      "sha256": "ba999ef0038e288b5ed869a77c688a53154430e094098033fd5ee6fa7361f26c",
+      "size_bytes": 101699
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "An unusual wish v1.82 (by Tuldor88)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

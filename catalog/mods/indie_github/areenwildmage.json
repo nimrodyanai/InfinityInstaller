@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "areenwildmage",
+  "name": "Areen the Wild Mage",
+  "publisher_id": "indie_github",
+  "authors": [
+    "BE-Mods"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Areen the Wild Mage (AreenWildMage). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.3",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/BE-Mods/Areen1"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/BE-Mods/Areen1/archive/refs/tags/v1.3.zip",
+      "github_repo": "BE-Mods/Areen1",
+      "release_tag": "v1.3",
+      "asset_glob": "v1.3.zip",
+      "archive_type": "zip",
+      "sha256": "d66a870e9773f53b10b540a7452efec8f31c66fcbfba0531a7df5d4f7be05010",
+      "size_bytes": 1307888
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Install Areen the Wild Mage NPC Mod for BG1EE"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Install Revised Wild Surge Table"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

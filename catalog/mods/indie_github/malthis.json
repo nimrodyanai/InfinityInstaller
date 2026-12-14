@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "malthis",
+  "name": "Malthis",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Malthis (Malthis). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.4",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/1D_NPC_Malthis"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/1D_NPC_Malthis/releases/download/v2.4/Malthis-Version_2.4.iemod",
+      "github_repo": "Plutonium-X/1D_NPC_Malthis",
+      "release_tag": "v2.4",
+      "asset_glob": "Malthis-Version_2.4.iemod",
+      "archive_type": "iemod",
+      "sha256": "b94501d3575c2533f2232a894c3b706a2b28d0be10f9d3c21b0777943882a3f9",
+      "size_bytes": 2128751
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Malthis, the swashbuckler!"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

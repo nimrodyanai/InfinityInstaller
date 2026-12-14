@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "derats_ogre",
+  "name": "Derat's Ogre",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Derat's Ogre (Derats_Ogre). Discovered via BIO public index; pinned from official host.",
+  "version": "v6.2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Ogre"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/Ogre/releases/download/v6.2/Derats_Ogre-Version_6.2.iemod",
+      "github_repo": "Deratiseur/Ogre",
+      "release_tag": "v6.2",
+      "asset_glob": "Derats_Ogre-Version_6.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "f441af3536f6120780a34a4a7dc17f1ce94b0bb349cd7c20d89e91fc7ead9f8a",
+      "size_bytes": 2283549
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The ogre and the gnome, a story of blue"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

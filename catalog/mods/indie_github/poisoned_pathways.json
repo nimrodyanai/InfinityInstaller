@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "poisoned_pathways",
+  "name": "Poisoned Pathways",
+  "publisher_id": "indie_github",
+  "authors": [
+    "AciferBG"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Poisoned Pathways (poisoned_pathways). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.8",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/AciferBG/Poisoned-Pathways"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/AciferBG/Poisoned-Pathways/releases/download/v1.8/Poisoned_Pathways_V_1.8.zip",
+      "github_repo": "AciferBG/Poisoned-Pathways",
+      "release_tag": "v1.8",
+      "asset_glob": "Poisoned_Pathways_V_1.8.zip",
+      "archive_type": "zip",
+      "sha256": "f7b5a376e1ee0d93db7775c9bbf05011d448455239aeb630c9811b0d8b8a2f7b",
+      "size_bytes": 138565595
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Poisoned pathways"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

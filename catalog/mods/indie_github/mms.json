@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "mms",
+  "name": "Modern Military Supplies",
+  "publisher_id": "indie_github",
+  "authors": [
+    "shohysie"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Modern Military Supplies (mms). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.993",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/shohysie/Modern_Military_Supplies"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/shohysie/Modern_Military_Supplies/archive/refs/tags/v0.993.zip",
+      "github_repo": "shohysie/Modern_Military_Supplies",
+      "release_tag": "v0.993",
+      "asset_glob": "v0.993.zip",
+      "archive_type": "zip",
+      "sha256": "e24404c2a11ea7a2b36df892b7b9575964d374fd983d9239522bc0e84b2e1d83",
+      "size_bytes": 26631466
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Shohy's Modern Military Store"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

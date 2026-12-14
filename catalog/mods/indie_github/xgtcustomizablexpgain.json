@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "xgtcustomizablexpgain",
+  "name": "XGTCustomizableXPGain",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Xgatt"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "XGTCustomizableXPGain (XGTCustomizableXPGain). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.6.0-alpha",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Xgatt/XGTCustomizableXPGain"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Xgatt/XGTCustomizableXPGain/releases/download/v0.6.0-alpha/XGTCustomizableXPGain-0.6.0-alpha.zip",
+      "github_repo": "Xgatt/XGTCustomizableXPGain",
+      "release_tag": "v0.6.0-alpha",
+      "asset_glob": "XGTCustomizableXPGain-0.6.0-alpha.zip",
+      "archive_type": "zip",
+      "sha256": "bcccbfcdbab1241fceabaff760d82abec7d400ae6741297c17975f8d43934f1e",
+      "size_bytes": 1290964
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Enable configurable dynamic XP gain"
+      },
+      "label": "XGTCustomizableXPGain-Main",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

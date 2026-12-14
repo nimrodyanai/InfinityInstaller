@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "id": "iatweaks",
+  "name": "Improved Anvil Tweaks",
+  "publisher_id": "indie_github",
+  "authors": [
+    "critto-bg"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Improved Anvil Tweaks (IATweaks). Discovered via BIO public index; pinned from official host.",
+  "version": "1.03",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/critto-bg/ImprovedAnvilTweaks"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/critto-bg/ImprovedAnvilTweaks/archive/refs/tags/1.03.zip",
+      "github_repo": "critto-bg/ImprovedAnvilTweaks",
+      "release_tag": "1.03",
+      "asset_glob": "1.03.zip",
+      "archive_type": "zip",
+      "sha256": "178fc0fbba5a306b7cfd755d9ac18fd37ae112dd92983117bce91dd007818a1a",
+      "size_bytes": 1325893
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "NPCs will not complain about reputation and leave"
+      },
+      "group": "Quality of life"
+    },
+    {
+      "designated": 101,
+      "name": {
+        "en": "Identify all items"
+      },
+      "group": "Quality of life"
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "Simplified economy"
+      },
+      "group": "Quality of life"
+    },
+    {
+      "designated": 103,
+      "name": {
+        "en": "Disable hardened spellhold"
+      },
+      "group": "Quality of life"
+    },
+    {
+      "designated": 104,
+      "name": {
+        "en": "Remove traps & locks"
+      },
+      "group": "Quality of life"
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Riskbreaker"
+      },
+      "group": "@2 SUBCOMPONENT @20"
+    },
+    {
+      "designated": 201,
+      "name": {
+        "en": "Kensai"
+      },
+      "group": "@2 SUBCOMPONENT @20"
+    },
+    {
+      "designated": 202,
+      "name": {
+        "en": "Berserker"
+      },
+      "group": "@2 SUBCOMPONENT @21"
+    },
+    {
+      "designated": 203,
+      "name": {
+        "en": "Protector"
+      },
+      "group": "@2 SUBCOMPONENT @21"
+    },
+    {
+      "designated": 204,
+      "name": {
+        "en": "Vagrant"
+      },
+      "group": "@2 SUBCOMPONENT @22"
+    },
+    {
+      "designated": 205,
+      "name": {
+        "en": "Riskbreaker"
+      },
+      "group": "@2 SUBCOMPONENT @22"
+    },
+    {
+      "designated": 206,
+      "name": {
+        "en": "Fighter->Mage"
+      },
+      "group": "@2 SUBCOMPONENT @23"
+    },
+    {
+      "designated": 207,
+      "name": {
+        "en": "Riskbreaker"
+      },
+      "group": "@2 SUBCOMPONENT @24"
+    },
+    {
+      "designated": 208,
+      "name": {
+        "en": "Kensai"
+      },
+      "group": "@2 SUBCOMPONENT @24"
+    },
+    {
+      "designated": 209,
+      "name": {
+        "en": "Kensai"
+      },
+      "group": "@2 SUBCOMPONENT @25"
+    },
+    {
+      "designated": 210,
+      "name": {
+        "en": "Berserker"
+      },
+      "group": "@2 SUBCOMPONENT @25"
+    },
+    {
+      "designated": 211,
+      "name": {
+        "en": "Barbarian"
+      },
+      "group": "@2 SUBCOMPONENT @26"
+    },
+    {
+      "designated": 212,
+      "name": {
+        "en": "Dwarven Defender"
+      },
+      "group": "@2 SUBCOMPONENT @26"
+    },
+    {
+      "designated": 213,
+      "name": {
+        "en": "Undead Hunter"
+      },
+      "group": "@2 SUBCOMPONENT @27"
+    },
+    {
+      "designated": 214,
+      "name": {
+        "en": "Ranger->Cleric"
+      },
+      "group": "@2 SUBCOMPONENT @28"
+    },
+    {
+      "designated": 215,
+      "name": {
+        "en": "Mage"
+      },
+      "group": "@2 SUBCOMPONENT @23"
+    },
+    {
+      "designated": 216,
+      "name": {
+        "en": "Mage"
+      },
+      "group": "@2 SUBCOMPONENT @29"
+    },
+    {
+      "designated": 217,
+      "name": {
+        "en": "Sorcerer"
+      },
+      "group": "@2 SUBCOMPONENT @30"
+    },
+    {
+      "designated": 300,
+      "name": {
+        "en": "The Gypsy questline and the Limak encounter are available for non-mage protagonists"
+      },
+      "group": "Bulian's Tweaks & Miscellanea"
+    },
+    {
+      "designated": 301,
+      "name": {
+        "en": "The Shimmering Light and The Good, the Bad and the Ugly quest lines are available for non-ranger protagonists"
+      },
+      "group": "Bulian's Tweaks & Miscellanea"
+    },
+    {
+      "designated": 302,
+      "name": {
+        "en": "Non-essential class- and kit-based drops are available to all protagonists"
+      },
+      "group": "Bulian's Tweaks & Miscellanea"
+    },
+    {
+      "designated": 303,
+      "name": {
+        "en": "Mage- and ranger-specific rewards and crafted items are available for all protagonists"
+      },
+      "group": "Bulian's Tweaks & Miscellanea"
+    },
+    {
+      "designated": 304,
+      "name": {
+        "en": "Enable the hardest versions of XP-based encounters in Chapters 2&3"
+      },
+      "group": "Bulian's Tweaks & Miscellanea"
+    },
+    {
+      "designated": 305,
+      "name": {
+        "en": "Place BG1 stat books in Irenicus dungeon"
+      },
+      "group": "Bulian's Tweaks & Miscellanea"
+    },
+    {
+      "designated": 306,
+      "name": {
+        "en": "Create containers (gem bag, etc.) in Irenicus Dungeon"
+      },
+      "group": "Bulian's Tweaks & Miscellanea"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

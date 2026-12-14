@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "aurorkit",
+  "name": "Auror Kit for the Ranger Class",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "bio_discovery"
+  ],
+  "summary": "Auror Kit for the Ranger Class (AurorKit). Discovered via BIO public index; pinned from official host.",
+  "version": "V2_EE",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/KIT_Aurore"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/KIT_Aurore/archive/refs/tags/V2_EE.zip",
+      "github_repo": "Plutonium-X/KIT_Aurore",
+      "release_tag": "V2_EE",
+      "asset_glob": "V2_EE.zip",
+      "archive_type": "zip",
+      "sha256": "83c898d5374cf264e0372894eb67555104c91e91692ea582b7e954b6aacb5bcb",
+      "size_bytes": 2074136
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Auror"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

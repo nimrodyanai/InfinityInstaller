@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "id": "subrace",
+  "name": "Subrace Mod",
+  "publisher_id": "indie_github",
+  "authors": [
+    "dark0dave"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Subrace Mod (subrace). Discovered via BIO public index; pinned from official host.",
+  "version": "0.3.4",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/dark0dave/Subrace-mod"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/dark0dave/Subrace-mod/releases/download/0.3.4/subrace-v0.3.4.iemod",
+      "github_repo": "dark0dave/Subrace-mod",
+      "release_tag": "0.3.4",
+      "asset_glob": "subrace-v0.3.4.iemod",
+      "archive_type": "iemod",
+      "sha256": "9f329b5d69900cd17527459db7bb2a504d8628d14ebb636196fe94267d470be2",
+      "size_bytes": 266502
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "Change subrace colors (Hair and Skin)"
+      },
+      "label": "zz-zd-zs-subrace-hair-and-skin",
+      "group": "Subraces for Baldur's Gate Enhanced Edition (BG1, BG:SoD, BG2, EET)",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "No change subrace colors (Hair and Skin)"
+      },
+      "label": "zz-zd-zs-subrace-no-hair-and-skin",
+      "group": "Subraces for Baldur's Gate Enhanced Edition (BG1, BG:SoD, BG2, EET)",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 400,
+      "name": {
+        "en": "Modify ingame NPCs to use subrace settings"
+      },
+      "label": "zz-zd-zs-subrace-modify-npcs",
+      "group": "Subraces for Baldur's Gate Enhanced Edition (BG1, BG:SoD, BG2, EET)",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 399,
+      "name": {
+        "en": "ALPHA: Install all new races"
+      },
+      "label": "zz-zd-zs-subrace-newraces-all",
+      "group": "ALPHA: New Races mod for Baldur's Gate Enhanced Edition (BG1EE, BG2EE, EET)",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 300,
+      "name": {
+        "en": "Kitsune"
+      },
+      "label": "zz-zd-zs-subrace-newrace-kitsune",
+      "group": "ALPHA: New Races mod for Baldur's Gate Enhanced Edition (BG1EE, BG2EE, EET)",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 301,
+      "name": {
+        "en": "Kenku"
+      },
+      "label": "zz-zd-zs-subrace-newrace-kenku",
+      "group": "ALPHA: New Races mod for Baldur's Gate Enhanced Edition (BG1EE, BG2EE, EET)",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "rgenie",
+  "name": "Ribald's Genie",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Ribald's Genie (RGenie). Discovered via BIO public index; pinned from official host.",
+  "version": "v3.1",
+  "supported_games": [
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/MISC_Genie"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/MISC_Genie/releases/download/v3.1/RGenie-v3.1.iemod",
+      "github_repo": "Plutonium-X/MISC_Genie",
+      "release_tag": "v3.1",
+      "asset_glob": "RGenie-v3.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "c8edd011dca285534845603a820d4a7fec968dcb9896a45217815539ae7b7a6b",
+      "size_bytes": 1193423
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Ribald's Genie"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

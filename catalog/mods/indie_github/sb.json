@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "sb",
+  "name": "Kit de Mutant de gel\u00e9e",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "bio_discovery"
+  ],
+  "summary": "Kit de Mutant de gel\u00e9e (SB). Discovered via BIO public index; pinned from official host.",
+  "version": "v2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/KIT_Slime"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/KIT_Slime/releases/download/v2/SB.iemod",
+      "github_repo": "Plutonium-X/KIT_Slime",
+      "release_tag": "v2",
+      "asset_glob": "SB.iemod",
+      "archive_type": "iemod",
+      "sha256": "3c3c1968ccc3d2f763233542025fc9a232f95d8be5ad6462c09c06e97bb70669",
+      "size_bytes": 329295
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 1"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

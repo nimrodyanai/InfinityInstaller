@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "reactivitypack",
+  "name": "Reactivity Pack",
+  "publisher_id": "indie_github",
+  "authors": [
+    "bucketfulofsunshine"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Reactivity Pack (reactivitypack). Discovered via BIO public index; pinned from official host.",
+  "version": "Nightly0.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/bucketfulofsunshine/bfs-reactivity-pack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/bucketfulofsunshine/bfs-reactivity-pack/archive/refs/tags/Nightly0.1.zip",
+      "github_repo": "bucketfulofsunshine/bfs-reactivity-pack",
+      "release_tag": "Nightly0.1",
+      "asset_glob": "Nightly0.1.zip",
+      "archive_type": "zip",
+      "sha256": "760726baf8fe15fa98040110fe2c5ad6997e44b98fdd3d4d134698f44be02047",
+      "size_bytes": 1278879
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "BGEE Reactivity Pack"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "BGEE 4th Wall Breaking Reactivity Pack"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "BG2EE Reactivity Pack"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

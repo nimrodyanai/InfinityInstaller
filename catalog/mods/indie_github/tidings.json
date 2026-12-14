@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "tidings",
+  "name": "Tidings",
+  "publisher_id": "indie_github",
+  "authors": [
+    "AciferBG"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Tidings (Tidings). Discovered via BIO public index; pinned from official host.",
+  "version": "v3.4",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/AciferBG/Dark-Tidings"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/AciferBG/Dark-Tidings/releases/download/v3.4/Dark_Tidings_v3.4.zip",
+      "github_repo": "AciferBG/Dark-Tidings",
+      "release_tag": "v3.4",
+      "asset_glob": "Dark_Tidings_v3.4.zip",
+      "archive_type": "zip",
+      "sha256": "7bce9b924d29fe0b3df65c69f0d5d1b5c6c33f2c5ecd44b9f66ded88a1d6c33a",
+      "size_bytes": 104305106
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Dark Tidings"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

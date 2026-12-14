@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "sub-zero",
+  "name": "Sub-zero",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Endarire"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Sub-zero (Sub-Zero). Discovered via BIO public index; pinned from official host.",
+  "version": "1.32",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Endarire/BG2-Sub-Zero-Companion"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Endarire/BG2-Sub-Zero-Companion/releases/download/1.32/Sub-Zero.Companion.for.BGIIEE.EET.1.32.zip",
+      "github_repo": "Endarire/BG2-Sub-Zero-Companion",
+      "release_tag": "1.32",
+      "asset_glob": "Sub-Zero.Companion.for.BGIIEE.EET.1.32.zip",
+      "archive_type": "zip",
+      "sha256": "e16a835f582c607bfe3aa9e07af47a4ac7dae5304949807f936b08b92fb4a0be",
+      "size_bytes": 118139741
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

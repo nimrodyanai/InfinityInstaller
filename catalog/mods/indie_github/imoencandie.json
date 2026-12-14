@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "imoencandie",
+  "name": "Imoen Can Die",
+  "publisher_id": "indie_github",
+  "authors": [
+    "subtledoctor"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Imoen Can Die (ImoenCanDie). Discovered via BIO public index; pinned from official host.",
+  "version": "0.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/subtledoctor/Imoen-Can-Die"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/subtledoctor/Imoen-Can-Die/archive/refs/tags/0.1.zip",
+      "github_repo": "subtledoctor/Imoen-Can-Die",
+      "release_tag": "0.1",
+      "asset_glob": "0.1.zip",
+      "archive_type": "zip",
+      "sha256": "d4ef2ce9ca67b2542e021925779d017fe4b12a4257e5a76547e23c059634e96d",
+      "size_bytes": 3162658
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Imoen Can Die In Spellhold"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

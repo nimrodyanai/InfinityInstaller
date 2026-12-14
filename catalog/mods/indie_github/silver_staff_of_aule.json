@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "id": "silver_staff_of_aule",
+  "name": "Silver Staff of Aule",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Erg-os"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Silver Staff of Aule (Silver_Staff_of_Aule). Discovered via BIO public index; pinned from official host.",
+  "version": "v9.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Erg-os/Silver_Staff_of_Aule"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Erg-os/Silver_Staff_of_Aule/releases/download/v9.1/Silver_Staff_of_Aule_v9_1.zip",
+      "github_repo": "Erg-os/Silver_Staff_of_Aule",
+      "release_tag": "v9.1",
+      "asset_glob": "Silver_Staff_of_Aule_v9_1.zip",
+      "archive_type": "zip",
+      "sha256": "0034225c5a72c086a663d69d6a19acbf3ea060b3247c7d5786201e1a15bfa1ae",
+      "size_bytes": 906752
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Silver Staff of Aule"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Icon N.1 by CrevsDaak (default)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Icons"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Icon N.2 by CrevsDaak"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Icons"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Icon from Staff of Striking"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Alternate Icons"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

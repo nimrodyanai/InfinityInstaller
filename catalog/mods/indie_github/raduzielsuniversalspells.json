@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "raduzielsuniversalspells",
+  "name": "Universal Wizard Spells",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Raduziel"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Universal Wizard Spells (raduzielsuniversalspells). Discovered via BIO public index; pinned from official host.",
+  "version": "2.8",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Raduziel/Raduziels-Universal-Wizard-Spells"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Raduziel/Raduziels-Universal-Wizard-Spells/archive/refs/tags/2.8.zip",
+      "github_repo": "Raduziel/Raduziels-Universal-Wizard-Spells",
+      "release_tag": "2.8",
+      "asset_glob": "2.8.zip",
+      "archive_type": "zip",
+      "sha256": "af06a4ffdd18004033f3c2793b5139b4cda9b35258f030da331857e1d8a102e3",
+      "size_bytes": 901235
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Universal Wizard Spells"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

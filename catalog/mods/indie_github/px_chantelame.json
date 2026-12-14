@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "px_chantelame",
+  "name": "Chantelame",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Chantelame (Px_Chantelame). Discovered via BIO public index; pinned from official host.",
+  "version": "v7.2",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/KIT_Chantelame"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/KIT_Chantelame/releases/download/v7.2/Px_Chantelame-v7.2.iemod",
+      "github_repo": "Plutonium-X/KIT_Chantelame",
+      "release_tag": "v7.2",
+      "asset_glob": "Px_Chantelame-v7.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "214c64b3519e1365c35a5c4e0a3eeca1b55d143650ba49dd7943030722254759",
+      "size_bytes": 625702
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Bladesinger version 7.2, by Misdrha'al Hymmet, Deratiseur and Isaya"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

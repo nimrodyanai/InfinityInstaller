@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "dusk",
+  "name": "Dusk NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RamosPabloA"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Dusk NPC (DUSK). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.5.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RamosPabloA/NPC_Dusk_MOD"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RamosPabloA/NPC_Dusk_MOD/releases/download/v1.5.0/NPC_Dusk_MOD.zip",
+      "github_repo": "RamosPabloA/NPC_Dusk_MOD",
+      "release_tag": "v1.5.0",
+      "asset_glob": "NPC_Dusk_MOD.zip",
+      "archive_type": "zip",
+      "sha256": "041d4b7dc298690b05585ec4156f6b44942f0c32d156038069d67a9620c181ee",
+      "size_bytes": 101166661
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Dusk MOD"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "COPY ~Dusk/Characters/P_Dusk25.cre~ ~override/P_Dusk25.cre"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

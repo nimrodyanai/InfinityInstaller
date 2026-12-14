@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "partystash",
+  "name": "Party Stash",
+  "publisher_id": "indie_github",
+  "authors": [
+    "sad0"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "ui",
+    "bio_discovery"
+  ],
+  "summary": "Party Stash (PartyStash). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.2.2",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/sad0/PartyStash-EE"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/sad0/PartyStash-EE/releases/download/v1.2.2/PartyStash-EE-v1.2.2.zip",
+      "github_repo": "sad0/PartyStash-EE",
+      "release_tag": "v1.2.2",
+      "asset_glob": "PartyStash-EE-v1.2.2.zip",
+      "archive_type": "zip",
+      "sha256": "e43e33e7d8c8a08544373f2aa9bf41166dc9a1a753b91886c473c14cead56a53",
+      "size_bytes": 5814158
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Baldur's Gate 1 look (recommended)"
+      },
+      "label": "PARTYSTASH-MAIN",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Baldur's Gate II look"
+      },
+      "label": "PARTYSTASH-MAIN-BG2-LOOK-ON-BGEE",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Baldur's Gate II look (recommended)"
+      },
+      "label": "PARTYSTASH-MAIN-BG2-LOOK",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Baldur's Gate 1 look"
+      },
+      "label": "PARTYSTASH-MAIN-BG1-LOOK-ON-BG2",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Sorted loot: on the ground, in containers and in the loot bar"
+      },
+      "label": "PARTYSTASH-SORTED-LOOT",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Option: the stash weighs nothing"
+      },
+      "label": "PARTYSTASH-OPT-WEIGHTLESS"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Option: keep the party gold through the campaign changes (BG1 to SoD, SoD to BG2 in EET)"
+      },
+      "label": "PARTYSTASH-OPT-KEEPGOLD"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Option (hardcore): the campaign changes empty the stash too, like everything the party carries (quest items stay)"
+      },
+      "label": "PARTYSTASH-OPT-LOSESTASH"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

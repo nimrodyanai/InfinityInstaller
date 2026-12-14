@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "id": "bardsong_bgee_iwd",
+  "name": "Bard Song Switching",
+  "publisher_id": "indie_github",
+  "authors": [
+    "shohysie"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Bard Song Switching (BardSong_BGEE_IWD). Discovered via BIO public index; pinned from official host.",
+  "version": "V4.8",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/shohysie/Bardsong_Switching"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/shohysie/Bardsong_Switching/archive/refs/tags/V4.8.zip",
+      "github_repo": "shohysie/Bardsong_Switching",
+      "release_tag": "V4.8",
+      "asset_glob": "V4.8.zip",
+      "archive_type": "zip",
+      "sha256": "9679ea2c32570557475ac21358f8dc6d5df118d7337dbe0ee03eba478a0f2aa6",
+      "size_bytes": 1570678
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Bard Song Switching Patch for BGEE Series"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "The Chorus"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Allows Image Projections to Perform Bard Songs"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

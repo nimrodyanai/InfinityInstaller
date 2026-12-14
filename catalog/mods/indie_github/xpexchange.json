@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "xpexchange",
+  "name": "XPexchange",
+  "publisher_id": "indie_github",
+  "authors": [
+    "shohysie"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "XPexchange (XPexchange). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.6",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/shohysie/XPexchange"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/shohysie/XPexchange/archive/refs/tags/v1.6.zip",
+      "github_repo": "shohysie/XPexchange",
+      "release_tag": "v1.6",
+      "asset_glob": "v1.6.zip",
+      "archive_type": "zip",
+      "sha256": "434b67d79efd301f2786d815d14a7d415dc6ca5ba0286168f9ea2f011a7693f6",
+      "size_bytes": 2778045
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "XP exchange restricted to single-class characters only (Recommended)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Experience Purchaser (exchange superfluous experience points for more abilities)",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Allow XP exchange for multi-class characters (Not recommended as it may disrupt game balance)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Experience Purchaser (exchange superfluous experience points for more abilities)",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "death#kn",
+  "name": "DeathKnight",
+  "publisher_id": "indie_github",
+  "authors": [
+    "hybridgame"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "DeathKnight (death#kn). Discovered via BIO public index; pinned from official host.",
+  "version": "20191024",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/hybridgame/DeathKnight"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/hybridgame/DeathKnight/archive/refs/tags/20191024.zip",
+      "github_repo": "hybridgame/DeathKnight",
+      "release_tag": "20191024",
+      "asset_glob": "20191024.zip",
+      "archive_type": "zip",
+      "sha256": "1a8977b936bd4baaa2446283e116579d2e00549bf51f301e9dbd806fc9df2cba",
+      "size_bytes": 907893
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Death Knight kit for Paladin"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "id": "m7tweaks",
+  "name": "M7 Tweaks",
+  "publisher_id": "indie_github",
+  "authors": [
+    "flamewing"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "M7 Tweaks (m7tweaks). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/flamewing/m7tweaks"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/flamewing/m7tweaks/archive/refs/tags/v1.1.zip",
+      "github_repo": "flamewing/m7tweaks",
+      "release_tag": "v1.1",
+      "asset_glob": "v1.1.zip",
+      "archive_type": "zip",
+      "sha256": "414f17650da752a23c85097032240e24ad03d264d8820547145f76f6a5557a74",
+      "size_bytes": 909985
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Convenient Deck of Many Things: Always win against Aesgareth"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Convenient: Select from normal available choices in each draw"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Convenient/Cheesy/Cheating Deck of Many Things",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Convenient Plus: As above, but ignore 'Bad Card' restrictions"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Convenient/Cheesy/Cheating Deck of Many Things"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Cheesy: All cards can be selected in any of the 3 draws"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Convenient/Cheesy/Cheating Deck of Many Things"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Cheating: As the cheesy version, but with infinite draws"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Convenient/Cheesy/Cheating Deck of Many Things"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Convenient: You can simply select the desired result"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Convenient/Cheating Machine of Lum the Mad",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Cheating: As above, but with infinite stat bonuses"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Convenient/Cheating Machine of Lum the Mad"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Fix uncharming of Glaicas (De'Arnise Hold)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

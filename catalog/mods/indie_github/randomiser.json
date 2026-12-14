@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "id": "randomiser",
+  "name": "Randomiser",
+  "publisher_id": "indie_github",
+  "authors": [
+    "FredrikLindgren"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Randomiser (randomiser). Discovered via BIO public index; pinned from official host.",
+  "version": "v7",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/FredrikLindgren/randomiser"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/FredrikLindgren/randomiser/releases/download/v7/win-randomiser-v7.exe",
+      "github_repo": "FredrikLindgren/randomiser",
+      "release_tag": "v7",
+      "asset_glob": "win-randomiser-v7.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "697e6e4afc0548d0e8ddf0df1e3fe0ed7b7f134194852f9c965b28ca2005f19a",
+      "size_bytes": 3955520,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/FredrikLindgren/randomiser/releases/download/v7/lin-randomiser-v7.tar.gz",
+      "github_repo": "FredrikLindgren/randomiser",
+      "release_tag": "v7",
+      "asset_glob": "lin-randomiser-v7.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "d594e1362d7ceceab825a9596bdffc02a5d9c97f07b8e546685a7063243e3ef3",
+      "size_bytes": 3058723,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/FredrikLindgren/randomiser/releases/download/v7/osx-randomiser-v7.tar.gz",
+      "github_repo": "FredrikLindgren/randomiser",
+      "release_tag": "v7",
+      "asset_glob": "osx-randomiser-v7.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "6ee6ccb0b94088fdc69746160d5a065a0d285f8ec62f425e8592d284c3323459",
+      "size_bytes": 4085285,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 500,
+      "name": {
+        "en": "Randomly replace the WIS tome normally found in TotSC with one of the 6 available types"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 510,
+      "name": {
+        "en": "Randomly not randomise items"
+      }
+    },
+    {
+      "designated": 520,
+      "name": {
+        "en": "Kangaxx further sealed away"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 530,
+      "name": {
+        "en": "Randomise scrolls"
+      }
+    },
+    {
+      "designated": 540,
+      "name": {
+        "en": "Randomise the heads of the Flail of Ages"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 550,
+      "name": {
+        "en": "Randomise the component needed to forge the Improved Mace of Disruption"
+      }
+    },
+    {
+      "designated": 560,
+      "name": {
+        "en": "More Spell Shield scrolls"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 570,
+      "name": {
+        "en": "Randomise the appearance of cursed items"
+      }
+    },
+    {
+      "designated": 1100,
+      "name": {
+        "en": "Mode 1: Randomise with in-game scripts. No items are lost"
+      }
+    },
+    {
+      "designated": 1200,
+      "name": {
+        "en": "Mode 1: Randomise with in-game scripts. Some items are lost"
+      }
+    },
+    {
+      "designated": 1300,
+      "name": {
+        "en": "Mode 2: Randomise with WeiDU. No items are lost"
+      }
+    },
+    {
+      "designated": 1400,
+      "name": {
+        "en": "Mode 2: Randomise with WeiDU. Some items are lost"
+      }
+    },
+    {
+      "designated": 5005,
+      "name": {
+        "en": "Beholders have no items equipped"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5015,
+      "name": {
+        "en": "Demi-liches have no items equipped"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5025,
+      "name": {
+        "en": "Dragons have no items equipped"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5035,
+      "name": {
+        "en": "Elementals have no items equipped"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5045,
+      "name": {
+        "en": "Fiends have no items equipped"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5055,
+      "name": {
+        "en": "Golems have no items equipped"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5065,
+      "name": {
+        "en": "Master Brains have no items equipped"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5075,
+      "name": {
+        "en": "Slimes have no items equipped"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5085,
+      "name": {
+        "en": "Trolls have no items equipped"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 9000,
+      "name": {
+        "en": "Cespenar can forge SoA items"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 9050,
+      "name": {
+        "en": "Make Gromnir a proper Barbarian"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10100,
+      "name": {
+        "en": "All scrolls from all stores"
+      }
+    },
+    {
+      "designated": 10200,
+      "name": {
+        "en": "All scrolls from 9 out of 10 stores"
+      }
+    },
+    {
+      "designated": 10210,
+      "name": {
+        "en": "Duergar merchants"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10300,
+      "name": {
+        "en": "Prevent Watcher's Keep statues from disappearing"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

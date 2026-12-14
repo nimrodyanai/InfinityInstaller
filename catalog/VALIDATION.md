@@ -8,20 +8,20 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 
 | Metric | Value |
 | --- | --- |
-| Mods | 547 |
+| Mods | 726 |
 | Errors | 0 |
 | Warnings | 0 |
 | Sources missing SHA-256 | 0 |
 | Bundle | `catalog/dist/catalog.v1.json` |
-| Bundle SHA-256 | `749bdf12df30c74b38ee64c9f98124e94b184501c03193fab4627c4d1c951664` |
+| Bundle SHA-256 | `ce28b4d0047d93cd9b26d1404c1c5e4212458f4b8f17c585efc4075cd91ae18f` |
 
 ## Publisher coverage
 
 - `artisan`: 21
 - `g3`: 79
-- `indie_github`: 245
+- `indie_github`: 423
 - `ppg`: 28
-- `shs`: 114
+- `shs`: 115
 - `weasel`: 60
 
 
@@ -39,18 +39,18 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
   1. `b3enhancedwidescreen`
   1. `candlelight-for-uipp`
   1. `d2-party-adder`
+  1. `detaileddescription`
   1. `dragonspear_ui`
   1. `eeuitweaks`
+  1. `gemrb-tweaks`
   1. `infinity_ui`
+  1. `iwd_eet_integration`
+  1. `iwdee-ui-bgee`
+  1. `partystash`
   1. `pocket_play_ui`
   1. `recolored_buttons`
+  1. `sadoee`
   1. `tipun_gui`
-  1. `ui_ex`
-  1. `1pp`
-  1. `alabastersands`
-  1. `innershade`
-  1. `ntotsc`
-  1. `oozeslounge`
 
 
 ## Findings

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "theforgottenedge",
+  "name": "The Forgotten Edge",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Secretum-Nexum"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "The Forgotten Edge (TheForgottenEdge). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.2",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Secretum-Nexum/TheForgottenEdge"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Secretum-Nexum/TheForgottenEdge/releases/download/v0.2/TheForgottenEdge_v0.2.zip",
+      "github_repo": "Secretum-Nexum/TheForgottenEdge",
+      "release_tag": "v0.2",
+      "asset_glob": "TheForgottenEdge_v0.2.zip",
+      "archive_type": "zip",
+      "sha256": "819d121cbd726c61617b9f5f3fc7b2a1e2113eca583e2c1b341b1534a8cae43c",
+      "size_bytes": 1501445
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "larsha",
+  "name": "Larsha NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "bio_discovery"
+  ],
+  "summary": "Larsha NPC (Larsha). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.8.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/1D_NPC_Larsha"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/1D_NPC_Larsha/releases/download/v1.8.1/Larsha.iemod",
+      "github_repo": "Plutonium-X/1D_NPC_Larsha",
+      "release_tag": "v1.8.1",
+      "asset_glob": "Larsha.iemod",
+      "archive_type": "iemod",
+      "sha256": "d6338f3c0ebc9ecbdae90d32c26a955aab50ee7a23ab6fef2f7b258db5a6f479",
+      "size_bytes": 314102
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Larsha"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

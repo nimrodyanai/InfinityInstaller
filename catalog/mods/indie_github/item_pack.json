@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "item_pack",
+  "name": "Item Pack",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Dau1makan"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items",
+    "bio_discovery"
+  ],
+  "summary": "Item Pack (Item_Pack). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.4_itempack",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Dau1makan/Item-Pack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Dau1makan/Item-Pack/releases/download/v2.4_itempack/Item_Pack_v2.4.zip",
+      "github_repo": "Dau1makan/Item-Pack",
+      "release_tag": "v2.4_itempack",
+      "asset_glob": "Item_Pack_v2.4.zip",
+      "archive_type": "zip",
+      "sha256": "46673196397f5264873fe3c7e30820c042a475e632bde2ecd344b6c33c6b52be",
+      "size_bytes": 2927457
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "charlatan",
+  "name": "Charlatan",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Raduziel"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Charlatan (charlatan). Discovered via BIO public index; pinned from official host.",
+  "version": "2.7",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Raduziel/Charlatan-Kit"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Raduziel/Charlatan-Kit/archive/refs/tags/2.7.zip",
+      "github_repo": "Raduziel/Charlatan-Kit",
+      "release_tag": "2.7",
+      "asset_glob": "2.7.zip",
+      "archive_type": "zip",
+      "sha256": "2a3ff9ae9522fa2fc03ee5c99dbea937767d3f4e0de1c8ae69963231ec95b32e",
+      "size_bytes": 925980
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Install Charlatan kit for Bards"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Eldoth, the Charlatan."
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

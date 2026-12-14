@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "foxmonster",
+  "name": "Moddie the vixen",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Moddie the vixen (FoxMonster). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.4.3",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/1D_NPC_Moddie"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/1D_NPC_Moddie/releases/download/v1.4.3/FoxMonster-v1.4.3.iemod",
+      "github_repo": "Plutonium-X/1D_NPC_Moddie",
+      "release_tag": "v1.4.3",
+      "asset_glob": "FoxMonster-v1.4.3.iemod",
+      "archive_type": "iemod",
+      "sha256": "c94a0f85be234f708abb63e03c4f797ea7ced574193ef1fc92a7a25ebdc7b2e3",
+      "size_bytes": 7111275
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Moddie, \"the fox monster in your backpack\""
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

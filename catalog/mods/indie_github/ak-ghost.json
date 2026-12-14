@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "ak#ghost",
+  "name": "Extraplanar Keywarden",
+  "publisher_id": "indie_github",
+  "authors": [
+    "PelagiusOrdos"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Extraplanar Keywarden (ak#ghost). Discovered via BIO public index; pinned from official host.",
+  "version": "mod",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/PelagiusOrdos/Extraplanar-Keywarden-spell-that-lets-mages-deal-with-traps-without-a-thief-in-the-party-BG2-mod-"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/PelagiusOrdos/Extraplanar-Keywarden-spell-that-lets-mages-deal-with-traps-without-a-thief-in-the-party-BG2-mod-/releases/download/mod/extraplanar-keywarden-ee-1.1.zip",
+      "github_repo": "PelagiusOrdos/Extraplanar-Keywarden-spell-that-lets-mages-deal-with-traps-without-a-thief-in-the-party-BG2-mod-",
+      "release_tag": "mod",
+      "asset_glob": "extraplanar-keywarden-ee-1.1.zip",
+      "archive_type": "zip",
+      "sha256": "c5bfdada7d00eb246f980974dbe3a8b32b1bc06361bf649714975fa878c88296",
+      "size_bytes": 1320850
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

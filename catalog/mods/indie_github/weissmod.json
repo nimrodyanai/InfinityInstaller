@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "id": "weissmod",
+  "name": "WeissMod Tweaks",
+  "publisher_id": "indie_github",
+  "authors": [
+    "BG-Weiss"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "WeissMod Tweaks (weissmod). Discovered via BIO public index; pinned from official host.",
+  "version": "1.2",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/BG-Weiss/WeissMod-Tweaks"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/BG-Weiss/WeissMod-Tweaks/releases/download/1.2/WeissMod.zip",
+      "github_repo": "BG-Weiss/WeissMod-Tweaks",
+      "release_tag": "1.2",
+      "asset_glob": "WeissMod.zip",
+      "archive_type": "zip",
+      "sha256": "c5294d31792a9d19258507e2526c932c11e637b85af23b2813a97e03e78cfafe",
+      "size_bytes": 1284397
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Half cost with no added sleep"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Pay gold to rest based on elapsed time"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Half cost with 4 hours of beauty sleep"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Pay gold to rest based on elapsed time"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Normal cost with no added sleep"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Pay gold to rest based on elapsed time"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Normal cost with 4 hours of beauty sleep (recommended)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Pay gold to rest based on elapsed time"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Double cost with no added sleep"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Pay gold to rest based on elapsed time"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Double cost with with 4 hours of beauty sleep"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Pay gold to rest based on elapsed time"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Keep gold & all equipment at beginning of Siege of Dragonspear (+ remove free rests from most chapter starts)"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Keep gold between Siege of Dragonspear and Baldur's Gate 2"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Half cost"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Pay gold to rest based on number of rests"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Normal cost"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Pay gold to rest based on number of rests"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Double cost"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Pay gold to rest based on number of rests"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

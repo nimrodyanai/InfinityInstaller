@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "vvesod",
+  "name": "Voices Voices Extravaganza SOD - AI dialog voiceovers",
+  "publisher_id": "indie_github",
+  "authors": [
+    "ColossusChang"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Voices Voices Extravaganza SOD - AI dialog voiceovers (vvesod). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/ColossusChang/VoicesVoicesExtravaganza-SOD"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/ColossusChang/VoicesVoicesExtravaganza-SOD/releases/download/v1.0/VoicesVoicesExtravaganzaSOD-v1.0.zip",
+      "github_repo": "ColossusChang/VoicesVoicesExtravaganza-SOD",
+      "release_tag": "v1.0",
+      "asset_glob": "VoicesVoicesExtravaganzaSOD-v1.0.zip",
+      "archive_type": "zip",
+      "sha256": "370de4e310ac35e70a8658f6807650ac3f80383666e43c94f66e0515ee94541b",
+      "size_bytes": 334714404
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

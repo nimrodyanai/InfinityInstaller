@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "jl#zulu",
+  "name": "Lion Warrior kit",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "bio_discovery"
+  ],
+  "summary": "Lion Warrior kit (JL#ZULU). Discovered via BIO public index; pinned from official host.",
+  "version": "v3.01",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/KIT_Lion"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/KIT_Lion/releases/download/v3.01/JL.ZULU.iemod",
+      "github_repo": "Plutonium-X/KIT_Lion",
+      "release_tag": "v3.01",
+      "asset_glob": "JL.ZULU.iemod",
+      "archive_type": "iemod",
+      "sha256": "4ad88459896beb30b5069b2f22cc742974a49d3f86d22c7e8652fb357b2f0aef",
+      "size_bytes": 793341
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "\"Lion Warrior\" ranger kit"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

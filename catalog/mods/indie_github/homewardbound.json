@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "homewardbound",
+  "name": "Homeward Bound",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Homeward Bound (homewardbound). Discovered via BIO public index; pinned from official host.",
+  "version": "v8",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/MISC_Homeward"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/MISC_Homeward/archive/refs/tags/v8.zip",
+      "github_repo": "Plutonium-X/MISC_Homeward",
+      "release_tag": "v8",
+      "asset_glob": "v8.zip",
+      "archive_type": "zip",
+      "sha256": "1ec21dd331be335130a0b11c9b07b18748ed49369e775d44ccc983cd5e667e58",
+      "size_bytes": 6614813
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Homeward Bound"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Homeward Bound does *not* kill BioWare romances"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Romances end due to separation"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Original game behavior is unchanged"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Romances end due to separation"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

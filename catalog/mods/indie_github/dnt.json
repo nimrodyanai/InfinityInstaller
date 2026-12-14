@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "dnt",
+  "name": "Tomoyo and the Underground City",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Tomoyo and the Underground City (DNT). Discovered via BIO public index; pinned from official host.",
+  "version": "V1.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/FIGHT_Tomoyo"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/FIGHT_Tomoyo/releases/download/V1.1/DNT.iemod",
+      "github_repo": "Plutonium-X/FIGHT_Tomoyo",
+      "release_tag": "V1.1",
+      "asset_glob": "DNT.iemod",
+      "archive_type": "iemod",
+      "sha256": "d09ba6be3319d0f6dc831c26d9b5b2c56292865736642d693d0135bedc16fe2b",
+      "size_bytes": 31266966
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Tomoyo and the Underground City MOD v0.9 by Viracocha"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

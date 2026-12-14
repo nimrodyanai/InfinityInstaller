@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "id": "shohy_s_custom_platform",
+  "name": "Shohy's customized adjustment platform",
+  "publisher_id": "indie_github",
+  "authors": [
+    "shohysie"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Shohy's customized adjustment platform (Shohy's_Custom_Platform). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.5",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/shohysie/Shohy-s_Custom_Platform"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/shohysie/Shohy-s_Custom_Platform/archive/refs/tags/v0.5.zip",
+      "github_repo": "shohysie/Shohy-s_Custom_Platform",
+      "release_tag": "v0.5",
+      "asset_glob": "v0.5.zip",
+      "archive_type": "zip",
+      "sha256": "ffbd0affdb1b9ad69d4f8fda8f761528c8262155bd547f12e60ccc54a9e8d4a6",
+      "size_bytes": 1557922
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Shohy's customized adjustment platform (base for functional modules)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 21"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Component 22"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Component 61"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Component 62"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Component 101"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Component 103"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 102"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Component 104"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 102"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Component 201"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Component 301"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "shohy's_custom_platform"
+  ]
+}

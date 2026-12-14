@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "livingclara",
+  "name": "Living Clara",
+  "publisher_id": "indie_github",
+  "authors": [
+    "trow"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Living Clara (LivingClara). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.6.8",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/trow/LivingClara"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/trow/LivingClara/releases/download/v1.6.8/LivingClara-Version_1.6.8.iemod",
+      "github_repo": "trow/LivingClara",
+      "release_tag": "v1.6.8",
+      "asset_glob": "LivingClara-Version_1.6.8.iemod",
+      "archive_type": "iemod",
+      "sha256": "9d85ae1e24f0439b066b58ca6ef1589bdcff669d984784a70cd8aac645e74fa1",
+      "size_bytes": 5732862
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Living Clara"
+      },
+      "label": "LivingClara-main"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Optional BG2 Style Portrait for Clara"
+      },
+      "label": "LivingClara-BG2_Style_Portrait"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

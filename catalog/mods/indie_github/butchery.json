@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "id": "butchery",
+  "name": "BuTcHeRy",
+  "publisher_id": "indie_github",
+  "authors": [
+    "GwendolyneFreddy"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "BuTcHeRy (butchery). Discovered via BIO public index; pinned from official host.",
+  "version": "v5.0.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/GwendolyneFreddy/butchery"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/GwendolyneFreddy/butchery/releases/download/v5.0.0/butchery-v5.0.0.iemod",
+      "github_repo": "GwendolyneFreddy/butchery",
+      "release_tag": "v5.0.0",
+      "asset_glob": "butchery-v5.0.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "6ccce2e04d897901e9883731379119a0597bd61d6577b3f7cd6ab6447aaafb85",
+      "size_bytes": 7472590
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "DrAzTiK's revisited fight against Tazok and DigDag [install before Stratagems]"
+      },
+      "label": "d9_butchery_tazok",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Rebalancing some generic creatures [install before Stratagems]"
+      },
+      "label": "d9_butchery_rebalanced_creatures",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Rebalancing Tazok and DigDag [install before Stratagems]"
+      },
+      "label": "d9_butchery_rebalanced_tazok",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Groumf and Bourrinos Encounter at Firkraag's Hideout entrance [install before Stratagems]"
+      },
+      "label": "d9_butchery_groumf_firkraag",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Groumf and Bourrinos Encounter at Brynnlaw [install before Stratagems]"
+      },
+      "label": "d9_butchery_groumf_brynnlaw",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Groumf and Bourrinos Encounter in the Underdark [install before Stratagems]"
+      },
+      "label": "d9_butchery_groumf_underdark",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Revisited fight against Wraith Sarevok in the Abyss [install before Stratagems]"
+      },
+      "label": "d9_butchery_sarevok",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Move Samia group into Firkraag's Entrance (BETA and bugged) [install before or after Stratagems]"
+      },
+      "label": "d9_butchery_move_samia",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Add battle songs in some areas that do not have any [install before or after Stratagems]"
+      },
+      "label": "d9_butchery_battlesongs",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "DrAzTiK's Creatures [install before Stratagems, some following components need it]"
+      },
+      "label": "d9_butchery_draztic_creatures",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "Butchery in Irenicus Dungeon (Dwarves) [install after Stratagems]"
+      },
+      "label": "d9_butchery_irenicus_dungeon",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "Butchery for high and low reputation traps (BETA, BUGGED, NOT FINISHED) [install after Stratagems]"
+      },
+      "label": "d9_butchery_reputation_traps",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 43,
+      "name": {
+        "en": "Butchery in the Forest of Tethyr (Animals and Druids) [install after Stratagems]"
+      },
+      "label": "d9_butchery_tethyr_forest",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 44,
+      "name": {
+        "en": "Butchery in the planar sphere (Demonic creatures) [install after Stratagems]"
+      },
+      "label": "d9_butchery_planar_sphere",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 45,
+      "name": {
+        "en": "3 butcheries in Spellhold (Golems, Vampires and Trolls) [install after Stratagems]"
+      },
+      "label": "d9_butchery_spellhold",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 46,
+      "name": {
+        "en": "Butchery outside de'Arnise Keep (Trolls) [install after Stratagems]"
+      },
+      "label": "d9_butchery_arnise_keep",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 47,
+      "name": {
+        "en": "Butchery in Windspear Hills (Orcs) [install after Stratagems]"
+      },
+      "label": "d9_butchery_windspear_hills",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 48,
+      "name": {
+        "en": "Butchery in Umar Hills (Wolves) [install after Stratagems]"
+      },
+      "label": "d9_butchery_umar_hills",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 49,
+      "name": {
+        "en": "2 butcheries in Trademeet and outside Watcher's Keep (Animals) [install) after Stratagems]"
+      },
+      "label": "d9_butchery_animals",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "2 butcheries of Golems in Suldanessellar and Watcher's Keep (Machine of Lum the Mad floor) [install after Stratagems]"
+      },
+      "label": "d9_butchery_golems",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 51,
+      "name": {
+        "en": "Butchery of Yaga-Shura revisited [install after Ascension and Stratagems]"
+      },
+      "label": "d9_butchery_yaga_shura",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 52,
+      "name": {
+        "en": "Butchery in the Druid Grove area (Animals and Druids) [install after Stratagems]"
+      },
+      "label": "d9_butchery_druid_grove",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 53,
+      "name": {
+        "en": "Butchery in the Beholder Hideout (Fanatics) [install after Stratagems]"
+      },
+      "label": "d9_butchery_eyeless",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 54,
+      "name": {
+        "en": "Butchery in Bodhi's Hideout (chapter 2, before Underdark) - Vampires [install after Stratagems]"
+      },
+      "label": "d9_butchery__bodi_chapter2",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 55,
+      "name": {
+        "en": "Butchery in Bodhi's Hideout (chapter 6, after Underdark) - Vampires [install after Stratagems]"
+      },
+      "label": "d9_butchery_bodi_chapter6",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 56,
+      "name": {
+        "en": "2 butcheries of Sahuagins in Sahuagin City and Watcher's Keep (Githyanki Encampment) [install after Stratagems]"
+      },
+      "label": "d9_butchery_sahuagins",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 57,
+      "name": {
+        "en": "4 butcheries of spiders in Pai'Na's Hideout entrance, Temple City (Unseeing Eye Plot), Watcher's Keep first floor (Altar level) and in the area outside Sendai's Hideout [install after Stratagems]"
+      },
+      "label": "d9_butchery_spiders",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 58,
+      "name": {
+        "en": "6 butcheries of skeletons in the lower tombs of Athkatla, Shadow Temple Land, Spellhold, Watcher's Keep (Last Seals), and 2 in Nyalee's Hideout [install after Stratagems]"
+      },
+      "label": "d9_butchery_skeletons",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "More enemies scattered throughout the game [install after Stratagems]"
+      },
+      "label": "d9_butchery_more_ennemies",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 90,
+      "name": {
+        "en": "Cosmetic component [install before or after Stratagems]"
+      },
+      "label": "d9_butchery_cosmetics",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

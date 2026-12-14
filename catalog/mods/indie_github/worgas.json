@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "worgas",
+  "name": "Worgas NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Endarire"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Worgas NPC (worgas). Discovered via BIO public index; pinned from official host.",
+  "version": "1.41",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Endarire/Worgas-NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Endarire/Worgas-NPC/releases/download/1.41/WorgasNPC.v1.4.1.for.BG2.BG2EE.and.EET.zip",
+      "github_repo": "Endarire/Worgas-NPC",
+      "release_tag": "1.41",
+      "asset_glob": "WorgasNPC.v1.4.1.for.BG2.BG2EE.and.EET.zip",
+      "archive_type": "zip",
+      "sha256": "42a7f9d96f28ca76e1833ecee2c56edc30438b8c440e70f6f0b07717b27b57d1",
+      "size_bytes": 6821521
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

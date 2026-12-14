@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "solaufeinee",
+  "name": "Solaufein EE",
+  "publisher_id": "indie_github",
+  "authors": [
+    "CelestialFury-BG"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "bio_discovery"
+  ],
+  "summary": "Solaufein EE (solaufeinEE). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.1.11",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/CelestialFury-BG/SolaufeinEE"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/CelestialFury-BG/SolaufeinEE/releases/download/v2.1.11/solaufeinEE-v2.1.11.iemod",
+      "github_repo": "CelestialFury-BG/SolaufeinEE",
+      "release_tag": "v2.1.11",
+      "asset_glob": "solaufeinEE-v2.1.11.iemod",
+      "archive_type": "iemod",
+      "sha256": "c93b4dd1d949226c74870df07ca4eb5157a2e907a94d91651484aa07e5e216cc",
+      "size_bytes": 1348577
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Solaufein: Core NPC + SoA Content (required)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Solaufein: Vampiric Solaufein + Cleanse (optional SoA story branch)"
+      }
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Solaufein: ToB Continuation (recommended if you play ToB)"
+      }
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Solaufein: Eclipse Sequence (optional ToB challenge fight)"
+      }
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Solaufein: Extras (Korgan/Viconia fixes, multiplayer, projectile fixes \u2014 optional)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

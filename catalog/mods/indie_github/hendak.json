@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "hendak",
+  "name": "Hendak le barbare",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Hendak le barbare (Hendak). Discovered via BIO public index; pinned from official host.",
+  "version": "V1.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/NPC_Hendak"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/NPC_Hendak/releases/download/V1.1/Hendak.iemod",
+      "github_repo": "Plutonium-X/NPC_Hendak",
+      "release_tag": "V1.1",
+      "asset_glob": "Hendak.iemod",
+      "archive_type": "iemod",
+      "sha256": "d405ac9378d0ef7970654abe24078e0a9ebbc51381bf64b2cd7dc8f9a0b0f98d",
+      "size_bytes": 7807248
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 0"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

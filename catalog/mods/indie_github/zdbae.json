@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "zdbae",
+  "name": "Baeloth",
+  "publisher_id": "indie_github",
+  "authors": [
+    "dark0dave"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Baeloth (zdbae). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.3.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/dark0dave/BaeBG2"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/dark0dave/BaeBG2/releases/download/v0.3.0/zdbae-v0.3.0.iemod",
+      "github_repo": "dark0dave/BaeBG2",
+      "release_tag": "v0.3.0",
+      "asset_glob": "zdbae-v0.3.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "db94f282ffb384ea93b883c98c2b97e441a7beda0e85958c039cd188d005128f",
+      "size_bytes": 12073083
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Baeloth BG2"
+      },
+      "label": "zdbae",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "altportrait"
+      },
+      "label": "altportrait"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}
