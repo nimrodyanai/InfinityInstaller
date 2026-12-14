@@ -20,7 +20,10 @@ use serde::{Deserialize, Serialize};
 use crate::catalog::{CatalogBundle, ModLanguage};
 use crate::download::{self, PrepareResult, PrepareStep};
 use crate::error::{BgmmError, Result};
-use crate::game::{assert_not_original, require_originals_for_live_install, SourcePaths};
+use crate::game::{
+    assert_not_original, require_originals_for_live_install, sod_dlc_zip_present, sod_movie_merged,
+    SourcePaths,
+};
 use crate::logging::Logger;
 use crate::path_guard::{assert_configured_clone, confine_under_root, safe_archive_rel_path};
 use crate::paths::PortablePaths;
@@ -341,9 +344,76 @@ fn default_true() -> bool {
 /// Relative path EET's `lib/bgee_dir.tph` checks to accept a BG:EE+SoD tree.
 pub const EET_SOD_MOVIE_MARKER: &str = "movies/sodcin05.wbm";
 
+/// Catalog id installed onto the BG:EE copy when SoD is zip-only.
+pub const DLCMERGER_MOD_ID: &str = "dlcmerger";
+
 /// True when this catalog mod needs a BG:EE(+SoD) path fed into WeiDU.
 pub fn mod_needs_bgee_path(mod_id: &str) -> bool {
     mod_id.eq_ignore_ascii_case("eet")
+}
+
+/// Pure decision for EET SoD readiness / auto DLC Merger on the BG:EE copy.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum EetSodPreflight {
+    /// Selection does not include EET (or equivalent).
+    NotNeeded,
+    /// `bgee_clone` already has `movies/sodcin05.wbm`.
+    Ready,
+    /// Zip present, movie missing → auto-install DLC Merger onto BG:EE.
+    AutoMergeDlcMerger { bgee_clone: PathBuf },
+    /// Cannot automate: missing path, no SoD zip/ownership, etc.
+    Fail { detail: String },
+}
+
+/// Decide whether EET can proceed, needs auto DLC Merger, or must fail hard.
+pub fn eet_sod_preflight_decision(mod_ids: &[String], sources: &SourcePaths) -> EetSodPreflight {
+    if !mod_ids.iter().any(|id| mod_needs_bgee_path(id)) {
+        return EetSodPreflight::NotNeeded;
+    }
+    let Some(raw) = sources
+        .bgee_clone
+        .as_ref()
+        .filter(|p| !p.as_os_str().is_empty())
+    else {
+        return EetSodPreflight::Fail {
+            detail: "EET needs a BG:EE copy path before install. Set Paths → BG:EE copy (bgee_clone), then retry. \
+                     Without it, non-interactive WeiDU closes stdin and EET fails with End_of_file."
+                .into(),
+        };
+    };
+    if !raw.is_dir() {
+        return EetSodPreflight::Fail {
+            detail: format!(
+                "EET BG:EE copy path is not a directory: {}. Fix Paths → BG:EE copy before installing EET.",
+                raw.display()
+            ),
+        };
+    }
+    if !raw.join("chitin.key").is_file() {
+        return EetSodPreflight::Fail {
+            detail: format!(
+                "EET BG:EE copy at {} is missing chitin.key. Point Paths → BG:EE copy at a valid BG:EE(+SoD) install.",
+                raw.display()
+            ),
+        };
+    }
+    if sod_movie_merged(raw) {
+        return EetSodPreflight::Ready;
+    }
+    if sod_dlc_zip_present(raw) {
+        return EetSodPreflight::AutoMergeDlcMerger {
+            bgee_clone: raw.to_path_buf(),
+        };
+    }
+    EetSodPreflight::Fail {
+        detail: format!(
+            "EET BG:EE copy at {} is missing {EET_SOD_MOVIE_MARKER} (Siege of Dragonspear content) \
+             and has no sod-dlc.zip / dlc/sod-dlc.zip to merge automatically. \
+             Tried: look for the SoD movie marker, then auto-run DLC Merger when the DLC archive is present. \
+             Own/install SoD (Steam/GOG) on that copy or place sod-dlc.zip under the copy (or dlc/), then retry.",
+            raw.display()
+        ),
+    }
 }
 
 /// Resolve and validate the BG:EE(+SoD) path EET should import from.
@@ -351,47 +421,84 @@ pub fn mod_needs_bgee_path(mod_id: &str) -> bool {
 /// Uses configured `bgee_clone` only. Fails before WeiDU when unset or when EET's
 /// SoD marker (`movies/sodcin05.wbm`) is missing — otherwise EET's READLN plus
 /// closed stdin under force_defaults yields `ERROR: End_of_file` / exit 2.
+///
+/// When the SoD zip is present but not merged, prefer running
+/// [`ensure_bgee_sod_merged_for_eet`] first (live install) so this succeeds.
 pub fn resolve_eet_bgee_path(sources: &SourcePaths) -> Result<PathBuf> {
-    let Some(raw) = sources
-        .bgee_clone
-        .as_ref()
-        .filter(|p| !p.as_os_str().is_empty())
-    else {
-        return Err(BgmmError::msg(
-            "EET needs a BG:EE copy path before install. Set Paths → BG:EE copy (bgee_clone), then retry. \
-             Without it, non-interactive WeiDU closes stdin and EET fails with End_of_file.",
-        ));
-    };
-    if !raw.is_dir() {
-        return Err(BgmmError::msg(format!(
-            "EET BG:EE copy path is not a directory: {}. Fix Paths → BG:EE copy before installing EET.",
-            raw.display()
-        )));
+    match eet_sod_preflight_decision(&["eet".into()], sources) {
+        EetSodPreflight::Ready => sources
+            .bgee_clone
+            .clone()
+            .filter(|p| !p.as_os_str().is_empty())
+            .ok_or_else(|| {
+                BgmmError::msg(
+                    "EET needs a BG:EE copy path before install. Set Paths → BG:EE copy (bgee_clone), then retry.",
+                )
+            }),
+        EetSodPreflight::AutoMergeDlcMerger { bgee_clone } => Err(BgmmError::msg(format!(
+            "EET BG:EE copy at {} is missing {EET_SOD_MOVIE_MARKER} but has sod-dlc.zip. \
+             Live install auto-runs DLC Merger on that BG:EE copy before EET; if you see this message, \
+             auto-merge did not run or did not produce the movie marker.",
+            bgee_clone.display()
+        ))),
+        EetSodPreflight::Fail { detail } => Err(BgmmError::msg(detail)),
+        EetSodPreflight::NotNeeded => Err(BgmmError::msg(
+            "internal: resolve_eet_bgee_path called without EET in decision input",
+        )),
     }
-    if !raw.join("chitin.key").is_file() {
-        return Err(BgmmError::msg(format!(
-            "EET BG:EE copy at {} is missing chitin.key. Point Paths → BG:EE copy at a valid BG:EE(+SoD) install.",
-            raw.display()
-        )));
+}
+
+/// Soft path for dry-run / plan preview: allow zip-only BG:EE and note auto-merge.
+fn resolve_eet_bgee_path_for_plan(sources: &SourcePaths) -> Result<(PathBuf, Option<String>)> {
+    match eet_sod_preflight_decision(&["eet".into()], sources) {
+        EetSodPreflight::Ready => {
+            let path = sources.bgee_clone.clone().ok_or_else(|| {
+                BgmmError::msg("EET needs a BG:EE copy path before install.")
+            })?;
+            Ok((path, None))
+        }
+        EetSodPreflight::AutoMergeDlcMerger { bgee_clone } => Ok((
+            bgee_clone,
+            Some(
+                "SoD DLC archive present but not merged; live install will auto-run DLC Merger on BG:EE before EET"
+                    .into(),
+            ),
+        )),
+        EetSodPreflight::Fail { detail } => Err(BgmmError::msg(detail)),
+        EetSodPreflight::NotNeeded => Err(BgmmError::msg(
+            "internal: resolve_eet_bgee_path_for_plan called without EET",
+        )),
     }
-    let sod_movie = raw.join("movies").join("sodcin05.wbm");
-    if !sod_movie.is_file() {
-        return Err(BgmmError::msg(format!(
-            "EET BG:EE copy at {} is missing {EET_SOD_MOVIE_MARKER} (Siege of Dragonspear content). \
-             Install/merge SoD on that copy first (for example DLC Merger when only dlc/sod-dlc.zip is present), then retry. \
-             EET would otherwise prompt for the path and fail under non-interactive install.",
-            raw.display()
-        )));
-    }
-    Ok(raw.to_path_buf())
 }
 
 /// Extra WeiDU argv for mods that need a known BG:EE path (EET `--args-list p …`).
+///
+/// Requires SoD already merged (`sodcin05.wbm`). Live install calls
+/// [`ensure_bgee_sod_merged_for_eet`] first when only the DLC zip is present.
 pub fn weidu_extra_args_for_mod(mod_id: &str, sources: &SourcePaths) -> Result<Vec<String>> {
     if !mod_needs_bgee_path(mod_id) {
         return Ok(Vec::new());
     }
     let path = resolve_eet_bgee_path(sources)?;
+    Ok(vec![
+        "--args-list".into(),
+        "p".into(),
+        path.to_string_lossy().into_owned(),
+    ])
+}
+
+fn weidu_extra_args_for_mod_plan(
+    mod_id: &str,
+    sources: &SourcePaths,
+    notes: &mut Vec<String>,
+) -> Result<Vec<String>> {
+    if !mod_needs_bgee_path(mod_id) {
+        return Ok(Vec::new());
+    }
+    let (path, note) = resolve_eet_bgee_path_for_plan(sources)?;
+    if let Some(n) = note {
+        notes.push(n);
+    }
     Ok(vec![
         "--args-list".into(),
         "p".into(),
@@ -627,26 +734,34 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
             );
         }
         ("download", tips)
+    } else if lower.contains("eet needs a bg:ee")
+        || lower.contains("eet bg:ee copy")
+        || lower.contains("sodcin05.wbm")
+        || lower.contains("dlc merger")
+        || lower.contains("sod-dlc.zip")
+        || lower.contains("siege of dragonspear")
+        || lower.contains("end_of_file")
+    {
+        // EET / SoD preflight before the generic "zip/archive → delete cache" extract tips.
+        let mut tips = vec![
+            "Set Paths → BG:EE copy (bgee_clone) to a valid BG:EE install that owns Siege of Dragonspear.".into(),
+            "When sod-dlc.zip is present but movies/sodcin05.wbm is missing, Infinity Installer auto-runs DLC Merger on that BG:EE copy before EET — no Active-copy switch required.".into(),
+            "If auto-merge could not run: confirm SoD ownership (Steam/GOG), that sod-dlc.zip sits on the BG:EE copy (or under dlc/), and retry.".into(),
+            "Infinity Installer feeds the BG:EE path to EET via --args-list p so non-interactive installs do not hit End_of_file.".into(),
+        ];
+        if lower.contains("tried") || lower.contains("auto") {
+            tips.insert(
+                0,
+                "This failure is after (or instead of) automatic SoD merge — the message above lists what was tried. Clearing download caches will not fix missing SoD content.".into(),
+            );
+        }
+        ("path", tips)
     } else if lower.contains("extract") || lower.contains("zip") || lower.contains("archive") {
         (
             "extract",
             vec![
                 "Delete the cached archive under the Mod download library (or Active copy mods-download/) and retry.".into(),
                 "Confirm disk space is available on the drive that holds your game copy.".into(),
-            ],
-        )
-    } else if lower.contains("eet needs a bg:ee")
-        || lower.contains("eet bg:ee copy")
-        || lower.contains("sodcin05.wbm")
-        || lower.contains("end_of_file")
-    {
-        (
-            "path",
-            vec![
-                "Set Paths → BG:EE copy (bgee_clone) to a valid BG:EE+SoD install before installing EET.".into(),
-                "EET requires movies/sodcin05.wbm on that copy (merge SoD with DLC Merger when only dlc/sod-dlc.zip is present).".into(),
-                "Infinity Installer feeds that path to EET via --args-list p so non-interactive installs do not hit End_of_file.".into(),
-                "After fixing Paths, use Retry (a rebuild is required for binaries that never passed --args-list).".into(),
             ],
         )
     } else if lower.contains("path")
@@ -901,7 +1016,9 @@ pub fn plan_smoke_install(
             .map(|c| c.default_force_components(id))
             .unwrap_or_else(|| vec![0]);
         let mut batch = smoke_batch_for(id, preferred_language, &langs, &defaults, force_defaults);
-        batch.extra_args = weidu_extra_args_for_mod(id, sources)?;
+        // Plan preview may see zip-only SoD; live WeiDU still requires the movie marker
+        // (auto DLC Merger runs before EET in install_mods).
+        batch.extra_args = weidu_extra_args_for_mod_plan(id, sources, &mut notes)?;
         let aliases = catalog
             .as_ref()
             .map(|c| download::mod_tp2_aliases(c, id))
@@ -1454,6 +1571,151 @@ pub fn run_plan(
 ///
 /// `force_defaults`: when true, `--force-install-list` uses catalog/WeiDU default
 /// components. When false, WeiDU is interactive (answers via `stdin_slot` / Logs UI).
+/// When the plan includes EET and BG:EE has `sod-dlc.zip` but not `sodcin05.wbm`,
+/// download/stage/install catalog `dlcmerger` onto the **BG:EE copy** (not the
+/// Active BG2:EE copy), then verify the movie marker.
+fn ensure_bgee_sod_merged_for_eet(
+    paths: &PortablePaths,
+    sources: &SourcePaths,
+    mod_ids: &[String],
+    preferred_language: &str,
+    logger: &Logger,
+    on_line: Option<&WeiduLineFn>,
+    cancel: Option<&AtomicBool>,
+) -> Result<()> {
+    let bgee = match eet_sod_preflight_decision(mod_ids, sources) {
+        EetSodPreflight::NotNeeded | EetSodPreflight::Ready => return Ok(()),
+        EetSodPreflight::Fail { detail } => return Err(BgmmError::msg(detail)),
+        EetSodPreflight::AutoMergeDlcMerger { bgee_clone } => bgee_clone,
+    };
+
+    let emit = |msg: &str| {
+        logger.info(msg);
+        if let Some(cb) = on_line {
+            cb(msg);
+        }
+    };
+
+    emit(&format!(
+        "Merging SoD into BG:EE via DLC Merger… ({})",
+        bgee.display()
+    ));
+
+    if cancel_requested(cancel) {
+        return Err(BgmmError::cancelled(
+            "SoD merge aborted: install Abort requested before DLC Merger",
+        ));
+    }
+
+    let bundle = CatalogBundle::load_embedded()?;
+    let progress = download::ProgressHooks::new(on_line, cancel);
+    let weidu_bin = match download::ensure_weidu_tool(paths, logger, progress) {
+        Ok((bin, _)) => bin,
+        Err(e) if e.is_cancelled() => {
+            return Err(BgmmError::cancelled(
+                "SoD merge aborted: WeiDU tool download stopped",
+            ));
+        }
+        Err(e) => {
+            return Err(BgmmError::msg(format!(
+                "Tried to merge SoD into BG:EE via DLC Merger at {}, but WeiDU tool prepare failed: {e}",
+                bgee.display()
+            )));
+        }
+    };
+
+    let prep_steps = match download::prepare_one_mod(
+        paths,
+        sources,
+        &bgee,
+        DLCMERGER_MOD_ID,
+        &bundle,
+        logger,
+        progress,
+    ) {
+        Ok(steps) => steps,
+        Err(e) if e.is_cancelled() => {
+            return Err(BgmmError::cancelled(
+                "SoD merge aborted during DLC Merger download/stage",
+            ));
+        }
+        Err(e) => {
+            return Err(BgmmError::msg(format!(
+                "Tried to download/stage DLC Merger onto BG:EE copy at {} (sod-dlc.zip present, \
+                 {EET_SOD_MOVIE_MARKER} missing), but prepare failed: {e}",
+                bgee.display()
+            )));
+        }
+    };
+
+    let staged_tp2 = prep_steps
+        .iter()
+        .rev()
+        .find(|s| s.kind == "stage")
+        .and_then(|s| s.path.as_ref())
+        .map(PathBuf::from);
+
+    let mut plan = plan_smoke_install(
+        paths,
+        sources,
+        &bgee,
+        &[DLCMERGER_MOD_ID.to_string()],
+        preferred_language,
+        true, // force component 1 (Merge SoD DLC)
+    )?;
+    plan.weidu_bin = weidu_bin;
+    if let Some(abs) = staged_tp2 {
+        if let Ok(rel) = abs.strip_prefix(&bgee) {
+            if let Some(batch) = plan.batches.first_mut() {
+                batch.tp2_rel_path = rel.to_string_lossy().replace('\\', "/");
+            }
+        }
+    } else {
+        let aliases = download::mod_tp2_aliases(&bundle, DLCMERGER_MOD_ID);
+        if let Some(rel) = download::find_staged_tp2_rel(&bgee, DLCMERGER_MOD_ID, &aliases) {
+            if let Some(batch) = plan.batches.first_mut() {
+                batch.tp2_rel_path = rel;
+            }
+        }
+    }
+    plan.commands = plan
+        .batches
+        .iter()
+        .map(|b| format_weidu_command(&plan.weidu_bin, &bgee, b, paths))
+        .collect();
+
+    match run_plan(paths, &plan, logger, false, on_line, None, cancel)? {
+        RunPlanOutcome::Completed(_) => {}
+        RunPlanOutcome::Cancelled { .. } => {
+            return Err(BgmmError::cancelled(
+                "SoD merge aborted during DLC Merger WeiDU",
+            ));
+        }
+        RunPlanOutcome::Failed { error, .. } => {
+            return Err(BgmmError::msg(format!(
+                "Tried to install DLC Merger onto BG:EE copy at {} to merge sod-dlc.zip into the game tree \
+                 (so EET can see {EET_SOD_MOVIE_MARKER}), but WeiDU failed: {error}",
+                bgee.display()
+            )));
+        }
+    }
+
+    if !sod_movie_merged(&bgee) {
+        return Err(BgmmError::msg(format!(
+            "Tried to merge SoD into BG:EE via DLC Merger at {} (sod-dlc.zip was present). \
+             DLC Merger finished without errors, but {EET_SOD_MOVIE_MARKER} is still missing. \
+             Confirm the archive is a full Siege of Dragonspear DLC zip for this install, then retry.",
+            bgee.display()
+        )));
+    }
+
+    emit(&format!(
+        "SoD merge complete on BG:EE — {EET_SOD_MOVIE_MARKER} present at {}",
+        bgee.display()
+    ));
+    Ok(())
+}
+
 pub fn install_mods(
     paths: &PortablePaths,
     sources: &SourcePaths,
@@ -1483,26 +1745,84 @@ pub fn install_mods(
         }
     };
 
-    // Fail before download/WeiDU when EET (etc.) cannot be fed a BG:EE path.
-    // Return a recoverable failure so the UI can Abort / Skip / Retry after Paths is fixed.
-    for (idx, id) in mod_ids.iter().enumerate() {
-        if mod_needs_bgee_path(id) {
-            match resolve_eet_bgee_path(sources) {
-                Ok(path) => {
+    // EET SoD preflight: auto-merge via DLC Merger on BG:EE when zip-only, else fail hard.
+    let eet_idx = mod_ids.iter().position(|id| mod_needs_bgee_path(id));
+    if let Some(idx) = eet_idx {
+        let decision = eet_sod_preflight_decision(mod_ids, sources);
+        match &decision {
+            EetSodPreflight::NotNeeded => {}
+            EetSodPreflight::Ready => {
+                if let Some(path) = sources.bgee_clone.as_ref() {
                     emit(&format!(
                         "EET will use BG:EE+SoD path via --args-list p: {}",
                         path.display()
                     ));
                 }
-                Err(e) => {
-                    return Ok(failure_run_result(
-                        None,
-                        empty_weidu_result(game_dir, dry_run),
-                        classify_install_failure(&e, id),
-                        Vec::new(),
-                        mod_ids[idx..].to_vec(),
+            }
+            EetSodPreflight::AutoMergeDlcMerger { bgee_clone } => {
+                if dry_run {
+                    emit(&format!(
+                        "Preview: would merge SoD into BG:EE via DLC Merger at {} before EET",
+                        bgee_clone.display()
                     ));
+                } else {
+                    match ensure_bgee_sod_merged_for_eet(
+                        paths,
+                        sources,
+                        mod_ids,
+                        preferred_language,
+                        logger,
+                        on_line,
+                        cancel,
+                    ) {
+                        Ok(()) => {
+                            emit(&format!(
+                                "EET will use BG:EE+SoD path via --args-list p: {}",
+                                bgee_clone.display()
+                            ));
+                        }
+                        Err(e) if e.is_cancelled() => {
+                            emit("Install abort requested during SoD / DLC Merger preflight.");
+                            return Ok(cancelled_run_result(
+                                None,
+                                empty_weidu_result(game_dir, dry_run),
+                                Vec::new(),
+                                mod_ids[idx..].to_vec(),
+                            ));
+                        }
+                        Err(e) => {
+                            return Ok(failure_run_result(
+                                None,
+                                empty_weidu_result(game_dir, dry_run),
+                                classify_install_failure(&e, "eet"),
+                                Vec::new(),
+                                mod_ids[idx..].to_vec(),
+                            ));
+                        }
+                    }
                 }
+            }
+            EetSodPreflight::Fail { detail } => {
+                return Ok(failure_run_result(
+                    None,
+                    empty_weidu_result(game_dir, dry_run),
+                    classify_install_failure(&BgmmError::msg(detail), "eet"),
+                    Vec::new(),
+                    mod_ids[idx..].to_vec(),
+                ));
+            }
+        }
+
+        // Live install: require the movie marker after any auto-merge.
+        if !dry_run {
+            if let Err(e) = resolve_eet_bgee_path(sources) {
+                return Ok(failure_run_result(
+                    None,
+                    empty_weidu_result(game_dir, false),
+                    classify_install_failure(&e, "eet"),
+                    Vec::new(),
+                    mod_ids[idx..].to_vec(),
+                ));
             }
         }
     }
@@ -2616,6 +2936,13 @@ mod tests {
             err2.to_string().contains("sodcin05.wbm"),
             "unexpected: {err2}"
         );
+        assert!(
+            !err2
+                .to_string()
+                .to_ascii_lowercase()
+                .contains("mods-download"),
+            "must not tell user to delete mods-download cache: {err2}"
+        );
 
         let bgee = write_eet_bgee_fixture(&base);
         let ok_sources = SourcePaths {
@@ -2626,6 +2953,86 @@ mod tests {
             mod_download_library: None,
         };
         assert_eq!(resolve_eet_bgee_path(&ok_sources).unwrap(), bgee);
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn eet_sod_preflight_auto_merge_when_zip_without_movie() {
+        let base = temp_dir().join(format!("bgmm-eet-sod-dec-{}", uuid::Uuid::new_v4()));
+        let bgee = base.join("bgee");
+        fs::create_dir_all(bgee.join("dlc")).unwrap();
+        fs::write(bgee.join("chitin.key"), b"k").unwrap();
+        fs::write(bgee.join("dlc").join("sod-dlc.zip"), b"zip").unwrap();
+
+        let sources = SourcePaths {
+            bgee_original: None,
+            bg2ee_original: None,
+            bgee_clone: Some(bgee.clone()),
+            bg2ee_clone: None,
+        };
+        assert_eq!(
+            eet_sod_preflight_decision(&["eefixpack".into()], &sources),
+            EetSodPreflight::NotNeeded
+        );
+        match eet_sod_preflight_decision(&["eet".into()], &sources) {
+            EetSodPreflight::AutoMergeDlcMerger { bgee_clone } => {
+                assert_eq!(bgee_clone, bgee);
+            }
+            other => panic!("expected AutoMergeDlcMerger, got {other:?}"),
+        }
+
+        // Hard resolve still fails until merge produces the movie marker.
+        let err = resolve_eet_bgee_path(&sources).unwrap_err();
+        assert!(err.to_string().contains("sod-dlc.zip"));
+        let classified = classify_install_failure(&err, "eet");
+        assert_eq!(classified.kind, "path");
+        assert!(
+            !classified.suggestions.iter().any(|s| {
+                let l = s.to_ascii_lowercase();
+                l.contains("delete the cached") || l.contains("delete the stub under mods-download")
+            }),
+            "SoD/EET tips must not suggest deleting download cache: {:?}",
+            classified.suggestions
+        );
+
+        // Plan soft-path allows args-list while noting auto-merge.
+        let (path, note) = resolve_eet_bgee_path_for_plan(&sources).unwrap();
+        assert_eq!(path, bgee);
+        assert!(note.unwrap().to_ascii_lowercase().contains("dlc merger"));
+
+        fs::create_dir_all(bgee.join("movies")).unwrap();
+        fs::write(bgee.join("movies").join("sodcin05.wbm"), b"sod").unwrap();
+        assert_eq!(
+            eet_sod_preflight_decision(&["eet".into()], &sources),
+            EetSodPreflight::Ready
+        );
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn eet_sod_preflight_fail_without_zip_or_movie() {
+        let base = temp_dir().join(format!("bgmm-eet-sod-fail-{}", uuid::Uuid::new_v4()));
+        let bgee = base.join("bgee");
+        fs::create_dir_all(&bgee).unwrap();
+        fs::write(bgee.join("chitin.key"), b"k").unwrap();
+        let sources = SourcePaths {
+            bgee_original: None,
+            bg2ee_original: None,
+            bgee_clone: Some(bgee),
+            bg2ee_clone: None,
+        };
+        match eet_sod_preflight_decision(&["eet".into()], &sources) {
+            EetSodPreflight::Fail { detail } => {
+                assert!(detail.contains("sodcin05.wbm"));
+                assert!(detail.to_ascii_lowercase().contains("tried"));
+                let lower = detail.to_ascii_lowercase();
+                assert!(
+                    !lower.contains("delete the cached")
+                        && !lower.contains("delete the stub under mods-download")
+                );
+            }
+            other => panic!("expected Fail, got {other:?}"),
+        }
         let _ = fs::remove_dir_all(base);
     }
 

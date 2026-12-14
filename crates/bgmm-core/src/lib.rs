@@ -40,7 +40,8 @@ pub use download::{
 pub use error::{BgmmError, Result};
 pub use game::{
     assert_not_original, require_originals_for_live_install, resolve_clone_target,
-    validate_clone_destination, GameId, GameValidation, SourcePaths,
+    sod_dlc_zip_present, sod_movie_merged, validate_clone_destination, GameId, GameValidation,
+    SourcePaths,
 };
 pub use path_guard::{assert_configured_clone, confine_under_root};
 pub use link_health::{
@@ -57,8 +58,9 @@ pub use resolve::{
 };
 pub use review::{ReviewReportResult, ReviewSubmission, SubmitReviewResult};
 pub use weidu::{
-    abort_remaining_mod_ids, abort_uninstall_targets, install_mods, mod_needs_bgee_path,
-    resolve_eet_bgee_path, uninstall_mods, weidu_extra_args_for_mod, InstallFailure,
-    InstallRunResult, UninstallRunResult, WeiduStdinSlot, EET_SOD_MOVIE_MARKER,
+    abort_remaining_mod_ids, abort_uninstall_targets, eet_sod_preflight_decision, install_mods,
+    mod_needs_bgee_path, resolve_eet_bgee_path, uninstall_mods, weidu_extra_args_for_mod,
+    EetSodPreflight, InstallFailure, InstallRunResult, UninstallRunResult, WeiduStdinSlot,
+    EET_SOD_MOVIE_MARKER,
 };
 pub use weidulog::{InstalledComponent, WeiduLogSnapshot};
