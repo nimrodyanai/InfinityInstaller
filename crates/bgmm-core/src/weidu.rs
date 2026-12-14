@@ -189,6 +189,8 @@ fn looks_like_weidu_prompt(line: &str) -> bool {
         || lower.contains("(y/n)")
         || lower.contains("[q]uit")
         || lower.contains("enter the number")
+        || lower.contains("enter the full path")
+        || lower.starts_with("enter the ")
         || lower.contains("please enter")
         || lower.contains("please make a choice")
         || lower.contains("install component")
@@ -326,10 +328,88 @@ pub struct WeiduBatch {
     /// When true, pass `--force-install-list` with `components`.
     #[serde(default = "default_true")]
     pub force_install: bool,
+    /// Extra WeiDU argv (e.g. EET `--args-list p <bgee_clone>`).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub extra_args: Vec<String>,
 }
 
 fn default_true() -> bool {
     true
+}
+
+/// Relative path EET's `lib/bgee_dir.tph` checks to accept a BG:EE+SoD tree.
+pub const EET_SOD_MOVIE_MARKER: &str = "movies/sodcin05.wbm";
+
+/// True when this catalog mod needs a BG:EE(+SoD) path fed into WeiDU.
+pub fn mod_needs_bgee_path(mod_id: &str) -> bool {
+    mod_id.eq_ignore_ascii_case("eet")
+}
+
+/// Resolve and validate the BG:EE(+SoD) path EET should import from.
+///
+/// Uses configured `bgee_clone` only. Fails before WeiDU when unset or when EET's
+/// SoD marker (`movies/sodcin05.wbm`) is missing — otherwise EET's READLN plus
+/// closed stdin under force_defaults yields `ERROR: End_of_file` / exit 2.
+pub fn resolve_eet_bgee_path(sources: &SourcePaths) -> Result<PathBuf> {
+    let Some(raw) = sources
+        .bgee_clone
+        .as_ref()
+        .filter(|p| !p.as_os_str().is_empty())
+    else {
+        return Err(BgmmError::msg(
+            "EET needs a BG:EE copy path before install. Set Paths → BG:EE copy (bgee_clone), then retry. \
+             Without it, non-interactive WeiDU closes stdin and EET fails with End_of_file.",
+        ));
+    };
+    if !raw.is_dir() {
+        return Err(BgmmError::msg(format!(
+            "EET BG:EE copy path is not a directory: {}. Fix Paths → BG:EE copy before installing EET.",
+            raw.display()
+        )));
+    }
+    if !raw.join("chitin.key").is_file() {
+        return Err(BgmmError::msg(format!(
+            "EET BG:EE copy at {} is missing chitin.key. Point Paths → BG:EE copy at a valid BG:EE(+SoD) install.",
+            raw.display()
+        )));
+    }
+    let sod_movie = raw.join("movies").join("sodcin05.wbm");
+    if !sod_movie.is_file() {
+        return Err(BgmmError::msg(format!(
+            "EET BG:EE copy at {} is missing {EET_SOD_MOVIE_MARKER} (Siege of Dragonspear content). \
+             Install/merge SoD on that copy first (for example DLC Merger when only dlc/sod-dlc.zip is present), then retry. \
+             EET would otherwise prompt for the path and fail under non-interactive install.",
+            raw.display()
+        )));
+    }
+    Ok(raw.to_path_buf())
+}
+
+/// Extra WeiDU argv for mods that need a known BG:EE path (EET `--args-list p …`).
+pub fn weidu_extra_args_for_mod(mod_id: &str, sources: &SourcePaths) -> Result<Vec<String>> {
+    if !mod_needs_bgee_path(mod_id) {
+        return Ok(Vec::new());
+    }
+    let path = resolve_eet_bgee_path(sources)?;
+    Ok(vec![
+        "--args-list".into(),
+        "p".into(),
+        path.to_string_lossy().into_owned(),
+    ])
+}
+
+fn shell_quote_arg(arg: &str) -> String {
+    if arg.is_empty() {
+        return "\"\"".into();
+    }
+    if arg
+        .chars()
+        .any(|c| c.is_whitespace() || matches!(c, '"' | '\''))
+    {
+        format!("\"{}\"", arg.replace('"', "\\\""))
+    } else {
+        arg.to_string()
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -552,6 +632,20 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
             vec![
                 "Delete the cached archive under the Active copy's mods-download/ folder and retry.".into(),
                 "Confirm disk space is available on the drive that holds your game copy.".into(),
+            ],
+        )
+    } else if lower.contains("eet needs a bg:ee")
+        || lower.contains("eet bg:ee copy")
+        || lower.contains("sodcin05.wbm")
+        || lower.contains("end_of_file")
+    {
+        (
+            "path",
+            vec![
+                "Set Paths → BG:EE copy (bgee_clone) to a valid BG:EE+SoD install before installing EET.".into(),
+                "EET requires movies/sodcin05.wbm on that copy (merge SoD with DLC Merger when only dlc/sod-dlc.zip is present).".into(),
+                "Infinity Installer feeds that path to EET via --args-list p so non-interactive installs do not hit End_of_file.".into(),
+                "After fixing Paths, use Retry (a rebuild is required for binaries that never passed --args-list).".into(),
             ],
         )
     } else if lower.contains("path")
@@ -806,6 +900,7 @@ pub fn plan_smoke_install(
             .map(|c| c.default_force_components(id))
             .unwrap_or_else(|| vec![0]);
         let mut batch = smoke_batch_for(id, preferred_language, &langs, &defaults, force_defaults);
+        batch.extra_args = weidu_extra_args_for_mod(id, sources)?;
         let aliases = catalog
             .as_ref()
             .map(|c| download::mod_tp2_aliases(c, id))
@@ -813,22 +908,24 @@ pub fn plan_smoke_install(
         if let Some(rel) = download::find_staged_tp2_rel(game_dir, id, &aliases) {
             batch.tp2_rel_path = rel;
             notes.push(format!(
-                "mod `{id}` language --language {} (--use-lang {}) via {}; force={} comps={:?}; staged tp2 {}",
+                "mod `{id}` language --language {} (--use-lang {}) via {}; force={} comps={:?}; staged tp2 {}; extra_args={:?}",
                 batch.language_index,
                 batch.game_lang,
                 resolve_install_language(preferred_language, &langs).source,
                 batch.force_install,
                 batch.components,
-                batch.tp2_rel_path
+                batch.tp2_rel_path,
+                batch.extra_args
             ));
         } else {
             notes.push(format!(
-                "mod `{id}` language --language {} (--use-lang {}) via {}; force={} comps={:?}; will download/stage before live WeiDU",
+                "mod `{id}` language --language {} (--use-lang {}) via {}; force={} comps={:?}; will download/stage before live WeiDU; extra_args={:?}",
                 batch.language_index,
                 batch.game_lang,
                 resolve_install_language(preferred_language, &langs).source,
                 batch.force_install,
-                batch.components
+                batch.components,
+                batch.extra_args
             ));
         }
         batches.push(batch);
@@ -887,6 +984,7 @@ fn smoke_batch_for(
         language_index: resolved.language_index,
         game_lang: resolved.game_lang,
         force_install: force_defaults,
+        extra_args: Vec::new(),
     }
 }
 
@@ -910,15 +1008,27 @@ pub fn format_weidu_command(
     } else {
         String::new()
     };
+    let extra = if batch.extra_args.is_empty() {
+        String::new()
+    } else {
+        let joined = batch
+            .extra_args
+            .iter()
+            .map(|a| shell_quote_arg(a))
+            .collect::<Vec<_>>()
+            .join(" ");
+        format!(" {joined}")
+    };
     // Log the WeiDU-style relative tp2; live spawn also sets current_dir=game_dir.
     // Install may use --safe-exit; uninstall must not (see format_weidu_uninstall_command).
     format!(
-        "\"{bin}\" --game \"{game}\" --use-lang \"{lang}\" --language {lang_idx}{force} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{tp2}\"  (cwd={game})",
+        "\"{bin}\" --game \"{game}\" --use-lang \"{lang}\" --language {lang_idx}{force}{extra} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{tp2}\"  (cwd={game})",
         bin = weidu_bin.display(),
         game = game_dir.display(),
         lang = batch.game_lang,
         lang_idx = batch.language_index,
         force = force,
+        extra = extra,
         log = log_path.display(),
         tp2 = batch.tp2_rel_path,
     )
@@ -1133,6 +1243,9 @@ pub fn run_plan(
             for c in &batch.components {
                 cmd.arg(c.to_string());
             }
+        }
+        for arg in &batch.extra_args {
+            cmd.arg(arg);
         }
         cmd.arg("--no-exit-pause")
             .arg("--skip-at-view")
@@ -1368,6 +1481,30 @@ pub fn install_mods(
             cb(msg);
         }
     };
+
+    // Fail before download/WeiDU when EET (etc.) cannot be fed a BG:EE path.
+    // Return a recoverable failure so the UI can Abort / Skip / Retry after Paths is fixed.
+    for (idx, id) in mod_ids.iter().enumerate() {
+        if mod_needs_bgee_path(id) {
+            match resolve_eet_bgee_path(sources) {
+                Ok(path) => {
+                    emit(&format!(
+                        "EET will use BG:EE+SoD path via --args-list p: {}",
+                        path.display()
+                    ));
+                }
+                Err(e) => {
+                    return Ok(failure_run_result(
+                        None,
+                        empty_weidu_result(game_dir, dry_run),
+                        classify_install_failure(&e, id),
+                        Vec::new(),
+                        mod_ids[idx..].to_vec(),
+                    ));
+                }
+            }
+        }
+    }
 
     if dry_run {
         let plan = plan_smoke_install(
@@ -2041,6 +2178,7 @@ mod tests {
                     language_index: 0,
                     game_lang: "en_US".into(),
                     force_install: true,
+                    extra_args: Vec::new(),
                 },
                 WeiduBatch {
                     mod_id: "second".into(),
@@ -2049,6 +2187,7 @@ mod tests {
                     language_index: 0,
                     game_lang: "en_US".into(),
                     force_install: true,
+                    extra_args: Vec::new(),
                 },
             ],
             commands: vec!["cmd1".into(), "cmd2".into()],
@@ -2429,5 +2568,182 @@ mod tests {
         let empty = resolve_install_language("pl", &[]);
         assert_eq!(empty.language_index, 0);
         assert_eq!(empty.source, "index_zero");
+    }
+
+    fn write_eet_bgee_fixture(root: &Path) -> PathBuf {
+        let bgee = root.join("bgee-clone");
+        fs::create_dir_all(bgee.join("movies")).unwrap();
+        fs::write(bgee.join("chitin.key"), b"k").unwrap();
+        fs::write(bgee.join("movies").join("sodcin05.wbm"), b"sod").unwrap();
+        bgee
+    }
+
+    #[test]
+    fn resolve_eet_bgee_path_requires_clone_and_sod_movie() {
+        let base = temp_dir().join(format!("bgmm-eet-path-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&base).unwrap();
+
+        let missing = SourcePaths {
+            bgee_original: None,
+            bg2ee_original: None,
+            bgee_clone: None,
+            bg2ee_clone: None,
+        };
+        let err = resolve_eet_bgee_path(&missing).unwrap_err();
+        assert!(
+            err.to_string().to_ascii_lowercase().contains("bgee_clone")
+                || err.to_string().to_ascii_lowercase().contains("bg:ee copy"),
+            "unexpected: {err}"
+        );
+
+        let no_movie = base.join("no-movie");
+        fs::create_dir_all(&no_movie).unwrap();
+        fs::write(no_movie.join("chitin.key"), b"k").unwrap();
+        let sources_no_movie = SourcePaths {
+            bgee_original: None,
+            bg2ee_original: None,
+            bgee_clone: Some(no_movie),
+            bg2ee_clone: None,
+        };
+        let err2 = resolve_eet_bgee_path(&sources_no_movie).unwrap_err();
+        assert!(
+            err2.to_string().contains("sodcin05.wbm"),
+            "unexpected: {err2}"
+        );
+
+        let bgee = write_eet_bgee_fixture(&base);
+        let ok_sources = SourcePaths {
+            bgee_original: None,
+            bg2ee_original: None,
+            bgee_clone: Some(bgee.clone()),
+            bg2ee_clone: None,
+        };
+        assert_eq!(resolve_eet_bgee_path(&ok_sources).unwrap(), bgee);
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn eet_plan_feeds_args_list_from_bgee_clone() {
+        let base = temp_dir().join(format!("bgmm-eet-args-{}", uuid::Uuid::new_v4()));
+        let original = base.join("bg2-original");
+        let clone = base.join("bg2-clone");
+        let bgee = write_eet_bgee_fixture(&base);
+        fs::create_dir_all(&original).unwrap();
+        fs::create_dir_all(&clone).unwrap();
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let sources = SourcePaths {
+            bgee_original: Some(base.join("bgee-original")),
+            bg2ee_original: Some(original),
+            bgee_clone: Some(bgee.clone()),
+            bg2ee_clone: Some(clone.clone()),
+        };
+        // Originals only need to exist for safety compare when matching clone.
+        fs::create_dir_all(sources.bgee_original.as_ref().unwrap()).unwrap();
+
+        let plan = plan_smoke_install(
+            &paths,
+            &sources,
+            &clone,
+            &["eet".into()],
+            "en",
+            true,
+        )
+        .unwrap();
+        assert_eq!(plan.batches.len(), 1);
+        assert_eq!(
+            plan.batches[0].extra_args,
+            vec![
+                "--args-list".to_string(),
+                "p".to_string(),
+                bgee.to_string_lossy().into_owned(),
+            ]
+        );
+        assert!(
+            plan.commands[0].contains("--args-list"),
+            "command preview missing --args-list: {}",
+            plan.commands[0]
+        );
+        assert!(
+            plan.commands[0].contains("p"),
+            "command preview missing p flag: {}",
+            plan.commands[0]
+        );
+
+        let no_bgee = SourcePaths {
+            bgee_original: sources.bgee_original.clone(),
+            bg2ee_original: sources.bg2ee_original.clone(),
+            bgee_clone: None,
+            bg2ee_clone: sources.bg2ee_clone.clone(),
+        };
+        let err = plan_smoke_install(
+            &paths,
+            &no_bgee,
+            &clone,
+            &["eet".into()],
+            "en",
+            true,
+        )
+        .unwrap_err();
+        assert!(
+            err.to_string().to_ascii_lowercase().contains("bg:ee")
+                || err.to_string().to_ascii_lowercase().contains("bgee"),
+            "unexpected: {err}"
+        );
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn weidu_extra_args_only_for_eet() {
+        let base = temp_dir().join(format!("bgmm-eet-extra-{}", uuid::Uuid::new_v4()));
+        let bgee = write_eet_bgee_fixture(&base);
+        let sources = SourcePaths {
+            bgee_original: None,
+            bg2ee_original: None,
+            bgee_clone: Some(bgee.clone()),
+            bg2ee_clone: None,
+        };
+        assert!(weidu_extra_args_for_mod("eefixpack", &sources)
+            .unwrap()
+            .is_empty());
+        assert!(mod_needs_bgee_path("eet"));
+        assert!(!mod_needs_bgee_path("eet_end"));
+        let args = weidu_extra_args_for_mod("EET", &sources).unwrap();
+        assert_eq!(args[0], "--args-list");
+        assert_eq!(args[1], "p");
+        assert_eq!(args[2], bgee.to_string_lossy());
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn looks_like_prompt_detects_eet_path_question() {
+        assert!(looks_like_weidu_prompt(
+            "[weidu:stdout] Enter the full path to your BG:EE+SoD installation then press Enter."
+        ));
+    }
+
+    #[test]
+    fn classify_eet_path_and_eof_failures() {
+        let missing = BgmmError::msg(
+            "EET needs a BG:EE copy path before install. Set Paths → BG:EE copy (bgee_clone), then retry.",
+        );
+        let f = classify_install_failure(&missing, "eet");
+        assert_eq!(f.kind, "path");
+        assert!(f
+            .suggestions
+            .iter()
+            .any(|s| s.to_ascii_lowercase().contains("bgee_clone")
+                || s.to_ascii_lowercase().contains("bg:ee copy")));
+
+        let eof = BgmmError::msg(
+            "WeiDU failed for `eet` (exit=Some(2)). ERROR: End_of_file during path prompt.",
+        );
+        let f2 = classify_install_failure(&eof, "eet");
+        assert_eq!(f2.kind, "path");
+        assert!(f2
+            .suggestions
+            .iter()
+            .any(|s| s.to_ascii_lowercase().contains("args-list")
+                || s.to_ascii_lowercase().contains("end_of_file")));
     }
 }
