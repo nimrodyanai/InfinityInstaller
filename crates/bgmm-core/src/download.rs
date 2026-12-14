@@ -1594,9 +1594,53 @@ pub fn extract_archive(
     Ok(())
 }
 
-fn find_tp2_in(dir: &Path, mod_id: &str) -> Option<PathBuf> {
-    let needle = format!("{mod_id}.tp2");
-    let needle_setup = format!("setup-{mod_id}.tp2");
+/// Catalog `tp2_aliases` stems for a mod (WeiDU folder / `.tp2` basename when ≠ catalog id).
+pub fn mod_tp2_aliases(bundle: &CatalogBundle, mod_id: &str) -> Vec<String> {
+    let Ok(entry) = mod_entry(bundle, mod_id) else {
+        return Vec::new();
+    };
+    entry
+        .get("tp2_aliases")
+        .and_then(|v| v.as_array())
+        .map(|arr| {
+            arr.iter()
+                .filter_map(|v| v.as_str())
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// Stems to match when locating a `.tp2`: catalog id first, then `tp2_aliases`.
+fn tp2_search_stems(mod_id: &str, aliases: &[String]) -> Vec<String> {
+    let mut stems = Vec::with_capacity(1 + aliases.len());
+    let id = mod_id.trim();
+    if !id.is_empty() {
+        stems.push(id.to_string());
+    }
+    for alias in aliases {
+        let a = alias.trim();
+        if a.is_empty() {
+            continue;
+        }
+        if stems.iter().any(|s| s.eq_ignore_ascii_case(a)) {
+            continue;
+        }
+        stems.push(a.to_string());
+    }
+    stems
+}
+
+fn find_tp2_in(dir: &Path, mod_id: &str, aliases: &[String]) -> Option<PathBuf> {
+    let stems = tp2_search_stems(mod_id, aliases);
+    if stems.is_empty() {
+        return None;
+    }
+    let stems_lc: Vec<String> = stems.iter().map(|s| s.to_ascii_lowercase()).collect();
+    let exact_names: Vec<String> = stems_lc.iter().map(|s| format!("{s}.tp2")).collect();
+    let setup_names: Vec<String> = stems_lc.iter().map(|s| format!("setup-{s}.tp2")).collect();
+
     let mut matches = Vec::new();
     for entry in walkdir::WalkDir::new(dir).max_depth(6) {
         let Ok(entry) = entry else { continue };
@@ -1604,24 +1648,28 @@ fn find_tp2_in(dir: &Path, mod_id: &str) -> Option<PathBuf> {
             continue;
         }
         let name = entry.file_name().to_string_lossy().to_ascii_lowercase();
-        if name == needle
-            || name == needle_setup
-            || name.ends_with(".tp2") && name.contains(&mod_id.to_ascii_lowercase())
-        {
+        if !name.ends_with(".tp2") {
+            continue;
+        }
+        let hit = exact_names.contains(&name)
+            || setup_names.contains(&name)
+            || stems_lc.iter().any(|stem| name.contains(stem));
+        if hit {
             matches.push(entry.path().to_path_buf());
         }
     }
-    // Prefer exact `{mod_id}.tp2`.
-    matches
-        .iter()
-        .find(|p| {
+    // Prefer exact `{stem}.tp2` in catalog-id-then-alias order.
+    for exact in &exact_names {
+        if let Some(found) = matches.iter().find(|p| {
             p.file_name()
                 .and_then(|n| n.to_str())
-                .map(|n| n.eq_ignore_ascii_case(&needle))
+                .map(|n| n.eq_ignore_ascii_case(exact))
                 .unwrap_or(false)
-        })
-        .cloned()
-        .or_else(|| matches.into_iter().next())
+        }) {
+            return Some(found.clone());
+        }
+    }
+    matches.into_iter().next()
 }
 
 fn copy_dir_recursive(src: &Path, dest: &Path) -> Result<()> {
@@ -1648,11 +1696,13 @@ pub fn stage_mod_into_game(
     game_dir: &Path,
     mod_id: &str,
     sources: &SourcePaths,
+    aliases: &[String],
 ) -> Result<PathBuf> {
     assert_not_original(game_dir, sources)?;
-    let tp2 = find_tp2_in(extract_root, mod_id).ok_or_else(|| {
+    let tp2 = find_tp2_in(extract_root, mod_id, aliases).ok_or_else(|| {
+        let searched = tp2_search_stems(mod_id, aliases).join(", ");
         BgmmError::msg(format!(
-            "no .tp2 for `{mod_id}` found after extract in {}",
+            "no .tp2 for `{mod_id}` found after extract in {} (searched stems: {searched})",
             extract_root.display()
         ))
     })?;
@@ -1928,10 +1978,7 @@ pub fn ensure_weidu_tool(
                 emit_line(
                     on_line,
                     logger,
-                    &format!(
-                        "WeiDU ready (re-verified) at {}",
-                        existing.display()
-                    ),
+                    &format!("WeiDU ready (re-verified) at {}", existing.display()),
                 );
                 steps.push(PrepareStep {
                     kind: "tool".into(),
@@ -2200,7 +2247,8 @@ pub fn prepare_one_mod(
         logger,
         &format!("Staging `{mod_id}` into game folder…"),
     );
-    let staged_tp2 = stage_mod_into_game(&extract_dir, game_dir, mod_id, sources)?;
+    let aliases = mod_tp2_aliases(bundle, mod_id);
+    let staged_tp2 = stage_mod_into_game(&extract_dir, game_dir, mod_id, sources, &aliases)?;
     let rel = relative_tp2(game_dir, &staged_tp2)?;
     steps.push(PrepareStep {
         kind: "stage".into(),
@@ -2263,8 +2311,8 @@ pub fn prepare_mods_for_install(
 }
 
 /// Resolve the on-disk tp2 relative path for a staged mod (after prepare).
-pub fn find_staged_tp2_rel(game_dir: &Path, mod_id: &str) -> Option<String> {
-    find_tp2_in(game_dir, mod_id).and_then(|p| {
+pub fn find_staged_tp2_rel(game_dir: &Path, mod_id: &str, aliases: &[String]) -> Option<String> {
+    find_tp2_in(game_dir, mod_id, aliases).and_then(|p| {
         p.strip_prefix(game_dir)
             .ok()
             .map(|rel| rel.to_string_lossy().replace('\\', "/"))
@@ -2447,8 +2495,44 @@ mod tests {
             crate::logging::Logger::open(&paths).unwrap()
         };
         extract_archive(&zip_path, Some("zip"), &extract, &logger).unwrap();
-        let tp2 = find_tp2_in(&extract, "dlcmerger").unwrap();
+        let tp2 = find_tp2_in(&extract, "dlcmerger", &[]).unwrap();
         assert!(tp2.ends_with("dlcmerger.tp2"));
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn find_tp2_uses_catalog_aliases_when_id_differs() {
+        let dir = temp_dir().join(format!("bgmm-tp2-alias-{}", uuid::Uuid::new_v4()));
+        let nested = dir.join("arestorationp");
+        fs::create_dir_all(&nested).unwrap();
+        let tp2_path = nested.join("arestorationp.tp2");
+        fs::write(&tp2_path, b"BACKUP ~arestorationp/backup~\n").unwrap();
+
+        // Catalog id ≠ WeiDU stem — same shape as almateria_restoration_project.
+        assert!(
+            find_tp2_in(&dir, "almateria_restoration_project", &[]).is_none(),
+            "without aliases, nested arestorationp.tp2 must not match catalog id"
+        );
+        let found = find_tp2_in(
+            &dir,
+            "almateria_restoration_project",
+            &["arestorationp".into()],
+        )
+        .expect("alias should locate arestorationp.tp2");
+        assert_eq!(found, tp2_path);
+
+        let aliases = mod_tp2_aliases(
+            &CatalogBundle::load_embedded().unwrap(),
+            "almateria_restoration_project",
+        );
+        assert!(
+            aliases
+                .iter()
+                .any(|a| a.eq_ignore_ascii_case("arestorationp")),
+            "embedded catalog must pin tp2_aliases for almateria"
+        );
+        let via_catalog = find_tp2_in(&dir, "almateria_restoration_project", &aliases).unwrap();
+        assert_eq!(via_catalog, tp2_path);
         let _ = fs::remove_dir_all(dir);
     }
 
