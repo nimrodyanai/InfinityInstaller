@@ -1365,12 +1365,79 @@ function App() {
     }
   }
 
-  const mainTabs = [
-    ["paths", "Games & copies"],
-    ["catalog", "Catalog"],
-    ["install", "Install"],
-    ["logs", "Logs"],
-  ] as const;
+  const tabLede =
+    tab === "paths"
+      ? "Point at your original game folders and then choose where to save modded copies"
+      : tab === "catalog"
+        ? "Pick mods to install"
+        : tab === "install"
+          ? "Review and install"
+          : null;
+
+  const pathsReady = Boolean(
+    config?.sources.bgee_original?.trim() &&
+      config?.sources.bg2ee_original?.trim() &&
+      config?.sources.bgee_clone?.trim() &&
+      config?.sources.bg2ee_clone?.trim(),
+  );
+  const hasSelection = (config?.selected_mod_ids?.length ?? 0) > 0;
+  const catalogLocked = !pathsReady;
+  const installLocked = !hasSelection;
+  const catalogLockReason =
+    "Set all four paths first: BG:EE original, BG2:EE original, BG:EE copy, and BG2:EE copy.";
+  const installLockReason =
+    "Select at least one mod in Catalog before installing.";
+
+  // Soft-fallback if the active tab becomes locked (no popup).
+  useEffect(() => {
+    if (tab === "catalog" && catalogLocked) {
+      setTab("paths");
+      return;
+    }
+    if (tab === "install" && installLocked) {
+      setTab(catalogLocked ? "paths" : "catalog");
+    }
+  }, [tab, catalogLocked, installLocked]);
+
+  function tabControl(
+    id: TabId,
+    label: string,
+    opts?: { locked?: boolean; reason?: string; aside?: boolean },
+  ) {
+    const locked = !!opts?.locked;
+    const active = tab === id;
+    const wrapClass = [
+      "tab-wrap",
+      locked ? "locked" : "",
+      opts?.aside ? "tab-aside" : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    const btnClass = ["tab", active ? "active" : "", locked ? "locked" : ""]
+      .filter(Boolean)
+      .join(" ");
+    // Wrap so hover tooltips still work when the control is non-interactive.
+    return (
+      <span
+        key={id}
+        className={wrapClass}
+        title={locked ? opts?.reason : undefined}
+      >
+        <button
+          type="button"
+          className={btnClass}
+          aria-disabled={locked || undefined}
+          tabIndex={locked ? -1 : undefined}
+          onClick={() => {
+            if (locked) return;
+            setTab(id);
+          }}
+        >
+          {label}
+        </button>
+      </span>
+    );
+  }
 
   return (
     <div className="shell">
@@ -1415,45 +1482,26 @@ function App() {
       )}
       <header className="top">
         <div>
-          <p className="eyebrow">Portable · Infinity Engine</p>
           <h1>Infinity Installer</h1>
-          <p className="lede">
-            Point at your original game folders, choose where to save modded
-            copies, then pick reviewed mods to install or remove.
-          </p>
+          {tabLede && <p className="lede">{tabLede}</p>}
         </div>
-        <div className="meta">
-          <div>{info?.catalog_mod_count ?? "…"} reviewed mods</div>
-          <div className="muted">Originals stay untouched · changes go in your copy</div>
-          <div className="muted small">data: {info?.data_dir}</div>
-          {linkHealth?.probing && (
-            <div className="muted small">
-              Link check {linkHealth.checked}/{linkHealth.total || "…"}
-            </div>
-          )}
-        </div>
+        <p className="header-count">
+          {info?.catalog_mod_count ?? "…"} reviewed mods
+        </p>
       </header>
 
       <nav className="tabs" aria-label="Sections">
-        {mainTabs.map(([id, label]) => (
-          <button
-            key={id}
-            className={tab === id ? "tab active" : "tab"}
-            onClick={() => setTab(id)}
-            type="button"
-          >
-            {label}
-          </button>
-        ))}
-        <button
-          type="button"
-          className={
-            tab === "review" ? "tab active tab-aside" : "tab tab-aside"
-          }
-          onClick={() => setTab("review")}
-        >
-          Submit for review
-        </button>
+        {tabControl("paths", "Games & copies")}
+        {tabControl("catalog", "Catalog", {
+          locked: catalogLocked,
+          reason: catalogLockReason,
+        })}
+        {tabControl("install", "Install", {
+          locked: installLocked,
+          reason: installLockReason,
+        })}
+        {tabControl("logs", "Logs")}
+        {tabControl("review", "Submit for review", { aside: true })}
       </nav>
 
       {status && <div className="status">{status}</div>}
