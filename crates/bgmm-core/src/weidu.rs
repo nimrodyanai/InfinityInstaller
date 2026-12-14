@@ -474,21 +474,41 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
             "Disclaimer: Infinity Installer is not liable for restores or exclusions you make. Allowing a quarantined file could harm your computer. You act at your own risk.".into(),
         );
         ("antivirus", tips)
+    } else if lower.contains("host/waf")
+        || lower.contains("bot-check")
+        || lower.contains("challenge/interstitial")
+        || lower.contains("html challenge")
+    {
+        (
+            "download",
+            vec![
+                "The publisher returned a bot-check / Cloudflare HTML page (HTTP 200) instead of the mod archive — this is not antivirus quarantine.".into(),
+                "Open the mod's official download page in a normal browser, save the real zip, and place it under the Active copy's mods-download/ folder only if its SHA-256 matches the catalog pin — then Retry.".into(),
+                "Do not add a mods-download exclusion for this failure; Defender did not remove the file.".into(),
+                "If the catalog later gains a direct GitHub/release mirror, Infinity Installer will prefer that over weaselmods gated URLs.".into(),
+            ],
+        )
     } else if lower.contains("sha-256")
         || lower.contains("sha256")
         || lower.contains("hash")
         || lower.contains("download")
         || lower.contains("http")
         || lower.contains("manual_browser")
+        || lower.contains("truncated")
+        || lower.contains("wrong payload")
     {
-        (
-            "download",
-            vec![
-                "Check your network connection and retry.".into(),
-                "If the catalog pin is stale, report a broken download link from Catalog.".into(),
-                "For manual_browser mods, download from the official page into the expected folder, then retry.".into(),
-            ],
-        )
+        let mut tips = vec![
+            "Check your network connection and retry.".into(),
+            "If the catalog pin is stale, report a broken download link from Catalog.".into(),
+            "For manual_browser mods, download from the official page into the expected folder, then retry.".into(),
+        ];
+        if lower.contains("truncated") || lower.contains("wrong payload") {
+            tips.insert(
+                0,
+                "The downloaded file was far smaller than the catalog size (often a challenge page or truncated transfer). Delete the stub under mods-download/ and retry.".into(),
+            );
+        }
+        ("download", tips)
     } else if lower.contains("extract") || lower.contains("zip") || lower.contains("archive") {
         (
             "extract",
@@ -1802,6 +1822,22 @@ mod tests {
             .suggestions
             .iter()
             .any(|s| s.contains("mods-download/") && s.to_ascii_lowercase().contains("exclusion")));
+
+        let waf = BgmmError::msg(
+            "download blocked by host/WAF for `alabaster-sands.zip` from https://downloads.weaselmods.net/download/alabaster-sands/?wpdmdl=593: got an HTML challenge/interstitial page (not the catalog archive; 12212 bytes).",
+        );
+        let f4 = classify_install_failure(&waf, "alabastersands");
+        assert!(!f4.antivirus);
+        assert_eq!(f4.kind, "download");
+        assert!(f4
+            .suggestions
+            .iter()
+            .any(|s| s.to_ascii_lowercase().contains("cloudflare")
+                || s.to_ascii_lowercase().contains("bot-check")));
+        assert!(f4
+            .suggestions
+            .iter()
+            .any(|s| s.to_ascii_lowercase().contains("not antivirus")));
     }
 
     #[test]

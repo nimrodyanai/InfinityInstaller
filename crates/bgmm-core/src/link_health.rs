@@ -247,8 +247,37 @@ fn classify_http(status: u16) -> (LinkStatus, String) {
     }
 }
 
-/// Lightweight probe: HEAD, then Range GET bytes=0-0 on method failure.
+fn content_type_is_html(ct: Option<&str>) -> bool {
+    ct.map(|c| c.to_ascii_lowercase().contains("text/html"))
+        .unwrap_or(false)
+}
+
+fn sniff_body_status(status: u16, prefix: &[u8], via: &str) -> (LinkStatus, String) {
+    if crate::download::looks_like_html_or_challenge(prefix) {
+        return (
+            LinkStatus::Broken,
+            format!(
+                "HTTP {status}: HTML challenge/interstitial (host/WAF) — not a direct archive ({via})"
+            ),
+        );
+    }
+    // Zip / gzip / 7z magic ⇒ treat 2xx/3xx as healthy even when Content-Type is odd.
+    if prefix.starts_with(b"PK")
+        || prefix.starts_with(&[0x1f, 0x8b])
+        || prefix.starts_with(&[0x37, 0x7a, 0xbc, 0xaf, 0x27, 0x1c])
+    {
+        return (
+            LinkStatus::Ok,
+            format!("HTTP {status}: archive magic ok ({via})"),
+        );
+    }
+    let (st, detail) = classify_http(status);
+    (st, format!("{detail} ({via})"))
+}
+
+/// Lightweight probe: HEAD (Content-Type aware), then small Range GET + HTML sniff.
 ///
+/// HTTP 200 alone is not enough — Cloudflare challenge pages are 200 + HTML.
 /// HTTPS-only; private/link-local/metadata destinations are refused; each
 /// redirect hop is re-validated (no automatic ureq redirect following).
 pub fn probe_url(url: &str) -> (LinkStatus, Option<u16>, String) {
@@ -259,8 +288,36 @@ pub fn probe_url(url: &str) -> (LinkStatus, Option<u16>, String) {
     match net_guard::https_head(url, PROBE_TIMEOUT_MS, &[("User-Agent", USER_AGENT)]) {
         Ok(resp) => {
             let status = resp.status();
+            let ct = resp.header("Content-Type").map(|s| s.to_string());
+            if content_type_is_html(ct.as_deref()) {
+                return (
+                    LinkStatus::Broken,
+                    Some(status),
+                    format!(
+                        "HTTP {status}: Content-Type text/html (likely host/WAF challenge, not archive)"
+                    ),
+                );
+            }
             let (st, detail) = classify_http(status);
-            return (st, Some(status), detail);
+            // Non-HTML Content-Type on 2xx/3xx is a positive signal; skip body sniff
+            // for clear binary types to keep probes light.
+            if matches!(st, LinkStatus::Ok) {
+                if let Some(ref ct) = ct {
+                    let lower = ct.to_ascii_lowercase();
+                    if lower.contains("application/zip")
+                        || lower.contains("application/x-zip")
+                        || lower.contains("application/octet-stream")
+                        || lower.contains("application/x-7z")
+                        || lower.contains("application/gzip")
+                        || lower.contains("application/x-gzip")
+                    {
+                        return (st, Some(status), format!("{detail} (HEAD {ct})"));
+                    }
+                }
+                // Ambiguous / missing type — still sniff a few bytes below.
+            } else if !matches!(status, 405 | 501) {
+                return (st, Some(status), detail);
+            }
         }
         Err(ureq::Error::Status(code, _resp)) => {
             let (st, detail) = classify_http(code);
@@ -286,16 +343,30 @@ pub fn probe_url(url: &str) -> (LinkStatus, Option<u16>, String) {
     match net_guard::https_get(
         url,
         PROBE_TIMEOUT_MS,
-        &[("User-Agent", USER_AGENT), ("Range", "bytes=0-0")],
+        &[
+            ("User-Agent", USER_AGENT),
+            ("Range", "bytes=0-1023"),
+        ],
     ) {
         Ok(resp) => {
             let status = resp.status();
-            // Consume at most a tiny body so connections close cleanly.
+            let ct = resp.header("Content-Type").map(|s| s.to_string());
             let mut reader = resp.into_reader();
-            let mut buf = [0u8; 64];
-            let _ = reader.read(&mut buf);
-            let (st, detail) = classify_http(status);
-            (st, Some(status), format!("{detail} (range GET)"))
+            let mut buf = [0u8; 1024];
+            let n = reader.read(&mut buf).unwrap_or(0);
+            if content_type_is_html(ct.as_deref())
+                || crate::download::looks_like_html_or_challenge(&buf[..n])
+            {
+                return (
+                    LinkStatus::Broken,
+                    Some(status),
+                    format!(
+                        "HTTP {status}: HTML challenge/interstitial (host/WAF) — not a direct archive (range GET)"
+                    ),
+                );
+            }
+            let (st, detail) = sniff_body_status(status, &buf[..n], "range GET");
+            (st, Some(status), detail)
         }
         Err(ureq::Error::Status(code, _)) => {
             let (st, detail) = classify_http(code);
@@ -763,6 +834,19 @@ mod tests {
         assert_eq!(classify_http(404).0, LinkStatus::Broken);
         assert_eq!(classify_http(403).0, LinkStatus::Unknown);
         assert_eq!(classify_http(200).0, LinkStatus::Ok);
+    }
+
+    #[test]
+    fn sniff_marks_cloudflare_html_broken() {
+        let html = b"<!DOCTYPE html><html><title>One moment, please...</title></html>";
+        let (st, detail) = sniff_body_status(200, html, "test");
+        assert_eq!(st, LinkStatus::Broken);
+        assert!(detail.to_ascii_lowercase().contains("challenge"));
+
+        let zip = b"PK\x03\x04rest-of-zip";
+        let (st2, detail2) = sniff_body_status(200, zip, "test");
+        assert_eq!(st2, LinkStatus::Ok);
+        assert!(detail2.contains("archive magic"));
     }
 
     #[test]

@@ -192,6 +192,25 @@ fn parse_source(src: &Value) -> Result<DownloadSource> {
     })
 }
 
+/// Prefer direct GitHub/release artifacts over hosts that often serve bot-check HTML
+/// (notably `downloads.weaselmods.net`) when the catalog lists multiple sources.
+fn source_preference_rank(src: &Value) -> u8 {
+    let url = src
+        .get("url")
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_ascii_lowercase();
+    if url.contains("githubusercontent.com")
+        || (url.contains("github.com/") && url.contains("/releases/"))
+    {
+        return 0;
+    }
+    if url.contains("downloads.weaselmods.net") {
+        return 100;
+    }
+    50
+}
+
 fn pick_source(sources: &[Value]) -> Result<DownloadSource> {
     let mut matched = sources
         .iter()
@@ -200,6 +219,7 @@ fn pick_source(sources: &[Value]) -> Result<DownloadSource> {
     if matched.is_empty() {
         matched = sources.iter().collect();
     }
+    matched.sort_by_key(|s| source_preference_rank(s));
     let Some(src) = matched.first() else {
         return Err(BgmmError::msg("no download sources listed"));
     };
@@ -371,6 +391,69 @@ pub fn artifact_missing_or_unreadable(path: &Path) -> bool {
         }
         Err(_) => true,
     }
+}
+
+/// Detect Cloudflare / WAF / bot-check HTML served with HTTP 200 instead of the archive.
+pub fn looks_like_html_or_challenge(prefix: &[u8]) -> bool {
+    let text = String::from_utf8_lossy(prefix);
+    let lower = text.to_ascii_lowercase();
+    let trimmed = lower.trim_start();
+    if trimmed.starts_with("<!doctype html") || trimmed.starts_with("<html") {
+        return true;
+    }
+    if lower.contains("<title>one moment, please") {
+        return true;
+    }
+    if lower.contains("just a moment") && lower.contains("cloudflare") {
+        return true;
+    }
+    if lower.contains("attention required") && lower.contains("cloudflare") {
+        return true;
+    }
+    if lower.contains("cf-browser-verification")
+        || lower.contains("cdn-cgi/challenge")
+        || lower.contains("cf-challenge")
+    {
+        return true;
+    }
+    false
+}
+
+fn read_file_prefix(path: &Path, max: usize) -> Result<Vec<u8>> {
+    let mut file = File::open(path)?;
+    let mut buf = vec![0u8; max];
+    let n = file.read(&mut buf)?;
+    buf.truncate(n);
+    Ok(buf)
+}
+
+/// After a successful write: reject HTML/challenge pages and truncated payloads.
+/// Present undersized files are **download** failures — never `AV_BLOCK`.
+fn reject_bad_download_payload(
+    path: &Path,
+    source: &DownloadSource,
+    file_name: &str,
+) -> Result<()> {
+    let meta = fs::metadata(path)?;
+    let len = meta.len();
+    let prefix = read_file_prefix(path, 1024)?;
+    if looks_like_html_or_challenge(&prefix) {
+        let _ = fs::remove_file(path);
+        return Err(BgmmError::msg(format!(
+            "download blocked by host/WAF for `{file_name}` from {}: got an HTML challenge/interstitial page (not the catalog archive; {len} bytes). Open the publisher page in a browser, download the real zip, place it under the Active copy's mods-download/ folder only if its SHA-256 matches {}, then retry. Automated GET cannot pass this bot-check.",
+            source.url, source.sha256
+        )));
+    }
+    if let Some(expected) = source.size_bytes {
+        if expected > 0 && len > 0 && len < expected / 4 {
+            let _ = fs::remove_file(path);
+            return Err(BgmmError::msg(format!(
+                "download truncated or wrong payload for `{file_name}`: got {len} bytes, catalog size_bytes={expected} (expected SHA-256: {}). Cached stub was removed; retry. If this repeats, the host may be serving a challenge page or the catalog pin may be stale.",
+                source.sha256
+            )));
+        }
+    }
+    Ok(())
 }
 
 fn av_block_missing_artifact(label: &str, path: &Path, expected_sha: Option<&str>) -> BgmmError {
@@ -639,7 +722,7 @@ pub fn ensure_downloaded(
         progress_label,
         Some(&source.sha256),
     )?;
-    // Prompt quarantine detection: missing/empty/truncated after rename.
+    // True quarantine pattern only: vanished / empty / unreadable after write.
     if artifact_missing_or_unreadable(&dest) {
         return Err(av_block_missing_artifact(
             &format!("Download `{file_name}`"),
@@ -647,17 +730,8 @@ pub fn ensure_downloaded(
             Some(&source.sha256),
         ));
     }
-    if let Some(expected_size) = source.size_bytes {
-        if let Ok(meta) = fs::metadata(&dest) {
-            if meta.len() == 0 || (expected_size > 0 && meta.len() < expected_size / 4) {
-                return Err(av_block_missing_artifact(
-                    &format!("Download `{file_name}`"),
-                    &dest,
-                    Some(&source.sha256),
-                ));
-            }
-        }
-    }
+    // Present undersized / HTML challenge bodies are download failures — not AV_BLOCK.
+    reject_bad_download_payload(&dest, source, &file_name)?;
     emit_line(
         on_line,
         logger,
@@ -671,6 +745,16 @@ pub fn ensure_downloaded(
                 &dest,
                 Some(&source.sha256),
             );
+        }
+        // Re-check HTML in case sniff missed a variant; still not AV.
+        if let Ok(prefix) = read_file_prefix(&dest, 1024) {
+            if looks_like_html_or_challenge(&prefix) {
+                let _ = fs::remove_file(&dest);
+                return BgmmError::msg(format!(
+                    "download blocked by host/WAF for `{file_name}`: HTML challenge page failed SHA-256 verify (expected {}). Open the publisher page in a browser, save the real archive, then retry.",
+                    source.sha256
+                ));
+            }
         }
         // Clearer retry path: drop the bad cache so the next attempt re-fetches.
         let _ = fs::remove_file(&dest);
@@ -1585,6 +1669,79 @@ mod tests {
             asset_glob: None,
         };
         assert_eq!(filename_for(&plain), "FooMod-v1.zip");
+    }
+
+    #[test]
+    fn html_challenge_is_not_av_block() {
+        let html = b"<!DOCTYPE html><html><head><title>One moment, please...</title></head><body>Cloudflare</body></html>";
+        assert!(looks_like_html_or_challenge(html));
+        assert!(!looks_like_html_or_challenge(b"PK\x03\x04archive"));
+
+        let dir = temp_dir().join(format!("bgmm-waf-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("dd7d2d5b6d660f6b_alabaster-sands.zip");
+        fs::write(&path, html).unwrap();
+        let src = DownloadSource {
+            kind: "direct_url".into(),
+            url: "https://downloads.weaselmods.net/download/alabaster-sands/?wpdmdl=593"
+                .into(),
+            archive_type: Some("zip".into()),
+            sha256: "dd7d2d5b6d660f6bb392c7241270516c5f664b50fd478a96d03dda3a1edeafbc"
+                .into(),
+            binary_sha256: None,
+            size_bytes: Some(16_286_597),
+            platform_filter: vec![],
+            asset_glob: None,
+        };
+        let err = reject_bad_download_payload(&path, &src, "alabaster-sands.zip").unwrap_err();
+        assert!(!err.is_antivirus_likely_blocked());
+        let text = err.to_string();
+        assert!(text.contains("host/WAF") || text.contains("challenge"));
+        assert!(!path.exists(), "challenge stub should be deleted");
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn undersized_present_file_is_not_av_block() {
+        let dir = temp_dir().join(format!("bgmm-trunc-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("mod.zip");
+        fs::write(&path, b"PK\x03\x04not-really-full").unwrap();
+        let src = DownloadSource {
+            kind: "direct_url".into(),
+            url: "https://example.com/mod.zip".into(),
+            archive_type: Some("zip".into()),
+            sha256: "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                .into(),
+            binary_sha256: None,
+            size_bytes: Some(10_000_000),
+            platform_filter: vec![],
+            asset_glob: None,
+        };
+        let err = reject_bad_download_payload(&path, &src, "mod.zip").unwrap_err();
+        assert!(!err.is_antivirus_likely_blocked());
+        assert!(err.to_string().contains("truncated") || err.to_string().contains("wrong payload"));
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn pick_source_prefers_github_over_weaselmods() {
+        let sources = vec![
+            serde_json::json!({
+                "kind": "direct_url",
+                "url": "https://downloads.weaselmods.net/download/alabaster-sands/?wpdmdl=593",
+                "archive_type": "zip",
+                "sha256": "dd7d2d5b6d660f6bb392c7241270516c5f664b50fd478a96d03dda3a1edeafbc"
+            }),
+            serde_json::json!({
+                "kind": "direct_url",
+                "url": "https://github.com/example/mod/releases/download/v1/AlabasterSands.zip",
+                "archive_type": "zip",
+                "sha256": "dd7d2d5b6d660f6bb392c7241270516c5f664b50fd478a96d03dda3a1edeafbc"
+            }),
+        ];
+        let picked = pick_source(&sources).unwrap();
+        assert!(picked.url.contains("github.com"));
     }
 
     #[test]
