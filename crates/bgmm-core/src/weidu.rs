@@ -21,8 +21,62 @@ use crate::download::{self, PrepareResult, PrepareStep};
 use crate::error::{BgmmError, Result};
 use crate::game::{assert_not_original, require_originals_for_live_install, SourcePaths};
 use crate::logging::Logger;
-use crate::path_guard::{assert_configured_clone, confine_under_root};
+use crate::path_guard::{assert_configured_clone, confine_under_root, safe_archive_rel_path};
 use crate::paths::PortablePaths;
+
+/// Absolute confined `.tp2` (security / existence checks) plus the relative argv
+/// WeiDU should receive when `current_dir` is the game/clone directory.
+///
+/// WeiDU opens the tp2 (and `WeiDU.log`) relative to process CWD. Passing a
+/// Windows verbatim `\\?\...` absolute path makes WeiDU re-resolve a relative
+/// name against the wrong CWD → `Sys_error("mod\\mod.tp2: No such file")`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct WeiduTp2Spawn {
+    /// Confined absolute path under the game dir (may be canonical / `\\?\` on Windows).
+    pub absolute: PathBuf,
+    /// Safe relative path for the WeiDU argv (no `..`, not absolute).
+    pub relative: PathBuf,
+}
+
+/// Confine `tp2_rel` under `game_dir`, then return absolute (for checks) + relative (for argv).
+pub fn prepare_weidu_tp2_spawn(game_dir: &Path, tp2_rel: &str) -> Result<WeiduTp2Spawn> {
+    // WeiDU.log may use `\`; normalize so Path components work on Unix hosts/tests too.
+    let normalized = tp2_rel.replace('\\', "/");
+    let absolute = confine_under_root(game_dir, &normalized)?;
+    let relative = safe_archive_rel_path(Path::new(&normalized))?;
+    if relative.is_absolute() {
+        return Err(BgmmError::msg(format!(
+            "WeiDU tp2 argv must be relative to game dir, got absolute: {}",
+            relative.display()
+        )));
+    }
+    Ok(WeiduTp2Spawn { absolute, relative })
+}
+
+/// Spawn layout for WeiDU: process CWD must be the game/clone directory; tp2 argv is relative.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct WeiduChildSpec {
+    pub current_dir: PathBuf,
+    pub game_arg: PathBuf,
+    pub tp2_arg: PathBuf,
+    pub absolute_tp2: PathBuf,
+}
+
+/// Build the CWD + argv layout used by install/uninstall WeiDU spawns (security checks included).
+pub fn weidu_child_spec(game_dir: &Path, tp2_rel: &str) -> Result<WeiduChildSpec> {
+    let spawn = prepare_weidu_tp2_spawn(game_dir, tp2_rel)?;
+    Ok(WeiduChildSpec {
+        current_dir: game_dir.to_path_buf(),
+        game_arg: game_dir.to_path_buf(),
+        tp2_arg: spawn.relative,
+        absolute_tp2: spawn.absolute,
+    })
+}
+
+/// Point WeiDU's process CWD at the game/clone dir so relative tp2 / WeiDU.log resolve.
+fn apply_weidu_game_cwd(cmd: &mut Command, game_dir: &Path) {
+    cmd.current_dir(game_dir);
+}
 
 /// Live line from WeiDU stdout/stderr (and installer notes), for Logs UI streaming.
 pub type WeiduLineFn<'a> = dyn Fn(&str) + Send + Sync + 'a;
@@ -338,6 +392,36 @@ pub struct UninstallRunResult {
     pub ok: bool,
     pub summary: String,
     pub executed: Vec<WeiduExecStatus>,
+    /// Present when uninstall stopped on a recoverable per-mod failure (Abort / Skip / Retry).
+    #[serde(default)]
+    pub failure: Option<InstallFailure>,
+    /// Mods that completed WeiDU uninstall successfully during this invoke.
+    #[serde(default)]
+    pub uninstalled_this_run: Vec<String>,
+    /// Mods not yet attempted after the failed mod (excludes the failed mod).
+    #[serde(default)]
+    pub remaining_mod_ids: Vec<String>,
+}
+
+/// Classify a WeiDU uninstall exit into the same failure shape used by install recovery UX.
+pub fn classify_uninstall_exit(mod_id: &str, exit_code: Option<i32>, detail: &str) -> InstallFailure {
+    let message = format!(
+        "WeiDU uninstall failed for `{mod_id}` (exit={exit_code:?}). {detail}"
+    );
+    let mut failure = classify_install_failure(&BgmmError::msg(&message), mod_id);
+    failure.kind = "weidu".into();
+    failure.exit_code = exit_code;
+    if failure.suggestions.is_empty() {
+        failure.suggestions = vec![
+            "Open Logs for the WeiDU uninstall debug / stdio output for this mod.".into(),
+            "Skip this uninstall and continue with remaining mods, retry after fixing the issue, or abort the run.".into(),
+        ];
+    } else {
+        failure.suggestions.push(
+            "Skip this uninstall to continue with remaining mods (and install, if this was a reinstall), or abort the whole run.".into(),
+        );
+    }
+    failure
 }
 
 /// Classify a backend error into a user-facing install failure with suggestions.
@@ -705,8 +789,9 @@ pub fn format_weidu_command(
     } else {
         String::new()
     };
+    // Log the WeiDU-style relative tp2; live spawn also sets current_dir=game_dir.
     format!(
-        "\"{bin}\" --game \"{game}\" --use-lang \"{lang}\" --language {lang_idx}{force} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{game}/{tp2}\"",
+        "\"{bin}\" --game \"{game}\" --use-lang \"{lang}\" --language {lang_idx}{force} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{tp2}\"  (cwd={game})",
         bin = weidu_bin.display(),
         game = game_dir.display(),
         lang = batch.game_lang,
@@ -799,7 +884,7 @@ pub fn run_plan(
             });
         }
 
-        let tp2 = match confine_under_root(&plan.game_dir, &batch.tp2_rel_path) {
+        let tp2_spawn = match prepare_weidu_tp2_spawn(&plan.game_dir, &batch.tp2_rel_path) {
             Ok(p) => p,
             Err(e) => {
                 let remaining_mod_ids: Vec<String> = plan.batches[idx + 1..]
@@ -822,11 +907,11 @@ pub fn run_plan(
                 });
             }
         };
-        if !tp2.is_file() {
+        if !tp2_spawn.absolute.is_file() {
             let error = BgmmError::msg(format!(
                 "staged tp2 missing for `{}` at {} — download/extract failed or was skipped",
                 batch.mod_id,
-                tp2.display()
+                tp2_spawn.absolute.display()
             ));
             let remaining_mod_ids: Vec<String> = plan.batches[idx + 1..]
                 .iter()
@@ -849,6 +934,8 @@ pub fn run_plan(
             .logs_dir()
             .join(format!("weidu_{}.debug", batch.mod_id));
         let mut cmd = Command::new(&plan.weidu_bin);
+        // CWD = game dir so WeiDU relative opens (tp2, WeiDU.log) resolve correctly.
+        apply_weidu_game_cwd(&mut cmd, &plan.game_dir);
         cmd.arg("--game")
             .arg(&plan.game_dir)
             .arg("--use-lang")
@@ -866,7 +953,7 @@ pub fn run_plan(
             .arg("--safe-exit")
             .arg("--log")
             .arg(&log_path)
-            .arg(&tp2)
+            .arg(&tp2_spawn.relative)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
@@ -1282,6 +1369,9 @@ pub fn uninstall_mods(
             ok: true,
             summary: "Nothing to uninstall from this install session.".into(),
             executed: Vec::new(),
+            failure: None,
+            uninstalled_this_run: Vec::new(),
+            remaining_mod_ids: Vec::new(),
         });
     }
     paths.ensure_layout()?;
@@ -1298,6 +1388,9 @@ pub fn uninstall_mods(
             ok: true,
             summary: "No WeiDU.log yet — nothing to uninstall.".into(),
             executed: Vec::new(),
+            failure: None,
+            uninstalled_this_run: Vec::new(),
+            remaining_mod_ids: Vec::new(),
         });
     };
 
@@ -1338,57 +1431,83 @@ pub fn uninstall_mods(
                 mod_ids.join(", ")
             ),
             executed: Vec::new(),
+            failure: None,
+            uninstalled_this_run: Vec::new(),
+            remaining_mod_ids: Vec::new(),
         });
     }
 
     let game_lang = game_lang_for_code(preferred_language);
     let mut executed = Vec::new();
-    let mut failures = 0usize;
-    for (mod_id, components, tp2_rel, language_index) in grouped {
+    let mut uninstalled_this_run = Vec::new();
+    let queue_ids: Vec<String> = grouped.iter().map(|(id, _, _, _)| id.clone()).collect();
+    for (idx, (mod_id, components, tp2_rel, language_index)) in grouped.into_iter().enumerate() {
         let comps: Vec<String> = components.iter().map(|c| c.to_string()).collect();
         let debug_log = paths
             .logs_dir()
             .join(format!("weidu_uninstall_{mod_id}.debug"));
-        let tp2 = confine_under_root(game_dir, &tp2_rel).map_err(|e| {
+        let tp2_spawn = prepare_weidu_tp2_spawn(game_dir, &tp2_rel).map_err(|e| {
             BgmmError::msg(format!(
                 "uninstall tp2 for `{mod_id}` rejected (must stay under game dir): {e}"
             ))
         })?;
         let command = format!(
-            "\"{bin}\" --game \"{game}\" --use-lang \"{lang}\" --language {lang_idx} --force-uninstall-list {comps} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{tp2}\"",
+            "\"{bin}\" --game \"{game}\" --use-lang \"{lang}\" --language {lang_idx} --force-uninstall-list {comps} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{tp2}\"  (cwd={game})",
             bin = weidu_bin.display(),
             game = game_dir.display(),
             lang = game_lang,
             lang_idx = language_index,
             comps = comps.join(" "),
             log = debug_log.display(),
-            tp2 = tp2.display(),
+            tp2 = tp2_spawn.relative.display(),
         );
         emit(&format!("WeiDU uninstall: {command}"));
 
         if let Err(e) = download::verify_weidu_for_spawn(paths, &weidu_bin) {
-            return Err(if download::artifact_missing_or_unreadable(&weidu_bin) {
+            let error = if download::artifact_missing_or_unreadable(&weidu_bin) {
                 BgmmError::antivirus_likely_blocked(format!(
                     "WeiDU missing, unreadable, or failed hash re-verify at {} ({e}) — cannot abort/uninstall.",
                     weidu_bin.display()
                 ))
             } else {
                 e
+            };
+            let failure = classify_install_failure(&error, "weidu");
+            // Current mod was not attempted — include it in remaining for Retry.
+            let remaining_mod_ids = queue_ids[idx..].to_vec();
+            let summary = format!(
+                "Uninstall stopped: {}. {} mod(s) left unattempted.",
+                failure.message,
+                remaining_mod_ids.len()
+            );
+            emit(&summary);
+            return Ok(UninstallRunResult {
+                ok: false,
+                summary,
+                executed,
+                failure: Some(failure),
+                uninstalled_this_run,
+                remaining_mod_ids,
             });
         }
-        if !tp2.is_file() {
+        if !tp2_spawn.absolute.is_file() {
+            // Soft skip: continue queue (CWD/relative-tp2 is the hard path; missing is rare).
             executed.push(WeiduExecStatus {
                 mod_id: mod_id.clone(),
                 command,
                 exit_code: None,
                 skipped: true,
-                message: format!("tp2 missing at {} — skipped uninstall", tp2.display()),
+                message: format!(
+                    "tp2 missing at {} — skipped uninstall",
+                    tp2_spawn.absolute.display()
+                ),
             });
-            failures += 1;
             continue;
         }
 
         let mut cmd = Command::new(&weidu_bin);
+        // CWD = game dir: WeiDU resolves relative tp2 / WeiDU.log against this, not the app CWD.
+        apply_weidu_game_cwd(&mut cmd, game_dir);
         cmd.arg("--game")
             .arg(game_dir)
             .arg("--use-lang")
@@ -1404,15 +1523,47 @@ pub fn uninstall_mods(
             .arg("--safe-exit")
             .arg("--log")
             .arg(&debug_log)
-            .arg(&tp2)
+            .arg(&tp2_spawn.relative)
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
         apply_no_window(&mut cmd);
 
-        let mut child = cmd.spawn().map_err(|e| {
-            BgmmError::msg(format!("failed to spawn WeiDU uninstall for `{mod_id}`: {e}"))
-        })?;
+        let mut child = match cmd.spawn() {
+            Ok(c) => c,
+            Err(e) => {
+                use std::io::ErrorKind;
+                let error = if matches!(
+                    e.kind(),
+                    ErrorKind::NotFound | ErrorKind::PermissionDenied
+                ) || download::artifact_missing_or_unreadable(&weidu_bin)
+                {
+                    BgmmError::antivirus_likely_blocked(format!(
+                        "Could not run WeiDU uninstall at {} ({e}). Antivirus may have blocked or removed the binary.",
+                        weidu_bin.display()
+                    ))
+                } else {
+                    BgmmError::msg(format!("failed to spawn WeiDU uninstall for `{mod_id}`: {e}"))
+                };
+                let failure = classify_install_failure(&error, "weidu");
+                // Spawn failed before WeiDU ran — keep current mod in remaining for Retry.
+                let remaining_mod_ids = queue_ids[idx..].to_vec();
+                let summary = format!(
+                    "Uninstall stopped: {}. {} mod(s) left unattempted.",
+                    failure.message,
+                    remaining_mod_ids.len()
+                );
+                emit(&summary);
+                return Ok(UninstallRunResult {
+                    ok: false,
+                    summary,
+                    executed,
+                    failure: Some(failure),
+                    uninstalled_this_run,
+                    remaining_mod_ids,
+                });
+            }
+        };
         let stdout = child.stdout.take();
         let stderr = child.stderr.take();
         let (out_tx, out_rx) = std::sync::mpsc::channel::<String>();
@@ -1459,34 +1610,48 @@ pub fn uninstall_mods(
             paths
                 .logs_dir()
                 .join(format!("weidu_uninstall_{mod_id}_stdio.log")),
-            stdio_dump,
+            &stdio_dump,
         );
-        if code != Some(0) {
-            failures += 1;
-        }
         executed.push(WeiduExecStatus {
-            mod_id,
+            mod_id: mod_id.clone(),
             command,
             exit_code: code,
             skipped: false,
-            message,
+            message: message.clone(),
         });
+        if code != Some(0) {
+            let failure = classify_uninstall_exit(&mod_id, code, &message);
+            let remaining_mod_ids = queue_ids[idx + 1..].to_vec();
+            let summary = format!(
+                "Uninstall stopped on `{}`. {} mod(s) left unattempted. See Logs.",
+                mod_id,
+                remaining_mod_ids.len()
+            );
+            emit(&summary);
+            return Ok(UninstallRunResult {
+                ok: false,
+                summary,
+                executed,
+                failure: Some(failure),
+                uninstalled_this_run,
+                remaining_mod_ids,
+            });
+        }
+        uninstalled_this_run.push(mod_id);
     }
 
-    let ok = failures == 0;
-    let summary = if ok {
-        format!(
-            "Uninstalled {} mod(s).",
-            executed.iter().filter(|e| !e.skipped).count()
-        )
-    } else {
-        format!("Uninstall finished with {failures} issue(s). See Logs.")
-    };
+    let summary = format!(
+        "Uninstalled {} mod(s).",
+        uninstalled_this_run.len()
+    );
     emit(&summary);
     Ok(UninstallRunResult {
-        ok,
+        ok: true,
         summary,
         executed,
+        failure: None,
+        uninstalled_this_run,
+        remaining_mod_ids: Vec::new(),
     })
 }
 
@@ -1498,6 +1663,15 @@ mod tests {
     use super::*;
     use crate::game::SourcePaths;
     use std::env::temp_dir;
+
+    #[test]
+    fn classify_uninstall_exit_is_recoverable() {
+        let f = classify_uninstall_exit("cdlore", Some(4), "exit=Some(4) stdout_bytes=10 stderr_bytes=0");
+        assert_eq!(f.mod_id, "cdlore");
+        assert_eq!(f.kind, "weidu");
+        assert_eq!(f.exit_code, Some(4));
+        assert!(f.suggestions.iter().any(|s| s.to_ascii_lowercase().contains("skip")));
+    }
 
     #[test]
     fn classify_surfaces_weidu_exit_and_av() {
@@ -1669,7 +1843,74 @@ mod tests {
         // Skip full uninstall (needs WeiDU binary); unit-test confinement used by uninstall.
         assert!(confine_under_root(&clone, "../evil.tp2").is_err());
         assert!(confine_under_root(&clone, "/tmp/evil.tp2").is_err());
+        assert!(prepare_weidu_tp2_spawn(&clone, "../evil.tp2").is_err());
+        assert!(weidu_child_spec(&clone, "/tmp/evil.tp2").is_err());
         let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn weidu_child_spec_uses_game_cwd_and_relative_tp2() {
+        let base = temp_dir().join(format!("bgmm-weidu-cwd-{}", uuid::Uuid::new_v4()));
+        let clone = base.join("clone");
+        let tp2_dir = clone.join("cdlore");
+        fs::create_dir_all(&tp2_dir).unwrap();
+        fs::write(tp2_dir.join("cdlore.tp2"), b"BEGIN ~x~\n").unwrap();
+
+        // WeiDU.log-style separators (Windows) must still yield a relative argv.
+        let spec = weidu_child_spec(&clone, r"cdlore\cdlore.tp2").unwrap();
+        assert_eq!(spec.current_dir, clone);
+        assert_eq!(spec.game_arg, clone);
+        assert!(
+            !spec.tp2_arg.is_absolute(),
+            "tp2 argv must be relative for WeiDU CWD, got {}",
+            spec.tp2_arg.display()
+        );
+        assert_eq!(spec.tp2_arg, PathBuf::from("cdlore").join("cdlore.tp2"));
+        let rel_str = spec.tp2_arg.to_string_lossy();
+        assert!(
+            !rel_str.contains(r"\\?\"),
+            "relative tp2 must not be a verbatim absolute path: {rel_str}"
+        );
+        assert!(
+            spec.absolute_tp2.is_file(),
+            "confined absolute path must exist for pre-spawn checks"
+        );
+        // Absolute may be canonical (\\?\ on Windows) — that is fine for is_file, not for argv.
+        assert!(
+            prepare_weidu_tp2_spawn(&clone, "cdlore/cdlore.tp2")
+                .unwrap()
+                .relative
+                == spec.tp2_arg
+        );
+
+        // Missing file: still returns relative argv + confined absolute (existence is caller's check).
+        let missing = weidu_child_spec(&clone, "cd_appraiser/cd_appraiser.tp2").unwrap();
+        assert_eq!(missing.current_dir, clone);
+        assert!(!missing.tp2_arg.is_absolute());
+        assert!(!missing.absolute_tp2.is_file());
+
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn format_weidu_command_documents_cwd_and_relative_tp2() {
+        let root = temp_dir().join(format!("bgmm-fmt-{}", uuid::Uuid::new_v4()));
+        let paths = PortablePaths::resolve(Some(root.clone())).unwrap();
+        paths.ensure_layout().unwrap();
+        let batch = smoke_batch_for_pub("cdlore", "en");
+        let game = Path::new("/games/clone");
+        let cmd = format_weidu_command(Path::new("weidu"), game, &batch, &paths);
+        assert!(cmd.contains("(cwd="), "expected cwd annotation in {cmd}");
+        assert!(
+            cmd.contains("\"cdlore/cdlore.tp2\""),
+            "expected relative tp2 argv in {cmd}"
+        );
+        // Must not paste game_dir/tp2 as a single absolute-looking argv.
+        assert!(
+            !cmd.contains("\"/games/clone/cdlore/cdlore.tp2\""),
+            "command preview should not pass absolute tp2, got {cmd}"
+        );
+        let _ = fs::remove_dir_all(root);
     }
 
     #[test]
