@@ -480,6 +480,14 @@ button.linkish {
   padding: 1.1rem 1.2rem 1.2rem;
 }
 
+.modal.modal-wide {
+  width: min(40rem, 100%);
+  max-height: min(85vh, 42rem);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .modal h2 {
   margin-top: 0;
 }
@@ -509,6 +517,88 @@ button.linkish {
   background: #f6ecec;
   color: var(--ink);
   font-size: 0.92rem;
+}
+
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  flex: 0 0 auto;
+}
+
+.confirm-mod-list {
+  margin: 0.65rem 0 0;
+  padding-left: 1.2rem;
+  max-height: 14rem;
+  overflow: auto;
+}
+
+.confirm-mod-list li {
+  margin: 0.2rem 0;
+}
+
+.reinstall-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.35rem 0 0.55rem;
+  flex: 0 0 auto;
+}
+
+.reinstall-bulk-sep {
+  color: var(--line);
+  user-select: none;
+}
+
+.reinstall-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: min(50vh, 22rem);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f7fafc;
+}
+
+.reinstall-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.reinstall-row:last-child {
+  border-bottom: none;
+}
+
+.reinstall-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reinstall-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.reinstall-option input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+
+.reinstall-apply {
+  margin-top: 0.75rem;
+  flex: 0 0 auto;
 }
 
 .detect-list {
