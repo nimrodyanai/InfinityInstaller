@@ -66,6 +66,14 @@ impl GameValidation {
             )
         }
     }
+
+    /// True when this path is already a usable EE game copy (Catalog/Next may open).
+    ///
+    /// Parent / empty / missing destinations validate as `ok` so Create copies can
+    /// run, but they are not ready for Catalog until markers exist.
+    pub fn is_existing_copy(&self) -> bool {
+        self.ok && self.has_chitin_key && self.has_engine_lua && self.has_dialog_tlk
+    }
 }
 
 /// Validate a user-selected original install folder without writing to it.
@@ -630,6 +638,9 @@ mod tests {
         let ok_copy = validate_clone_destination(&copy, GameId::Bgee, &sources).unwrap();
         assert!(ok_copy.ok);
         assert_eq!(ok_copy.path, copy);
+        assert!(ok_copy.is_existing_copy());
+        assert!(!ok_empty.is_existing_copy());
+        assert!(!ok_parent.is_existing_copy());
 
         let _ = fs::remove_dir_all(root);
     }

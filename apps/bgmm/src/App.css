@@ -226,6 +226,10 @@ h1 {
   color: var(--ok);
 }
 
+.check.pending {
+  color: #b58100;
+}
+
 .check.bad {
   color: var(--bad);
 }

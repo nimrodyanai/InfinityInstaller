@@ -7,7 +7,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use bgmm_core::catalog::{CatalogBundle, CatalogFilter, ModSummary};
-use bgmm_core::clone::{clone_games, CloneRequest, CloneResult};
+use bgmm_core::clone::{clone_games, CloneProgress, CloneRequest, CloneResult};
 use bgmm_core::config::AppConfig;
 use bgmm_core::detect::{detect_installs, DetectedInstall};
 use bgmm_core::game::{
@@ -386,7 +386,8 @@ fn scan_clone_destinations(state: State<'_, AppState>) -> Result<DestinationScan
 }
 
 #[tauri::command]
-fn clone_profile(
+async fn clone_profile(
+    app: AppHandle,
     state: State<'_, AppState>,
     sources: SourcePaths,
     clone_bgee: bool,
@@ -404,15 +405,33 @@ fn clone_profile(
         clone_bg2ee,
         dry_run,
     };
-    let result = clone_games(&req, &state.logger, None).map_err(map_err)?;
-    // Persist resolved clone roots (parent picks nest under the source folder name).
-    let mut resolved_sources = sources;
-    if let Some(path) = result.bgee_clone.as_ref() {
-        resolved_sources.bgee_clone = Some(path.clone());
-    }
-    if let Some(path) = result.bg2ee_clone.as_ref() {
-        resolved_sources.bg2ee_clone = Some(path.clone());
-    }
+    let logger = Arc::clone(&state.logger);
+
+    // Large game-folder copies must not sit on the UI/async thread — same
+    // pattern as WeiDU install prepare (Windows Not Responding otherwise).
+    let (result, resolved_sources) = tauri::async_runtime::spawn_blocking(move || {
+        let app_for_progress = app.clone();
+        let on_progress: bgmm_core::clone::ProgressFn = Arc::new(move |p: CloneProgress| {
+            let _ = app_for_progress.emit("clone-progress", &p);
+        });
+        let result = clone_games(&req, logger.as_ref(), Some(on_progress)).map_err(map_err)?;
+        // Parent picks nest under the source folder name — return resolved roots.
+        let mut resolved_sources = sources;
+        if let Some(path) = result.bgee_clone.as_ref() {
+            resolved_sources.bgee_clone = Some(path.clone());
+        }
+        if let Some(path) = result.bg2ee_clone.as_ref() {
+            resolved_sources.bg2ee_clone = Some(path.clone());
+        }
+        logger.info(&format!(
+            "clone_profile done dry_run={} files={}",
+            result.dry_run, result.files_copied
+        ));
+        Ok::<_, String>((result, resolved_sources))
+    })
+    .await
+    .map_err(|e| format!("clone task join failed: {e}"))??;
+
     {
         let mut cfg = state.config.lock().map_err(|e| e.to_string())?;
         cfg.sources = resolved_sources.clone();
@@ -422,10 +441,6 @@ fn clone_profile(
     if let Ok(mut cache) = state.last_scan.lock() {
         *cache = Some(scan.clone());
     }
-    state.logger.info(&format!(
-        "clone_profile done dry_run={} files={}",
-        result.dry_run, result.files_copied
-    ));
     Ok((result, scan))
 }
 
