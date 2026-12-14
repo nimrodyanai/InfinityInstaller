@@ -15,7 +15,7 @@ use crate::catalog::CatalogBundle;
 use crate::error::{BgmmError, Result};
 use crate::game::{assert_not_original, require_originals_for_live_install, SourcePaths};
 use crate::logging::Logger;
-use crate::net_guard::{self, stream_size_cap, GLOBAL_DOWNLOAD_MAX_BYTES, MAX_REDIRECTS};
+use crate::net_guard::{self, stream_size_cap, GLOBAL_DOWNLOAD_MAX_BYTES};
 use crate::path_guard::{assert_configured_clone, safe_archive_rel_path};
 use crate::paths::PortablePaths;
 
@@ -293,15 +293,15 @@ fn download_url(url: &str, dest: &Path, logger: &Logger, size_bytes: Option<u64>
     }
     let cap = stream_size_cap(size_bytes);
     logger.info(&format!("Downloading {url} (stream cap {cap} bytes)"));
-    let agent = net_guard::http_agent(60_000, MAX_REDIRECTS);
-    let response = agent
-        .get(url)
-        .set(
+    let response = net_guard::https_get(
+        url,
+        60_000,
+        &[(
             "User-Agent",
             "InfinityInstaller/0.1 (+https://github.com/nimrodyanai/InfinityInstaller)",
-        )
-        .call()
-        .map_err(|e| BgmmError::msg(format!("download failed for {url}: {e}")))?;
+        )],
+    )
+    .map_err(|e| BgmmError::msg(format!("download failed for {url}: {e}")))?;
     if !(200..300).contains(&response.status()) {
         return Err(BgmmError::msg(format!(
             "download failed for {url}: HTTP {}",
@@ -896,8 +896,18 @@ pub fn resolve_verified_weidu(paths: &PortablePaths) -> Result<PathBuf> {
 /// Call before every WeiDU spawn.
 pub fn verify_weidu_for_spawn(paths: &PortablePaths, weidu_bin: &Path) -> Result<()> {
     let expected = resolve_verified_weidu(paths)?;
-    let left = fs::canonicalize(weidu_bin).unwrap_or_else(|_| weidu_bin.to_path_buf());
-    let right = fs::canonicalize(&expected).unwrap_or_else(|_| expected.clone());
+    let left = fs::canonicalize(weidu_bin).map_err(|e| {
+        BgmmError::msg(format!(
+            "cannot canonicalize WeiDU spawn path {} (fail closed): {e}",
+            weidu_bin.display()
+        ))
+    })?;
+    let right = fs::canonicalize(&expected).map_err(|e| {
+        BgmmError::msg(format!(
+            "cannot canonicalize pinned WeiDU path {} (fail closed): {e}",
+            expected.display()
+        ))
+    })?;
     if left != right {
         return Err(BgmmError::msg(format!(
             "refusing to spawn unexpected WeiDU binary {} (pinned extract is {})",

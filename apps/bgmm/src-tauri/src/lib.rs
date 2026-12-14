@@ -567,7 +567,6 @@ pub fn run() {
     let _ = CatalogBundle::load_with_cache(&paths);
 
     tauri::Builder::default()
-        .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
         .manage(AppState {
             paths,

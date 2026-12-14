@@ -108,23 +108,37 @@ pub fn confine_under_root(root: &Path, relative: &str) -> Result<PathBuf> {
 
 /// Require `candidate` canonicalize-equals a configured Active copy (`bgee_clone` /
 /// `bg2ee_clone`). Rejects when no clone is configured or the path mismatches.
+///
+/// Canonicalize is **fail closed** for the candidate and every configured clone
+/// path (aligned with originals checks in `game.rs`).
 pub fn assert_configured_clone(candidate: &Path, sources: &SourcePaths) -> Result<()> {
-    let target = fs::canonicalize(candidate).unwrap_or_else(|_| candidate.to_path_buf());
+    let target = fs::canonicalize(candidate).map_err(|e| {
+        BgmmError::msg(format!(
+            "cannot canonicalize clone_game_dir {} (fail closed): {e}",
+            candidate.display()
+        ))
+    })?;
     let mut allowed: Vec<(&str, PathBuf)> = Vec::new();
     if let Some(p) = sources.bgee_clone.as_ref() {
         if !p.as_os_str().is_empty() {
-            allowed.push((
-                "BGEE clone",
-                fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf()),
-            ));
+            let canon = fs::canonicalize(p).map_err(|e| {
+                BgmmError::msg(format!(
+                    "cannot canonicalize configured BGEE clone {} (fail closed): {e}",
+                    p.display()
+                ))
+            })?;
+            allowed.push(("BGEE clone", canon));
         }
     }
     if let Some(p) = sources.bg2ee_clone.as_ref() {
         if !p.as_os_str().is_empty() {
-            allowed.push((
-                "BG2EE clone",
-                fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf()),
-            ));
+            let canon = fs::canonicalize(p).map_err(|e| {
+                BgmmError::msg(format!(
+                    "cannot canonicalize configured BG2EE clone {} (fail closed): {e}",
+                    p.display()
+                ))
+            })?;
+            allowed.push(("BG2EE clone", canon));
         }
     }
     if allowed.is_empty() {
@@ -215,6 +229,13 @@ mod tests {
         assert!(assert_configured_clone(&clone, &sources).is_ok());
         assert!(assert_configured_clone(&other, &sources).is_err());
         assert!(assert_configured_clone(&other, &SourcePaths::default()).is_err());
+        // Fail closed: configured clone path that cannot canonicalize.
+        let missing = root.join("missing-clone");
+        let sources_missing = SourcePaths {
+            bgee_clone: Some(missing),
+            ..sources.clone()
+        };
+        assert!(assert_configured_clone(&clone, &sources_missing).is_err());
         let _ = fs::remove_dir_all(root);
     }
 }
