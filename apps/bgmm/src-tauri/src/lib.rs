@@ -405,7 +405,20 @@ fn clone_profile(
         dry_run,
     };
     let result = clone_games(&req, &state.logger, None).map_err(map_err)?;
-    let scan = scan_destinations(&sources).map_err(map_err)?;
+    // Persist resolved clone roots (parent picks nest under the source folder name).
+    let mut resolved_sources = sources;
+    if let Some(path) = result.bgee_clone.as_ref() {
+        resolved_sources.bgee_clone = Some(path.clone());
+    }
+    if let Some(path) = result.bg2ee_clone.as_ref() {
+        resolved_sources.bg2ee_clone = Some(path.clone());
+    }
+    {
+        let mut cfg = state.config.lock().map_err(|e| e.to_string())?;
+        cfg.sources = resolved_sources.clone();
+        cfg.save(&state.paths).map_err(map_err)?;
+    }
+    let scan = scan_destinations(&resolved_sources).map_err(map_err)?;
     if let Ok(mut cache) = state.last_scan.lock() {
         *cache = Some(scan.clone());
     }

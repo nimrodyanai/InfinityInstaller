@@ -6,7 +6,9 @@ use std::time::Instant;
 use serde::{Deserialize, Serialize};
 
 use crate::error::{BgmmError, Result};
-use crate::game::{assert_not_original, validate_game_folder, GameId, SourcePaths};
+use crate::game::{
+    assert_not_original, resolve_clone_target, validate_game_folder, GameId, SourcePaths,
+};
 use crate::logging::Logger;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -58,11 +60,12 @@ pub fn clone_games(
             .bgee_original
             .as_ref()
             .ok_or_else(|| BgmmError::msg("select the original BG:EE install folder"))?;
-        let target = request
+        let selected = request
             .sources
             .bgee_clone
             .as_ref()
             .ok_or_else(|| BgmmError::msg("select the BG:EE copy destination folder"))?;
+        let target = resolve_clone_target(selected, Some(src), GameId::Bgee)?;
         let validation = validate_game_folder(src, GameId::Bgee)?;
         if !validation.ok {
             return Err(BgmmError::InvalidGame {
@@ -79,7 +82,13 @@ pub fn clone_games(
                     .into(),
             );
         }
-        assert_not_original(target, &request.sources)?;
+        if target != *selected {
+            notes.push(format!(
+                "BGEE copy will be created as {} (whole game folder under selected parent)",
+                target.display()
+            ));
+        }
+        assert_not_original(&target, &request.sources)?;
         if request.dry_run {
             notes.push(format!(
                 "DRY RUN: would copy {} -> {}",
@@ -92,12 +101,12 @@ pub fn clone_games(
                 target.display()
             ));
         } else {
-            let (f, b) = copy_tree(src, target, logger, on_progress.as_ref(), "BGEE")?;
+            let (f, b) = copy_tree(src, &target, logger, on_progress.as_ref(), "BGEE")?;
             files_copied += f;
             bytes_copied += b;
-            write_clone_marker(target, "BGEE")?;
+            write_clone_marker(&target, "BGEE")?;
         }
-        bgee_clone = Some(target.clone());
+        bgee_clone = Some(target);
     }
 
     if request.clone_bg2ee {
@@ -106,11 +115,12 @@ pub fn clone_games(
             .bg2ee_original
             .as_ref()
             .ok_or_else(|| BgmmError::msg("select the original BG2:EE install folder"))?;
-        let target = request
+        let selected = request
             .sources
             .bg2ee_clone
             .as_ref()
             .ok_or_else(|| BgmmError::msg("select the BG2:EE copy destination folder"))?;
+        let target = resolve_clone_target(selected, Some(src), GameId::Bg2ee)?;
         let validation = validate_game_folder(src, GameId::Bg2ee)?;
         if !validation.ok {
             return Err(BgmmError::InvalidGame {
@@ -124,7 +134,13 @@ pub fn clone_games(
                     .into(),
             );
         }
-        assert_not_original(target, &request.sources)?;
+        if target != *selected {
+            notes.push(format!(
+                "BG2EE copy will be created as {} (whole game folder under selected parent)",
+                target.display()
+            ));
+        }
+        assert_not_original(&target, &request.sources)?;
         if request.dry_run {
             notes.push(format!(
                 "DRY RUN: would copy {} -> {}",
@@ -137,12 +153,12 @@ pub fn clone_games(
                 target.display()
             ));
         } else {
-            let (f, b) = copy_tree(src, target, logger, on_progress.as_ref(), "BG2EE")?;
+            let (f, b) = copy_tree(src, &target, logger, on_progress.as_ref(), "BG2EE")?;
             files_copied += f;
             bytes_copied += b;
-            write_clone_marker(target, "BG2EE")?;
+            write_clone_marker(&target, "BG2EE")?;
         }
-        bg2ee_clone = Some(target.clone());
+        bg2ee_clone = Some(target);
     }
 
     if bgee_clone.is_none() && bg2ee_clone.is_none() {
@@ -186,8 +202,10 @@ fn copy_tree(
     on_progress: Option<&ProgressFn>,
     phase: &str,
 ) -> Result<(u64, u64)> {
+    // `dest` is the resolved clone root (may be nested under a parent the user picked).
+    // Only empty or missing roots are filled; existing game copies are used as-is via
+    // validation and are not overwritten here.
     if dest.exists() {
-        // Allow cloning into an empty destination folder the user already browsed to.
         let is_empty = fs::read_dir(dest)
             .map(|mut d| d.next().is_none())
             .unwrap_or(false);
@@ -310,6 +328,44 @@ mod tests {
         );
         fs::write(clone_path.join("weidu.log"), b"modded").unwrap();
         assert!(!original.join("weidu.log").exists());
+
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn clones_whole_folder_under_parent_destination() {
+        let base = temp_dir().join(format!("bgmm-clone-parent-{}", uuid::Uuid::new_v4()));
+        let original = base.join("Baldur's Gate II Enhanced Edition");
+        let parent = base.join("Games");
+        fake_game(&original);
+        fs::create_dir_all(&parent).unwrap();
+        fs::write(parent.join("unrelated.txt"), b"keep").unwrap();
+
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = Logger::open(&paths).unwrap();
+
+        let req = CloneRequest {
+            sources: SourcePaths {
+                bgee_original: None,
+                bg2ee_original: Some(original.clone()),
+                bgee_clone: None,
+                bg2ee_clone: Some(parent.clone()),
+            },
+            clone_bgee: false,
+            clone_bg2ee: true,
+            dry_run: false,
+        };
+        let result = clone_games(&req, &logger, None).unwrap();
+        let clone_path = result.bg2ee_clone.unwrap();
+        assert_eq!(
+            clone_path,
+            parent.join("Baldur's Gate II Enhanced Edition")
+        );
+        assert!(clone_path.join("chitin.key").is_file());
+        assert!(clone_path.join("data/foo.bif").is_file());
+        assert!(parent.join("unrelated.txt").is_file());
+        assert!(!parent.join("chitin.key").exists());
 
         let _ = fs::remove_dir_all(base);
     }
