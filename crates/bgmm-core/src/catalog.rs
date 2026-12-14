@@ -42,6 +42,17 @@ pub struct ModLanguage {
     pub label: String,
 }
 
+/// One catalog component row used for default `--force-install-list` resolution.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct CatalogComponent {
+    pub designated: u32,
+    pub install_by_default: bool,
+    /// WeiDU SUBCOMPONENT / choice group id when present.
+    pub choice_group_id: Option<String>,
+    /// `at_most_one` | `exactly_one` when `choice_group_id` is set.
+    pub choice_group_mode: Option<String>,
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct CatalogFilter {
     pub query: Option<String>,
@@ -230,6 +241,26 @@ impl CatalogBundle {
             .find(|m| m.get("id").and_then(|v| v.as_str()) == Some(mod_id))
             .map(parse_mod_languages)
             .unwrap_or_default()
+    }
+
+    /// Component tree for one mod (`components[]`), empty when unknown.
+    pub fn components_for(&self, mod_id: &str) -> Vec<CatalogComponent> {
+        self.mods
+            .iter()
+            .find(|m| m.get("id").and_then(|v| v.as_str()) == Some(mod_id))
+            .map(parse_mod_components)
+            .unwrap_or_default()
+    }
+
+    /// DESIGNATED ids to pass to WeiDU `--force-install-list` for this mod.
+    ///
+    /// Order of preference:
+    /// 1. Components marked `install_by_default` (from `.tp2` `INSTALL_BY_DEFAULT`)
+    /// 2. First member of each `exactly_one` choice group still unrepresented
+    /// 3. If still empty: first catalog component's `designated` (primary)
+    /// 4. If the catalog has no components: `[0]`
+    pub fn default_force_components(&self, mod_id: &str) -> Vec<u32> {
+        resolve_default_force_components(&self.components_for(mod_id))
     }
 
     /// Build a lookup from WeiDU stems / folders / `tp2_aliases` → catalog id.
@@ -428,6 +459,89 @@ fn normalize_weidu_key(key: &str) -> String {
         .to_ascii_lowercase()
 }
 
+/// Resolve `--force-install-list` components from a parsed catalog component tree.
+pub fn resolve_default_force_components(components: &[CatalogComponent]) -> Vec<u32> {
+    if components.is_empty() {
+        return vec![0];
+    }
+
+    let mut selected: Vec<u32> = Vec::new();
+    let mut seen = std::collections::HashSet::new();
+
+    for c in components {
+        if c.install_by_default && seen.insert(c.designated) {
+            selected.push(c.designated);
+        }
+    }
+
+    // `exactly_one` SUBCOMPONENT groups require a pick when none were defaulted.
+    let mut exactly_one_groups: std::collections::BTreeMap<String, Vec<u32>> =
+        std::collections::BTreeMap::new();
+    for c in components {
+        if c.choice_group_mode.as_deref() == Some("exactly_one") {
+            if let Some(gid) = c.choice_group_id.as_ref() {
+                exactly_one_groups
+                    .entry(gid.clone())
+                    .or_default()
+                    .push(c.designated);
+            }
+        }
+    }
+    for members in exactly_one_groups.values() {
+        if members.iter().any(|d| seen.contains(d)) {
+            continue;
+        }
+        if let Some(&first) = members.first() {
+            if seen.insert(first) {
+                selected.push(first);
+            }
+        }
+    }
+
+    if !selected.is_empty() {
+        return selected;
+    }
+
+    // No INSTALL_BY_DEFAULT / exactly_one defaults: use the first listed component
+    // (catalog order matches WeiDU order). Do **not** invent DESIGNATED 0 when the
+    // mod's real primary is e.g. 1 (DLC Merger).
+    vec![components[0].designated]
+}
+
+fn parse_mod_components(m: &Value) -> Vec<CatalogComponent> {
+    m.get("components")
+        .and_then(|v| v.as_array())
+        .map(|arr| {
+            arr.iter()
+                .filter_map(|c| {
+                    let designated = c.get("designated")?.as_u64()? as u32;
+                    let install_by_default = c
+                        .get("install_by_default")
+                        .and_then(|v| v.as_bool())
+                        .unwrap_or(false);
+                    let (choice_group_id, choice_group_mode) = c
+                        .get("choice_group")
+                        .map(|g| {
+                            (
+                                g.get("group_id")
+                                    .and_then(|v| v.as_str())
+                                    .map(str::to_string),
+                                g.get("mode").and_then(|v| v.as_str()).map(str::to_string),
+                            )
+                        })
+                        .unwrap_or((None, None));
+                    Some(CatalogComponent {
+                        designated,
+                        install_by_default,
+                        choice_group_id,
+                        choice_group_mode,
+                    })
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
 fn parse_mod_languages(m: &Value) -> Vec<ModLanguage> {
     m.get("languages")
         .and_then(|v| v.as_array())
@@ -624,5 +738,64 @@ mod tests {
         assert_eq!(class.weidu_to_catalog.get("cdlore").map(String::as_str), Some("lore_from_learning"));
         assert_eq!(class.orphans.len(), 1);
         assert_eq!(class.orphans[0].weidu_mod_id, "smoke_only");
+    }
+
+    #[test]
+    fn default_force_components_prefer_install_by_default_not_blind_zero() {
+        assert_eq!(resolve_default_force_components(&[]), vec![0]);
+
+        let with_flag = vec![
+            CatalogComponent {
+                designated: 10,
+                install_by_default: false,
+                choice_group_id: None,
+                choice_group_mode: None,
+            },
+            CatalogComponent {
+                designated: 20,
+                install_by_default: true,
+                choice_group_id: None,
+                choice_group_mode: None,
+            },
+        ];
+        assert_eq!(resolve_default_force_components(&with_flag), vec![20]);
+
+        // DLC Merger-style: no DESIGNATED 0, first catalog component wins.
+        let dlc_like = vec![
+            CatalogComponent {
+                designated: 1,
+                install_by_default: false,
+                choice_group_id: Some("sub-1".into()),
+                choice_group_mode: Some("at_most_one".into()),
+            },
+            CatalogComponent {
+                designated: 2,
+                install_by_default: false,
+                choice_group_id: Some("sub-1".into()),
+                choice_group_mode: Some("at_most_one".into()),
+            },
+        ];
+        assert_eq!(resolve_default_force_components(&dlc_like), vec![1]);
+
+        let exactly = vec![
+            CatalogComponent {
+                designated: 5,
+                install_by_default: false,
+                choice_group_id: Some("pick".into()),
+                choice_group_mode: Some("exactly_one".into()),
+            },
+            CatalogComponent {
+                designated: 6,
+                install_by_default: false,
+                choice_group_id: Some("pick".into()),
+                choice_group_mode: Some("exactly_one".into()),
+            },
+        ];
+        assert_eq!(resolve_default_force_components(&exactly), vec![5]);
+
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let dlc = bundle.default_force_components("dlcmerger");
+        assert!(!dlc.is_empty());
+        assert_ne!(dlc, vec![0], "dlcmerger must not invent DESIGNATED 0");
     }
 }

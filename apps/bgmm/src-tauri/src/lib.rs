@@ -24,10 +24,12 @@ use bgmm_core::resolve::{
     SelectionAnalysis,
 };
 use bgmm_core::review::{self, ReviewSubmission};
-use bgmm_core::weidu::{install_mods, uninstall_mods, InstallRunResult, UninstallRunResult};
+use bgmm_core::weidu::{
+    install_mods, uninstall_mods, InstallRunResult, UninstallRunResult, WeiduStdinSlot,
+};
 use bgmm_core::weidulog::InstalledComponent;
 use serde::Serialize;
-use tauri::State;
+use tauri::{AppHandle, Emitter, State};
 
 struct AppState {
     paths: PortablePaths,
@@ -35,6 +37,8 @@ struct AppState {
     config: Mutex<AppConfig>,
     /// Last destination scan — reused when `save_config` only changes selection.
     last_scan: Mutex<Option<DestinationScan>>,
+    /// Active WeiDU stdin for interactive (Force Default Selections off) installs.
+    weidu_stdin: WeiduStdinSlot,
 }
 
 fn sources_equal(a: &SourcePaths, b: &SourcePaths) -> bool {
@@ -355,6 +359,7 @@ fn list_review_queue(state: State<'_, AppState>) -> Result<Vec<ReviewSubmission>
 
 #[tauri::command]
 fn weidu_smoke(
+    app: AppHandle,
     state: State<'_, AppState>,
     clone_game_dir: String,
     mod_ids: Vec<String>,
@@ -364,8 +369,19 @@ fn weidu_smoke(
     for id in &mod_ids {
         CatalogBundle::ensure_reviewed(id).map_err(map_err)?;
     }
+    state.weidu_stdin.clear();
+    let force_defaults = cfg.force_default_selections;
+    let app_handle = app.clone();
+    let on_line = move |line: &str| {
+        let _ = app_handle.emit("weidu-output", line);
+    };
+    let stdin = if force_defaults || dry_run {
+        None
+    } else {
+        Some(&state.weidu_stdin)
+    };
     // Live install: download → SHA-256 → extract/stage into the Active copy
-    // folder → WeiDU. Never writes originals; missing downloads/hashes error out.
+    // folder → WeiDU. Stdout/stderr stream to Logs via `weidu-output` events.
     // Recoverable per-mod failures return ok:false + failure for Abort/Skip/Retry.
     install_mods(
         &state.paths,
@@ -375,17 +391,25 @@ fn weidu_smoke(
         cfg.preferred_language_code(),
         &state.logger,
         dry_run,
+        force_defaults,
+        Some(&on_line),
+        stdin,
     )
     .map_err(map_err)
 }
 
 #[tauri::command]
 fn uninstall_session_mods(
+    app: AppHandle,
     state: State<'_, AppState>,
     clone_game_dir: String,
     mod_ids: Vec<String>,
 ) -> Result<UninstallRunResult, String> {
     let cfg = state.config.lock().map_err(|e| e.to_string())?.clone();
+    let app_handle = app.clone();
+    let on_line = move |line: &str| {
+        let _ = app_handle.emit("weidu-output", line);
+    };
     uninstall_mods(
         &state.paths,
         &cfg.sources,
@@ -393,8 +417,27 @@ fn uninstall_session_mods(
         &mod_ids,
         cfg.preferred_language_code(),
         &state.logger,
+        Some(&on_line),
     )
     .map_err(map_err)
+}
+
+#[tauri::command]
+fn uninstall_clone_mods(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    clone_game_dir: String,
+    mod_ids: Vec<String>,
+) -> Result<UninstallRunResult, String> {
+    uninstall_session_mods(app, state, clone_game_dir, mod_ids)
+}
+
+#[tauri::command]
+fn send_weidu_input(state: State<'_, AppState>, line: String) -> Result<bool, String> {
+    state
+        .weidu_stdin
+        .write_line(&line)
+        .map_err(|e| e.to_string())
 }
 
 #[tauri::command]
@@ -525,6 +568,7 @@ pub fn run() {
             logger,
             config: Mutex::new(config),
             last_scan: Mutex::new(None),
+            weidu_stdin: WeiduStdinSlot::new(),
         })
         .invoke_handler(tauri::generate_handler![
             get_app_info,
@@ -544,6 +588,8 @@ pub fn run() {
             list_review_queue,
             weidu_smoke,
             uninstall_session_mods,
+            uninstall_clone_mods,
+            send_weidu_input,
             install_failure_skip_mods,
             analyze_mod_selection,
             apply_conflict_skip,

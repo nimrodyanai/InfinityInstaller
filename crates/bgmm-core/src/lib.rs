@@ -46,5 +46,8 @@ pub use resolve::{
     SelectionAnalysis,
 };
 pub use review::ReviewSubmission;
-pub use weidu::{install_mods, uninstall_mods, InstallFailure, InstallRunResult, UninstallRunResult};
+pub use weidu::{
+    install_mods, uninstall_mods, InstallFailure, InstallRunResult, UninstallRunResult,
+    WeiduStdinSlot,
+};
 pub use weidulog::{InstalledComponent, WeiduLogSnapshot};
