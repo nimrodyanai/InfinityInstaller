@@ -703,6 +703,39 @@ function stampLiveLogLines(chunk: string, ts: string): string[] {
     .map((line) => `[${ts}] ${line}`);
 }
 
+/** Match backend `Download progress […]` rows (with or without live timestamp prefix). */
+function isDownloadProgressLiveLine(line: string): boolean {
+  const bare = line.replace(/^\[[^\]]+\]\s*/, "");
+  return bare.startsWith("Download progress [");
+}
+
+/**
+ * Append live lines, but keep a single in-place download progress row:
+ * consecutive progress updates replace the last line when it is also progress.
+ * Start/complete/WeiDU lines still append normally.
+ */
+function mergeLiveLogLines(prev: string, lines: string[]): string {
+  let text = prev;
+  for (const line of lines) {
+    if (!line) continue;
+    if (isDownloadProgressLiveLine(line)) {
+      const parts = text ? text.split("\n") : [];
+      if (
+        parts.length > 0 &&
+        isDownloadProgressLiveLine(parts[parts.length - 1] ?? "")
+      ) {
+        parts[parts.length - 1] = line;
+        text = parts.join("\n");
+      } else {
+        text = text ? `${text}\n${line}` : line;
+      }
+    } else {
+      text = text ? `${text}\n${line}` : line;
+    }
+  }
+  return trimLiveLog(text);
+}
+
 function App() {
   const [tab, setTab] = useState<TabId>("paths");
   const [info, setInfo] = useState<AppInfo | null>(null);
@@ -869,7 +902,7 @@ function App() {
 
   // Stream install progress + WeiDU stdout into Logs. Backend already batches
   // ~15 Hz; coalesce here too so React does not re-render on every chunk.
-  // Each line gets a local timestamp so mid-download progress is clearly "new".
+  // Download progress updates overwrite one live line (not append a flood).
   useEffect(() => {
     let unlisten: (() => void) | undefined;
     const pending: string[] = [];
@@ -877,8 +910,8 @@ function App() {
     const flush = () => {
       timer = undefined;
       if (pending.length === 0) return;
-      const chunk = pending.splice(0, pending.length).join("\n");
-      setLiveLog((prev) => trimLiveLog(prev ? `${prev}\n${chunk}` : chunk));
+      const lines = pending.splice(0, pending.length);
+      setLiveLog((prev) => mergeLiveLogLines(prev, lines));
     };
     const schedule = () => {
       if (timer !== undefined) return;
@@ -3541,8 +3574,8 @@ function App() {
           </div>
           <p className="hint">
             Live download/prepare progress and WeiDU output stream at the bottom
-            (local timestamps). App log file is above for history. Updates are
-            throttled so the window stays responsive during large installs.
+            (local timestamps). Each download keeps one progress line that
+            updates in place. App log file is above for history.
           </p>
           {weiduInteractive && (
             <div className="weidu-answer-row">

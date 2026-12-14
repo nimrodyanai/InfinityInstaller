@@ -26,6 +26,8 @@ pub type ProgressLineFn<'a> = dyn Fn(&str) + Send + Sync + 'a;
 
 const DOWNLOAD_PROGRESS_EVERY: Duration = Duration::from_millis(500);
 const DOWNLOAD_PROGRESS_BYTES: u64 = 2 * 1024 * 1024;
+/// File-log samples during a download (live UI overwrites; do not spam bgmm-*.log).
+const DOWNLOAD_FILE_LOG_EVERY: Duration = Duration::from_secs(30);
 
 fn emit_line(on_line: Option<&ProgressLineFn>, logger: &Logger, msg: &str) {
     logger.info(msg);
@@ -34,9 +36,19 @@ fn emit_line(on_line: Option<&ProgressLineFn>, logger: &Logger, msg: &str) {
     }
 }
 
+/// True when a log line is the in-place download progress row (UI replaces last match).
+pub fn is_download_progress_line(msg: &str) -> bool {
+    let bare = msg
+        .strip_prefix('[')
+        .and_then(|rest| rest.find("] ").map(|i| &rest[i + 2..]))
+        .unwrap_or(msg);
+    bare.starts_with("Download progress [")
+}
+
 /// Human-readable download progress for Logs UI (throttled by caller).
 ///
 /// `label` should identify the mod/tool and archive, e.g. `eet · lin-EET-v15.0.zip`.
+/// The frontend keeps **one** such line per download and overwrites it in place.
 pub fn format_download_progress(
     label: &str,
     written: u64,
@@ -359,7 +371,9 @@ fn download_url(
     let mut written: u64 = 0;
     let mut last_emit = Instant::now();
     let mut last_emit_bytes: u64 = 0;
-    let mut last_file_flush = Instant::now();
+    let mut last_file_sample = Instant::now()
+        .checked_sub(DOWNLOAD_FILE_LOG_EVERY)
+        .unwrap_or_else(Instant::now);
     // Emit the first progress line as soon as bytes land so Logs are not quiet
     // for the first half-second of a multi-minute fetch.
     let mut emitted_progress = false;
@@ -387,27 +401,24 @@ fn download_url(
             }
             return Err(BgmmError::Io(e));
         }
-        // Throttled progress keeps the Logs UI alive during multi-minute downloads
-        // without flooding IPC (≤ ~2 Hz, or every 2 MiB). Always log + emit so the
-        // live panel and bgmm-*.log stay in sync (prior bug: UI-only progress).
+        // Throttled UI progress (≤ ~2 Hz / 2 MiB). Frontend overwrites one live
+        // line; file log only gets sparse samples so bgmm-*.log is not flooded.
         let due = !emitted_progress
             || written.saturating_sub(last_emit_bytes) >= DOWNLOAD_PROGRESS_BYTES
             || last_emit.elapsed() >= DOWNLOAD_PROGRESS_EVERY;
         if due {
-            emit_line(
-                on_line,
-                logger,
-                &format_download_progress(progress_label, written, size_bytes),
-            );
+            let msg = format_download_progress(progress_label, written, size_bytes);
+            if let Some(cb) = on_line {
+                cb(&msg);
+            }
+            if last_file_sample.elapsed() >= DOWNLOAD_FILE_LOG_EVERY {
+                logger.info(&msg);
+                logger.flush();
+                last_file_sample = Instant::now();
+            }
             emitted_progress = true;
             last_emit = Instant::now();
             last_emit_bytes = written;
-            // Batch INFO flush is every 64 lines; force ~2s so bgmm-*.log
-            // mirrors live progress during multi-minute GitHub fetches.
-            if last_file_flush.elapsed() >= Duration::from_secs(2) {
-                logger.flush();
-                last_file_flush = Instant::now();
-            }
         }
     }
     if let Err(e) = file.flush() {
@@ -1301,8 +1312,16 @@ mod tests {
             unknown,
             "Download progress [weidu · weidu.zip]: 3.0 MB"
         );
+        assert!(is_download_progress_line(&with_total));
+        assert!(is_download_progress_line(
+            "[2026-12-14T18:00:00+02:00] Download progress [eet · x.zip]: 1.0 MB"
+        ));
+        assert!(!is_download_progress_line(
+            "Downloading [eet · x.zip] https://example/x.zip"
+        ));
         assert!(DOWNLOAD_PROGRESS_EVERY >= Duration::from_millis(250));
         assert!(DOWNLOAD_PROGRESS_BYTES >= 1024 * 1024);
+        assert!(DOWNLOAD_FILE_LOG_EVERY >= Duration::from_secs(10));
     }
 
     #[test]
