@@ -424,6 +424,34 @@ export function markModsSkipped(
 }
 
 /**
+ * Build the still-needed install queue after a failure.
+ *
+ * Prepare runs before WeiDU for the whole selection. On a mid-prepare failure,
+ * `remaining_mod_ids` is only mods *after* the failed one — already-downloaded /
+ * staged mods are in `staged_mod_ids` and must stay on the plan so Skip/Retry
+ * still WeiDU-installs them. Excludes mods already WeiDU-installed this session.
+ */
+export function buildInstallFailurePending(args: {
+  failureModId: string;
+  stagedModIds: string[];
+  remainingModIds: string[];
+  installedThisSession: string[];
+}): string[] {
+  const installed = new Set(args.installedThisSession);
+  const out: string[] = [];
+  const seen = new Set<string>();
+  const push = (id: string) => {
+    if (!id || id === "weidu" || seen.has(id) || installed.has(id)) return;
+    seen.add(id);
+    out.push(id);
+  };
+  for (const id of args.stagedModIds) push(id);
+  if (args.failureModId !== "weidu") push(args.failureModId);
+  for (const id of args.remainingModIds) push(id);
+  return out;
+}
+
+/**
  * Continue an install run after Skip / Retry without wiping completed rows.
  * Marks `skippedModIds` skipped; resets failed/in-flight continue ids to queued;
  * leaves downloaded / installed rows untouched.

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {
   applyInstallProgressLine,
+  buildInstallFailurePending,
   continueInstallProgress,
   installProgressCounts,
   markModFailed,
@@ -171,8 +172,46 @@ assert.match(
 );
 assert.doesNotMatch(midPrep.headline, /starting WeiDU/);
 
-// Skip after failure: keep completed downloads; only mark skipped / continue.
-let skipState = seedInstallProgress(["a", "b", "c"]);
+// Prepare-failure pending must keep already-staged mods on the install plan.
+assert.deepEqual(
+  buildInstallFailurePending({
+    failureModId: "b",
+    stagedModIds: ["a"],
+    remainingModIds: ["c", "d"],
+    installedThisSession: [],
+  }),
+  ["a", "b", "c", "d"],
+  "staged-before-failure stay pending so Skip still installs them",
+);
+assert.deepEqual(
+  buildInstallFailurePending({
+    failureModId: "b",
+    stagedModIds: ["a", "b", "c"],
+    remainingModIds: ["c"],
+    installedThisSession: ["a"],
+  }),
+  ["b", "c"],
+  "already WeiDU-installed staged mods are not re-queued",
+);
+{
+  // a downloaded unrelated, b failed, c unrelated remaining, d depends on b.
+  const pending = buildInstallFailurePending({
+    failureModId: "b",
+    stagedModIds: ["a"],
+    remainingModIds: ["c", "d"],
+    installedThisSession: [],
+  });
+  const skipIds = ["b", "d"]; // failed + dependent only
+  const next = pending.filter((id) => !skipIds.includes(id));
+  assert.deepEqual(
+    next,
+    ["a", "c"],
+    "Skip removes failed + dependents; unrelated downloaded/queued stay",
+  );
+}
+
+// Skip after failure: keep unrelated downloads; mark failed + dependents skipped.
+let skipState = seedInstallProgress(["a", "b", "c", "d"]);
 skipState = applyInstallProgressLine(
   skipState,
   "Download complete [a · a.zip]: cached (reused) → /tmp/a.zip",
@@ -182,14 +221,15 @@ skipState = applyInstallProgressLine(
   "Download complete [b · b.zip]: 1.0 MB → /tmp/b.zip",
 );
 skipState = markModFailed(skipState, "b");
-skipState = continueInstallProgress(skipState, ["c"], ["b"]);
+skipState = continueInstallProgress(skipState, ["a", "c"], ["b", "d"]);
 assert.equal(skipState.items.find((it) => it.id === "a")?.phase, "downloaded");
 assert.equal(skipState.items.find((it) => it.id === "b")?.phase, "skipped");
 assert.equal(skipState.items.find((it) => it.id === "c")?.phase, "queued");
+assert.equal(skipState.items.find((it) => it.id === "d")?.phase, "skipped");
 assert.equal(
   skipState.items.filter((it) => it.phase === "downloaded").length,
   1,
-  "Skip must not wipe prior completed downloads",
+  "Skip must not wipe unrelated completed downloads",
 );
 
 // Retry: reset failed to queued; keep other completed downloads.
