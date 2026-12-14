@@ -1494,8 +1494,10 @@ function App() {
     const titles: Record<typeof field, string> = {
       bgee_original: "Select your original BG:EE game folder",
       bg2ee_original: "Select your original BG2:EE game folder",
-      bgee_clone: "Select where to save the modded BG:EE copy",
-      bg2ee_clone: "Select where to save the modded BG2:EE copy",
+      bgee_clone:
+        "Select a parent folder, empty folder, or existing BG:EE copy",
+      bg2ee_clone:
+        "Select a parent folder, empty folder, or existing BG2:EE copy",
     };
     const selectedPath = await open({
       directory: true,
@@ -1503,9 +1505,27 @@ function App() {
       title: titles[field],
     });
     if (!selectedPath || Array.isArray(selectedPath) || !config) return;
-    const next: AppConfig = {
+
+    // Copy destinations: validate before persist so a parent (e.g. F:\) resolves to
+    // parent/<original folder name> and that nested path is what we store.
+    let pathToStore = selectedPath;
+    let cloneValidation: GameValidation | null = null;
+    if (field === "bgee_clone" || field === "bg2ee_clone") {
+      const game = field === "bgee_clone" ? "BGEE" : "BG2EE";
+      cloneValidation = await invoke<GameValidation>("validate_clone_folder", {
+        path: selectedPath,
+        game,
+      });
+      if (cloneValidation.path?.trim()) {
+        pathToStore = cloneValidation.path;
+      }
+      if (field === "bgee_clone") setBgeeCloneCheck(cloneValidation);
+      else setBg2CloneCheck(cloneValidation);
+    }
+
+    let next: AppConfig = {
       ...config,
-      sources: { ...config.sources, [field]: selectedPath },
+      sources: { ...config.sources, [field]: pathToStore },
       active_clone_game:
         field === "bgee_clone"
           ? "BGEE"
@@ -1513,20 +1533,27 @@ function App() {
             ? "BG2EE"
             : config.active_clone_game,
     };
-    const scan = await persistConfig(next);
+    let scan = await persistConfig(next);
     if (field === "bgee_original") {
       const v = await invoke<GameValidation>("validate_game", {
         path: selectedPath,
         game: "BGEE",
       });
       setBgeeCheck(v);
-      // Original change can invalidate a copy that pointed at the same folder.
+      // Original change can re-resolve a parent copy destination under the new name.
       if (next.sources.bgee_clone) {
         const cv = await invoke<GameValidation>("validate_clone_folder", {
           path: next.sources.bgee_clone,
           game: "BGEE",
         });
         setBgeeCloneCheck(cv);
+        if (cv.ok && cv.path?.trim() && cv.path !== next.sources.bgee_clone) {
+          next = {
+            ...next,
+            sources: { ...next.sources, bgee_clone: cv.path },
+          };
+          scan = await persistConfig(next);
+        }
       }
     }
     if (field === "bg2ee_original") {
@@ -1541,24 +1568,25 @@ function App() {
           game: "BG2EE",
         });
         setBg2CloneCheck(cv);
+        if (cv.ok && cv.path?.trim() && cv.path !== next.sources.bg2ee_clone) {
+          next = {
+            ...next,
+            sources: { ...next.sources, bg2ee_clone: cv.path },
+          };
+          scan = await persistConfig(next);
+        }
       }
     }
     if (field === "bgee_clone" || field === "bg2ee_clone") {
-      const game = field === "bgee_clone" ? "BGEE" : "BG2EE";
-      const v = await invoke<GameValidation>("validate_clone_folder", {
-        path: selectedPath,
-        game,
-      });
-      if (field === "bgee_clone") setBgeeCloneCheck(v);
-      else setBg2CloneCheck(v);
+      const v = cloneValidation;
       const side = field === "bgee_clone" ? scan.bgee : scan.bg2ee;
       const catalogCount = catalogInstalledIds(side).size;
       const orphanCount = orphanInstalledList(side).length;
       const total = uniqueWeiduModIds(side).size;
       const label = field === "bgee_clone" ? "BG:EE" : "BG2:EE";
-      if (!v.ok) {
+      if (!v?.ok) {
         setStatus(
-          `${label} copy folder invalid: ${v.messages.join("; ") || "fix failed"}.`,
+          `${label} copy folder invalid: ${v?.messages?.join("; ") || "check failed"}.`,
           true,
         );
       } else {
@@ -1662,8 +1690,18 @@ function App() {
       );
       setCloneResult(result);
       setDestScan(scan);
-      if (!dryRun && config) {
-        await revalidatePaths(config);
+      // Clone may nest under a parent; keep UI paths on the resolved game roots.
+      const synced: AppConfig = {
+        ...config,
+        sources: {
+          ...config.sources,
+          bgee_clone: result.bgee_clone || config.sources.bgee_clone,
+          bg2ee_clone: result.bg2ee_clone || config.sources.bg2ee_clone,
+        },
+      };
+      setConfig(synced);
+      if (!dryRun) {
+        await revalidatePaths(synced);
       }
       setStatus(
         dryRun
@@ -2768,12 +2806,12 @@ function App() {
     }
     if (!bgeeCloneCheck?.ok) {
       parts.push(
-        `BG:EE copy invalid${bgeeCloneCheck?.messages?.length ? ` (${bgeeCloneCheck.messages[0]})` : " — pick an empty folder or existing copy"}`,
+        `BG:EE copy invalid${bgeeCloneCheck?.messages?.length ? ` (${bgeeCloneCheck.messages[0]})` : " — pick a parent folder, empty folder, or existing copy"}`,
       );
     }
     if (!bg2CloneCheck?.ok) {
       parts.push(
-        `BG2:EE copy invalid${bg2CloneCheck?.messages?.length ? ` (${bg2CloneCheck.messages[0]})` : " — pick an empty folder or existing copy"}`,
+        `BG2:EE copy invalid${bg2CloneCheck?.messages?.length ? ` (${bg2CloneCheck.messages[0]})` : " — pick a parent folder, empty folder, or existing copy"}`,
       );
     }
     return parts.length
@@ -3370,14 +3408,14 @@ function App() {
           </p>
           <PathRow
             label="BG:EE copy"
-            tip="Empty folder (or an existing copy). Mod downloads go into mods-download/ inside this folder."
+            tip="Pick a parent (e.g. F:\\) to create the whole game folder inside, an empty folder, or an existing copy. Mod downloads go into mods-download/ inside the copy."
             value={config.sources.bgee_clone}
             onBrowse={() => void pickFolder("bgee_clone")}
             check={bgeeCloneCheck}
           />
           <PathRow
             label="BG2:EE copy"
-            tip="Empty folder (or an existing copy). Mod downloads go into mods-download/ inside this folder."
+            tip="Pick a parent (e.g. F:\\) to create the whole game folder inside, an empty folder, or an existing copy. Mod downloads go into mods-download/ inside the copy."
             value={config.sources.bg2ee_clone}
             onBrowse={() => void pickFolder("bg2ee_clone")}
             check={bg2CloneCheck}

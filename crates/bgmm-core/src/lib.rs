@@ -39,8 +39,8 @@ pub use download::{
 };
 pub use error::{BgmmError, Result};
 pub use game::{
-    assert_not_original, require_originals_for_live_install, validate_clone_destination, GameId,
-    GameValidation, SourcePaths,
+    assert_not_original, require_originals_for_live_install, resolve_clone_target,
+    validate_clone_destination, GameId, GameValidation, SourcePaths,
 };
 pub use path_guard::{assert_configured_clone, confine_under_root};
 pub use link_health::{
