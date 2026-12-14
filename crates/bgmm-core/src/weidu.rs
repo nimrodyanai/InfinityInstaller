@@ -790,6 +790,7 @@ pub fn format_weidu_command(
         String::new()
     };
     // Log the WeiDU-style relative tp2; live spawn also sets current_dir=game_dir.
+    // Install may use --safe-exit; uninstall must not (see format_weidu_uninstall_command).
     format!(
         "\"{bin}\" --game \"{game}\" --use-lang \"{lang}\" --language {lang_idx}{force} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{tp2}\"  (cwd={game})",
         bin = weidu_bin.display(),
@@ -799,6 +800,37 @@ pub fn format_weidu_command(
         force = force,
         log = log_path.display(),
         tp2 = batch.tp2_rel_path,
+    )
+}
+
+/// Preview / log string for a WeiDU force-uninstall spawn.
+///
+/// WeiDU 25100 rejects `--safe-exit` together with `--force-uninstall-*`
+/// (`Failure("--safe-exit and --force-uninstall-* are not compatible")` → exit 4).
+/// Keep `--safe-exit` on install only.
+pub fn format_weidu_uninstall_command(
+    weidu_bin: &Path,
+    game_dir: &Path,
+    game_lang: &str,
+    language_index: u32,
+    components: &[u32],
+    tp2_rel: &str,
+    debug_log: &Path,
+) -> String {
+    let comps = components
+        .iter()
+        .map(|c| c.to_string())
+        .collect::<Vec<_>>()
+        .join(" ");
+    format!(
+        "\"{bin}\" --game \"{game}\" --use-lang \"{lang}\" --language {lang_idx} --force-uninstall-list {comps} --no-exit-pause --skip-at-view --log \"{log}\" \"{tp2}\"  (cwd={game})",
+        bin = weidu_bin.display(),
+        game = game_dir.display(),
+        lang = game_lang,
+        lang_idx = language_index,
+        comps = comps,
+        log = debug_log.display(),
+        tp2 = tp2_rel,
     )
 }
 
@@ -1451,15 +1483,14 @@ pub fn uninstall_mods(
                 "uninstall tp2 for `{mod_id}` rejected (must stay under game dir): {e}"
             ))
         })?;
-        let command = format!(
-            "\"{bin}\" --game \"{game}\" --use-lang \"{lang}\" --language {lang_idx} --force-uninstall-list {comps} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{tp2}\"  (cwd={game})",
-            bin = weidu_bin.display(),
-            game = game_dir.display(),
-            lang = game_lang,
-            lang_idx = language_index,
-            comps = comps.join(" "),
-            log = debug_log.display(),
-            tp2 = tp2_spawn.relative.display(),
+        let command = format_weidu_uninstall_command(
+            &weidu_bin,
+            game_dir,
+            &game_lang,
+            language_index,
+            &components,
+            &tp2_spawn.relative.to_string_lossy(),
+            &debug_log,
         );
         emit(&format!("WeiDU uninstall: {command}"));
 
@@ -1518,9 +1549,9 @@ pub fn uninstall_mods(
         for c in &comps {
             cmd.arg(c);
         }
+        // Do not pass --safe-exit: WeiDU 251+ rejects it with --force-uninstall-*.
         cmd.arg("--no-exit-pause")
             .arg("--skip-at-view")
-            .arg("--safe-exit")
             .arg("--log")
             .arg(&debug_log)
             .arg(&tp2_spawn.relative)
@@ -1910,7 +1941,38 @@ mod tests {
             !cmd.contains("\"/games/clone/cdlore/cdlore.tp2\""),
             "command preview should not pass absolute tp2, got {cmd}"
         );
+        assert!(
+            cmd.contains("--safe-exit"),
+            "install argv may keep --safe-exit, got {cmd}"
+        );
         let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn uninstall_argv_omits_safe_exit() {
+        // WeiDU 25100: Failure("--safe-exit and --force-uninstall-* are not compatible").
+        let cmd = format_weidu_uninstall_command(
+            Path::new("weidu"),
+            Path::new(r"F:\InfinityInstaller-smoke\copy-bg2ee"),
+            "en_US",
+            0,
+            &[20, 10],
+            r"CDLORE\CDLORE.TP2",
+            Path::new(r"C:\logs\weidu_uninstall_cdlore.debug"),
+        );
+        assert!(
+            cmd.contains("--force-uninstall-list 20 10"),
+            "expected force-uninstall list in {cmd}"
+        );
+        assert!(
+            !cmd.contains("--safe-exit"),
+            "uninstall must not pass --safe-exit (WeiDU 251 incompatibility), got {cmd}"
+        );
+        assert!(
+            cmd.contains("--no-exit-pause") && cmd.contains("--skip-at-view"),
+            "expected other pause flags in {cmd}"
+        );
+        assert!(cmd.contains("(cwd="), "expected cwd annotation in {cmd}");
     }
 
     #[test]

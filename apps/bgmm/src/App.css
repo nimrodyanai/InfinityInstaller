@@ -284,6 +284,34 @@ button.danger:hover:not(:disabled) {
   word-break: break-word;
 }
 
+.install-failure-why .install-failure-summary {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.install-failure-details {
+  margin-top: 0.55rem;
+}
+
+.install-failure-details summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 0.92rem;
+}
+
+.install-failure-full {
+  margin: 0.45rem 0 0;
+  padding: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  max-height: none;
+}
+
 .field {
   display: grid;
   gap: 0.25rem;
@@ -539,14 +567,16 @@ button.linkish {
 
 .modal.modal-wide {
   width: min(40rem, 100%);
-  max-height: min(85vh, 42rem);
+  max-height: min(90vh, 48rem);
   display: flex;
   flex-direction: column;
   min-height: 0;
+  overflow: hidden;
 }
 
 .modal h2 {
   margin-top: 0;
+  flex: 0 0 auto;
 }
 
 .modal .row {
@@ -554,6 +584,13 @@ button.linkish {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.85rem;
+}
+
+.modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
 .modal-steps {
@@ -582,7 +619,13 @@ button.linkish {
   justify-content: flex-end;
   gap: 0.5rem;
   margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  background: #fff;
   flex: 0 0 auto;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
 }
 
 .confirm-mod-list {
