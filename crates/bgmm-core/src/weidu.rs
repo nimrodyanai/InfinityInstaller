@@ -713,12 +713,12 @@ fn cancelled_run_result(
 ) -> InstallRunResult {
     let summary = if remaining_mod_ids.is_empty() {
         format!(
-            "Install aborted after the current mod. {} mod(s) installed in this run.",
+            "Install aborted (downloads stopped; in-progress WeiDU allowed to finish). {} mod(s) installed in this run.",
             installed_this_run.len()
         )
     } else {
         format!(
-            "Install aborted after the current mod. Skipped {} remaining mod(s). {} mod(s) installed in this run.",
+            "Install aborted (downloads stopped; in-progress WeiDU allowed to finish). Skipped {} remaining mod(s). {} mod(s) installed in this run.",
             remaining_mod_ids.len(),
             installed_this_run.len()
         )
@@ -1327,9 +1327,12 @@ pub fn run_plan(
 /// Recoverable per-mod failures return `Ok` with `ok: false` and `failure` set so
 /// the UI can offer Abort / Skip / Try again. Catastrophic setup errors still `Err`.
 ///
-/// Cooperative Abort (`cancel`): checked between prepare steps and between WeiDU
-/// batches (and at the prepare→WeiDU boundary). The current download/prepare or
-/// WeiDU tp2 is allowed to finish; remaining mods are skipped (`cancelled: true`).
+/// Cooperative Abort (`cancel`):
+/// - **Downloads / prepare:** stop immediately (partial download files removed).
+/// - **WeiDU:** the in-progress tp2 for the current mod is allowed to finish;
+///   remaining batches are skipped (`cancelled: true`).
+/// - Checked between prepare mods, at the prepare→WeiDU boundary, and between
+///   WeiDU batches; download loops also poll `cancel` while streaming.
 ///
 /// `force_defaults`: when true, `--force-install-list` uses catalog/WeiDU default
 /// components. When false, WeiDU is interactive (answers via `stdin_slot` / Logs UI).
@@ -1436,10 +1439,24 @@ pub fn install_mods(
 
     let bundle = CatalogBundle::load_embedded()?;
     let mut steps: Vec<PrepareStep> = Vec::new();
-    let weidu_bin = match download::ensure_weidu_tool(paths, logger, on_line) {
+    let progress = download::ProgressHooks::new(on_line, cancel);
+    let weidu_bin = match download::ensure_weidu_tool(paths, logger, progress) {
         Ok((bin, weidu_steps)) => {
             steps.extend(weidu_steps);
             bin
+        }
+        Err(e) if e.is_cancelled() => {
+            emit("Install abort requested — WeiDU tool download/prepare stopped.");
+            return Ok(cancelled_run_result(
+                Some(PrepareResult {
+                    steps,
+                    staged_mod_ids: Vec::new(),
+                    weidu_bin: paths.weidu_dir().join("weidu"),
+                }),
+                empty_weidu_result(game_dir, false),
+                Vec::new(),
+                ordered.clone(),
+            ));
         }
         Err(e) => {
             return Ok(failure_run_result(
@@ -1494,7 +1511,7 @@ pub fn install_mods(
             mod_id,
             &bundle,
             logger,
-            on_line,
+            progress,
         ) {
             Ok(mod_steps) => {
                 if let Some(abs) = mod_steps
@@ -1507,6 +1524,24 @@ pub fn install_mods(
                 }
                 steps.extend(mod_steps);
                 staged_mod_ids.push(mod_id.clone());
+            }
+            Err(e) if e.is_cancelled() => {
+                // Current mod was not fully prepared; include it in remaining.
+                let remaining_mod_ids = ordered[idx..].to_vec();
+                emit(&format!(
+                    "Install abort requested — downloads/prepare stopped. Skipping {} remaining mod(s).",
+                    remaining_mod_ids.len()
+                ));
+                return Ok(cancelled_run_result(
+                    Some(PrepareResult {
+                        steps,
+                        staged_mod_ids: staged_mod_ids.clone(),
+                        weidu_bin: weidu_bin.clone(),
+                    }),
+                    empty_weidu_result(game_dir, false),
+                    Vec::new(),
+                    remaining_mod_ids,
+                ));
             }
             Err(e) => {
                 let remaining_mod_ids = abort_remaining_mod_ids(&ordered, idx);
@@ -1661,9 +1696,13 @@ pub fn uninstall_mods(
         });
     }
     paths.ensure_layout()?;
-    let weidu_bin = download::ensure_weidu_tool(paths, logger, on_line)
-        .map(|(bin, _)| bin)
-        .or_else(|_| find_weidu(paths))?;
+    let weidu_bin = download::ensure_weidu_tool(
+        paths,
+        logger,
+        download::ProgressHooks::new(on_line, None),
+    )
+    .map(|(bin, _)| bin)
+    .or_else(|_| find_weidu(paths))?;
     download::verify_weidu_for_spawn(paths, &weidu_bin)?;
 
     let log_path = game_dir.join("WeiDU.log");
@@ -1960,6 +1999,16 @@ mod tests {
         );
         assert!(abort_remaining_mod_ids(&ordered, 3).is_empty());
         assert!(abort_remaining_mod_ids(&ordered, 99).is_empty());
+    }
+
+    #[test]
+    fn cancelled_error_is_not_classified_as_download_failure_path() {
+        let err = BgmmError::cancelled("download aborted for https://x: install Abort requested");
+        assert!(err.is_cancelled());
+        assert!(!err.is_antivirus_likely_blocked());
+        // Mid-download Abort must surface as cancelled, not a failure dialog.
+        let text = err.to_string();
+        assert!(text.starts_with("CANCELLED:"));
     }
 
     #[test]

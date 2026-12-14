@@ -6,6 +6,7 @@
 use std::fs::{self, File};
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
@@ -28,6 +29,29 @@ use crate::paths::PortablePaths;
 /// WeiDU's typed callback so download prep does not depend on the weidu module.
 pub type ProgressLineFn<'a> = dyn Fn(&str) + Send + Sync + 'a;
 
+/// Live progress + mid-install Abort flag for download/prepare (keeps call sites slim).
+#[derive(Clone, Copy, Default)]
+pub struct ProgressHooks<'a> {
+    pub on_line: Option<&'a ProgressLineFn<'a>>,
+    pub cancel: Option<&'a AtomicBool>,
+}
+
+impl<'a> ProgressHooks<'a> {
+    pub const fn none() -> Self {
+        Self {
+            on_line: None,
+            cancel: None,
+        }
+    }
+
+    pub const fn new(
+        on_line: Option<&'a ProgressLineFn<'a>>,
+        cancel: Option<&'a AtomicBool>,
+    ) -> Self {
+        Self { on_line, cancel }
+    }
+}
+
 const DOWNLOAD_PROGRESS_EVERY: Duration = Duration::from_millis(500);
 const DOWNLOAD_PROGRESS_BYTES: u64 = 2 * 1024 * 1024;
 /// File-log samples during a download (live UI overwrites; do not spam bgmm-*.log).
@@ -38,6 +62,29 @@ fn emit_line(on_line: Option<&ProgressLineFn>, logger: &Logger, msg: &str) {
     if let Some(cb) = on_line {
         cb(msg);
     }
+}
+
+fn cancel_requested(cancel: Option<&AtomicBool>) -> bool {
+    cancel
+        .map(|flag| flag.load(Ordering::SeqCst))
+        .unwrap_or(false)
+}
+
+/// Stop an in-flight download safely: drop partial bytes and return [`BgmmError::Cancelled`].
+fn abort_download_if_cancelled(
+    cancel: Option<&AtomicBool>,
+    tmp: Option<&Path>,
+    url: &str,
+) -> Result<()> {
+    if !cancel_requested(cancel) {
+        return Ok(());
+    }
+    if let Some(path) = tmp {
+        let _ = fs::remove_file(path);
+    }
+    Err(BgmmError::cancelled(format!(
+        "download aborted for {url}: install Abort requested (partial file removed)"
+    )))
 }
 
 /// True when a log line is the in-place download progress row (UI replaces last match).
@@ -53,11 +100,7 @@ pub fn is_download_progress_line(msg: &str) -> bool {
 ///
 /// `label` should identify the mod/tool and archive, e.g. `eet · lin-EET-v15.0.zip`.
 /// The frontend keeps **one** such line per download and overwrites it in place.
-pub fn format_download_progress(
-    label: &str,
-    written: u64,
-    size_bytes: Option<u64>,
-) -> String {
+pub fn format_download_progress(label: &str, written: u64, size_bytes: Option<u64>) -> String {
     let mb = written as f64 / (1024.0 * 1024.0);
     match size_bytes {
         Some(total) if total > 0 => {
@@ -170,7 +213,9 @@ fn source_matches_platform(src: &Value) -> bool {
 fn parse_hex_sha256(raw: &str, label: &str) -> Result<String> {
     let sha = raw.to_ascii_lowercase();
     if sha.len() != 64 || !sha.chars().all(|c| c.is_ascii_hexdigit()) {
-        return Err(BgmmError::msg(format!("invalid SHA-256 pin for {label}: {sha}")));
+        return Err(BgmmError::msg(format!(
+            "invalid SHA-256 pin for {label}: {sha}"
+        )));
     }
     Ok(sha)
 }
@@ -302,7 +347,10 @@ fn url_host_key(url: &str) -> String {
         .next()
         .unwrap_or("");
     let host_port = host_port.rsplit('@').next().unwrap_or(host_port);
-    if let Some(end) = host_port.strip_prefix('[').and_then(|_| host_port.find(']')) {
+    if let Some(end) = host_port
+        .strip_prefix('[')
+        .and_then(|_| host_port.find(']'))
+    {
         return host_port[1..end].to_ascii_lowercase();
     }
     host_port
@@ -634,10 +682,14 @@ fn download_url(
     dest: &Path,
     logger: &Logger,
     size_bytes: Option<u64>,
-    on_line: Option<&ProgressLineFn>,
     progress_label: &str,
     expected_sha: Option<&str>,
+    hooks: ProgressHooks<'_>,
 ) -> Result<()> {
+    let on_line = hooks.on_line;
+    let cancel = hooks.cancel;
+    // Honor Abort before opening the socket so pending downloads never start.
+    abort_download_if_cancelled(cancel, None, url)?;
     net_guard::preflight_https_url(url)?;
     if let Some(parent) = dest.parent() {
         fs::create_dir_all(parent)?;
@@ -652,6 +704,7 @@ fn download_url(
         logger,
         &format!("Downloading [{progress_label}] {url} (stream cap {cap} bytes)"),
     );
+    abort_download_if_cancelled(cancel, Some(&tmp), url)?;
     let response = net_guard::https_get(
         url,
         60_000,
@@ -680,6 +733,11 @@ fn download_url(
     // for the first half-second of a multi-minute fetch.
     let mut emitted_progress = false;
     loop {
+        if let Err(e) = abort_download_if_cancelled(cancel, Some(&tmp), url) {
+            drop(file);
+            let _ = fs::remove_file(&tmp);
+            return Err(e);
+        }
         let n = reader
             .read(&mut buf)
             .map_err(|e| BgmmError::msg(format!("download read failed for {url}: {e}")))?;
@@ -771,7 +829,10 @@ fn download_url(
     emit_line(
         on_line,
         logger,
-        &format!("Download complete [{progress_label}]: {mb:.1} MB → {}", dest.display()),
+        &format!(
+            "Download complete [{progress_label}]: {mb:.1} MB → {}",
+            dest.display()
+        ),
     );
     Ok(())
 }
@@ -782,21 +843,29 @@ fn download_url_with_av_retry(
     dest: &Path,
     logger: &Logger,
     size_bytes: Option<u64>,
-    on_line: Option<&ProgressLineFn>,
     progress_label: &str,
     expected_sha: Option<&str>,
+    hooks: ProgressHooks<'_>,
 ) -> Result<()> {
+    let on_line = hooks.on_line;
+    let cancel = hooks.cancel;
     match download_url(
         url,
         dest,
         logger,
         size_bytes,
-        on_line,
         progress_label,
         expected_sha,
+        hooks,
     ) {
         Ok(()) => Ok(()),
+        Err(e) if e.is_cancelled() => Err(e),
         Err(e) if e.is_antivirus_likely_blocked() => {
+            if cancel_requested(cancel) {
+                return Err(BgmmError::cancelled(format!(
+                    "download aborted for {url}: install Abort requested"
+                )));
+            }
             emit_line(
                 on_line,
                 logger,
@@ -808,15 +877,25 @@ fn download_url_with_av_retry(
             let tmp = download_partial_path(dest);
             let _ = fs::remove_file(&tmp);
             let _ = fs::remove_file(dest);
-            std::thread::sleep(AV_RETRY_DELAY);
+            // Sleep in short slices so Abort can stop the wait without killing WeiDU.
+            let deadline = Instant::now() + AV_RETRY_DELAY;
+            while Instant::now() < deadline {
+                if cancel_requested(cancel) {
+                    return Err(BgmmError::cancelled(format!(
+                        "download aborted for {url}: install Abort requested"
+                    )));
+                }
+                let remaining = deadline.saturating_duration_since(Instant::now());
+                std::thread::sleep(remaining.min(Duration::from_millis(200)));
+            }
             download_url(
                 url,
                 dest,
                 logger,
                 size_bytes,
-                on_line,
                 progress_label,
                 expected_sha,
+                hooks,
             )
         }
         Err(e) => Err(e),
@@ -828,24 +907,26 @@ fn download_url_with_av_retry(
 /// `progress_label` is shown in live Log / file log progress lines (mod id + filename).
 /// When `pin_refresh` is set (mods only) and the source is GitHub, a SHA mismatch may
 /// refresh a **local** pin from the latest matching release asset and retry once.
+/// `cancel` stops an active/pending download immediately (safe partial cleanup).
 pub fn ensure_downloaded(
     downloads_dir: &Path,
     source: &DownloadSource,
     logger: &Logger,
-    on_line: Option<&ProgressLineFn>,
     progress_label: &str,
+    hooks: ProgressHooks<'_>,
 ) -> Result<(PathBuf, PrepareStep)> {
-    ensure_downloaded_inner(downloads_dir, source, logger, on_line, progress_label, None)
+    ensure_downloaded_inner(downloads_dir, source, logger, progress_label, None, hooks)
 }
 
 fn ensure_downloaded_inner(
     downloads_dir: &Path,
     source: &DownloadSource,
     logger: &Logger,
-    on_line: Option<&ProgressLineFn>,
     progress_label: &str,
     pin_refresh: Option<&GithubPinRefreshCtx<'_>>,
+    hooks: ProgressHooks<'_>,
 ) -> Result<(PathBuf, PrepareStep)> {
+    let on_line = hooks.on_line;
     fs::create_dir_all(downloads_dir)?;
     let dest = download_path(downloads_dir, source);
     let file_name = filename_for(source);
@@ -881,9 +962,9 @@ fn ensure_downloaded_inner(
         &dest,
         logger,
         source.size_bytes,
-        on_line,
         progress_label,
         Some(&source.sha256),
+        hooks,
     )?;
     // True quarantine pattern only: vanished / empty / unreadable after write.
     if artifact_missing_or_unreadable(&dest) {
@@ -939,9 +1020,8 @@ fn ensure_downloaded_inner(
                     &dest,
                     &file_name,
                     logger,
-                    on_line,
-                    progress_label,
                     ctx,
+                    hooks,
                 ) {
                     Ok(step) => return Ok(step),
                     Err(refresh_err) => {
@@ -969,10 +1049,10 @@ fn try_github_pin_refresh_after_hash_mismatch(
     dest: &Path,
     file_name: &str,
     logger: &Logger,
-    on_line: Option<&ProgressLineFn>,
-    _progress_label: &str,
     ctx: &GithubPinRefreshCtx<'_>,
+    hooks: ProgressHooks<'_>,
 ) -> Result<(PathBuf, PrepareStep)> {
+    let on_line = hooks.on_line;
     if !is_github_release_source(&source.kind, &source.url) {
         return Err(BgmmError::msg(
             "source is not GitHub; curated catalog pin unchanged",
@@ -980,9 +1060,8 @@ fn try_github_pin_refresh_after_hash_mismatch(
     }
     let actual_sha = sha256_file(dest)?;
     let actual_size = fs::metadata(dest).map(|m| m.len()).unwrap_or(0);
-    let repo = github_repo_from_source(source.github_repo.as_deref(), &source.url).ok_or_else(
-        || BgmmError::msg("cannot resolve github_repo for pin refresh"),
-    )?;
+    let repo = github_repo_from_source(source.github_repo.as_deref(), &source.url)
+        .ok_or_else(|| BgmmError::msg("cannot resolve github_repo for pin refresh"))?;
 
     emit_line(
         on_line,
@@ -1010,7 +1089,12 @@ fn try_github_pin_refresh_after_hash_mismatch(
 
     // Same URL rewrite: adopt actual hash, keep bytes, rewrite content-addressed path.
     if !planned.pin.sha256.is_empty() {
-        commit_local_pin(ctx.paths, planned.pin.clone(), logger, &planned.user_message)?;
+        commit_local_pin(
+            ctx.paths,
+            planned.pin.clone(),
+            logger,
+            &planned.user_message,
+        )?;
         let mut refreshed = source.clone();
         apply_local_pin_to_download_source(&mut refreshed, &planned.pin);
         let new_dest = download_path(downloads_dir, &refreshed);
@@ -1030,11 +1114,7 @@ fn try_github_pin_refresh_after_hash_mismatch(
                 kind: "download".into(),
                 id: filename_for(&refreshed),
                 status: "pin_refreshed".into(),
-                message: format!(
-                    "{} Verified {}",
-                    planned.user_message,
-                    new_dest.display()
-                ),
+                message: format!("{} Verified {}", planned.user_message, new_dest.display()),
                 path: Some(new_dest.display().to_string()),
             },
         ));
@@ -1045,12 +1125,12 @@ fn try_github_pin_refresh_after_hash_mismatch(
     let mut refreshed = source.clone();
     refreshed.url = planned.pin.url.clone();
     refreshed.size_bytes = planned.pin.size_bytes.or(source.size_bytes);
-    refreshed.release_tag = planned.pin.release_tag.clone().or(source.release_tag.clone());
-    refreshed.asset_glob = planned
+    refreshed.release_tag = planned
         .pin
-        .asset_glob
+        .release_tag
         .clone()
-        .or(source.asset_glob.clone());
+        .or(source.release_tag.clone());
+    refreshed.asset_glob = planned.pin.asset_glob.clone().or(source.asset_glob.clone());
     // Temporary sha so download_path has a stable prefix; replaced after verify.
     refreshed.sha256 = "0".repeat(64);
 
@@ -1062,9 +1142,9 @@ fn try_github_pin_refresh_after_hash_mismatch(
         &retry_dest,
         logger,
         refreshed.size_bytes,
-        on_line,
         &retry_label,
         None,
+        hooks,
     )?;
     if artifact_missing_or_unreadable(&retry_dest) {
         return Err(av_block_missing_artifact(
@@ -1124,19 +1204,19 @@ pub fn ensure_downloaded_for_mod(
     downloads_dir: &Path,
     source: &DownloadSource,
     logger: &Logger,
-    on_line: Option<&ProgressLineFn>,
     progress_label: &str,
     paths: &PortablePaths,
     mod_id: &str,
+    hooks: ProgressHooks<'_>,
 ) -> Result<(PathBuf, PrepareStep)> {
     let ctx = GithubPinRefreshCtx { paths, mod_id };
     ensure_downloaded_inner(
         downloads_dir,
         source,
         logger,
-        on_line,
         progress_label,
         Some(&ctx),
+        hooks,
     )
 }
 
@@ -1329,7 +1409,12 @@ fn extract_zip_like(archive: &Path, dest: &Path) -> Result<()> {
             .map_err(|e| BgmmError::msg(format!("zip entry {i}: {e}")))?;
         let name = entry
             .enclosed_name()
-            .ok_or_else(|| BgmmError::msg(format!("zip entry has unsafe path in {}", archive.display())))?
+            .ok_or_else(|| {
+                BgmmError::msg(format!(
+                    "zip entry has unsafe path in {}",
+                    archive.display()
+                ))
+            })?
             .to_path_buf();
         // enclosed_name already blocks zip-slip; re-check for defense in depth.
         let name = safe_archive_rel_path(&name)?;
@@ -1415,18 +1500,12 @@ fn extract_sevenz(archive: &Path, dest: &Path) -> Result<()> {
         if let Some(parent) = out.parent() {
             fs::create_dir_all(parent).map_err(sevenz_rust::Error::io)?;
         }
-        let mut file = File::create(&out).map_err(|e| {
-            sevenz_rust::Error::io_msg(e, format!("create {}", out.display()))
-        })?;
+        let mut file = File::create(&out)
+            .map_err(|e| sevenz_rust::Error::io_msg(e, format!("create {}", out.display())))?;
         std::io::copy(reader, &mut file).map_err(sevenz_rust::Error::io)?;
         Ok(true)
     })
-    .map_err(|e| {
-        BgmmError::msg(format!(
-            "7z/sfx extract failed {}: {e}",
-            archive.display()
-        ))
-    })
+    .map_err(|e| BgmmError::msg(format!("7z/sfx extract failed {}: {e}", archive.display())))
 }
 
 /// True when `archive` looks like a Windows PE (MZ) rather than a bare 7z/zip payload.
@@ -1514,7 +1593,10 @@ fn find_tp2_in(dir: &Path, mod_id: &str) -> Option<PathBuf> {
             continue;
         }
         let name = entry.file_name().to_string_lossy().to_ascii_lowercase();
-        if name == needle || name == needle_setup || name.ends_with(".tp2") && name.contains(&mod_id.to_ascii_lowercase()) {
+        if name == needle
+            || name == needle_setup
+            || name.ends_with(".tp2") && name.contains(&mod_id.to_ascii_lowercase())
+        {
             matches.push(entry.path().to_path_buf());
         }
     }
@@ -1735,9 +1817,7 @@ pub fn refuse_unexpected_weidu_binaries(paths: &PortablePaths, archive_sha256: &
 
 fn catalog_weidu_binary_sha(source: &DownloadSource) -> Result<&str> {
     source.binary_sha256.as_deref().ok_or_else(|| {
-        BgmmError::msg(
-            "embedded catalog WeiDU source is missing required binary_sha256 pin",
-        )
+        BgmmError::msg("embedded catalog WeiDU source is missing required binary_sha256 pin")
     })
 }
 
@@ -1816,8 +1896,10 @@ pub fn verify_weidu_for_spawn(paths: &PortablePaths, weidu_bin: &Path) -> Result
 pub fn ensure_weidu_tool(
     paths: &PortablePaths,
     logger: &Logger,
-    on_line: Option<&ProgressLineFn>,
+    hooks: ProgressHooks<'_>,
 ) -> Result<(PathBuf, Vec<PrepareStep>)> {
+    let on_line = hooks.on_line;
+    let cancel = hooks.cancel;
     let mut steps = Vec::new();
     let bundle = CatalogBundle::load_embedded()?;
     let source = tool_sources(&bundle, "weidu")?;
@@ -1852,15 +1934,16 @@ pub fn ensure_weidu_tool(
         }
     }
 
+    if cancel_requested(cancel) {
+        return Err(BgmmError::cancelled(
+            "WeiDU tool download aborted: install Abort requested",
+        ));
+    }
+
     // Tools stay in portable bgmm-data; mod archives go under the Active copy.
     let weidu_label = format!("weidu · {}", filename_for(&source));
-    let (archive, dl_step) = ensure_downloaded(
-        &paths.downloads_dir(),
-        &source,
-        logger,
-        on_line,
-        &weidu_label,
-    )?;
+    let (archive, dl_step) =
+        ensure_downloaded(&paths.downloads_dir(), &source, logger, &weidu_label, hooks)?;
     steps.push(dl_step);
 
     if artifact_missing_or_unreadable(&archive) {
@@ -1933,6 +2016,11 @@ pub fn ensure_weidu_tool(
 }
 
 /// Download, verify, extract, and stage a single catalog mod into the clone.
+///
+/// When `cancel` is set, active downloads stop immediately (partial files removed).
+/// Extract/stage that have not started yet are skipped; an in-progress extract may
+/// finish the current archive (local only). Live WeiDU cancel is handled by the
+/// install runner — not here.
 pub fn prepare_one_mod(
     paths: &PortablePaths,
     sources: &SourcePaths,
@@ -1940,8 +2028,10 @@ pub fn prepare_one_mod(
     mod_id: &str,
     bundle: &CatalogBundle,
     logger: &Logger,
-    on_line: Option<&ProgressLineFn>,
+    hooks: ProgressHooks<'_>,
 ) -> Result<Vec<PrepareStep>> {
+    let on_line = hooks.on_line;
+    let cancel = hooks.cancel;
     require_originals_for_live_install(game_dir, sources)?;
     assert_not_original(game_dir, sources)?;
     assert_configured_clone(game_dir, sources)?;
@@ -1949,6 +2039,12 @@ pub fn prepare_one_mod(
     let staging_root = clone_staging_dir(game_dir);
     fs::create_dir_all(&downloads_dir)?;
     fs::create_dir_all(&staging_root)?;
+
+    if cancel_requested(cancel) {
+        return Err(BgmmError::cancelled(format!(
+            "prepare aborted for `{mod_id}`: install Abort requested"
+        )));
+    }
 
     // Use the already-loaded bundle — avoid re-parsing catalog JSON per mod.
     bundle.ensure_mod_reviewed(mod_id)?;
@@ -1970,6 +2066,11 @@ pub fn prepare_one_mod(
     let mut waf_hosts: Vec<String> = Vec::new();
 
     for (idx, source) in candidates.iter().enumerate() {
+        if cancel_requested(cancel) {
+            return Err(BgmmError::cancelled(format!(
+                "prepare aborted for `{mod_id}`: install Abort requested"
+            )));
+        }
         let progress_label = format!("{mod_id} · {}", filename_for(source));
         if idx > 0 {
             emit_line(
@@ -1985,20 +2086,15 @@ pub fn prepare_one_mod(
             &downloads_dir,
             source,
             logger,
-            on_line,
             &progress_label,
             paths,
             mod_id,
+            hooks,
         ) {
             Ok((path, step)) => {
                 if idx > 0 {
                     let _ = commit_clean_host_local_pin(
-                        paths,
-                        mod_id,
-                        &primary,
-                        source,
-                        logger,
-                        on_line,
+                        paths, mod_id, &primary, source, logger, on_line,
                     );
                 }
                 archive = Some(path);
@@ -2006,6 +2102,7 @@ pub fn prepare_one_mod(
                 used_source = Some(source.clone());
                 break;
             }
+            Err(e) if e.is_cancelled() => return Err(e),
             Err(e) if is_waf_challenge_error(&e) => {
                 waf_hosts.push(url_host_key(&source.url));
                 last_waf = Some(e);
@@ -2024,11 +2121,9 @@ pub fn prepare_one_mod(
             } else {
                 waf_hosts.join(", ")
             };
-            let base = last_waf
-                .map(|e| e.to_string())
-                .unwrap_or_else(|| {
-                    format!("download blocked by host/WAF for `{mod_id}`: no archive fetched")
-                });
+            let base = last_waf.map(|e| e.to_string()).unwrap_or_else(|| {
+                format!("download blocked by host/WAF for `{mod_id}`: no archive fetched")
+            });
             let assist_note = assist
                 .as_ref()
                 .map(|a| {
@@ -2052,12 +2147,14 @@ pub fn prepare_one_mod(
         path: dl_step.path,
     }];
 
+    if cancel_requested(cancel) {
+        return Err(BgmmError::cancelled(format!(
+            "prepare aborted for `{mod_id}` after download: install Abort requested"
+        )));
+    }
+
     let extract_dir = staging_root.join(mod_id);
-    emit_line(
-        on_line,
-        logger,
-        &format!("Extracting `{mod_id}`…"),
-    );
+    emit_line(on_line, logger, &format!("Extracting `{mod_id}`…"));
     extract_archive(
         &archive,
         source.archive_type.as_deref(),
@@ -2071,6 +2168,12 @@ pub fn prepare_one_mod(
         message: format!("Extracted `{mod_id}` to {}", extract_dir.display()),
         path: Some(extract_dir.display().to_string()),
     });
+
+    if cancel_requested(cancel) {
+        return Err(BgmmError::cancelled(format!(
+            "prepare aborted for `{mod_id}` after extract: install Abort requested"
+        )));
+    }
 
     emit_line(
         on_line,
@@ -2114,13 +2217,20 @@ pub fn prepare_mods_for_install(
     let bundle = CatalogBundle::load_embedded()?;
     let mut steps = Vec::new();
 
-    let (weidu_bin, weidu_steps) = ensure_weidu_tool(paths, logger, None)?;
+    let (weidu_bin, weidu_steps) = ensure_weidu_tool(paths, logger, ProgressHooks::none())?;
     steps.extend(weidu_steps);
 
     let mut staged_mod_ids = Vec::new();
     for mod_id in mod_ids {
-        let mod_steps =
-            prepare_one_mod(paths, sources, game_dir, mod_id, &bundle, logger, None)?;
+        let mod_steps = prepare_one_mod(
+            paths,
+            sources,
+            game_dir,
+            mod_id,
+            &bundle,
+            logger,
+            ProgressHooks::none(),
+        )?;
         steps.extend(mod_steps);
         staged_mod_ids.push(mod_id.clone());
     }
@@ -2148,6 +2258,52 @@ mod tests {
     use std::io::Write;
 
     #[test]
+    fn abort_download_if_cancelled_removes_partial_and_errors() {
+        let dir = temp_dir().join(format!("bgmm-cancel-dl-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&dir).unwrap();
+        let partial = dir.join("file.partial");
+        fs::write(&partial, b"partial-bytes").unwrap();
+        let flag = AtomicBool::new(true);
+        let err = abort_download_if_cancelled(Some(&flag), Some(&partial), "https://example/x.zip")
+            .expect_err("cancel should error");
+        assert!(err.is_cancelled());
+        assert!(
+            !partial.exists(),
+            "partial download must be removed on Abort"
+        );
+        let _ = fs::remove_dir_all(dir);
+
+        let quiet = AtomicBool::new(false);
+        abort_download_if_cancelled(Some(&quiet), None, "https://example/x.zip").unwrap();
+        abort_download_if_cancelled(None, None, "https://example/x.zip").unwrap();
+    }
+
+    #[test]
+    fn download_url_honors_cancel_before_network() {
+        let dir = temp_dir().join(format!("bgmm-cancel-pre-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&dir).unwrap();
+        let dest = dir.join("never.bin");
+        let paths = PortablePaths::resolve(Some(dir.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = crate::logging::Logger::open(&paths).unwrap();
+        let flag = AtomicBool::new(true);
+        let err = download_url(
+            "https://example.invalid/never.zip",
+            &dest,
+            &logger,
+            Some(1024),
+            "test · never.zip",
+            None,
+            ProgressHooks::new(None, Some(&flag)),
+        )
+        .expect_err("pre-cancel must skip the network fetch");
+        assert!(err.is_cancelled());
+        assert!(!dest.exists());
+        assert!(!download_partial_path(&dest).exists());
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
     fn download_progress_format_includes_percent_when_sized() {
         let with_total = format_download_progress(
             "eet · lin-EET-v15.0.zip",
@@ -2158,10 +2314,7 @@ mod tests {
         assert!(with_total.contains("50.0/200.0 MB"));
         assert!(with_total.contains("(25%)"));
         let unknown = format_download_progress("weidu · weidu.zip", 3 * 1024 * 1024, None);
-        assert_eq!(
-            unknown,
-            "Download progress [weidu · weidu.zip]: 3.0 MB"
-        );
+        assert_eq!(unknown, "Download progress [weidu · weidu.zip]: 3.0 MB");
         assert!(is_download_progress_line(&with_total));
         assert!(is_download_progress_line(
             "[2026-12-14T18:00:00+02:00] Download progress [eet · x.zip]: 1.0 MB"
@@ -2242,7 +2395,9 @@ mod tests {
         let text = err.to_string();
         assert!(text.starts_with("AV_BLOCK:"));
         assert!(text.contains("Windows Defender") || text.contains("quarantined"));
-        assert!(text.contains("expected SHA-256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"));
+        assert!(text.contains(
+            "expected SHA-256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ));
         assert!(text.contains("WeiDU/tool"));
     }
 
@@ -2250,11 +2405,9 @@ mod tests {
     fn filename_for_avoids_bin_on_query_urls() {
         let weasel = DownloadSource {
             kind: "direct_url".into(),
-            url: "https://downloads.weaselmods.net/download/alabaster-sands/?wpdmdl=593"
-                .into(),
+            url: "https://downloads.weaselmods.net/download/alabaster-sands/?wpdmdl=593".into(),
             archive_type: Some("zip".into()),
-            sha256: "dd7d2d5b6d660f6bb392c7241270516c5f664b50fd478a96d03dda3a1edeafbc"
-                .into(),
+            sha256: "dd7d2d5b6d660f6bb392c7241270516c5f664b50fd478a96d03dda3a1edeafbc".into(),
             binary_sha256: None,
             size_bytes: Some(16286597),
             platform_filter: vec![],
@@ -2288,8 +2441,7 @@ mod tests {
             kind: "direct_url".into(),
             url: "https://example.com/mods/FooMod-v1.zip".into(),
             archive_type: Some("zip".into()),
-            sha256: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
-                .into(),
+            sha256: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb".into(),
             binary_sha256: None,
             size_bytes: None,
             platform_filter: vec![],
@@ -2312,11 +2464,9 @@ mod tests {
         fs::write(&path, html).unwrap();
         let src = DownloadSource {
             kind: "direct_url".into(),
-            url: "https://downloads.weaselmods.net/download/alabaster-sands/?wpdmdl=593"
-                .into(),
+            url: "https://downloads.weaselmods.net/download/alabaster-sands/?wpdmdl=593".into(),
             archive_type: Some("zip".into()),
-            sha256: "dd7d2d5b6d660f6bb392c7241270516c5f664b50fd478a96d03dda3a1edeafbc"
-                .into(),
+            sha256: "dd7d2d5b6d660f6bb392c7241270516c5f664b50fd478a96d03dda3a1edeafbc".into(),
             binary_sha256: None,
             size_bytes: Some(16_286_597),
             platform_filter: vec![],
@@ -2429,8 +2579,7 @@ mod tests {
             kind: "direct_url".into(),
             url: "https://example.com/mod.zip".into(),
             archive_type: Some("zip".into()),
-            sha256: "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
-                .into(),
+            sha256: "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc".into(),
             binary_sha256: None,
             size_bytes: Some(10_000_000),
             platform_filter: vec![],
@@ -2580,7 +2729,8 @@ mod tests {
 
         // Tamper binary
         fs::write(&bin, b"evil-weidu-bytes").unwrap();
-        let err = load_verified_weidu_from_pin(&content_dir, archive_sha, &catalog_bin).unwrap_err();
+        let err =
+            load_verified_weidu_from_pin(&content_dir, archive_sha, &catalog_bin).unwrap_err();
         assert!(err.to_string().contains("SHA-256 mismatch"));
 
         // Restore binary but rewrite local manifest to a fake SHA → catalog pin still wins

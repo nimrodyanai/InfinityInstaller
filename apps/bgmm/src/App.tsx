@@ -2435,8 +2435,8 @@ function App() {
     setAbortRequested(true);
     setStatus(
       abortUninstallAlso
-        ? "Abort requested — finishing the current mod, then uninstalling everything this run installed so far…"
-        : "Abort requested — finishing the current mod, then cancelling remaining installs…",
+        ? "Abort requested — stopping downloads; if WeiDU is running it will finish, then uninstalling everything this run installed so far…"
+        : "Abort requested — stopping downloads; if WeiDU is running it will finish, then cancelling remaining installs…",
     );
     try {
       await invoke("request_install_abort");
@@ -3167,9 +3167,10 @@ function App() {
             <h2 id="mid-install-abort-title">Abort installation?</h2>
             <div className="modal-body">
               <p className="hint">
-                The current download/prepare or WeiDU step will finish. All
-                remaining mods in this run will be cancelled (no half-finished
-                install queue left behind).
+                Downloads stop immediately. If a WeiDU install is already running
+                for the current mod, that install finishes first. All remaining
+                mods in this run are then cancelled (no half-finished install
+                queue left behind).
               </p>
               <label className="force-default-check">
                 <input
@@ -4011,7 +4012,7 @@ function App() {
               onClick={() => beginInstallConfirm(false)}
             >
               Install
-              <InfoTip text="Confirms uninstalls, then Skip/Reinstall for remaining installed mods. Downloads each selected (or reinstall) mod into the Active copy's mods-download/ folder (WeiDU stays in bgmm-data/tools), verifies SHA-256, extracts via mods-staging/, then runs WeiDU. Never writes to originals. During the run you can Abort (finish current mod, skip the rest; optionally uninstall what this run installed). On failure you get why it failed, suggested fixes, and Abort (uninstall this run), Skip (plus dependents), or Try again." />
+              <InfoTip text="Confirms uninstalls, then Skip/Reinstall for remaining installed mods. Downloads each selected (or reinstall) mod into the Active copy's mods-download/ folder (WeiDU stays in bgmm-data/tools), verifies SHA-256, extracts via mods-staging/, then runs WeiDU. Never writes to originals. During the run you can Abort (downloads stop immediately; only an in-progress WeiDU install of the current mod finishes, then the rest are skipped; optionally uninstall what this run installed). On failure you get why it failed, suggested fixes, and Abort (uninstall this run), Skip (plus dependents), or Try again." />
             </button>
           </div>
           {changePlan && (

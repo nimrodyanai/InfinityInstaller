@@ -29,11 +29,19 @@ pub enum BgmmError {
     /// Does not assert that the flagged file is safe — only that removal looks like AV quarantine.
     #[error("AV_BLOCK: {0}")]
     AntivirusLikelyBlocked(String),
+
+    /// Mid-install Abort stopped work early (downloads/prepare); not a recoverable failure dialog.
+    #[error("CANCELLED: {0}")]
+    Cancelled(String),
 }
 
 impl BgmmError {
     pub fn msg(s: impl Into<String>) -> Self {
         Self::Message(s.into())
+    }
+
+    pub fn cancelled(summary: impl Into<String>) -> Self {
+        Self::Cancelled(summary.into())
     }
 
     pub fn antivirus_likely_blocked(summary: impl Into<String>) -> Self {
@@ -42,5 +50,9 @@ impl BgmmError {
 
     pub fn is_antivirus_likely_blocked(&self) -> bool {
         matches!(self, Self::AntivirusLikelyBlocked(_))
+    }
+
+    pub fn is_cancelled(&self) -> bool {
+        matches!(self, Self::Cancelled(_))
     }
 }
