@@ -1394,7 +1394,7 @@ function App() {
       setDestScan(scan);
       setMods(visible);
       await revalidatePaths(cleaned);
-      await refreshLogs();
+      // Logs tab starts empty; prior on-disk history is via Browse logs.
       await refreshQueue();
       await refreshAnalysis(
         cleaned.selected_mod_ids,
@@ -1447,6 +1447,14 @@ function App() {
   async function refreshLogs() {
     const text = await invoke<string>("read_logs", { maxLines: 160 });
     setLogs(text);
+  }
+
+  async function browseLogs() {
+    try {
+      await invoke("open_logs_dir");
+    } catch (e) {
+      setStatus(String(e), true);
+    }
   }
 
   async function refreshQueue() {
@@ -3939,6 +3947,9 @@ function App() {
                 <button type="button" onClick={() => void refreshLogs()}>
                   Refresh
                 </button>
+                <button type="button" onClick={() => void browseLogs()}>
+                  Browse logs
+                </button>
               </div>
               <pre className="code log" ref={liveLogRef}>
                 {/* Live stream last so stick-to-bottom shows newest progress. */}
@@ -3953,11 +3964,15 @@ function App() {
                 <button type="button" onClick={() => void refreshLogs()}>
                   Refresh
                 </button>
+                <button type="button" onClick={() => void browseLogs()}>
+                  Browse logs
+                </button>
               </div>
               <p className="hint">
-                App log history and live WeiDU output. During Install, a per-mod
-                progress dashboard appears above this console (download →
-                install status); the log stream stays here.
+                This session starts empty. Live WeiDU and app output appear here
+                during Install; use Browse logs for previous on-disk log files.
+                During Install, a per-mod progress dashboard appears above this
+                console (download → install status); the log stream stays here.
               </p>
               <pre className="code log" ref={liveLogRef}>
                 {[logs, liveLog].filter(Boolean).join("\n\n— live —\n\n") ||

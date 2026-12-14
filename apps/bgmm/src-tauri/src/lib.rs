@@ -17,7 +17,7 @@ use bgmm_core::link_health::{
     self, load_cached_health, probe_catalog_links_with_progress, report_broken_links,
     BrokenLinkReportResult, LinkHealthSnapshot,
 };
-use bgmm_core::logging::Logger;
+use bgmm_core::logging::{self, Logger};
 use bgmm_core::paths::PortablePaths;
 use bgmm_core::profile::{
     plan_destination_changes, scan_destinations, ChangePlan, ChangeSelection, DestinationScan,
@@ -728,6 +728,11 @@ fn read_logs(state: State<'_, AppState>, max_lines: Option<usize>) -> Result<Str
     Logger::tail(&state.paths, capped).map_err(map_err)
 }
 
+#[tauri::command]
+fn open_logs_dir(state: State<'_, AppState>) -> Result<(), String> {
+    logging::open_logs_dir(&state.paths).map_err(map_err)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let paths = PortablePaths::resolve(None).expect("portable paths");
@@ -776,6 +781,7 @@ pub fn run() {
             apply_conflict_skip,
             plan_clone_changes,
             read_logs,
+            open_logs_dir,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Infinity Installer");

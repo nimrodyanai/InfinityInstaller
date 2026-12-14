@@ -5,8 +5,23 @@ use std::sync::Mutex;
 
 use chrono::Utc;
 
-use crate::error::Result;
+use crate::error::{BgmmError, Result};
 use crate::paths::PortablePaths;
+
+/// Open the on-disk logs directory in the system file manager.
+///
+/// Used so the Logs tab can stay empty of prior history while still letting
+/// the user browse previous `bgmm-*.log` / WeiDU stdio files on disk.
+pub fn open_logs_dir(paths: &PortablePaths) -> Result<()> {
+    paths.ensure_layout()?;
+    let dir = paths.logs_dir();
+    open::that(&dir).map_err(|e| {
+        BgmmError::msg(format!(
+            "failed to open logs folder {}: {e}",
+            dir.display()
+        ))
+    })
+}
 
 /// Flush the app log at least this often during high-volume INFO writes (WeiDU).
 const LOG_FLUSH_EVERY_LINES: usize = 64;
