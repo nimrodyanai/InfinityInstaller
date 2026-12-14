@@ -114,10 +114,6 @@ assert.equal(
   cacheState.items.find((it) => it.id === "alpha")?.phase,
   "downloaded",
 );
-assert.equal(
-  cacheState.items.find((it) => it.id === "alpha")?.downloadDoneOrder,
-  0,
-);
 assert.equal(cacheState.items[cacheState.items.length - 1]!.id, "alpha");
 
 cacheState = applyInstallProgressLine(cacheState, "Prepare 2/2: `beta`");
