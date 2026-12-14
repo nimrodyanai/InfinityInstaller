@@ -282,12 +282,12 @@ export function applyInstallProgressLine(
   m = RE_VERIFY_CACHED.exec(bare);
   if (m) {
     const { id, archive } = parseProgressLabel(m[1]!);
-    // Cached archive → treat as downloaded (no re-fetch).
+    // Pre-hash cache check — stay in downloading until `Download complete`
+    // (emitted after successful verify) so the finish chain matches fresh downloads.
     return {
       ...upsertItem(prev, id, {
         archiveLabel: withArchive(prev.items, id, archive),
-        phase: "downloaded",
-        percent: 100,
+        phase: "downloading",
       }),
       active: true,
     };
@@ -296,10 +296,18 @@ export function applyInstallProgressLine(
   m = RE_VERIFY_SHA.exec(bare);
   if (m) {
     const { id, archive } = parseProgressLabel(m[1]!);
+    const existing = prev.items.find((it) => it.id === id);
+    // Hash after a finished download must not regress the row to downloading.
+    const phase: ModInstallPhase =
+      existing?.phase === "downloaded" ||
+      existing?.phase === "installing" ||
+      existing?.phase === "installed"
+        ? existing.phase
+        : "downloading";
     return {
       ...upsertItem(prev, id, {
         archiveLabel: withArchive(prev.items, id, archive),
-        phase: "downloading",
+        phase,
       }),
       active: true,
     };
@@ -400,6 +408,54 @@ export function markModFailed(
 ): InstallProgressState {
   if (!modId) return prev;
   return upsertItem(prev, modId, { phase: "failed" });
+}
+
+/** Mark specific mods skipped (failure-dialog Skip + cascade). */
+export function markModsSkipped(
+  prev: InstallProgressState,
+  modIds: string[],
+): InstallProgressState {
+  let next = prev;
+  for (const id of modIds) {
+    if (!id) continue;
+    next = upsertItem(next, id, { phase: "skipped" });
+  }
+  return next;
+}
+
+/**
+ * Continue an install run after Skip / Retry without wiping completed rows.
+ * Marks `skippedModIds` skipped; resets failed/in-flight continue ids to queued;
+ * leaves downloaded / installed rows untouched.
+ */
+export function continueInstallProgress(
+  prev: InstallProgressState,
+  continueModIds: string[],
+  skippedModIds: string[] = [],
+): InstallProgressState {
+  let next = markModsSkipped(prev, skippedModIds);
+  next = { ...next, active: true };
+  for (const id of continueModIds) {
+    if (!id) continue;
+    const existing = next.items.find((it) => it.id === id);
+    if (!existing) {
+      next = upsertItem(next, id, { phase: "queued", percent: null });
+      continue;
+    }
+    if (
+      existing.phase === "failed" ||
+      existing.phase === "downloading" ||
+      existing.phase === "installing"
+    ) {
+      next = upsertItem(next, id, {
+        phase: "queued",
+        percent: null,
+        writtenMb: undefined,
+        totalMb: undefined,
+      });
+    }
+  }
+  return next;
 }
 
 /** Mark still-queued / in-flight leftovers after cancel. */
@@ -531,6 +587,16 @@ export function installProgressCounts(state: InstallProgressState): {
       failed > 0
         ? `Finished · ${installed} / ${total} installed · ${failed} failed`
         : `Complete · ${installed} / ${total} mods · 100%`;
+  } else if (
+    downloaded > 0 &&
+    installing === 0 &&
+    downloading === 0 &&
+    state.prepareIndex > 0 &&
+    state.prepareTotal > 0 &&
+    state.prepareIndex < state.prepareTotal
+  ) {
+    // Still preparing later mods (hash / extract / stage) — not WeiDU yet.
+    headline = `Preparing mods … ${downloadDone} / ${total} ready · ${state.prepareIndex}/${state.prepareTotal}`;
   } else if (downloaded > 0 && installing === 0 && downloading === 0) {
     headline = `Downloaded ${downloadDone} / ${total} · starting WeiDU…`;
   } else if (state.active && total > 0) {

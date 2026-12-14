@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import {
   applyInstallProgressLine,
+  continueInstallProgress,
+  installProgressCounts,
+  markModFailed,
   moveItemToBottom,
   seedInstallProgress,
   shouldMoveToBottomOnPhaseChange,
@@ -89,5 +92,115 @@ assert.deepEqual(
   ).map((it) => it.id),
   ["b", "c", "a"],
 );
+
+// Cache hit: verifying stays downloading until Download complete (cached).
+let cacheState = seedInstallProgress(["alpha", "beta"]);
+cacheState = applyInstallProgressLine(cacheState, "Prepare 1/2: `alpha`");
+cacheState = applyInstallProgressLine(
+  cacheState,
+  "Verifying cached download [alpha · a.zip] a.zip",
+);
+assert.equal(
+  cacheState.items.find((it) => it.id === "alpha")?.phase,
+  "downloading",
+  "cache verify pre-hash is still downloading",
+);
+cacheState = applyInstallProgressLine(
+  cacheState,
+  "Download complete [alpha · a.zip]: cached (reused) → /tmp/a.zip",
+);
+assert.equal(
+  cacheState.items.find((it) => it.id === "alpha")?.phase,
+  "downloaded",
+);
+assert.equal(
+  cacheState.items.find((it) => it.id === "alpha")?.downloadDoneOrder,
+  0,
+);
+assert.equal(cacheState.items[cacheState.items.length - 1]!.id, "alpha");
+
+cacheState = applyInstallProgressLine(cacheState, "Prepare 2/2: `beta`");
+cacheState = applyInstallProgressLine(
+  cacheState,
+  "Downloading [beta · b.zip]",
+);
+assert.equal(cacheState.items[0]!.id, "beta");
+assert.equal(
+  cacheState.items.find((it) => it.id === "alpha")?.phase,
+  "downloaded",
+  "prior cache finish stays downloaded while next mod downloads",
+);
+cacheState = applyInstallProgressLine(
+  cacheState,
+  "Download complete [beta · b.zip]: 1.0 MB → /tmp/b.zip",
+);
+assert.deepEqual(
+  cacheState.items.filter((it) => it.phase === "downloaded").map((it) => it.id),
+  ["alpha", "beta"],
+  "cache then fresh finish order",
+);
+
+// SHA verify after complete must not regress phase.
+let shaState = seedInstallProgress(["gamma"]);
+shaState = applyInstallProgressLine(
+  shaState,
+  "Download complete [gamma · g.zip]: 2.0 MB → /tmp/g.zip",
+);
+shaState = applyInstallProgressLine(
+  shaState,
+  "Verifying SHA-256 for [gamma · g.zip] g.zip",
+);
+assert.equal(
+  shaState.items.find((it) => it.id === "gamma")?.phase,
+  "downloaded",
+  "SHA verify does not regress completed download",
+);
+
+// Mid-prepare headline must not claim WeiDU has started.
+let prepHeadline = seedInstallProgress(["a", "b"]);
+prepHeadline = applyInstallProgressLine(prepHeadline, "Prepare 1/2: `a`");
+prepHeadline = applyInstallProgressLine(
+  prepHeadline,
+  "Download complete [a · a.zip]: cached (reused) → /tmp/a.zip",
+);
+const midPrep = installProgressCounts(prepHeadline);
+assert.match(
+  midPrep.headline,
+  /Preparing mods/,
+  "headline during remaining prepare is not starting WeiDU",
+);
+assert.doesNotMatch(midPrep.headline, /starting WeiDU/);
+
+// Skip after failure: keep completed downloads; only mark skipped / continue.
+let skipState = seedInstallProgress(["a", "b", "c"]);
+skipState = applyInstallProgressLine(
+  skipState,
+  "Download complete [a · a.zip]: cached (reused) → /tmp/a.zip",
+);
+skipState = applyInstallProgressLine(
+  skipState,
+  "Download complete [b · b.zip]: 1.0 MB → /tmp/b.zip",
+);
+skipState = markModFailed(skipState, "b");
+skipState = continueInstallProgress(skipState, ["c"], ["b"]);
+assert.equal(skipState.items.find((it) => it.id === "a")?.phase, "downloaded");
+assert.equal(skipState.items.find((it) => it.id === "b")?.phase, "skipped");
+assert.equal(skipState.items.find((it) => it.id === "c")?.phase, "queued");
+assert.equal(
+  skipState.items.filter((it) => it.phase === "downloaded").length,
+  1,
+  "Skip must not wipe prior completed downloads",
+);
+
+// Retry: reset failed to queued; keep other completed downloads.
+let retryState = seedInstallProgress(["x", "y"]);
+retryState = applyInstallProgressLine(
+  retryState,
+  "Download complete [x · x.zip]: ok",
+);
+retryState = markModFailed(retryState, "y");
+retryState = continueInstallProgress(retryState, ["y"], []);
+assert.equal(retryState.items.find((it) => it.id === "x")?.phase, "downloaded");
+assert.equal(retryState.items.find((it) => it.id === "y")?.phase, "queued");
 
 console.log("downloadProgress.pipeline.test.ts: ok");

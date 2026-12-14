@@ -12,9 +12,11 @@ import { open } from "@tauri-apps/plugin-dialog";
 import { ChangePlanSummary, LiveInstallView } from "./LiveInstallView";
 import {
   applyInstallProgressLine,
+  continueInstallProgress,
   deactivateInstallProgress,
   emptyInstallProgress,
   markModFailed,
+  markModsSkipped,
   markRemainingSkipped,
   seedInstallProgress,
   stripLiveTs,
@@ -2280,13 +2282,25 @@ function App() {
     modIds: string[],
     dryRun: boolean,
     priorInstalled: string[],
+    /** After failure Skip/Retry: keep completed download rows; only patch skipped/failed. */
+    progressContinue?: { skippedModIds?: string[] },
   ) {
     setBusy(true);
     setInstallFailure(null);
     setLiveLog("");
-    setInstallProgress(
-      dryRun ? emptyInstallProgress() : seedInstallProgress(modIds),
-    );
+    if (dryRun) {
+      setInstallProgress(emptyInstallProgress());
+    } else if (progressContinue) {
+      setInstallProgress((prev) =>
+        continueInstallProgress(
+          prev,
+          modIds,
+          progressContinue.skippedModIds ?? [],
+        ),
+      );
+    } else {
+      setInstallProgress(seedInstallProgress(modIds));
+    }
     setAbortRequested(false);
     setAbortConfirmOpen(false);
     uninstallAfterAbortRef.current = false;
@@ -2697,6 +2711,9 @@ function App() {
       // hit the same missing binary. Mod-level AV can still skip + cascade.
       if (failure.mod_id === "weidu") {
         setInstallFailure(null);
+        setInstallProgress((prev) =>
+          deactivateInstallProgress(markRemainingSkipped(prev)),
+        );
         setStatus(
           "Skipped remaining mods — WeiDU is unavailable. Fix the tool issue or Try again.",
         );
@@ -2720,6 +2737,9 @@ function App() {
       const skippedLabel = skipIds.map((id) => modLabel(id)).join(", ");
       if (next.length === 0) {
         setInstallFailure(null);
+        setInstallProgress((prev) =>
+          deactivateInstallProgress(markModsSkipped(prev, skipIds)),
+        );
         setStatus(
           `Skipped ${skippedLabel}. No mods left in this install run.`,
         );
@@ -2732,7 +2752,10 @@ function App() {
         `Skipped ${skippedLabel}. Continuing with ${next.length} remaining mod(s)…`,
       );
       // runInstallQueue owns busy for the continuation.
-      await runInstallQueue(cloneDir, next, false, installedThisSession);
+      // Preserve completed download rows; only mark skipped mods.
+      await runInstallQueue(cloneDir, next, false, installedThisSession, {
+        skippedModIds: skipIds,
+      });
     } catch (e) {
       setStatus(String(e), true);
       setBusy(false);
@@ -2752,7 +2775,10 @@ function App() {
         ? "WeiDU / remaining mods"
         : modLabel(pending[0] ?? failure.mod_id);
     setStatus(`Retrying ${label}…`);
-    await runInstallQueue(cloneDir, pending, false, installedThisSession);
+    // Keep already-downloaded / installed rows; reset the failed mod to queued.
+    await runInstallQueue(cloneDir, pending, false, installedThisSession, {
+      skippedModIds: [],
+    });
   }
 
   async function openWafDownloadPage() {

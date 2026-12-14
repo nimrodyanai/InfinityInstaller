@@ -938,6 +938,17 @@ fn ensure_downloaded_inner(
         );
         match verify_sha256(&dest, &source.sha256) {
             Ok(()) => {
+                // Same finish event as a fresh download so the dashboard chain
+                // advances (cache hits previously only emitted the pre-hash
+                // "Verifying cached…" line and never "Download complete").
+                emit_line(
+                    on_line,
+                    logger,
+                    &format!(
+                        "Download complete [{progress_label}]: cached (reused) → {}",
+                        dest.display()
+                    ),
+                );
                 return Ok((
                     dest.clone(),
                     PrepareStep {
@@ -1913,6 +1924,15 @@ pub fn ensure_weidu_tool(
             Ok(existing) => {
                 purge_unexpected_weidu_binaries(paths, &source.sha256, logger)?;
                 refuse_unexpected_weidu_binaries(paths, &source.sha256)?;
+                // Silent ready previously left the dashboard with no WeiDU row update.
+                emit_line(
+                    on_line,
+                    logger,
+                    &format!(
+                        "WeiDU ready (re-verified) at {}",
+                        existing.display()
+                    ),
+                );
                 steps.push(PrepareStep {
                     kind: "tool".into(),
                     id: "weidu".into(),
@@ -2300,6 +2320,71 @@ mod tests {
         assert!(err.is_cancelled());
         assert!(!dest.exists());
         assert!(!download_partial_path(&dest).exists());
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn cache_hit_emits_download_complete_after_verify() {
+        use std::sync::{Arc, Mutex};
+
+        let dir = temp_dir().join(format!("bgmm-cache-hit-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&dir).unwrap();
+        let downloads = dir.join("downloads");
+        fs::create_dir_all(&downloads).unwrap();
+        let body = b"cached-archive-bytes";
+        let mut hasher = Sha256::new();
+        hasher.update(body);
+        let sha = hex::encode(hasher.finalize());
+        let source = DownloadSource {
+            kind: "direct_url".into(),
+            url: "https://example.com/mod/cache-hit.zip".into(),
+            archive_type: Some("zip".into()),
+            sha256: sha.clone(),
+            binary_sha256: None,
+            size_bytes: Some(body.len() as u64),
+            platform_filter: vec![],
+            asset_glob: None,
+            github_repo: None,
+            release_tag: None,
+        };
+        let dest = download_path(&downloads, &source);
+        fs::write(&dest, body).unwrap();
+
+        let lines: Arc<Mutex<Vec<String>>> = Arc::new(Mutex::new(Vec::new()));
+        let lines_cb = Arc::clone(&lines);
+        let on_line = move |msg: &str| {
+            lines_cb.lock().unwrap().push(msg.to_string());
+        };
+
+        let logger = {
+            let paths = PortablePaths::resolve(Some(dir.join("app"))).unwrap();
+            paths.ensure_layout().unwrap();
+            crate::logging::Logger::open(&paths).unwrap()
+        };
+        let (path, step) = ensure_downloaded(
+            &downloads,
+            &source,
+            &logger,
+            "alpha · cache-hit.zip",
+            ProgressHooks::new(Some(&on_line), None),
+        )
+        .unwrap();
+        assert_eq!(path, dest);
+        assert_eq!(step.status, "cached");
+
+        let emitted = lines.lock().unwrap().clone();
+        assert!(
+            emitted
+                .iter()
+                .any(|l| l.starts_with("Verifying cached download [alpha · cache-hit.zip]")),
+            "expected verifying line, got {emitted:?}"
+        );
+        assert!(
+            emitted.iter().any(|l| {
+                l.starts_with("Download complete [alpha · cache-hit.zip]: cached (reused)")
+            }),
+            "cache hit must emit Download complete so the UI finish chain advances; got {emitted:?}"
+        );
         let _ = fs::remove_dir_all(dir);
     }
 
