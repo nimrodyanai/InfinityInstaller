@@ -562,6 +562,30 @@ button.linkish {
   font-size: 0.86rem;
 }
 
+.order-preview {
+  margin-top: 0.85rem;
+}
+
+.order-preview > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+  list-style: none;
+}
+
+.order-preview > summary::-webkit-details-marker {
+  display: none;
+}
+
+.order-preview > summary::before {
+  content: "▸ ";
+  color: var(--muted);
+}
+
+.order-preview[open] > summary::before {
+  content: "▾ ";
+}
+
 .orphan-installed {
   margin: 0.5rem 0 0.75rem;
 }

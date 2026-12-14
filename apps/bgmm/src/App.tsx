@@ -2410,8 +2410,10 @@ function ConflictPanel({
       ))}
 
       {analysis.install_order.length > 0 && (
-        <div className="order-preview">
-          <strong>Install order</strong>
+        <details className="order-preview">
+          <summary>
+            Install order ({analysis.install_order.length} mods)
+          </summary>
           <ol>
             {analysis.install_order.map((id) => (
               <li key={id}>
@@ -2419,7 +2421,7 @@ function ConflictPanel({
               </li>
             ))}
           </ol>
-        </div>
+        </details>
       )}
 
       {analysis.can_start_install && (
