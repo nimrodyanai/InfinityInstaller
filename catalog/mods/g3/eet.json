@@ -35,19 +35,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Gibberlings3/EET/releases/download/v15.0/EET-v15.0.exe",
-      "github_repo": "Gibberlings3/EET",
-      "release_tag": "v15.0",
-      "asset_glob": "EET-v15.0.exe",
-      "archive_type": "sfx_exe",
-      "size_bytes": 207758683,
-      "platform_filter": [
-        "windows"
-      ],
-      "sha256": "f723a6acd4b91cf66c8cd4516a1ee9b5d8880143eec98e23d081dc73bc86caee"
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Gibberlings3/EET/releases/download/v15.0/lin-EET-v15.0.zip",
       "github_repo": "Gibberlings3/EET",
       "release_tag": "v15.0",
@@ -55,6 +42,7 @@
       "archive_type": "zip",
       "size_bytes": 205225375,
       "platform_filter": [
+        "windows",
         "linux"
       ],
       "sha256": "70f61ac55a908c2e349e4cac5bcec4fe7af5b82e926b4a4ee6fd58335a68a8ab"
@@ -92,5 +80,5 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official lin-EET-v15.0.zip (library-extractable); EET-v15.0.exe is a PE installer, not a 7z SFX, so it is not pinned."
 }

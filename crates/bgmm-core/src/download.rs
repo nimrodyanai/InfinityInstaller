@@ -555,6 +555,15 @@ fn extract_sevenz(archive: &Path, dest: &Path) -> Result<()> {
     })
 }
 
+/// True when `archive` looks like a Windows PE (MZ) rather than a bare 7z/zip payload.
+fn looks_like_pe_mz(archive: &Path) -> bool {
+    let mut hdr = [0u8; 2];
+    let Ok(mut f) = File::open(archive) else {
+        return false;
+    };
+    matches!(f.read(&mut hdr), Ok(2) if &hdr == b"MZ")
+}
+
 /// Extract self-extracting archives via **library** 7z parse only.
 ///
 /// Residual risk: catalog `sfx_exe` sources that are not valid 7z SFX payloads
@@ -565,10 +574,21 @@ fn extract_sfx_exe(archive: &Path, dest: &Path, logger: &Logger) -> Result<()> {
         archive.display()
     ));
     extract_sevenz(archive, dest).map_err(|e| {
-        BgmmError::msg(format!(
-            "{e}; self-extracting exe was not executed (library extract only). \
-             Re-pin as zip/7z if this archive is not a 7z SFX payload."
-        ))
+        let base = e.to_string();
+        if looks_like_pe_mz(archive) {
+            BgmmError::msg(format!(
+                "wrong archive type: {} is a PE/MZ executable, not a 7z SFX payload \
+                 (library extract refused; exe was not spawned). \
+                 Re-pin the catalog source to an official zip/7z asset \
+                 (for EET v15: lin-EET-v15.0.zip). Underlying: {base}",
+                archive.display()
+            ))
+        } else {
+            BgmmError::msg(format!(
+                "{base}; self-extracting exe was not executed (library extract only). \
+                 Re-pin as zip/7z if this archive is not a 7z SFX payload."
+            ))
+        }
     })
 }
 
@@ -1364,8 +1384,14 @@ mod tests {
         let err = extract_archive(&fake, Some("sfx_exe"), &dir.join("out"), &logger).unwrap_err();
         let msg = err.to_string();
         assert!(
-            msg.contains("library extract") || msg.contains("7z/sfx extract failed"),
+            msg.contains("wrong archive type")
+                || msg.contains("library extract")
+                || msg.contains("7z/sfx extract failed"),
             "unexpected: {msg}"
+        );
+        assert!(
+            msg.contains("PE/MZ") || msg.contains("not a 7z SFX"),
+            "expected PE/wrong-type guidance, got: {msg}"
         );
         let _ = fs::remove_dir_all(dir);
     }

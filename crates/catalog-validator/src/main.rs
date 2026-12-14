@@ -412,16 +412,34 @@ fn validate_cmd(
         }
 
         if id == "eet" {
+            // Official Windows GitHub asset is a PE installer (not 7z SFX). Pin the
+            // library-extractable lin-EET-v15.0.zip for Windows/Linux instead.
             eet_pinned = value
                 .get("sources")
                 .and_then(|v| v.as_array())
                 .into_iter()
                 .flatten()
                 .any(|s| {
-                    s.get("sha256")
+                    let sha_ok = s
+                        .get("sha256")
                         .and_then(|v| v.as_str())
-                        .map(|h| h.starts_with("f723a6ac") && h.ends_with("caee"))
-                        .unwrap_or(false)
+                        .map(|h| h.starts_with("70f61ac5") && h.ends_with("a8ab"))
+                        .unwrap_or(false);
+                    let is_zip = s
+                        .get("archive_type")
+                        .and_then(|v| v.as_str())
+                        .map(|t| t.eq_ignore_ascii_case("zip"))
+                        .unwrap_or(false);
+                    let covers_windows = s
+                        .get("platform_filter")
+                        .and_then(|v| v.as_array())
+                        .map(|arr| {
+                            arr.iter()
+                                .filter_map(|x| x.as_str())
+                                .any(|p| p.eq_ignore_ascii_case("windows"))
+                        })
+                        .unwrap_or(false);
+                    sha_ok && is_zip && covers_windows
                 });
             let version = value.get("version").and_then(|v| v.as_str()).unwrap_or("");
             if version != "v15.0" {
@@ -438,7 +456,7 @@ fn validate_cmd(
         findings.push(Finding {
             level: "error",
             path: "catalog/mods".into(),
-            message: "EET v15.0 Windows archive must be pinned by SHA-256 f723a6ac…caee".into(),
+            message: "EET v15.0 Windows/Linux archive must be pinned to lin-EET-v15.0.zip SHA-256 70f61ac5…a8ab (zip, not EET-v15.0.exe)".into(),
         });
     }
 
