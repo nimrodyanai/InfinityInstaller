@@ -1,7 +1,8 @@
 //! WeiDU orchestration helpers.
 //!
-//! Live install downloads pinned archives into `bgmm-data/downloads`, verifies
-//! SHA-256, extracts/stages into the **clone** game folder, then runs WeiDU.
+//! Live install downloads pinned archives into `{clone}/mods-download/`, verifies
+//! SHA-256, extracts via `{clone}/mods-staging/` into the **clone** game folder,
+//! then runs WeiDU. WeiDU binary stays under portable `bgmm-data/tools/`.
 //! Missing tools or mod files are hard errors — never silent skips.
 
 use std::fs;

@@ -195,10 +195,18 @@ fn filename_for(source: &DownloadSource) -> String {
     }
 }
 
-fn download_path(paths: &PortablePaths, source: &DownloadSource) -> PathBuf {
-    paths
-        .downloads_dir()
-        .join(format!("{}_{}", &source.sha256[..16], filename_for(source)))
+/// Mod archives live under the Active copy: `{clone}/mods-download/`.
+pub fn clone_downloads_dir(game_dir: &Path) -> PathBuf {
+    game_dir.join("mods-download")
+}
+
+/// Extract scratch under the Active copy: `{clone}/mods-staging/`.
+pub fn clone_staging_dir(game_dir: &Path) -> PathBuf {
+    game_dir.join("mods-staging")
+}
+
+fn download_path(downloads_dir: &Path, source: &DownloadSource) -> PathBuf {
+    downloads_dir.join(format!("{}_{}", &source.sha256[..16], filename_for(source)))
 }
 
 pub fn sha256_file(path: &Path) -> Result<String> {
@@ -266,14 +274,14 @@ fn download_url(url: &str, dest: &Path, logger: &Logger) -> Result<()> {
     Ok(())
 }
 
-/// Ensure the archive is present under downloads/ and matches the pinned SHA-256.
+/// Ensure the archive is present under `downloads_dir` and matches the pinned SHA-256.
 pub fn ensure_downloaded(
-    paths: &PortablePaths,
+    downloads_dir: &Path,
     source: &DownloadSource,
     logger: &Logger,
 ) -> Result<(PathBuf, PrepareStep)> {
-    paths.ensure_layout()?;
-    let dest = download_path(paths, source);
+    fs::create_dir_all(downloads_dir)?;
+    let dest = download_path(downloads_dir, source);
     if dest.is_file() {
         match verify_sha256(&dest, &source.sha256) {
             Ok(()) => {
@@ -540,7 +548,8 @@ pub fn ensure_weidu_tool(paths: &PortablePaths, logger: &Logger) -> Result<(Path
 
     let bundle = CatalogBundle::load_embedded()?;
     let source = tool_sources(&bundle, "weidu")?;
-    let (archive, dl_step) = ensure_downloaded(paths, &source, logger)?;
+    // Tools stay in portable bgmm-data; mod archives go under the Active copy.
+    let (archive, dl_step) = ensure_downloaded(&paths.downloads_dir(), &source, logger)?;
     steps.push(dl_step);
 
     let extract_to = paths.weidu_dir();
@@ -571,6 +580,9 @@ pub fn ensure_weidu_tool(paths: &PortablePaths, logger: &Logger) -> Result<(Path
 }
 
 /// Download, verify, extract, and stage each catalog mod into the clone game dir.
+///
+/// Mod archives land in `{clone}/mods-download/`; extract scratch in
+/// `{clone}/mods-staging/`. WeiDU itself stays under portable `bgmm-data/tools/`.
 pub fn prepare_mods_for_install(
     paths: &PortablePaths,
     sources: &SourcePaths,
@@ -586,6 +598,10 @@ pub fn prepare_mods_for_install(
         )));
     }
     paths.ensure_layout()?;
+    let downloads_dir = clone_downloads_dir(game_dir);
+    let staging_root = clone_staging_dir(game_dir);
+    fs::create_dir_all(&downloads_dir)?;
+    fs::create_dir_all(&staging_root)?;
     let bundle = CatalogBundle::load_embedded()?;
     let mut steps = Vec::new();
 
@@ -599,7 +615,7 @@ pub fn prepare_mods_for_install(
         CatalogBundle::ensure_reviewed(mod_id)?;
         logger.info(&format!("Preparing mod `{mod_id}` for install"));
         let source = mod_sources(&bundle, mod_id)?;
-        let (archive, dl_step) = ensure_downloaded(paths, &source, logger)?;
+        let (archive, dl_step) = ensure_downloaded(&downloads_dir, &source, logger)?;
         steps.push(PrepareStep {
             kind: "download".into(),
             id: mod_id.clone(),
@@ -608,7 +624,7 @@ pub fn prepare_mods_for_install(
             path: dl_step.path,
         });
 
-        let extract_dir = paths.staging_dir().join(mod_id);
+        let extract_dir = staging_root.join(mod_id);
         extract_archive(
             &archive,
             source.archive_type.as_deref(),

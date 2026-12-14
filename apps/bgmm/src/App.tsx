@@ -451,6 +451,12 @@ function App() {
   const [config, setConfig] = useState<AppConfig | null>(null);
   const [bgeeCheck, setBgeeCheck] = useState<GameValidation | null>(null);
   const [bg2Check, setBg2Check] = useState<GameValidation | null>(null);
+  const [bgeeCloneCheck, setBgeeCloneCheck] = useState<GameValidation | null>(
+    null,
+  );
+  const [bg2CloneCheck, setBg2CloneCheck] = useState<GameValidation | null>(
+    null,
+  );
   const [detected, setDetected] = useState<DetectedInstall[]>([]);
   const [facets, setFacets] = useState<Facets | null>(null);
   const [mods, setMods] = useState<ModSummary[]>([]);
@@ -889,6 +895,7 @@ function App() {
       setFacets(fac);
       setDestScan(scan);
       setMods(visible);
+      await revalidatePaths(cleaned);
       await refreshLogs();
       await refreshQueue();
       await refreshAnalysis(
@@ -1007,6 +1014,14 @@ function App() {
         game: "BGEE",
       });
       setBgeeCheck(v);
+      // Original change can invalidate a copy that pointed at the same folder.
+      if (next.sources.bgee_clone) {
+        const cv = await invoke<GameValidation>("validate_clone_folder", {
+          path: next.sources.bgee_clone,
+          game: "BGEE",
+        });
+        setBgeeCloneCheck(cv);
+      }
     }
     if (field === "bg2ee_original") {
       const v = await invoke<GameValidation>("validate_game", {
@@ -1014,19 +1029,76 @@ function App() {
         game: "BG2EE",
       });
       setBg2Check(v);
+      if (next.sources.bg2ee_clone) {
+        const cv = await invoke<GameValidation>("validate_clone_folder", {
+          path: next.sources.bg2ee_clone,
+          game: "BG2EE",
+        });
+        setBg2CloneCheck(cv);
+      }
     }
     if (field === "bgee_clone" || field === "bg2ee_clone") {
+      const game = field === "bgee_clone" ? "BGEE" : "BG2EE";
+      const v = await invoke<GameValidation>("validate_clone_folder", {
+        path: selectedPath,
+        game,
+      });
+      if (field === "bgee_clone") setBgeeCloneCheck(v);
+      else setBg2CloneCheck(v);
       const side = field === "bgee_clone" ? scan.bgee : scan.bg2ee;
       const catalogCount = catalogInstalledIds(side).size;
       const orphanCount = orphanInstalledList(side).length;
       const total = uniqueWeiduModIds(side).size;
       const label = field === "bgee_clone" ? "BG:EE" : "BG2:EE";
-      setStatus(
-        total
-          ? `${label} copy loaded — ${total} installed (${catalogCount} in catalog${orphanCount ? `, ${orphanCount} not in catalog` : ""}). Manage catalog mods in Catalog.`
-          : `${label} copy set — no mods installed yet.`,
+      if (!v.ok) {
+        setStatus(
+          `${label} copy folder invalid: ${v.messages.join("; ") || "fix failed"}.`,
+        );
+      } else {
+        setStatus(
+          total
+            ? `${label} copy loaded — ${total} installed (${catalogCount} in catalog${orphanCount ? `, ${orphanCount} not in catalog` : ""}). Manage catalog mods in Catalog.`
+            : `${label} copy set — ${v.messages.join("; ") || "ready"}.`,
+        );
+      }
+    }
+  }
+
+  async function revalidatePaths(cfg: AppConfig) {
+    const jobs: Promise<void>[] = [];
+    if (cfg.sources.bgee_original) {
+      jobs.push(
+        invoke<GameValidation>("validate_game", {
+          path: cfg.sources.bgee_original,
+          game: "BGEE",
+        }).then(setBgeeCheck),
       );
     }
+    if (cfg.sources.bg2ee_original) {
+      jobs.push(
+        invoke<GameValidation>("validate_game", {
+          path: cfg.sources.bg2ee_original,
+          game: "BG2EE",
+        }).then(setBg2Check),
+      );
+    }
+    if (cfg.sources.bgee_clone) {
+      jobs.push(
+        invoke<GameValidation>("validate_clone_folder", {
+          path: cfg.sources.bgee_clone,
+          game: "BGEE",
+        }).then(setBgeeCloneCheck),
+      );
+    }
+    if (cfg.sources.bg2ee_clone) {
+      jobs.push(
+        invoke<GameValidation>("validate_clone_folder", {
+          path: cfg.sources.bg2ee_clone,
+          game: "BG2EE",
+        }).then(setBg2CloneCheck),
+      );
+    }
+    await Promise.all(jobs);
   }
 
   async function runDetect() {
@@ -1083,6 +1155,9 @@ function App() {
       );
       setCloneResult(result);
       setDestScan(scan);
+      if (!dryRun && config) {
+        await revalidatePaths(config);
+      }
       setStatus(
         dryRun
           ? `Preview OK (${result.notes.length} notes). Nothing was copied yet.`
@@ -1374,17 +1449,47 @@ function App() {
           ? "Review and install"
           : null;
 
-  const pathsReady = Boolean(
+  const pathsSet = Boolean(
     config?.sources.bgee_original?.trim() &&
       config?.sources.bg2ee_original?.trim() &&
       config?.sources.bgee_clone?.trim() &&
       config?.sources.bg2ee_clone?.trim(),
   );
+  const originalsValid = Boolean(bgeeCheck?.ok && bg2Check?.ok);
+  const copiesValid = Boolean(bgeeCloneCheck?.ok && bg2CloneCheck?.ok);
+  const pathsReady = pathsSet && originalsValid && copiesValid;
   const hasSelection = (config?.selected_mod_ids?.length ?? 0) > 0;
   const catalogLocked = !pathsReady;
   const installLocked = !hasSelection;
-  const catalogLockReason =
-    "Set all four paths first: BG:EE original, BG2:EE original, BG:EE copy, and BG2:EE copy.";
+  const catalogLockReason = (() => {
+    if (!pathsSet) {
+      return "Set all four paths first: BG:EE original, BG2:EE original, BG:EE copy, and BG2:EE copy.";
+    }
+    const parts: string[] = [];
+    if (!bgeeCheck?.ok) {
+      parts.push(
+        `BG:EE original invalid${bgeeCheck?.messages?.length ? ` (${bgeeCheck.messages[0]})` : ""}`,
+      );
+    }
+    if (!bg2Check?.ok) {
+      parts.push(
+        `BG2:EE original invalid${bg2Check?.messages?.length ? ` (${bg2Check.messages[0]})` : ""}`,
+      );
+    }
+    if (!bgeeCloneCheck?.ok) {
+      parts.push(
+        `BG:EE copy invalid${bgeeCloneCheck?.messages?.length ? ` (${bgeeCloneCheck.messages[0]})` : " — pick an empty folder or existing copy"}`,
+      );
+    }
+    if (!bg2CloneCheck?.ok) {
+      parts.push(
+        `BG2:EE copy invalid${bg2CloneCheck?.messages?.length ? ` (${bg2CloneCheck.messages[0]})` : " — pick an empty folder or existing copy"}`,
+      );
+    }
+    return parts.length
+      ? parts.join(" · ")
+      : "Fix path validation before opening Catalog.";
+  })();
   const installLockReason =
     "Select at least one mod in Catalog before installing.";
 
@@ -1436,6 +1541,34 @@ function App() {
           {label}
         </button>
       </span>
+    );
+  }
+
+  function nextControl(
+    target: TabId,
+    locked: boolean,
+    reason: string | undefined,
+  ) {
+    return (
+      <div className="tab-next-row">
+        <span
+          className={locked ? "tab-wrap locked" : "tab-wrap"}
+          title={locked ? reason : undefined}
+        >
+          <button
+            type="button"
+            className={locked ? "primary next-btn locked" : "primary next-btn"}
+            aria-disabled={locked || undefined}
+            tabIndex={locked ? -1 : undefined}
+            onClick={() => {
+              if (locked) return;
+              setTab(target);
+            }}
+          >
+            Next
+          </button>
+        </span>
+      </div>
     );
   }
 
@@ -1535,15 +1668,17 @@ function App() {
           </p>
           <PathRow
             label="BG:EE copy"
-            tip="The folder where the modded game copy will be saved."
+            tip="Empty folder (or an existing copy). Mod downloads go into mods-download/ inside this folder."
             value={config.sources.bgee_clone}
             onBrowse={() => void pickFolder("bgee_clone")}
+            check={bgeeCloneCheck}
           />
           <PathRow
             label="BG2:EE copy"
-            tip="The folder where the modded game copy will be saved."
+            tip="Empty folder (or an existing copy). Mod downloads go into mods-download/ inside this folder."
             value={config.sources.bg2ee_clone}
             onBrowse={() => void pickFolder("bg2ee_clone")}
+            check={bg2CloneCheck}
           />
 
           <div className="row">
@@ -1676,6 +1811,8 @@ function App() {
           {cloneResult && (
             <pre className="code">{JSON.stringify(cloneResult, null, 2)}</pre>
           )}
+
+          {nextControl("catalog", catalogLocked, catalogLockReason)}
         </section>
       )}
 
@@ -1875,6 +2012,8 @@ function App() {
             }
             modLabel={modLabel}
           />
+
+          {nextControl("install", installLocked, installLockReason)}
         </section>
       )}
 
@@ -2046,7 +2185,7 @@ function App() {
               onClick={() => void runWeiduSmoke(false)}
             >
               Install
-              <InfoTip text="Downloads each selected mod (and WeiDU) into bgmm-data/downloads, verifies SHA-256, extracts into the Active copy folder, then runs WeiDU. Never writes to originals. Failures are reported — steps are not silently skipped." />
+              <InfoTip text="Downloads each selected mod into the Active copy's mods-download/ folder (WeiDU stays in bgmm-data/tools), verifies SHA-256, extracts via mods-staging/, then runs WeiDU. Never writes to originals. Failures are reported — steps are not silently skipped." />
             </button>
           </div>
           {changePlan && (
@@ -2058,6 +2197,8 @@ function App() {
               {facets.smoke_set.map((m) => m.name).join(", ")}
             </div>
           )}
+
+          {nextControl("logs", false, undefined)}
         </section>
       )}
 
