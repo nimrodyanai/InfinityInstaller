@@ -491,6 +491,26 @@ button.linkish {
   margin-top: 0.85rem;
 }
 
+.modal-steps {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--ink);
+}
+
+.modal-steps li + li {
+  margin-top: 0.35rem;
+}
+
+.modal-disclaimer {
+  margin: 0.9rem 0 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--bad);
+  background: #f6ecec;
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
 .detect-list {
   display: grid;
   gap: 0.4rem;
