@@ -527,13 +527,13 @@ async fn uninstall_session_mods(
 }
 
 #[tauri::command]
-fn uninstall_clone_mods(
+async fn uninstall_clone_mods(
     app: AppHandle,
     state: State<'_, AppState>,
     clone_game_dir: String,
     mod_ids: Vec<String>,
 ) -> Result<UninstallRunResult, String> {
-    uninstall_session_mods(app, state, clone_game_dir, mod_ids)
+    uninstall_session_mods(app, state, clone_game_dir, mod_ids).await
 }
 
 #[tauri::command]
