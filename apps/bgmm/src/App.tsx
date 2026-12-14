@@ -1511,6 +1511,16 @@ function App() {
     setQueue(rows);
   }
 
+  /** Re-read WeiDU.log / clone scan so Catalog “Already installed” stays current. */
+  async function refreshDestScan() {
+    try {
+      const scan = await invoke<DestinationScan>("scan_clone_destinations");
+      setDestScan(scan);
+    } catch {
+      /* ignore */
+    }
+  }
+
   async function persistConfig(
     next: AppConfig,
     opts?: { reseeding?: boolean },
@@ -2084,12 +2094,7 @@ function App() {
 
       setStatus(result.summary);
       await refreshLogs().catch(() => undefined);
-      try {
-        const scan = await invoke<DestinationScan>("scan_clone_destinations");
-        setDestScan(scan);
-      } catch {
-        /* ignore */
-      }
+      await refreshDestScan();
 
       if (mode === "uninstall-only") {
         setUninstallOnlySession(false);
@@ -2415,6 +2420,8 @@ function App() {
             `Install failed (${failed} WeiDU failure(s), ${skipped} skipped). See Logs.`,
           true,
         );
+      } else if (!dryRun && result.ok) {
+        setStatus("Mods installed successfully.");
       } else {
         setStatus(result.summary);
       }
@@ -2438,6 +2445,11 @@ function App() {
       await refreshLogs().catch(() => undefined);
       if (!dryRun) setTab("logs");
     } finally {
+      // Always re-scan after a live install invoke so Catalog “Already installed”
+      // reflects WeiDU.log (success, partial failure, or abort).
+      if (!dryRun) {
+        await refreshDestScan();
+      }
       setBusy(false);
       setWeiduInteractive(false);
       setLiveInstallActive(false);
@@ -2608,12 +2620,7 @@ function App() {
         }
         setUninstallOnlySession(false);
         await refreshLogs().catch(() => undefined);
-        try {
-          const scan = await invoke<DestinationScan>("scan_clone_destinations");
-          setDestScan(scan);
-        } catch {
-          /* ignore */
-        }
+        await refreshDestScan();
         if (mode === "uninstall-only") setTab("catalog");
         setBusy(false);
         return;
@@ -2685,13 +2692,7 @@ function App() {
       setStatus(result.summary, !result.ok);
       await refreshLogs();
       setTab("logs");
-      // Refresh clone scan so Catalog reflects uninstalls.
-      try {
-        const scan = await invoke<DestinationScan>("scan_clone_destinations");
-        setDestScan(scan);
-      } catch {
-        /* ignore */
-      }
+      await refreshDestScan();
     } catch (e) {
       if (looksLikeAvBlock(e)) {
         setAvWarnDetail(avBlockStatusMessage(e));
