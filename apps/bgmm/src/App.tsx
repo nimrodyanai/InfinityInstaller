@@ -59,7 +59,10 @@ interface GameValidation {
   has_chitin_key: boolean;
   has_engine_lua: boolean;
   has_dialog_tlk: boolean;
+  /** SoD DLC archive (`sod-dlc.zip`) present — not necessarily merged. */
   has_sod_dlc: boolean;
+  /** SoD merged into the tree (`movies/sodcin05.wbm`). */
+  has_sod_merged?: boolean;
   looks_modded: boolean;
   messages: string[];
 }
@@ -4399,7 +4402,11 @@ function PathRow({
       {check && (
         <div className={checkClass}>
           {checkLabel}: {check.messages.join("; ") || "ready"}
-          {check.has_sod_dlc ? " · SoD DLC present" : ""}
+          {check.has_sod_merged
+            ? " · SoD merged (sodcin05.wbm)"
+            : check.has_sod_dlc
+              ? " · SoD DLC archive present (not merged)"
+              : ""}
           {check.looks_modded ? " · looks already modded" : ""}
         </div>
       )}

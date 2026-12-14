@@ -48,9 +48,27 @@ pub struct GameValidation {
     pub has_chitin_key: bool,
     pub has_engine_lua: bool,
     pub has_dialog_tlk: bool,
+    /// True when `sod-dlc.zip` or `dlc/sod-dlc.zip` is present (archive only).
     pub has_sod_dlc: bool,
+    /// True when EET's SoD marker `movies/sodcin05.wbm` is present (merged SoD).
+    #[serde(default)]
+    pub has_sod_merged: bool,
     pub looks_modded: bool,
     pub messages: Vec<String>,
+}
+
+/// True when a BG:EE tree has the SoD DLC zip (GOG/Steam archive form).
+pub fn sod_dlc_zip_present(game_dir: &Path) -> bool {
+    game_dir.join("sod-dlc.zip").is_file()
+        || game_dir.join("dlc").join("sod-dlc.zip").is_file()
+}
+
+/// True when SoD has been merged into the game tree (EET's movie marker).
+pub fn sod_movie_merged(game_dir: &Path) -> bool {
+    game_dir
+        .join("movies")
+        .join("sodcin05.wbm")
+        .is_file()
 }
 
 impl GameValidation {
@@ -89,12 +107,21 @@ pub fn validate_game_folder(path: &Path, expected: GameId) -> Result<GameValidat
     let has_chitin_key = path.join("chitin.key").is_file();
     let has_engine_lua = path.join("engine.lua").is_file();
     let has_dialog_tlk = find_dialog_tlk(path);
-    let has_sod_dlc = path.join("sod-dlc.zip").is_file()
-        || path.join("dlc").join("sod-dlc.zip").is_file();
+    let has_sod_dlc = sod_dlc_zip_present(path);
+    let has_sod_merged = sod_movie_merged(path);
 
-    let looks_modded = path.join("weidu.log").is_file()
-        || has_setup_exe(path)
-        || override_looks_dirty(path);
+    let weidu_log_path = path.join("weidu.log");
+    let weidu_log_has_components = if weidu_log_path.is_file() {
+        match crate::weidulog::parse_weidu_log(&weidu_log_path) {
+            Ok(snap) => !snap.components.is_empty(),
+            // Unreadable/corrupt log: treat as modded to stay fail-closed.
+            Err(_) => true,
+        }
+    } else {
+        false
+    };
+    let setup_or_override = has_setup_exe(path) || override_looks_dirty(path);
+    let looks_modded = weidu_log_has_components || setup_or_override;
 
     if !has_chitin_key {
         messages.push("missing chitin.key".into());
@@ -110,10 +137,22 @@ pub fn validate_game_folder(path: &Path, expected: GameId) -> Result<GameValidat
             "folder looks already modded (weidu.log / setup-*.exe / non-empty override); prefer a clean original"
                 .into(),
         );
+    } else if weidu_log_path.is_file() && !weidu_log_has_components && !setup_or_override {
+        messages.push(
+            "leftover empty WeiDU.log (no installed components) — not treated as already modded"
+                .into(),
+        );
     }
 
-    if expected == GameId::Bgee && has_sod_dlc {
-        messages.push("Siege of Dragonspear DLC archive detected (sod-dlc.zip)".into());
+    if expected == GameId::Bgee {
+        if has_sod_merged {
+            messages.push("SoD merged (movies/sodcin05.wbm present)".into());
+        } else if has_sod_dlc {
+            messages.push(
+                "SoD DLC archive present (sod-dlc.zip) — not merged yet; EET will auto-run DLC Merger"
+                    .into(),
+            );
+        }
     }
 
     let ok = has_chitin_key && has_engine_lua && has_dialog_tlk;
@@ -129,6 +168,7 @@ pub fn validate_game_folder(path: &Path, expected: GameId) -> Result<GameValidat
         has_engine_lua,
         has_dialog_tlk,
         has_sod_dlc,
+        has_sod_merged,
         looks_modded,
         messages,
     })
@@ -240,6 +280,7 @@ fn validation_fail(path: PathBuf, expected: GameId, messages: Vec<String>) -> Ga
         has_engine_lua: false,
         has_dialog_tlk: false,
         has_sod_dlc: false,
+        has_sod_merged: false,
         looks_modded: false,
         messages,
     }
@@ -319,6 +360,7 @@ pub fn validate_clone_destination(
                 has_engine_lua: game.has_engine_lua,
                 has_dialog_tlk: game.has_dialog_tlk,
                 has_sod_dlc: game.has_sod_dlc,
+                has_sod_merged: game.has_sod_merged,
                 looks_modded: game.looks_modded,
                 messages,
             });
@@ -331,6 +373,7 @@ pub fn validate_clone_destination(
             has_engine_lua: false,
             has_dialog_tlk: false,
             has_sod_dlc: false,
+            has_sod_merged: false,
             looks_modded: false,
             messages: vec![
                 "parent folder — set the original so Create copies can place the game folder here"
@@ -362,6 +405,7 @@ pub fn validate_clone_destination(
             has_engine_lua: false,
             has_dialog_tlk: false,
             has_sod_dlc: false,
+            has_sod_merged: false,
             looks_modded: false,
             messages,
         });
@@ -392,6 +436,7 @@ pub fn validate_clone_destination(
             has_engine_lua: false,
             has_dialog_tlk: false,
             has_sod_dlc: false,
+            has_sod_merged: false,
             looks_modded: false,
             messages,
         });
@@ -425,6 +470,7 @@ pub fn validate_clone_destination(
         has_engine_lua: game.has_engine_lua,
         has_dialog_tlk: game.has_dialog_tlk,
         has_sod_dlc: game.has_sod_dlc,
+        has_sod_merged: game.has_sod_merged,
         looks_modded: game.looks_modded,
         messages,
     })
@@ -592,6 +638,45 @@ mod tests {
         let v = validate_game_folder(&dir, GameId::Bg2ee).unwrap();
         assert!(v.ok);
         assert!(!v.looks_modded);
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn bgee_distinguishes_sod_archive_vs_merged_and_empty_weidu_log() {
+        let dir = temp_dir().join(format!("bgmm-sod-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(dir.join("lang/en_US")).unwrap();
+        fs::create_dir_all(dir.join("dlc")).unwrap();
+        fs::write(dir.join("chitin.key"), b"key").unwrap();
+        fs::write(dir.join("engine.lua"), b"-- ee").unwrap();
+        fs::write(dir.join("lang/en_US/dialog.tlk"), b"tlk").unwrap();
+        fs::write(dir.join("dlc").join("sod-dlc.zip"), b"zip").unwrap();
+        fs::write(dir.join("weidu.log"), b"// empty leftover\n").unwrap();
+
+        assert!(sod_dlc_zip_present(&dir));
+        assert!(!sod_movie_merged(&dir));
+
+        let v = validate_game_folder(&dir, GameId::Bgee).unwrap();
+        assert!(v.ok);
+        assert!(v.has_sod_dlc);
+        assert!(!v.has_sod_merged);
+        assert!(
+            !v.looks_modded,
+            "empty WeiDU.log must not mark already-modded"
+        );
+        assert!(v
+            .messages
+            .iter()
+            .any(|m| m.to_ascii_lowercase().contains("archive")
+                && m.to_ascii_lowercase().contains("not merged")));
+
+        fs::create_dir_all(dir.join("movies")).unwrap();
+        fs::write(dir.join("movies").join("sodcin05.wbm"), b"sod").unwrap();
+        let v2 = validate_game_folder(&dir, GameId::Bgee).unwrap();
+        assert!(v2.has_sod_merged);
+        assert!(v2
+            .messages
+            .iter()
+            .any(|m| m.to_ascii_lowercase().contains("sod merged")));
         let _ = fs::remove_dir_all(dir);
     }
 

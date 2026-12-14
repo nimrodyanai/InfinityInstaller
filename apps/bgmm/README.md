@@ -80,5 +80,5 @@ cargo run -p bgmm-core --bin bgmm-cli -- --root "$ROOT/app" plan-changes \
 - Launching BGEE/BG2EE from the cloned folders
 - Live WeiDU after placing pinned `weidu` under `bgmm-data/tools/weidu/` and extracting smoke-set archives into the clone
 - Uninstall a component and add a catalog mod on an existing copy without wipe; originals untouched
-- SoD `sod-dlc.zip` + DLC Merger auto-injection on a real SoD install
+- SoD `sod-dlc.zip` + DLC Merger auto-merge onto BG:EE before EET (live zip-only tree)
 - EET two-folder orchestrator end-to-end with reviewed `v15.0` pin
