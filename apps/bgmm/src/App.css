@@ -209,6 +209,26 @@ button.secondary {
   font-size: 0.9rem;
 }
 
+.mega-mod-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.85rem;
+  align-items: flex-end;
+  margin: 0.65rem 0;
+}
+
+.mega-mod-field {
+  flex: 1 1 16rem;
+  margin: 0;
+  min-width: 12rem;
+}
+
+.mega-mod-unselect {
+  flex: 0 0 auto;
+  margin-bottom: 0.05rem;
+  white-space: nowrap;
+}
+
 input,
 select,
 textarea {

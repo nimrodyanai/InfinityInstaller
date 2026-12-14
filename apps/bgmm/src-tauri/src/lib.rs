@@ -1,3 +1,4 @@
+use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::Mutex;
 
@@ -24,6 +25,15 @@ struct AppState {
     paths: PortablePaths,
     logger: Logger,
     config: Mutex<AppConfig>,
+    /// Last destination scan — reused when `save_config` only changes selection.
+    last_scan: Mutex<Option<DestinationScan>>,
+}
+
+fn sources_equal(a: &SourcePaths, b: &SourcePaths) -> bool {
+    a.bgee_original == b.bgee_original
+        && a.bg2ee_original == b.bg2ee_original
+        && a.bgee_clone == b.bgee_clone
+        && a.bg2ee_clone == b.bg2ee_clone
 }
 
 #[derive(Serialize)]
@@ -58,10 +68,34 @@ fn get_config(state: State<'_, AppState>) -> Result<AppConfig, String> {
 
 #[tauri::command]
 fn save_config(state: State<'_, AppState>, config: AppConfig) -> Result<DestinationScan, String> {
+    let prev_sources = {
+        let guard = state.config.lock().map_err(|e| e.to_string())?;
+        guard.sources.clone()
+    };
+    let paths_changed = !sources_equal(&prev_sources, &config.sources);
     config.save(&state.paths).map_err(map_err)?;
+    {
+        let mut guard = state.config.lock().map_err(|e| e.to_string())?;
+        *guard = config.clone();
+    }
+
+    // Selection-only saves must not re-parse WeiDU.log — that was a major Catalog stall
+    // when applying mega-mod presets (hundreds of ids) or toggling checkboxes.
+    if !paths_changed {
+        if let Ok(cache) = state.last_scan.lock() {
+            if let Some(scan) = cache.as_ref() {
+                state
+                    .logger
+                    .info("config saved; destination scan cache reused (sources unchanged)");
+                return Ok(scan.clone());
+            }
+        }
+    }
+
     let scan = scan_destinations(&config.sources).map_err(map_err)?;
-    let mut guard = state.config.lock().map_err(|e| e.to_string())?;
-    *guard = config;
+    if let Ok(mut cache) = state.last_scan.lock() {
+        *cache = Some(scan.clone());
+    }
     state.logger.info("config saved; destinations re-scanned");
     Ok(scan)
 }
@@ -112,7 +146,11 @@ fn catalog_facets() -> Result<serde_json::Value, String> {
 #[tauri::command]
 fn scan_clone_destinations(state: State<'_, AppState>) -> Result<DestinationScan, String> {
     let cfg = state.config.lock().map_err(|e| e.to_string())?;
-    scan_destinations(&cfg.sources).map_err(map_err)
+    let scan = scan_destinations(&cfg.sources).map_err(map_err)?;
+    if let Ok(mut cache) = state.last_scan.lock() {
+        *cache = Some(scan.clone());
+    }
+    Ok(scan)
 }
 
 #[tauri::command]
@@ -136,6 +174,9 @@ fn clone_profile(
     };
     let result = clone_games(&req, &state.logger, None).map_err(map_err)?;
     let scan = scan_destinations(&sources).map_err(map_err)?;
+    if let Ok(mut cache) = state.last_scan.lock() {
+        *cache = Some(scan.clone());
+    }
     state.logger.info(&format!(
         "clone_profile done dry_run={} files={}",
         result.dry_run, result.files_copied
@@ -199,11 +240,20 @@ fn weidu_smoke(
 /// Keep catalog-reviewed ids only. Installed WeiDU leftovers (e.g. `cdlore`) may
 /// sit in the selection for keep/uninstall planning; they must not hard-fail
 /// conflict analysis or keep/skip actions.
-fn reviewed_selection(selected_mod_ids: Vec<String>) -> Vec<String> {
-    selected_mod_ids
+///
+/// Loads the catalog **once** — calling `ensure_reviewed` per id re-parsed the
+/// full embedded JSON for every selected mod and made mega-mod applies crawl.
+fn reviewed_selection(selected_mod_ids: Vec<String>) -> Result<Vec<String>, String> {
+    let bundle = CatalogBundle::load_embedded().map_err(map_err)?;
+    let known: HashSet<String> = bundle
+        .summaries(&CatalogFilter::default())
         .into_iter()
-        .filter(|id| CatalogBundle::ensure_reviewed(id).is_ok())
-        .collect()
+        .map(|m| m.id)
+        .collect();
+    Ok(selected_mod_ids
+        .into_iter()
+        .filter(|id| known.contains(id))
+        .collect())
 }
 
 #[tauri::command]
@@ -212,7 +262,7 @@ fn analyze_mod_selection(
     decisions: Vec<ConflictDecision>,
     game: Option<String>,
 ) -> Result<SelectionAnalysis, String> {
-    let reviewed = reviewed_selection(selected_mod_ids);
+    let reviewed = reviewed_selection(selected_mod_ids)?;
     analyze_selection(&reviewed, &decisions, game.as_deref()).map_err(map_err)
 }
 
@@ -224,7 +274,7 @@ fn apply_conflict_skip(
     skip_mod_id: String,
     game: Option<String>,
 ) -> Result<(Vec<ConflictDecision>, SelectionAnalysis), String> {
-    let reviewed = reviewed_selection(selected_mod_ids);
+    let reviewed = reviewed_selection(selected_mod_ids)?;
     resolve_conflict_step(
         &reviewed,
         &prior_decisions,
@@ -298,6 +348,7 @@ pub fn run() {
             paths,
             logger,
             config: Mutex::new(config),
+            last_scan: Mutex::new(None),
         })
         .invoke_handler(tauri::generate_handler![
             get_app_info,
