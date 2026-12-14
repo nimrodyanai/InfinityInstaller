@@ -207,11 +207,6 @@ pub fn plan_destination_changes(
     }
 
     for (mod_id, components) in grouped {
-        let comps = components
-            .iter()
-            .map(|c| c.to_string())
-            .collect::<Vec<_>>()
-            .join(" ");
         let log_path = paths
             .logs_dir()
             .join(format!("weidu_uninstall_{mod_id}.debug"));
@@ -223,13 +218,15 @@ pub fn plan_destination_changes(
         let language_index = logged.map(|c| c.language_index).unwrap_or(0);
         let game_lang = crate::weidu::game_lang_for_code(preferred_language);
         // Match live spawn: relative tp2 argv with current_dir=game_dir (not \\?\ absolute).
-        let command = format!(
-            "\"{bin}\" --game \"{game_dir}\" --use-lang \"{game_lang}\" --language {language_index} --force-uninstall-list {comps} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{tp2}\"  (cwd={game_dir})",
-            bin = weidu_bin.display(),
-            game_dir = game_dir.display(),
-            comps = comps,
-            log = log_path.display(),
-            tp2 = tp2_guess,
+        // Omit --safe-exit (incompatible with --force-uninstall-* on WeiDU 251+).
+        let command = crate::weidu::format_weidu_uninstall_command(
+            &weidu_bin,
+            game_dir,
+            &game_lang,
+            language_index,
+            &components,
+            &tp2_guess,
+            &log_path,
         );
         steps.push(ChangePlanStep {
             kind: "uninstall".into(),
@@ -340,6 +337,11 @@ mod tests {
         assert_eq!(plan.steps.len(), 2);
         assert_eq!(plan.steps[0].kind, "uninstall");
         assert!(plan.steps[0].command.contains("--force-uninstall-list"));
+        assert!(
+            !plan.steps[0].command.contains("--safe-exit"),
+            "uninstall preview must omit --safe-exit: {}",
+            plan.steps[0].command
+        );
         assert!(plan.steps[0].command.contains("--language 0"));
         assert!(plan.steps[1].command.contains("--language "));
         assert!(!plan.blocked);
