@@ -234,6 +234,27 @@ button.secondary {
   background: #fff;
 }
 
+button.danger {
+  background: #fff;
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+button.danger:hover:not(:disabled) {
+  background: #f6ecec;
+}
+
+.install-failure-why {
+  margin: 0.55rem 0 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--bad);
+  background: #f7fafc;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 .field {
   display: grid;
   gap: 0.25rem;

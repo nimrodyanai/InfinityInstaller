@@ -42,8 +42,9 @@ pub use paths::PortablePaths;
 pub use presets::{builtin_presets, MegaModPreset};
 pub use profile::{ChangePlan, ChangeSelection, DestinationScan};
 pub use resolve::{
-    analyze_selection, resolve_conflict_step, ConflictDecision, SelectionAnalysis,
+    analyze_selection, install_failure_skip_set, resolve_conflict_step, ConflictDecision,
+    SelectionAnalysis,
 };
 pub use review::ReviewSubmission;
-pub use weidu::{install_mods, InstallRunResult};
+pub use weidu::{install_mods, uninstall_mods, InstallFailure, InstallRunResult, UninstallRunResult};
 pub use weidulog::{InstalledComponent, WeiduLogSnapshot};
