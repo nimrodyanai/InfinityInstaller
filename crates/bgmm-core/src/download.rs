@@ -15,7 +15,18 @@ use crate::catalog::CatalogBundle;
 use crate::error::{BgmmError, Result};
 use crate::game::{assert_not_original, SourcePaths};
 use crate::logging::Logger;
+use crate::path_guard::{assert_configured_clone, safe_archive_rel_path};
 use crate::paths::PortablePaths;
+
+/// Sidecar written after a catalog-pinned WeiDU extract; re-checked before every spawn.
+const WEIDU_PIN_MANIFEST: &str = ".bgmm-weidu-verified.json";
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct WeiduPinManifest {
+    archive_sha256: String,
+    binary_rel: String,
+    binary_sha256: String,
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DownloadSource {
@@ -409,6 +420,8 @@ fn extract_zip_like(archive: &Path, dest: &Path) -> Result<()> {
             .enclosed_name()
             .ok_or_else(|| BgmmError::msg(format!("zip entry has unsafe path in {}", archive.display())))?
             .to_path_buf();
+        // enclosed_name already blocks zip-slip; re-check for defense in depth.
+        let name = safe_archive_rel_path(&name)?;
         let out = dest.join(&name);
         if entry.is_dir() {
             fs::create_dir_all(&out)?;
@@ -427,17 +440,77 @@ fn extract_tar_gz(archive_path: &Path, dest: &Path) -> Result<()> {
     let file = File::open(archive_path)?;
     let gz = flate2::read::GzDecoder::new(file);
     let mut tar = tar::Archive::new(gz);
-    tar.unpack(dest).map_err(|e| {
+    // Never use Archive::unpack — it does not confine entry paths (zip-slip).
+    let entries = tar.entries().map_err(|e| {
         BgmmError::msg(format!(
-            "tar.gz extract failed {}: {e}",
+            "tar.gz open entries failed {}: {e}",
             archive_path.display()
         ))
     })?;
+    for entry in entries {
+        let mut entry = entry.map_err(|e| {
+            BgmmError::msg(format!(
+                "tar.gz entry read failed {}: {e}",
+                archive_path.display()
+            ))
+        })?;
+        let entry_type = entry.header().entry_type();
+        if entry_type.is_symlink() || entry_type.is_hard_link() {
+            return Err(BgmmError::msg(format!(
+                "tar.gz entry is a symlink/hardlink (rejected) in {}",
+                archive_path.display()
+            )));
+        }
+        let name = entry.path().map_err(|e| {
+            BgmmError::msg(format!(
+                "tar.gz entry path failed {}: {e}",
+                archive_path.display()
+            ))
+        })?;
+        let name = safe_archive_rel_path(&name)?;
+        let out = dest.join(&name);
+        if entry_type.is_dir() {
+            fs::create_dir_all(&out)?;
+            continue;
+        }
+        if let Some(parent) = out.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        let mut outfile = File::create(&out)?;
+        std::io::copy(&mut entry, &mut outfile).map_err(|e| {
+            BgmmError::msg(format!(
+                "tar.gz extract write failed {}: {e}",
+                archive_path.display()
+            ))
+        })?;
+    }
     Ok(())
 }
 
 fn extract_sevenz(archive: &Path, dest: &Path) -> Result<()> {
-    sevenz_rust::decompress_file(archive, dest).map_err(|e| {
+    // Library extract only (also used for 7z SFX payloads). Path-confine every entry;
+    // ignore the library's unsanitized `suggested` path and rebuild from a safe rel path.
+    let dest_root = dest.to_path_buf();
+    sevenz_rust::decompress_file_with_extract_fn(archive, dest, move |entry, reader, _suggested| {
+        let safe = match safe_archive_rel_path(Path::new(entry.name())) {
+            Ok(p) => p,
+            Err(e) => return Err(sevenz_rust::Error::Other(e.to_string().into())),
+        };
+        let out = dest_root.join(&safe);
+        if entry.is_directory() {
+            fs::create_dir_all(&out).map_err(sevenz_rust::Error::io)?;
+            return Ok(true);
+        }
+        if let Some(parent) = out.parent() {
+            fs::create_dir_all(parent).map_err(sevenz_rust::Error::io)?;
+        }
+        let mut file = File::create(&out).map_err(|e| {
+            sevenz_rust::Error::io_msg(e, format!("create {}", out.display()))
+        })?;
+        std::io::copy(reader, &mut file).map_err(sevenz_rust::Error::io)?;
+        Ok(true)
+    })
+    .map_err(|e| {
         BgmmError::msg(format!(
             "7z/sfx extract failed {}: {e}",
             archive.display()
@@ -445,29 +518,21 @@ fn extract_sevenz(archive: &Path, dest: &Path) -> Result<()> {
     })
 }
 
+/// Extract self-extracting archives via **library** 7z parse only.
+///
+/// Residual risk: catalog `sfx_exe` sources that are not valid 7z SFX payloads
+/// cannot be extracted (we never `Command::new(archive)`). Prefer zip/7z in catalog.
 fn extract_sfx_exe(archive: &Path, dest: &Path, logger: &Logger) -> Result<()> {
-    // Many G3 packages are 7z SFX; try sevenz first.
-    if extract_sevenz(archive, dest).is_ok() {
-        return Ok(());
-    }
     logger.info(&format!(
-        "sevenz decode failed for {}; trying silent SFX extract flags",
+        "Extracting SFX via 7z library parse (no process execution): {}",
         archive.display()
     ));
-    // Common 7z SFX silent extract: archive.exe -y -oDEST
-    let status = std::process::Command::new(archive)
-        .arg("-y")
-        .arg(format!("-o{}", dest.display()))
-        .status()
-        .map_err(|e| BgmmError::msg(format!("failed to spawn SFX {}: {e}", archive.display())))?;
-    if status.success() {
-        return Ok(());
-    }
-    Err(BgmmError::msg(format!(
-        "could not extract self-extracting archive {} (exit {:?})",
-        archive.display(),
-        status.code()
-    )))
+    extract_sevenz(archive, dest).map_err(|e| {
+        BgmmError::msg(format!(
+            "{e}; self-extracting exe was not executed (library extract only). \
+             Re-pin as zip/7z if this archive is not a 7z SFX payload."
+        ))
+    })
 }
 
 pub fn extract_archive(
@@ -600,22 +665,216 @@ fn relative_tp2(game_dir: &Path, tp2: &Path) -> Result<String> {
     Ok(rel.to_string_lossy().replace('\\', "/"))
 }
 
-/// Download + verify + extract WeiDU into `bgmm-data/tools/weidu/`.
-pub fn ensure_weidu_tool(paths: &PortablePaths, logger: &Logger) -> Result<(PathBuf, Vec<PrepareStep>)> {
-    let mut steps = Vec::new();
-    if let Ok(existing) = crate::weidu::find_weidu(paths) {
-        steps.push(PrepareStep {
-            kind: "tool".into(),
-            id: "weidu".into(),
-            status: "ready".into(),
-            message: format!("WeiDU already present at {}", existing.display()),
-            path: Some(existing.display().to_string()),
-        });
-        return Ok((existing, steps));
-    }
+fn weidu_content_dir(paths: &PortablePaths, archive_sha256: &str) -> PathBuf {
+    paths.weidu_dir().join(archive_sha256)
+}
 
+fn is_weidu_bin_filename(name: &str) -> bool {
+    matches!(
+        name.to_ascii_lowercase().as_str(),
+        "weidu" | "weidu.exe" | "weidu64" | "weidu64.exe"
+    )
+}
+
+fn find_weidu_binary_in(dir: &Path) -> Result<PathBuf> {
+    let candidates = [
+        dir.join("weidu"),
+        dir.join("WeiDU"),
+        dir.join("weidu.exe"),
+        dir.join("WeiDU.exe"),
+        dir.join("weidu64"),
+        dir.join("weidu64.exe"),
+    ];
+    for c in candidates {
+        if c.is_file() {
+            return Ok(c);
+        }
+    }
+    if dir.is_dir() {
+        for entry in walkdir::WalkDir::new(dir).max_depth(3) {
+            let entry = entry.map_err(|e| BgmmError::msg(e.to_string()))?;
+            let name = entry.file_name().to_string_lossy();
+            if entry.file_type().is_file() && is_weidu_bin_filename(&name) {
+                return Ok(entry.path().to_path_buf());
+            }
+        }
+    }
+    Err(BgmmError::WeiduMissing(dir.display().to_string()))
+}
+
+fn weidu_manifest_path(content_dir: &Path) -> PathBuf {
+    content_dir.join(WEIDU_PIN_MANIFEST)
+}
+
+fn write_weidu_manifest(content_dir: &Path, archive_sha256: &str, bin: &Path) -> Result<()> {
+    let rel = bin
+        .strip_prefix(content_dir)
+        .map_err(|_| BgmmError::msg("WeiDU binary outside content-addressed extract dir"))?;
+    let binary_sha256 = sha256_file(bin)?;
+    let manifest = WeiduPinManifest {
+        archive_sha256: archive_sha256.to_ascii_lowercase(),
+        binary_rel: rel.to_string_lossy().replace('\\', "/"),
+        binary_sha256,
+    };
+    let text = serde_json::to_string_pretty(&manifest)?;
+    fs::write(weidu_manifest_path(content_dir), text)?;
+    Ok(())
+}
+
+fn read_weidu_manifest(content_dir: &Path) -> Result<WeiduPinManifest> {
+    let text = fs::read_to_string(weidu_manifest_path(content_dir))?;
+    let manifest: WeiduPinManifest = serde_json::from_str(&text)?;
+    Ok(manifest)
+}
+
+/// Remove leftover WeiDU-named binaries outside the current content-addressed pin dir.
+fn purge_unexpected_weidu_binaries(
+    paths: &PortablePaths,
+    archive_sha256: &str,
+    logger: &Logger,
+) -> Result<()> {
+    let root = paths.weidu_dir();
+    let allowed = weidu_content_dir(paths, archive_sha256);
+    if !root.is_dir() {
+        return Ok(());
+    }
+    let mut unexpected = Vec::new();
+    for entry in walkdir::WalkDir::new(&root).max_depth(4) {
+        let entry = entry.map_err(|e| BgmmError::msg(e.to_string()))?;
+        if !entry.file_type().is_file() {
+            continue;
+        }
+        let name = entry.file_name().to_string_lossy();
+        if !is_weidu_bin_filename(&name) {
+            continue;
+        }
+        if entry.path().starts_with(&allowed) {
+            continue;
+        }
+        unexpected.push(entry.path().to_path_buf());
+    }
+    for path in unexpected {
+        logger.info(&format!(
+            "Removing unexpected WeiDU binary outside pinned extract: {}",
+            path.display()
+        ));
+        let _ = fs::remove_file(&path);
+    }
+    Ok(())
+}
+
+/// Refuse unexpected WeiDU-named binaries outside the catalog pin extract dir.
+pub fn refuse_unexpected_weidu_binaries(paths: &PortablePaths, archive_sha256: &str) -> Result<()> {
+    let root = paths.weidu_dir();
+    let allowed = weidu_content_dir(paths, archive_sha256);
+    if !root.is_dir() {
+        return Ok(());
+    }
+    for entry in walkdir::WalkDir::new(&root).max_depth(4) {
+        let entry = entry.map_err(|e| BgmmError::msg(e.to_string()))?;
+        if !entry.file_type().is_file() {
+            continue;
+        }
+        let name = entry.file_name().to_string_lossy();
+        if !is_weidu_bin_filename(&name) {
+            continue;
+        }
+        if entry.path().starts_with(&allowed) {
+            continue;
+        }
+        return Err(BgmmError::msg(format!(
+            "refusing unexpected WeiDU binary at {} — only catalog-pinned extract under tools/weidu/{archive_sha256}/ is allowed",
+            entry.path().display()
+        )));
+    }
+    Ok(())
+}
+
+fn load_verified_weidu_from_pin(content_dir: &Path, archive_sha256: &str) -> Result<PathBuf> {
+    let manifest = read_weidu_manifest(content_dir)?;
+    if manifest.archive_sha256 != archive_sha256.to_ascii_lowercase() {
+        return Err(BgmmError::msg(format!(
+            "WeiDU pin manifest archive SHA mismatch: expected {archive_sha256}, got {}",
+            manifest.archive_sha256
+        )));
+    }
+    // Confine binary_rel under content_dir (reject absolute / .. in manifest).
+    let bin = crate::path_guard::confine_under_root(content_dir, &manifest.binary_rel)?;
+    if artifact_missing_or_unreadable(&bin) {
+        return Err(BgmmError::WeiduMissing(bin.display().to_string()));
+    }
+    let actual = sha256_file(&bin)?;
+    if actual != manifest.binary_sha256 {
+        return Err(BgmmError::msg(format!(
+            "WeiDU binary SHA-256 mismatch before run: expected {}, got {} ({})",
+            manifest.binary_sha256,
+            actual,
+            bin.display()
+        )));
+    }
+    Ok(bin)
+}
+
+/// Resolve the catalog-pinned WeiDU binary and re-hash it. Errors if missing or tampered.
+pub fn resolve_verified_weidu(paths: &PortablePaths) -> Result<PathBuf> {
     let bundle = CatalogBundle::load_embedded()?;
     let source = tool_sources(&bundle, "weidu")?;
+    refuse_unexpected_weidu_binaries(paths, &source.sha256)?;
+    let content_dir = weidu_content_dir(paths, &source.sha256);
+    load_verified_weidu_from_pin(&content_dir, &source.sha256)
+}
+
+/// Re-verify the on-disk WeiDU binary against the content-addressed pin + catalog archive SHA.
+/// Call before every WeiDU spawn.
+pub fn verify_weidu_for_spawn(paths: &PortablePaths, weidu_bin: &Path) -> Result<()> {
+    let expected = resolve_verified_weidu(paths)?;
+    let left = fs::canonicalize(weidu_bin).unwrap_or_else(|_| weidu_bin.to_path_buf());
+    let right = fs::canonicalize(&expected).unwrap_or_else(|_| expected.clone());
+    if left != right {
+        return Err(BgmmError::msg(format!(
+            "refusing to spawn unexpected WeiDU binary {} (pinned extract is {})",
+            weidu_bin.display(),
+            expected.display()
+        )));
+    }
+    Ok(())
+}
+
+/// Download + verify + extract WeiDU into content-addressed `tools/weidu/<archive-sha256>/`.
+pub fn ensure_weidu_tool(paths: &PortablePaths, logger: &Logger) -> Result<(PathBuf, Vec<PrepareStep>)> {
+    let mut steps = Vec::new();
+    let bundle = CatalogBundle::load_embedded()?;
+    let source = tool_sources(&bundle, "weidu")?;
+    let content_dir = weidu_content_dir(paths, &source.sha256);
+    fs::create_dir_all(paths.weidu_dir())?;
+
+    // Prefer an already-verified content-addressed extract (re-hash binary).
+    if content_dir.is_dir() {
+        match load_verified_weidu_from_pin(&content_dir, &source.sha256) {
+            Ok(existing) => {
+                purge_unexpected_weidu_binaries(paths, &source.sha256, logger)?;
+                refuse_unexpected_weidu_binaries(paths, &source.sha256)?;
+                steps.push(PrepareStep {
+                    kind: "tool".into(),
+                    id: "weidu".into(),
+                    status: "ready".into(),
+                    message: format!(
+                        "WeiDU re-verified (SHA-256) at {}",
+                        existing.display()
+                    ),
+                    path: Some(existing.display().to_string()),
+                });
+                return Ok((existing, steps));
+            }
+            Err(e) => {
+                logger.info(&format!(
+                    "Pinned WeiDU extract failed re-verify ({e}); re-extracting"
+                ));
+                let _ = fs::remove_dir_all(&content_dir);
+            }
+        }
+    }
+
     // Tools stay in portable bgmm-data; mod archives go under the Active copy.
     let (archive, dl_step) = ensure_downloaded(&paths.downloads_dir(), &source, logger)?;
     steps.push(dl_step);
@@ -624,12 +883,11 @@ pub fn ensure_weidu_tool(paths: &PortablePaths, logger: &Logger) -> Result<(Path
         return Err(av_block_missing_artifact("WeiDU download archive", &archive));
     }
 
-    let extract_to = paths.weidu_dir();
-    clear_dir(&extract_to)?;
+    clear_dir(&content_dir)?;
     extract_archive(
         &archive,
         source.archive_type.as_deref(),
-        &extract_to,
+        &content_dir,
         logger,
     )
     .map_err(|e| {
@@ -643,27 +901,33 @@ pub fn ensure_weidu_tool(paths: &PortablePaths, logger: &Logger) -> Result<(Path
         kind: "extract".into(),
         id: "weidu".into(),
         status: "extracted".into(),
-        message: format!("Extracted WeiDU into {}", extract_to.display()),
-        path: Some(extract_to.display().to_string()),
+        message: format!("Extracted WeiDU into {}", content_dir.display()),
+        path: Some(content_dir.display().to_string()),
     });
 
-    let bin = crate::weidu::find_weidu(paths).map_err(|_| {
+    let bin = find_weidu_binary_in(&content_dir).map_err(|_| {
         av_block_missing_artifact(
             "WeiDU binary (after download/extract)",
-            &extract_to,
+            &content_dir,
         )
     })?;
     if artifact_missing_or_unreadable(&bin) {
         return Err(av_block_missing_artifact("WeiDU binary", &bin));
     }
+    write_weidu_manifest(&content_dir, &source.sha256, &bin)?;
+    purge_unexpected_weidu_binaries(paths, &source.sha256, logger)?;
+    refuse_unexpected_weidu_binaries(paths, &source.sha256)?;
+
+    // Re-hash once after writing the pin (matches "before every run").
+    let verified = load_verified_weidu_from_pin(&content_dir, &source.sha256)?;
     steps.push(PrepareStep {
         kind: "tool".into(),
         id: "weidu".into(),
         status: "ready".into(),
-        message: format!("WeiDU ready at {}", bin.display()),
-        path: Some(bin.display().to_string()),
+        message: format!("WeiDU ready and pinned at {}", verified.display()),
+        path: Some(verified.display().to_string()),
     });
-    Ok((bin, steps))
+    Ok((verified, steps))
 }
 
 /// Download, verify, extract, and stage a single catalog mod into the clone.
@@ -676,6 +940,7 @@ pub fn prepare_one_mod(
     logger: &Logger,
 ) -> Result<Vec<PrepareStep>> {
     assert_not_original(game_dir, sources)?;
+    assert_configured_clone(game_dir, sources)?;
     let downloads_dir = clone_downloads_dir(game_dir);
     let staging_root = clone_staging_dir(game_dir);
     fs::create_dir_all(&downloads_dir)?;
@@ -734,6 +999,7 @@ pub fn prepare_mods_for_install(
     logger: &Logger,
 ) -> Result<PrepareResult> {
     assert_not_original(game_dir, sources)?;
+    assert_configured_clone(game_dir, sources)?;
     if !game_dir.is_dir() {
         return Err(BgmmError::msg(format!(
             "clone game dir missing: {}",
@@ -840,5 +1106,133 @@ mod tests {
         let text = err.to_string();
         assert!(text.starts_with("AV_BLOCK:"));
         assert!(text.contains("Windows Defender") || text.contains("quarantined"));
+    }
+
+    #[test]
+    fn tar_gz_rejects_zip_slip_and_symlinks() {
+        let dir = temp_dir().join(format!("bgmm-tar-slip-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&dir).unwrap();
+        let logger = {
+            let paths = PortablePaths::resolve(Some(dir.join("app"))).unwrap();
+            paths.ensure_layout().unwrap();
+            crate::logging::Logger::open(&paths).unwrap()
+        };
+
+        // Zip-slip: craft a raw ustar header (tar::Builder refuses `..` paths).
+        let slip = dir.join("slip.tar.gz");
+        {
+            let file = File::create(&slip).unwrap();
+            let mut enc = flate2::write::GzEncoder::new(file, flate2::Compression::default());
+            let mut header = [0u8; 512];
+            let name = b"../evil.txt";
+            header[..name.len()].copy_from_slice(name);
+            // mode, uid, gid, size=4, mtime — octal ASCII fields
+            header[100..108].copy_from_slice(b"0000644\0");
+            header[108..116].copy_from_slice(b"0000000\0");
+            header[116..124].copy_from_slice(b"0000000\0");
+            header[124..136].copy_from_slice(b"00000000004\0");
+            header[136..148].copy_from_slice(b"00000000000\0");
+            header[156] = b'0'; // regular file
+            header[257..262].copy_from_slice(b"ustar");
+            header[263] = b'0';
+            header[264] = b'0';
+            // checksum over header with checksum field as spaces
+            header[148..156].copy_from_slice(b"        ");
+            let sum: u32 = header.iter().map(|b| *b as u32).sum();
+            let checksum = format!("{sum:06o}\0 ");
+            header[148..156].copy_from_slice(checksum.as_bytes());
+            use std::io::Write as _;
+            enc.write_all(&header).unwrap();
+            enc.write_all(b"evil").unwrap();
+            enc.write_all(&[0u8; 512 - 4]).unwrap(); // pad file to 512
+            enc.write_all(&[0u8; 1024]).unwrap(); // two zero blocks end
+            enc.finish().unwrap();
+        }
+        let out = dir.join("out-slip");
+        let err = extract_archive(&slip, Some("tar_gz"), &out, &logger).unwrap_err();
+        assert!(
+            err.to_string().contains("..") || err.to_string().contains("escapes"),
+            "unexpected err: {err}"
+        );
+
+        // Symlink entry
+        let link_arch = dir.join("link.tar.gz");
+        {
+            let file = File::create(&link_arch).unwrap();
+            let enc = flate2::write::GzEncoder::new(file, flate2::Compression::default());
+            let mut builder = tar::Builder::new(enc);
+            let mut header = tar::Header::new_gnu();
+            header.set_entry_type(tar::EntryType::Symlink);
+            header.set_size(0);
+            header.set_mode(0o777);
+            header.set_cksum();
+            builder
+                .append_link(&mut header, "link-name", "/tmp/evil")
+                .unwrap();
+            builder.finish().unwrap();
+        }
+        let out2 = dir.join("out-link");
+        let err2 = extract_archive(&link_arch, Some("tar_gz"), &out2, &logger).unwrap_err();
+        assert!(
+            err2.to_string().to_ascii_lowercase().contains("symlink"),
+            "unexpected err: {err2}"
+        );
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn weidu_pin_rehash_detects_tamper_and_refuses_unexpected() {
+        let root = temp_dir().join(format!("bgmm-weidu-pin-{}", uuid::Uuid::new_v4()));
+        let paths = PortablePaths::resolve(Some(root.clone())).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = crate::logging::Logger::open(&paths).unwrap();
+
+        let archive_sha = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+        let content_dir = paths.weidu_dir().join(archive_sha);
+        fs::create_dir_all(&content_dir).unwrap();
+        let bin = content_dir.join("weidu");
+        fs::write(&bin, b"good-weidu-bytes").unwrap();
+        write_weidu_manifest(&content_dir, archive_sha, &bin).unwrap();
+
+        // Happy path re-hash
+        let ok = load_verified_weidu_from_pin(&content_dir, archive_sha).unwrap();
+        assert_eq!(ok, bin);
+
+        // Tamper binary
+        fs::write(&bin, b"evil-weidu-bytes").unwrap();
+        let err = load_verified_weidu_from_pin(&content_dir, archive_sha).unwrap_err();
+        assert!(err.to_string().contains("SHA-256 mismatch"));
+
+        // Restore + plant unexpected binary at tools/weidu root
+        fs::write(&bin, b"good-weidu-bytes").unwrap();
+        write_weidu_manifest(&content_dir, archive_sha, &bin).unwrap();
+        let unexpected = paths.weidu_dir().join("weidu");
+        fs::write(&unexpected, b"planted").unwrap();
+        let refuse = refuse_unexpected_weidu_binaries(&paths, archive_sha).unwrap_err();
+        assert!(refuse.to_string().contains("unexpected WeiDU"));
+        purge_unexpected_weidu_binaries(&paths, archive_sha, &logger).unwrap();
+        refuse_unexpected_weidu_binaries(&paths, archive_sha).unwrap();
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn sfx_extract_does_not_spawn_archive_process() {
+        // Non-7z bytes must fail via library path (never Command::new(archive)).
+        let dir = temp_dir().join(format!("bgmm-sfx-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&dir).unwrap();
+        let fake = dir.join("mod.exe");
+        fs::write(&fake, b"MZ-not-a-real-sfx").unwrap();
+        let logger = {
+            let paths = PortablePaths::resolve(Some(dir.join("app"))).unwrap();
+            paths.ensure_layout().unwrap();
+            crate::logging::Logger::open(&paths).unwrap()
+        };
+        let err = extract_archive(&fake, Some("sfx_exe"), &dir.join("out"), &logger).unwrap_err();
+        let msg = err.to_string();
+        assert!(
+            msg.contains("library extract") || msg.contains("7z/sfx extract failed"),
+            "unexpected: {msg}"
+        );
+        let _ = fs::remove_dir_all(dir);
     }
 }

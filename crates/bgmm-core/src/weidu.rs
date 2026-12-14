@@ -19,6 +19,7 @@ use crate::download::{self, PrepareResult, PrepareStep};
 use crate::error::{BgmmError, Result};
 use crate::game::{assert_not_original, SourcePaths};
 use crate::logging::Logger;
+use crate::path_guard::{assert_configured_clone, confine_under_root};
 use crate::paths::PortablePaths;
 
 /// Live line from WeiDU stdout/stderr (and installer notes), for Logs UI streaming.
@@ -414,35 +415,10 @@ fn failure_run_result(
     }
 }
 
-/// Resolve pinned WeiDU binary under `bgmm-data/tools/weidu/`.
+/// Resolve the catalog-pinned, content-addressed WeiDU binary (re-hashes on success).
+/// Does **not** accept arbitrary binaries under `tools/weidu/` — only the pin dir.
 pub fn find_weidu(paths: &PortablePaths) -> Result<PathBuf> {
-    let dir = paths.weidu_dir();
-    let candidates = [
-        dir.join("weidu"),
-        dir.join("WeiDU"),
-        dir.join("weidu.exe"),
-        dir.join("WeiDU.exe"),
-        dir.join("weidu64"),
-        dir.join("weidu64.exe"),
-    ];
-    for c in candidates {
-        if c.is_file() {
-            return Ok(c);
-        }
-    }
-    // Also accept a single nested extract folder from the official zip.
-    if dir.is_dir() {
-        for entry in walkdir::WalkDir::new(&dir).max_depth(3) {
-            let entry = entry.map_err(|e| BgmmError::msg(e.to_string()))?;
-            let name = entry.file_name().to_string_lossy().to_ascii_lowercase();
-            if entry.file_type().is_file()
-                && (name == "weidu" || name == "weidu.exe" || name == "weidu64" || name == "weidu64.exe")
-            {
-                return Ok(entry.path().to_path_buf());
-            }
-        }
-    }
-    Err(BgmmError::WeiduMissing(dir.display().to_string()))
+    download::resolve_verified_weidu(paths)
 }
 
 /// Build a smoke-install plan for catalog-reviewed mods only.
@@ -456,6 +432,7 @@ pub fn plan_smoke_install(
     force_defaults: bool,
 ) -> Result<WeiduPlan> {
     assert_not_original(game_dir, sources)?;
+    assert_configured_clone(game_dir, sources)?;
     if !game_dir.is_dir() {
         return Err(BgmmError::msg(format!(
             "clone game dir missing: {}",
@@ -674,13 +651,17 @@ pub fn run_plan(
             continue;
         }
 
-        if !plan.weidu_bin.is_file()
-            || crate::download::artifact_missing_or_unreadable(&plan.weidu_bin)
-        {
-            let error = BgmmError::antivirus_likely_blocked(format!(
-                "WeiDU missing or unreadable at {} — antivirus may have quarantined it after download.",
-                plan.weidu_bin.display()
-            ));
+        if let Err(e) = download::verify_weidu_for_spawn(paths, &plan.weidu_bin) {
+            let error = if e.to_string().to_ascii_lowercase().contains("missing")
+                || download::artifact_missing_or_unreadable(&plan.weidu_bin)
+            {
+                BgmmError::antivirus_likely_blocked(format!(
+                    "WeiDU missing, unreadable, or failed hash re-verify at {} ({e}) — antivirus may have quarantined it after download.",
+                    plan.weidu_bin.display()
+                ))
+            } else {
+                e
+            };
             let remaining_mod_ids: Vec<String> = plan.batches[idx + 1..]
                 .iter()
                 .map(|b| b.mod_id.clone())
@@ -698,7 +679,29 @@ pub fn run_plan(
             });
         }
 
-        let tp2 = plan.game_dir.join(&batch.tp2_rel_path);
+        let tp2 = match confine_under_root(&plan.game_dir, &batch.tp2_rel_path) {
+            Ok(p) => p,
+            Err(e) => {
+                let remaining_mod_ids: Vec<String> = plan.batches[idx + 1..]
+                    .iter()
+                    .map(|b| b.mod_id.clone())
+                    .collect();
+                return Ok(RunPlanOutcome::Failed {
+                    weidu: WeiduRunResult {
+                        plan: plan.clone(),
+                        dry_run,
+                        executed,
+                    },
+                    error: BgmmError::msg(format!(
+                        "tp2 path for `{}` rejected (must stay under game dir): {e}",
+                        batch.mod_id
+                    )),
+                    failed_mod_id: batch.mod_id.clone(),
+                    installed_before,
+                    remaining_mod_ids,
+                });
+            }
+        };
         if !tp2.is_file() {
             let error = BgmmError::msg(format!(
                 "staged tp2 missing for `{}` at {} — download/extract failed or was skipped",
@@ -939,6 +942,7 @@ pub fn install_mods(
     stdin_slot: Option<&WeiduStdinSlot>,
 ) -> Result<InstallRunResult> {
     assert_not_original(game_dir, sources)?;
+    assert_configured_clone(game_dir, sources)?;
     if mod_ids.is_empty() {
         return Err(BgmmError::msg(
             "no mods selected to install — pick catalog mods first",
@@ -1147,6 +1151,7 @@ pub fn uninstall_mods(
         }
     };
     assert_not_original(game_dir, sources)?;
+    assert_configured_clone(game_dir, sources)?;
     if mod_ids.is_empty() {
         return Ok(UninstallRunResult {
             ok: true,
@@ -1158,6 +1163,7 @@ pub fn uninstall_mods(
     let weidu_bin = download::ensure_weidu_tool(paths, logger)
         .map(|(bin, _)| bin)
         .or_else(|_| find_weidu(paths))?;
+    download::verify_weidu_for_spawn(paths, &weidu_bin)?;
 
     let log_path = game_dir.join("WeiDU.log");
     let snapshot = if log_path.is_file() {
@@ -1218,7 +1224,11 @@ pub fn uninstall_mods(
         let debug_log = paths
             .logs_dir()
             .join(format!("weidu_uninstall_{mod_id}.debug"));
-        let tp2 = game_dir.join(&tp2_rel);
+        let tp2 = confine_under_root(game_dir, &tp2_rel).map_err(|e| {
+            BgmmError::msg(format!(
+                "uninstall tp2 for `{mod_id}` rejected (must stay under game dir): {e}"
+            ))
+        })?;
         let command = format!(
             "\"{bin}\" --game \"{game}\" --use-lang \"{lang}\" --language {lang_idx} --force-uninstall-list {comps} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{tp2}\"",
             bin = weidu_bin.display(),
@@ -1231,13 +1241,15 @@ pub fn uninstall_mods(
         );
         emit(&format!("WeiDU uninstall: {command}"));
 
-        if !weidu_bin.is_file()
-            || crate::download::artifact_missing_or_unreadable(&weidu_bin)
-        {
-            return Err(BgmmError::antivirus_likely_blocked(format!(
-                "WeiDU missing or unreadable at {} — cannot abort/uninstall.",
-                weidu_bin.display()
-            )));
+        if let Err(e) = download::verify_weidu_for_spawn(paths, &weidu_bin) {
+            return Err(if download::artifact_missing_or_unreadable(&weidu_bin) {
+                BgmmError::antivirus_likely_blocked(format!(
+                    "WeiDU missing, unreadable, or failed hash re-verify at {} ({e}) — cannot abort/uninstall.",
+                    weidu_bin.display()
+                ))
+            } else {
+                e
+            });
         }
         if !tp2.is_file() {
             executed.push(WeiduExecStatus {
@@ -1448,6 +1460,70 @@ mod tests {
         )
         .unwrap();
         assert!(!interactive.commands[0].contains("--force-install-list"));
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn plan_rejects_unconfigured_or_mismatched_clone() {
+        let base = temp_dir().join(format!("bgmm-weidu-clone-{}", uuid::Uuid::new_v4()));
+        let clone = base.join("clone");
+        let other = base.join("other");
+        fs::create_dir_all(&clone).unwrap();
+        fs::create_dir_all(&other).unwrap();
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+
+        let unset = SourcePaths::default();
+        let err = plan_smoke_install(
+            &paths,
+            &unset,
+            &clone,
+            &["dlcmerger".into()],
+            "en",
+            true,
+        )
+        .unwrap_err();
+        assert!(
+            err.to_string().contains("no Active copy")
+                || err.to_string().contains("configured"),
+            "unexpected: {err}"
+        );
+
+        let sources = SourcePaths {
+            bgee_original: None,
+            bg2ee_original: None,
+            bgee_clone: Some(clone),
+            bg2ee_clone: None,
+        };
+        let err2 = plan_smoke_install(
+            &paths,
+            &sources,
+            &other,
+            &["dlcmerger".into()],
+            "en",
+            true,
+        )
+        .unwrap_err();
+        assert!(
+            err2.to_string().contains("must match a configured Active copy"),
+            "unexpected: {err2}"
+        );
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn uninstall_rejects_escaping_tp2_paths() {
+        let base = temp_dir().join(format!("bgmm-uninst-tp2-{}", uuid::Uuid::new_v4()));
+        let clone = base.join("clone");
+        fs::create_dir_all(&clone).unwrap();
+        fs::write(
+            clone.join("WeiDU.log"),
+            "~../evil.tp2~ #0 #0 // evil\n~ /tmp/evil.tp2~ #0 #1 // abs\n",
+        )
+        .unwrap();
+        // Skip full uninstall (needs WeiDU binary); unit-test confinement used by uninstall.
+        assert!(confine_under_root(&clone, "../evil.tp2").is_err());
+        assert!(confine_under_root(&clone, "/tmp/evil.tp2").is_err());
         let _ = fs::remove_dir_all(base);
     }
 

@@ -17,6 +17,7 @@ pub mod error;
 pub mod game;
 pub mod link_health;
 pub mod logging;
+pub mod path_guard;
 pub mod paths;
 pub mod presets;
 pub mod profile;
@@ -33,6 +34,7 @@ pub use config::AppConfig;
 pub use download::{prepare_mods_for_install, PrepareResult, PrepareStep};
 pub use error::{BgmmError, Result};
 pub use game::{validate_clone_destination, GameId, GameValidation, SourcePaths};
+pub use path_guard::{assert_configured_clone, confine_under_root};
 pub use link_health::{
     format_broken_link_report, load_cached_health, probe_catalog_links,
     probe_catalog_links_with_progress, report_broken_links, BrokenLinkReportResult,
