@@ -1,6 +1,65 @@
-:root {
+/* Night mode is the default (matches config night_mode default ON). */
+:root,
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --bg0: #141c22;
+  --bg1: #0e1419;
+  --bg-glow-a: #1c3038;
+  --bg-glow-b: #2a241c;
+  --ink: #e6edf2;
+  --muted: #9aabba;
+  --line: #3a4b58;
+  --accent: #4a9eae;
+  --accent-2: #d4784a;
+  --ok: #5cba7a;
+  --bad: #d07070;
+  --warn: #c9a04a;
+  --panel: rgba(24, 32, 40, 0.88);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --surface: #1a242c;
+  --surface-2: #152028;
+  --btn-bg: #24313a;
+  --tab-bg: #1e2a32;
+  --tab-locked-bg: #1a232a;
+  --tab-locked-line: #3a4b58;
+  --tab-locked-ink: #7a8c9a;
+  --input-bg: #1a242c;
+  --pill-bg: #24313a;
+  --pill-ok-bg: #1a3224;
+  --pill-ok-line: #3d6b4e;
+  --pill-warn-bg: #32261e;
+  --pill-warn-line: #8a6148;
+  --pill-accent-bg: #1a2e34;
+  --pill-accent-line: #4a7a86;
+  --status-bg: #1a3224;
+  --status-line: #3d6b4e;
+  --status-bad-bg: #322020;
+  --status-bad-line: #7a4545;
+  --danger-hover: #322020;
+  --soft-bad-bg: #2a1e1e;
+  --soft-bad-line: #7a5050;
+  --soft-warn-bg: #2a2618;
+  --soft-warn-line: #7a6a40;
+  --soft-info-bg: #1a2430;
+  --soft-info-line: #4a6480;
+  --focus-tint: rgba(74, 158, 174, 0.12);
+  --modal-scrim: rgba(6, 10, 14, 0.62);
+  --tip-bg: #0e161c;
+  --tip-ink: #e6edf2;
+  --code-bg: #0a1014;
+  --code-ink: #d7e4ec;
+  --on-accent: #fff;
+  --bar-track: #2a3842;
+  --ipd-live-line: #4a6e7a;
+  --install-bar: #5a8fa0;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
   --bg0: #d9e2ea;
   --bg1: #f3f6f8;
+  --bg-glow-a: #c7d8e4;
+  --bg-glow-b: #d7cfc2;
   --ink: #152029;
   --muted: #4d5d6b;
   --line: #b7c5d1;
@@ -8,13 +67,53 @@
   --accent-2: #c45c26;
   --ok: #1f6b3a;
   --bad: #8f1f1f;
+  --warn: #b58100;
   --panel: rgba(255, 255, 255, 0.78);
   --shadow: 0 10px 30px rgba(21, 32, 41, 0.08);
+  --surface: #fff;
+  --surface-2: #f7fafc;
+  --btn-bg: #e8eef2;
+  --tab-bg: #eef3f6;
+  --tab-locked-bg: #e4eaef;
+  --tab-locked-line: #c5d0d9;
+  --tab-locked-ink: #6a7a88;
+  --input-bg: #fff;
+  --pill-bg: #edf2f5;
+  --pill-ok-bg: #e4f0e7;
+  --pill-ok-line: #9fc3a8;
+  --pill-warn-bg: #f7ece7;
+  --pill-warn-line: #d4a890;
+  --pill-accent-bg: #e4eef0;
+  --pill-accent-line: #8fb4bc;
+  --status-bg: #e7f0e9;
+  --status-line: #b7d0be;
+  --status-bad-bg: #f6ecec;
+  --status-bad-line: #d4a3a3;
+  --danger-hover: #f6ecec;
+  --soft-bad-bg: #f8ecec;
+  --soft-bad-line: #d4a0a0;
+  --soft-warn-bg: #f8f4e8;
+  --soft-warn-line: #d4c49a;
+  --soft-info-bg: #eef3f8;
+  --soft-info-line: #a0b8d4;
+  --focus-tint: rgba(15, 95, 110, 0.06);
+  --modal-scrim: rgba(21, 32, 41, 0.45);
+  --tip-bg: #1a2832;
+  --tip-ink: #e8eef2;
+  --code-bg: #132029;
+  --code-ink: #d7e4ec;
+  --on-accent: #fff;
+  --bar-track: #d9e3ea;
+  --ipd-live-line: #9eb9c4;
+  --install-bar: #3d6f82;
+}
+
+:root {
   font-family: "Trebuchet MS", "Segoe UI", "Helvetica Neue", sans-serif;
   color: var(--ink);
   background:
-    radial-gradient(1200px 500px at 10% -10%, #c7d8e4 0%, transparent 55%),
-    radial-gradient(900px 400px at 90% 0%, #d7cfc2 0%, transparent 50%),
+    radial-gradient(1200px 500px at 10% -10%, var(--bg-glow-a) 0%, transparent 55%),
+    radial-gradient(900px 400px at 90% 0%, var(--bg-glow-b) 0%, transparent 50%),
     linear-gradient(180deg, var(--bg0), var(--bg1));
   line-height: 1.45;
 }
@@ -61,8 +160,35 @@ h1 {
   letter-spacing: -0.02em;
 }
 
+.header-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.theme-toggle input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--accent);
+  margin: 0;
+  cursor: pointer;
+}
+
 .header-count {
-  margin: 0.35rem 0 0;
+  margin: 0;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.72rem;
@@ -108,7 +234,7 @@ h1 {
 
 .tab {
   border: 1px solid var(--line);
-  background: #eef3f6;
+  background: var(--tab-bg);
   color: var(--ink);
   border-radius: 999px;
   padding: 0.45rem 0.9rem;
@@ -119,7 +245,7 @@ h1 {
 .tab.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .tab.locked,
@@ -127,15 +253,15 @@ h1 {
   opacity: 0.45;
   cursor: not-allowed;
   color: var(--muted);
-  background: #e4eaef;
-  border-color: #c5d0d9;
+  background: var(--tab-locked-bg);
+  border-color: var(--tab-locked-line);
 }
 
 .tab.locked.active,
 .tab[aria-disabled="true"].active {
-  background: #c5d0d9;
-  border-color: #c5d0d9;
-  color: #6a7a88;
+  background: var(--tab-locked-line);
+  border-color: var(--tab-locked-line);
+  color: var(--tab-locked-ink);
 }
 
 .tab-aside {
@@ -234,7 +360,7 @@ h1 {
 }
 
 .check.pending {
-  color: #b58100;
+  color: var(--warn);
 }
 
 .check.bad {
@@ -253,7 +379,7 @@ button {
   font: inherit;
   border-radius: 8px;
   border: 1px solid var(--line);
-  background: #e8eef2;
+  background: var(--btn-bg);
   color: var(--ink);
   padding: 0.45rem 0.8rem;
   cursor: pointer;
@@ -267,21 +393,21 @@ button:disabled {
 button.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 button.secondary {
-  background: #fff;
+  background: var(--surface);
 }
 
 button.danger {
-  background: #fff;
+  background: var(--surface);
   border-color: var(--bad);
   color: var(--bad);
 }
 
 button.danger:hover:not(:disabled) {
-  background: #f6ecec;
+  background: var(--danger-hover);
 }
 
 .install-failure-why {
@@ -289,7 +415,7 @@ button.danger:hover:not(:disabled) {
   padding: 0.65rem 0.75rem;
   border: 1px solid var(--line);
   border-left: 3px solid var(--bad);
-  background: #f7fafc;
+  background: var(--surface-2);
   color: var(--ink);
   white-space: pre-wrap;
   word-break: break-word;
@@ -361,7 +487,7 @@ textarea {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0.45rem 0.6rem;
-  background: #fff;
+  background: var(--input-bg);
   color: var(--ink);
 }
 
@@ -401,20 +527,20 @@ textarea {
 }
 
 .pill.ok {
-  background: #e4f0e7;
-  border-color: #9fc3a8;
+  background: var(--pill-ok-bg);
+  border-color: var(--pill-ok-line);
   color: var(--ok);
 }
 
 .pill.warn {
-  background: #f7ece7;
-  border-color: #d4a890;
+  background: var(--pill-warn-bg);
+  border-color: var(--pill-warn-line);
   color: var(--accent-2);
 }
 
 .pill.accent {
-  background: #e4eef0;
-  border-color: #8fb4bc;
+  background: var(--pill-accent-bg);
+  border-color: var(--pill-accent-line);
   color: var(--accent);
 }
 
@@ -439,7 +565,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #fff;
+  background: var(--surface);
   color: var(--accent);
   cursor: pointer;
   user-select: none;
@@ -454,8 +580,8 @@ textarea {
   max-width: 18rem;
   padding: 0.55rem 0.7rem;
   border-radius: 8px;
-  background: #1a2832;
-  color: #e8eef2;
+  background: var(--tip-bg);
+  color: var(--tip-ink);
   font-size: 0.8rem;
   font-weight: 400;
   line-height: 1.35;
@@ -470,7 +596,7 @@ button .info-tip-btn {
   width: 1rem;
   height: 1rem;
   font-size: 0.65rem;
-  background: rgba(255, 255, 255, 0.85);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
 }
 
 .panel-aside {
@@ -504,15 +630,15 @@ button .info-tip-btn {
   margin-left: 1.75rem;
   padding: 0.65rem 0.75rem;
   border-radius: 10px;
-  border: 1px solid #d4a0a0;
-  background: #f8ecec;
+  border: 1px solid var(--soft-bad-line);
+  background: var(--soft-bad-bg);
 }
 
 .mod-row-focus {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 8px;
-  background: rgba(15, 95, 110, 0.06);
+  background: var(--focus-tint);
 }
 
 
@@ -526,7 +652,7 @@ button .info-tip-btn {
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 0.05rem 0.45rem;
-  background: #edf2f5;
+  background: var(--pill-bg);
 }
 
 .form-grid {
@@ -538,8 +664,8 @@ button .info-tip-btn {
   margin-bottom: 0.75rem;
   padding: 0.65rem 0.8rem;
   border-radius: 10px;
-  background: #e7f0e9;
-  border: 1px solid #b7d0be;
+  background: var(--status-bg);
+  border: 1px solid var(--status-line);
 }
 
 .status-row {
@@ -560,8 +686,8 @@ button .info-tip-btn {
 
 /* Errors only — keep default `.status` green for success / progress. */
 .status.bad {
-  background: #f6ecec;
-  border-color: #d4a3a3;
+  background: var(--status-bad-bg);
+  border-color: var(--status-bad-line);
   color: var(--bad);
 }
 
@@ -584,12 +710,12 @@ button.linkish {
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: rgba(21, 32, 41, 0.45);
+  background: var(--modal-scrim);
 }
 
 .modal {
   width: min(32rem, 100%);
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: var(--shadow);
@@ -639,7 +765,7 @@ button.linkish {
   padding: 0.7rem 0.8rem;
   border: 1px solid var(--line);
   border-left: 3px solid var(--bad);
-  background: #f6ecec;
+  background: var(--status-bad-bg);
   color: var(--ink);
   font-size: 0.92rem;
 }
@@ -671,7 +797,7 @@ button.linkish {
   margin-top: 0.85rem;
   padding-top: 0.85rem;
   border-top: 1px solid var(--line);
-  background: #fff;
+  background: var(--surface);
   flex: 0 0 auto;
   position: sticky;
   bottom: 0;
@@ -710,7 +836,7 @@ button.linkish {
   overflow: auto;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #f7fafc;
+  background: var(--surface-2);
 }
 
 .reinstall-row {
@@ -770,8 +896,8 @@ button.linkish {
 }
 
 .code {
-  background: #132029;
-  color: #d7e4ec;
+  background: var(--code-bg);
+  color: var(--code-ink);
   border-radius: 10px;
   padding: 0.85rem;
   overflow: auto;
@@ -790,12 +916,12 @@ button.linkish {
   padding: 0.85rem 0.95rem 1rem;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #f7fafc;
+  background: var(--surface-2);
 }
 
 .ipd-panel.ipd-live {
-  border-color: #9eb9c4;
-  box-shadow: inset 0 0 0 1px rgba(15, 95, 110, 0.08);
+  border-color: var(--ipd-live-line);
+  box-shadow: inset 0 0 0 1px var(--focus-tint);
 }
 
 .ipd-header h3 {
@@ -843,7 +969,7 @@ button.linkish {
 .ipd-bar {
   height: 8px;
   border-radius: 999px;
-  background: #d9e3ea;
+  background: var(--bar-track);
   overflow: hidden;
 }
 
@@ -856,7 +982,7 @@ button.linkish {
 }
 
 .ipd-overall-install .ipd-bar-fill {
-  background: #3d6f82;
+  background: var(--install-bar);
 }
 
 .ipd-overall-overall .ipd-bar-fill {
@@ -895,7 +1021,7 @@ button.linkish {
 }
 
 .ipd-row-active {
-  background: rgba(15, 95, 110, 0.06);
+  background: var(--focus-tint);
 }
 
 .ipd-mod-name {
@@ -937,7 +1063,7 @@ button.linkish {
 }
 
 .ipd-status-skipped {
-  color: #8a7340;
+  color: var(--warn);
 }
 
 .ipd-progress {
@@ -979,7 +1105,7 @@ button.linkish {
   padding: 0.4rem 0.75rem;
   border-radius: 8px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 0.86rem;
   font-weight: 600;
 }
@@ -1004,12 +1130,12 @@ button.linkish {
   padding: 0.85rem 0.95rem;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #f7fafc;
+  background: var(--surface-2);
 }
 
 .change-plan-summary.blocked {
-  border-color: #d4a0a0;
-  background: #f8ecec;
+  border-color: var(--soft-bad-line);
+  background: var(--soft-bad-bg);
 }
 
 .change-plan-path {
@@ -1080,22 +1206,22 @@ button.linkish {
   padding: 0.75rem 0.85rem;
   border-radius: 10px;
   border: 1px solid var(--line);
-  background: #f7fafc;
+  background: var(--surface-2);
 }
 
 .conflict-block.hard {
-  border-color: #d4a0a0;
-  background: #f8ecec;
+  border-color: var(--soft-bad-line);
+  background: var(--soft-bad-bg);
 }
 
 .conflict-block.soft {
-  border-color: #d4c49a;
-  background: #f8f4e8;
+  border-color: var(--soft-warn-line);
+  background: var(--soft-warn-bg);
 }
 
 .conflict-block.cascade {
-  border-color: #a0b8d4;
-  background: #eef3f8;
+  border-color: var(--soft-info-line);
+  background: var(--soft-info-bg);
 }
 
 .conflict-title {
@@ -1182,6 +1308,14 @@ button.linkish {
   .path-row,
   .filters {
     grid-template-columns: 1fr;
+  }
+
+  .header-aside {
+    align-items: flex-start;
+  }
+
+  .header-count {
+    text-align: left;
   }
 
   .tab-aside {
