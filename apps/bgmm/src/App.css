@@ -527,6 +527,22 @@ button .info-tip-btn {
   border: 1px solid #b7d0be;
 }
 
+.status-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.status-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.status-row button {
+  flex: 0 0 auto;
+}
+
 /* Errors only — keep default `.status` green for success / progress. */
 .status.bad {
   background: #f6ecec;

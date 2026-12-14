@@ -53,7 +53,7 @@ pub use resolve::{
 };
 pub use review::ReviewSubmission;
 pub use weidu::{
-    install_mods, uninstall_mods, InstallFailure, InstallRunResult, UninstallRunResult,
-    WeiduStdinSlot,
+    abort_remaining_mod_ids, abort_uninstall_targets, install_mods, uninstall_mods, InstallFailure,
+    InstallRunResult, UninstallRunResult, WeiduStdinSlot,
 };
 pub use weidulog::{InstalledComponent, WeiduLogSnapshot};

@@ -155,6 +155,8 @@ interface InstallRunResult {
   ok: boolean;
   summary: string;
   failure?: InstallFailure | null;
+  /** Cooperative Abort finished current mod and skipped the rest. */
+  cancelled?: boolean;
   installed_this_run?: string[];
   remaining_mod_ids?: string[];
 }
@@ -817,6 +819,16 @@ function App() {
   const [weiduInteractive, setWeiduInteractive] = useState(false);
   /** Allows Install tab while running Catalog → Uninstall with empty selection. */
   const [uninstallOnlySession, setUninstallOnlySession] = useState(false);
+  /** Live install (prepare/download/WeiDU) — show mid-run Abort control. */
+  const [liveInstallActive, setLiveInstallActive] = useState(false);
+  /** Confirm dialog after user clicks Abort during a live install. */
+  const [abortConfirmOpen, setAbortConfirmOpen] = useState(false);
+  /** Checkbox: also uninstall everything this run installed so far. */
+  const [abortUninstallAlso, setAbortUninstallAlso] = useState(false);
+  /** Abort flag already sent to the backend for this invoke. */
+  const [abortRequested, setAbortRequested] = useState(false);
+  /** After cooperative cancel returns, run uninstall for session installs. */
+  const uninstallAfterAbortRef = useRef(false);
   const [queue, setQueue] = useState<ReviewSubmission[]>([]);
   const liveLogRef = useRef<HTMLPreElement | null>(null);
   const [reviewForm, setReviewForm] = useState({
@@ -2058,6 +2070,10 @@ function App() {
     setBusy(true);
     setInstallFailure(null);
     setLiveLog("");
+    setAbortRequested(false);
+    setAbortConfirmOpen(false);
+    uninstallAfterAbortRef.current = false;
+    if (!dryRun) setLiveInstallActive(true);
     const interactive = !(config?.force_default_selections ?? true);
     setWeiduInteractive(interactive && !dryRun);
     if (!dryRun) setTab("logs");
@@ -2078,6 +2094,50 @@ function App() {
       const sessionInstalled = [
         ...new Set([...priorInstalled, ...installedThisRun]),
       ];
+
+      if (!dryRun && result.cancelled) {
+        const wantUninstall = uninstallAfterAbortRef.current;
+        uninstallAfterAbortRef.current = false;
+        setAbortRequested(false);
+        setAbortConfirmOpen(false);
+        setLiveInstallActive(false);
+        if (result.prepare?.steps?.length) {
+          setChangePlan(null);
+        }
+        const skipped = result.remaining_mod_ids?.length ?? 0;
+        if (wantUninstall) {
+          const targets = sessionInstalled;
+          if (targets.length === 0) {
+            setStatus(
+              `${result.summary} No mods from this run needed uninstalling.`,
+            );
+            await refreshLogs().catch(() => undefined);
+            setTab("logs");
+            return;
+          }
+          setStatus(
+            `Install aborted (skipped ${skipped} remaining). Uninstalling ${targets.length} mod(s) this run installed so far…`,
+          );
+          setBusy(false);
+          setWeiduInteractive(false);
+          await runUninstallQueue(
+            cloneDir,
+            targets,
+            "uninstall-only",
+            [],
+            [],
+          );
+          return;
+        }
+        setStatus(
+          skipped > 0
+            ? `${result.summary} Remaining installs were cancelled; mods already installed in this run were left as-is.`
+            : result.summary,
+        );
+        await refreshLogs();
+        setTab("logs");
+        return;
+      }
 
       if (!dryRun && result.failure) {
         // Tool failures use mod_id "weidu" — retry the remaining catalog queue,
@@ -2134,6 +2194,29 @@ function App() {
     } finally {
       setBusy(false);
       setWeiduInteractive(false);
+      setLiveInstallActive(false);
+      setAbortRequested(false);
+      setAbortConfirmOpen(false);
+      uninstallAfterAbortRef.current = false;
+    }
+  }
+
+  async function confirmMidInstallAbort() {
+    if (!liveInstallActive || abortRequested) return;
+    uninstallAfterAbortRef.current = abortUninstallAlso;
+    setAbortConfirmOpen(false);
+    setAbortRequested(true);
+    setStatus(
+      abortUninstallAlso
+        ? "Abort requested — finishing the current mod, then uninstalling everything this run installed so far…"
+        : "Abort requested — finishing the current mod, then cancelling remaining installs…",
+    );
+    try {
+      await invoke("request_install_abort");
+    } catch (e) {
+      setAbortRequested(false);
+      uninstallAfterAbortRef.current = false;
+      setStatus(String(e), true);
     }
   }
 
@@ -2762,6 +2845,56 @@ function App() {
         />
       )}
 
+      {abortConfirmOpen && liveInstallActive && (
+        <div className="modal-backdrop" role="presentation">
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="mid-install-abort-title"
+          >
+            <h2 id="mid-install-abort-title">Abort installation?</h2>
+            <div className="modal-body">
+              <p className="hint">
+                The current download/prepare or WeiDU step will finish. All
+                remaining mods in this run will be cancelled (no half-finished
+                install queue left behind).
+              </p>
+              <label className="force-default-check">
+                <input
+                  type="checkbox"
+                  checked={abortUninstallAlso}
+                  onChange={(e) => setAbortUninstallAlso(e.target.checked)}
+                />
+                <span>
+                  Also uninstall everything this run installed so far
+                  <InfoTip text="Uses the normal uninstall path (Abort / Skip / Retry on failures). Only mods WeiDU-installed during this Install run are removed — not older installs already on the copy." />
+                </span>
+              </label>
+            </div>
+            <div className="modal-footer">
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => {
+                  setAbortConfirmOpen(false);
+                  setAbortUninstallAlso(false);
+                }}
+              >
+                Keep installing
+              </button>
+              <button
+                type="button"
+                className="danger"
+                onClick={() => void confirmMidInstallAbort()}
+              >
+                Abort installation
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {uninstallFailure && (
         <FailureActionModal
           titleId="uninstall-failure-title"
@@ -2977,7 +3110,24 @@ function App() {
       </nav>
 
       {status && (
-        <div className={statusBad ? "status bad" : "status"}>{status}</div>
+        <div className={statusBad ? "status bad" : "status"}>
+          <div className="status-row">
+            <span className="status-text">{status}</span>
+            {liveInstallActive && !installFailure && (
+              <button
+                type="button"
+                className="danger"
+                disabled={abortRequested || abortConfirmOpen}
+                onClick={() => {
+                  setAbortUninstallAlso(false);
+                  setAbortConfirmOpen(true);
+                }}
+              >
+                {abortRequested ? "Aborting…" : "Abort"}
+              </button>
+            )}
+          </div>
+        </div>
       )}
 
       {tab === "paths" && config && (
@@ -3547,7 +3697,7 @@ function App() {
               onClick={() => beginInstallConfirm(false)}
             >
               Install
-              <InfoTip text="Confirms uninstalls, then Skip/Reinstall for remaining installed mods. Downloads each selected (or reinstall) mod into the Active copy's mods-download/ folder (WeiDU stays in bgmm-data/tools), verifies SHA-256, extracts via mods-staging/, then runs WeiDU. Never writes to originals. On failure you get why it failed, suggested fixes, and Abort (uninstall this run), Skip (plus dependents), or Try again." />
+              <InfoTip text="Confirms uninstalls, then Skip/Reinstall for remaining installed mods. Downloads each selected (or reinstall) mod into the Active copy's mods-download/ folder (WeiDU stays in bgmm-data/tools), verifies SHA-256, extracts via mods-staging/, then runs WeiDU. Never writes to originals. During the run you can Abort (finish current mod, skip the rest; optionally uninstall what this run installed). On failure you get why it failed, suggested fixes, and Abort (uninstall this run), Skip (plus dependents), or Try again." />
             </button>
           </div>
           {changePlan && (
@@ -3571,11 +3721,26 @@ function App() {
             <button type="button" onClick={() => void refreshLogs()}>
               Refresh
             </button>
+            {liveInstallActive && !installFailure && (
+              <button
+                type="button"
+                className="danger"
+                disabled={abortRequested || abortConfirmOpen}
+                onClick={() => {
+                  setAbortUninstallAlso(false);
+                  setAbortConfirmOpen(true);
+                }}
+              >
+                {abortRequested ? "Aborting…" : "Abort install"}
+              </button>
+            )}
           </div>
           <p className="hint">
             Live download/prepare progress and WeiDU output stream at the bottom
             (local timestamps). Each download keeps one progress line that
-            updates in place. App log file is above for history.
+            updates in place. App log file is above for history. During a live
+            install, Abort finishes the current mod then skips the rest (optional
+            uninstall of mods this run installed).
           </p>
           {weiduInteractive && (
             <div className="weidu-answer-row">
