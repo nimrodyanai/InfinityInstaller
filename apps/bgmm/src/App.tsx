@@ -253,19 +253,6 @@ interface ReviewSubmission {
 }
 
 /** Unique raw WeiDU.log mod ids (includes non-catalog / smoke installs). */
-/** Backend `BgmmError::AntivirusLikelyBlocked` uses a stable `AV_BLOCK:` prefix. */
-function looksLikeAvBlock(err: unknown): boolean {
-  return String(err).startsWith("AV_BLOCK:");
-}
-
-function avBlockStatusMessage(err: unknown): string {
-  const raw = String(err);
-  if (raw.startsWith("AV_BLOCK:")) {
-    return raw.slice("AV_BLOCK:".length).trim();
-  }
-  return raw;
-}
-
 function uniqueWeiduModIds(scan?: CloneScan | null): Set<string> {
   const ids = new Set<string>();
   for (const c of scan?.weidu_log.components ?? []) {
@@ -486,8 +473,6 @@ function App() {
   /** Ask once per completed probe that found broken links. */
   const [brokenReportOpen, setBrokenReportOpen] = useState(false);
   const brokenReportPromptedRef = useRef<number>(0);
-  /** Antivirus likely quarantined a download (WeiDU / archive). */
-  const [avWarnOpen, setAvWarnOpen] = useState(false);
   /** Catalog list view: exclusive quick filters (checkbox UI, radio behavior). */
   const [viewFilter, setViewFilter] = useState<
     "all" | "installed" | "selected" | "unselected"
@@ -1447,12 +1432,7 @@ function App() {
       await refreshLogs();
       setTab("logs");
     } catch (e) {
-      if (looksLikeAvBlock(e)) {
-        setAvWarnOpen(true);
-        setStatus(avBlockStatusMessage(e));
-      } else {
-        setStatus(String(e));
-      }
+      setStatus(String(e));
       await refreshLogs().catch(() => undefined);
       setTab("logs");
     } finally {
@@ -1628,52 +1608,6 @@ function App() {
                 onClick={() => setBrokenReportOpen(false)}
               >
                 Not now
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-      {avWarnOpen && (
-        <div className="modal-backdrop" role="presentation">
-          <div
-            className="modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="av-block-title"
-          >
-            <h2 id="av-block-title">Antivirus may have blocked a file</h2>
-            <p>
-              A required download (often WeiDU) was missing or unreadable after
-              fetch. Windows Defender sometimes false-positives known tools (for
-              example Suschil on WeiDU).
-            </p>
-            <p>If you choose to recover, typical steps are:</p>
-            <ol className="modal-steps">
-              <li>
-                Open Windows Security → Virus &amp; threat protection →
-                Protection history, and restore the quarantined item only if you
-                decide to.
-              </li>
-              <li>
-                Or add a folder exclusion for this app&apos;s{" "}
-                <code>bgmm-data</code> downloads / tools folders, then retry.
-              </li>
-              <li>Retry download/install from Infinity Installer.</li>
-            </ol>
-            <p className="modal-disclaimer" role="note">
-              Disclaimer: Infinity Installer is not liable or responsible for any
-              approvals, restores, or exclusions you make. Allowing a quarantined
-              file could harm your computer. We do not claim WeiDU or any flagged
-              file is safe — only that Defender sometimes false-positives known
-              tools. You act at your own risk.
-            </p>
-            <div className="row">
-              <button
-                type="button"
-                className="primary"
-                onClick={() => setAvWarnOpen(false)}
-              >
-                Got it
               </button>
             </div>
           </div>

@@ -368,11 +368,9 @@ pub fn run_plan(
             continue;
         }
 
-        if !plan.weidu_bin.is_file()
-            || crate::download::artifact_missing_or_unreadable(&plan.weidu_bin)
-        {
-            return Err(BgmmError::antivirus_likely_blocked(format!(
-                "WeiDU missing or unreadable at {} — antivirus may have quarantined it after download.",
+        if !plan.weidu_bin.is_file() {
+            return Err(BgmmError::msg(format!(
+                "WeiDU missing at {} — download/extract the pinned tool before install",
                 plan.weidu_bin.display()
             )));
         }
@@ -408,21 +406,9 @@ pub fn run_plan(
             .arg(&log_path)
             .arg(&tp2);
 
-        let output = cmd.output().map_err(|e| {
-            use std::io::ErrorKind;
-            if matches!(
-                e.kind(),
-                ErrorKind::NotFound | ErrorKind::PermissionDenied
-            ) || crate::download::artifact_missing_or_unreadable(&plan.weidu_bin)
-            {
-                BgmmError::antivirus_likely_blocked(format!(
-                    "Could not run WeiDU at {} ({e}). Antivirus may have blocked or removed the binary.",
-                    plan.weidu_bin.display()
-                ))
-            } else {
-                BgmmError::msg(format!("failed to spawn WeiDU: {e}"))
-            }
-        })?;
+        let output = cmd
+            .output()
+            .map_err(|e| BgmmError::msg(format!("failed to spawn WeiDU: {e}")))?;
         let code = output.status.code();
         let message = format!(
             "exit={code:?} stdout_bytes={} stderr_bytes={}",
