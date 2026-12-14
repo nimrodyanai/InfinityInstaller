@@ -105,6 +105,7 @@ fn catalog_facets() -> Result<serde_json::Value, String> {
         "categories": bundle.category_list(),
         "smoke_set": bundle.smoke_set(),
         "languages": bundle.language_options(),
+        "presets": bgmm_core::builtin_presets(),
     }))
 }
 
