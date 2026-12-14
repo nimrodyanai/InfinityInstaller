@@ -2396,6 +2396,8 @@ function App() {
             `Install failed (${failed} WeiDU failure(s), ${skipped} skipped). See Logs.`,
           true,
         );
+      } else if (!dryRun && result.ok) {
+        setStatus("Mods installed successfully.");
       } else {
         setStatus(result.summary);
       }
