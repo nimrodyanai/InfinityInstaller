@@ -162,6 +162,28 @@ interface InstallFailureSession {
   pending: string[];
 }
 
+interface UninstallRunResult {
+  ok: boolean;
+  summary: string;
+  executed?: WeiduExecStatus[];
+  failure?: InstallFailure | null;
+  uninstalled_this_run?: string[];
+  remaining_mod_ids?: string[];
+}
+
+/** Live uninstall session paused on a per-mod failure (Abort / Skip / Retry). */
+interface UninstallFailureSession {
+  cloneDir: string;
+  failure: InstallFailure;
+  /** Mods successfully uninstalled during this run (across retries). */
+  uninstalledThisSession: string[];
+  /** Failed mod + not-yet-attempted uninstall targets. */
+  pending: string[];
+  /** After uninstall queue succeeds, continue into these installs (reinstall path). */
+  continueInstallIds: string[];
+  mode: "uninstall-only" | "before-install";
+}
+
 interface InstalledComponent {
   mod_id: string;
   tp2_path: string;
@@ -544,6 +566,9 @@ function App() {
   /** Install paused: show why + suggestions + Abort / Skip / Try again. */
   const [installFailure, setInstallFailure] =
     useState<InstallFailureSession | null>(null);
+  /** Uninstall / reinstall-uninstall paused: same Abort / Skip / Try again pattern. */
+  const [uninstallFailure, setUninstallFailure] =
+    useState<UninstallFailureSession | null>(null);
   /** Catalog list view: exclusive quick filters (checkbox UI, radio behavior). */
   const [viewFilter, setViewFilter] = useState<
     "all" | "installed" | "selected" | "unselected"
@@ -1559,6 +1584,84 @@ function App() {
     setInstallWizard({ step: "uninstall", dryRun: false, uninstallOnly: true });
   }
 
+  async function runUninstallQueue(
+    cloneDir: string,
+    modIds: string[],
+    mode: "uninstall-only" | "before-install",
+    continueInstallIds: string[],
+    priorUninstalled: string[],
+  ) {
+    setBusy(true);
+    setUninstallFailure(null);
+    setLiveLog("");
+    setWeiduInteractive(false);
+    setTab("logs");
+    setStatus(`Uninstalling ${modIds.length} mod(s)…`);
+    try {
+      const result = await invoke<UninstallRunResult>("uninstall_clone_mods", {
+        cloneGameDir: cloneDir,
+        modIds,
+      });
+      const uninstalledThisRun = result.uninstalled_this_run ?? [];
+      const sessionUninstalled = [
+        ...new Set([...priorUninstalled, ...uninstalledThisRun]),
+      ];
+
+      if (!result.ok && result.failure) {
+        const remaining = result.remaining_mod_ids ?? [];
+        const pending =
+          result.failure.mod_id === "weidu"
+            ? remaining
+            : [result.failure.mod_id, ...remaining].filter(
+                (id, i, arr) => arr.indexOf(id) === i,
+              );
+        setUninstallFailure({
+          cloneDir,
+          failure: result.failure,
+          uninstalledThisSession: sessionUninstalled,
+          pending,
+          continueInstallIds,
+          mode,
+        });
+        setStatus(result.summary || result.failure.message, true);
+        await refreshLogs().catch(() => undefined);
+        return;
+      }
+
+      setStatus(result.summary);
+      await refreshLogs().catch(() => undefined);
+      try {
+        const scan = await invoke<DestinationScan>("scan_clone_destinations");
+        setDestScan(scan);
+      } catch {
+        /* ignore */
+      }
+
+      if (mode === "uninstall-only") {
+        setUninstallOnlySession(false);
+        if (result.ok) setTab("catalog");
+        return;
+      }
+
+      // before-install: continue into download/WeiDU install queue.
+      setStatus(`${result.summary} Continuing install…`);
+      setBusy(false);
+      await runInstallQueue(cloneDir, continueInstallIds, false, []);
+    } catch (e) {
+      if (looksLikeAvBlock(e)) {
+        setAvWarnDetail(avBlockStatusMessage(e));
+        setAvWarnOpen(true);
+        setStatus(avBlockStatusMessage(e), true);
+      } else {
+        setStatus(String(e), true);
+      }
+      await refreshLogs().catch(() => undefined);
+      if (mode === "uninstall-only") setUninstallOnlySession(false);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function executeUninstallOnly(dryRun: boolean) {
     if (!config) return;
     const cloneDir =
@@ -1591,44 +1694,7 @@ function App() {
       setUninstallOnlySession(false);
       return;
     }
-    setBusy(true);
-    setLiveLog("");
-    setWeiduInteractive(false);
-    setTab("logs");
-    setStatus(`Uninstalling ${weiduModIds.length} mod(s)…`);
-    try {
-      const result = await invoke<{ ok: boolean; summary: string }>(
-        "uninstall_clone_mods",
-        {
-          cloneGameDir: cloneDir,
-          modIds: weiduModIds,
-        },
-      );
-      setStatus(result.summary, !result.ok);
-      await refreshLogs().catch(() => undefined);
-      try {
-        const scan = await invoke<DestinationScan>("scan_clone_destinations");
-        setDestScan(scan);
-      } catch {
-        /* ignore */
-      }
-      if (result.ok) {
-        setUninstallOnlySession(false);
-        setTab("catalog");
-      }
-    } catch (e) {
-      if (looksLikeAvBlock(e)) {
-        setAvWarnDetail(avBlockStatusMessage(e));
-        setAvWarnOpen(true);
-        setStatus(avBlockStatusMessage(e), true);
-      } else {
-        setStatus(String(e), true);
-      }
-      await refreshLogs().catch(() => undefined);
-    } finally {
-      setBusy(false);
-      setUninstallOnlySession(false);
-    }
+    await runUninstallQueue(cloneDir, weiduModIds, "uninstall-only", [], []);
   }
 
   async function sendWeiduAnswer() {
@@ -1899,17 +1965,91 @@ function App() {
         return;
       }
       // Live uninstall-only from Install confirm (no Skip/Reinstall follow-up).
-      setBusy(true);
-      setLiveLog("");
-      setWeiduInteractive(false);
-      setTab("logs");
-      setStatus(`Uninstalling ${weiduUninstallIds.length} mod(s)…`);
-      try {
-        const result = await invoke<{ ok: boolean; summary: string }>(
-          "uninstall_clone_mods",
-          { cloneGameDir: cloneDir, modIds: weiduUninstallIds },
+      await runUninstallQueue(
+        cloneDir,
+        weiduUninstallIds,
+        "uninstall-only",
+        [],
+        [],
+      );
+      return;
+    }
+    if (!dryRun && weiduUninstallIds.length > 0) {
+      await runUninstallQueue(
+        cloneDir,
+        weiduUninstallIds,
+        "before-install",
+        modIds,
+        [],
+      );
+      return;
+    }
+    await runInstallQueue(cloneDir, modIds, dryRun, []);
+  }
+
+  async function abortUninstallSession() {
+    if (!uninstallFailure) return;
+    const { mode, uninstalledThisSession } = uninstallFailure;
+    setUninstallFailure(null);
+    setUninstallOnlySession(false);
+    setStatus(
+      mode === "before-install"
+        ? `Uninstall/install aborted.${
+            uninstalledThisSession.length
+              ? ` Already uninstalled: ${uninstalledThisSession.map((id) => modLabel(id)).join(", ")}.`
+              : ""
+          }`
+        : `Uninstall aborted.${
+            uninstalledThisSession.length
+              ? ` Already uninstalled: ${uninstalledThisSession.map((id) => modLabel(id)).join(", ")}.`
+              : ""
+          }`,
+    );
+    await refreshLogs().catch(() => undefined);
+    setTab("logs");
+  }
+
+  async function skipFailedUninstallMod() {
+    if (!uninstallFailure) return;
+    const {
+      cloneDir,
+      failure,
+      uninstalledThisSession,
+      pending,
+      continueInstallIds,
+      mode,
+    } = uninstallFailure;
+    setBusy(true);
+    try {
+      if (failure.mod_id === "weidu") {
+        setUninstallFailure(null);
+        setUninstallOnlySession(false);
+        setStatus(
+          "Skipped remaining uninstalls — WeiDU is unavailable. Fix the tool issue or Try again.",
         );
-        setStatus(result.summary, !result.ok);
+        await refreshLogs().catch(() => undefined);
+        setTab("logs");
+        setBusy(false);
+        return;
+      }
+      const next = pending.filter((id) => id !== failure.mod_id);
+      setStatus(
+        `Skipped uninstall of ${modLabel(failure.mod_id)}. ${
+          next.length
+            ? `Continuing with ${next.length} remaining uninstall(s)…`
+            : mode === "before-install"
+              ? "Continuing install…"
+              : "No uninstalls left."
+        }`,
+      );
+      if (next.length === 0) {
+        setUninstallFailure(null);
+        if (mode === "before-install" && continueInstallIds.length > 0) {
+          setBusy(false);
+          await runInstallQueue(cloneDir, continueInstallIds, false, []);
+          return;
+        }
+        setUninstallOnlySession(false);
         await refreshLogs().catch(() => undefined);
         try {
           const scan = await invoke<DestinationScan>("scan_clone_destinations");
@@ -1917,53 +2057,50 @@ function App() {
         } catch {
           /* ignore */
         }
-        if (result.ok) setTab("catalog");
-      } catch (e) {
-        if (looksLikeAvBlock(e)) {
-          setAvWarnDetail(avBlockStatusMessage(e));
-          setAvWarnOpen(true);
-          setStatus(avBlockStatusMessage(e), true);
-        } else {
-          setStatus(String(e), true);
-        }
-        await refreshLogs().catch(() => undefined);
-      } finally {
-        setBusy(false);
-      }
-      return;
-    }
-    if (!dryRun && weiduUninstallIds.length > 0) {
-      setBusy(true);
-      setLiveLog("");
-      setTab("logs");
-      setStatus(`Uninstalling ${weiduUninstallIds.length} mod(s) before install…`);
-      try {
-        const result = await invoke<{ ok: boolean; summary: string }>(
-          "uninstall_clone_mods",
-          { cloneGameDir: cloneDir, modIds: weiduUninstallIds },
-        );
-        if (!result.ok) {
-          setStatus(result.summary, true);
-          await refreshLogs().catch(() => undefined);
-          setBusy(false);
-          return;
-        }
-        setStatus(`${result.summary} Continuing install…`);
-      } catch (e) {
-        if (looksLikeAvBlock(e)) {
-          setAvWarnDetail(avBlockStatusMessage(e));
-          setAvWarnOpen(true);
-          setStatus(avBlockStatusMessage(e), true);
-        } else {
-          setStatus(String(e), true);
-        }
-        await refreshLogs().catch(() => undefined);
+        if (mode === "uninstall-only") setTab("catalog");
         setBusy(false);
         return;
       }
+      await runUninstallQueue(
+        cloneDir,
+        next,
+        mode,
+        continueInstallIds,
+        uninstalledThisSession,
+      );
+    } catch (e) {
+      setStatus(String(e), true);
       setBusy(false);
     }
-    await runInstallQueue(cloneDir, modIds, dryRun, []);
+  }
+
+  async function retryFailedUninstallMod() {
+    if (!uninstallFailure) return;
+    const {
+      cloneDir,
+      failure,
+      uninstalledThisSession,
+      pending,
+      continueInstallIds,
+      mode,
+    } = uninstallFailure;
+    if (pending.length === 0) {
+      setStatus("Nothing left to retry in this uninstall run.", true);
+      setUninstallFailure(null);
+      return;
+    }
+    const label =
+      failure.mod_id === "weidu"
+        ? "WeiDU / remaining uninstalls"
+        : modLabel(pending[0] ?? failure.mod_id);
+    setStatus(`Retrying uninstall of ${label}…`);
+    await runUninstallQueue(
+      cloneDir,
+      pending,
+      mode,
+      continueInstallIds,
+      uninstalledThisSession,
+    );
   }
 
   async function abortInstallSession() {
@@ -2421,6 +2558,101 @@ function App() {
                 className="primary"
                 disabled={busy}
                 onClick={() => void retryFailedInstallMod()}
+              >
+                Try again
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {uninstallFailure && (
+        <div className="modal-backdrop" role="presentation">
+          <div
+            className="modal modal-wide"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="uninstall-failure-title"
+          >
+            <h2 id="uninstall-failure-title">
+              {uninstallFailure.failure.antivirus
+                ? "Antivirus may have blocked a file"
+                : `Uninstall failed: ${modLabel(uninstallFailure.failure.mod_id)}`}
+            </h2>
+            <p className="hint">
+              {uninstallFailure.failure.antivirus
+                ? "WeiDU was missing or unreadable. Windows Defender sometimes false-positives known tools."
+                : uninstallFailure.mode === "before-install"
+                  ? "Uninstall stopped before install. Skip this mod’s uninstall to continue remaining uninstalls and then install, retry, or abort the whole run."
+                  : "Uninstall stopped on this mod. Choose how to continue."}
+            </p>
+            <p className="install-failure-why" role="status">
+              {uninstallFailure.failure.message}
+              {uninstallFailure.failure.exit_code != null
+                ? ` (exit code ${uninstallFailure.failure.exit_code})`
+                : ""}
+            </p>
+            {uninstallFailure.failure.suggestions.length > 0 && (
+              <>
+                <p className="hint">Suggested solutions</p>
+                <ol className="modal-steps">
+                  {uninstallFailure.failure.suggestions.map((tip) => (
+                    <li key={tip}>{tip}</li>
+                  ))}
+                </ol>
+              </>
+            )}
+            {uninstallFailure.failure.antivirus && (
+              <p className="modal-disclaimer" role="note">
+                Disclaimer: Infinity Installer is not liable or responsible for
+                any approvals, restores, or exclusions you make. Allowing a
+                quarantined file could harm your computer. We do not claim WeiDU
+                or any flagged file is safe — only that Defender sometimes
+                false-positives known tools. You act at your own risk.
+              </p>
+            )}
+            {uninstallFailure.uninstalledThisSession.length > 0 && (
+              <p className="hint">
+                Already uninstalled in this run:{" "}
+                {uninstallFailure.uninstalledThisSession
+                  .map((id) => modLabel(id))
+                  .join(", ")}
+              </p>
+            )}
+            {uninstallFailure.mode === "before-install" &&
+              uninstallFailure.continueInstallIds.length > 0 && (
+                <p className="hint">
+                  After uninstall finishes (or you skip remaining), install will
+                  continue with:{" "}
+                  {uninstallFailure.continueInstallIds
+                    .map((id) => modLabel(id))
+                    .join(", ")}
+                </p>
+              )}
+            <div className="modal-footer">
+              <button
+                type="button"
+                className="danger"
+                disabled={busy}
+                onClick={() => void abortUninstallSession()}
+              >
+                {uninstallFailure.mode === "before-install"
+                  ? "Abort entire run"
+                  : "Abort uninstall"}
+              </button>
+              <button
+                type="button"
+                className="secondary"
+                disabled={busy}
+                onClick={() => void skipFailedUninstallMod()}
+              >
+                Skip uninstall
+              </button>
+              <button
+                type="button"
+                className="primary"
+                disabled={busy}
+                onClick={() => void retryFailedUninstallMod()}
               >
                 Try again
               </button>

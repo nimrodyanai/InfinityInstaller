@@ -222,8 +222,9 @@ pub fn plan_destination_changes(
             .unwrap_or_else(|| format!("{mod_id}/{mod_id}.tp2"));
         let language_index = logged.map(|c| c.language_index).unwrap_or(0);
         let game_lang = crate::weidu::game_lang_for_code(preferred_language);
+        // Match live spawn: relative tp2 argv with current_dir=game_dir (not \\?\ absolute).
         let command = format!(
-            "\"{bin}\" --game \"{game_dir}\" --use-lang \"{game_lang}\" --language {language_index} --force-uninstall-list {comps} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{game_dir}/{tp2}\"",
+            "\"{bin}\" --game \"{game_dir}\" --use-lang \"{game_lang}\" --language {language_index} --force-uninstall-list {comps} --no-exit-pause --skip-at-view --safe-exit --log \"{log}\" \"{tp2}\"  (cwd={game_dir})",
             bin = weidu_bin.display(),
             game_dir = game_dir.display(),
             comps = comps,
