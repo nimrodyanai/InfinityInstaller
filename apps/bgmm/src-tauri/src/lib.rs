@@ -1,12 +1,17 @@
 use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::Mutex;
+use std::thread;
 
 use bgmm_core::catalog::{CatalogBundle, CatalogFilter, ModSummary};
 use bgmm_core::clone::{clone_games, CloneRequest, CloneResult};
 use bgmm_core::config::AppConfig;
 use bgmm_core::detect::{detect_installs, DetectedInstall};
 use bgmm_core::game::{validate_game_folder, GameId, GameValidation, SourcePaths};
+use bgmm_core::link_health::{
+    self, load_cached_health, probe_catalog_links_with_progress, report_broken_links,
+    BrokenLinkReportResult, LinkHealthSnapshot,
+};
 use bgmm_core::logging::Logger;
 use bgmm_core::paths::PortablePaths;
 use bgmm_core::profile::{
@@ -115,20 +120,130 @@ fn detect_games() -> Result<Vec<DetectedInstall>, String> {
     Ok(detect_installs())
 }
 
+fn excluded_from_health() -> HashSet<String> {
+    link_health::shared_snapshot()
+        .lock()
+        .map(|s| s.excluded_mod_ids.iter().cloned().collect())
+        .unwrap_or_default()
+}
+
 #[tauri::command]
 fn list_catalog(
     query: Option<String>,
     publisher_id: Option<String>,
     category_id: Option<String>,
     game: Option<String>,
+    active_copy: Option<String>,
 ) -> Result<Vec<ModSummary>, String> {
     let bundle = CatalogBundle::load_embedded().map_err(map_err)?;
-    Ok(bundle.summaries(&CatalogFilter {
-        query,
-        publisher_id,
-        category_id,
-        game,
-    }))
+    let excluded = excluded_from_health();
+    Ok(bundle
+        .summaries(&CatalogFilter {
+            query,
+            publisher_id,
+            category_id,
+            game,
+            active_copy,
+        })
+        .into_iter()
+        .filter(|m| !excluded.contains(&m.id))
+        .collect())
+}
+
+#[tauri::command]
+fn get_link_health(state: State<'_, AppState>) -> Result<LinkHealthSnapshot, String> {
+    // Prefer live shared snapshot; seed from disk cache on first call.
+    {
+        let guard = link_health::shared_snapshot()
+            .lock()
+            .map_err(|e| e.to_string())?;
+        if guard.updated_at_unix > 0 || guard.probing || !guard.probes.is_empty() {
+            return Ok(guard.clone());
+        }
+    }
+    let cached = load_cached_health(&state.paths).map_err(map_err)?;
+    if let Ok(mut guard) = link_health::shared_snapshot().lock() {
+        *guard = cached.clone();
+    }
+    Ok(cached)
+}
+
+#[tauri::command]
+fn start_link_health_check(
+    state: State<'_, AppState>,
+    force: Option<bool>,
+) -> Result<LinkHealthSnapshot, String> {
+    let force = force.unwrap_or(false);
+    {
+        let probing = link_health::shared_probing()
+            .lock()
+            .map_err(|e| e.to_string())?;
+        if *probing {
+            let snap = link_health::shared_snapshot()
+                .lock()
+                .map_err(|e| e.to_string())?
+                .clone();
+            return Ok(snap);
+        }
+    }
+
+    // Serve cache immediately; refresh in background when stale or forced.
+    let cached = load_cached_health(&state.paths).map_err(map_err)?;
+    let age = {
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs())
+            .unwrap_or(0);
+        now.saturating_sub(cached.updated_at_unix)
+    };
+    let stale = cached.updated_at_unix == 0 || age > 24 * 60 * 60;
+    if let Ok(mut guard) = link_health::shared_snapshot().lock() {
+        *guard = cached.clone();
+    }
+
+    if force || stale {
+        if let Ok(mut probing) = link_health::shared_probing().lock() {
+            *probing = true;
+        }
+        let paths = state.paths.clone();
+        thread::spawn(move || {
+            let _ = probe_catalog_links_with_progress(&paths, |snap| {
+                if let Ok(mut guard) = link_health::shared_snapshot().lock() {
+                    *guard = snap.clone();
+                }
+            });
+            if let Ok(mut probing) = link_health::shared_probing().lock() {
+                *probing = false;
+            }
+        });
+        let mut starting = cached;
+        starting.probing = true;
+        if starting.message.is_empty() {
+            starting.message = "Checking download links in the background…".into();
+        }
+        if let Ok(mut guard) = link_health::shared_snapshot().lock() {
+            guard.probing = true;
+        }
+        return Ok(starting);
+    }
+
+    Ok(cached)
+}
+
+#[tauri::command]
+fn report_broken_catalog_links(
+    state: State<'_, AppState>,
+) -> Result<BrokenLinkReportResult, String> {
+    let snap = link_health::shared_snapshot()
+        .lock()
+        .map_err(|e| e.to_string())?
+        .clone();
+    let snap = if snap.broken_mod_ids.is_empty() {
+        load_cached_health(&state.paths).map_err(map_err)?
+    } else {
+        snap
+    };
+    report_broken_links(&state.paths, &snap).map_err(map_err)
 }
 
 #[tauri::command]
@@ -360,6 +475,9 @@ pub fn run() {
             validate_game,
             detect_games,
             list_catalog,
+            get_link_health,
+            start_link_health_check,
+            report_broken_catalog_links,
             catalog_facets,
             scan_clone_destinations,
             clone_profile,

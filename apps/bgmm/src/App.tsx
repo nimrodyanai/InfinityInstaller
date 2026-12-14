@@ -70,6 +70,25 @@ interface MegaModPreset {
   mod_ids: string[];
 }
 
+interface LinkHealthSnapshot {
+  schema_version: number;
+  probing: boolean;
+  checked: number;
+  total: number;
+  broken_mod_ids: string[];
+  excluded_mod_ids: string[];
+  message: string;
+  cache_path?: string | null;
+  updated_at_unix: number;
+}
+
+interface BrokenLinkReportResult {
+  method: string;
+  url?: string | null;
+  path?: string | null;
+  message: string;
+}
+
 interface Facets {
   publishers: [string, string][];
   categories: [string, string][];
@@ -444,6 +463,10 @@ function App() {
   const [publisher, setPublisher] = useState("");
   const [category, setCategory] = useState("");
   const [gameFilter, setGameFilter] = useState("");
+  const [linkHealth, setLinkHealth] = useState<LinkHealthSnapshot | null>(null);
+  /** Ask once per completed probe that found broken links. */
+  const [brokenReportOpen, setBrokenReportOpen] = useState(false);
+  const brokenReportPromptedRef = useRef<number>(0);
   /** Catalog list view: exclusive quick filters (checkbox UI, radio behavior). */
   const [viewFilter, setViewFilter] = useState<
     "all" | "installed" | "selected" | "unselected"
@@ -554,12 +577,67 @@ function App() {
     void bootstrap();
   }, []);
 
-  // Live catalog filters (search + dropdowns) — no Filter button.
+  // Live catalog filters (search + dropdowns + Active copy) — no Filter button.
   useEffect(() => {
-    void refreshCatalog(query, publisher, category, gameFilter).catch((e) =>
-      setStatus(String(e)),
-    );
-  }, [query, publisher, category, gameFilter]);
+    void refreshCatalog(
+      query,
+      publisher,
+      category,
+      gameFilter,
+      activeGame,
+    ).catch((e) => setStatus(String(e)));
+  }, [query, publisher, category, gameFilter, activeGame]);
+
+  // Poll link-health while a background probe runs; prompt to report when done.
+  useEffect(() => {
+    let cancelled = false;
+    let wasProbing = false;
+    const tick = async () => {
+      try {
+        const snap = await invoke<LinkHealthSnapshot>("get_link_health");
+        if (cancelled) return;
+        const finished = wasProbing && !snap.probing;
+        wasProbing = snap.probing;
+        setLinkHealth(snap);
+        if (finished) {
+          const excluded = new Set(snap.excluded_mod_ids);
+          void refreshCatalog(
+            query,
+            publisher,
+            category,
+            gameFilter,
+            activeGame,
+          ).catch(() => undefined);
+          setConfig((prev) => {
+            if (!prev) return prev;
+            const nextIds = prev.selected_mod_ids.filter((id) => !excluded.has(id));
+            if (nextIds.length === prev.selected_mod_ids.length) return prev;
+            const next = { ...prev, selected_mod_ids: nextIds };
+            void invoke<DestinationScan>("save_config", { config: next }).catch(
+              () => undefined,
+            );
+            return next;
+          });
+          if (
+            snap.broken_mod_ids.length > 0 &&
+            brokenReportPromptedRef.current !== snap.updated_at_unix
+          ) {
+            brokenReportPromptedRef.current = snap.updated_at_unix;
+            setBrokenReportOpen(true);
+          }
+        }
+      } catch {
+        /* ignore transient poll errors */
+      }
+    };
+    void tick();
+    const id = window.setInterval(() => void tick(), 1500);
+    return () => {
+      cancelled = true;
+      window.clearInterval(id);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Keep Compatibility in sync whenever selection changes (same tab).
   // Debounced so rapid checkbox toggles coalesce; skipped when applySelection
@@ -760,25 +838,41 @@ function App() {
 
   async function bootstrap() {
     try {
-      const [appInfo, cfg, fac, scan, allMods] = await Promise.all([
+      const [appInfo, cfg, fac, scan] = await Promise.all([
         invoke<AppInfo>("get_app_info"),
         invoke<AppConfig>("get_config"),
         invoke<Facets>("catalog_facets"),
         invoke<DestinationScan>("scan_clone_destinations"),
+      ]);
+      const active = cfg.active_clone_game ?? "BG2EE";
+      // Seed cache + kick a background refresh (does not block the UI).
+      const health = await invoke<LinkHealthSnapshot>("start_link_health_check", {
+        force: false,
+      });
+      setLinkHealth(health);
+
+      const [allForIds, visible] = await Promise.all([
         invoke<ModSummary[]>("list_catalog", {
           query: null,
           publisherId: null,
           categoryId: null,
           game: null,
+          activeCopy: null,
+        }),
+        invoke<ModSummary[]>("list_catalog", {
+          query: null,
+          publisherId: null,
+          categoryId: null,
+          game: null,
+          activeCopy: active,
         }),
       ]);
       setInfo(appInfo);
-      setCatalogIds(new Set(allMods.map((m) => m.id)));
-      setModNames(new Map(allMods.map((m) => [m.id, m.name])));
-      // Strip non-catalog ids from a prior session so analysis never hard-fails.
-      const cleanedIds = cfg.selected_mod_ids.filter((id) =>
-        allMods.some((m) => m.id === id),
-      );
+      setCatalogIds(new Set(allForIds.map((m) => m.id)));
+      setModNames(new Map(allForIds.map((m) => [m.id, m.name])));
+      const visibleIds = new Set(visible.map((m) => m.id));
+      // Strip non-catalog / Active-copy-incompatible / broken-link-excluded ids.
+      const cleanedIds = cfg.selected_mod_ids.filter((id) => visibleIds.has(id));
       const preferred = cfg.preferred_install_language?.trim() || "en";
       const needsPersist =
         cleanedIds.length !== cfg.selected_mod_ids.length ||
@@ -794,7 +888,7 @@ function App() {
       }
       setFacets(fac);
       setDestScan(scan);
-      setMods(allMods);
+      setMods(visible);
       await refreshLogs();
       await refreshQueue();
       await refreshAnalysis(
@@ -812,14 +906,37 @@ function App() {
     pub: string,
     cat: string,
     game: string,
+    activeCopy: string,
   ) {
     const rows = await invoke<ModSummary[]>("list_catalog", {
       query: q || null,
       publisherId: pub || null,
       categoryId: cat || null,
       game: game || null,
+      activeCopy: activeCopy || null,
     });
     setMods(rows);
+  }
+
+  async function submitBrokenLinkReport() {
+    setBusy(true);
+    try {
+      const result = await invoke<BrokenLinkReportResult>(
+        "report_broken_catalog_links",
+      );
+      setBrokenReportOpen(false);
+      setStatus(
+        result.url
+          ? `${result.message} ${result.url}`
+          : result.path
+            ? `${result.message}`
+            : result.message,
+      );
+    } catch (e) {
+      setStatus(String(e));
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function refreshLogs() {
@@ -1257,6 +1374,45 @@ function App() {
 
   return (
     <div className="shell">
+      {brokenReportOpen && (
+        <div className="modal-backdrop" role="presentation">
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="broken-links-title"
+          >
+            <h2 id="broken-links-title">Broken download links</h2>
+            <p>
+              Found {linkHealth?.broken_mod_ids.length ?? 0} broken download
+              link
+              {(linkHealth?.broken_mod_ids.length ?? 0) === 1 ? "" : "s"}
+              {linkHealth && linkHealth.excluded_mod_ids.length
+                ? ` (${linkHealth.excluded_mod_ids.length} mods hidden including dependents)`
+                : ""}
+              . Report them to the catalog repo so the community can fix pins?
+            </p>
+            <div className="row">
+              <button
+                type="button"
+                className="primary"
+                disabled={busy}
+                onClick={() => void submitBrokenLinkReport()}
+              >
+                Yes, report
+              </button>
+              <button
+                type="button"
+                className="secondary"
+                disabled={busy}
+                onClick={() => setBrokenReportOpen(false)}
+              >
+                Not now
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       <header className="top">
         <div>
           <p className="eyebrow">Portable · Infinity Engine</p>
@@ -1270,6 +1426,11 @@ function App() {
           <div>{info?.catalog_mod_count ?? "…"} reviewed mods</div>
           <div className="muted">Originals stay untouched · changes go in your copy</div>
           <div className="muted small">data: {info?.data_dir}</div>
+          {linkHealth?.probing && (
+            <div className="muted small">
+              Link check {linkHealth.checked}/{linkHealth.total || "…"}
+            </div>
+          )}
         </div>
       </header>
 
@@ -1383,16 +1544,46 @@ function App() {
               value={activeGame}
               onChange={(e) => {
                 seededScanPath.current = null;
-                void persistConfig({
-                  ...config,
-                  active_clone_game: e.target.value,
-                });
+                const nextActive = e.target.value;
+                void (async () => {
+                  // Drop selections that are incompatible with the new Active copy.
+                  const rows = await invoke<ModSummary[]>("list_catalog", {
+                    query: null,
+                    publisherId: null,
+                    categoryId: null,
+                    game: null,
+                    activeCopy: nextActive,
+                  });
+                  const ok = new Set(rows.map((m) => m.id));
+                  const pruned = config.selected_mod_ids.filter((id) =>
+                    ok.has(id),
+                  );
+                  await persistConfig({
+                    ...config,
+                    active_clone_game: nextActive,
+                    selected_mod_ids: pruned,
+                  });
+                  setMods(rows);
+                  setGameFilter("");
+                  setStatus(
+                    nextActive === "BGEE"
+                      ? "Active copy = BG:EE — catalog shows BG1EE/SoD-compatible mods only."
+                      : "Active copy = BG2:EE — catalog shows BG2EE/EET-compatible mods.",
+                  );
+                })().catch((err) => setStatus(String(err)));
               }}
             >
               <option value="BG2EE">BG2:EE copy</option>
               <option value="BGEE">BG:EE copy</option>
             </select>
           </label>
+          <p className="hint">
+            Catalog visibility follows Active copy via each mod&apos;s{" "}
+            <code>supported_games</code> tags
+            {activeGame === "BGEE"
+              ? " (BGEE/SOD only — BG2EE-only and EET-only hidden)."
+              : " (BG2EE or EET)."}
+          </p>
 
           {!activeScan && (
             <p className="hint">Set the corresponding copy folder above.</p>
@@ -1513,13 +1704,53 @@ function App() {
               value={gameFilter}
               onChange={(e) => setGameFilter(e.target.value)}
             >
-              <option value="">All games</option>
-              <option value="BGEE">BGEE</option>
-              <option value="BG2EE">BG2EE</option>
-              <option value="EET">EET</option>
-              <option value="SOD">SOD</option>
+              <option value="">
+                {activeGame === "BGEE"
+                  ? "All BG:EE-compatible"
+                  : "All BG2:EE/EET-compatible"}
+              </option>
+              {activeGame === "BGEE" ? (
+                <>
+                  <option value="BGEE">BGEE</option>
+                  <option value="SOD">SOD</option>
+                </>
+              ) : (
+                <>
+                  <option value="BG2EE">BG2EE</option>
+                  <option value="EET">EET</option>
+                  <option value="BGEE">BGEE</option>
+                  <option value="SOD">SOD</option>
+                </>
+              )}
             </select>
           </div>
+          {linkHealth && (
+            <p className="hint link-health">
+              {linkHealth.probing
+                ? `Checking download links… ${linkHealth.checked}/${
+                    linkHealth.total || "…"
+                  }`
+                : linkHealth.broken_mod_ids.length > 0
+                  ? `Hidden ${linkHealth.excluded_mod_ids.length} mod(s) with broken downloads (${linkHealth.broken_mod_ids.length} broken + dependents).`
+                  : linkHealth.updated_at_unix > 0
+                    ? "Download links look healthy (cached)."
+                    : "Download link check pending…"}{" "}
+              <button
+                type="button"
+                className="linkish"
+                disabled={busy || !!linkHealth.probing}
+                onClick={() => {
+                  void invoke<LinkHealthSnapshot>("start_link_health_check", {
+                    force: true,
+                  })
+                    .then((snap) => setLinkHealth(snap))
+                    .catch((e) => setStatus(String(e)));
+                }}
+              >
+                Re-check links
+              </button>
+            </p>
+          )}
           <div className="filter-views" role="group" aria-label="Catalog view">
             <label className="filter-toggle">
               <input

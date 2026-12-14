@@ -15,6 +15,7 @@ pub mod detect;
 pub mod download;
 pub mod error;
 pub mod game;
+pub mod link_health;
 pub mod logging;
 pub mod paths;
 pub mod presets;
@@ -24,12 +25,19 @@ pub mod review;
 pub mod weidu;
 pub mod weidulog;
 
-pub use catalog::{CatalogBundle, InstalledClassification, ModSummary, OrphanInstalledMod};
+pub use catalog::{
+    supports_active_copy, CatalogBundle, InstalledClassification, ModSummary, OrphanInstalledMod,
+};
 pub use clone::{CloneProgress, CloneRequest, CloneResult};
 pub use config::AppConfig;
 pub use download::{prepare_mods_for_install, PrepareResult, PrepareStep};
 pub use error::{BgmmError, Result};
 pub use game::{GameId, GameValidation, SourcePaths};
+pub use link_health::{
+    format_broken_link_report, load_cached_health, probe_catalog_links,
+    probe_catalog_links_with_progress, report_broken_links, BrokenLinkReportResult,
+    LinkHealthSnapshot, LinkStatus, ModLinkProbe,
+};
 pub use paths::PortablePaths;
 pub use presets::{builtin_presets, MegaModPreset};
 pub use profile::{ChangePlan, ChangeSelection, DestinationScan};
