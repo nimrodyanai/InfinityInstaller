@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "iconfix",
+  "name": "Infinity Engine EE Icon Fix",
+  "publisher_id": "indie_github",
+  "authors": [
+    "tunbridgep"
+  ],
+  "primary_category": "fixpack_restoration",
+  "tags": [
+    "restoration",
+    "bio_discovery"
+  ],
+  "summary": "Infinity Engine EE Icon Fix (IconFix). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/tunbridgep/ie-iconfix"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/tunbridgep/ie-iconfix/releases/download/v1.0/IconFix.1.0.7z",
+      "github_repo": "tunbridgep/ie-iconfix",
+      "release_tag": "v1.0",
+      "asset_glob": "IconFix.1.0.7z",
+      "archive_type": "7z",
+      "sha256": "40696112f3f365f900eb7965f9b640d8b9efbb301136288b39cbfa9640eb9bde",
+      "size_bytes": 1250503
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Classic Icon Fix"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

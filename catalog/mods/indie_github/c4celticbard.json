@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "c4celticbard",
+  "name": "Celtic Bard",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Sebastian-c4"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Celtic Bard (c4CelticBard). Discovered via BIO public index; pinned from official host.",
+  "version": "v4.0",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Sebastian-c4/Celtic_Bard"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Celtic_Bard/releases/download/v4.0/c4CelticBard-v4.0.exe",
+      "github_repo": "Sebastian-c4/Celtic_Bard",
+      "release_tag": "v4.0",
+      "asset_glob": "c4CelticBard-v4.0.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "1323d854c24f0245ebc1efb671656a81f42dcc6510bb4f5bf4888cd743960fd6",
+      "size_bytes": 1421267,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Celtic_Bard/releases/download/v4.0/lin-c4CelticBard-v4.0.tar.gz",
+      "github_repo": "Sebastian-c4/Celtic_Bard",
+      "release_tag": "v4.0",
+      "asset_glob": "lin-c4CelticBard-v4.0.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "dbdee042c1fe37e55899095e9626bf596b5e30cfc7e4bf07d36e671348595baa",
+      "size_bytes": 291641,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Celtic_Bard/releases/download/v4.0/osx-c4CelticBard-v4.0.tar.gz",
+      "github_repo": "Sebastian-c4/Celtic_Bard",
+      "release_tag": "v4.0",
+      "asset_glob": "osx-c4CelticBard-v4.0.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "9db9bf5948cebdb6656142b95478c8e1646870dbf16b9bc68a262d1b42468149",
+      "size_bytes": 1176795,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 0"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

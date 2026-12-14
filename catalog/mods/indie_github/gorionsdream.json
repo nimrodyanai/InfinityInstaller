@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "gorionsdream",
+  "name": "Gorion's Dream",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Gorion's Dream (GorionsDream). Discovered via BIO public index; pinned from official host.",
+  "version": "V0.9a",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/Gorion-s-Dream"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/Gorion-s-Dream/archive/refs/tags/V0.9a.zip",
+      "github_repo": "RoxanneSHS/Gorion-s-Dream",
+      "release_tag": "V0.9a",
+      "asset_glob": "V0.9a.zip",
+      "archive_type": "zip",
+      "sha256": "360e4344407ecee44823b1d282b8da473ca18032d641e5673df05be670002d21",
+      "size_bytes": 7085907
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Gorion's Dream Restored"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

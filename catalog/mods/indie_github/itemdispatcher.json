@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "itemdispatcher",
+  "name": "ItemDispatcher",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Selphira"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "ItemDispatcher (ItemDispatcher). Discovered via BIO public index; pinned from official host.",
+  "version": "0.8.1-beta",
+  "supported_games": [
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Selphira/ItemDispatcher"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Selphira/ItemDispatcher/releases/download/0.8.1-beta/ItemDispatcher-v0.8-Beta.iemod",
+      "github_repo": "Selphira/ItemDispatcher",
+      "release_tag": "0.8.1-beta",
+      "asset_glob": "ItemDispatcher-v0.8-Beta.iemod",
+      "archive_type": "iemod",
+      "sha256": "7344846520ad5283f031e2ccc7cad2506c6b95eb74e5f7fbd63dece5b258592b",
+      "size_bytes": 66129
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 0"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

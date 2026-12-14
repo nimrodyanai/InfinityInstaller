@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "ryberg",
+  "name": "Ryberg NPC (Speak with the Dead)",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Ryberg NPC (Speak with the Dead) (RYBERG). Discovered via BIO public index; pinned from official host.",
+  "version": "v04ry",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/SpeakDead"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/SpeakDead/archive/refs/tags/v04ry.zip",
+      "github_repo": "RoxanneSHS/SpeakDead",
+      "release_tag": "v04ry",
+      "asset_glob": "v04ry.zip",
+      "archive_type": "zip",
+      "sha256": "c8529f008ec42b30a43d17133028bc8e3d6e94655b7091cf195ce8e7d5bb1c92",
+      "size_bytes": 1021662
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Speak With the Dead"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

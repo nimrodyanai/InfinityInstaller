@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "id": "smilingimpcrossbantermod",
+  "name": "Smiling Imp's Cross Banter Mod",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "bio_discovery"
+  ],
+  "summary": "Smiling Imp's Cross Banter Mod (SmilingImpCrossBanterMod). Discovered via BIO public index; pinned from official host.",
+  "version": "v.1.7",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/SpellholdStudios/SmilingImpCrossBanterMod"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/SpellholdStudios/SmilingImpCrossBanterMod/releases/download/v.1.7/smiling-imps-cross-banter-mod-1.7.iemod",
+      "github_repo": "SpellholdStudios/SmilingImpCrossBanterMod",
+      "release_tag": "v.1.7",
+      "asset_glob": "smiling-imps-cross-banter-mod-1.7.iemod",
+      "archive_type": "iemod",
+      "sha256": "9b348f0dc450cda7aa34386247067e300ecb76289a37e43a070c1bc957615b06",
+      "size_bytes": 1075191
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Shar-Teel Banters"
+      },
+      "install_by_default": true,
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Garrick Banters"
+      },
+      "install_by_default": true,
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Branwen Banters"
+      },
+      "install_by_default": true,
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Yeslick Banters"
+      },
+      "install_by_default": true,
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Skie % Eldoth Banters"
+      },
+      "install_by_default": true,
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Alora Banters"
+      },
+      "install_by_default": true,
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Xzar & Montaron Banters"
+      },
+      "install_by_default": true,
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Tiax & Quayle Banters"
+      },
+      "install_by_default": true,
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "\"Wilson Chonicles\" Mod - Cross Banters"
+      },
+      "install_by_default": true,
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Coran & Safana Banters"
+      },
+      "install_by_default": true,
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Deekin Banters"
+      },
+      "install_by_default": true,
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Faldorn Banters"
+      },
+      "install_by_default": true,
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Kagain Banters"
+      },
+      "install_by_default": true,
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Kivan Banters"
+      },
+      "install_by_default": true,
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Ajantis Banters"
+      },
+      "install_by_default": true,
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

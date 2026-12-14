@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "id": "msfm",
+  "name": "More Style for Mages",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Renegade0"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "More Style for Mages (msfm). Discovered via BIO public index; pinned from official host.",
+  "version": "1.57",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Renegade0/msfm"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Renegade0/msfm/archive/refs/tags/1.57.zip",
+      "github_repo": "Renegade0/msfm",
+      "release_tag": "1.57",
+      "asset_glob": "1.57.zip",
+      "archive_type": "zip",
+      "sha256": "efca768bd9ec448b05b2c8e0c1921a57b6099962ee537556278c96fa1b748aeb",
+      "size_bytes": 5014205
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Add Wizard's Staff with 7 old color sets"
+      },
+      "group": "Wizard's Staffs",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Add Wizard's Staff with 14 new color sets"
+      },
+      "group": "Wizard's Staffs",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Add Staff of Wizardry"
+      },
+      "group": "Wizard's Staffs",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Add custom inventory animation to the Staff of Wizardry"
+      },
+      "group": "Wizard's Staffs",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Add ranged attack only"
+      },
+      "group": "Wizard's Staffs",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Add ranged attack + remove invisibility"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Add ranged attack and a tweak to the Staff of the Magi"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Add ranged attack + replace invisibility with magic resistance"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Add ranged attack and a tweak to the Staff of the Magi"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Add ranged attack + replace invisibility with immunity to time stop"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Add ranged attack and a tweak to the Staff of the Magi"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Add ranged attack + replace invisibility with increase of casting speed"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Add ranged attack and a tweak to the Staff of the Magi"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Add ranged attack + replace invisibility with spell restoration"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Add ranged attack and a tweak to the Staff of the Magi"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Add circlets"
+      },
+      "group": "Other Items and Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Add Circlet of Revelation"
+      },
+      "group": "Other Items and Tweaks",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Add Wizard's Hat"
+      },
+      "group": "Other Items and Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Add Wand Case"
+      },
+      "group": "Other Items and Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Add the stone of teleportation"
+      },
+      "group": "Other Items and Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Add robes with original colorsets"
+      },
+      "group": "Other Items and Tweaks",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Add robes with no colorsets"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Add robe tweaks"
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Add Robes of Archimagi with colorsets from Mr. Pennyway's Cosmetic Changes mod"
+      },
+      "group": "Other Items and Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Add Customizable Familiars"
+      },
+      "group": "Familiars",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Add One Name"
+      },
+      "group": "Familiars",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Add Two Names"
+      },
+      "group": "Familiars",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Add Three Names"
+      },
+      "group": "Familiars",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Add Familiars for NPC Mages"
+      },
+      "group": "Familiars",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Add Resized Skull Animation"
+      },
+      "group": "Familiars",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Add More scrolls of Find Familiar in shops"
+      },
+      "group": "Familiars",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

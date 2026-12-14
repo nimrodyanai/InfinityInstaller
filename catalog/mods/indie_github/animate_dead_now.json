@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "animate_dead_now",
+  "name": "Animate Dead Now",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Endarire"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Animate Dead Now (Animate Dead Now). Discovered via BIO public index; pinned from official host.",
+  "version": "June-21-2023",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Endarire/Animate-Dead-Now"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Endarire/Animate-Dead-Now/archive/refs/tags/June-21-2023.zip",
+      "github_repo": "Endarire/Animate-Dead-Now",
+      "release_tag": "June-21-2023",
+      "asset_glob": "June-21-2023.zip",
+      "archive_type": "zip",
+      "sha256": "5460f722732aab9d1ce7a145535ce5dfac9eeafc02ab79e228ada6f237e90842",
+      "size_bytes": 445
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+  "tp2_aliases": [
+    "animate dead now"
+  ]
+}

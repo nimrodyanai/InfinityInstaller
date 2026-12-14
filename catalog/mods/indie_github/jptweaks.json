@@ -1,0 +1,599 @@
+{
+  "schema_version": 1,
+  "id": "jptweaks",
+  "name": "Difficulty Tweaks",
+  "publisher_id": "indie_github",
+  "authors": [
+    "JayP236"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Difficulty Tweaks (jptweaks). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.5",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/JayP236/bg-2-ee_difficulty_tweaks"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/JayP236/bg-2-ee_difficulty_tweaks/archive/refs/tags/v0.5.zip",
+      "github_repo": "JayP236/bg-2-ee_difficulty_tweaks",
+      "release_tag": "v0.5",
+      "asset_glob": "v0.5.zip",
+      "archive_type": "zip",
+      "sha256": "1e74d64a2c92dc609e9a5062710b5e068cf0af5225b188ef7076fce3b0789a92",
+      "size_bytes": 1108136
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Remove Protection from Undead Scrolls"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Remove Protection from Undead and Protection from Magic Scrolls"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Remove All Green Protection Scrolls"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Remove Wands from Stores"
+      },
+      "group": "Store Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Remove Spell Scrolls from Stores"
+      },
+      "group": "Store Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Remove All Potions Except Potions of (Extra/Superior) Healing, Antidotes and Elixirs of Health"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Remove All Potions"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Remove Arrows of Dispelling and Detonation"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Remove All Magical Ammo"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Remove All Magical Ammo and Magical Throwing Weapons"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Remove Generic (+1, +2...) Enchanted Weapons and Armor from Stores"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Remove All Enchanted Weapons and Armor from Stores"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Remove All Magical Items from Stores"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Make Unlimited Supply of Items Limited"
+      },
+      "group": "Store Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Decrease by Factor 2"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Decrease by Factor 5"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Decrease by Factor 10"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Increase by 50%"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Increase by 100%"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Increase by 200%"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Increase by 50%"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Increase by 100%"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Increase by Factor 10"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Increase by Factor 50"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Increase by Factor 100"
+      },
+      "group": "Store Tweaks",
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Remove All Items except Item Containers"
+      },
+      "group": "Hardcore Tweaks",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Remove All Items"
+      },
+      "group": "Hardcore Tweaks",
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "No Recharging of Items with Limited Charges"
+      },
+      "group": "Hardcore Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "No Traveling during Combat"
+      },
+      "group": "Hardcore Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "No Wild Camping in Dungeons"
+      },
+      "group": "Hardcore Tweaks",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "No Wild Camping in all Areas"
+      },
+      "group": "Hardcore Tweaks",
+      "choice_group": {
+        "group_id": "sub-10",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Make Potions of Invisibility and the Sandthief's Ring Limited to Thiefs"
+      },
+      "group": "Hardcore Tweaks",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Make Drizzt's Items Unobtainable"
+      },
+      "group": "Hardcore Tweaks",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Make Korax the Ghoul Turn Hostile if Injured"
+      },
+      "group": "Hardcore Tweaks",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Companions Stay in the Same Area"
+      },
+      "group": "Hardcore Tweaks",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "Companions Escape the Area"
+      },
+      "group": "Hardcore Tweaks",
+      "choice_group": {
+        "group_id": "sub-11",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

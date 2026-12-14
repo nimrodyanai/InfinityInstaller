@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "akgear",
+  "name": "Akun's Gear",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Incrementis"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Akun's Gear (akgear). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.4.16",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Incrementis/Akuns-Gear-"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Incrementis/Akuns-Gear-/archive/refs/tags/v1.4.16.zip",
+      "github_repo": "Incrementis/Akuns-Gear-",
+      "release_tag": "v1.4.16",
+      "asset_glob": "v1.4.16.zip",
+      "archive_type": "zip",
+      "sha256": "e57c534d6cea6dc98d82eed68d9f9b9cc96e29b9b7a87b92bd8a32be3592bc8f",
+      "size_bytes": 2064681
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1000,
+      "name": {
+        "en": "\"Akun's Gear\" Mod"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

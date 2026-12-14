@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "bgee_npc_randomiser",
+  "name": "NPC Kit and Proficiency Randomiser",
+  "publisher_id": "indie_github",
+  "authors": [
+    "JayP236"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "NPC Kit and Proficiency Randomiser (bgee_npc_randomiser). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.1",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/JayP236/bgee_npc_randomiser"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/JayP236/bgee_npc_randomiser/releases/download/v0.1/bgee_npc_randomiser-v0.1.zip",
+      "github_repo": "JayP236/bgee_npc_randomiser",
+      "release_tag": "v0.1",
+      "asset_glob": "bgee_npc_randomiser-v0.1.zip",
+      "archive_type": "zip",
+      "sha256": "685625a6aa7a6431e9e7c53a0fd9b15bff91d587d33ae4c2024739e0ee364968",
+      "size_bytes": 1315193
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "JP's NPC Kit And Proficiency Randomiser, BG:EE"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

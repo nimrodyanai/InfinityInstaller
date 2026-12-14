@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "ariena",
+  "name": "Ariena NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Ariena NPC (ARIENA). Discovered via BIO public index; pinned from official host.",
+  "version": "V3.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/ArienaEE"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/ArienaEE/archive/refs/tags/V3.1.zip",
+      "github_repo": "RoxanneSHS/ArienaEE",
+      "release_tag": "V3.1",
+      "asset_glob": "V3.1.zip",
+      "archive_type": "zip",
+      "sha256": "3663fc0dc7ca4f1db2c49e149a4cb6f8695fcb965c92f7a9dd16107653298e6c",
+      "size_bytes": 2631746
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Ariena the Half-orc"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

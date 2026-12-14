@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "karatur",
+  "name": "T'Was a Slow Boat from Kara-Tur",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "T'Was a Slow Boat from Kara-Tur (karatur). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.02",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/Kara-Tur"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/Kara-Tur/releases/download/v2.02/Kara-Tur-v2.02.iemod",
+      "github_repo": "The-Gate-Project/Kara-Tur",
+      "release_tag": "v2.02",
+      "asset_glob": "Kara-Tur-v2.02.iemod",
+      "archive_type": "iemod",
+      "sha256": "327715c92dbd641a53f715ba000416fde89e111c3b64a0b73469e1c601bdd471",
+      "size_bytes": 857032
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "T'Was a Slow Boat from Kara-Tur"
+      },
+      "label": "Corsymyr-Kara_Tur"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

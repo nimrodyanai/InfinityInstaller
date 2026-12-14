@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "id": "iiengineextensions",
+  "name": "iiEngineExtensions",
+  "publisher_id": "indie_github",
+  "authors": [
+    "btigi"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "iiEngineExtensions (iiEngineExtensions). Discovered via BIO public index; pinned from official host.",
+  "version": "v1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/btigi/iiEngineExtensions"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/btigi/iiEngineExtensions/releases/download/v1/iiengineextensions-1.iemod",
+      "github_repo": "btigi/iiEngineExtensions",
+      "release_tag": "v1",
+      "asset_glob": "iiengineextensions-1.iemod",
+      "archive_type": "iemod",
+      "sha256": "336f4de9e73232edab5e8a82420dd17697e3907bb3cb329a7be42480ad100517",
+      "size_bytes": 67205
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Fix: Stack Depletion"
+      },
+      "label": "ii_engineextensions_stack_depletion",
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Action: CentreCameraOn"
+      },
+      "label": "ii_engineextensions_centre-camera-on",
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Feature: Record party path"
+      },
+      "label": "ii_engineextensions_rec-record-party-path",
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 150,
+      "name": {
+        "en": "Action: SetStoreFlag"
+      },
+      "label": "ii_engineextensions_set-store-flag",
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Action: SetStoreRooms"
+      },
+      "label": "ii_engineextensions_set-store-rooms",
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 250,
+      "name": {
+        "en": "Action: StoreDrinks"
+      },
+      "label": "ii_engineextensions_store-drinks",
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 300,
+      "name": {
+        "en": "Action: StoreLore"
+      },
+      "label": "ii_engineextensions_store-lore",
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 350,
+      "name": {
+        "en": "Action: RoomPrice"
+      },
+      "label": "ii_engineextensions_room-price",
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 400,
+      "name": {
+        "en": "Trigger: StolenItemTrigger"
+      },
+      "label": "ii_engineextensions_stolen-item-trigger",
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 450,
+      "name": {
+        "en": "Action: StoreCures"
+      },
+      "label": "ii_engineextensions_store-cures",
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 500,
+      "name": {
+        "en": "Trigger: StoreHasItem"
+      },
+      "label": "ii_engineextensions_store-has-item",
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 550,
+      "name": {
+        "en": "UI: Crafting"
+      },
+      "label": "ii_engineextensions_crafting-ui",
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 600,
+      "name": {
+        "en": "Feature: Cancellable rest"
+      },
+      "label": "ii_engineextensions_deny-rest",
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

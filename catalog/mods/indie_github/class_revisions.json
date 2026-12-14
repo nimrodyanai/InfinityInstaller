@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "class_revisions",
+  "name": "Class Revisions",
+  "publisher_id": "indie_github",
+  "authors": [
+    "lambda-dom"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "bio_discovery"
+  ],
+  "summary": "Class Revisions (class_revisions). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0-alpha.2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/lambda-dom/class_revisions"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/lambda-dom/class_revisions/releases/download/v1.0-alpha.2/class_revisions.zip",
+      "github_repo": "lambda-dom/class_revisions",
+      "release_tag": "v1.0-alpha.2",
+      "asset_glob": "class_revisions.zip",
+      "archive_type": "zip",
+      "sha256": "0f3b793d66c4428e864d9fcb6e6645f9024ec5c17033f5e9b41df3c03b35cc6a",
+      "size_bytes": 1603794
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Paladin"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Paladin HLA's"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Blackguard"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Blackguard HLA's"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Ranger"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Ranger HLA's"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Weapon Styles"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

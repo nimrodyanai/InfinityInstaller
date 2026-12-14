@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "derats_kribinn",
+  "name": "Kri'binn l'araign\u00e9e semi-m\u00e9canique",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Kri'binn l'araign\u00e9e semi-m\u00e9canique (Derats_KriBinn). Discovered via BIO public index; pinned from official host.",
+  "version": "v8",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Gilbertus"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/Gilbertus/releases/download/v8/Derats_Kribinn-v8.iemod",
+      "github_repo": "Deratiseur/Gilbertus",
+      "release_tag": "v8",
+      "asset_glob": "Derats_Kribinn-v8.iemod",
+      "archive_type": "iemod",
+      "sha256": "56ae9d86fa0a2c548afc7a6e3fac252517e468cc2d6704602c493f2771575d7e",
+      "size_bytes": 938347
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Gilbertus and his Spiders"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

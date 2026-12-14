@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "yasraena",
+  "name": "Yasraena NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Yasraena NPC (YASRAENA). Discovered via BIO public index; pinned from official host.",
+  "version": "V21",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/YasraenaEET"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/YasraenaEET/archive/refs/tags/V21.zip",
+      "github_repo": "RoxanneSHS/YasraenaEET",
+      "release_tag": "V21",
+      "asset_glob": "V21.zip",
+      "archive_type": "zip",
+      "sha256": "a250b7fb9f659b5db479019878d8ad35212c225130b27ef660121722227209bb",
+      "size_bytes": 17241325
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Yasraena"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

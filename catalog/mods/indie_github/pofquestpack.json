@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "pofquestpack",
+  "name": "Paladins of Faerun Quest Pack",
+  "publisher_id": "indie_github",
+  "authors": [
+    "11jo"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest",
+    "bio_discovery"
+  ],
+  "summary": "Paladins of Faerun Quest Pack (PoFQuestPack). Discovered via BIO public index; pinned from official host.",
+  "version": "V3.3",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/11jo/Paladins-of-Faerun-Quest-Pack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/11jo/Paladins-of-Faerun-Quest-Pack/archive/refs/tags/V3.3.zip",
+      "github_repo": "11jo/Paladins-of-Faerun-Quest-Pack",
+      "release_tag": "V3.3",
+      "asset_glob": "V3.3.zip",
+      "archive_type": "zip",
+      "sha256": "245778fb705091b7480e04a1ba2f59b20e717ec0686d2c2e9c4dc33e7f32d985",
+      "size_bytes": 386319539
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Paladins of Faerun Quest Pack"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

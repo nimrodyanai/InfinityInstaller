@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "simenpc",
+  "name": "SimeNPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "SimeNPC (SimeNPC). Discovered via BIO public index; pinned from official host.",
+  "version": "v05si",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/Sime"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/Sime/archive/refs/tags/v05si.zip",
+      "github_repo": "RoxanneSHS/Sime",
+      "release_tag": "v05si",
+      "asset_glob": "v05si.zip",
+      "archive_type": "zip",
+      "sha256": "42cdb32af41663ed786e560a3533128ec56a2a65e458195595dc68e366a200b2",
+      "size_bytes": 3143218
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Sime NPC"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

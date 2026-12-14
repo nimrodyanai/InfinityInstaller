@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "correctfrbg1ee",
+  "name": "Correction de la traduction de Baldur's Gate : Enhanced Edition",
+  "publisher_id": "indie_github",
+  "authors": [
+    "r-e-d"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Correction de la traduction de Baldur's Gate : Enhanced Edition (correctfrbg1ee). Discovered via BIO public index; pinned from official host.",
+  "version": "0.11",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/r-e-d/correctfrBG1EE"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/r-e-d/correctfrBG1EE/releases/download/0.11/correctfrbg1ee-0.11.iemod",
+      "github_repo": "r-e-d/correctfrBG1EE",
+      "release_tag": "0.11",
+      "asset_glob": "correctfrbg1ee-0.11.iemod",
+      "archive_type": "iemod",
+      "sha256": "50edc9d1b0f70c88eabc4a1fdf38de56238630a8ad665166e8f73e6ef3a1269f",
+      "size_bytes": 205715917
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Component 1"
+      },
+      "supported_games": [
+        "BGEE",
+        "SOD"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Component 2"
+      },
+      "supported_games": [
+        "BGEE",
+        "SOD"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Component 3"
+      },
+      "supported_games": [
+        "BGEE",
+        "SOD"
+      ]
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Component 4"
+      },
+      "supported_games": [
+        "BGEE",
+        "SOD"
+      ]
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Component 5"
+      },
+      "supported_games": [
+        "BGEE",
+        "SOD"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

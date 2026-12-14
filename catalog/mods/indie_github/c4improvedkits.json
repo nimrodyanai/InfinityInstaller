@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "id": "c4improvedkits",
+  "name": "Improved Kits",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Sebastian-c4"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Improved Kits (c4ImprovedKits). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Sebastian-c4/Improved_Kits"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Improved_Kits/releases/download/v1.0/c4ImprovedKits-v1.0.exe",
+      "github_repo": "Sebastian-c4/Improved_Kits",
+      "release_tag": "v1.0",
+      "asset_glob": "c4ImprovedKits-v1.0.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "739b48eeb1ab2ee4d1c574cc303c1435542dc982843fe9260e0e12367f50f9dc",
+      "size_bytes": 2003309,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Improved_Kits/releases/download/v1.0/lin-c4ImprovedKits-v1.0.tar.gz",
+      "github_repo": "Sebastian-c4/Improved_Kits",
+      "release_tag": "v1.0",
+      "asset_glob": "lin-c4ImprovedKits-v1.0.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "84e646ca09443f90559f4d8737bc5b84ac1ac7870d329aa779922860491d25db",
+      "size_bytes": 267923,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Improved_Kits/releases/download/v1.0/osx-c4ImprovedKits-v1.0.tar.gz",
+      "github_repo": "Sebastian-c4/Improved_Kits",
+      "release_tag": "v1.0",
+      "asset_glob": "osx-c4ImprovedKits-v1.0.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "bf07e5227dfb721b76a8bcc00ca9b2c2f333c06667b5f855a3b26976c350838b",
+      "size_bytes": 1153912,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 1"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Component 2"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Component 3"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "renal",
+  "name": "Sir Renal",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Sir Renal (renal). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.6",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/Sir_Renal"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/Sir_Renal/releases/download/v2.6/sir-renal-2.6.iemod",
+      "github_repo": "The-Gate-Project/Sir_Renal",
+      "release_tag": "v2.6",
+      "asset_glob": "sir-renal-2.6.iemod",
+      "archive_type": "iemod",
+      "sha256": "bcaf11b477c17c6ee4a1240fa2f7d00faade2a1e62bcf2a693fba465e6ad9740",
+      "size_bytes": 752728
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Sir Renal"
+      },
+      "label": "Eslizon-Sir_Renal"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

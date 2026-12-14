@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "sticktweak",
+  "name": "StickTweak",
+  "publisher_id": "indie_github",
+  "authors": [
+    "xbigxiangx-dot"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "StickTweak (Setup-StickTweak). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.6.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/xbigxiangx-dot/StickTweak"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/xbigxiangx-dot/StickTweak/releases/download/v2.6.1/StickTweak_v2.6.1.zip",
+      "github_repo": "xbigxiangx-dot/StickTweak",
+      "release_tag": "v2.6.1",
+      "asset_glob": "StickTweak_v2.6.1.zip",
+      "archive_type": "zip",
+      "sha256": "a9487fb2e65e737e48f432512d5bfa6add7547f29501e55914359e2bec00a911",
+      "size_bytes": 1338275
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Creature Tweaks"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Item Tweaks"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Spell Tweaks"
+      }
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Weapon Style Rebalance"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Miscellaneous Tweaks"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "setup-sticktweak"
+  ]
+}

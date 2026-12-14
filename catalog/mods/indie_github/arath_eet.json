@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "arath_eet",
+  "name": "Arath NPC (Roxanne EET variant)",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Arath NPC (Roxanne EET variant) (arath_eet). Discovered via BIO public index; pinned from official host.",
+  "version": "V4.3",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/ArathEET"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/ArathEET/archive/refs/tags/V4.3.zip",
+      "github_repo": "RoxanneSHS/ArathEET",
+      "release_tag": "V4.3",
+      "asset_glob": "V4.3.zip",
+      "archive_type": "zip",
+      "sha256": "45d9d59f65413ded4efece147d31abb609bf2a91fd42007bf8fd80fc05bad3cf",
+      "size_bytes": 10033656
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Arath NPC for EET"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "ctbice",
+  "name": "Have Ice?",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Have Ice? (CtBIce). Discovered via BIO public index; pinned from official host.",
+  "version": "v03f",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/HaveIce"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/HaveIce/archive/refs/tags/v03f.zip",
+      "github_repo": "RoxanneSHS/HaveIce",
+      "release_tag": "v03f",
+      "asset_glob": "v03f.zip",
+      "archive_type": "zip",
+      "sha256": "c4bdc6130f9c3078c59c25cb7bda6bfe83430b3b5ab819117eb31c247ad112a7",
+      "size_bytes": 2327472
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Have Ice"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

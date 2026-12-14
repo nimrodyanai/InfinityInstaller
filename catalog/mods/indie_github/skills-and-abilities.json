@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "id": "skills-and-abilities",
+  "name": "Skills and Abilities",
+  "publisher_id": "indie_github",
+  "authors": [
+    "morpheus562"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Skills and Abilities (skills-and-abilities). Discovered via BIO public index; pinned from official host.",
+  "version": "v7.2",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://gitlab.com/morpheus562/Skills-and-Abilities"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://gitlab.com/morpheus562/Skills-and-Abilities/-/archive/v7.2/Skills-and-Abilities-v7.2.zip",
+      "archive_type": "zip",
+      "sha256": "d060bd2865c244ae70694f8377ac7862745f961180bb9d51d3b268ef2f85dac4",
+      "release_tag": "v7.2",
+      "asset_glob": "Skills-and-Abilities-v7.2.zip",
+      "size_bytes": 3577286
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 700,
+      "name": {
+        "en": "Overhaul PfNW and PfMW (EXPERIMENTAL)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 730,
+      "name": {
+        "en": "Add HLAs to IWDEE (Lefreut UI Required)"
+      }
+    },
+    {
+      "designated": 710,
+      "name": {
+        "en": "Add New HLAs for ALL Classes and Kits"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 720,
+      "name": {
+        "en": "Update Existing HLAs"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 750,
+      "name": {
+        "en": "Add Concentration Check to Resist Spell Disruption"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 760,
+      "name": {
+        "en": "Physical Attacks Break Time Stop"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Add Lockpicking"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Add Lockpicking and Find/Disarm Traps"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 130,
+      "name": {
+        "en": "Blade Kit Enhancements"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 131,
+      "name": {
+        "en": "Skald Kit Enhancements"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 180,
+      "name": {
+        "en": "Bard Songs Last 1 Turn"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 150,
+      "name": {
+        "en": "Add New Fighter Abilities"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 141,
+      "name": {
+        "en": "Allow Fighter Multiclasses to Achieve Master (3 pips) in Weapon Proficiencies"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 142,
+      "name": {
+        "en": "Allow Fighter Multiclasses to Achieve High Master (4 pips) in Weapon Proficiencies"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 143,
+      "name": {
+        "en": "Allow Fighter Multiclasses to Achieve Grand Master (5 pips) in Weapon Proficiencies"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Update Skills for Monks"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "Add New Monk Abilities"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "1e Barbarians (EEex Strongly Recommended): Adds Set Natural Snares, Hide in Natural Settings, Search, Bind Wound, and Removes Rage"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "1e Barbarians (EEex Strongly Recommended): Adds Set Natural Snares, Hide in Natural Settings, Search, Bind Wound, and Keeps Rage"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Add Set Natural Snares to barbarian"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Add Hide in Natural Settings (EEex Strongly Recommended)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Add Detect Illusions as a thief (EEex Strongly Recommended)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "Add Feral Senses (detect illusions as a spell like ability during rage)."
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 36,
+      "name": {
+        "en": "Add Feral Senses (detect illusions as a thief-like ability during rage)."
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 37,
+      "name": {
+        "en": "Add Feral Senses (detect illusions as an improved thief-like ability during rage)."
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 38,
+      "name": {
+        "en": "Add Bind Wounds."
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 39,
+      "name": {
+        "en": "Remove Rage"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 190,
+      "name": {
+        "en": "Update Berserker's Enrage Ability"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Update Skills for Rangers"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Wizard Slayer Kit Enhancements"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "Add New Paladin Abilities"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Replace Inquisitor True Seeing for Detect Illusion Skill"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Allow Inquisitor Kit to Cast Divine Spells"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Add Cleric/Mage/Thief Class"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 120,
+      "name": {
+        "en": "Turn Undead Overhaul"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 160,
+      "name": {
+        "en": "Adjust Cleric/Thief Actionbar"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 170,
+      "name": {
+        "en": "Update Archer to provide to hit and damage bonuses per the kit description"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 490,
+      "name": {
+        "en": "Favored Soul (BGEE, BG2EE, EET, and IWDEE, EEex required)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 491,
+      "name": {
+        "en": "Warlock (BGEE, BG2EE, EET, and IWDEE, EEex required)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 500,
+      "name": {
+        "en": "Sorcerer Dual-Class and Multiclass Support (EEex Required)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 510,
+      "name": {
+        "en": "Cleric / Sorcerer - keep installed ability scores"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 511,
+      "name": {
+        "en": "Cleric / Sorcerer - optimized (INT 13, CHA 17)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 512,
+      "name": {
+        "en": "Favored Soul / Sorcerer - keep installed ability scores"
+      }
+    },
+    {
+      "designated": 513,
+      "name": {
+        "en": "Favored Soul / Sorcerer - optimized (INT 13, CHA 17)"
+      }
+    },
+    {
+      "designated": 514,
+      "name": {
+        "en": "Favored Soul / Mage - keep installed ability scores"
+      }
+    },
+    {
+      "designated": 515,
+      "name": {
+        "en": "Favored Soul / Mage - optimized (shift Wisdom into Charisma up to 17; keep Intelligence)"
+      }
+    },
+    {
+      "designated": 520,
+      "name": {
+        "en": "Keep installed ability scores"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 521,
+      "name": {
+        "en": "Optimize ability scores (STR 17, DEX 19, CON 16, INT 11, WIS 10, CHA 17)"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Add Spell Scroll Crafting: 2e pnp (install this if you plan to make any changes to craft_settings.ini)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 201,
+      "name": {
+        "en": "Add Spell Scroll Crafting: 2e modified"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 202,
+      "name": {
+        "en": "Add Spell Scroll Crafting: 3e pnp"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 300,
+      "name": {
+        "en": "Update Weapon Fighting Styles"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 311,
+      "name": {
+        "en": "Vanilla Proficiency Progression"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 312,
+      "name": {
+        "en": "Accelerated Proficiency Progression"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 313,
+      "name": {
+        "en": "NWN2 Style Proficiency Progression"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 600,
+      "name": {
+        "en": "3.5 Edition Feat System - Replace weapon proficiency allocation with feats"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 601,
+      "name": {
+        "en": "Epic Feats (former standalone component)"
+      }
+    },
+    {
+      "designated": 400,
+      "name": {
+        "en": "2H Weapon Additional Strength Bonus"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Discovered via BIO public index; GitLab tag/release pin."
+}

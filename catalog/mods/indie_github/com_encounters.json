@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "com_encounters",
+  "name": "CoM Encounters",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "CoM Encounters (com_encounters). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.22",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/Com_encounters"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/Com_encounters/releases/download/v1.22/com-encounters-v1.22.iemod",
+      "github_repo": "The-Gate-Project/Com_encounters",
+      "release_tag": "v1.22",
+      "asset_glob": "com-encounters-v1.22.iemod",
+      "archive_type": "iemod",
+      "sha256": "ca19c179f6f36576739d430f03a648ea3aeae4ff76614e626e9d1a459ca9024b",
+      "size_bytes": 1111090
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Chosen of Mystra's Encounters (Requires Throne of Bhaal)"
+      },
+      "label": "CoM_Solaufein-Com_encounters",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Would you like to install improved druid encounters?"
+      },
+      "label": "CoM_Solaufein-improved_druids"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Would you like to install improved Shagbag encounters?"
+      },
+      "label": "CoM_Solaufein-improved_shagbag"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

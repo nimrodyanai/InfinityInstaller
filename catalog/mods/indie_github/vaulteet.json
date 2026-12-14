@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "vaulteet",
+  "name": "The Vault",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "The Vault (VAULTEET). Discovered via BIO public index; pinned from official host.",
+  "version": "V8.3",
+  "supported_games": [
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/VaultEE"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/VaultEE/archive/refs/tags/V8.3.zip",
+      "github_repo": "RoxanneSHS/VaultEE",
+      "release_tag": "V8.3",
+      "asset_glob": "V8.3.zip",
+      "archive_type": "zip",
+      "sha256": "5c3296954e1db98113c7f8f240a7c63e018f3a4bb29944d58ca9a99d5778d081",
+      "size_bytes": 3775267
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Vault (Ikki's rework for EET compatibility)"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "The Vault's item upgrades - Compatibility with Item Revisions. Recommended for consistency if you plan to install IR main component later"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

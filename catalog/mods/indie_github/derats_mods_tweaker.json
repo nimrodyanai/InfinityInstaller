@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "id": "derats_mods_tweaker",
+  "name": "Mods_Tweaker",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Mods_Tweaker (Derats_Mods_Tweaker). Discovered via BIO public index; pinned from official host.",
+  "version": "v4",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Mods_Tweaker"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/Mods_Tweaker/releases/download/v4/Derats_Mods_Tweaker-v3.1.iemod",
+      "github_repo": "Deratiseur/Mods_Tweaker",
+      "release_tag": "v4",
+      "asset_glob": "Derats_Mods_Tweaker-v3.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "6e8382df202ad772e06cab257a9c4f5986f42d97a4659b2d9f3c99121ef96e87",
+      "size_bytes": 1682363
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Give to the Horace npc the immunities of a skeleton"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Move the Horace npc to the Athktla cemetery"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Give to the Chiarra npc in human form the immunities of a vampire and set her race to vampire"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Give to the Moddie npc an adequate portrait"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Turn the Moddie npc into a pet (who follows you as a 7th companion)"
+      }
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Give the to Baenwuld NPC (mod The Tortured Soul Quest) a portrait"
+      }
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Match the recruitable Baenwuld with his summonable version"
+      }
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Freeing Baenwuld from slavery (The Tortured Soul Quest mod) earns xp."
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Give to the Ninafer npc an alternative portrait"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Change the class of the Ninafer npc class to Wizardslayer/Mage (she keeps her family equipment)"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Change the class of the Thael npc to Swashbuckler/Mage"
+      }
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Change the class of the Tomoyo Sakagaki npc to Kensa\ufffd. (Tomoyo and the underground city mod)."
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Give to the Sub_Zero npc decent characteristics"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Give to the Banana npc decent characteristics"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Give to the Yikari npc some extra charisma when he regains his speech"
+      }
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Delay the arrival of the pnj Mawgul."
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Delay the arrival of the Umbra of T.R.O.W. Ring"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Major demons summonable in Umbra of T.R.O.W drop their hearts"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Allow another merchant to sell items from Jamella's Diablo2 Item Store (unlimited)"
+      }
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Allow a merchant in TOB to sell all items found by the Interplan Seeker Chest"
+      }
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "A competing shop is selling the book \ufffdThe Secrets of The Interplan\ufffd"
+      }
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Make the Lion Warrior kit's shapeshifter semi-permanent (like the shapeshifters modified by Tweak_Anthology or SCS)"
+      }
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Make sure the Jelly mutant Kit no longer changes gender to androgynous."
+      }
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Make the amulet of the Sigil's birthday mod much easier to use"
+      }
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Make the amulet of the Sigil's birthday mod truly unlimited"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

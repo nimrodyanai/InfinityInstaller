@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "extraexpandedenhancedencounters",
+  "name": "Extra Enhanced Expanded Encounters!",
+  "publisher_id": "indie_github",
+  "authors": [
+    "GraionDilach"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Extra Enhanced Expanded Encounters! (ExtraExpandedEnhancedEncounters). Discovered via BIO public index; pinned from official host.",
+  "version": "4.6",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/GraionDilach/ExtraExpandedEnhancedEncounters"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/GraionDilach/ExtraExpandedEnhancedEncounters/releases/download/4.6/extra-enhanced-expanded-encounters-4.6.iemod",
+      "github_repo": "GraionDilach/ExtraExpandedEnhancedEncounters",
+      "release_tag": "4.6",
+      "asset_glob": "extra-enhanced-expanded-encounters-4.6.iemod",
+      "archive_type": "iemod",
+      "sha256": "a5bfe5261fd85d332586e0cc82f7dde0d68936c361dfb41ac7bf67188bdd8a07",
+      "size_bytes": 147037
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "EEEE: Melia Quicknight, Crossroads"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "EEEE: Bimmy's Badgering Bandits"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "EEEE: Reinforced Gnoll Stronghold"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "EEEE: Bear Encounter near the Gnoll Stronghold"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "EEEE: Xan's New Grove (new items in Mulahey's cave)"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "EEEE: Daenni's Bridge Bandits"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "EEEE: The Fire Drake in the Wyvern Cave"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "EEEE: Undercity Magma Bulwark Encounter; Red Skeleton-(U.M.B.E.R.S.)"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "partytodiefor",
+  "name": "A Party to Die For",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Glittergear"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "A Party to Die For (PartyToDieFor). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Glittergear/PartyToDieFor"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Glittergear/PartyToDieFor/releases/download/v1.1/Party-To-Die-For-v1.1.iemod",
+      "github_repo": "Glittergear/PartyToDieFor",
+      "release_tag": "v1.1",
+      "asset_glob": "Party-To-Die-For-v1.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "37a65a6795f77ee97565ee21d785c0fb8ebda9b45221b707813ffbaed69f7572",
+      "size_bytes": 9854789
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "A Party to Die For"
+      },
+      "label": "A-Party_to-Die-For-Glittergear",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

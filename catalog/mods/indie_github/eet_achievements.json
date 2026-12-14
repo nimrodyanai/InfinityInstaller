@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "eet_achievements",
+  "name": "Steam Achievements for EET",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Xarlith"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Steam Achievements for EET (EET_achievements). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.1.0",
+  "supported_games": [
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Xarlith/EET_Achievements"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Xarlith/EET_Achievements/archive/refs/tags/v0.1.0.zip",
+      "github_repo": "Xarlith/EET_Achievements",
+      "release_tag": "v0.1.0",
+      "asset_glob": "v0.1.0.zip",
+      "archive_type": "zip",
+      "sha256": "c958c25c7122a5c3b57bfa3cdd712a24afebe0563344ef1be79fe05945f12440",
+      "size_bytes": 1283907
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Extended achievements handler"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Set Steam AppID to BG:EE"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select Steam App ID",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Set Steam AppID to BG2:EE"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select Steam App ID",
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

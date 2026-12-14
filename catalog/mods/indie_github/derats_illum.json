@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "derats_illum",
+  "name": "Illumisfhityroc",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Illumisfhityroc (Derats_Illum). Discovered via BIO public index; pinned from official host.",
+  "version": "v4.1",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Illumisfhityroc"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/Illumisfhityroc/releases/download/v4.1/Derats_Illum-v4.1.iemod",
+      "github_repo": "Deratiseur/Illumisfhityroc",
+      "release_tag": "v4.1",
+      "asset_glob": "Derats_Illum-v4.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "397836dfc17621669c744323f21ab334f2da2597a72b1e3f194955709feae001",
+      "size_bytes": 127554
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Illumisfhityroc"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

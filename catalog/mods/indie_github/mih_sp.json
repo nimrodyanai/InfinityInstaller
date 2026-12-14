@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "id": "mih_sp",
+  "name": "Made in Heaven: Spell Pack",
+  "publisher_id": "indie_github",
+  "authors": [
+    "AngelGryph"
+  ],
+  "primary_category": "spells_magic",
+  "tags": [
+    "spells",
+    "bio_discovery"
+  ],
+  "summary": "Made in Heaven: Spell Pack (mih_sp). Discovered via BIO public index; pinned from official host.",
+  "version": "v8",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/AngelGryph/MadeInHeaven_SpellPack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/AngelGryph/MadeInHeaven_SpellPack/releases/download/v8/mih_sp-v8.zip",
+      "github_repo": "AngelGryph/MadeInHeaven_SpellPack",
+      "release_tag": "v8",
+      "asset_glob": "mih_sp-v8.zip",
+      "archive_type": "zip",
+      "sha256": "8e904ecb7b51bc7237b237e27f2411d83371270fd5f3641c5f37091315fd6ef9",
+      "size_bytes": 77185455,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/AngelGryph/MadeInHeaven_SpellPack/releases/download/v8/lin-mih_sp-v8.tar.gz",
+      "github_repo": "AngelGryph/MadeInHeaven_SpellPack",
+      "release_tag": "v8",
+      "asset_glob": "lin-mih_sp-v8.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "c5f3978fed9bfdcf07f7c2b39d6f0a903bf7348ab31315b1beec725cf51ae6be",
+      "size_bytes": 74516207,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/AngelGryph/MadeInHeaven_SpellPack/releases/download/v8/mac-mih_sp-v8.tar.gz",
+      "github_repo": "AngelGryph/MadeInHeaven_SpellPack",
+      "release_tag": "v8",
+      "asset_glob": "mac-mih_sp-v8.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "884b3fd6e46a3267cf68a8f6e6238e432f5f0d1f301a4569551b2df9479315fd",
+      "size_bytes": 75819022,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "09_spells",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Rain of Destruction (Evocation) Level: 9 Range: 270 ft. Duration: 4 rounds Casting Time: 9 Area of Effect: 15-ft. radius Saving Throw: None When the caster utters the words to this powerful spell, <PR"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Your continued studies of the arcane arts gains you new insights in the true nature of the multiverse. You gain: - +1 Intelligence - +1 Casting Speed - +5% Magic Resistance"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Meteor Swarm (Evocation) Level: 9 Range: 40 ft. Duration: Instant Casting Time: 9 Area of Effect: 4 target creatures/15-ft. radius Saving Throw: None or 1/2 A Meteor Swarm is a powerful and spectacula"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Divine Insight"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Spirit Wolf"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "This spell frees the character from all enchantments and curses."
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Arcane Insight"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Protected by Elminster's Effulgent Epuration"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Wolf Spirits"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Wolf Spirits (Conjuration/Summoning) Level: Quest Sphere: Animal Range: 20 feet Duration: 4 turns Casting Time: 1 round Area of Effect: Special Saving Throw: None By casting this spell the druid conju"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Chosen of Mystra"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Health Blessing (Necromancy) Level: Quest Sphere: Healing Range: 0 Duration: 1 hour Casting Time: 1 round Area of Effect: 15' radius Saving Throw: None Casting this spell blesses the priest's party wi"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "A Chosen of Mystra can unleash a destructive white flame known as Silver Fire from <PRO_HISHER> body. This stream of raw magical power deals 4d12 damage to the target and everything else in its path w"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Your continued devotion gains you a blessing of insight in the nature of the planes from your deity. You gain: - +1 Wisdom - +1 Casting Speed - +5% Magic Resistance"
+      },
+      "group": "Your continued devotion to the Art has gained you the favor of Mystra, the Lady of All Magic. This has the following ben"
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Elminster's Effulgent Epuration (Abjuration) Level: Epic Range: 0 Duration: 1 turn/level Casting Time: 9 Area of Effect: The caster Saving Throw: None This powerful and long-lasting abjuration spell -"
+      },
+      "group": "Your continued devotion to the Art has gained you the favor of Mystra, the Lady of All Magic. This has the following ben"
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Health Blessing"
+      },
+      "group": "Your continued devotion to the Art has gained you the favor of Mystra, the Lady of All Magic. This has the following ben"
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Magic Missile Storm (Evocation) Level: Epic Range: Visual range of caster Duration: Instantaneous Casting Time: 1 Area of Effect: 1 creature Saving Throw: None This vastly improved version of the basi"
+      },
+      "group": "Your continued devotion to the Art has gained you the favor of Mystra, the Lady of All Magic. This has the following ben"
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Choosing this ability allows the wizard to cast one additional Level 9 spell."
+      },
+      "group": "Your continued devotion to the Art has gained you the favor of Mystra, the Lady of All Magic. This has the following ben"
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Ioulaum's Longevity (Necromancy) Level: Epic Range: 0 Duration: Instantaneous Casting Time: 9 Area of Effect: 15-ft. radius Saving Throw: 1/2 By casting this horrid spell, the caster drains foes aroun"
+      },
+      "group": "Your continued devotion to the Art has gained you the favor of Mystra, the Lady of All Magic. This has the following ben"
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Magic Missile Storm"
+      },
+      "group": "Interdiction (Conjuration) Level: Quest Sphere: Combat Range: 0 Duration: 1 turn Casting Time: 1 round Area of Effect: 1"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Interdiction"
+      },
+      "group": "Interdiction (Conjuration) Level: Quest Sphere: Combat Range: 0 Duration: 1 turn Casting Time: 1 round Area of Effect: 1"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Elminster's Effulgent Epuration"
+      },
+      "group": "Interdiction (Conjuration) Level: Quest Sphere: Combat Range: 0 Duration: 1 turn Casting Time: 1 round Area of Effect: 1"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Ioulaum's Longevity"
+      },
+      "group": "Interdiction (Conjuration) Level: Quest Sphere: Combat Range: 0 Duration: 1 turn Casting Time: 1 round Area of Effect: 1"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

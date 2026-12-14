@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "saradas_magic",
+  "name": "Saradas Magic",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "spells_magic",
+  "tags": [
+    "spells",
+    "bio_discovery"
+  ],
+  "summary": "Saradas Magic (saradas_magic). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.2",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/Saradas_Magic_for_BGEE"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/Saradas_Magic/releases/download/v1.2/saradas-magic-for-bgee-eet-1.2.iemod",
+      "github_repo": "The-Gate-Project/Saradas_Magic_for_BGEE",
+      "release_tag": "v1.2",
+      "asset_glob": "saradas-magic-for-bgee-eet-1.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "ef52f614a8e78c34f53160c4ef9e29173750a2afefc69eb48a6b69d9d7c65cc0",
+      "size_bytes": 2315305
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "09_spells",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "saradas_magic for BGEE / EET"
+      },
+      "label": "Saradas-Magic"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

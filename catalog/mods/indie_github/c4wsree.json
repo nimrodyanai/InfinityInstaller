@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "c4wsree",
+  "name": "Weapon Style Rebalance",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Sebastian-c4"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items",
+    "bio_discovery"
+  ],
+  "summary": "Weapon Style Rebalance (c4WSREE). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Sebastian-c4/Weapon_Style_Rebalance"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Weapon_Style_Rebalance/releases/download/v1.0/c4WSREE-v1.0.exe",
+      "github_repo": "Sebastian-c4/Weapon_Style_Rebalance",
+      "release_tag": "v1.0",
+      "asset_glob": "c4WSREE-v1.0.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "fe00125936e9155dda55c99443a5f1fb218080dd19e64b69faf1599d2531fedb",
+      "size_bytes": 1342309,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Weapon_Style_Rebalance/releases/download/v1.0/lin-c4WSREE-v1.0.zip",
+      "github_repo": "Sebastian-c4/Weapon_Style_Rebalance",
+      "release_tag": "v1.0",
+      "asset_glob": "lin-c4WSREE-v1.0.zip",
+      "archive_type": "zip",
+      "sha256": "e7f3d412e6a18cfd48f5ecf7e154e6678237cc1cfa3b91458ad5efa0117941bc",
+      "size_bytes": 224769,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Weapon_Style_Rebalance/releases/download/v1.0/osx-c4WSREE-v1.0.zip",
+      "github_repo": "Sebastian-c4/Weapon_Style_Rebalance",
+      "release_tag": "v1.0",
+      "asset_glob": "osx-c4WSREE-v1.0.zip",
+      "archive_type": "zip",
+      "sha256": "f453c6b1aaa73f5abbdfed89595678e049ec9c4135a6f1fe60e284c207e4f6fd",
+      "size_bytes": 1110030,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

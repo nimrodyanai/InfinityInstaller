@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "bubb_revert_pathfinding",
+  "name": "Revert Pathfinding",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Bubb13"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Revert Pathfinding (bubb_revert_pathfinding). Discovered via BIO public index; pinned from official host.",
+  "version": "files",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Bubb13/IE-Snippets"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Bubb13/IE-Snippets/releases/download/files/Mod-B3-TotLM-OGMirrorImage.zip",
+      "github_repo": "Bubb13/IE-Snippets",
+      "release_tag": "files",
+      "asset_glob": "Mod-B3-TotLM-OGMirrorImage.zip",
+      "archive_type": "zip",
+      "sha256": "437fc5ae307f879d7f9d437c4a68137b6602fe81c333fc0db709c6ca01d7229f",
+      "size_bytes": 1267502
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Bubb's Enable PST Console"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "bubb_enable_pst_console"
+  ]
+}

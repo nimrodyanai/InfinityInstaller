@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "ishlilkamod",
+  "name": "Ishlilka the Wizard Slayer",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Ishlilka the Wizard Slayer (Ishlilkamod). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.4",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/Ishlilka_The-Wizard-Slayer"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/Ishlilka_The-Wizard-Slayer/releases/download/v1.4/Ishlilka_the-Wizard-Slayer-v1.4.iemod",
+      "github_repo": "The-Gate-Project/Ishlilka_The-Wizard-Slayer",
+      "release_tag": "v1.4",
+      "asset_glob": "Ishlilka_the-Wizard-Slayer-v1.4.iemod",
+      "archive_type": "iemod",
+      "sha256": "270399ec4a891669409d9a9a08a57a4451a2584c99a1a1301f4b783f03288e0a",
+      "size_bytes": 4973832
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 500,
+      "name": {
+        "en": "Ishlilka mod for BGSoD and EET"
+      },
+      "label": "WarChiefZeke-Ishlilka",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 547,
+      "name": {
+        "en": "Deactivate first meeting cutscene"
+      },
+      "label": "WarChiefZeke-Ishlilka-NoCutscene"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "id": "joining_party_select",
+  "name": "JOining Party",
+  "publisher_id": "indie_github",
+  "authors": [
+    "11jo"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "JOining Party (joining_party_select). Discovered via BIO public index; pinned from official host.",
+  "version": "Beta.1.6.0",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/11jo/JOining_Party"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/11jo/JOining_Party/releases/download/Beta.1.6.0/JOining.Party-Beta.1.6.0.iemod",
+      "github_repo": "11jo/JOining_Party",
+      "release_tag": "Beta.1.6.0",
+      "asset_glob": "JOining.Party-Beta.1.6.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "1d2374d3b3281bb36ffadd94fe74fbbd40d83143a28e357280db219815355493",
+      "size_bytes": 1321436
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "JOining Party"
+      },
+      "label": "JOining_Party-Out",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Next Traveler"
+      },
+      "label": "JOining_Party-Next_Traveler"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "One hour (5 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-ONE_HOUR",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Switch Timer (Default : TWO_DAYS / 4 hours / 48 hours in game)"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Two hours (10 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-TWO_HOURS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Switch Timer (Default : TWO_DAYS / 4 hours / 48 hours in game)"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Four hours (20 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-FOUR_HOURS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Switch Timer (Default : TWO_DAYS / 4 hours / 48 hours in game)"
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Six hours (30 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-SIX_HOURS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Switch Timer (Default : TWO_DAYS / 4 hours / 48 hours in game)"
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Eight hours (40 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-EIGHT_HOURS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Switch Timer (Default : TWO_DAYS / 4 hours / 48 hours in game)"
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Ten hours (50 mn / 10 hours in game)"
+      },
+      "label": "JOining_Party-Switch_Timer-TEN_HOURS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Switch Timer (Default : TWO_DAYS / 4 hours / 48 hours in game)"
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Twelve hours (60 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-TWELVE_HOURS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Switch Timer (Default : TWO_DAYS / 4 hours / 48 hours in game)"
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Fourteen hours (70 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-FOURTEEN_HOURS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Switch Timer (Default : TWO_DAYS / 4 hours / 48 hours in game)"
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "Sixteen hours (80 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-SIXTEEN_HOURS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Switch Timer (Default : TWO_DAYS / 4 hours / 48 hours in game)"
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Eighteen hours (90 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-EIGHTEEN_HOURS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Switch Timer (Default : TWO_DAYS / 4 hours / 48 hours in game)"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Twenty hours (100 mn / 20 hours in game)"
+      },
+      "label": "JOining_Party-Switch_Timer-TWENTY_HOURS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Switch Timer (Default : TWO_DAYS / 4 hours / 48 hours in game)"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "One day (2 hours)"
+      },
+      "label": "JOining_Party-Switch_Timer-ONE_DAY",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Switch Timer (Default : TWO_DAYS / 4 hours / 48 hours in game)"
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Two days (4 hours / 48 hours in game)"
+      },
+      "label": "JOining_Party-Switch_Timer-TWO_DAYS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Switch Timer (Default : TWO_DAYS / 4 hours / 48 hours in game)"
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Three days (6 hours)"
+      },
+      "label": "JOining_Party-Switch_Timer-THREE_DAYS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Switch Timer (Default : TWO_DAYS / 4 hours / 48 hours in game)"
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Four days (8 hours)"
+      },
+      "label": "JOining_Party-Switch_Timer-FOUR_DAYS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Switch Timer (Default : TWO_DAYS / 4 hours / 48 hours in game)"
+    },
+    {
+      "designated": 120,
+      "name": {
+        "en": "One hour (5 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-BANTER_ONE_HOUR",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Timer (Default : FOUR HOURS / 20 mn)"
+    },
+    {
+      "designated": 121,
+      "name": {
+        "en": "Two hours (10 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-BANTER_TWO_HOURS",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Timer (Default : FOUR HOURS / 20 mn)"
+    },
+    {
+      "designated": 122,
+      "name": {
+        "en": "Four hours (20 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-BANTER_FOUR_HOURS",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Timer (Default : FOUR HOURS / 20 mn)"
+    },
+    {
+      "designated": 123,
+      "name": {
+        "en": "Six hours (30 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-BANTER_SIX_HOURS",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Timer (Default : FOUR HOURS / 20 mn)"
+    },
+    {
+      "designated": 124,
+      "name": {
+        "en": "Eight hours (40 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-BANTER_EIGHT_HOURS",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Timer (Default : FOUR HOURS / 20 mn)"
+    },
+    {
+      "designated": 125,
+      "name": {
+        "en": "Ten hours (50 mn / 10 hours in game)"
+      },
+      "label": "JOining_Party-Switch_Timer-BANTER_TEN_HOURS",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Timer (Default : FOUR HOURS / 20 mn)"
+    },
+    {
+      "designated": 126,
+      "name": {
+        "en": "Twelve hours (60 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-BANTER_TWELVE_HOURS",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Timer (Default : FOUR HOURS / 20 mn)"
+    },
+    {
+      "designated": 127,
+      "name": {
+        "en": "Fourteen hours (70 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-BANTER_FOURTEEN_HOURS",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Timer (Default : FOUR HOURS / 20 mn)"
+    },
+    {
+      "designated": 128,
+      "name": {
+        "en": "Sixteen hours (80 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-BANTER_SIXTEEN_HOURS",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Timer (Default : FOUR HOURS / 20 mn)"
+    },
+    {
+      "designated": 129,
+      "name": {
+        "en": "Eighteen hours (90 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-BANTER_EIGHTEEN_HOURS",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Timer (Default : FOUR HOURS / 20 mn)"
+    },
+    {
+      "designated": 130,
+      "name": {
+        "en": "Twenty hours (100 mn / 20 hours in game)"
+      },
+      "label": "JOining_Party-Switch_Timer-BANTER_TWENTY_HOURS",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Timer (Default : FOUR HOURS / 20 mn)"
+    },
+    {
+      "designated": 131,
+      "name": {
+        "en": "One day (2 hours)"
+      },
+      "label": "JOining_Party-Switch_Timer-BANTER_ONE_DAY",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Timer (Default : FOUR HOURS / 20 mn)"
+    },
+    {
+      "designated": 132,
+      "name": {
+        "en": "Two days (4 hours / 48 hours in game)"
+      },
+      "label": "JOining_Party-Switch_Timer-BANTER_TWO_DAYS",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Timer (Default : FOUR HOURS / 20 mn)"
+    },
+    {
+      "designated": 133,
+      "name": {
+        "en": "Three days (6 hours)"
+      },
+      "label": "JOining_Party-Switch_Timer-BANTER_THREE_DAYS",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Timer (Default : FOUR HOURS / 20 mn)"
+    },
+    {
+      "designated": 134,
+      "name": {
+        "en": "Four days (8 hours)"
+      },
+      "label": "JOining_Party-Switch_Timer-BANTER_FOUR_DAYS",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Banter Timer (Default : FOUR HOURS / 20 mn)"
+    },
+    {
+      "designated": 220,
+      "name": {
+        "en": "Two hours (10 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-PARTY_TWO_HOURS",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Switching Party Timer (Default : ONE DAY / 2 hours)"
+    },
+    {
+      "designated": 221,
+      "name": {
+        "en": "Four hours (20 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-PARTY_FOUR_HOURS",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Switching Party Timer (Default : ONE DAY / 2 hours)"
+    },
+    {
+      "designated": 222,
+      "name": {
+        "en": "Six hours (30 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-PARTY_SIX_HOURS",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Switching Party Timer (Default : ONE DAY / 2 hours)"
+    },
+    {
+      "designated": 223,
+      "name": {
+        "en": "Eight hours (40 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-PARTY_EIGHT_HOURS",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Switching Party Timer (Default : ONE DAY / 2 hours)"
+    },
+    {
+      "designated": 224,
+      "name": {
+        "en": "Ten hours (50 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-PARTY_TEN_HOURS",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Switching Party Timer (Default : ONE DAY / 2 hours)"
+    },
+    {
+      "designated": 225,
+      "name": {
+        "en": "Twelve hours (60 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-PARTY_TWELVE_HOURS",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Switching Party Timer (Default : ONE DAY / 2 hours)"
+    },
+    {
+      "designated": 226,
+      "name": {
+        "en": "Fourteen hours (70 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-PARTY_FOURTEEN_HOURS",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Switching Party Timer (Default : ONE DAY / 2 hours)"
+    },
+    {
+      "designated": 227,
+      "name": {
+        "en": "Sixteen hours (80 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-PARTY_SIXTEEN_HOURS",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Switching Party Timer (Default : ONE DAY / 2 hours)"
+    },
+    {
+      "designated": 228,
+      "name": {
+        "en": "Eighteen hours (90 mn)"
+      },
+      "label": "JOining_Party-Switch_Timer-PARTY_EIGHTEEN_HOURS",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Switching Party Timer (Default : ONE DAY / 2 hours)"
+    },
+    {
+      "designated": 229,
+      "name": {
+        "en": "Twenty hours (100 mn / 20 hours in game)"
+      },
+      "label": "JOining_Party-Switch_Timer-PARTY_TWENTY_HOURS",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Switching Party Timer (Default : ONE DAY / 2 hours)"
+    },
+    {
+      "designated": 230,
+      "name": {
+        "en": "One day (2 hours)"
+      },
+      "label": "JOining_Party-Switch_Timer-PARTY_ONE_DAY",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Switching Party Timer (Default : ONE DAY / 2 hours)"
+    },
+    {
+      "designated": 231,
+      "name": {
+        "en": "Two days (4 hours / 48 hours in game)"
+      },
+      "label": "JOining_Party-Switch_Timer-PARTY_TWO_DAYS",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Switching Party Timer (Default : ONE DAY / 2 hours)"
+    },
+    {
+      "designated": 232,
+      "name": {
+        "en": "Three days (6 hours)"
+      },
+      "label": "JOining_Party-Switch_Timer-PARTY_THREE_DAYS",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Switching Party Timer (Default : ONE DAY / 2 hours)"
+    },
+    {
+      "designated": 233,
+      "name": {
+        "en": "Four days (8 hours)"
+      },
+      "label": "JOining_Party-Switch_Timer-PARTY_FOUR_DAYS",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Switching Party Timer (Default : ONE DAY / 2 hours)"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

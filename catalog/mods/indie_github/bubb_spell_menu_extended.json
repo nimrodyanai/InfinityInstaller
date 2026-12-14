@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "bubb_spell_menu_extended",
+  "name": "Bubb's Spell Menu Extended",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Bubb13"
+  ],
+  "primary_category": "spells_magic",
+  "tags": [
+    "spells",
+    "bio_discovery"
+  ],
+  "summary": "Bubb's Spell Menu Extended (bubb_spell_menu_extended). Discovered via BIO public index; pinned from official host.",
+  "version": "v5.2",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Bubb13/Bubbs-Spell-Menu-Extended"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Bubb13/Bubbs-Spell-Menu-Extended/archive/refs/tags/v5.2.zip",
+      "github_repo": "Bubb13/Bubbs-Spell-Menu-Extended",
+      "release_tag": "v5.2",
+      "asset_glob": "v5.2.zip",
+      "archive_type": "zip",
+      "sha256": "ac5380e99a534dd96200e97fa4358ca22ff2738266570d95195eac85d8f82e12",
+      "size_bytes": 1432756
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "09_spells",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Bubb's Spell Menu Extended"
+      },
+      "label": "B3-BubbsSpellMenuExtended-Main",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

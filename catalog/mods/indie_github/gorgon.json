@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "gorgon",
+  "name": "Gorgon",
+  "publisher_id": "indie_github",
+  "authors": [
+    "TotalMilk90"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Gorgon (gorgon). Discovered via BIO public index; pinned from official host.",
+  "version": "v4.8",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/TotalMilk90/gorgon"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/TotalMilk90/gorgon/releases/download/v4.8/gorgon-v4.8.iemod",
+      "github_repo": "TotalMilk90/gorgon",
+      "release_tag": "v4.8",
+      "asset_glob": "gorgon-v4.8.iemod",
+      "archive_type": "iemod",
+      "sha256": "11bbbb0bba66094c7f24aca93ca22db911ddbf668f9d7152788613b8f0886f31",
+      "size_bytes": 18244445
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Install The Gorgon's Eye"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Give portraits to all characters added from this mod"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "NPC Character Portraits"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Main characters only"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "NPC Character Portraits"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Joinable NPCs only"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "NPC Character Portraits"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Add More Pickpocketable Items"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

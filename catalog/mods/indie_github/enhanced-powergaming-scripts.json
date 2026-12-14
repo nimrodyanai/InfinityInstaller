@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "enhanced-powergaming-scripts",
+  "name": "Enhanced Powergaming Scripts",
+  "publisher_id": "indie_github",
+  "authors": [
+    "morpheus562"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Enhanced Powergaming Scripts (enhanced-powergaming-scripts). Discovered via BIO public index; pinned from official host.",
+  "version": "v19.0",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://gitlab.com/morpheus562/Enhanced-Powergaming-Scripts"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://gitlab.com/morpheus562/Enhanced-Powergaming-Scripts/-/archive/v19.0/Enhanced-Powergaming-Scripts-v19.0.zip",
+      "archive_type": "zip",
+      "sha256": "72827cfc8a34f0725abfc41b70dbc942f2f0b5660fd933d56843300078abd2f5",
+      "release_tag": "v19.0",
+      "asset_glob": "Enhanced-Powergaming-Scripts-v19.0.zip",
+      "size_bytes": 1819572
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 14,
+      "name": {
+        "en": "Normal Pre-Buffing Speed"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Accelerated Pre-Buffing Speed"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Install Enhanced Scripts for Summoned Celestials"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Install Enhanced Scripts for Simulacrum"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Discovered via BIO public index; GitLab tag/release pin."
+}

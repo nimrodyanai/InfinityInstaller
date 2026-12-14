@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "id": "irstore",
+  "name": "IRStore",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "IRStore (irstore). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/IRStore"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/IRStore/releases/download/v2.0/irstore-2.0.iemod",
+      "github_repo": "The-Gate-Project/IRStore",
+      "release_tag": "v2.0",
+      "asset_glob": "irstore-2.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "95c7547f604b395a7eec1e7922b20151f5fda6c782f1cc908b7299aa01f015e6",
+      "size_bytes": 2485894
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Mod IRStore for BG2ToB / BGT or BG2EE / EET"
+      },
+      "label": "IRStore-Theo-de-Moree",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Install \"IRStore Delayed\" some items will be available only after the Underdark"
+      },
+      "label": "IRStore-Theo-de-Moree-Delayed",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Install \"IRStore Delayed\" and \"IRStore ToB\""
+      },
+      "label": "IRStore-Theo-de-Moree-DelayedToB",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Install \"IRStore ToB Only\", Nathan store will be available only in Throne of Bhaal"
+      },
+      "label": "IRStore-Theo-de-Moree-ToBOnly",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Install \"IRStore Original\" and \"IRStore ToB\""
+      },
+      "label": "IRStore-Theo-de-Moree-OriginalToB",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Install \"Item Errata\" change Iron Bow andt Lydek's Sword into a sling and a staff with same power by PROF ERRATA"
+      },
+      "label": "IRStore-Theo-de-Moree-Errata"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

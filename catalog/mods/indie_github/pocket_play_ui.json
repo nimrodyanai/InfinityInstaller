@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "pocket_play_ui",
+  "name": "Pocket-play UI++",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Renegade0"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "ui",
+    "bio_discovery"
+  ],
+  "summary": "Pocket-play UI++ (pocket_play_ui). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.31",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Renegade0/PocketPlayUI"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Renegade0/PocketPlayUI/archive/refs/tags/v2.31.zip",
+      "github_repo": "Renegade0/PocketPlayUI",
+      "release_tag": "v2.31",
+      "asset_glob": "v2.31.zip",
+      "archive_type": "zip",
+      "sha256": "cb6b619c2dd0fe85a79a638c9b58265d3cf961a8bbe7990dcee7f0c347f75955",
+      "size_bytes": 22198455
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Install Pocket-play UI++"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

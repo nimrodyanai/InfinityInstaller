@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "tobaurora",
+  "name": "Aurora NPC for BG2:TOB",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Aurora NPC for BG2:TOB (tobaurora). Discovered via BIO public index; pinned from official host.",
+  "version": "v1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Aurora-NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Aurora-NPC/archive/refs/tags/v1.zip",
+      "github_repo": "Spellhold-Studios/Aurora-NPC",
+      "release_tag": "v1",
+      "asset_glob": "v1.zip",
+      "archive_type": "zip",
+      "sha256": "680503a377fe47a002ac82b96f58ce811acb9b4ea2abe9fa4469c31b6f20721a",
+      "size_bytes": 1409136
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Aurora NPC for BG2:TOB"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Choose Aurora's Portrait"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

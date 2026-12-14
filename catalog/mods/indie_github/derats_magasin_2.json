@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "id": "derats_magasin_2",
+  "name": "The Interplan",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "The Interplan (derats_magasin_2). Discovered via BIO public index; pinned from official host.",
+  "version": "v10.2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Interplan"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/Interplan/releases/download/v10.2/Derats_Magasin_2-v10.2.iemod",
+      "github_repo": "Deratiseur/Interplan",
+      "release_tag": "v10.2",
+      "asset_glob": "Derats_Magasin_2-v10.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "3fb036013109da1d4c5e2c8f0b3e8ac31916f5441c4ac118552b68807d3eadff",
+      "size_bytes": 44273957
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 33,
+      "name": {
+        "en": "The Interplanar, Magical Items"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 38,
+      "name": {
+        "en": "Duplicate some Interplan spells as clerical/druidic versions"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 39,
+      "name": {
+        "en": "LAF action_add_hla STR_VAR kit_name = ~CLERIC~ ability = EVAL ~%spell%~  num_allowed = ~1~ END"
+      }
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "LAF action_add_hla STR_VAR kit_name = ~DRUID~ ability = EVAL ~%spell%~  num_allowed = ~1~ END"
+      }
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Make the store's potion stock unlimited"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 69,
+      "name": {
+        "en": "Make the store's scroll stock unlimited"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 66,
+      "name": {
+        "en": "A smuggler sells certain Interplan items in Beregost"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

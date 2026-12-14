@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "nightmareadjustment",
+  "name": "Nightmare ajustment",
+  "publisher_id": "indie_github",
+  "authors": [
+    "ZhalekXishailri"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Nightmare ajustment (nightmareadjustment). Discovered via BIO public index; pinned from official host.",
+  "version": "1.0",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/ZhalekXishailri/NightmareAdjustment"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/ZhalekXishailri/NightmareAdjustment/releases/download/1.0/NightmareAdjustment.zip",
+      "github_repo": "ZhalekXishailri/NightmareAdjustment",
+      "release_tag": "1.0",
+      "asset_glob": "NightmareAdjustment.zip",
+      "archive_type": "zip",
+      "sha256": "f108c53c12b1944fe7da4bdfebe69aafec09c4016d65a10c3a169166056b8368",
+      "size_bytes": 1275839
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Nightmare Adjustment"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

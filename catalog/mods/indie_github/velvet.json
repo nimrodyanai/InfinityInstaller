@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "velvet",
+  "name": "Velvetfoot",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Velvetfoot (Velvet). Discovered via BIO public index; pinned from official host.",
+  "version": "v02ve",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/Velvetfoot"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/Velvetfoot/archive/refs/tags/v02ve.zip",
+      "github_repo": "RoxanneSHS/Velvetfoot",
+      "release_tag": "v02ve",
+      "asset_glob": "v02ve.zip",
+      "archive_type": "zip",
+      "sha256": "31155954f42e3d11d4429d5bc0977d2c07165b5fab4ffc248874fe9be16a36da",
+      "size_bytes": 4082308
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Velvetfoot"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

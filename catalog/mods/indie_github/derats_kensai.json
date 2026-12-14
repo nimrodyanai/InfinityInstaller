@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "derats_kensai",
+  "name": "Kensa\u00efsateur",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Kensa\u00efsateur (Derats_kensai). Discovered via BIO public index; pinned from official host.",
+  "version": "v1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Kensai"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/Kensai/releases/download/v1/Derats_Kensai-v1.iemod",
+      "github_repo": "Deratiseur/Kensai",
+      "release_tag": "v1",
+      "asset_glob": "Derats_Kensai-v1.iemod",
+      "archive_type": "iemod",
+      "sha256": "50b63028c583995c7e9e9b3ba03a401e879c0bf957564ca3a7fc6855bde0f77e",
+      "size_bytes": 7437
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Gives kensai abilities to any class"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

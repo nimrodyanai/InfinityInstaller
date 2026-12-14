@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "bg2eetrans",
+  "name": "Mod semi-officiel de traduction partielle de BG2:EE",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Isaya"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Mod semi-officiel de traduction partielle de BG2:EE (bg2eetrans). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.7.16.6",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Isaya/bg2eetrans"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Isaya/bg2eetrans/releases/download/v0.7.16.6/bg2eetrans-v0.7.16.6.zip",
+      "github_repo": "Isaya/bg2eetrans",
+      "release_tag": "v0.7.16.6",
+      "asset_glob": "bg2eetrans-v0.7.16.6.zip",
+      "archive_type": "zip",
+      "sha256": "3a2af8d099ffbbf2788af1bb5a9e3b74dda82db17bfb272b1386787a5df45452",
+      "size_bytes": 6972141
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Initialisation"
+      },
+      "supported_games": [
+        "BG2EE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

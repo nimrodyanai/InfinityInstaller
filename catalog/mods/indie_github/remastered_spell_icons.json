@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "remastered_spell_icons",
+  "name": "Remastered Spell Icons",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Renegade0"
+  ],
+  "primary_category": "spells_magic",
+  "tags": [
+    "spells",
+    "bio_discovery"
+  ],
+  "summary": "Remastered Spell Icons (remastered_spell_icons). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.2",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Renegade0/RemasteredSpellIcons"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Renegade0/RemasteredSpellIcons/archive/refs/tags/v1.2.zip",
+      "github_repo": "Renegade0/RemasteredSpellIcons",
+      "release_tag": "v1.2",
+      "asset_glob": "v1.2.zip",
+      "archive_type": "zip",
+      "sha256": "f003dd418ba7f145be41a5e60439881815c791329b37592427a2b73acfbfbd72",
+      "size_bytes": 6059463
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "09_spells",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Install Remastered Spell Icons Core Component"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Use IWD:EE Colors (Green icons for summoning spells)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

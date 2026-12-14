@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "id": "k0_iskp",
+  "name": "Trollkiller's Items, Spells, and Kitpack",
+  "publisher_id": "indie_github",
+  "authors": [
+    "DaerosTrollkiller"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Trollkiller's Items, Spells, and Kitpack (k0_iskp). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.1-Beta",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/DaerosTrollkiller/Trollkillers-Item-Spell-Kitpack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/DaerosTrollkiller/Trollkillers-Item-Spell-Kitpack/releases/download/v0.1-Beta/k0_iskp-Beta1.zip",
+      "github_repo": "DaerosTrollkiller/Trollkillers-Item-Spell-Kitpack",
+      "release_tag": "v0.1-Beta",
+      "asset_glob": "k0_iskp-Beta1.zip",
+      "archive_type": "zip",
+      "sha256": "cb01ed6ae847bcfd62a92d62946bcdf9a3ebeac618ae3e651ff6c934f2c3e769",
+      "size_bytes": 20420951
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Add more importable Siege of Dragonspear items to Baldur's Gate 2"
+      },
+      "group": "Items and Item Upgrades",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Standard SoD items with Voidsword +3"
+      },
+      "group": "Items and Item Upgrades",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Standard SoD items with Voidhammer +3"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Force-import standard importable Siege of Dragonspear items into Baldur's Gate 2",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Standard SoD items with Voidsword +3 and Voidhammer +3"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Force-import standard importable Siege of Dragonspear items into Baldur's Gate 2",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "New SoD items with Rhino Beetle Plate & Tongue of Acid +3"
+      },
+      "group": "Items and Item Upgrades",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "New SoD items with Rhino Beetle Plate & The Guardian Devil"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Force-import new importable Siege of Dragonspear items into Baldur's Gate 2 (Req",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "New SoD items with Rhino Beetle Plate & Echo of the Fiend +3"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Force-import new importable Siege of Dragonspear items into Baldur's Gate 2 (Req",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "New SoD items with Rhino Beetle Shield +2 & Tongue of Acid +3"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Force-import new importable Siege of Dragonspear items into Baldur's Gate 2 (Req",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "New SoD items with Rhino Beetle Shield +2 & The Guardian Devil"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Force-import new importable Siege of Dragonspear items into Baldur's Gate 2 (Req",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "New SoD items with Rhino Beetle Shield +2 & Echo of the Fiend +3"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Force-import new importable Siege of Dragonspear items into Baldur's Gate 2 (Req",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "All new SoD items"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Force-import new importable Siege of Dragonspear items into Baldur's Gate 2 (Req",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Add bard instruments from IWD into Baldur's Gate EE, Baldur's Gate 2 EE, EE Trilogy"
+      },
+      "group": "Items and Item Upgrades",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Add cursed items from IWD into Baldur's Gate EE, Baldur's Gate 2 EE, EE Trilogy"
+      },
+      "group": "Items and Item Upgrades",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Add new items to BG1:EE, BG2:EE, EE:Trilogy, and IWD:EE"
+      },
+      "group": "Items and Item Upgrades",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

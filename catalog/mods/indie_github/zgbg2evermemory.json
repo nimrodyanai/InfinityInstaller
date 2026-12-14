@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "zgbg2evermemory",
+  "name": "Evermemory for BG2EE",
+  "publisher_id": "indie_github",
+  "authors": [
+    "GraionDilach"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Evermemory for BG2EE (zgbg2evermemory). Discovered via BIO public index; pinned from official host.",
+  "version": "v1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/GraionDilach/zgbg2evermemory"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/GraionDilach/zgbg2evermemory/releases/download/v1/evermemory-for-bg2ee-1.iemod",
+      "github_repo": "GraionDilach/zgbg2evermemory",
+      "release_tag": "v1",
+      "asset_glob": "evermemory-for-bg2ee-1.iemod",
+      "archive_type": "iemod",
+      "sha256": "506914b936b6f74631b11faf17c8b857ec9b1e0472ee7de6ecae1a9eac6929c2",
+      "size_bytes": 4568
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Evermemory for BG2EE"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "id": "ee_cosmetic_enhancements",
+  "name": "EE Cosmetic Enhancements",
+  "publisher_id": "indie_github",
+  "authors": [
+    "DaerosTrollkiller"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "EE Cosmetic Enhancements (ee_cosmetic_enhancements). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0.2",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/DaerosTrollkiller/EE_Cosmetic_Item_Enhancement"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/DaerosTrollkiller/EE_Cosmetic_Item_Enhancement/releases/download/v1.0.2/ee_cosmetic_enhancements.zip",
+      "github_repo": "DaerosTrollkiller/EE_Cosmetic_Item_Enhancement",
+      "release_tag": "v1.0.2",
+      "asset_glob": "ee_cosmetic_enhancements.zip",
+      "archive_type": "zip",
+      "sha256": "d31edc9440811d03896c77ad6408f24f75ab5a76bbc604b6a7e1f7c2bc01273a",
+      "size_bytes": 109700957
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Item cosmetic enhancements: Includes new icons, projectiles, recoloring, and addition of pulse and solid glows"
+      },
+      "group": "Cosmetic item enhancements"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Item cosmetic enhancements: Includes new icons, projectiles, recoloring, and addition of pulse and solid glows"
+      },
+      "group": "Cosmetic item enhancements"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Add Bhaal's Fire and Benorg's Truth into loot tables - IWD:EE"
+      },
+      "group": "Cosmetic item enhancements"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Remove annoying visual effects from equipped items: blur, cloak of mirroring, reflection shield(does not affect spells with these effects)."
+      },
+      "group": "Cosmetic item enhancements"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Remove pulse glows from all armor(armor, helmets, shields)"
+      },
+      "group": "Cosmetic item enhancements"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "IWD-style on-hit effects"
+      },
+      "group": "Cosmetic on-hit audio-visual effect enhancements (fire, cold, acid, electricity)",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "BG-style on-hit effects"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Cosmetic on-hit audio-visual effect enhancements (fire, cold, acid, electricity)"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "IWD-style on-hit visual, BG-style sounds"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Cosmetic on-hit audio-visual effect enhancements (fire, cold, acid, electricity)"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "BG-style on-hit visual, IWD-style sounds"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Cosmetic on-hit audio-visual effect enhancements (fire, cold, acid, electricity)"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "IWD-style fire, elec visual with BG-style sounds. IWD-style cold visual + sound. BG-style acid visual + sound"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Cosmetic on-hit audio-visual effect enhancements (fire, cold, acid, electricity)"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "BG-style fire, elec, acid visual + sound. IWD-style cold visual + sound."
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Cosmetic on-hit audio-visual effect enhancements (fire, cold, acid, electricity)"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "IWD-style fire visual + BG-style sound. IWD-style cold visual + sound. BG style elec(recolored) visual + sound. BG style acid visual + sound."
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Cosmetic on-hit audio-visual effect enhancements (fire, cold, acid, electricity)"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "IWD-style fire visual + BG-style sound. IWD-style cold visual + sound. BG style elec(recolored) visual + sound. IWD-style acid visual + sound."
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Cosmetic on-hit audio-visual effect enhancements (fire, cold, acid, electricity)"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "IWD-style fire, elec visual with BG-style sounds. IWD-style cold visual + sound. IWD-style acid visual with BG-style sound"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Cosmetic on-hit audio-visual effect enhancements (fire, cold, acid, electricity)"
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "IWD-style spell audio-visual effects"
+      },
+      "group": "Cosmetic spell enhancements and tweaks"
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Lightning bolts stop when they hit a target"
+      },
+      "group": "Cosmetic spell enhancements and tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Lightning bolts pass through targets until they hit a wall"
+      },
+      "group": "Cosmetic spell enhancements and tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "IWD-style animations for Nishruu and Hakaeshar"
+      },
+      "group": "Animation enhancements"
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "All elementals"
+      },
+      "group": "Animation enhancements",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "All elementals except princes"
+      },
+      "group": "Animation enhancements",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "IWD-style animations for metal golems (iron, adamantite)"
+      },
+      "group": "Animation enhancements"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "IWD-style Umber Hulks and Umber Hulk Elders"
+      },
+      "group": "Animation enhancements"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Improved slime-type monster animations"
+      },
+      "group": "Animation enhancements"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

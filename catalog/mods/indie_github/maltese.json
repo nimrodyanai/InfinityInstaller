@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "maltese",
+  "name": "Of Elves and Artefacts",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Of Elves and Artefacts (MALTESE). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.4l",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/MalteseArtefact"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/MalteseArtefact/archive/refs/tags/v0.4l.zip",
+      "github_repo": "RoxanneSHS/MalteseArtefact",
+      "release_tag": "v0.4l",
+      "asset_glob": "v0.4l.zip",
+      "archive_type": "zip",
+      "sha256": "5727a3991670e72f4d883ab75c5fcd76b4c1af50349f1e353b82f2f785a5d46d",
+      "size_bytes": 1183485
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Of Elves and Artefacts"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

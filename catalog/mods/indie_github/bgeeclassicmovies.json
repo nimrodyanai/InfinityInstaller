@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "id": "bgeeclassicmovies",
+  "name": "BG:EE Classic Movies",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Sampsca"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "BG:EE Classic Movies (BGEEClassicMovies). Discovered via BIO public index; pinned from official host.",
+  "version": "V2.4.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Sampsca/BGEE-Classic-Movies"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sampsca/BGEE-Classic-Movies/archive/refs/tags/V2.4.1.zip",
+      "github_repo": "Sampsca/BGEE-Classic-Movies",
+      "release_tag": "V2.4.1",
+      "asset_glob": "V2.4.1.zip",
+      "archive_type": "zip",
+      "sha256": "c740bce60ee33bed5652d51652015a2ad3ca5b199480a49f804dbee35f65cc58",
+      "size_bytes": 586709034
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Replace all movies"
+      },
+      "label": "PS_BGEEClassicMovies_ReplaceMovies",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Restore BG1 movies to BG:EE",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Add missing movies"
+      },
+      "label": "PS_BGEEClassicMovies_AddMissingMovies",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Restore BG1 movies to BG:EE"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Show all movies in options without need to unlock them in game"
+      },
+      "label": "PS_BGEEClassicMovies_AddMoviesToInGameMenu"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Restore BG1 Chapter and Dream Screens"
+      },
+      "label": "PS_BGEEClassicMovies_RestoreChapterDreamScreens"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Disable startup logo and intro movies"
+      },
+      "label": "PS_BGEEClassicMovies_DisableLogoAndIntroMovies",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Modify startup movies"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Disable startup logo movie"
+      },
+      "label": "PS_BGEEClassicMovies_DisableLogoMovie",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Modify startup movies"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Replace logo movie with classic BG1 logos"
+      },
+      "label": "PS_BGEEClassicMovies_ReplaceLogo",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Modify startup movies"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Play classic BG1 logos before Beamdog's logo movie"
+      },
+      "label": "PS_BGEEClassicMovies_PrependClassicLogos",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Modify startup movies"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

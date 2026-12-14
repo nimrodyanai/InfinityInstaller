@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "eet_swo",
+  "name": "The Sword of Chaos",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "The Sword of Chaos (EET_Swo). Discovered via BIO public index; pinned from official host.",
+  "version": "V1.11",
+  "supported_games": [
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/Tamoko"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/Tamoko/archive/refs/tags/V1.11.zip",
+      "github_repo": "RoxanneSHS/Tamoko",
+      "release_tag": "V1.11",
+      "asset_glob": "V1.11.zip",
+      "archive_type": "zip",
+      "sha256": "a30139f1ae470e25e5c684faa2111d23b9c8d3719332c057c9b17bea19d4884f",
+      "size_bytes": 1369155
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Sword of Chaos"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

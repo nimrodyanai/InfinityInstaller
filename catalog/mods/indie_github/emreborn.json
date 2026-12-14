@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "emreborn",
+  "name": "Eldritch Magic Reborn",
+  "publisher_id": "indie_github",
+  "authors": [
+    "MindTyrant"
+  ],
+  "primary_category": "spells_magic",
+  "tags": [
+    "spells",
+    "bio_discovery"
+  ],
+  "summary": "Eldritch Magic Reborn (emreborn). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.1.2.11",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/MindTyrant/Eldritch-Magic-Reborn"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/MindTyrant/Eldritch-Magic-Reborn/releases/download/v0.1.2.11/emreborn-v0.1.2.11.iemod",
+      "github_repo": "MindTyrant/Eldritch-Magic-Reborn",
+      "release_tag": "v0.1.2.11",
+      "asset_glob": "emreborn-v0.1.2.11.iemod",
+      "archive_type": "iemod",
+      "sha256": "1f3ceb6107e135bbe0da980a6cd83ac5240468d02e610a6ebcc82c4a815593c3",
+      "size_bytes": 624529
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "09_spells",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Eldritch Armors"
+      },
+      "group": "Mini-mods",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Congenio's Pebble Collection"
+      },
+      "group": "Mini-mods",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Bladesinger Kit"
+      },
+      "group": "Kits",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

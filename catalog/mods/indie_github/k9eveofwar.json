@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "id": "k9eveofwar",
+  "name": "Eve of War",
+  "publisher_id": "indie_github",
+  "authors": [
+    "yellow-hat-elminster"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Eve of War (k9EveOfWar). Discovered via BIO public index; pinned from official host.",
+  "version": "1.24",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/yellow-hat-elminster/Eve-Of-War"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/yellow-hat-elminster/Eve-Of-War/releases/download/1.24/k9EveofWar.-.1.24.zip",
+      "github_repo": "yellow-hat-elminster/Eve-Of-War",
+      "release_tag": "1.24",
+      "asset_glob": "k9EveofWar.-.1.24.zip",
+      "archive_type": "zip",
+      "sha256": "7860397aa80872c98adecea2c140b32a9c344d6ffee82deabdb1e2f600009adc",
+      "size_bytes": 88446609
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 99997"
+      },
+      "group": "Component 99999"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 99995"
+      },
+      "group": "Component 99994"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Component 99993"
+      },
+      "group": "Component 99994"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Component 99990"
+      },
+      "group": "Component 99994"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Component 99989"
+      },
+      "group": "Component 99994"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Component 99986"
+      },
+      "group": "Component 99994"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Component 99984"
+      },
+      "group": "Component 99994"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Component 99983"
+      },
+      "group": "Component 99994"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Component 99982"
+      },
+      "group": "Component 99994"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Component 99981"
+      },
+      "group": "Component 99994"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Component 99978"
+      },
+      "group": "Component 99994"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Component 99969"
+      },
+      "group": "Component 99994"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Component 99998"
+      },
+      "group": "Component 99994"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Install Chapter 7 Hardcore Component"
+      },
+      "group": "Component 99968"
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Install Improved Beggars Component"
+      },
+      "group": "Component 99968"
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Install New Reputation Names Component"
+      },
+      "group": "Component 99968"
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Install Reputation Rebalanced Component"
+      },
+      "group": "Component 99968"
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Install Innocence Reconcieved Component"
+      },
+      "group": "Component 99968"
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Install Fixed Insane Difficulty"
+      },
+      "group": "Component 99968"
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Only Autosaves"
+      },
+      "group": "Component 99968"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

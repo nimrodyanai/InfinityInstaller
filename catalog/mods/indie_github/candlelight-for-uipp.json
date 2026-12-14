@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "candlelight-for-uipp",
+  "name": "Candlelight for Dragonspear UI++",
+  "publisher_id": "indie_github",
+  "authors": [
+    "cdxuu"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "ui",
+    "bio_discovery"
+  ],
+  "summary": "Candlelight for Dragonspear UI++ (candlelight-for-uipp). Discovered via BIO public index; pinned from official host.",
+  "version": "0.2.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/cdxuu/candlelight-for-uipp"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/cdxuu/candlelight-for-uipp/archive/refs/tags/0.2.1.zip",
+      "github_repo": "cdxuu/candlelight-for-uipp",
+      "release_tag": "0.2.1",
+      "asset_glob": "0.2.1.zip",
+      "archive_type": "zip",
+      "sha256": "33c31ccacc46b52633e4e194c62495c05c2bcb6676b4da0e0385d071fed12773",
+      "size_bytes": 98284495
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Candlelight skin"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Candle skin pack for Dragonspear UI++ mod",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Snowbright skin"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Candle skin pack for Dragonspear UI++ mod"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

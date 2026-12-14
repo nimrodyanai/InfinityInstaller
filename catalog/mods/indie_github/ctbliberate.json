@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "ctbliberate",
+  "name": "Liberation of Hlondeth",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Liberation of Hlondeth (CtBLiberate). Discovered via BIO public index; pinned from official host.",
+  "version": "v03g",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/Hlondeth"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/Hlondeth/archive/refs/tags/v03g.zip",
+      "github_repo": "RoxanneSHS/Hlondeth",
+      "release_tag": "v03g",
+      "asset_glob": "v03g.zip",
+      "archive_type": "zip",
+      "sha256": "269de40c2ed13877609e26978308f0dd5939d49dbed9aa9d74a45b4c453adb80",
+      "size_bytes": 24242307
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Liberation of Hlondeth"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

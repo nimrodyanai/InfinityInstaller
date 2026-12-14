@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "c4q06kitpack",
+  "name": "Kits Rework",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Sebastian-c4"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Kits Rework (c4Q06KitPack). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.1.0",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Sebastian-c4/Qin06Kits_Rework"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Qin06Kits_Rework/releases/download/v1.1.0/c4Q06KitPack-v1.1.0.exe",
+      "github_repo": "Sebastian-c4/Qin06Kits_Rework",
+      "release_tag": "v1.1.0",
+      "asset_glob": "c4Q06KitPack-v1.1.0.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "6c8a6d8f2cf6d19841f99a9fcb7c821965000b4f6d23667c6c3ddcf0452d57b4",
+      "size_bytes": 1810012,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Qin06Kits_Rework/releases/download/v1.1.0/lin-c4Q06KitPack-v1.1.0.zip",
+      "github_repo": "Sebastian-c4/Qin06Kits_Rework",
+      "release_tag": "v1.1.0",
+      "asset_glob": "lin-c4Q06KitPack-v1.1.0.zip",
+      "archive_type": "zip",
+      "sha256": "05dcc7b603264f4aea721af9bdcb4080a4b623a49f0e93600fcca18d09d140ed",
+      "size_bytes": 744719,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Qin06Kits_Rework/releases/download/v1.1.0/osx-c4Q06KitPack-v1.1.0.zip",
+      "github_repo": "Sebastian-c4/Qin06Kits_Rework",
+      "release_tag": "v1.1.0",
+      "asset_glob": "osx-c4Q06KitPack-v1.1.0.zip",
+      "archive_type": "zip",
+      "sha256": "46db98f2de73cea20792f54d701cd7b36e430b5c05b668153c0ed8cf98b014fe",
+      "size_bytes": 1630005,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

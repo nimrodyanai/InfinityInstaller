@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "tipun_gui",
+  "name": "Tipun's User Interface",
+  "publisher_id": "indie_github",
+  "authors": [
+    "tipun81"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "ui",
+    "bio_discovery"
+  ],
+  "summary": "Tipun's User Interface (tipun_gui). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.1.2",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/tipun81/tipun_gui_mod"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/tipun81/tipun_gui_mod/archive/refs/tags/v2.1.2.zip",
+      "github_repo": "tipun81/tipun_gui_mod",
+      "release_tag": "v2.1.2",
+      "asset_glob": "v2.1.2.zip",
+      "archive_type": "zip",
+      "sha256": "fdce2f782a07613693b295a722dcaf4d9f76b11e29a947ef55fcec70251a3cbd",
+      "size_bytes": 70319319
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Tipun's User Interface (main component)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Tipun's User Interface (create data tables)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

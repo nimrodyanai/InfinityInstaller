@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "melynda",
+  "name": "Melynda the Mute",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Melynda the Mute (MELYNDA). Discovered via BIO public index; pinned from official host.",
+  "version": "v03mu",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/MelyndaMute"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/MelyndaMute/archive/refs/tags/v03mu.zip",
+      "github_repo": "RoxanneSHS/MelyndaMute",
+      "release_tag": "v03mu",
+      "asset_glob": "v03mu.zip",
+      "archive_type": "zip",
+      "sha256": "80f8ec920867cf81d2adf001f38373c4f1a450efa45a6148625319fd6c9aec11",
+      "size_bytes": 1287774
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Melynda the Mute"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

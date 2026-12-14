@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "kido",
+  "name": "Kido the Jester",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Kido the Jester (KIDO). Discovered via BIO public index; pinned from official host.",
+  "version": "v8.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/KidoEE"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/KidoEE/archive/refs/tags/v8.0.zip",
+      "github_repo": "RoxanneSHS/KidoEE",
+      "release_tag": "v8.0",
+      "asset_glob": "v8.0.zip",
+      "archive_type": "zip",
+      "sha256": "6b1eee59bb2c5d06183736c4c77920ddffa50b94db7bd71b8bdee32350f6a7c2",
+      "size_bytes": 42595175
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Kido the Jester"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

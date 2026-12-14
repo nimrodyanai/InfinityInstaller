@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "lysre",
+  "name": "Lysre, dragonne de poche",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Lysre, dragonne de poche (Lysre). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/Lysre_dragonne-de-poche"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/Lysre_dragonne-de-poche/archive/refs/tags/v1.2.zip",
+      "github_repo": "The-Gate-Project/Lysre_dragonne-de-poche",
+      "release_tag": "v1.2",
+      "asset_glob": "v1.2.zip",
+      "archive_type": "zip",
+      "sha256": "e092574637327207fc031f4a67c1f6f0299184e3e3cd46ac1daa0a1616bf1045",
+      "size_bytes": 5302375
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 0"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

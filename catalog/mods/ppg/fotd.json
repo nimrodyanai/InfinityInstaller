@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "id": "fotd",
+  "name": "The Fields of the Dead",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "The Fields of the Dead (FotD). Discovered via BIO public index; pinned from official host.",
+  "version": "v3",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/TheFieldsOfTheDead"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/TheFieldsOfTheDead/archive/refs/tags/v3.zip",
+      "github_repo": "Pocket-Plane-Group/TheFieldsOfTheDead",
+      "release_tag": "v3",
+      "asset_glob": "v3.zip",
+      "archive_type": "zip",
+      "sha256": "5d21d18e90a759b9c4920b82426c3521c86473472fa28de0947ae70b26cdd4a6",
+      "size_bytes": 14728617
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "The Fields of the Dead"
+      }
+    },
+    {
+      "designated": 101,
+      "name": {
+        "en": "Set the XP cap to 400,000"
+      },
+      "group": "Optional Tweaks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "Remove the XP cap"
+      },
+      "group": "Optional Tweaks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 103,
+      "name": {
+        "en": "Move Boo to the inventory"
+      },
+      "group": "Optional Tweaks"
+    },
+    {
+      "designated": 104,
+      "name": {
+        "en": "Remove Edwin's amulet"
+      },
+      "group": "Optional Tweaks"
+    },
+    {
+      "designated": 105,
+      "name": {
+        "en": "Make all traps persistent"
+      },
+      "group": "Optional Tweaks"
+    },
+    {
+      "designated": 106,
+      "name": {
+        "en": "Increase detection and removal difficulty by +5"
+      },
+      "group": "Optional Tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 107,
+      "name": {
+        "en": "Increase detection and removal difficulty by +10"
+      },
+      "group": "Optional Tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 108,
+      "name": {
+        "en": "Increase detection and removal difficulty by +15"
+      },
+      "group": "Optional Tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 109,
+      "name": {
+        "en": "Increase detection and removal difficulty by +20"
+      },
+      "group": "Optional Tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Increase lock difficulty by +5"
+      },
+      "group": "Optional Tweaks",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 111,
+      "name": {
+        "en": "Increase lock difficulty by +10"
+      },
+      "group": "Optional Tweaks",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 112,
+      "name": {
+        "en": "Increase lock difficulty by +15"
+      },
+      "group": "Optional Tweaks",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 113,
+      "name": {
+        "en": "Increase lock difficulty by +20"
+      },
+      "group": "Optional Tweaks",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

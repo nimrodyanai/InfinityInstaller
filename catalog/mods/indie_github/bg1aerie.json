@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "bg1aerie",
+  "name": "Aerie in BG:EE",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Aerie in BG:EE (BG1Aerie). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.5",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/AerieBG1"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/AerieBG1/releases/download/v2.5/aerie-in-bgee-2.5.iemod",
+      "github_repo": "The-Gate-Project/AerieBG1",
+      "release_tag": "v2.5",
+      "asset_glob": "aerie-in-bgee-2.5.iemod",
+      "archive_type": "iemod",
+      "sha256": "d8ddd7d888abeffbd2e1d5150374756c68d371e61a09c2778c4b563056b5ce39",
+      "size_bytes": 11702544
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 5000,
+      "name": {
+        "en": "Aerie for BG:EE"
+      },
+      "label": "Coutelier-AerieBG1",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5001,
+      "name": {
+        "en": "Install a lighter variant of the portrait for Aerie? (This changes her BG2 portrait as well in EET.)"
+      },
+      "label": "Coutelier-AerieBG1-Lighter-Portrait",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

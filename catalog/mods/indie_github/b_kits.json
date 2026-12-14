@@ -1,0 +1,561 @@
+{
+  "schema_version": 1,
+  "id": "b_kits",
+  "name": "B_Kits",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Grammarsalad"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "B_Kits (b_kits). Discovered via BIO public index; pinned from official host.",
+  "version": "0.00.03",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Grammarsalad/B_Kits"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Grammarsalad/B_Kits/archive/refs/tags/0.00.03.zip",
+      "github_repo": "Grammarsalad/B_Kits",
+      "release_tag": "0.00.03",
+      "asset_glob": "0.00.03.zip",
+      "archive_type": "zip",
+      "sha256": "a6172abbd01557bf463b4d69a2d36347d6a9b41662a865576a41da2c59292ff4",
+      "size_bytes": 1380430
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Install All Revised and New Kits and Classes (Radical Version)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select an installation package",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Install All Revised and New Kits and Classes (Conservative Version)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select an installation package",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Install Only Revised Kits and Classes (Radical Version)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select an installation package",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Install Only Revised Kits and Classes (Conservative Version)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select an installation package",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "all the new kits and the sphere system"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select an installation package"
+    },
+    {
+      "designated": 103,
+      "name": {
+        "en": "choose components individually"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select an installation package"
+    },
+    {
+      "designated": 105,
+      "name": {
+        "en": "no new kits - JUST install the sphere system"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Select an installation package"
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "new and revised cleric kits"
+      }
+    },
+    {
+      "designated": 201,
+      "name": {
+        "en": "Add Cleric of Lathander"
+      }
+    },
+    {
+      "designated": 202,
+      "name": {
+        "en": "Add Cleric of Torm"
+      }
+    },
+    {
+      "designated": 205,
+      "name": {
+        "en": "Add Cleric of Tymora"
+      }
+    },
+    {
+      "designated": 208,
+      "name": {
+        "en": "Add Cleric of Helm"
+      }
+    },
+    {
+      "designated": 209,
+      "name": {
+        "en": "Add Cleric of Kelemvor"
+      }
+    },
+    {
+      "designated": 210,
+      "name": {
+        "en": "Add Cleric of Tempus"
+      }
+    },
+    {
+      "designated": 212,
+      "name": {
+        "en": "Add Cleric of Leira"
+      }
+    },
+    {
+      "designated": 219,
+      "name": {
+        "en": "Add Cleric of Loviatar"
+      }
+    },
+    {
+      "designated": 224,
+      "name": {
+        "en": "Add Cleric of Talos"
+      }
+    },
+    {
+      "designated": 213,
+      "name": {
+        "en": "Add Cleric of Baravar Cloakshadow"
+      }
+    },
+    {
+      "designated": 225,
+      "name": {
+        "en": "Add Cleric of Cyric"
+      }
+    },
+    {
+      "designated": 226,
+      "name": {
+        "en": "Add Cleric of Umberlee"
+      }
+    },
+    {
+      "designated": 314,
+      "name": {
+        "en": "Add Acolyte of Ilmater"
+      }
+    },
+    {
+      "designated": 315,
+      "name": {
+        "en": "Add Acolyte of Deneir"
+      }
+    },
+    {
+      "designated": 316,
+      "name": {
+        "en": "Add Acolyte of Sune"
+      }
+    },
+    {
+      "designated": 322,
+      "name": {
+        "en": "Add Acolyte of Tempus"
+      }
+    },
+    {
+      "designated": 325,
+      "name": {
+        "en": "Add Acolyte of Mystra"
+      }
+    },
+    {
+      "designated": 329,
+      "name": {
+        "en": "Add Acolyte of Mask"
+      }
+    },
+    {
+      "designated": 330,
+      "name": {
+        "en": "Add Acolyte of Shar"
+      }
+    },
+    {
+      "designated": 331,
+      "name": {
+        "en": "Add Acolyte of Moander"
+      }
+    },
+    {
+      "designated": 332,
+      "name": {
+        "en": "Add Acolyte of Beshaba"
+      }
+    },
+    {
+      "designated": 342,
+      "name": {
+        "en": "Add Acolyte of Baervan Wildwanderer"
+      }
+    },
+    {
+      "designated": 700,
+      "name": {
+        "en": "new and revised druid kits"
+      }
+    },
+    {
+      "designated": 732,
+      "name": {
+        "en": "Add Mountain Druid"
+      }
+    },
+    {
+      "designated": 733,
+      "name": {
+        "en": "Add Jungle Druid"
+      }
+    },
+    {
+      "designated": 734,
+      "name": {
+        "en": "Add Desert Druid"
+      }
+    },
+    {
+      "designated": 735,
+      "name": {
+        "en": "Add Arctic Druid"
+      }
+    },
+    {
+      "designated": 703,
+      "name": {
+        "en": "Add Earth Mystic"
+      }
+    },
+    {
+      "designated": 704,
+      "name": {
+        "en": "Add Water Mystic"
+      }
+    },
+    {
+      "designated": 705,
+      "name": {
+        "en": "Add Air Mystic"
+      }
+    },
+    {
+      "designated": 706,
+      "name": {
+        "en": "Add Fire Mystic"
+      }
+    },
+    {
+      "designated": 707,
+      "name": {
+        "en": "Add Light Mystic"
+      }
+    },
+    {
+      "designated": 708,
+      "name": {
+        "en": "Add Shadow Mystic"
+      }
+    },
+    {
+      "designated": 762,
+      "name": {
+        "en": "Add Beast Lord"
+      }
+    },
+    {
+      "designated": 763,
+      "name": {
+        "en": "Add Elementalist"
+      }
+    },
+    {
+      "designated": 800,
+      "name": {
+        "en": "new and revised paladin kits"
+      }
+    },
+    {
+      "designated": 802,
+      "name": {
+        "en": "Add Champion of Kelemvor"
+      }
+    },
+    {
+      "designated": 803,
+      "name": {
+        "en": "Add Champion of Tempus"
+      }
+    },
+    {
+      "designated": 804,
+      "name": {
+        "en": "Add Champion of Bane"
+      }
+    },
+    {
+      "designated": 805,
+      "name": {
+        "en": "Add Champion of Helm"
+      }
+    },
+    {
+      "designated": 806,
+      "name": {
+        "en": "Add Champion of Talos"
+      }
+    },
+    {
+      "designated": 807,
+      "name": {
+        "en": "Add Champion of Moradin"
+      }
+    },
+    {
+      "designated": 808,
+      "name": {
+        "en": "Add Champion of Azuth"
+      }
+    },
+    {
+      "designated": 809,
+      "name": {
+        "en": "Add Champion of the Red Knight"
+      }
+    },
+    {
+      "designated": 862,
+      "name": {
+        "en": "Add Zealot of Gruumsh"
+      }
+    },
+    {
+      "designated": 863,
+      "name": {
+        "en": "Add Zealot of Talos"
+      }
+    },
+    {
+      "designated": 864,
+      "name": {
+        "en": "Add Zealot of Kossuth"
+      }
+    },
+    {
+      "designated": 865,
+      "name": {
+        "en": "Add Zealot of Ilmater"
+      }
+    },
+    {
+      "designated": 866,
+      "name": {
+        "en": "Add Zealot of Garagos"
+      }
+    },
+    {
+      "designated": 867,
+      "name": {
+        "en": "Add Zealot of Corellon Larethian"
+      }
+    },
+    {
+      "designated": 868,
+      "name": {
+        "en": "Add Zealot of Sune"
+      }
+    },
+    {
+      "designated": 869,
+      "name": {
+        "en": "Add Zealot of Mystra"
+      }
+    },
+    {
+      "designated": 870,
+      "name": {
+        "en": "Add Zealot of Eilistraee"
+      }
+    },
+    {
+      "designated": 900,
+      "name": {
+        "en": "new and revised ranger kits"
+      }
+    },
+    {
+      "designated": 901,
+      "name": {
+        "en": "Add Forest Ranger"
+      }
+    },
+    {
+      "designated": 902,
+      "name": {
+        "en": "Add Mountain Ranger"
+      }
+    },
+    {
+      "designated": 903,
+      "name": {
+        "en": "Add Jungle Ranger"
+      }
+    },
+    {
+      "designated": 904,
+      "name": {
+        "en": "Add Desert Ranger"
+      }
+    },
+    {
+      "designated": 905,
+      "name": {
+        "en": "Add Arctic Ranger"
+      }
+    },
+    {
+      "designated": 932,
+      "name": {
+        "en": "Add Beast Master"
+      }
+    },
+    {
+      "designated": 954,
+      "name": {
+        "en": "Add Barbarian Ranger"
+      }
+    },
+    {
+      "designated": 953,
+      "name": {
+        "en": "Add Mage Hunter"
+      }
+    },
+    {
+      "designated": 955,
+      "name": {
+        "en": "Add Elven Archer"
+      }
+    },
+    {
+      "designated": 956,
+      "name": {
+        "en": "Add Halfling Slinger"
+      }
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Change item usability for priests"
+      },
+      "install_by_default": true
+    },
+    {
+      "designated": 1000,
+      "name": {
+        "en": "install Sphere System"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

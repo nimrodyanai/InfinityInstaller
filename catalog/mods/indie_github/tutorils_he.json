@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "tutorils_he",
+  "name": "Tutoril's Historical Encyclopedias",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Incrementis"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Tutoril's Historical Encyclopedias (tutorils_he). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0.16",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Incrementis/Tutorils-Historical-Encyclopedias-"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Incrementis/Tutorils-Historical-Encyclopedias-/releases/download/v1.0.16/Tutorils-Historical-Encyclopedias-v1.0.16.zip",
+      "github_repo": "Incrementis/Tutorils-Historical-Encyclopedias-",
+      "release_tag": "v1.0.16",
+      "asset_glob": "Tutorils-Historical-Encyclopedias-v1.0.16.zip",
+      "archive_type": "zip",
+      "sha256": "402e4b9aafcae1f27c0bd8d9c1f9d104c7172de51fb46e2dd376242eb32803cf",
+      "size_bytes": 354816048
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1000,
+      "name": {
+        "en": "\"Tutoril's Historical Encyclopedias\" Mod"
+      }
+    },
+    {
+      "designated": 1001,
+      "name": {
+        "en": "COPY ~%MOD_FOLDER%/BAM/inventory~ \t~override"
+      }
+    },
+    {
+      "designated": 1002,
+      "name": {
+        "en": "COPY ~%MOD_FOLDER%/BAM/inventory~ \t~override"
+      }
+    },
+    {
+      "designated": 1003,
+      "name": {
+        "en": "COPY ~%MOD_FOLDER%/BAM/inventory~ \t~override"
+      }
+    },
+    {
+      "designated": 1004,
+      "name": {
+        "en": "COPY ~%MOD_FOLDER%/sound/inventory~ \t\t\t\t\t~override"
+      }
+    },
+    {
+      "designated": 1005,
+      "name": {
+        "en": "COPY ~%MOD_FOLDER%/sound/inventory~ \t\t\t~override"
+      }
+    },
+    {
+      "designated": 1006,
+      "name": {
+        "en": "Unnamed component"
+      }
+    },
+    {
+      "designated": 1007,
+      "name": {
+        "en": "Unnamed component"
+      }
+    },
+    {
+      "designated": 1008,
+      "name": {
+        "en": "Unnamed component"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

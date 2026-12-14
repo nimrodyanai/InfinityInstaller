@@ -1,0 +1,692 @@
+{
+  "schema_version": 1,
+  "id": "aurora",
+  "name": "Aurora's Shoes and Boots",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Sampsca"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Aurora's Shoes and Boots (aurora). Discovered via BIO public index; pinned from official host.",
+  "version": "v5.2.2",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Sampsca/Auroras-Shoes-and-Boots"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sampsca/Auroras-Shoes-and-Boots/archive/refs/tags/v5.2.2.zip",
+      "github_repo": "Sampsca/Auroras-Shoes-and-Boots",
+      "release_tag": "v5.2.2",
+      "asset_glob": "v5.2.2.zip",
+      "archive_type": "zip",
+      "sha256": "77f8386dc782edf7b72e81b6ac624512e3f016bfd52c7dddb3018ff5ec36d980",
+      "size_bytes": 40698864
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Aurora's Shoes and Boots"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Merchants and minor NPCs"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Small portraits for NPCs"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Merchants only"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Small portraits for NPCs"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Shorten Gorion battle cutscene"
+      }
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Shorten Dungeon cutscene"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Shorten BG2 intros"
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Shorten Dungeon and Waukeen's cutscenes"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Shorten BG2 intros"
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "Shorten Dungeon, Waukeen's and Spellhold cutscenes"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Shorten BG2 intros"
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Reduce to 25%"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Change store buying prices"
+    },
+    {
+      "designated": 105,
+      "name": {
+        "en": "Reduce to 50%"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Change store buying prices"
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Reduce to 67% (recommended)"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Change store buying prices"
+    },
+    {
+      "designated": 115,
+      "name": {
+        "en": "Reduce to 75%"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Change store buying prices"
+    },
+    {
+      "designated": 120,
+      "name": {
+        "en": "Reduce to 90%"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Change store buying prices"
+    },
+    {
+      "designated": 125,
+      "name": {
+        "en": "Increase by 125%"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Change store buying prices"
+    },
+    {
+      "designated": 130,
+      "name": {
+        "en": "Increase by 150%"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Change store buying prices"
+    },
+    {
+      "designated": 135,
+      "name": {
+        "en": "Increase by 200%"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Change store buying prices"
+    },
+    {
+      "designated": 140,
+      "name": {
+        "en": "Increase by 300%"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Change store buying prices"
+    },
+    {
+      "designated": 150,
+      "name": {
+        "en": "Reduce to 50%"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Change store selling prices"
+    },
+    {
+      "designated": 155,
+      "name": {
+        "en": "Reduce to 75%"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Change store selling prices"
+    },
+    {
+      "designated": 160,
+      "name": {
+        "en": "Reduce to 90%"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Change store selling prices"
+    },
+    {
+      "designated": 165,
+      "name": {
+        "en": "Increase by 110%"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Change store selling prices"
+    },
+    {
+      "designated": 170,
+      "name": {
+        "en": "Increase by 125%"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Change store selling prices"
+    },
+    {
+      "designated": 175,
+      "name": {
+        "en": "Increase by 150% (recommended)"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Change store selling prices"
+    },
+    {
+      "designated": 180,
+      "name": {
+        "en": "Increase by 200%"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Change store selling prices"
+    },
+    {
+      "designated": 185,
+      "name": {
+        "en": "Increase by 300%"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Change store selling prices"
+    },
+    {
+      "designated": 190,
+      "name": {
+        "en": "Increase by 500%"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Change store selling prices"
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Reduce to 10%"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Change gem and jewelry prices"
+    },
+    {
+      "designated": 205,
+      "name": {
+        "en": "Reduce to 25%"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Change gem and jewelry prices"
+    },
+    {
+      "designated": 210,
+      "name": {
+        "en": "Reduce to 50%"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Change gem and jewelry prices"
+    },
+    {
+      "designated": 215,
+      "name": {
+        "en": "Reduce to 67% (recommended)"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Change gem and jewelry prices"
+    },
+    {
+      "designated": 220,
+      "name": {
+        "en": "Reduce to 75%"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Change gem and jewelry prices"
+    },
+    {
+      "designated": 225,
+      "name": {
+        "en": "Reduce to 90%"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Change gem and jewelry prices"
+    },
+    {
+      "designated": 230,
+      "name": {
+        "en": "Increase by 125%"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Change gem and jewelry prices"
+    },
+    {
+      "designated": 235,
+      "name": {
+        "en": "Increase by 150%"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Change gem and jewelry prices"
+    },
+    {
+      "designated": 240,
+      "name": {
+        "en": "Increase by 200%"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Change gem and jewelry prices"
+    },
+    {
+      "designated": 241,
+      "name": {
+        "en": "Reduce to 10%"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Change quest gold rewards"
+    },
+    {
+      "designated": 243,
+      "name": {
+        "en": "Reduce to 17%"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Change quest gold rewards"
+    },
+    {
+      "designated": 245,
+      "name": {
+        "en": "Reduce to 25%"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Change quest gold rewards"
+    },
+    {
+      "designated": 247,
+      "name": {
+        "en": "Reduce to 50%"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Change quest gold rewards"
+    },
+    {
+      "designated": 249,
+      "name": {
+        "en": "Reduce to 75%"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Change quest gold rewards"
+    },
+    {
+      "designated": 253,
+      "name": {
+        "en": "Reduce to 90%"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Change quest gold rewards"
+    },
+    {
+      "designated": 257,
+      "name": {
+        "en": "Fixes only"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Change quest gold rewards"
+    },
+    {
+      "designated": 400,
+      "name": {
+        "en": "Remove duplicate random treasures"
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Realistic random treasures"
+    },
+    {
+      "designated": 410,
+      "name": {
+        "en": "Only intelligent creatures get random scrolls"
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Realistic random treasures"
+    },
+    {
+      "designated": 420,
+      "name": {
+        "en": "Both 1 and 2 (no treasures lost)"
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Realistic random treasures"
+    },
+    {
+      "designated": 430,
+      "name": {
+        "en": "Both 1 and 2 (25% of treasures lost)"
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Realistic random treasures"
+    },
+    {
+      "designated": 440,
+      "name": {
+        "en": "Both 1 and 2 (50% of treasures lost)"
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Realistic random treasures"
+    },
+    {
+      "designated": 450,
+      "name": {
+        "en": "Both 1 and 2 (75% of treasures lost)"
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Realistic random treasures"
+    },
+    {
+      "designated": 460,
+      "name": {
+        "en": "All random treasures removed"
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Realistic random treasures"
+    },
+    {
+      "designated": 465,
+      "name": {
+        "en": "Reduce to 10%"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "Change creature gold carried"
+    },
+    {
+      "designated": 467,
+      "name": {
+        "en": "Reduce to 25%"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "Change creature gold carried"
+    },
+    {
+      "designated": 470,
+      "name": {
+        "en": "Reduce to 50% (recommended)"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "Change creature gold carried"
+    },
+    {
+      "designated": 473,
+      "name": {
+        "en": "Reduce to 67%"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "Change creature gold carried"
+    },
+    {
+      "designated": 475,
+      "name": {
+        "en": "Reduce to 75%"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "Change creature gold carried"
+    },
+    {
+      "designated": 477,
+      "name": {
+        "en": "Reduce to 90%"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "Change creature gold carried"
+    },
+    {
+      "designated": 480,
+      "name": {
+        "en": "Increase by 125%"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "Change creature gold carried"
+    },
+    {
+      "designated": 485,
+      "name": {
+        "en": "Increase by 150%"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "Change creature gold carried"
+    },
+    {
+      "designated": 490,
+      "name": {
+        "en": "Increase by 200%"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "Change creature gold carried"
+    },
+    {
+      "designated": 500,
+      "name": {
+        "en": "PnP Helmed and Battle Horrors"
+      }
+    },
+    {
+      "designated": 520,
+      "name": {
+        "en": "Realistic Kobold Commandos"
+      }
+    },
+    {
+      "designated": 9000,
+      "name": {
+        "en": "Fix area creature references"
+      },
+      "install_by_default": true
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

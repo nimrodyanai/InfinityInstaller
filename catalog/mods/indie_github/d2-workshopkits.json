@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "id": "d2-workshopkits",
+  "name": "D2 Workshop Kits",
+  "publisher_id": "indie_github",
+  "authors": [
+    "D2-mods"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "D2 Workshop Kits (d2-workshopkits). Discovered via BIO public index; pinned from official host.",
+  "version": "v5.36",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/D2-mods/The-Workshop-Kitpack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/D2-mods/The-Workshop-Kitpack/releases/download/v5.36/the-workshop-kitpack-v5.36.iemod",
+      "github_repo": "D2-mods/The-Workshop-Kitpack",
+      "release_tag": "v5.36",
+      "asset_glob": "the-workshop-kitpack-v5.36.iemod",
+      "archive_type": "iemod",
+      "sha256": "714491b390fa4585bb3a0933d359e9c76761e36517444e91036785d38d0c500a",
+      "size_bytes": 13208575
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 90,
+      "name": {
+        "en": "All updates, config options (choose this)"
+      },
+      "label": "D2_WORKSHOP_KITUPDATER",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Kit Updater (Safe to install at end of order. Can be rerun at any time.)"
+    },
+    {
+      "designated": 91,
+      "name": {
+        "en": "HLA tables - recreates all tables"
+      },
+      "label": "D2_WORKSHOP_KITUPDATER2",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Kit Updater (Safe to install at end of order. Can be rerun at any time.)"
+    },
+    {
+      "designated": 92,
+      "name": {
+        "en": "Medic stuff - fixes skill points, updates Medic Arts, config options"
+      },
+      "label": "D2_WORKSHOP_KITUPDATER3",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Kit Updater (Safe to install at end of order. Can be rerun at any time.)"
+    },
+    {
+      "designated": 93,
+      "name": {
+        "en": "Proficiencies - fixes issues, updates all kits"
+      },
+      "label": "D2_WORKSHOP_KITUPDATER4",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Kit Updater (Safe to install at end of order. Can be rerun at any time.)"
+    },
+    {
+      "designated": 94,
+      "name": {
+        "en": "for 5e casting by subtledoctor (tweak spell slots)"
+      },
+      "label": "D2_WORKSHOP_KITUPDATER5",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Kit Updater (Safe to install at end of order. Can be rerun at any time.)"
+    },
+    {
+      "designated": 95,
+      "name": {
+        "en": "Option 1, but restore ToF backup before edits (m_dw_hld.lua)"
+      },
+      "label": "D2_WORKSHOP_KITUPDATER6",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Kit Updater (Safe to install at end of order. Can be rerun at any time.)"
+    },
+    {
+      "designated": 9999,
+      "name": {
+        "en": "Base kits + multiclass variants"
+      },
+      "label": "D2_WORKSHOP_KITS",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "The Workshop Kitpack",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10000,
+      "name": {
+        "en": "Base kits only"
+      },
+      "label": "D2_WORKSHOP_NOVARIANTS",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "The Workshop Kitpack"
+    },
+    {
+      "designated": 10001,
+      "name": {
+        "en": "Misc items only (no kits or Hunter Badges)"
+      },
+      "label": "D2_WORKSHOP_NOKITS",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "The Workshop Kitpack"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Standard Install"
+      },
+      "label": "D2_WORKSHOP_ITEMS",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Misc item pack"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Dev mode (start with Item Sack)"
+      },
+      "label": "D2_WORKSHOP_DEVMODE",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Misc item pack"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

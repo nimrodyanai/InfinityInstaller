@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "azengaard",
+  "name": "Azengaard Encounter",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest",
+    "bio_discovery"
+  ],
+  "summary": "Azengaard Encounter (AZENGAARD). Discovered via BIO public index; pinned from official host.",
+  "version": "v71",
+  "supported_games": [
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/AzengaardEE"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/AzengaardEE/archive/refs/tags/v71.zip",
+      "github_repo": "RoxanneSHS/AzengaardEE",
+      "release_tag": "v71",
+      "asset_glob": "v71.zip",
+      "archive_type": "zip",
+      "sha256": "c6289d9ca48d8bef77a3faeb9585457bc8209bab0e02cd6d71691844ab469481",
+      "size_bytes": 6709791
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Azengaard Encounter"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Enhanced Trademeet Crypt"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,506 @@
+{
+  "schema_version": 1,
+  "id": "derats_levelling",
+  "name": "Levelling Changer",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Levelling Changer (Derats_levelling). Discovered via BIO public index; pinned from official host.",
+  "version": "v5.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Levelling"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/Levelling/releases/download/v5.1/Derats_Levelling-v5.1.iemod",
+      "github_repo": "Deratiseur/Levelling",
+      "release_tag": "v5.1",
+      "asset_glob": "Derats_Levelling-v5.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "ce0881c13a2e657dda634ebbccbb45a2d6247f57ea43d1a25e6f45ddd4e33f1c",
+      "size_bytes": 10329
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 2,
+      "name": {
+        "en": "Xp of thief/bard xp table(very fast, max level: 46)"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Xp of cleric/monk (fast, max level: 43)"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Xp of fighter (medium, max level: 40)"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Xp of ranger/paladin (slow, max level: 34)"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Xp of mage/sorcerer/shaman (very slow, max level: 31)"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Xp of druid (medium until level 14, 1.5M for level 15 then very slow, maximum level: 31)"
+      }
+    },
+    {
+      "designated": 152,
+      "name": {
+        "en": "Xp of thief/bard xp table(very fast, max level: 46)"
+      }
+    },
+    {
+      "designated": 153,
+      "name": {
+        "en": "Xp of cleric/monk (fast, max level: 43)"
+      }
+    },
+    {
+      "designated": 154,
+      "name": {
+        "en": "Xp of fighter (medium, max level: 40)"
+      }
+    },
+    {
+      "designated": 155,
+      "name": {
+        "en": "Xp of ranger/paladin (slow, max level: 34)"
+      }
+    },
+    {
+      "designated": 156,
+      "name": {
+        "en": "Xp of mage/sorcerer/shaman (very slow, max level: 31)"
+      }
+    },
+    {
+      "designated": 157,
+      "name": {
+        "en": "Xp of druid (medium until level 14, 1.5M for level 15 then very slow, maximum level: 31)"
+      }
+    },
+    {
+      "designated": 162,
+      "name": {
+        "en": "Xp of thief/bard xp table(very fast, max level: 46)"
+      }
+    },
+    {
+      "designated": 163,
+      "name": {
+        "en": "Xp of cleric/monk (fast, max level: 43)"
+      }
+    },
+    {
+      "designated": 164,
+      "name": {
+        "en": "Xp of fighter (medium, max level: 40)"
+      }
+    },
+    {
+      "designated": 165,
+      "name": {
+        "en": "Xp of ranger/paladin (slow, max level: 34)"
+      }
+    },
+    {
+      "designated": 166,
+      "name": {
+        "en": "Xp of mage/sorcerer/shaman (very slow, max level: 31)"
+      }
+    },
+    {
+      "designated": 167,
+      "name": {
+        "en": "Xp of druid (medium until level 14, 1.5M for level 15 then very slow, maximum level: 31)"
+      }
+    },
+    {
+      "designated": 92,
+      "name": {
+        "en": "Xp of thief/bard xp table(very fast, max level: 46)"
+      }
+    },
+    {
+      "designated": 93,
+      "name": {
+        "en": "Xp of cleric/monk (fast, max level: 43)"
+      }
+    },
+    {
+      "designated": 94,
+      "name": {
+        "en": "Xp of fighter (medium, max level: 40)"
+      }
+    },
+    {
+      "designated": 95,
+      "name": {
+        "en": "Xp of ranger/paladin (slow, max level: 34)"
+      }
+    },
+    {
+      "designated": 96,
+      "name": {
+        "en": "Xp of mage/sorcerer/shaman (very slow, max level: 31)"
+      }
+    },
+    {
+      "designated": 97,
+      "name": {
+        "en": "Xp of druid (medium until level 14, 1.5M for level 15 then very slow, maximum level: 31)"
+      }
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "Xp of thief/bard xp table(very fast, max level: 46)"
+      }
+    },
+    {
+      "designated": 103,
+      "name": {
+        "en": "Xp of cleric/monk (fast, max level: 43)"
+      }
+    },
+    {
+      "designated": 104,
+      "name": {
+        "en": "Xp of fighter (medium, max level: 40)"
+      }
+    },
+    {
+      "designated": 105,
+      "name": {
+        "en": "Xp of ranger/paladin (slow, max level: 34)"
+      }
+    },
+    {
+      "designated": 106,
+      "name": {
+        "en": "Xp of mage/sorcerer/shaman (very slow, max level: 31)"
+      }
+    },
+    {
+      "designated": 107,
+      "name": {
+        "en": "Xp of druid (medium until level 14, 1.5M for level 15 then very slow, maximum level: 31)"
+      }
+    },
+    {
+      "designated": 112,
+      "name": {
+        "en": "Xp of thief/bard xp table(very fast, max level: 46)"
+      }
+    },
+    {
+      "designated": 113,
+      "name": {
+        "en": "Xp of cleric/monk (fast, max level: 43)"
+      }
+    },
+    {
+      "designated": 114,
+      "name": {
+        "en": "Xp of fighter (medium, max level: 40)"
+      }
+    },
+    {
+      "designated": 116,
+      "name": {
+        "en": "Xp of mage/sorcerer/shaman (very slow, max level: 31)"
+      }
+    },
+    {
+      "designated": 117,
+      "name": {
+        "en": "Xp of druid (medium until level 14, 1.5M for level 15 then very slow, maximum level: 31)"
+      }
+    },
+    {
+      "designated": 182,
+      "name": {
+        "en": "Xp of thief/bard xp table(very fast, max level: 46)"
+      }
+    },
+    {
+      "designated": 183,
+      "name": {
+        "en": "Xp of cleric/monk (fast, max level: 43)"
+      }
+    },
+    {
+      "designated": 184,
+      "name": {
+        "en": "Xp of fighter (medium, max level: 40)"
+      }
+    },
+    {
+      "designated": 185,
+      "name": {
+        "en": "Xp of ranger/paladin (slow, max level: 34)"
+      }
+    },
+    {
+      "designated": 186,
+      "name": {
+        "en": "Xp of mage/sorcerer/shaman (very slow, max level: 31)"
+      }
+    },
+    {
+      "designated": 187,
+      "name": {
+        "en": "Xp of druid (medium until level 14, 1.5M for level 15 then very slow, maximum level: 31)"
+      }
+    },
+    {
+      "designated": 122,
+      "name": {
+        "en": "Xp of thief/bard xp table(very fast, max level: 46)"
+      }
+    },
+    {
+      "designated": 123,
+      "name": {
+        "en": "Xp of cleric/monk (fast, max level: 43)"
+      }
+    },
+    {
+      "designated": 124,
+      "name": {
+        "en": "Xp of fighter (medium, max level: 40)"
+      }
+    },
+    {
+      "designated": 125,
+      "name": {
+        "en": "Xp of ranger/paladin (slow, max level: 34)"
+      }
+    },
+    {
+      "designated": 126,
+      "name": {
+        "en": "Xp of mage/sorcerer/shaman (very slow, max level: 31)"
+      }
+    },
+    {
+      "designated": 127,
+      "name": {
+        "en": "Xp of druid (medium until level 14, 1.5M for level 15 then very slow, maximum level: 31)"
+      }
+    },
+    {
+      "designated": 132,
+      "name": {
+        "en": "Xp of thief/bard xp table(very fast, max level: 46)"
+      }
+    },
+    {
+      "designated": 133,
+      "name": {
+        "en": "Xp of cleric/monk (fast, max level: 43)"
+      }
+    },
+    {
+      "designated": 134,
+      "name": {
+        "en": "Xp of fighter (medium, max level: 40)"
+      }
+    },
+    {
+      "designated": 136,
+      "name": {
+        "en": "Xp of mage/sorcerer/shaman (very slow, max level: 31)"
+      }
+    },
+    {
+      "designated": 137,
+      "name": {
+        "en": "Xp of druid (medium until level 14, 1.5M for level 15 then very slow, maximum level: 31)"
+      }
+    },
+    {
+      "designated": 192,
+      "name": {
+        "en": "Xp of thief/bard xp table(very fast, max level: 46)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 193,
+      "name": {
+        "en": "Xp of cleric/monk (fast, max level: 43)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 194,
+      "name": {
+        "en": "Xp of fighter (medium, max level: 40)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 195,
+      "name": {
+        "en": "Xp of ranger/paladin (slow, max level: 34)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 196,
+      "name": {
+        "en": "Xp of mage/sorcerer/shaman (very slow, max level: 31)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 197,
+      "name": {
+        "en": "Xp of druid (medium until level 14, 1.5M for level 15 then very slow, maximum level: 31)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 142,
+      "name": {
+        "en": "Xp of thief/bard xp table(very fast, max level: 46)"
+      }
+    },
+    {
+      "designated": 143,
+      "name": {
+        "en": "Xp of cleric/monk (fast, max level: 43)"
+      }
+    },
+    {
+      "designated": 144,
+      "name": {
+        "en": "Xp of fighter (medium, max level: 40)"
+      }
+    },
+    {
+      "designated": 145,
+      "name": {
+        "en": "Xp of ranger/paladin (slow, max level: 34)"
+      }
+    },
+    {
+      "designated": 146,
+      "name": {
+        "en": "Xp of mage/sorcerer/shaman (very slow, max level: 31)"
+      }
+    },
+    {
+      "designated": 147,
+      "name": {
+        "en": "Xp of druid (medium until level 14, 1.5M for level 15 then very slow, maximum level: 31)"
+      }
+    },
+    {
+      "designated": 172,
+      "name": {
+        "en": "Xp of thief/bard xp table(very fast, max level: 46)"
+      }
+    },
+    {
+      "designated": 173,
+      "name": {
+        "en": "Xp of cleric/monk (fast, max level: 43)"
+      }
+    },
+    {
+      "designated": 174,
+      "name": {
+        "en": "Xp of fighter (medium, max level: 40)"
+      }
+    },
+    {
+      "designated": 175,
+      "name": {
+        "en": "Xp of ranger/paladin (slow, max level: 34)"
+      }
+    },
+    {
+      "designated": 176,
+      "name": {
+        "en": "Xp of mage/sorcerer/shaman (very slow, max level: 31)"
+      }
+    },
+    {
+      "designated": 177,
+      "name": {
+        "en": "Xp of druid (medium until level 14, 1.5M for level 15 then very slow, maximum level: 31)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

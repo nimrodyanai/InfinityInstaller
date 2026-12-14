@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "d2-randomkits",
+  "name": "D2 Misc kits",
+  "publisher_id": "indie_github",
+  "authors": [
+    "D2-mods"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "D2 Misc kits (d2-randomkits). Discovered via BIO public index; pinned from official host.",
+  "version": "v3.9",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/D2-mods/Misc-kits"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/D2-mods/Misc-kits/releases/download/v3.9/d2-misc-kits-v3.9.iemod",
+      "github_repo": "D2-mods/Misc-kits",
+      "release_tag": "v3.9",
+      "asset_glob": "d2-misc-kits-v3.9.iemod",
+      "archive_type": "iemod",
+      "sha256": "2ee93d44622fe5e0210b7db51b0a8b11886969039ea5b1ecd3789842ff128723",
+      "size_bytes": 1888960
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 9999,
+      "name": {
+        "en": "Misc kits: Kensaizerker, Monastery Swordsman, Jesterblade"
+      },
+      "label": "D2_MISC_KITS"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Use default. This option ensures that Enrage always has vanilla/unmodded bonuses and penalties. On EEs, it will also be recastable, overwriting previous effects."
+      },
+      "label": "D2_MISC_KITS_ENRAGE1",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose Enrage version (can rerun to change setting at any time)"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Clone base game Enrage. This option makes a copy of the current Enrage file (SPCL321.spl). Any modifications to the file will be included (ex. ToF revision)."
+      },
+      "label": "D2_MISC_KITS_ENRAGE2",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose Enrage version (can rerun to change setting at any time)"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Kit Updater (HLAs, profs, mod compat). Safe to install at end of order. Can be rerun at any time."
+      },
+      "label": "D2_MISC_KITS_UPDATEHLA"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

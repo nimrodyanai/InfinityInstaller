@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "c4monk",
+  "name": "Hunyuan Monk",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Sebastian-c4"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Hunyuan Monk (c4monk). Discovered via BIO public index; pinned from official host.",
+  "version": "v4.3",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Sebastian-c4/Hunyuan_Monk"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Hunyuan_Monk/releases/download/v4.3/c4Monk-v4.3.exe",
+      "github_repo": "Sebastian-c4/Hunyuan_Monk",
+      "release_tag": "v4.3",
+      "asset_glob": "c4Monk-v4.3.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "b7d915d8453fd88c4c523589dd063b1f7209b8ac60b581457a66bbbc8fd8f901",
+      "size_bytes": 1605374,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Hunyuan_Monk/releases/download/v4.3/lin-c4Monk-v4.3.tar.gz",
+      "github_repo": "Sebastian-c4/Hunyuan_Monk",
+      "release_tag": "v4.3",
+      "asset_glob": "lin-c4Monk-v4.3.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "949bcc892d13bca58fa263570bda60362dd045c136c4853e7c85af7881a8f1e7",
+      "size_bytes": 475800,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Hunyuan_Monk/releases/download/v4.3/osx-c4Monk-v4.3.tar.gz",
+      "github_repo": "Sebastian-c4/Hunyuan_Monk",
+      "release_tag": "v4.3",
+      "asset_glob": "osx-c4Monk-v4.3.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "2fc493b54d1d5ed746fb4a5e8ad76e80f5f5d13cc4463e3aec1b8815814b3cf8",
+      "size_bytes": 1360962,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

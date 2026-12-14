@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "deepgnomes",
+  "name": "Deepgnomes on the Sword Coast",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Deepgnomes on the Sword Coast (Deepgnomes). Discovered via BIO public index; pinned from official host.",
+  "version": "V0.4",
+  "supported_games": [
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/DeepgnomesEET"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/DeepgnomesEET/archive/refs/tags/V0.4.zip",
+      "github_repo": "RoxanneSHS/DeepgnomesEET",
+      "release_tag": "V0.4",
+      "asset_glob": "V0.4.zip",
+      "archive_type": "zip",
+      "sha256": "884a22d1eb0a2e8087b9963107a324039d6470979e658fb48effa7524a2b00e6",
+      "size_bytes": 13733076
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Deepgnomes of the Sword Coast for EET"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

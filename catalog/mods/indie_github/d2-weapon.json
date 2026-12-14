@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "id": "d2-weapon",
+  "name": "D2 Weapon",
+  "publisher_id": "indie_github",
+  "authors": [
+    "D2-mods"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items",
+    "bio_discovery"
+  ],
+  "summary": "D2 Weapon (D2-WEAPON). Discovered via BIO public index; pinned from official host.",
+  "version": "v3.7",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/D2-mods/D2-Weapon"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/D2-mods/D2-Weapon/releases/download/v3.7/d2-weapon-v3.7.iemod",
+      "github_repo": "D2-mods/D2-Weapon",
+      "release_tag": "v3.7",
+      "asset_glob": "d2-weapon-v3.7.iemod",
+      "archive_type": "iemod",
+      "sha256": "86d093466b6cc8eebb55e596b8b6e38390be0ddf610e34fad29e0a134411e009",
+      "size_bytes": 2414971
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 80,
+      "name": {
+        "en": "Do all checks"
+      },
+      "label": "D2-WEAPON-UPDATER",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Updater component (can rerun at any time)"
+    },
+    {
+      "designated": 81,
+      "name": {
+        "en": "Recheck heavy weapon damage (fix if changed by a tweak)"
+      },
+      "label": "D2-WEAPON-UPDATERW",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Updater component (can rerun at any time)"
+    },
+    {
+      "designated": 82,
+      "name": {
+        "en": "Check spells/items installed after this mod (additional patching)"
+      },
+      "label": "D2-WEAPON-UPDATERF",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Updater component (can rerun at any time)"
+    },
+    {
+      "designated": 0,
+      "name": {
+        "en": "Standard Install"
+      },
+      "label": "D2-WEAPON-SOULS",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Main component (install items)",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Higher prices. I have too much gold."
+      },
+      "label": "D2-WEAPON-SOULS80",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Main component (install items)"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Lower prices. I want to buy everything."
+      },
+      "label": "D2-WEAPON-SOULS50",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Main component (install items)"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Dev mode (start with Weapon Sack)"
+      },
+      "label": "D2-WEAPON-DEVMODE",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Main component (install items)"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Yes"
+      },
+      "label": "D2-WEAPON-BOWDAMAGE",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Add damage to bows (recommended for IWD:EE)"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "No"
+      },
+      "label": "D2-WEAPON-BOWDAMAGE0",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Add damage to bows (recommended for IWD:EE)"
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Yes"
+      },
+      "label": "D2-WEAPON-NPCSTORE",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "NPC merchant (does not require main component)",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 51,
+      "name": {
+        "en": "No"
+      },
+      "label": "D2-WEAPON-NPCSTORE0",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "NPC merchant (does not require main component)"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

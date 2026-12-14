@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "bonehilleet",
+  "name": "Secret of Bonehill",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Secret of Bonehill (BONEHILLEET). Discovered via BIO public index; pinned from official host.",
+  "version": "v34",
+  "supported_games": [
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/BoneHill"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/BoneHill/archive/refs/tags/v34.zip",
+      "github_repo": "RoxanneSHS/BoneHill",
+      "release_tag": "v34",
+      "asset_glob": "v34.zip",
+      "archive_type": "zip",
+      "sha256": "ec8d3033cb680acbd88cf1e34925d8094cb89c53dac2e784faa385e5831a1857",
+      "size_bytes": 176126648
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Secret of BoneHill (EET)"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "passive_warrior_hlas",
+  "name": "Passive Warrior HLAs",
+  "publisher_id": "indie_github",
+  "authors": [
+    "ThorThunderfist"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Passive Warrior HLAs (passive_warrior_hlas). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/ThorThunderfist/Passive-Warrior-HLAs"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/ThorThunderfist/Passive-Warrior-HLAs/releases/download/v1.0.0/PassiveWarriorHLAs.zip",
+      "github_repo": "ThorThunderfist/Passive-Warrior-HLAs",
+      "release_tag": "v1.0.0",
+      "asset_glob": "PassiveWarriorHLAs.zip",
+      "archive_type": "zip",
+      "sha256": "837191dd176a5e641914f064c00a36bb9f3c3e6b29d61ccc03f505cd9a0efd82",
+      "size_bytes": 1101976
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Whirlwind Attack and Greater Whirlwind Attack"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Deathblow and Greater Deathblow"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Hardiness"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Resist Magic"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Power Attack, Critical Strike, and Smite"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "War Cry"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

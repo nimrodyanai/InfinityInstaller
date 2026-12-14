@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "prettyspells",
+  "name": "Pretty Spells",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Sebastian-c4"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Pretty Spells (PrettySpells). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Sebastian-c4/PrettySpells"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/PrettySpells/releases/download/v1.0/PrettySpells-v1.0.exe",
+      "github_repo": "Sebastian-c4/PrettySpells",
+      "release_tag": "v1.0",
+      "asset_glob": "PrettySpells-v1.0.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "0aef20cd546a6ab8e960a2392da5bbdc3fdedda1f532efe8367936c261ffb440",
+      "size_bytes": 3646284,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/PrettySpells/releases/download/v1.0/lin-PrettySpells-v1.0.tar.gz",
+      "github_repo": "Sebastian-c4/PrettySpells",
+      "release_tag": "v1.0",
+      "asset_glob": "lin-PrettySpells-v1.0.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "6e6b2055d115a760a8c1122f798243d5e322f8fdd92377e59fadd69c602f4895",
+      "size_bytes": 2528591,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/PrettySpells/releases/download/v1.0/osx-PrettySpells-v1.0.tar.gz",
+      "github_repo": "Sebastian-c4/PrettySpells",
+      "release_tag": "v1.0",
+      "asset_glob": "osx-PrettySpells-v1.0.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "24d6b20a13db1be3fb108f0b5c47fd66fd3bc4f6b5068ec9c94e8e408be7fc90",
+      "size_bytes": 3414751,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Add different refined animations for different types spell protection spells/skills."
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Add unique animations for spells provide protection from weapon types."
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "LAF find_spell_file STR_VAR identifier RET spell_file END"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "LAF find_spell_file STR_VAR identifier RET spell_file END"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "LAF find_spell_file STR_VAR identifier RET spell_file END"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "LAF find_spell_file STR_VAR identifier RET spell_file END"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

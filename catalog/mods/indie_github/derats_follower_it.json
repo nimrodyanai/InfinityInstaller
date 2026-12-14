@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "derats_follower_it",
+  "name": "Follower_It",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Follower_It (Derats_Follower_it). Discovered via BIO public index; pinned from official host.",
+  "version": "v6.3",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Follower_It"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/Follower_It/releases/download/v6.3/Derats_Follower_it-v6.3.iemod",
+      "github_repo": "Deratiseur/Follower_It",
+      "release_tag": "v6.3",
+      "asset_glob": "Derats_Follower_it-v6.3.iemod",
+      "archive_type": "iemod",
+      "sha256": "b2d909c7bb960db1889c46caf0e96a8d58f6d8d3afc2f1f43c3082067f68062e",
+      "size_bytes": 807027
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Transform companions into followers"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "False death for 1 turn, tombstone"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "False dead for 1 turn, agonizing corpse"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Fake dead indefinitely, wand to raise them, tombstone"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Fake dead indefinitely, wand to raise them, agonizing corpse"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "garrick-tt",
+  "name": "Garrick: Tales of a Troubadour",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Garrick: Tales of a Troubadour (garrick-tt). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.28",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/Garrick_Tales-of-a-Troubadour"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/Garrick_Tales-of-a-Troubadour/releases/download/v1.28/Garrick.Tales-of-a-Troubadour-v1.28.iemod",
+      "github_repo": "The-Gate-Project/Garrick_Tales-of-a-Troubadour",
+      "release_tag": "v1.28",
+      "asset_glob": "Garrick.Tales-of-a-Troubadour-v1.28.iemod",
+      "archive_type": "iemod",
+      "sha256": "3de23b706e7308208d7f6851c0e789fad95eff1c6fec452887710bf154cb6648",
+      "size_bytes": 5881839
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Garrick: Tales of a Troubadour"
+      },
+      "label": "garrick-mirandir"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

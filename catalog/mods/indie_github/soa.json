@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "soa",
+  "name": "The Stone of Askavar",
+  "publisher_id": "indie_github",
+  "authors": [
+    "red-carnelian"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "The Stone of Askavar (soa). Discovered via BIO public index; pinned from official host.",
+  "version": "2.8",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/red-carnelian/The-Stone-of-Askavar"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/red-carnelian/The-Stone-of-Askavar/releases/download/2.8/tsoaV2_8.zip",
+      "github_repo": "red-carnelian/The-Stone-of-Askavar",
+      "release_tag": "2.8",
+      "asset_glob": "tsoaV2_8.zip",
+      "archive_type": "zip",
+      "sha256": "f51ce127490945f2feec3e9a4dcf147cb719ed3d9109ce0d5f3840d202de0d77",
+      "size_bytes": 42315487
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}
