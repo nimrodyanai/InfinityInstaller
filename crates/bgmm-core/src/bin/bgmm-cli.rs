@@ -9,7 +9,7 @@ use bgmm_core::logging::Logger;
 use bgmm_core::paths::PortablePaths;
 use bgmm_core::profile::{plan_destination_changes, scan_destinations, ChangeSelection};
 use bgmm_core::review;
-use bgmm_core::weidu::{plan_smoke_install, run_plan};
+use bgmm_core::weidu::install_mods;
 use bgmm_core::weidulog::InstalledComponent;
 use clap::{Parser, Subcommand};
 
@@ -250,10 +250,11 @@ fn run() -> bgmm_core::Result<()> {
             dry_run,
         } => {
             let sources = SourcePaths {
-                bgee_original,
-                bg2ee_original,
-                bgee_clone: None,
-                bg2ee_clone: None,
+                bgee_original: bgee_original.clone(),
+                bg2ee_original: bg2ee_original.clone(),
+                // Attach clone path so assert_not_original can distinguish originals.
+                bgee_clone: bgee_original.as_ref().map(|_| clone_game_dir.clone()),
+                bg2ee_clone: Some(clone_game_dir.clone()),
             };
             let mod_ids: Vec<String> = mods
                 .split(',')
@@ -263,9 +264,15 @@ fn run() -> bgmm_core::Result<()> {
             let preferred = AppConfig::load(&paths)
                 .map(|c| c.preferred_install_language)
                 .unwrap_or_else(|_| "en".into());
-            let plan =
-                plan_smoke_install(&paths, &sources, &clone_game_dir, &mod_ids, &preferred)?;
-            let result = run_plan(&paths, &plan, &logger, dry_run)?;
+            let result = install_mods(
+                &paths,
+                &sources,
+                &clone_game_dir,
+                &mod_ids,
+                &preferred,
+                &logger,
+                dry_run,
+            )?;
             println!("{}", serde_json::to_string_pretty(&result)?);
         }
         Commands::PlanChanges {

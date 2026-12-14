@@ -16,7 +16,7 @@ use bgmm_core::resolve::{
     analyze_selection, resolve_conflict_step, ConflictDecision, SelectionAnalysis,
 };
 use bgmm_core::review::{self, ReviewSubmission};
-use bgmm_core::weidu::{plan_smoke_install, run_plan, WeiduRunResult};
+use bgmm_core::weidu::{install_mods, InstallRunResult};
 use bgmm_core::weidulog::InstalledComponent;
 use serde::Serialize;
 use tauri::State;
@@ -221,20 +221,23 @@ fn weidu_smoke(
     clone_game_dir: String,
     mod_ids: Vec<String>,
     dry_run: bool,
-) -> Result<WeiduRunResult, String> {
+) -> Result<InstallRunResult, String> {
     let cfg = state.config.lock().map_err(|e| e.to_string())?.clone();
     for id in &mod_ids {
         CatalogBundle::ensure_reviewed(id).map_err(map_err)?;
     }
-    let plan = plan_smoke_install(
+    // Live install: download → SHA-256 → extract/stage into the Active copy
+    // folder → WeiDU. Never writes originals; missing downloads/hashes error out.
+    install_mods(
         &state.paths,
         &cfg.sources,
         PathBuf::from(clone_game_dir).as_path(),
         &mod_ids,
         cfg.preferred_language_code(),
+        &state.logger,
+        dry_run,
     )
-    .map_err(map_err)?;
-    run_plan(&state.paths, &plan, &state.logger, dry_run).map_err(map_err)
+    .map_err(map_err)
 }
 
 /// Keep catalog-reviewed ids only. Installed WeiDU leftovers (e.g. `cdlore`) may

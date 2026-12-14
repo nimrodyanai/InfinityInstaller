@@ -1,6 +1,8 @@
-//! WeiDU orchestration helpers. Milestone 1 wires the install path for a small
-//! catalog-reviewed smoke set. Full archive download/extract lands next; this
-//! module already builds the exact CLI, refuses originals, and can dry-run.
+//! WeiDU orchestration helpers.
+//!
+//! Live install downloads pinned archives into `bgmm-data/downloads`, verifies
+//! SHA-256, extracts/stages into the **clone** game folder, then runs WeiDU.
+//! Missing tools or mod files are hard errors — never silent skips.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -9,6 +11,7 @@ use std::process::Command;
 use serde::{Deserialize, Serialize};
 
 use crate::catalog::{CatalogBundle, ModLanguage};
+use crate::download::{self, PrepareResult, PrepareStep};
 use crate::error::{BgmmError, Result};
 use crate::game::{assert_not_original, SourcePaths};
 use crate::logging::Logger;
@@ -142,6 +145,14 @@ pub struct WeiduRunResult {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct InstallRunResult {
+    pub prepare: Option<PrepareResult>,
+    pub weidu: WeiduRunResult,
+    pub ok: bool,
+    pub summary: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct WeiduExecStatus {
     pub mod_id: String,
     pub command: String,
@@ -225,7 +236,7 @@ pub fn plan_smoke_install(
         Ok(p) => p,
         Err(e) => {
             notes.push(format!(
-                "WeiDU binary not yet present ({e}). Place the pinned WeiDUorg build under bgmm-data/tools/weidu/."
+                "WeiDU binary not yet present ({e}). Live install will download the pinned WeiDUorg build first."
             ));
             paths.weidu_dir().join("weidu")
         }
@@ -238,11 +249,24 @@ pub fn plan_smoke_install(
             .as_ref()
             .map(|c| c.languages_for(id))
             .unwrap_or_default();
-        let batch = smoke_batch_for(id, preferred_language, &langs);
-        notes.push(format!(
-            "mod `{id}` language --language {} (--use-lang {}) via {}; archive download/extract still required before a live WeiDU run",
-            batch.language_index, batch.game_lang, resolve_install_language(preferred_language, &langs).source
-        ));
+        let mut batch = smoke_batch_for(id, preferred_language, &langs);
+        if let Some(rel) = download::find_staged_tp2_rel(game_dir, id) {
+            batch.tp2_rel_path = rel;
+            notes.push(format!(
+                "mod `{id}` language --language {} (--use-lang {}) via {}; staged tp2 {}",
+                batch.language_index,
+                batch.game_lang,
+                resolve_install_language(preferred_language, &langs).source,
+                batch.tp2_rel_path
+            ));
+        } else {
+            notes.push(format!(
+                "mod `{id}` language --language {} (--use-lang {}) via {}; will download/stage before live WeiDU",
+                batch.language_index,
+                batch.game_lang,
+                resolve_install_language(preferred_language, &langs).source
+            ));
+        }
         batches.push(batch);
     }
 
@@ -317,8 +341,10 @@ pub fn format_weidu_command(
     )
 }
 
-/// Execute planned WeiDU batches. When `dry_run` is true, only log commands.
-/// When WeiDU or staged mod folders are missing, mark steps skipped (scaffold-safe).
+/// Execute planned WeiDU batches.
+///
+/// - `dry_run`: log commands only (no download, no WeiDU).
+/// - Live: missing WeiDU or staged tp2 is a **hard error** (no silent skip).
 pub fn run_plan(
     paths: &PortablePaths,
     plan: &WeiduPlan,
@@ -342,32 +368,19 @@ pub fn run_plan(
         }
 
         if !plan.weidu_bin.is_file() {
-            executed.push(WeiduExecStatus {
-                mod_id: batch.mod_id.clone(),
-                command: command.clone(),
-                exit_code: None,
-                skipped: true,
-                message: format!(
-                    "skipped: WeiDU missing at {}",
-                    plan.weidu_bin.display()
-                ),
-            });
-            continue;
+            return Err(BgmmError::msg(format!(
+                "WeiDU missing at {} — download/extract the pinned tool before install",
+                plan.weidu_bin.display()
+            )));
         }
 
         let tp2 = plan.game_dir.join(&batch.tp2_rel_path);
         if !tp2.is_file() {
-            executed.push(WeiduExecStatus {
-                mod_id: batch.mod_id.clone(),
-                command: command.clone(),
-                exit_code: None,
-                skipped: true,
-                message: format!(
-                    "skipped: staged tp2 missing at {} (download/extract not run yet)",
-                    tp2.display()
-                ),
-            });
-            continue;
+            return Err(BgmmError::msg(format!(
+                "staged tp2 missing for `{}` at {} — download/extract failed or was skipped",
+                batch.mod_id,
+                tp2.display()
+            )));
         }
 
         let comps: Vec<String> = batch.components.iter().map(|c| c.to_string()).collect();
@@ -392,9 +405,9 @@ pub fn run_plan(
             .arg(&log_path)
             .arg(&tp2);
 
-        let output = cmd.output().map_err(|e| {
-            BgmmError::msg(format!("failed to spawn WeiDU: {e}"))
-        })?;
+        let output = cmd
+            .output()
+            .map_err(|e| BgmmError::msg(format!("failed to spawn WeiDU: {e}")))?;
         let code = output.status.code();
         let message = format!(
             "exit={code:?} stdout_bytes={} stderr_bytes={}",
@@ -402,15 +415,29 @@ pub fn run_plan(
             output.stderr.len()
         );
         logger.info(&format!("WeiDU {} -> {message}", batch.mod_id));
-        // Persist combined log snippet for the UI.
         let _ = fs::write(
-            paths.logs_dir().join(format!("weidu_{}_stdio.log", batch.mod_id)),
+            paths
+                .logs_dir()
+                .join(format!("weidu_{}_stdio.log", batch.mod_id)),
             format!(
                 "=== stdout ===\n{}\n=== stderr ===\n{}",
                 String::from_utf8_lossy(&output.stdout),
                 String::from_utf8_lossy(&output.stderr)
             ),
         );
+        if code != Some(0) {
+            executed.push(WeiduExecStatus {
+                mod_id: batch.mod_id.clone(),
+                command: command.clone(),
+                exit_code: code,
+                skipped: false,
+                message: message.clone(),
+            });
+            return Err(BgmmError::msg(format!(
+                "WeiDU failed for `{}` ({message}). See logs under bgmm-data/logs/.",
+                batch.mod_id
+            )));
+        }
         executed.push(WeiduExecStatus {
             mod_id: batch.mod_id.clone(),
             command: command.clone(),
@@ -426,6 +453,86 @@ pub fn run_plan(
         executed,
     })
 }
+
+/// Full install: download → SHA-256 → extract/stage into clone → WeiDU.
+/// Preview (`dry_run`) only builds the plan (no network, no writes beyond logs).
+pub fn install_mods(
+    paths: &PortablePaths,
+    sources: &SourcePaths,
+    game_dir: &Path,
+    mod_ids: &[String],
+    preferred_language: &str,
+    logger: &Logger,
+    dry_run: bool,
+) -> Result<InstallRunResult> {
+    assert_not_original(game_dir, sources)?;
+    if mod_ids.is_empty() {
+        return Err(BgmmError::msg(
+            "no mods selected to install — pick catalog mods first",
+        ));
+    }
+
+    if dry_run {
+        let plan = plan_smoke_install(paths, sources, game_dir, mod_ids, preferred_language)?;
+        let weidu = run_plan(paths, &plan, logger, true)?;
+        return Ok(InstallRunResult {
+            prepare: None,
+            summary: format!(
+                "Preview only: {} WeiDU step(s) planned. No downloads or installs ran.",
+                weidu.executed.len()
+            ),
+            ok: true,
+            weidu,
+        });
+    }
+
+    logger.info(&format!(
+        "Install starting: {} mod(s) → {}",
+        mod_ids.len(),
+        game_dir.display()
+    ));
+    let prepare = download::prepare_mods_for_install(paths, sources, game_dir, mod_ids, logger)?;
+    let mut plan = plan_smoke_install(paths, sources, game_dir, mod_ids, preferred_language)?;
+    plan.weidu_bin = prepare.weidu_bin.clone();
+    // Refresh commands with the real WeiDU path + staged tp2 paths.
+    for batch in &mut plan.batches {
+        if let Some(rel) = download::find_staged_tp2_rel(game_dir, &batch.mod_id) {
+            batch.tp2_rel_path = rel;
+        }
+    }
+    plan.commands = plan
+        .batches
+        .iter()
+        .map(|b| format_weidu_command(&plan.weidu_bin, game_dir, b, paths))
+        .collect();
+
+    let weidu = run_plan(paths, &plan, logger, false)?;
+    let failed = weidu
+        .executed
+        .iter()
+        .filter(|e| e.skipped || e.exit_code != Some(0))
+        .count();
+    if failed > 0 {
+        return Err(BgmmError::msg(format!(
+            "Install incomplete: {failed} WeiDU step(s) did not succeed"
+        )));
+    }
+    let summary = format!(
+        "Install finished: downloaded/staged {} mod(s), ran {} WeiDU step(s).",
+        prepare.staged_mod_ids.len(),
+        weidu.executed.len()
+    );
+    logger.info(&summary);
+    Ok(InstallRunResult {
+        prepare: Some(prepare),
+        weidu,
+        ok: true,
+        summary,
+    })
+}
+
+/// Re-export prepare step type for API consumers.
+pub type InstallPrepareStep = PrepareStep;
 
 #[cfg(test)]
 mod tests {
