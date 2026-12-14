@@ -665,6 +665,17 @@ const CatalogModRow = memo(function CatalogModRow({
   );
 });
 
+/** Cap retained live install text so multi-hour runs do not grow the DOM without bound. */
+const LIVE_LOG_MAX_CHARS = 220_000;
+const LIVE_LOG_KEEP_CHARS = 180_000;
+
+function trimLiveLog(text: string): string {
+  if (text.length <= LIVE_LOG_MAX_CHARS) return text;
+  const sliced = text.slice(-LIVE_LOG_KEEP_CHARS);
+  const nl = sliced.indexOf("\n");
+  return nl >= 0 ? sliced.slice(nl + 1) : sliced;
+}
+
 function App() {
   const [tab, setTab] = useState<TabId>("paths");
   const [info, setInfo] = useState<AppInfo | null>(null);
@@ -829,26 +840,45 @@ function App() {
     void bootstrap();
   }, []);
 
-  // Stream WeiDU stdout/stderr into the Logs panel (no separate console windows).
+  // Stream install progress + WeiDU stdout into Logs. Backend already batches
+  // ~15 Hz; coalesce here too so React does not re-render on every chunk.
   useEffect(() => {
     let unlisten: (() => void) | undefined;
+    const pending: string[] = [];
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const flush = () => {
+      timer = undefined;
+      if (pending.length === 0) return;
+      const chunk = pending.splice(0, pending.length).join("\n");
+      setLiveLog((prev) => trimLiveLog(prev ? `${prev}\n${chunk}` : chunk));
+    };
+    const schedule = () => {
+      if (timer !== undefined) return;
+      timer = setTimeout(flush, 66);
+    };
     void listen<string>("weidu-output", (event) => {
       const line = event.payload ?? "";
-      setLiveLog((prev) => {
-        const next = prev ? `${prev}\n${line}` : line;
-        return next.length > 400_000 ? next.slice(-350_000) : next;
-      });
+      if (!line) return;
+      pending.push(line);
+      schedule();
     }).then((fn) => {
       unlisten = fn;
     });
     return () => {
       unlisten?.();
+      if (timer !== undefined) clearTimeout(timer);
+      flush();
     };
   }, []);
 
   useEffect(() => {
-    if (liveLogRef.current) {
-      liveLogRef.current.scrollTop = liveLogRef.current.scrollHeight;
+    const el = liveLogRef.current;
+    if (!el) return;
+    // Keep stick-to-bottom only when the user is already near the end so
+    // scrolling up to read during a long download is not yanked away.
+    const dist = el.scrollHeight - el.scrollTop - el.clientHeight;
+    if (dist < 96) {
+      el.scrollTop = el.scrollHeight;
     }
   }, [liveLog, logs]);
 
@@ -3478,8 +3508,9 @@ function App() {
             </button>
           </div>
           <p className="hint">
-            WeiDU runs inside this panel (no separate console windows). Live
-            output streams below while installs or uninstalls are running.
+            Download/prepare progress and WeiDU output stream here (no separate
+            console windows). Updates are throttled so the window stays
+            responsive during large installs.
           </p>
           {weiduInteractive && (
             <div className="weidu-answer-row">

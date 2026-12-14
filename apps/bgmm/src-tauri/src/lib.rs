@@ -1,7 +1,9 @@
 use std::collections::HashSet;
 use std::path::PathBuf;
-use std::sync::Mutex;
+use std::sync::mpsc;
+use std::sync::{Arc, Mutex};
 use std::thread;
+use std::time::{Duration, Instant};
 
 use bgmm_core::catalog::{CatalogBundle, CatalogFilter, ModSummary};
 use bgmm_core::clone::{clone_games, CloneRequest, CloneResult};
@@ -33,12 +35,86 @@ use tauri::{AppHandle, Emitter, State};
 
 struct AppState {
     paths: PortablePaths,
-    logger: Logger,
+    logger: Arc<Logger>,
     config: Mutex<AppConfig>,
     /// Last destination scan — reused when `save_config` only changes selection.
     last_scan: Mutex<Option<DestinationScan>>,
     /// Active WeiDU stdin for interactive (Force Default Selections off) installs.
-    weidu_stdin: WeiduStdinSlot,
+    weidu_stdin: Arc<WeiduStdinSlot>,
+}
+
+/// ~15 Hz / 16 KiB batches for `weidu-output` so WebView IPC stays responsive.
+const WEIDU_OUTPUT_FLUSH: Duration = Duration::from_millis(66);
+const WEIDU_OUTPUT_MAX_BATCH: usize = 16_384;
+
+struct WeiduOutputBridge {
+    tx: mpsc::SyncSender<Option<String>>,
+    join: Option<thread::JoinHandle<()>>,
+}
+
+impl WeiduOutputBridge {
+    fn start(app: AppHandle) -> Self {
+        let (tx, rx) = mpsc::sync_channel::<Option<String>>(512);
+        let join = thread::spawn(move || {
+            let mut buf = String::new();
+            let mut last = Instant::now();
+            let flush = |app: &AppHandle, buf: &mut String| {
+                if buf.is_empty() {
+                    return;
+                }
+                let _ = app.emit("weidu-output", buf.as_str());
+                buf.clear();
+            };
+            loop {
+                match rx.recv_timeout(WEIDU_OUTPUT_FLUSH) {
+                    Ok(Some(line)) => {
+                        if !buf.is_empty() {
+                            buf.push('\n');
+                        }
+                        buf.push_str(&line);
+                        if buf.len() >= WEIDU_OUTPUT_MAX_BATCH
+                            || last.elapsed() >= WEIDU_OUTPUT_FLUSH
+                        {
+                            flush(&app, &mut buf);
+                            last = Instant::now();
+                        }
+                    }
+                    Ok(None) => {
+                        flush(&app, &mut buf);
+                        break;
+                    }
+                    Err(mpsc::RecvTimeoutError::Timeout) => {
+                        flush(&app, &mut buf);
+                        last = Instant::now();
+                    }
+                    Err(mpsc::RecvTimeoutError::Disconnected) => {
+                        flush(&app, &mut buf);
+                        break;
+                    }
+                }
+            }
+        });
+        Self {
+            tx,
+            join: Some(join),
+        }
+    }
+
+    fn sender(&self) -> mpsc::SyncSender<Option<String>> {
+        self.tx.clone()
+    }
+
+    fn finish(self) {
+        let _ = self.tx.send(None);
+        if let Some(join) = self.join {
+            let _ = join.join();
+        }
+    }
+}
+
+fn push_weidu_line(tx: &mpsc::SyncSender<Option<String>>, line: &str) {
+    // Drop when the UI is behind rather than blocking downloads forever.
+    let _ = tx.try_send(Some(line.to_string()));
 }
 
 fn sources_equal(a: &SourcePaths, b: &SourcePaths) -> bool {
@@ -358,7 +434,7 @@ fn list_review_queue(state: State<'_, AppState>) -> Result<Vec<ReviewSubmission>
 }
 
 #[tauri::command]
-fn weidu_smoke(
+async fn weidu_smoke(
     app: AppHandle,
     state: State<'_, AppState>,
     clone_game_dir: String,
@@ -366,60 +442,88 @@ fn weidu_smoke(
     dry_run: bool,
 ) -> Result<InstallRunResult, String> {
     let cfg = state.config.lock().map_err(|e| e.to_string())?.clone();
+    // Single catalog load for the gate (avoid N× parse before spawn_blocking).
+    let bundle = CatalogBundle::load_embedded().map_err(map_err)?;
     for id in &mod_ids {
-        CatalogBundle::ensure_reviewed(id).map_err(map_err)?;
+        bundle.ensure_mod_reviewed(id).map_err(map_err)?;
     }
     state.weidu_stdin.clear();
     let force_defaults = cfg.force_default_selections;
-    let app_handle = app.clone();
-    let on_line = move |line: &str| {
-        let _ = app_handle.emit("weidu-output", line);
-    };
-    let stdin = if force_defaults || dry_run {
-        None
-    } else {
-        Some(&state.weidu_stdin)
-    };
-    // Live install: download → SHA-256 → extract/stage into the Active copy
-    // folder → WeiDU. Stdout/stderr stream to Logs via `weidu-output` events.
-    // Recoverable per-mod failures return ok:false + failure for Abort/Skip/Retry.
-    install_mods(
-        &state.paths,
-        &cfg.sources,
-        PathBuf::from(clone_game_dir).as_path(),
-        &mod_ids,
-        cfg.preferred_language_code(),
-        &state.logger,
-        dry_run,
-        force_defaults,
-        Some(&on_line),
-        stdin,
-    )
-    .map_err(map_err)
+    let paths = state.paths.clone();
+    let logger = Arc::clone(&state.logger);
+    let stdin_slot = Arc::clone(&state.weidu_stdin);
+    let sources = cfg.sources.clone();
+    let lang = cfg.preferred_language_code().to_string();
+
+    // Long download/extract/WeiDU must not sit on the UI/async thread — that is
+    // what made Windows mark the window Not Responding during large prepares.
+    tauri::async_runtime::spawn_blocking(move || {
+        let bridge = WeiduOutputBridge::start(app);
+        let tx = bridge.sender();
+        let on_line = move |line: &str| {
+            push_weidu_line(&tx, line);
+        };
+        let stdin = if force_defaults || dry_run {
+            None
+        } else {
+            Some(stdin_slot.as_ref())
+        };
+        // Live install: download → SHA-256 → extract/stage → WeiDU.
+        // Progress + stdout stream via batched `weidu-output` events.
+        let result = install_mods(
+            &paths,
+            &sources,
+            PathBuf::from(clone_game_dir).as_path(),
+            &mod_ids,
+            &lang,
+            logger.as_ref(),
+            dry_run,
+            force_defaults,
+            Some(&on_line),
+            stdin,
+        );
+        bridge.finish();
+        logger.flush();
+        result.map_err(map_err)
+    })
+    .await
+    .map_err(|e| format!("install task join failed: {e}"))?
 }
 
 #[tauri::command]
-fn uninstall_session_mods(
+async fn uninstall_session_mods(
     app: AppHandle,
     state: State<'_, AppState>,
     clone_game_dir: String,
     mod_ids: Vec<String>,
 ) -> Result<UninstallRunResult, String> {
     let cfg = state.config.lock().map_err(|e| e.to_string())?.clone();
-    let app_handle = app.clone();
-    let on_line = move |line: &str| {
-        let _ = app_handle.emit("weidu-output", line);
-    };
-    uninstall_mods(
-        &state.paths,
-        &cfg.sources,
-        PathBuf::from(clone_game_dir).as_path(),
-        &mod_ids,
-        cfg.preferred_language_code(),
-        &state.logger,
-        Some(&on_line),
-    )
-    .map_err(map_err)
+    let paths = state.paths.clone();
+    let logger = Arc::clone(&state.logger);
+    let sources = cfg.sources.clone();
+    let lang = cfg.preferred_language_code().to_string();
+
+    tauri::async_runtime::spawn_blocking(move || {
+        let bridge = WeiduOutputBridge::start(app);
+        let tx = bridge.sender();
+        let on_line = move |line: &str| {
+            push_weidu_line(&tx, line);
+        };
+        let result = uninstall_mods(
+            &paths,
+            &sources,
+            PathBuf::from(clone_game_dir).as_path(),
+            &mod_ids,
+            &lang,
+            logger.as_ref(),
+            Some(&on_line),
+        );
+        bridge.finish();
+        logger.flush();
+        result.map_err(map_err)
+    })
+    .await
+    .map_err(|e| format!("uninstall task join failed: {e}"))?
 }
 
 #[tauri::command]
@@ -560,7 +664,7 @@ fn read_logs(state: State<'_, AppState>, max_lines: Option<usize>) -> Result<Str
 pub fn run() {
     let paths = PortablePaths::resolve(None).expect("portable paths");
     paths.ensure_layout().expect("bgmm-data layout");
-    let logger = Logger::open(&paths).expect("logger");
+    let logger = Arc::new(Logger::open(&paths).expect("logger"));
     logger.info("Infinity Installer starting (portable clone-first mode)");
     let config = AppConfig::load(&paths).unwrap_or_default();
     let _ = config.save(&paths);
@@ -573,7 +677,7 @@ pub fn run() {
             logger,
             config: Mutex::new(config),
             last_scan: Mutex::new(None),
-            weidu_stdin: WeiduStdinSlot::new(),
+            weidu_stdin: Arc::new(WeiduStdinSlot::new()),
         })
         .invoke_handler(tauri::generate_handler![
             get_app_info,

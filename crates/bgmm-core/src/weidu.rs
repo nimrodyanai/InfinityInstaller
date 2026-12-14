@@ -1077,12 +1077,17 @@ pub fn run_plan(
         });
 
         // Drain lines until both reader threads finish (senders drop → disconnect).
+        // Stream to UI via on_line; skip per-line logger.info (stdio dump + batch
+        // IPC already cover observability — flushing the app log per WeiDU line
+        // froze the UI and slowed installs).
         let mut stdio_dump = String::new();
         while let Ok(line) = out_rx.recv() {
             if let Some(slot) = stdin_slot {
                 slot.note_output_line(&line);
             }
-            emit(&line);
+            if let Some(cb) = on_line {
+                cb(&line);
+            }
             stdio_dump.push_str(&line);
             stdio_dump.push('\n');
         }
@@ -1271,7 +1276,7 @@ pub fn install_mods(
 
     let bundle = CatalogBundle::load_embedded()?;
     let mut steps: Vec<PrepareStep> = Vec::new();
-    let weidu_bin = match download::ensure_weidu_tool(paths, logger) {
+    let weidu_bin = match download::ensure_weidu_tool(paths, logger, on_line) {
         Ok((bin, weidu_steps)) => {
             steps.extend(weidu_steps);
             bin
@@ -1292,9 +1297,35 @@ pub fn install_mods(
     };
 
     let mut staged_mod_ids = Vec::new();
+    // Absolute staged tp2 paths from prepare — avoid re-walking the whole clone
+    // tree once per mod after hundreds of mods have been copied in.
+    let mut staged_tp2_abs: std::collections::BTreeMap<String, PathBuf> =
+        std::collections::BTreeMap::new();
+    let total_mods = ordered.len();
     for (idx, mod_id) in ordered.iter().enumerate() {
-        match download::prepare_one_mod(paths, sources, game_dir, mod_id, &bundle, logger) {
+        emit(&format!(
+            "Prepare {}/{}: `{mod_id}`",
+            idx + 1,
+            total_mods
+        ));
+        match download::prepare_one_mod(
+            paths,
+            sources,
+            game_dir,
+            mod_id,
+            &bundle,
+            logger,
+            on_line,
+        ) {
             Ok(mod_steps) => {
+                if let Some(abs) = mod_steps
+                    .iter()
+                    .rev()
+                    .find(|s| s.kind == "stage")
+                    .and_then(|s| s.path.as_ref())
+                {
+                    staged_tp2_abs.insert(mod_id.clone(), PathBuf::from(abs));
+                }
                 steps.extend(mod_steps);
                 staged_mod_ids.push(mod_id.clone());
             }
@@ -1331,10 +1362,17 @@ pub fn install_mods(
     )?;
     plan.weidu_bin = weidu_bin;
     for batch in &mut plan.batches {
+        if let Some(abs) = staged_tp2_abs.get(&batch.mod_id) {
+            if let Ok(rel) = abs.strip_prefix(game_dir) {
+                batch.tp2_rel_path = rel.to_string_lossy().replace('\\', "/");
+                continue;
+            }
+        }
         if let Some(rel) = download::find_staged_tp2_rel(game_dir, &batch.mod_id) {
             batch.tp2_rel_path = rel;
         }
     }
+    logger.flush();
     plan.commands = plan
         .batches
         .iter()
@@ -1407,7 +1445,7 @@ pub fn uninstall_mods(
         });
     }
     paths.ensure_layout()?;
-    let weidu_bin = download::ensure_weidu_tool(paths, logger)
+    let weidu_bin = download::ensure_weidu_tool(paths, logger, on_line)
         .map(|(bin, _)| bin)
         .or_else(|_| find_weidu(paths))?;
     download::verify_weidu_for_spawn(paths, &weidu_bin)?;
@@ -1623,7 +1661,9 @@ pub fn uninstall_mods(
         });
         let mut stdio_dump = String::new();
         while let Ok(line) = out_rx.recv() {
-            emit(&line);
+            if let Some(cb) = on_line {
+                cb(&line);
+            }
             stdio_dump.push_str(&line);
             stdio_dump.push('\n');
         }

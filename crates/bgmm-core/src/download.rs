@@ -6,6 +6,7 @@
 use std::fs::{self, File};
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -18,6 +19,33 @@ use crate::logging::Logger;
 use crate::net_guard::{self, stream_size_cap, GLOBAL_DOWNLOAD_MAX_BYTES};
 use crate::path_guard::{assert_configured_clone, safe_archive_rel_path};
 use crate::paths::PortablePaths;
+
+/// Optional UI/log line sink (install progress, download bytes). Kept separate from
+/// WeiDU's typed callback so download prep does not depend on the weidu module.
+pub type ProgressLineFn<'a> = dyn Fn(&str) + Send + Sync + 'a;
+
+const DOWNLOAD_PROGRESS_EVERY: Duration = Duration::from_millis(500);
+const DOWNLOAD_PROGRESS_BYTES: u64 = 2 * 1024 * 1024;
+
+fn emit_line(on_line: Option<&ProgressLineFn>, logger: &Logger, msg: &str) {
+    logger.info(msg);
+    if let Some(cb) = on_line {
+        cb(msg);
+    }
+}
+
+/// Human-readable download progress for Logs UI (throttled by caller).
+pub fn format_download_progress(written: u64, size_bytes: Option<u64>) -> String {
+    let mb = written as f64 / (1024.0 * 1024.0);
+    match size_bytes {
+        Some(total) if total > 0 => {
+            let total_mb = total as f64 / (1024.0 * 1024.0);
+            let pct = ((written as f64 / total as f64) * 100.0).min(100.0);
+            format!("Download progress: {mb:.1}/{total_mb:.1} MB ({pct:.0}%)")
+        }
+        _ => format!("Download progress: {mb:.1} MB"),
+    }
+}
 
 /// Sidecar written after a catalog-pinned WeiDU extract; re-checked before every spawn.
 const WEIDU_PIN_MANIFEST: &str = ".bgmm-weidu-verified.json";
@@ -282,7 +310,13 @@ fn av_block_missing_artifact(label: &str, path: &Path, expected_sha: Option<&str
     ))
 }
 
-fn download_url(url: &str, dest: &Path, logger: &Logger, size_bytes: Option<u64>) -> Result<()> {
+fn download_url(
+    url: &str,
+    dest: &Path,
+    logger: &Logger,
+    size_bytes: Option<u64>,
+    on_line: Option<&ProgressLineFn>,
+) -> Result<()> {
     net_guard::preflight_https_url(url)?;
     if let Some(parent) = dest.parent() {
         fs::create_dir_all(parent)?;
@@ -292,7 +326,11 @@ fn download_url(url: &str, dest: &Path, logger: &Logger, size_bytes: Option<u64>
         let _ = fs::remove_file(&tmp);
     }
     let cap = stream_size_cap(size_bytes);
-    logger.info(&format!("Downloading {url} (stream cap {cap} bytes)"));
+    emit_line(
+        on_line,
+        logger,
+        &format!("Downloading {url} (stream cap {cap} bytes)"),
+    );
     let response = net_guard::https_get(
         url,
         60_000,
@@ -312,6 +350,8 @@ fn download_url(url: &str, dest: &Path, logger: &Logger, size_bytes: Option<u64>
     let mut file = File::create(&tmp)?;
     let mut buf = [0u8; 1024 * 64];
     let mut written: u64 = 0;
+    let mut last_emit = Instant::now();
+    let mut last_emit_bytes: u64 = 0;
     loop {
         let n = reader
             .read(&mut buf)
@@ -335,6 +375,17 @@ fn download_url(url: &str, dest: &Path, logger: &Logger, size_bytes: Option<u64>
                 return Err(av_block_missing_artifact("Download temp file", &tmp, None));
             }
             return Err(BgmmError::Io(e));
+        }
+        // Throttled progress keeps the Logs UI alive during multi-minute downloads
+        // without flooding IPC (≤ ~2 Hz, or every 2 MiB).
+        let due = written.saturating_sub(last_emit_bytes) >= DOWNLOAD_PROGRESS_BYTES
+            || last_emit.elapsed() >= DOWNLOAD_PROGRESS_EVERY;
+        if due {
+            if let Some(cb) = on_line {
+                cb(&format_download_progress(written, size_bytes));
+            }
+            last_emit = Instant::now();
+            last_emit_bytes = written;
         }
     }
     if let Err(e) = file.flush() {
@@ -361,6 +412,12 @@ fn download_url(url: &str, dest: &Path, logger: &Logger, size_bytes: Option<u64>
     if artifact_missing_or_unreadable(dest) {
         return Err(av_block_missing_artifact("Downloaded file", dest, None));
     }
+    let mb = written as f64 / (1024.0 * 1024.0);
+    emit_line(
+        on_line,
+        logger,
+        &format!("Download complete: {mb:.1} MB → {}", dest.display()),
+    );
     Ok(())
 }
 
@@ -369,10 +426,17 @@ pub fn ensure_downloaded(
     downloads_dir: &Path,
     source: &DownloadSource,
     logger: &Logger,
+    on_line: Option<&ProgressLineFn>,
 ) -> Result<(PathBuf, PrepareStep)> {
     fs::create_dir_all(downloads_dir)?;
     let dest = download_path(downloads_dir, source);
     if dest.is_file() {
+        if let Some(cb) = on_line {
+            cb(&format!(
+                "Verifying cached download {}",
+                filename_for(source)
+            ));
+        }
         match verify_sha256(&dest, &source.sha256) {
             Ok(()) => {
                 return Ok((
@@ -394,7 +458,7 @@ pub fn ensure_downloaded(
             }
         }
     }
-    download_url(&source.url, &dest, logger, source.size_bytes)?;
+    download_url(&source.url, &dest, logger, source.size_bytes, on_line)?;
     if artifact_missing_or_unreadable(&dest) {
         return Err(av_block_missing_artifact(
             &format!("Download `{}`", filename_for(source)),
@@ -412,6 +476,12 @@ pub fn ensure_downloaded(
                 ));
             }
         }
+    }
+    if let Some(cb) = on_line {
+        cb(&format!(
+            "Verifying SHA-256 for {}",
+            filename_for(source)
+        ));
     }
     verify_sha256(&dest, &source.sha256).map_err(|e| {
         // File vanished between write and hash — treat as likely quarantine, not a pin typo.
@@ -919,7 +989,11 @@ pub fn verify_weidu_for_spawn(paths: &PortablePaths, weidu_bin: &Path) -> Result
 }
 
 /// Download + verify + extract WeiDU into content-addressed `tools/weidu/<archive-sha256>/`.
-pub fn ensure_weidu_tool(paths: &PortablePaths, logger: &Logger) -> Result<(PathBuf, Vec<PrepareStep>)> {
+pub fn ensure_weidu_tool(
+    paths: &PortablePaths,
+    logger: &Logger,
+    on_line: Option<&ProgressLineFn>,
+) -> Result<(PathBuf, Vec<PrepareStep>)> {
     let mut steps = Vec::new();
     let bundle = CatalogBundle::load_embedded()?;
     let source = tool_sources(&bundle, "weidu")?;
@@ -955,7 +1029,8 @@ pub fn ensure_weidu_tool(paths: &PortablePaths, logger: &Logger) -> Result<(Path
     }
 
     // Tools stay in portable bgmm-data; mod archives go under the Active copy.
-    let (archive, dl_step) = ensure_downloaded(&paths.downloads_dir(), &source, logger)?;
+    let (archive, dl_step) =
+        ensure_downloaded(&paths.downloads_dir(), &source, logger, on_line)?;
     steps.push(dl_step);
 
     if artifact_missing_or_unreadable(&archive) {
@@ -1029,6 +1104,7 @@ pub fn prepare_one_mod(
     mod_id: &str,
     bundle: &CatalogBundle,
     logger: &Logger,
+    on_line: Option<&ProgressLineFn>,
 ) -> Result<Vec<PrepareStep>> {
     require_originals_for_live_install(game_dir, sources)?;
     assert_not_original(game_dir, sources)?;
@@ -1038,10 +1114,15 @@ pub fn prepare_one_mod(
     fs::create_dir_all(&downloads_dir)?;
     fs::create_dir_all(&staging_root)?;
 
-    CatalogBundle::ensure_reviewed(mod_id)?;
-    logger.info(&format!("Preparing mod `{mod_id}` for install"));
+    // Use the already-loaded bundle — avoid re-parsing catalog JSON per mod.
+    bundle.ensure_mod_reviewed(mod_id)?;
+    emit_line(
+        on_line,
+        logger,
+        &format!("Preparing mod `{mod_id}` for install"),
+    );
     let source = mod_sources(bundle, mod_id)?;
-    let (archive, dl_step) = ensure_downloaded(&downloads_dir, &source, logger)?;
+    let (archive, dl_step) = ensure_downloaded(&downloads_dir, &source, logger, on_line)?;
     let mut steps = vec![PrepareStep {
         kind: "download".into(),
         id: mod_id.to_string(),
@@ -1051,6 +1132,11 @@ pub fn prepare_one_mod(
     }];
 
     let extract_dir = staging_root.join(mod_id);
+    emit_line(
+        on_line,
+        logger,
+        &format!("Extracting `{mod_id}`…"),
+    );
     extract_archive(
         &archive,
         source.archive_type.as_deref(),
@@ -1065,6 +1151,11 @@ pub fn prepare_one_mod(
         path: Some(extract_dir.display().to_string()),
     });
 
+    emit_line(
+        on_line,
+        logger,
+        &format!("Staging `{mod_id}` into game folder…"),
+    );
     let staged_tp2 = stage_mod_into_game(&extract_dir, game_dir, mod_id, sources)?;
     let rel = relative_tp2(game_dir, &staged_tp2)?;
     steps.push(PrepareStep {
@@ -1074,7 +1165,7 @@ pub fn prepare_one_mod(
         message: format!("Staged `{mod_id}` → {rel}"),
         path: Some(staged_tp2.display().to_string()),
     });
-    logger.info(&format!("staged_tp2 {mod_id}={rel}"));
+    emit_line(on_line, logger, &format!("staged_tp2 {mod_id}={rel}"));
     let _ = paths;
     Ok(steps)
 }
@@ -1103,12 +1194,13 @@ pub fn prepare_mods_for_install(
     let bundle = CatalogBundle::load_embedded()?;
     let mut steps = Vec::new();
 
-    let (weidu_bin, weidu_steps) = ensure_weidu_tool(paths, logger)?;
+    let (weidu_bin, weidu_steps) = ensure_weidu_tool(paths, logger, None)?;
     steps.extend(weidu_steps);
 
     let mut staged_mod_ids = Vec::new();
     for mod_id in mod_ids {
-        let mod_steps = prepare_one_mod(paths, sources, game_dir, mod_id, &bundle, logger)?;
+        let mod_steps =
+            prepare_one_mod(paths, sources, game_dir, mod_id, &bundle, logger, None)?;
         steps.extend(mod_steps);
         staged_mod_ids.push(mod_id.clone());
     }
@@ -1134,6 +1226,17 @@ mod tests {
     use super::*;
     use std::env::temp_dir;
     use std::io::Write;
+
+    #[test]
+    fn download_progress_format_includes_percent_when_sized() {
+        let with_total = format_download_progress(50 * 1024 * 1024, Some(200 * 1024 * 1024));
+        assert!(with_total.contains("50.0/200.0 MB"));
+        assert!(with_total.contains("(25%)"));
+        let unknown = format_download_progress(3 * 1024 * 1024, None);
+        assert_eq!(unknown, "Download progress: 3.0 MB");
+        assert!(DOWNLOAD_PROGRESS_EVERY >= Duration::from_millis(250));
+        assert!(DOWNLOAD_PROGRESS_BYTES >= 1024 * 1024);
+    }
 
     #[test]
     fn verifies_sha256_of_file() {
