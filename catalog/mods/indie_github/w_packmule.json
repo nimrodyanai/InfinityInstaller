@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "w_packmule",
+  "name": "W_Packmule",
+  "publisher_id": "indie_github",
+  "authors": [
+    "mleduque"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "W_Packmule (w_packmule). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.4b",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/mleduque/W_PackMule"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/mleduque/W_PackMule/archive/refs/tags/v1.4b.zip",
+      "github_repo": "mleduque/W_PackMule",
+      "release_tag": "v1.4b",
+      "asset_glob": "v1.4b.zip",
+      "archive_type": "zip",
+      "sha256": "80a0d88f9c25166bb376808bad22f37db313fe6a2f5e3eb7df9a4d53459d68f3",
+      "size_bytes": 10778544
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Standard saddlebags"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Pack Mule"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Bottomless saddlebags"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Pack Mule"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Standard saddlebags"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Pack Mule (bgee)",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Bottomless saddlebags"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Pack Mule (bgee)",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Standard saddlebags"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Pack Mule (iwd_in_bg2)"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Bottomless saddlebags"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Pack Mule (iwd_in_bg2)"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

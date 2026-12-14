@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "bg1_ipm",
+  "name": "BG1 Icons pack mod",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Alexander12-creator"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "BG1 Icons pack mod (bg1_ipm). Discovered via BIO public index; pinned from official host.",
+  "version": "1.0",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Alexander12-creator/bg1_icons_pack_mod"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Alexander12-creator/bg1_icons_pack_mod/archive/refs/tags/1.0.zip",
+      "github_repo": "Alexander12-creator/bg1_icons_pack_mod",
+      "release_tag": "1.0",
+      "asset_glob": "1.0.zip",
+      "archive_type": "zip",
+      "sha256": "5c7aab60a22610caf6a23c0644e6e5f809ed35fe59e2246ac566561f68853b59",
+      "size_bytes": 5638690
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "BG1 Icons Pack"
+      },
+      "label": "BG1_IPM_MainComponent"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

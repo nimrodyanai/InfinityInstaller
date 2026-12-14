@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "kwolf",
+  "name": "Killing Wolf NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "eva2000as"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Killing Wolf NPC (KWolf). Discovered via BIO public index; pinned from official host.",
+  "version": "V0.01",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/eva2000as/KWolfNPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/eva2000as/KWolfNPC/archive/refs/tags/V0.01.zip",
+      "github_repo": "eva2000as/KWolfNPC",
+      "release_tag": "V0.01",
+      "asset_glob": "V0.01.zip",
+      "archive_type": "zip",
+      "sha256": "7a76fc00401d38c9a75f20e0f63a486f38812134eea73a621356d29f6c0f3ac0",
+      "size_bytes": 1422383
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "KWolf - new NPC (WeiDU)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

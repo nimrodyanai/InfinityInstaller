@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "saerileth",
+  "name": "Saerileth NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "PaulaMigrate"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "bio_discovery"
+  ],
+  "summary": "Saerileth NPC (Saerileth). Discovered via BIO public index; pinned from official host.",
+  "version": "V23",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/PaulaMigrate/Saerileth"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/PaulaMigrate/Saerileth/archive/refs/tags/V23.zip",
+      "github_repo": "PaulaMigrate/Saerileth",
+      "release_tag": "V23",
+      "asset_glob": "V23.zip",
+      "archive_type": "zip",
+      "sha256": "08a66419c5b0aa48c7cf8fdd05b7a0a0ac5099b3fcee71aeab056e89df40c4cc",
+      "size_bytes": 40300569
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Saerileth mod"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

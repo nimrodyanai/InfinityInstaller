@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "loretakers",
+  "name": "Loretakers",
+  "publisher_id": "indie_github",
+  "authors": [
+    "AciferBG"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Loretakers (Loretakers). Discovered via BIO public index; pinned from official host.",
+  "version": "v3.0",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/AciferBG/Loretakers"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/AciferBG/Loretakers/releases/download/v3.0/Loretakers_V3.0.zip",
+      "github_repo": "AciferBG/Loretakers",
+      "release_tag": "v3.0",
+      "asset_glob": "Loretakers_V3.0.zip",
+      "archive_type": "zip",
+      "sha256": "e9d144d79997711b349f62eb88cf4555ba62de26e447dbb7f91f1a5f805c8b42",
+      "size_bytes": 25589727
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Loretakers V 3.0"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

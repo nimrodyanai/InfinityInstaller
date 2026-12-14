@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "id": "eecustom",
+  "name": "EECustom",
+  "publisher_id": "indie_github",
+  "authors": [
+    "hybridgame"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "EECustom (EECustom). Discovered via BIO public index; pinned from official host.",
+  "version": "20191025",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/hybridgame/EECustom"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/hybridgame/EECustom/archive/refs/tags/20191025.zip",
+      "github_repo": "hybridgame/EECustom",
+      "release_tag": "20191025",
+      "asset_glob": "20191025.zip",
+      "archive_type": "zip",
+      "sha256": "20f64c7415c90e9c51a9796ee975bbb3cbaff51c9cdbe2ca28c58004390ec04f",
+      "size_bytes": 911748
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Triple-class HLA tables"
+      },
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Tutorial items and containters"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "EXTEND_BOTTOM ~AR2600.BCS~ ~EECustom/script/bg1item.baf"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Free action fix (item and spell)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Remove XP cap (maximum level 50)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Un-nerfed bard spell progression table (maximum level 8)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Easy spell learning"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Happy patch"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Unlimited Stacking (ammo and potion)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "bgee-npc-revamp",
+  "name": "BG:EE NPC Revamp",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Llewren"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "BG:EE NPC Revamp (BGEE-NPC-Revamp). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.1.5",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Llewren/BGEE-NPC-Revamp"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Llewren/BGEE-NPC-Revamp/releases/download/v0.1.5/BGEE-NPC-Revamp.zip",
+      "github_repo": "Llewren/BGEE-NPC-Revamp",
+      "release_tag": "v0.1.5",
+      "asset_glob": "BGEE-NPC-Revamp.zip",
+      "archive_type": "zip",
+      "sha256": "6652aa47ac56ac110b5c4e3fa66bb88b6c2dac20293c69f6616d37bbf2024284",
+      "size_bytes": 1300697
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Ajantis Revamp"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Coran Revamp"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Party Banter Revamp"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

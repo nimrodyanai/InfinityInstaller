@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "bg_travel",
+  "name": "New Travel System Between BG City Areas",
+  "publisher_id": "indie_github",
+  "authors": [
+    "zed-nocear"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "New Travel System Between BG City Areas (BG_Travel). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/zed-nocear/BG_Travel-MOD-for-BG1-BGEE-BGT-Tutu-EET"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/zed-nocear/BG_Travel-MOD-for-BG1-BGEE-BGT-Tutu-EET/releases/download/v2.1/BG_Travel.for.BG1.BGEE.BGT.Tutu.EET.v2.1.exe",
+      "github_repo": "zed-nocear/BG_Travel-MOD-for-BG1-BGEE-BGT-Tutu-EET",
+      "release_tag": "v2.1",
+      "asset_glob": "BG_Travel.for.BG1.BGEE.BGT.Tutu.EET.v2.1.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "3c648761ff9aad8b29d24a2ce3b1ffa1b13718c7304026e7db5f401e8d3f65e6",
+      "size_bytes": 974147
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

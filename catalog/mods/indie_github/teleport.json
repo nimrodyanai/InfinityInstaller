@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "teleport",
+  "name": "Teleport Spell",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "spells_magic",
+  "tags": [
+    "spells",
+    "bio_discovery"
+  ],
+  "summary": "Teleport Spell (Teleport). Discovered via BIO public index; pinned from official host.",
+  "version": "v16a",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/SORT_Teleport"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/SORT_Teleport/archive/refs/tags/v16a.zip",
+      "github_repo": "Plutonium-X/SORT_Teleport",
+      "release_tag": "v16a",
+      "asset_glob": "v16a.zip",
+      "archive_type": "zip",
+      "sha256": "e5903437ed35b5a239f85e5a83d2632c04405e0a48b422e2b68f0ed0caaec3b8",
+      "size_bytes": 2194542
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "09_spells",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Teleport spell for BG2:SoA"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Teleport spell for BG2:ToB"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Modification of NPCs and strongholds quests."
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

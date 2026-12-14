@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "id": "rttkit",
+  "name": "Return to Trademeet Kitpack",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Return to Trademeet Kitpack (rttkit). Discovered via BIO public index; pinned from official host.",
+  "version": "1.14_EE",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/KIT_RTT"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/KIT_RTT/archive/refs/tags/1.14_EE.zip",
+      "github_repo": "Plutonium-X/KIT_RTT",
+      "release_tag": "1.14_EE",
+      "asset_glob": "1.14_EE.zip",
+      "archive_type": "zip",
+      "sha256": "f38a9c058d754322a9b225061b9eb86e1fbcfda893cdb1a3e43ecdbc3f7b7d19",
+      "size_bytes": 2373705
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Amazon"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Gladiator"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Investigator"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Halfling Thrower"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Samurai"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Giant Slayer"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Anti-paladin"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Dark Knight"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Elf Paladin"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Messiah"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Arcane"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Elementalist"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Time Keeper"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Dark Ranger"
+      }
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Enticer"
+      }
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Priest of Cyric"
+      }
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Priest of Mask"
+      }
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Priest of Mystra"
+      }
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Priest of Tempus"
+      }
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Dark Druid"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Warden of the Water"
+      }
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Warden of the Fire"
+      }
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Warden of the Wind"
+      }
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Treasure Hunter"
+      }
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Scoundrel"
+      }
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Gentleman"
+      }
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Ninja"
+      }
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Golem Trainer"
+      }
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "Juggler"
+      }
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Minstrel"
+      }
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Items and Spells (you can't skip this component)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

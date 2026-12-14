@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "slightlyimprovedilyich",
+  "name": "Slightly Improved Ilyich",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Slightly Improved Ilyich (SlightlyImprovedIlyich). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.8",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/FIGHT_Light_Ilyich"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/FIGHT_Light_Ilyich/releases/download/v1.8/SlightlyImprovedIlyich.iemod",
+      "github_repo": "Plutonium-X/FIGHT_Light_Ilyich",
+      "release_tag": "v1.8",
+      "asset_glob": "SlightlyImprovedIlyich.iemod",
+      "archive_type": "iemod",
+      "sha256": "bb8cb424984abad6affbfebff30fe56beae707a503608b52be637e846397f99d",
+      "size_bytes": 97094
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Slightly Improved Ilyich"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Slightly Improved Ilyich"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Slightly Improved Ilyich&Faster Second Floor"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Slightly Improved Ilyich"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

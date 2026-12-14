@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "xgtcumulativecasterlevels",
+  "name": "XGTCumulativeCasterLevels",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Xgatt"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "XGTCumulativeCasterLevels (XGTCumulativeCasterLevels). Discovered via BIO public index; pinned from official host.",
+  "version": "0.6b",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Xgatt/XGTCumulativeCasterLevels"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Xgatt/XGTCumulativeCasterLevels/releases/download/0.6b/XGTCumulativeCasterLevels-0.6b.zip",
+      "github_repo": "Xgatt/XGTCumulativeCasterLevels",
+      "release_tag": "0.6b",
+      "asset_glob": "XGTCumulativeCasterLevels-0.6b.zip",
+      "archive_type": "zip",
+      "sha256": "fc8cc3a21add741fa50653490fc790cb675c4dd43240200a91f1286b7d36cd3d",
+      "size_bytes": 1284064
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "Allow Caster Levels Bonuses and Penalties to Accumulate"
+      },
+      "label": "XGTCumulativeCasterLevels",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

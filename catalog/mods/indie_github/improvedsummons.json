@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "improvedsummons",
+  "name": "Improved Summons",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Improved Summons (ImprovedSummons). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.04",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/SORTS_Summons"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/SORTS_Summons/archive/refs/tags/v2.04.zip",
+      "github_repo": "Plutonium-X/SORTS_Summons",
+      "release_tag": "v2.04",
+      "asset_glob": "v2.04.zip",
+      "archive_type": "zip",
+      "sha256": "eac9222d71a75d97e713cd9258bf445798ddc7a4af7dcbafdbac936b71e2769e",
+      "size_bytes": 1270022
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Improved Angelic Summons(ToB Required)"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Improved Demonic Summons(ToB Required)"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Improved Elemental Summons(ToB Required)"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Use IWD Version Mordenkainen Sword after lv21"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Improved Animate Dead(ToB Required)"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Improved Call Woodland Being"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Improved Animal Summons"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Improved Monster Summons"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Replace Carrion Summons with Summon Beholder"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Replace Wyvern Call with Summon Vampire"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Others(Efreet,Djinni,etc.)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

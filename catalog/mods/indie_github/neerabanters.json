@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "neerabanters",
+  "name": "Neera Banters",
+  "publisher_id": "indie_github",
+  "authors": [
+    "droideck"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Neera Banters (NeeraBanters). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.9.1",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/droideck/NeeraBanters"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/droideck/NeeraBanters/archive/refs/tags/v0.9.1.zip",
+      "github_repo": "droideck/NeeraBanters",
+      "release_tag": "v0.9.1",
+      "asset_glob": "v0.9.1.zip",
+      "archive_type": "zip",
+      "sha256": "8a4c677f763d0308bfef62443a572242a3beff8dd8dca9bae3b1cbb09d40ac13",
+      "size_bytes": 3060509
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Neera Banters: Dialogue Banters and Interjections"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Neera Banters: Interaction Banters"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Neera Banters: DLC Portrait"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "zs_shadowdanceroverhaul",
+  "name": "Shadowdancer Overhaul",
+  "publisher_id": "indie_github",
+  "authors": [
+    "szaumoor"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Shadowdancer Overhaul (ZS_ShadowdancerOverhaul). Discovered via BIO public index; pinned from official host.",
+  "version": "1.3.0c",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/szaumoor/ZS_ShadowdancerOverhaul"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/szaumoor/ZS_ShadowdancerOverhaul/releases/download/1.3.0c/win-ZS_ShadowdancerOverhaul-1.3.0c.zip",
+      "github_repo": "szaumoor/ZS_ShadowdancerOverhaul",
+      "release_tag": "1.3.0c",
+      "asset_glob": "win-ZS_ShadowdancerOverhaul-1.3.0c.zip",
+      "archive_type": "zip",
+      "sha256": "b0524137f9438d83df1e593e4aad63f951fb788b688f6d51cc3ac9ccfce4cf88",
+      "size_bytes": 9512154,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/szaumoor/ZS_ShadowdancerOverhaul/releases/download/1.3.0c/lin-ZS_ShadowdancerOverhaul-1.3.0c.zip",
+      "github_repo": "szaumoor/ZS_ShadowdancerOverhaul",
+      "release_tag": "1.3.0c",
+      "asset_glob": "lin-ZS_ShadowdancerOverhaul-1.3.0c.zip",
+      "archive_type": "zip",
+      "sha256": "9929405c98c13631ac06ea274b4b4ed79ea92ff78255e5511690685f3130284a",
+      "size_bytes": 8244248,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/szaumoor/ZS_ShadowdancerOverhaul/releases/download/1.3.0c/mac-ZS_ShadowdancerOverhaul-1.3.0c.zip",
+      "github_repo": "szaumoor/ZS_ShadowdancerOverhaul",
+      "release_tag": "1.3.0c",
+      "asset_glob": "mac-ZS_ShadowdancerOverhaul-1.3.0c.zip",
+      "archive_type": "zip",
+      "sha256": "7d5c03f8eb2d8c7ea6496f76bc61c1ca98d2ba61a3e1794d991517448bc58875",
+      "size_bytes": 8244248,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "Install the overhauled Shadowdancer kit"
+      },
+      "label": "zs_shadowdancer_overhaul"
+    },
+    {
+      "designated": 5000,
+      "name": {
+        "en": "Make Spirit Form mirror Shadow Form's benefits"
+      },
+      "label": "zs_sd_spirit_form"
+    },
+    {
+      "designated": 5001,
+      "name": {
+        "en": "Allow vanilla shadowdancers to use Rogue Rebalancing's HLA overhaul"
+      },
+      "label": "zs_sd_rr_compat"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

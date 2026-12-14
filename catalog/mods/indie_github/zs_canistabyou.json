@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "id": "zs_canistabyou",
+  "name": "Can I Stab You",
+  "publisher_id": "indie_github",
+  "authors": [
+    "szaumoor"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Can I Stab You (ZS_CanIStabYou). Discovered via BIO public index; pinned from official host.",
+  "version": "1.0.8",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/szaumoor/ZS_CanIStabYou-Mod"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/szaumoor/ZS_CanIStabYou-Mod/releases/download/1.0.8/win-ZS_CanIStabYou-1.0.8.zip",
+      "github_repo": "szaumoor/ZS_CanIStabYou-Mod",
+      "release_tag": "1.0.8",
+      "asset_glob": "win-ZS_CanIStabYou-1.0.8.zip",
+      "archive_type": "zip",
+      "sha256": "1d04ec247509812f0fc2e511c696334bb8c5fc34916ba513de7ef6c4b13e66d4",
+      "size_bytes": 1115672,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/szaumoor/ZS_CanIStabYou-Mod/releases/download/1.0.8/lin-ZS_CanIStabYou-1.0.8.zip",
+      "github_repo": "szaumoor/ZS_CanIStabYou-Mod",
+      "release_tag": "1.0.8",
+      "asset_glob": "lin-ZS_CanIStabYou-1.0.8.zip",
+      "archive_type": "zip",
+      "sha256": "c82f223c13bb5ffc384b711c47ac9cccdcb39ff2b21e7a2e50ea9e74b96c55d4",
+      "size_bytes": 20199,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/szaumoor/ZS_CanIStabYou-Mod/releases/download/1.0.8/mac-ZS_CanIStabYou-1.0.8.zip",
+      "github_repo": "szaumoor/ZS_CanIStabYou-Mod",
+      "release_tag": "1.0.8",
+      "asset_glob": "mac-ZS_CanIStabYou-1.0.8.zip",
+      "archive_type": "zip",
+      "sha256": "6263a8a9f32f63ed3e96fc269a6a0311340c6165701a19cabec32690dd4cb524",
+      "size_bytes": 20199,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 99,
+      "name": {
+        "en": "Everything can be backstabbed"
+      }
+    },
+    {
+      "designated": 106,
+      "name": {
+        "en": "All humanoids can be backstabbed, except humanoid ToB bosses"
+      }
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "Humanoid ToB bosses can be backstabbed"
+      }
+    },
+    {
+      "designated": 107,
+      "name": {
+        "en": "Gromnir can be backstabbed"
+      }
+    },
+    {
+      "designated": 103,
+      "name": {
+        "en": "Yaga-Shura can be backstabbed"
+      }
+    },
+    {
+      "designated": 112,
+      "name": {
+        "en": "Sendai can be backstabbed"
+      }
+    },
+    {
+      "designated": 122,
+      "name": {
+        "en": "Balthazar can be backstabbed"
+      }
+    },
+    {
+      "designated": 113,
+      "name": {
+        "en": "Abazigal can be backstabbed (human form)"
+      }
+    },
+    {
+      "designated": 114,
+      "name": {
+        "en": "Abazigal can be backstabbed (dragon form)"
+      }
+    },
+    {
+      "designated": 105,
+      "name": {
+        "en": "Amelyssan can be backstabbed"
+      }
+    },
+    {
+      "designated": 121,
+      "name": {
+        "en": "Bhaal's avatars can be backstabbed"
+      }
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "Beholders can be backstabbed"
+      }
+    },
+    {
+      "designated": 115,
+      "name": {
+        "en": "Celestials such as Planetars, Devas, and Solars can be backstabbed"
+      }
+    },
+    {
+      "designated": 117,
+      "name": {
+        "en": "Demogorgon can be backstabbed"
+      }
+    },
+    {
+      "designated": 116,
+      "name": {
+        "en": "Demons and devils can be backstabbed (except Demogorgon)"
+      }
+    },
+    {
+      "designated": 109,
+      "name": {
+        "en": "Demiliches can be backstabbed"
+      }
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Dragons can be backstabbed (except Abazigal)"
+      }
+    },
+    {
+      "designated": 101,
+      "name": {
+        "en": "Golems can be backstabbed"
+      }
+    },
+    {
+      "designated": 104,
+      "name": {
+        "en": "Minotaurs can be backstabbed"
+      }
+    },
+    {
+      "designated": 118,
+      "name": {
+        "en": "Liches can be backstabbed"
+      }
+    },
+    {
+      "designated": 108,
+      "name": {
+        "en": "Slimes can be backstabbed"
+      }
+    },
+    {
+      "designated": 120,
+      "name": {
+        "en": "Mist creatures can be backstabbed"
+      }
+    },
+    {
+      "designated": 201,
+      "name": {
+        "en": "All spectral creatures are immune to backstab"
+      }
+    },
+    {
+      "designated": 205,
+      "name": {
+        "en": "All golems are immune to backstab"
+      }
+    },
+    {
+      "designated": 300,
+      "name": {
+        "en": "Every creature marked as able to see through invisibility is automatically immune to backstabs (version 2.6+)"
+      }
+    },
+    {
+      "designated": 301,
+      "name": {
+        "en": "No creature can see through invisibility, they must rely on invisibility dispelling like any other"
+      }
+    },
+    {
+      "designated": 302,
+      "name": {
+        "en": "Dragons cannot see through invisibility, except Abazigal"
+      }
+    },
+    {
+      "designated": 303,
+      "name": {
+        "en": "Demons cannot see through invisibility, except Demogorgon"
+      }
+    },
+    {
+      "designated": 304,
+      "name": {
+        "en": "Celestials cannot see through invisibility"
+      }
+    },
+    {
+      "designated": 305,
+      "name": {
+        "en": "Liches cannot see through invisibility"
+      }
+    },
+    {
+      "designated": 306,
+      "name": {
+        "en": "Demiliches cannot see through invisibility"
+      }
+    },
+    {
+      "designated": 307,
+      "name": {
+        "en": "The Unseeing Eye cannot see through invisibility"
+      }
+    },
+    {
+      "designated": 308,
+      "name": {
+        "en": "Sendai cannot see through invisibility"
+      }
+    },
+    {
+      "designated": 309,
+      "name": {
+        "en": "Balthazar cannot see through invisibility"
+      }
+    },
+    {
+      "designated": 310,
+      "name": {
+        "en": "Yaga-Shura cannot see through invisibility"
+      }
+    },
+    {
+      "designated": 311,
+      "name": {
+        "en": "Amelyssan cannot see through invisibility"
+      }
+    },
+    {
+      "designated": 312,
+      "name": {
+        "en": "Abazigal cannot see through invisibility"
+      }
+    },
+    {
+      "designated": 313,
+      "name": {
+        "en": "Demogorgon cannot see through invisibility"
+      }
+    },
+    {
+      "designated": 314,
+      "name": {
+        "en": "Bhaal's avatars cannot see through invisibility"
+      }
+    },
+    {
+      "designated": 315,
+      "name": {
+        "en": "Rune Assassins cannot see through invisibility"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

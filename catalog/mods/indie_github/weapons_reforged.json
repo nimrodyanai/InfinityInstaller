@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "id": "weapons_reforged",
+  "name": "Weapons Reforged",
+  "publisher_id": "indie_github",
+  "authors": [
+    "CelestialFury-BG"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Weapons Reforged (weapons_reforged). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/CelestialFury-BG/weapons-reforged"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/CelestialFury-BG/weapons-reforged/releases/download/v1.0.1/weapons_reforged-v1.0.iemod",
+      "github_repo": "CelestialFury-BG/weapons-reforged",
+      "release_tag": "v1.0.1",
+      "asset_glob": "weapons_reforged-v1.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "e672f478ecc5c93c9cd4cfb80cc496c62fe13c9c5215ef895bee4d9bcdfeb072",
+      "size_bytes": 29730
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Remove All Class-based Restrictions on Weapons (Item Usability)"
+      },
+      "group": "Weapons Reforged - Core Options"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "All Classes Can Use All Weapons (Class Usability/Monks Excluded)"
+      },
+      "group": "Weapons Reforged - Core Options",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Universal Proficiencies: Minimum 1 Pip (Proficient)"
+      },
+      "group": "Universal Weapon Options (No Class Restrictions, Monks and Kensai excluded)",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Universal Proficiencies: Minimum 2 Pips (Specialized)"
+      },
+      "group": "Universal Weapon Options (No Class Restrictions, Monks and Kensai excluded)",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Universal Proficiencies: Minimum 3 Pips (Mastery)"
+      },
+      "group": "Universal Weapon Options (No Class Restrictions, Monks and Kensai excluded)",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Universal Proficiencies: Minimum 4 Pips (High Mastery)"
+      },
+      "group": "Universal Weapon Options (No Class Restrictions, Monks and Kensai excluded)",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Universal Proficiencies: Minimum 5 Pips (Grand Mastery)"
+      },
+      "group": "Universal Weapon Options (No Class Restrictions, Monks and Kensai excluded)",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Standard Class Restrictions: Maximum 2 Pips (Specialized)"
+      },
+      "group": "Enhanced Weapon Options (Standard Class Restrictions)",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Standard Class Restrictions: Maximum 3 Pips (Mastery)"
+      },
+      "group": "Enhanced Weapon Options (Standard Class Restrictions)",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Standard Class Restrictions: Maximum 4 Pips (High Mastery)"
+      },
+      "group": "Enhanced Weapon Options (Standard Class Restrictions)",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Standard Class Restrictions: Maximum 5 Pips (Grand Mastery)"
+      },
+      "group": "Enhanced Weapon Options (Standard Class Restrictions)",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Fighting Style Proficiency Caps Removed (2/2/2/3 [All Classes] Monks and Kensai are excluded)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

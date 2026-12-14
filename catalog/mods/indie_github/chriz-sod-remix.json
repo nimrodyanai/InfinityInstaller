@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "id": "chriz-sod-remix",
+  "name": "chriz-sod-rebalance",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Chrizhermann"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "chriz-sod-rebalance (chriz-sod-remix). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.6.18",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Chrizhermann/chriz-sod-rebalance"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.18/chriz-sod-remix-v0.6.18.zip",
+      "github_repo": "Chrizhermann/chriz-sod-rebalance",
+      "release_tag": "v0.6.18",
+      "asset_glob": "chriz-sod-remix-v0.6.18.zip",
+      "archive_type": "zip",
+      "sha256": "e97639ba2540a8bd82b64a15366eb0a266d5c933f55468507ddb46e81c3b8e22",
+      "size_bytes": 3096463
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "SoD remix: rest-ambush chance reduced 5x (felt rate)"
+      },
+      "label": "csr_rest_ambush_5x"
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "SoD remix: keep all companions at SoD start"
+      },
+      "label": "csr_keep_companions"
+    },
+    {
+      "designated": 115,
+      "name": {
+        "en": "SoD remix: Khalid's Bridgefort quest fits a carried BG1 party"
+      },
+      "label": "csr_khalid_continuity"
+    },
+    {
+      "designated": 120,
+      "name": {
+        "en": "SoD remix: remove the hooded man from the mid-campaign"
+      },
+      "label": "csr_no_hooded_man_midgame"
+    },
+    {
+      "designated": 130,
+      "name": {
+        "en": "SoD remix: skip the four chapter rest-dreams"
+      },
+      "label": "csr_skip_chapter_dreams"
+    },
+    {
+      "designated": 135,
+      "name": {
+        "en": "SoD remix: keep the assassin ambush without dead magic (default)"
+      },
+      "label": "csr_assassins_without_dead_magic",
+      "install_by_default": true
+    },
+    {
+      "designated": 140,
+      "name": {
+        "en": "SoD remix: prologue - skip the Korlasz dungeon"
+      },
+      "label": "csr_skip_dungeon"
+    },
+    {
+      "designated": 150,
+      "name": {
+        "en": "SoD remix: prologue - no assassination night, crusade council"
+      },
+      "label": "csr_no_assassination"
+    },
+    {
+      "designated": 145,
+      "name": {
+        "en": "SoD remix: prologue - no auto-granted starting party (new/imported SoD)"
+      },
+      "label": "csr_no_start_party"
+    },
+    {
+      "designated": 160,
+      "name": {
+        "en": "SoD remix: prologue - Imoen stays and is recruitable"
+      },
+      "label": "csr_imoen"
+    },
+    {
+      "designated": 170,
+      "name": {
+        "en": "SoD remix: prologue - the Korlasz jailbreak"
+      },
+      "label": "csr_jailbreak"
+    },
+    {
+      "designated": 180,
+      "name": {
+        "en": "SoD remix: prologue - celebration and Caelar's proclamation"
+      },
+      "label": "csr_celebration"
+    },
+    {
+      "designated": 175,
+      "name": {
+        "en": "SoD remix: prologue - the XP ledger: Liia's reward after the jailbreak"
+      },
+      "label": "csr_prologue_xp_ledger"
+    },
+    {
+      "designated": 176,
+      "name": {
+        "en": "SoD remix: prologue - update Liia's reward to 22,000 XP per character"
+      },
+      "label": "csr_prologue_flat_xp"
+    },
+    {
+      "designated": 177,
+      "name": {
+        "en": "SoD remix: prologue - report Korlasz to Liia after the first night"
+      },
+      "label": "csr_prologue_late_report"
+    },
+    {
+      "designated": 185,
+      "name": {
+        "en": "SoD remix: prologue - Entar Silvershield removed (stays dead)"
+      },
+      "label": "csr_no_entar"
+    },
+    {
+      "designated": 190,
+      "name": {
+        "en": "SoD remix: prologue - Skie's second-night bedroom visit removed"
+      },
+      "label": "csr_no_skie_night"
+    },
+    {
+      "designated": 195,
+      "name": {
+        "en": "SoD remix: prologue - assassination and poison references scrubbed"
+      },
+      "label": "csr_no_assassin_residue"
+    },
+    {
+      "designated": 210,
+      "name": {
+        "en": "SoD remix: Coast Way Forest removed - Rasaad recruits at the camp"
+      },
+      "label": "csr_no_bd7000"
+    },
+    {
+      "designated": 197,
+      "name": {
+        "en": "SoD remix: prologue - Skie: talk-to-join recruit at the palace, SoD plot removed"
+      },
+      "label": "csr_skie_talk_to_join"
+    },
+    {
+      "designated": 198,
+      "name": {
+        "en": "SoD remix: early BG1 companion recruitment and camp follow-up"
+      },
+      "label": "csr_early_bg1_companions"
+    },
+    {
+      "designated": 187,
+      "name": {
+        "en": "SoD remix: prologue - the assassination night-set never spawns"
+      },
+      "label": "csr_night_set_never_spawns"
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "SoD remix: Coast Way Crossing - fewer spiders, fairer bridge fight"
+      },
+      "label": "csr_coastway_field"
+    },
+    {
+      "designated": 215,
+      "name": {
+        "en": "SoD remix: the XP ledger - Coast Way Forest removal compensated"
+      },
+      "label": "csr_bd7000_xp_ledger"
+    },
+    {
+      "designated": 220,
+      "name": {
+        "en": "SoD remix: the dwarven dig site re-garrisoned"
+      },
+      "label": "csr_digsite"
+    },
+    {
+      "designated": 225,
+      "name": {
+        "en": "SoD remix: one text-only Caelar omen at the scrying pool"
+      },
+      "label": "csr_scrying_pool_omen"
+    },
+    {
+      "designated": 245,
+      "name": {
+        "en": "SoD remix: Coast Way bridge - the wall stays gone when the cutscene is skipped"
+      },
+      "label": "csr_coastway_skipproof"
+    },
+    {
+      "designated": 230,
+      "name": {
+        "en": "SoD remix: the road north - fewer, cleaner enemy camps"
+      },
+      "label": "csr_roadnorth_field"
+    },
+    {
+      "designated": 235,
+      "name": {
+        "en": "SoD remix: preserve Ymori's staged quest after earlier enemy cuts"
+      },
+      "label": "csr_ymori_quest_repair"
+    },
+    {
+      "designated": 240,
+      "name": {
+        "en": "SoD remix: Forest of Wyrms - bugbear cave removed, temple behind the dragon"
+      },
+      "label": "csr_fow_temple_direct"
+    },
+    {
+      "designated": 250,
+      "name": {
+        "en": "SoD remix: Morentherene - a real dragon on Hard and Insane"
+      },
+      "label": "csr_morentherene_tiers"
+    },
+    {
+      "designated": 255,
+      "name": {
+        "en": "SoD remix: Boareskyr battle - durable explosive barrels"
+      },
+      "label": "csr_durable_barrels"
+    },
+    {
+      "designated": 256,
+      "name": {
+        "en": "SoD remix: Boareskyr Bridge - elemental demolition battle"
+      },
+      "label": "csr_elemental_bridge_finale"
+    },
+    {
+      "designated": 257,
+      "name": {
+        "en": "Extra Challenge: Boareskyr Bridge - Insane mage sequencers (optional)"
+      },
+      "label": "csr_bridge_extra_challenge"
+    },
+    {
+      "designated": 258,
+      "name": {
+        "en": "SoD remix: Boareskyr Bridge - add the collapse timer to an older elemental battle"
+      },
+      "label": "csr_bridge_collapse_timer_update"
+    },
+    {
+      "designated": 260,
+      "name": {
+        "en": "SoD remix: coalition camp arc - fewer, cleaner enemies on the scouting maps"
+      },
+      "label": "csr_coalition_field"
+    },
+    {
+      "designated": 265,
+      "name": {
+        "en": "SoD remix: preserve quest loot and remove missed banned creatures"
+      },
+      "label": "csr_filler_corrections"
+    },
+    {
+      "designated": 266,
+      "name": {
+        "en": "SoD remix: Shadow Aspect - one Mislead per encounter on Insane (default)"
+      },
+      "label": "csr_shadow_aspect_finite_mislead",
+      "install_by_default": true
+    },
+    {
+      "designated": 270,
+      "name": {
+        "en": "SoD remix: Kanaglym - fewer undead"
+      },
+      "label": "csr_kanaglym_trim"
+    },
+    {
+      "designated": 280,
+      "name": {
+        "en": "SoD remix: no party dispel at the basement reveal"
+      },
+      "label": "csr_no_reveal_dispel"
+    },
+    {
+      "designated": 285,
+      "name": {
+        "en": "SoD remix: Avernus portal and a fairer final battle"
+      },
+      "label": "csr_avernus_finale"
+    },
+    {
+      "designated": 290,
+      "name": {
+        "en": "SoD remix: end at the Dragonspear victory celebration"
+      },
+      "label": "csr_victory_ending"
+    },
+    {
+      "designated": 291,
+      "name": {
+        "en": "SoD remix: repair script execution in an existing EET victory ending"
+      },
+      "label": "csr_victory_ending_script_fix",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 900,
+      "name": {
+        "en": "Collected in the camp chest at the Coast Way crossing"
+      },
+      "label": "csr_treasure_keep"
+    },
+    {
+      "designated": 901,
+      "name": {
+        "en": "Removed along with the content"
+      },
+      "label": "csr_treasure_remove"
+    },
+    {
+      "designated": 910,
+      "name": {
+        "en": "Offer to skip SoD at palace arrival (EET, experimental)"
+      },
+      "label": "csr_optional_sod_skip",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 292,
+      "name": {
+        "en": "Shadows of Amn's Imoen (the BG2 dual-class build) plus her tome boosts"
+      },
+      "label": "csr_imoen_soa_bg2",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 293,
+      "name": {
+        "en": "Imoen as taken along (her own build continues)"
+      },
+      "label": "csr_imoen_soa_carried",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 294,
+      "name": {
+        "en": "Imoen dual-classes to mage at her end-of-SoD thief level (requires EEex)"
+      },
+      "label": "csr_imoen_soa_dual",
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

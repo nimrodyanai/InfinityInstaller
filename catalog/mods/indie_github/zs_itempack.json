@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "id": "zs_itempack",
+  "name": "ZS Item Pack",
+  "publisher_id": "indie_github",
+  "authors": [
+    "szaumoor"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items",
+    "bio_discovery"
+  ],
+  "summary": "ZS Item Pack (ZS_ITEMPACK). Discovered via BIO public index; pinned from official host.",
+  "version": "1.0.2",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/szaumoor/ZS_ItemPack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/szaumoor/ZS_ItemPack/releases/download/1.0.2/ZS_ItemPack_1.0.2.zip",
+      "github_repo": "szaumoor/ZS_ItemPack",
+      "release_tag": "1.0.2",
+      "asset_glob": "ZS_ItemPack_1.0.2.zip",
+      "archive_type": "zip",
+      "sha256": "527358742666981d3fc92774ca4e3003ffbd3f26eaf2b7396d264233adf4034f",
+      "size_bytes": 2385427
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 101,
+      "name": {
+        "en": "Add Everburn Blade (Everburn Blade; two-handed sword)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "Add Bloodthirst (Bloodthirst; dagger)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 103,
+      "name": {
+        "en": "Add Crimson Mischief (Crimson Mischief; short sword)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 104,
+      "name": {
+        "en": "Add Assassin's Touch (Assassin's Touch; dagger)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 105,
+      "name": {
+        "en": "Add Ritual Dagger (Ritual Dagger; dagger)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 106,
+      "name": {
+        "en": "Add Cold Snap (Cold Snap; dagger)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 107,
+      "name": {
+        "en": "Add Spell Siphon (Arcane Absorption Dagger; cut content dagger)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 108,
+      "name": {
+        "en": "Add Cruel Sting (Cruel Sting; long sword)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 109,
+      "name": {
+        "en": "Add Judgment (Orphic Hammer; war hammer)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Add The Deathstalker Mantle (The Deathstalker Mantle; cloak)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 205,
+      "name": {
+        "en": "Add Ring of Hardiness (Dark Souls - Ring of Steel Protection; ring)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 211,
+      "name": {
+        "en": "Add Sage Ring (Dark Souls 3 - Sage Ring; ring)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 213,
+      "name": {
+        "en": "Add Hawk Ring (Dark Souls 3 - Hawk Ring; ring)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 214,
+      "name": {
+        "en": "Add Blade of Calling (Elden Ring; dagger)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 215,
+      "name": {
+        "en": "Add Moonlit Slumber (Elden Ring - Sword of St. Trina, long sword)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 216,
+      "name": {
+        "en": "Add Icicle (Elden Ring - Frozen Needle; rapier)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 217,
+      "name": {
+        "en": "Add Stygian Fury (Elden Ring - Rivers of Blood; katana)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 220,
+      "name": {
+        "en": "Add Harp Bow (Elden Ring - Harp Bow; shortbow/longbow)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 221,
+      "name": {
+        "en": "Add Sseth's Revenge / Sseth's Fangs (Elden Ring - Serpent Bow / Serpent Arrows; shortbow / arrows)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 222,
+      "name": {
+        "en": "Add Crimson of Life (Elden Ring - Crimson Amber Amulet; necklace)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 223,
+      "name": {
+        "en": "Add Spellguard (Elden Ring - Spelldrake Amulet; necklace)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 224,
+      "name": {
+        "en": "Add Periapt of Renewal (Elden Ring - Blessed Dew Amulet; necklace)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 227,
+      "name": {
+        "en": "Add Bloody Sting (Elden Ring - Bloody Helice; estoc)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 228,
+      "name": {
+        "en": "Add Storm's Monarch (Elden Ring - Dragon King's Cragblade; estoc)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 301,
+      "name": {
+        "en": "Add Lawgiver (Lawgiver; bastard sword)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 302,
+      "name": {
+        "en": "Add The Left Hand (The Left Hand; dagger)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 303,
+      "name": {
+        "en": "Add Master Li's Way (Master Li's Way; katana)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 304,
+      "name": {
+        "en": "Add Kukri of the Eclipse (Kukri of the Eclipse; dagger / kukri)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 307,
+      "name": {
+        "en": "Add Blade of the Rashemi (Blade of the Rashemi; two-handed sword)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 308,
+      "name": {
+        "en": "Add Shining Light of Lathander (Shining Light of Lathander; two-handed sword)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 309,
+      "name": {
+        "en": "Add Goblinsplitter (Goblinsplitter; axe)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 311,
+      "name": {
+        "en": "Add Mercykiller Blade (Mercykiller Blade; rapier)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 312,
+      "name": {
+        "en": "Add Forgefire (Forgefire; warhammer)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 313,
+      "name": {
+        "en": "Add Shining Light (Shining Light; dart / shuriken)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 314,
+      "name": {
+        "en": "Add Arrows of the Vampire (Arrow of the Vampire; arrow)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 315,
+      "name": {
+        "en": "Add Squire's Defense (Squire's Defense; studded leather armor)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 401,
+      "name": {
+        "en": "Add Rod of Illusive Protections (rod)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 402,
+      "name": {
+        "en": "Add Omniblade (universal sword)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 403,
+      "name": {
+        "en": "Add Phantom's Blade (Phantom's Monomolecular Sword; ninja-to)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 501,
+      "name": {
+        "en": "Add Needle (Game of Thrones - Needle; rapier)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 502,
+      "name": {
+        "en": "Add Craven Edge (The Legend of Vox Machina - Craven Edge; two-handed sword)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "smolderingtweaks",
+  "name": "Smoldering Tweaks",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Llewren"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Smoldering Tweaks (smolderingtweaks). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Llewren/SmolderingTweaks"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Llewren/SmolderingTweaks/releases/download/v1.0/smolderingtweaks.zip",
+      "github_repo": "Llewren/SmolderingTweaks",
+      "release_tag": "v1.0",
+      "asset_glob": "smolderingtweaks.zip",
+      "archive_type": "zip",
+      "sha256": "7f88640386f97ab1f4ec0e5367d488e8a9afd135daa19c400fa661454fdefe2a",
+      "size_bytes": 1132092
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Install Paladin Auras?"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Give Branwen's Spiritual Hammer its original visual and audio effect"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

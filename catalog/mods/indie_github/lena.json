@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "lena",
+  "name": "Lena NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "gungorenu"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Lena NPC (LENA). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.8.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/gungorenu/bg2-npcmod-lena"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/gungorenu/bg2-npcmod-lena/archive/refs/tags/v0.8.1.zip",
+      "github_repo": "gungorenu/bg2-npcmod-lena",
+      "release_tag": "v0.8.1",
+      "asset_glob": "v0.8.1.zip",
+      "archive_type": "zip",
+      "sha256": "f2d703721d18c6c540540862d3774f0d663470f510dd42b23903a062162496aa",
+      "size_bytes": 1706580
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Lena Romance, BG2 NPC Mod"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Standalone Tempest Kit"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "id": "subtled_item_tweaks",
+  "name": "SubtleD's Item Tweaks",
+  "publisher_id": "indie_github",
+  "authors": [
+    "subtledoctor"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items",
+    "bio_discovery"
+  ],
+  "summary": "SubtleD's Item Tweaks (SubtleD_Item_Tweaks). Discovered via BIO public index; pinned from official host.",
+  "version": "1.5.2",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/subtledoctor/SubtleD_Item_Tweaks"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/subtledoctor/SubtleD_Item_Tweaks/archive/refs/tags/1.5.2.zip",
+      "github_repo": "subtledoctor/SubtleD_Item_Tweaks",
+      "release_tag": "1.5.2",
+      "asset_glob": "1.5.2.zip",
+      "archive_type": "zip",
+      "sha256": "ed0a687a35f5338688fa53165a00c0f14197340049573b017c18a247a257e49b",
+      "size_bytes": 2054226
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "YARAS Yet Another Revised Armor System"
+      },
+      "label": "D5_YARAS"
+    },
+    {
+      "designated": 111,
+      "name": {
+        "en": "Standardize Enchanted Equipment"
+      },
+      "label": "D5_LOW_MAGIC_ITEMS_BASIC",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Aesthetic & Enchantment Tweaks"
+    },
+    {
+      "designated": 112,
+      "name": {
+        "en": "Replace Enchanted Equipment with Mastercraft"
+      },
+      "label": "D5_LOW_MAGIC_ITEMS_HARDCORE",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Aesthetic & Enchantment Tweaks"
+    },
+    {
+      "designated": 120,
+      "name": {
+        "en": "Functional Weapon Tweaks"
+      },
+      "label": "D5_FUNCTIONAL_WEAPON_TWEAKS"
+    },
+    {
+      "designated": 130,
+      "name": {
+        "en": "Light/Heavy Weapon Distinctions (DEPRECATED)"
+      }
+    },
+    {
+      "designated": 140,
+      "name": {
+        "en": "IWD Item Tweaks"
+      },
+      "label": "D5_IWDEE_ITEM_TWEAKS"
+    },
+    {
+      "designated": 151,
+      "name": {
+        "en": "Dual-Wield small weapons only"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Restrict Dual-Wielding"
+    },
+    {
+      "designated": 152,
+      "name": {
+        "en": "Dual-Wield small/medium weapons"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Restrict Dual-Wielding"
+    },
+    {
+      "designated": 160,
+      "name": {
+        "en": "All Potions Usable by Any Class"
+      },
+      "label": "D5_UNIVERSAL_POTIONS"
+    },
+    {
+      "designated": 170,
+      "name": {
+        "en": "Armored Spellcasting for Bards"
+      }
+    },
+    {
+      "designated": 1000,
+      "name": {
+        "en": "Set Spell Weapon APR to 2"
+      }
+    },
+    {
+      "designated": 1010,
+      "name": {
+        "en": "Add Backstab Immunity to the Ring of Danger Sense"
+      }
+    },
+    {
+      "designated": 1020,
+      "name": {
+        "en": "Proper Missile Deflection for the Gloves of Missile Snaring"
+      }
+    },
+    {
+      "designated": 1030,
+      "name": {
+        "en": "Improve Detonating Weapons"
+      }
+    },
+    {
+      "designated": 1040,
+      "name": {
+        "en": "Add Revised Barkskin to 'Skin of the Forest' Armor"
+      }
+    },
+    {
+      "designated": 1051,
+      "name": {
+        "en": "...Instantaneous Use"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Change IR's Rod of Absorption"
+    },
+    {
+      "designated": 1052,
+      "name": {
+        "en": "...Longer Protection"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Change IR's Rod of Absorption"
+    },
+    {
+      "designated": 1055,
+      "name": {
+        "en": "Permanent Fear Protection for the Badge of the Brave"
+      }
+    },
+    {
+      "designated": 1060,
+      "name": {
+        "en": "Make the Gargoyle Cloak Apply Stoneskin Instead of an AC Bonus"
+      }
+    },
+    {
+      "designated": 1065,
+      "name": {
+        "en": "Let the Ring or Air Control Cast Gust of Wind"
+      }
+    },
+    {
+      "designated": 1070,
+      "name": {
+        "en": "Make the Dwarven Thrower Hammer Usable by Non-Dwarves"
+      }
+    },
+    {
+      "designated": 1075,
+      "name": {
+        "en": "Make the Martial Staff Grant +APR"
+      }
+    },
+    {
+      "designated": 1080,
+      "name": {
+        "en": "Improve Azlaer's Harp and Methild's Harp"
+      }
+    },
+    {
+      "designated": 1091,
+      "name": {
+        "en": "Only +1 Bonus Slot per Spell Level"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Nerf Edwin's Amulet"
+    },
+    {
+      "designated": 1092,
+      "name": {
+        "en": "Limit Bonus Slots to 7th Level Spells"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Nerf Edwin's Amulet"
+    },
+    {
+      "designated": 1093,
+      "name": {
+        "en": "Only +1 Bonus Slots AND Limited to 7th Level"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Nerf Edwin's Amulet"
+    },
+    {
+      "designated": 1100,
+      "name": {
+        "en": "Metamagic Instead of MR for Cloak of the Weave"
+      }
+    },
+    {
+      "designated": 1106,
+      "name": {
+        "en": "Rings of Wizardry cast Spell Sequencers"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Component 1105"
+    },
+    {
+      "designated": 1107,
+      "name": {
+        "en": "Only Evermemory + Kontik's Ring cast Spell Sequencer"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Component 1105",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1109,
+      "name": {
+        "en": "Free 1st-level Spellcasting for Some Items"
+      }
+    },
+    {
+      "designated": 1113,
+      "name": {
+        "en": "Replace Evermemory with a Ring of Acuity"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Change Rings of Wizardry",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1114,
+      "name": {
+        "en": "Replace the Ring of Acuity with Evermemory"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Change Rings of Wizardry",
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

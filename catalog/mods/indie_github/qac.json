@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "id": "qac",
+  "name": "Chronicles of the Sword Coast",
+  "publisher_id": "indie_github",
+  "authors": [
+    "HotaruPL"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Chronicles of the Sword Coast (qac). Discovered via BIO public index; pinned from official host.",
+  "version": "v.1.6",
+  "supported_games": [
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/HotaruPL/Chronicles-of-the-Sword-Coast"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/HotaruPL/Chronicles-of-the-Sword-Coast/releases/download/v.1.6/cotsc-1.6.iemod",
+      "github_repo": "HotaruPL/Chronicles-of-the-Sword-Coast",
+      "release_tag": "v.1.6",
+      "asset_glob": "cotsc-1.6.iemod",
+      "archive_type": "iemod",
+      "sha256": "c6e97391b5e56977b7a8dd17a59a95a27b1318cdf0c1ebf9c0af78026a8beb12",
+      "size_bytes": 64393163
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 6000"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 6001"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Component 6002"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Component 6003"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Component 6004"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Component 6005"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Component 6006"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Component 6007"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Component 6008"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Component 6009"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Component 6010"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Component 6011"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Component 6012"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Component 6013"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Component 6014"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Component 6015"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Component 6016"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Component 6017"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Component 6018"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Component 6019"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Component 6020"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Component 6021"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Component 6022"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Component 6023"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Component 6024"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Component 6025"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Component 6026"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Component 6027"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "Component 6028"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Component 6029"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Component 6030"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Component 6031"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Component 6032"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Component 6033"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Component 6034"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "Component 6035"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 36,
+      "name": {
+        "en": "Component 6036"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 37,
+      "name": {
+        "en": "Component 6037"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 38,
+      "name": {
+        "en": "Component 6038"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 39,
+      "name": {
+        "en": "Component 6039"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Component 6040"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "Component 6041"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "Component 6042"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 43,
+      "name": {
+        "en": "Component 6043"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 44,
+      "name": {
+        "en": "Component 6044"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 45,
+      "name": {
+        "en": "Component 6045"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 46,
+      "name": {
+        "en": "Component 6046"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 47,
+      "name": {
+        "en": "Component 6047"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "cotsc"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "roguedoubledealing",
+  "name": "Rogue Double Dealing",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Dziadekkk"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Rogue Double Dealing (RogueDoubleDealing). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Dziadekkk/RogueDoubleDealing"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Dziadekkk/RogueDoubleDealing/releases/download/v1.0/RogueDoubleDealing1.0.zip",
+      "github_repo": "Dziadekkk/RogueDoubleDealing",
+      "release_tag": "v1.0",
+      "asset_glob": "RogueDoubleDealing1.0.zip",
+      "archive_type": "zip",
+      "sha256": "28e99d62178d3f698b79dba3fd227be4451600ca8a60f3158bd64b49a5540bee",
+      "size_bytes": 2682295
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Rogue Double Dealing: Necromancers Quest Restored"
+      },
+      "label": "RDD_NQR",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Rogue Double Dealing: Nobleman and Golden Pantaloons"
+      },
+      "label": "RDD_GP",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Rogue Double Dealing: Unshey's Belt"
+      },
+      "label": "RDD_UB",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

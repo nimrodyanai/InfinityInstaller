@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "vvebg",
+  "name": "Voices Voices Extravaganza - AI dialog voiceovers",
+  "publisher_id": "indie_github",
+  "authors": [
+    "ColossusChang"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Voices Voices Extravaganza - AI dialog voiceovers (vvebg). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.1",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/ColossusChang/VoicesVoicesExtravaganza"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/ColossusChang/VoicesVoicesExtravaganza/archive/refs/tags/v1.1.zip",
+      "github_repo": "ColossusChang/VoicesVoicesExtravaganza",
+      "release_tag": "v1.1",
+      "asset_glob": "v1.1.zip",
+      "archive_type": "zip",
+      "sha256": "af5e89fbdc2a4db4373963745e0603faee9992a5ed84ee7ceb52b5be056ff4bd",
+      "size_bytes": 2432
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

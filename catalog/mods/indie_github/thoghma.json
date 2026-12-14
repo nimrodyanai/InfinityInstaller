@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "thoghma",
+  "name": "Au service d'Oghma",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Au service d'Oghma (thoghma). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.8",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/Quete_Oghma"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/Quete_Oghma/releases/download/v1.8/thoghma-v1.8.iemod",
+      "github_repo": "Plutonium-X/Quete_Oghma",
+      "release_tag": "v1.8",
+      "asset_glob": "thoghma-v1.8.iemod",
+      "archive_type": "iemod",
+      "sha256": "a092df860b666a2ed791235e72c20921dd7795db6beddbcfffa566ab9092cf3a",
+      "size_bytes": 828201
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "A Quest in the service of Oghma"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

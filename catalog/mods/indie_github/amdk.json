@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "amdk",
+  "name": "Auramaster Druid Kit",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "bio_discovery"
+  ],
+  "summary": "Auramaster Druid Kit (AMDK). Discovered via BIO public index; pinned from official host.",
+  "version": "v7_EE",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/KIT_Auramaster"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/KIT_Auramaster/archive/refs/tags/v7_EE.zip",
+      "github_repo": "Plutonium-X/KIT_Auramaster",
+      "release_tag": "v7_EE",
+      "asset_glob": "v7_EE.zip",
+      "archive_type": "zip",
+      "sha256": "fcf1c1af654753d15f8240bd3b36b5662f00dcd0e9a0656b571dc7c6ec5d0af9",
+      "size_bytes": 1065609
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Auramaster druid kit"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

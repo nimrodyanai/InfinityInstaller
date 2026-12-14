@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "id": "k9quicksave",
+  "name": "Quick Save Slots Tweaks",
+  "publisher_id": "indie_github",
+  "authors": [
+    "GwendolyneFreddy"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Quick Save Slots Tweaks (k9quicksave). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.6",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/GwendolyneFreddy/Quick_Save_Slots_Tweaks"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/GwendolyneFreddy/Quick_Save_Slots_Tweaks/releases/download/v1.6/quick-save-slots-tweaks-v1.6.iemod",
+      "github_repo": "GwendolyneFreddy/Quick_Save_Slots_Tweaks",
+      "release_tag": "v1.6",
+      "asset_glob": "quick-save-slots-tweaks-v1.6.iemod",
+      "archive_type": "iemod",
+      "sha256": "06e95d19647c9c1dd3a2e792ad30dab5fa07b85ff5f8caabb94b0f5699fecafc",
+      "size_bytes": 16019
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 11,
+      "name": {
+        "en": "Install 1 Quick Save Slot"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for BGEE (DO NOT INSTALL IF YOU HAVE SIEGE OF DRAGONSPEAR INSTALLED)",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Install 2 Quick Save Slots"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for BGEE (DO NOT INSTALL IF YOU HAVE SIEGE OF DRAGONSPEAR INSTALLED)",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Install 3 Quick Save Slots"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for BGEE (DO NOT INSTALL IF YOU HAVE SIEGE OF DRAGONSPEAR INSTALLED)",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Restore 4 Quick Save Slots"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for BGEE (DO NOT INSTALL IF YOU HAVE SIEGE OF DRAGONSPEAR INSTALLED)",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Install 1 Quick Save Slot"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for SoD",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Install 2 Quick Save Slots"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for SoD",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Install 3 Quick Save Slots"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for SoD",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Restore 4 Quick Save Slots"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for SoD",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Install 1 Quick Save Slot"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for BG2EE",
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Install 2 Quick Save Slots"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for BG2EE",
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Install 3 Quick Save Slots"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for BG2EE",
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Restore 4 Quick Save Slots"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for BG2EE",
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "Install 1 Quick Save Slot"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for PSTEE"
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "Install 2 Quick Save Slots"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for PSTEE"
+    },
+    {
+      "designated": 43,
+      "name": {
+        "en": "Install 3 Quick Save Slots"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for PSTEE"
+    },
+    {
+      "designated": 44,
+      "name": {
+        "en": "Restore 4 Quick Save Slots"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for PSTEE"
+    },
+    {
+      "designated": 51,
+      "name": {
+        "en": "Install 1 Quick Save Slot"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for IWDEE"
+    },
+    {
+      "designated": 52,
+      "name": {
+        "en": "Install 2 Quick Save Slots"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for IWDEE"
+    },
+    {
+      "designated": 53,
+      "name": {
+        "en": "Install 3 Quick Save Slots"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for IWDEE"
+    },
+    {
+      "designated": 54,
+      "name": {
+        "en": "Restore 4 Quick Save Slots"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Quick Slots for IWDEE"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

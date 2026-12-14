@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "pirate",
+  "name": "Pirate Kit",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "bio_discovery"
+  ],
+  "summary": "Pirate Kit (Pirate). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/KIT_Pirate"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/KIT_Pirate/releases/download/v2.1/Pirate-v2.1.iemod",
+      "github_repo": "Plutonium-X/KIT_Pirate",
+      "release_tag": "v2.1",
+      "asset_glob": "Pirate-v2.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "a689064d66d63dec0fe042759734a41358679f7f61f41173335001c042078bcb",
+      "size_bytes": 2849400
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Pirate Kit v2.1"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Scarlet macaw (red)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Species of the parrot, Coco"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Blue-and-yellow macaw (green-blue-yellow)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Species of the parrot, Coco"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Pirate of the Nelanther Isles: Massive Attack: When he calls his pirate allies, they come with an additional crew member."
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Regional innate gifts"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Pirate of the Inner Sea (Sea of Fallen Stars): Fierce Will: +10% magic resistance."
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Regional innate gifts"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Pirate of the Island Kingdoms of Kara-Tur: Fearless and strong: Permanent +12 life points."
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Regional innate gifts"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Pirate of Zakhara: Ultimate Grand Mastery of the scimitar (6th proficiency slot available): For the pirates of the burning sands of Zakhara, scimitars are handled with such skill that they are conside"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Regional innate gifts"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

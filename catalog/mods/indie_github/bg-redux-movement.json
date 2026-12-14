@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "bg-redux-movement",
+  "name": "BG Pathfinding Redux",
+  "publisher_id": "indie_github",
+  "authors": [
+    "zach-hopkins"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "BG Pathfinding Redux (bg-redux-movement). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.1.12-preview",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/zach-hopkins/bg-pathfinding-redux"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/zach-hopkins/bg-pathfinding-redux/releases/download/v0.1.12-preview/bg-redux-movement-0.1.12-preview-windows.zip",
+      "github_repo": "zach-hopkins/bg-pathfinding-redux",
+      "release_tag": "v0.1.12-preview",
+      "asset_glob": "bg-redux-movement-0.1.12-preview-windows.zip",
+      "archive_type": "zip",
+      "sha256": "89e101a5cb769e12550887b7b5bd8635cf7627a32a414be54ca7b26e60ceec0b",
+      "size_bytes": 2445717
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "BG Pathfinding Redux: allied movement and spacing (BGEE / SoD / BG2EE; experimental Icewind Dale)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

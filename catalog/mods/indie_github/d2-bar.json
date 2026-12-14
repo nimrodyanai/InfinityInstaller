@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "d2#bar",
+  "name": "Diablo2 Kits (d2#bar)",
+  "publisher_id": "indie_github",
+  "authors": [
+    "hybridgame"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Diablo2 Kits (d2#bar) (d2#bar). Discovered via BIO public index; pinned from official host.",
+  "version": "20191013",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/hybridgame/Diablo2Kits"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/hybridgame/Diablo2Kits/archive/refs/tags/20191013.zip",
+      "github_repo": "hybridgame/Diablo2Kits",
+      "release_tag": "20191013",
+      "asset_glob": "20191013.zip",
+      "archive_type": "zip",
+      "sha256": "4fc56676f6a5662cdc2fba686384aff41a7a4d418192d58f2c51b03151058464",
+      "size_bytes": 5361632
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "D2 Barbarian kit for Fighter"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "D2 Barbarian Korgan"
+      },
+      "supported_games": [
+        "BG2EE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

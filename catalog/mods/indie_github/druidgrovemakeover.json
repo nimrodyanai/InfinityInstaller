@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "druidgrovemakeover",
+  "name": "Druid Grove Makeover",
+  "publisher_id": "indie_github",
+  "authors": [
+    "thisisulb"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Druid Grove Makeover (DRUIDGROVEMAKEOVER). Discovered via BIO public index; pinned from official host.",
+  "version": "V1.2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/thisisulb/DruidGroveMakeover"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/thisisulb/DruidGroveMakeover/archive/refs/tags/V1.2.zip",
+      "github_repo": "thisisulb/DruidGroveMakeover",
+      "release_tag": "V1.2",
+      "asset_glob": "V1.2.zip",
+      "archive_type": "zip",
+      "sha256": "deb37e672dccfa4789a262cfc1b6401f7113426327e48417a1b054fa1e89d6fd",
+      "size_bytes": 23439594
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Druid Grove Area Visual Makeover"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

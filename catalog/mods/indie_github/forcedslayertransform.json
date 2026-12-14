@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "forcedslayertransform",
+  "name": "Forced Slayer Transform",
+  "publisher_id": "indie_github",
+  "authors": [
+    "LCA-EET"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Forced Slayer Transform (forcedslayertransform). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.1.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/LCA-EET/ForcedSlayerTransform"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/LCA-EET/ForcedSlayerTransform/releases/download/v1.1.1/ForcedSlayerTransform_win.zip",
+      "github_repo": "LCA-EET/ForcedSlayerTransform",
+      "release_tag": "v1.1.1",
+      "asset_glob": "ForcedSlayerTransform_win.zip",
+      "archive_type": "zip",
+      "sha256": "387a76e7916b3fa3de1b98f30151593bbf54a92cbe3551fa1901452f07da32bd",
+      "size_bytes": 1276106,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/LCA-EET/ForcedSlayerTransform/releases/download/v1.1.1/ForcedSlayerTransform_linux.zip",
+      "github_repo": "LCA-EET/ForcedSlayerTransform",
+      "release_tag": "v1.1.1",
+      "asset_glob": "ForcedSlayerTransform_linux.zip",
+      "archive_type": "zip",
+      "sha256": "07af455e24ed495061c69d6913d98ec484b76a165a9a6da5c0a72a734cbba154",
+      "size_bytes": 1657026,
+      "platform_filter": [
+        "linux"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "BG2EE Forced Slayer Transform"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

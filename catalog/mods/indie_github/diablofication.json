@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "id": "diablofication",
+  "name": "Diablofication",
+  "publisher_id": "indie_github",
+  "authors": [
+    "m-architek"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Diablofication (diablofication). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.8",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/m-architek/Diablofication"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/m-architek/Diablofication/releases/download/v0.8/Diablofication-v0.8.zip",
+      "github_repo": "m-architek/Diablofication",
+      "release_tag": "v0.8",
+      "asset_glob": "Diablofication-v0.8.zip",
+      "archive_type": "zip",
+      "sha256": "626a4be50aa3ffb46ccaec2ee2dcd7ce660b9f5a765fa206b417245bc4e7e352",
+      "size_bytes": 1410743
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Town Portal (Beta)"
+      },
+      "label": "db-diablofication-town_portal",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Identification For All"
+      },
+      "label": "db-diablofication-identification",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Party Revive After Combat (Beta)"
+      },
+      "label": "db-diablofication-party_revive",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Character Respawn (Beta)"
+      },
+      "label": "db-diablofication-character_respawn",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "XP Progression Independent From Party Size (Beta)"
+      },
+      "label": "db-diablofication-party_xp",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Identified Ammunition"
+      },
+      "label": "db-diablofication-identified_ammo",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Spells Regeneration"
+      },
+      "label": "db-diablofication-spells_regen",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "More HP on Level One"
+      },
+      "label": "db-diablofication-level1_hp",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "More Proficiency Points"
+      },
+      "label": "db-diablofication-proficiency",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Camera Lock (Beta)"
+      },
+      "label": "db-diablofication-camera_lock",
+      "supported_games": [
+        "BGEE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

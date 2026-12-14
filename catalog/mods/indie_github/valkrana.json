@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "valkrana",
+  "name": "Valkrana NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "ActualSailorCat"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Valkrana NPC (valkrana). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.02.05",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/ActualSailorCat/Valkrana-NPC-BG2"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/ActualSailorCat/Valkrana-NPC-BG2/releases/download/v1.02.05/BG2EE.-.Valkrana.NPC.zip",
+      "github_repo": "ActualSailorCat/Valkrana-NPC-BG2",
+      "release_tag": "v1.02.05",
+      "asset_glob": "BG2EE.-.Valkrana.NPC.zip",
+      "archive_type": "zip",
+      "sha256": "9de6cce4f5ef16c0fa2e095e771e500bdb934dc485f1af9e0681cf5489e2ea94",
+      "size_bytes": 16443791
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Valkrana NPC Mod for BG2EE"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

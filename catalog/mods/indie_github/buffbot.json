@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "buffbot",
+  "name": "BuffBot",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Chrizhermann"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "BuffBot (buffbot). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.17.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Chrizhermann/bg-eeex-buffbot"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.17.1/buffbot-v1.17.1.zip",
+      "github_repo": "Chrizhermann/bg-eeex-buffbot",
+      "release_tag": "v1.17.1",
+      "asset_glob": "buffbot-v1.17.1.zip",
+      "archive_type": "zip",
+      "sha256": "e3266f46b940bd03b61d086af51301914ba98b5b5c086bc05f4c72bf9ca80c29",
+      "size_bytes": 6164372
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Unnamed component"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "BuffBot: EEex LuaJIT Support (auto-detected)"
+      },
+      "label": "BuffBot-LuaJIT",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

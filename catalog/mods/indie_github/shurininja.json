@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "id": "shurininja",
+  "name": "Shuri Ninja kit",
+  "publisher_id": "indie_github",
+  "authors": [
+    "GwendolyneFreddy"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "bio_discovery"
+  ],
+  "summary": "Shuri Ninja kit (shurininja). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.0.0",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/GwendolyneFreddy/Shuri-Ninja"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/GwendolyneFreddy/Shuri-Ninja/releases/download/v2.0.0/shuri-ninja-kit-2.0.0.iemod",
+      "github_repo": "GwendolyneFreddy/Shuri-Ninja",
+      "release_tag": "v2.0.0",
+      "asset_glob": "shuri-ninja-kit-2.0.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "e8df38ea72cb5dfa03acb7ee966ed2117435a4d075612adebc96e08a0075e722",
+      "size_bytes": 2304744
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Shuri Ninja Kit (legacy)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shuri Ninja Kit",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Shuri Ninja Kit may not wear heavier armor than leather (EE only)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shuri Ninja Kit",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Shuri Ninja Kit may not wear any armor (EE only)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Shuri Ninja Kit",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

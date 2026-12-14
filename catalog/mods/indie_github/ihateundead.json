@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "id": "ihateundead",
+  "name": "I Hate Undead",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Raduziel"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "I Hate Undead (ihateundead). Discovered via BIO public index; pinned from official host.",
+  "version": "3.8.3",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Raduziel/I-Hate-Undead-Kitpack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Raduziel/I-Hate-Undead-Kitpack/archive/refs/tags/3.8.3.zip",
+      "github_repo": "Raduziel/I-Hate-Undead-Kitpack",
+      "release_tag": "3.8.3",
+      "asset_glob": "3.8.3.zip",
+      "archive_type": "zip",
+      "sha256": "0bc8af5491375b6d559fd27c53b020c482baf9b4f42d67f0d3a7a2ab2f11249c",
+      "size_bytes": 1501727
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Undead Predator (Ranger Kit)"
+      },
+      "label": "IHateUndead-UndeadPredator"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Holy Redeemer (Cleric Kit)"
+      },
+      "label": "IHateUndead-HolyRedeemer"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Deathslayer (Wizard Kit)"
+      },
+      "label": "IHateUndead-Deathslayer"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Undead Hunter Revision (Paladin Kit)"
+      },
+      "label": "IHateUndead-UndeadHunterRevision"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Death Tricker (Thief Kit)"
+      },
+      "label": "IHateUndead-Deathtricker"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Burial Defender (Fighter Kit)"
+      },
+      "label": "IHateUndead-BurialDefender"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Grave Mourner (Bard Kit)"
+      },
+      "label": "IHateUndead-GraveMourner"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Circle Enforcer (Druid Kit)"
+      },
+      "label": "IHateUndead-CircleEnforcer"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Jaheira, the Circle Enforcer"
+      },
+      "label": "DeitiesOfFaerun-CircleOfEnforcer-Jaheira",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Pallid Mask (Monk Kit)"
+      },
+      "label": "IHateUndead-PallidMask"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Dreadful Witch (Shaman Kit)"
+      },
+      "label": "IHateUndead-DreadfulWitch"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Imprisoned Soul (Sorcerer Kit)"
+      },
+      "label": "IHateUndead-ImprisonedSoul"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

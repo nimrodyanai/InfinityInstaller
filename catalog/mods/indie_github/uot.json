@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "uot",
+  "name": "Umbra of Torto",
+  "publisher_id": "indie_github",
+  "authors": [
+    "trow"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Umbra of Torto (UoT). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.3.2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/trow/Umbra-of-Torto"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/trow/Umbra-of-Torto/releases/download/v2.3.2/Umbra-of-Torto-v2.3.2.iemod",
+      "github_repo": "trow/Umbra-of-Torto",
+      "release_tag": "v2.3.2",
+      "asset_glob": "Umbra-of-Torto-v2.3.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "2898ca2992d83283c8d2cf40aa3a6945929e2dce0fc0ddd25c8cacf6638cf77d",
+      "size_bytes": 4980232
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Umbra of Torto"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

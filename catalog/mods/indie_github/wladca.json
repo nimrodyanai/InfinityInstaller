@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "wladca",
+  "name": "W\u0142adca \u017bywio\u0142\u00f3w",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "W\u0142adca \u017bywio\u0142\u00f3w (wladca). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/KIT_Elements"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/KIT_Elements/releases/download/v2.1/wladca.iemod",
+      "github_repo": "Plutonium-X/KIT_Elements",
+      "release_tag": "v2.1",
+      "asset_glob": "wladca.iemod",
+      "archive_type": "iemod",
+      "sha256": "3bf0d375b4820bda3f1b24f9b675d7777f97518a4e6749ca687f7047bfb395f0",
+      "size_bytes": 20440
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Druid kit"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

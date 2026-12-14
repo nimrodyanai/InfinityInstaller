@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "gemrb-tweaks",
+  "name": "GemRB Tweaks",
+  "publisher_id": "indie_github",
+  "authors": [
+    "lynxlynxlynx"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "ui",
+    "bio_discovery"
+  ],
+  "summary": "GemRB Tweaks (gemrb-tweaks). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.5",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/lynxlynxlynx/gemrb-mods"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/lynxlynxlynx/gemrb-mods/archive/refs/tags/v1.5.zip",
+      "github_repo": "lynxlynxlynx/gemrb-mods",
+      "release_tag": "v1.5",
+      "asset_glob": "v1.5.zip",
+      "archive_type": "zip",
+      "sha256": "d9636b35fbde4bfbb753ea9271f0e97b38b01541b35e9c01975c753b5f46afc5",
+      "size_bytes": 1516299
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Maximum party size extender for IEScript (usable with GemRB only)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "10pp"
+  ]
+}

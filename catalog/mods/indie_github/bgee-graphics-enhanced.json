@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "bgee-graphics-enhanced",
+  "name": "BGEE-Graphics-Enhanced",
+  "publisher_id": "indie_github",
+  "authors": [
+    "TheForgotten69"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "BGEE-Graphics-Enhanced (BGEE-Graphics-Enhanced). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.2.0",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/TheForgotten69/BGEE-Graphics-Enhanced"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/TheForgotten69/BGEE-Graphics-Enhanced/archive/refs/tags/v0.2.0.zip",
+      "github_repo": "TheForgotten69/BGEE-Graphics-Enhanced",
+      "release_tag": "v0.2.0",
+      "asset_glob": "v0.2.0.zip",
+      "archive_type": "zip",
+      "sha256": "3f2b968a47e6b7d48047a6db3453e37644e042cf04760212919ae1080f78c6f9",
+      "size_bytes": 1864390430
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "InfinityEngine-Enhancer"
+      },
+      "label": "InfinityEngine-Enhancer",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "BGEE-Graphics-Enhanced - Tiles"
+      },
+      "label": "BGEE-Graphics-Enhanced-Tiles"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

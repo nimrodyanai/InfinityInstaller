@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "banana",
+  "name": "Banana! NPC Mod",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Banana! NPC Mod (Banana). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/1D_NPC_Banana"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/1D_NPC_Banana/releases/download/v2.1/Banana.iemod",
+      "github_repo": "Plutonium-X/1D_NPC_Banana",
+      "release_tag": "v2.1",
+      "asset_glob": "Banana.iemod",
+      "archive_type": "iemod",
+      "sha256": "0d9f94f1162fb070462d2b2fd18fe20dac632ab0021d5f939577c968daf2af81",
+      "size_bytes": 5726717
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Banana! for the Computer! (retarded content rating: This is a serious mod for serious people)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

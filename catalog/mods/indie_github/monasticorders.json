@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "monasticorders",
+  "name": "Monastic Orders of Faerun",
+  "publisher_id": "indie_github",
+  "authors": [
+    "aquadrizzt"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Monastic Orders of Faerun (MonasticOrders). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.42",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/aquadrizzt/MonasticOrders"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/aquadrizzt/MonasticOrders/archive/refs/tags/v0.42.zip",
+      "github_repo": "aquadrizzt/MonasticOrders",
+      "release_tag": "v0.42",
+      "asset_glob": "v0.42.zip",
+      "archive_type": "zip",
+      "sha256": "9a2266ecab5aaebed5110ffc41c3f15be7be76b060b3f6ad3e0fd7bb593dd3bf",
+      "size_bytes": 5448190
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Core Revisions"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Expanded Races for Monks"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Multiclassing for Monks"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "New Kits for Monks"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Item Restriction Patch"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "horace",
+  "name": "Horace",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Horace (Horace). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.9.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/1D_NPC_Horace"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/1D_NPC_Horace/releases/download/v1.9.1/Horace-v1.9.1.iemod",
+      "github_repo": "Plutonium-X/1D_NPC_Horace",
+      "release_tag": "v1.9.1",
+      "asset_glob": "Horace-v1.9.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "e42f1b71b27606f4643038387096d881b5c6ca9db9ff4a8d59c41128e851f113",
+      "size_bytes": 1917325
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Horace - BGII"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Bone Collector"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

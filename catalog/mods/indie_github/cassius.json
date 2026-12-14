@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "cassius",
+  "name": "Cassius",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Cassius (Cassius). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.07",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/1D_NPC_Cassius"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/1D_NPC_Cassius/releases/download/v1.07/cassius-v1.07.iemod",
+      "github_repo": "Plutonium-X/1D_NPC_Cassius",
+      "release_tag": "v1.07",
+      "asset_glob": "cassius-v1.07.iemod",
+      "archive_type": "iemod",
+      "sha256": "64d3365450e4aebc53ec42934687e112734b265be00054a2ebcde24151ec80d5",
+      "size_bytes": 1707269
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Cassius NPC Mod (Requires Throne of Bhaal)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

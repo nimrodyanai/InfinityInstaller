@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "enhanced_creatures",
+  "name": "Enhanced Creatures",
+  "publisher_id": "indie_github",
+  "authors": [
+    "arnaudpourbaix"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Enhanced Creatures (enhanced_creatures). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.6.0",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/arnaudpourbaix/enhanced-creatures"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/arnaudpourbaix/enhanced-creatures/releases/download/v0.6.0/enhanced_creatures-v0.6.0.zip",
+      "github_repo": "arnaudpourbaix/enhanced-creatures",
+      "release_tag": "v0.6.0",
+      "asset_glob": "enhanced_creatures-v0.6.0.zip",
+      "archive_type": "zip",
+      "sha256": "9cd5c1f676dadf6839935090161556669af1bfeb76cdf34527c05a57c460fad4",
+      "size_bytes": 2190564
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 999,
+      "name": {
+        "en": "All monsters"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

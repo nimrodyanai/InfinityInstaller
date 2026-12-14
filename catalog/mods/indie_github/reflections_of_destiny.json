@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "id": "reflections_of_destiny",
+  "name": "Reflections of Destiny, an SoD Remix Mod",
+  "publisher_id": "indie_github",
+  "authors": [
+    "subtledoctor"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Reflections of Destiny, an SoD Remix Mod (Reflections_of_Destiny). Discovered via BIO public index; pinned from official host.",
+  "version": "0.9.6",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/subtledoctor/Reflections-of-Destiny"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/subtledoctor/Reflections-of-Destiny/archive/refs/tags/0.9.6.zip",
+      "github_repo": "subtledoctor/Reflections-of-Destiny",
+      "release_tag": "0.9.6",
+      "asset_glob": "0.9.6.zip",
+      "archive_type": "zip",
+      "sha256": "ab866f3679f99c349f6a1785df90557fe3d3da1e54ea53512e3db09c11629b3b",
+      "size_bytes": 1653881
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "Reflections of Destiny BG1: The Future is Now"
+      },
+      "label": "D5_REFLECTIONS_BACK_FUTURE",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Reflections of Destiny BG1: The Mirror Shard"
+      },
+      "label": "D5_REFLECTIONS_MIRROR_SHARD",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 150,
+      "name": {
+        "en": "Reflections of Destiny BG1: BP-in-BG"
+      },
+      "label": "D5_REFLECTIONS_BP_IN_BG",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Reflections of Destiny SoD: Rewriting History"
+      },
+      "label": "D5_REFLECTIONS_REWRITE_CAELAR",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 220,
+      "name": {
+        "en": "Reflections of Destiny SoD: Magical Realism"
+      },
+      "label": "D5_REFLECTIONS_MAGICAL_REALISM",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 230,
+      "name": {
+        "en": "Reflections of Destiny SoD: Nothing to Fear but Feyr Itself"
+      },
+      "label": "D5_REFLECTIONS_FEYR_ITSELF",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 240,
+      "name": {
+        "en": "Reflections of Destiny SoD: The Precipice of Death"
+      },
+      "label": "D5_REFLECTIONS_PRECIPICE_OF_DEATH",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 260,
+      "name": {
+        "en": "Reflections of Destiny SoD: Surplus Scarcity"
+      },
+      "label": "D5_REFLECTIONS_SURPLUS_SCARCITY",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 290,
+      "name": {
+        "en": "Reflections of Destiny SoD: The Clone Saga (ALPHA)"
+      },
+      "label": "D5_REFLECTIONS_CLONE_SAGA",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 320,
+      "name": {
+        "en": "Reflections of Destiny BG2: Imoen Can Die, by Jastey"
+      },
+      "label": "D5_REFLECTIONS_IMOEN_CAN_DIE",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 330,
+      "name": {
+        "en": "Reflections of Destiny BG2: Wherever You Go There You Are"
+      },
+      "label": "D5_REFLECTIONS_SOD_CONTENT_SOA",
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

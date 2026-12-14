@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "iwdee-ui-bgee",
+  "name": "IWDEE-UI-BGEE",
+  "publisher_id": "indie_github",
+  "authors": [
+    "AedrianRansom"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "ui",
+    "bio_discovery"
+  ],
+  "summary": "IWDEE-UI-BGEE (iwdee-ui-bgee). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.9",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/AedrianRansom/IWDEE-UI-BGEE"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/AedrianRansom/IWDEE-UI-BGEE/releases/download/v1.9/IWDEE-UI-BGEE-v1.9.zip",
+      "github_repo": "AedrianRansom/IWDEE-UI-BGEE",
+      "release_tag": "v1.9",
+      "asset_glob": "IWDEE-UI-BGEE-v1.9.zip",
+      "archive_type": "zip",
+      "sha256": "82caba69e31f301afc3e01003fa47e1c5e984d2893165adf99617443ceb120d4",
+      "size_bytes": 45408582
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

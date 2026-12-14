@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "mercenary",
+  "name": "Mercenary",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Raduziel"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Mercenary (mercenary). Discovered via BIO public index; pinned from official host.",
+  "version": "3.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Raduziel/Mercenary-Kit"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Raduziel/Mercenary-Kit/archive/refs/tags/3.1.zip",
+      "github_repo": "Raduziel/Mercenary-Kit",
+      "release_tag": "3.1",
+      "asset_glob": "3.1.zip",
+      "archive_type": "zip",
+      "sha256": "6b4ffe72d55c8c208940830f65af15fb6c0ac1de1557b35bd0bdd9f22717495a",
+      "size_bytes": 916358
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Install Mercenary kit for Fighters"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Kagain, the Mercenary. Alters Kagain's alignment to Neutral Evil and gives him the Mercenary kit"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Korgan, the Mercenary."
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

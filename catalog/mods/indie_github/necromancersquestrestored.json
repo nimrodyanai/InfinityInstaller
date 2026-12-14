@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "necromancersquestrestored",
+  "name": "Necromancers Quest Restored",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Dziadekkk"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest",
+    "bio_discovery"
+  ],
+  "summary": "Necromancers Quest Restored (NecromancersQuestRestored). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.4",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Dziadekkk/NecromancersQuestRestored"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Dziadekkk/NecromancersQuestRestored/releases/download/v1.4/NecromancersQuestRestored1.4.zip",
+      "github_repo": "Dziadekkk/NecromancersQuestRestored",
+      "release_tag": "v1.4",
+      "asset_glob": "NecromancersQuestRestored1.4.zip",
+      "archive_type": "zip",
+      "sha256": "3e637cc523640fa28dbe0aa0524abd2d29cb732601a5e1d279c60272ce197ba9",
+      "size_bytes": 2722226
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "NecromancersQuestRestored. Restores the original BG1 freedom in the Arkion/Nemphre/Ordulinian questline in a bloodless way."
+      },
+      "label": "NQR",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

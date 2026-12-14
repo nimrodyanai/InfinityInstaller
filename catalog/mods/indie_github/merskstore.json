@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "merskstore",
+  "name": "Mersetek le Joaillier",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Mersetek le Joaillier (merskstore). Discovered via BIO public index; pinned from official host.",
+  "version": "1.3.2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/SHOP_Mersetek"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/SHOP_Mersetek/archive/refs/tags/1.3.2.zip",
+      "github_repo": "Plutonium-X/SHOP_Mersetek",
+      "release_tag": "1.3.2",
+      "asset_glob": "1.3.2.zip",
+      "archive_type": "zip",
+      "sha256": "c15f7881ed2cf6d79aabb8de4ce837c8a20ab6a5a7f2d271b4bae15f259a786b",
+      "size_bytes": 2102735
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Mersetek"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "lichdom",
+  "name": "Lichdom",
+  "publisher_id": "indie_github",
+  "authors": [
+    "LCA-EET"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Lichdom (LICHDOM). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.5.1a",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/LCA-EET/Lichdom"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/LCA-EET/Lichdom/releases/download/v1.5.1a/Lichdom_win.zip",
+      "github_repo": "LCA-EET/Lichdom",
+      "release_tag": "v1.5.1a",
+      "asset_glob": "Lichdom_win.zip",
+      "archive_type": "zip",
+      "sha256": "e92864e63daa86809c3c02325535887b0cccf95b4636f6eacbdc9d41106a0a2d",
+      "size_bytes": 14811967,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/LCA-EET/Lichdom/releases/download/v1.5.1a/Lichdom_linux.zip",
+      "github_repo": "LCA-EET/Lichdom",
+      "release_tag": "v1.5.1a",
+      "asset_glob": "Lichdom_linux.zip",
+      "archive_type": "zip",
+      "sha256": "94f516b92e2d051b7722d8dac158f7697fb8a348499497d30f5a7f489dbc5a46",
+      "size_bytes": 15192887,
+      "platform_filter": [
+        "linux"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Lichdom for the Baldur's Gate, Enhanced Edition Games."
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

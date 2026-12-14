@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "id": "revisedbattles",
+  "name": "Revised Battles",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Revised Battles (RevisedBattles). Discovered via BIO public index; pinned from official host.",
+  "version": "v6.7",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/FIGHT_Battles"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/FIGHT_Battles/releases/download/v6.7/RevisedBattles-v6.7.iemod",
+      "github_repo": "Plutonium-X/FIGHT_Battles",
+      "release_tag": "v6.7",
+      "asset_glob": "RevisedBattles-v6.7.iemod",
+      "archive_type": "iemod",
+      "sha256": "4b9a5a858b8a7aea45bf32faca2ba495b82526e016a8cfef697c3f6eb78e9ead",
+      "size_bytes": 1588377
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Improved Battles - \"erebusant's Patching Version\" v6"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Improved Drizzt"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Improved Mencar Pebblecrusher"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Improved Mad Cleric"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Improved House Jae'llat"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Improved Lord Roenall"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Improved Master Brain"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Improved Wraith Sarevok"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Improved Cohrvale, Bregg & Alamas"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Improved Firkraag"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Improved Firkraag"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Improved Firkraag NEJ2v691 Compatibility Patch"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Improved Firkraag"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Improved Firkraag FR_ROV Compatibility Patch"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Improved Firkraag"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Improved Firkraag Romantic Encounters Compatibility Patch"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Improved Fire Giants (requires ToB)"
+      }
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Improved Shade Lord"
+      }
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Improved Trademeet Crypt"
+      }
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Improved Dungeon"
+      }
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Much Improved Temple Sewers Party"
+      }
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Improved Kiser Jhaeri (requires ToB)"
+      }
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Improved Falahar"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Improved Drow Pit Fights"
+      }
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Improved Chromatic Demon"
+      }
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Knights of Dark Renown"
+      }
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Arcane Avenger Kit"
+      }
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Blademaster Kit"
+      }
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Demon Knight Kit"
+      }
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Bastard Kit"
+      }
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Modify .CRE Proficiencies, Abilities & Effects. This component MUST be installed."
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

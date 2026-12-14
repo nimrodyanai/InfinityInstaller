@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "gemma",
+  "name": "Gemma",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Gemma (Gemma). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/1D_NPC_Gemma"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/1D_NPC_Gemma/releases/download/v2.1/Gemma.iemod",
+      "github_repo": "Plutonium-X/1D_NPC_Gemma",
+      "release_tag": "v2.1",
+      "asset_glob": "Gemma.iemod",
+      "archive_type": "iemod",
+      "sha256": "771d7b7dfb4c88b3f9e3dfeb7cd51388b7ab92d33e5b5de3444858480a0bdc70",
+      "size_bytes": 930379
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Gemma"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

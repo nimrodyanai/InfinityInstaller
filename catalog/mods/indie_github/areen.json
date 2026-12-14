@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "areen",
+  "name": "Areen NPC for BGIIEE",
+  "publisher_id": "indie_github",
+  "authors": [
+    "BE-Mods"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "bio_discovery"
+  ],
+  "summary": "Areen NPC for BGIIEE (areen). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/BE-Mods/Areen2"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/BE-Mods/Areen2/archive/refs/tags/v1.0.zip",
+      "github_repo": "BE-Mods/Areen2",
+      "release_tag": "v1.0",
+      "asset_glob": "v1.0.zip",
+      "archive_type": "zip",
+      "sha256": "6fd95fb8792cf3f0ad8430e946d8f4dc080dee839d094dbb4582c1c4942feb1b",
+      "size_bytes": 3176415
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Areen the wild mage NPC mod for BG2EE"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Unnamed component"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Revised Wild Surge Table"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "allthingsmazzy",
+  "name": "All Things Mazzy",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Ratatoskr589"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "bio_discovery"
+  ],
+  "summary": "All Things Mazzy (AllThingsMazzy). Discovered via BIO public index; pinned from official host.",
+  "version": "v3.16",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Ratatoskr589/All-Things-Mazzy"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Ratatoskr589/All-Things-Mazzy/archive/refs/tags/v3.16.zip",
+      "github_repo": "Ratatoskr589/All-Things-Mazzy",
+      "release_tag": "v3.16",
+      "asset_glob": "v3.16.zip",
+      "archive_type": "zip",
+      "sha256": "2a8f6a1ed5197491bd2ea16a183ddfe6ee414c5ba45cbffea4560ea24ac93541",
+      "size_bytes": 29803285
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "All Things Mazzy"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "For the Evil: Additional content that might disturb a truly good player."
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "For the Good: Additional content that might annoy a truly evil player."
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Do NOT allow multiple TOB epilogues: If you install this component, AllThingsMazzy epilogues will override existing game epilogues and most mod epilogues. If you do not install this component, the gam"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Optional Soundset for Clara NPC"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Optional Hi-Res Portrait for Mazzy created by Edvin."
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "zs_consumables",
+  "name": "Consumables",
+  "publisher_id": "indie_github",
+  "authors": [
+    "szaumoor"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Consumables (ZS_Consumables). Discovered via BIO public index; pinned from official host.",
+  "version": "1.0.5",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/szaumoor/ZS_Consumables"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/szaumoor/ZS_Consumables/releases/download/1.0.5/win-ZS_Consumables-1.0.5.zip",
+      "github_repo": "szaumoor/ZS_Consumables",
+      "release_tag": "1.0.5",
+      "asset_glob": "win-ZS_Consumables-1.0.5.zip",
+      "archive_type": "zip",
+      "sha256": "3fed5783cd6e80be4a7458b6eda8cd19368f72a2aa168ad734aebede39756411",
+      "size_bytes": 2304084,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/szaumoor/ZS_Consumables/releases/download/1.0.5/lin-ZS_Consumables-1.0.5.zip",
+      "github_repo": "szaumoor/ZS_Consumables",
+      "release_tag": "1.0.5",
+      "asset_glob": "lin-ZS_Consumables-1.0.5.zip",
+      "archive_type": "zip",
+      "sha256": "fa9e09574422c8aaf4dc332d79985aade7b18aeb1ad2a97d808c4bc3ff9aa714",
+      "size_bytes": 1036196,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/szaumoor/ZS_Consumables/releases/download/1.0.5/mac-ZS_Consumables-1.0.5.zip",
+      "github_repo": "szaumoor/ZS_Consumables",
+      "release_tag": "1.0.5",
+      "asset_glob": "mac-ZS_Consumables-1.0.5.zip",
+      "archive_type": "zip",
+      "sha256": "1f508438836e74134038e33a0249449f33fefec2d45bf6d984e2dbcd48bc908f",
+      "size_bytes": 1036196,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Install consumables and spread them all through the world"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

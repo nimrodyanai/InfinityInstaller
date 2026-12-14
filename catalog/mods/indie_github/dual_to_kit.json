@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "dual_to_kit",
+  "name": "Dual to Kit",
+  "publisher_id": "indie_github",
+  "authors": [
+    "mleduque"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "bio_discovery"
+  ],
+  "summary": "Dual to Kit (DUAL_TO_KIT). Discovered via BIO public index; pinned from official host.",
+  "version": "V0.34",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/mleduque/kjeron_DUAL_TO_KIT"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/mleduque/kjeron_DUAL_TO_KIT/archive/refs/tags/V0.34.zip",
+      "github_repo": "mleduque/kjeron_DUAL_TO_KIT",
+      "release_tag": "V0.34",
+      "asset_glob": "V0.34.zip",
+      "archive_type": "zip",
+      "sha256": "cc088287f59739a797ac5a2c79c4828b2bf5a13a72eaa3fe0200ada270935597",
+      "size_bytes": 1323062
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Enable Dualclassing into Kits"
+      },
+      "label": "DUAL_TO_KIT_PRIMARY"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Enable Dualing Kit to Kit(*)"
+      },
+      "label": "DUAL_TO_KIT_FROM_KIT"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Grant second-class Specialists their Bonus Spell Slots"
+      },
+      "label": "DUAL_TO_KIT_SPECIALIST_SPELL_SLOTS"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Grant second-class Kits their Proper Proficiency Selection"
+      },
+      "label": "DUAL_TO_KIT_SECOND_CLASS_PROFICIENCY"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

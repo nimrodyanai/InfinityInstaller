@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "thalan",
+  "name": "Thalantyr Item Upgrade",
+  "publisher_id": "indie_github",
+  "authors": [
+    "CrevsDaak"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items",
+    "bio_discovery"
+  ],
+  "summary": "Thalantyr Item Upgrade (thalan). Discovered via BIO public index; pinned from official host.",
+  "version": "v4.5.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/CrevsDaak/thalan"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/CrevsDaak/thalan/releases/download/v4.5.1/thalantyr-item-upgrade-v4.5.1.iemod",
+      "github_repo": "CrevsDaak/thalan",
+      "release_tag": "v4.5.1",
+      "asset_glob": "thalantyr-item-upgrade-v4.5.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "ac5a2dff1feb41ee0e5d7a2e029c8a4985957aaef9c689558dbc6ed09cf019d3",
+      "size_bytes": 833151
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Thalantyr Item Upgrade"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

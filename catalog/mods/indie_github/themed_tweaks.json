@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "id": "themed_tweaks",
+  "name": "Themed Tweaks",
+  "publisher_id": "indie_github",
+  "authors": [
+    "lzenner"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Themed Tweaks (themed_tweaks). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.5",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/lzenner/themed_tweaks"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/lzenner/themed_tweaks/releases/download/v0.5/themed-tweaks-v0.5.iemod",
+      "github_repo": "lzenner/themed_tweaks",
+      "release_tag": "v0.5",
+      "asset_glob": "themed-tweaks-v0.5.iemod",
+      "archive_type": "iemod",
+      "sha256": "346b2f95740c274cff085a6212448c6009d3bcbd46b77b716795c7b513dfa13c",
+      "size_bytes": 1279127
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 60,
+      "name": {
+        "en": "SoD - Give Imoen a special wand for palace attack scene"
+      }
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "SoD - Allow PC to give aid to Imoen after attack in palace"
+      }
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "SoD - Stat-based observations and quest options"
+      }
+    },
+    {
+      "designated": 90,
+      "name": {
+        "en": "SoD - Ditch Tour-Guide Corwin Schael"
+      }
+    },
+    {
+      "designated": 100,
+      "name": {
+        "en": "SoD - Quest: Scouting the Coast Way Crossing"
+      }
+    },
+    {
+      "designated": 140,
+      "name": {
+        "en": "SoD/BG2EE - Add a little snark to dialogues"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 150,
+      "name": {
+        "en": "SoD/BG2EE - Remove cut scenes that the PC shouldn't be privy to"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 160,
+      "name": {
+        "en": "SoD/BG2EE - Move dreams about Irenicus from SoD to BG2EE"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 180,
+      "name": {
+        "en": "BG2EE - Give Imoen innnate Magic Missiles for attack scene"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "BG2EE - Use Irenicus in hell movie as dream to restore Bhaalspawn powers"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

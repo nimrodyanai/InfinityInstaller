@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "throneofthemadgod",
+  "name": "Throne of the Mad God",
+  "publisher_id": "indie_github",
+  "authors": [
+    "AciferBG"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Throne of the Mad God (ThroneoftheMadGod). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.6",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/AciferBG/Throne-of-the-Mad-God"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/AciferBG/Throne-of-the-Mad-God/releases/download/v2.6/Throne_of_the_Mad_God_v2.6.zip",
+      "github_repo": "AciferBG/Throne-of-the-Mad-God",
+      "release_tag": "v2.6",
+      "asset_glob": "Throne_of_the_Mad_God_v2.6.zip",
+      "archive_type": "zip",
+      "sha256": "ea51e25ecc3dfd0bf0065802e95bf5301ac6e0f55f2c094f58ae24cf58fcf4bc",
+      "size_bytes": 211950482
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Throne of the Mad God"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

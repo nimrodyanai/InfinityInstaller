@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "id": "drunkshaders",
+  "name": "Sharpening filter",
+  "publisher_id": "indie_github",
+  "authors": [
+    "dtiefling"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Sharpening filter (drunkshaders). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.3.5",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/dtiefling/dshaders"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/dtiefling/dshaders/releases/download/v0.3.5/drunkshaders-0.3.5.zip",
+      "github_repo": "dtiefling/dshaders",
+      "release_tag": "v0.3.5",
+      "asset_glob": "drunkshaders-0.3.5.zip",
+      "archive_type": "zip",
+      "sha256": "e12df18b8fdfeaeff761a2a5e1712a5c66d22f5b0f4b18589a18e8364b601b58",
+      "size_bytes": 3706223,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/dtiefling/dshaders/releases/download/v0.3.5/lin-i686-drunkshaders-0.3.5.tar.gz",
+      "github_repo": "dtiefling/dshaders",
+      "release_tag": "v0.3.5",
+      "asset_glob": "lin-i686-drunkshaders-0.3.5.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "1724c506755d3042cdf011c291e9a7b4e3d94cd82b5d26ed6957e42ae23130f3",
+      "size_bytes": 2553545,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/dtiefling/dshaders/releases/download/v0.3.5/mac-drunkshaders-0.3.5.zip",
+      "github_repo": "dtiefling/dshaders",
+      "release_tag": "v0.3.5",
+      "asset_glob": "mac-drunkshaders-0.3.5.zip",
+      "archive_type": "zip",
+      "sha256": "4925c8ba3f2184a5b7df14ee907302b9f2c4342349a2bf8aa1b060cef7a7e63f",
+      "size_bytes": 1770492,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "[Quick menu placeholder]"
+      }
+    },
+    {
+      "designated": 1000,
+      "name": {
+        "en": "Adjustable shaders coded by a drunk tiefling [Main component]"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1105,
+      "name": {
+        "en": "Use Catmull-Rom interpolation for sprites only"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Scaling filter"
+    },
+    {
+      "designated": 1125,
+      "name": {
+        "en": "Use Catmull-Rom interpolation in all shaders"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Scaling filter"
+    },
+    {
+      "designated": 1205,
+      "name": {
+        "en": "Disable sprite outlines in non-selected sprites"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Outline changes via shaders"
+    },
+    {
+      "designated": 1215,
+      "name": {
+        "en": "Disable sprite outlines in non-selected sprites, make them thinner for selected ones"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Outline changes via shaders"
+    },
+    {
+      "designated": 1225,
+      "name": {
+        "en": "Disable sprite outlines in all sprites"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Outline changes via shaders"
+    },
+    {
+      "designated": 1304,
+      "name": {
+        "en": "Use moderate color adjustments (gamma +2%, contrast +10%, brightness +5%), sprites only"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Color adjustments"
+    },
+    {
+      "designated": 1314,
+      "name": {
+        "en": "Use moderate color adjustments (gamma +2%, contrast +10%, brightness +5%), all shaders"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Color adjustments"
+    },
+    {
+      "designated": 1305,
+      "name": {
+        "en": "Use intense color adjustments (gamma +2%, contrast +20%, brightness +10%), sprites only"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Color adjustments"
+    },
+    {
+      "designated": 1315,
+      "name": {
+        "en": "Use intense color adjustments (gamma +2%, contrast +20%, brightness +10%), all shaders"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Color adjustments"
+    },
+    {
+      "designated": 1405,
+      "name": {
+        "en": "Sharpen slightly (+0.25), sprites only"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Sharpening / blur"
+    },
+    {
+      "designated": 1415,
+      "name": {
+        "en": "Sharpen slightly (+0.25), all shaders"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Sharpening / blur"
+    },
+    {
+      "designated": 1425,
+      "name": {
+        "en": "Sharpen more (+0.50), sprites only"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Sharpening / blur"
+    },
+    {
+      "designated": 1435,
+      "name": {
+        "en": "Sharpen more (+0.50), all shaders"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Sharpening / blur"
+    },
+    {
+      "designated": 1445,
+      "name": {
+        "en": "Blur slightly (-0.25 sharpen), sprites only"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Sharpening / blur"
+    },
+    {
+      "designated": 1455,
+      "name": {
+        "en": "Blur slightly (-0.25 sharpen), all shaders"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Sharpening / blur"
+    },
+    {
+      "designated": 1465,
+      "name": {
+        "en": "Blur more (-0.50 sharpen), sprites only"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Sharpening / blur"
+    },
+    {
+      "designated": 1475,
+      "name": {
+        "en": "Blur more (-0.50 sharpen), all shaders"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Sharpening / blur"
+    },
+    {
+      "designated": 1505,
+      "name": {
+        "en": "Lower gamma for fonts shader only (set to 0.8)"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Font fixes"
+    },
+    {
+      "designated": 1515,
+      "name": {
+        "en": "Lower gamma for fonts shader (set to 0.8) + use color-based hack to lower fonts gamma in some UIs (Dragonspear UI++, Infinity UI++)"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Font fixes"
+    },
+    {
+      "designated": 1605,
+      "name": {
+        "en": "Make colors warmer (hue +3.0 deg), sprites only"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Hue change"
+    },
+    {
+      "designated": 1615,
+      "name": {
+        "en": "Make colors warmer (hue +3.0 deg), all shaders"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Hue change"
+    },
+    {
+      "designated": 1625,
+      "name": {
+        "en": "Make colors remarkably warmer (hue +5.0 deg), sprites only"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Hue change"
+    },
+    {
+      "designated": 1635,
+      "name": {
+        "en": "Make colors remarkably warmer (hue +5.0 deg), all shaders"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Hue change"
+    },
+    {
+      "designated": 1645,
+      "name": {
+        "en": "Make colors colder (hue -3.0 deg), sprites only"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Hue change"
+    },
+    {
+      "designated": 1655,
+      "name": {
+        "en": "Make colors colder (hue -3.0 deg), all shaders"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Hue change"
+    },
+    {
+      "designated": 1665,
+      "name": {
+        "en": "Make colors remarkably colder (hue -5.0 deg), sprites only"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Hue change"
+    },
+    {
+      "designated": 1675,
+      "name": {
+        "en": "Make colors remarkably colder (hue -5.0 deg), all shaders"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "Hue change"
+    },
+    {
+      "designated": 1705,
+      "name": {
+        "en": "Make sprite selection circles thinner and object selection highlight more transparent"
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "Selection gamma"
+    },
+    {
+      "designated": 1805,
+      "name": {
+        "en": "[Experimental] Disable anti-glitch methods (makes advanced interpolation more consistent inside objects and animations, but causes visible line-shaped glitches at the edges of their tiles)"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "Change anti-glitch settings"
+    },
+    {
+      "designated": 9005,
+      "name": {
+        "en": "Process shaders with GLSL Optimizer [WARINIG: manual editing won't be possible after this step]"
+      },
+      "choice_group": {
+        "group_id": "sub-9",
+        "mode": "at_most_one"
+      },
+      "group": "GLSL Optimization"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

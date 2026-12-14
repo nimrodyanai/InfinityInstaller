@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "id": "detaileddescription",
+  "name": "Detailed Description",
+  "publisher_id": "indie_github",
+  "authors": [
+    "shohysie"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "ui",
+    "bio_discovery"
+  ],
+  "summary": "Detailed Description (DetailedDescription). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.0",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/shohysie/DetailedDescription"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/shohysie/DetailedDescription/archive/refs/tags/v2.0.zip",
+      "github_repo": "shohysie/DetailedDescription",
+      "release_tag": "v2.0",
+      "asset_glob": "v2.0.zip",
+      "archive_type": "zip",
+      "sha256": "cc53c765a7baa864874a2cceac443d58a378ec46863d92a76f48f65507c3fac9",
+      "size_bytes": 4269009
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "\u6d4b\u8bd5"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "\u7565\u53bb\u67d0\u4e9b\u529f\u80fd\u63cf\u8ff0\uff08\u9002\u7528\u4e8e\u5927\u90e8\u5206\u73a9\u5bb6\uff09"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "\u7269\u54c1\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "\u663e\u793a\u6240\u6709\u529f\u80fd\u63cf\u8ff0\uff08\u9002\u7528\u4e8e\u5bf9\u6e38\u620fMOD\u548c\u5f15\u64ce\u6709\u4e86\u89e3\u7684\u73a9\u5bb6\uff09"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "\u7269\u54c1\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "\u663e\u793a\u6240\u6709\u7ec6\u8282\u63cf\u8ff0\uff08\u90e8\u5206\u7269\u54c1\u63cf\u8ff0\u4f1a\u5f88\u957f\uff0c\u9002\u7528\u9700\u8981\u4e86\u89e3\u6e38\u620f\u6bcf\u4e2a\u7ec6\u8282\u7684\u73a9\u5bb6\uff09"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "\u7269\u54c1\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "\u4ec5\u5904\u7406\u5df2\u6ce8\u518c\u6cd5\u672f\uff08\u6cd5\u672f\u4e66\u548c\u90e8\u5206\u5929\u751f\u80fd\u529b\uff09\uff0c\u7565\u53bb\u67d0\u4e9b\u529f\u80fd\u63cf\u8ff0"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "\u6cd5\u672f\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e\uff08\u968f\u7b49\u7ea7\u6210\u957f\u7684\u6cd5\u672f\u53ea\u663e\u793a\u6700\u4f4e\u7ea7\u548c\u6700\u9ad8\u7ea7\u7684\u6548\u679c\uff09"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "\u4ec5\u5904\u7406\u5df2\u6ce8\u518c\u6cd5\u672f\uff08\u6cd5\u672f\u4e66\u548c\u90e8\u5206\u5929\u751f\u80fd\u529b\uff09\uff0c\u663e\u793a\u6240\u6709\u529f\u80fd\u63cf\u8ff0"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "\u6cd5\u672f\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e\uff08\u968f\u7b49\u7ea7\u6210\u957f\u7684\u6cd5\u672f\u53ea\u663e\u793a\u6700\u4f4e\u7ea7\u548c\u6700\u9ad8\u7ea7\u7684\u6548\u679c\uff09"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "\u4ec5\u5904\u7406\u5df2\u6ce8\u518c\u6cd5\u672f\uff08\u6cd5\u672f\u4e66\u548c\u90e8\u5206\u5929\u751f\u80fd\u529b\uff09\uff0c\u663e\u793a\u6240\u6709\u7ec6\u8282\u63cf\u8ff0\uff08\u90e8\u5206\u6cd5\u672f\u63cf\u8ff0\u4f1a\u5f88\u957f\uff09"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "\u6cd5\u672f\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e\uff08\u968f\u7b49\u7ea7\u6210\u957f\u7684\u6cd5\u672f\u53ea\u663e\u793a\u6700\u4f4e\u7ea7\u548c\u6700\u9ad8\u7ea7\u7684\u6548\u679c\uff09"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "\u5904\u7406\u6240\u6709\u6cd5\u672f\uff0c\u7565\u53bb\u67d0\u4e9b\u529f\u80fd\u63cf\u8ff0"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "\u6cd5\u672f\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e\uff08\u968f\u7b49\u7ea7\u6210\u957f\u7684\u6cd5\u672f\u53ea\u663e\u793a\u6700\u4f4e\u7ea7\u548c\u6700\u9ad8\u7ea7\u7684\u6548\u679c\uff09"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "\u5904\u7406\u6240\u6709\u6cd5\u672f\uff0c\u663e\u793a\u6240\u6709\u529f\u80fd\u63cf\u8ff0"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "\u6cd5\u672f\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e\uff08\u968f\u7b49\u7ea7\u6210\u957f\u7684\u6cd5\u672f\u53ea\u663e\u793a\u6700\u4f4e\u7ea7\u548c\u6700\u9ad8\u7ea7\u7684\u6548\u679c\uff09"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "\u5904\u7406\u6240\u6709\u6cd5\u672f\uff0c\u663e\u793a\u6240\u6709\u7ec6\u8282\u63cf\u8ff0\uff08\u90e8\u5206\u6cd5\u672f\u63cf\u8ff0\u4f1a\u5f88\u957f\uff09"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "\u6cd5\u672f\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e\uff08\u968f\u7b49\u7ea7\u6210\u957f\u7684\u6cd5\u672f\u53ea\u663e\u793a\u6700\u4f4e\u7ea7\u548c\u6700\u9ad8\u7ea7\u7684\u6548\u679c\uff09"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

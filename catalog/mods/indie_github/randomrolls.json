@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "randomrolls",
+  "name": "RandomRolls",
+  "publisher_id": "indie_github",
+  "authors": [
+    "drake127"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "RandomRolls (randomrolls). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.2.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/drake127/randomrolls"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/drake127/randomrolls/releases/download/v1.2.1/randomrolls-win.zip",
+      "github_repo": "drake127/randomrolls",
+      "release_tag": "v1.2.1",
+      "asset_glob": "randomrolls-win.zip",
+      "archive_type": "zip",
+      "sha256": "d3b05a7c7ba0a05f1dbd6ebef5cc0e7076e9fe942398de3b8b990d78a7101176",
+      "size_bytes": 1313466,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/drake127/randomrolls/releases/download/v1.2.1/randomrolls-linux.zip",
+      "github_repo": "drake127/randomrolls",
+      "release_tag": "v1.2.1",
+      "asset_glob": "randomrolls-linux.zip",
+      "archive_type": "zip",
+      "sha256": "70b91b074cffa1809fe14e73dc116365cc688ed34f6a01b606c65c1741b4abea",
+      "size_bytes": 19916,
+      "platform_filter": [
+        "linux"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Improve randomness of dice rolls"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

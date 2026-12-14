@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "rbk",
+  "name": "RiskBreaker",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "RiskBreaker (RBK). Discovered via BIO public index; pinned from official host.",
+  "version": "v8_EE",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/KIT_Riskbreaker"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/KIT_Riskbreaker/archive/refs/tags/v8_EE.zip",
+      "github_repo": "Plutonium-X/KIT_Riskbreaker",
+      "release_tag": "v8_EE",
+      "asset_glob": "v8_EE.zip",
+      "archive_type": "zip",
+      "sha256": "c3712ca3d101d2fc96927b4220c47191ada7e5e35d92af07c9547287091efe16",
+      "size_bytes": 2055683
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Riskbreaker kit"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

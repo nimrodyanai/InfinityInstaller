@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "derats_archery",
+  "name": "Derat's Archery",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Derat's Archery (Derats_Archery). Discovered via BIO public index; pinned from official host.",
+  "version": "v7",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Archery"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/Archery/releases/download/v7/Derats_Archery-v7.iemod",
+      "github_repo": "Deratiseur/Archery",
+      "release_tag": "v7",
+      "asset_glob": "Derats_Archery-v7.iemod",
+      "archive_type": "iemod",
+      "sha256": "377e5ae1352ec6c0f7db00a2cb9d8b8837fa7b6ee856243b3aa090295117d4a8",
+      "size_bytes": 891788
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Shop for all kinds of projectiles"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Make the magazine's ammunition supply unlimited"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

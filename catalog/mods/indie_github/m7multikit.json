@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "m7multikit",
+  "name": "Multi-class Multikit Mod",
+  "publisher_id": "indie_github",
+  "authors": [
+    "CrevsDaak"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "bio_discovery"
+  ],
+  "summary": "Multi-class Multikit Mod (m7multikit). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.29",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/CrevsDaak/m7multikit"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/CrevsDaak/m7multikit/releases/download/v0.29/multiclass-multikit-mod-v0.29.iemod",
+      "github_repo": "CrevsDaak/m7multikit",
+      "release_tag": "v0.29",
+      "asset_glob": "multiclass-multikit-mod-v0.29.iemod",
+      "archive_type": "iemod",
+      "sha256": "f6fd7765c5757713c23100ea556174c7df3903935c638379ed6f8d01d755d16b",
+      "size_bytes": 605789
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+  "tp2_aliases": [
+    "multikits"
+  ]
+}

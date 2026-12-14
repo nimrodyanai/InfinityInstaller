@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "baldurianbarhop",
+  "name": "Baldurian Bar Hop",
+  "publisher_id": "indie_github",
+  "authors": [
+    "bucketfulofsunshine"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Baldurian Bar Hop (baldurianbarhop). Discovered via BIO public index; pinned from official host.",
+  "version": "V0.91",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/bucketfulofsunshine/baldurian-bar-hop"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/bucketfulofsunshine/baldurian-bar-hop/archive/refs/tags/V0.91.zip",
+      "github_repo": "bucketfulofsunshine/baldurian-bar-hop",
+      "release_tag": "V0.91",
+      "asset_glob": "V0.91.zip",
+      "archive_type": "zip",
+      "sha256": "24f59376f418d6e4bde94a2d3b628a1bef5e27789f9e71d3bcf2fd0bca604802",
+      "size_bytes": 6602872
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Thirst Things First"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Dress to Distress"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Fully Booked & Plot Twist"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

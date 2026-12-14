@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "cdb",
+  "name": "Le champion de Bhaal",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Cocrane"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Le champion de Bhaal (SETUP_CDB). Discovered via BIO public index; pinned from official host.",
+  "version": "V1.1.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Cocrane/Le_champion_de_Bhaal"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Cocrane/Le_champion_de_Bhaal/archive/refs/tags/V1.1.1.zip",
+      "github_repo": "Cocrane/Le_champion_de_Bhaal",
+      "release_tag": "V1.1.1",
+      "asset_glob": "V1.1.1.zip",
+      "archive_type": "zip",
+      "sha256": "90e43eaf7f74bcc02d6836edf7fa7285ad9fe757584838c604d081e47ea37998",
+      "size_bytes": 421
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+  "tp2_aliases": [
+    "setup_cdb"
+  ]
+}

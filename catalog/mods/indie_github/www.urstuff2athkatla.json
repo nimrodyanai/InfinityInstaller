@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "www.urstuff2athkatla",
+  "name": "www.urstuff2athkatla.com",
+  "publisher_id": "indie_github",
+  "authors": [
+    "CrevsDaak"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "www.urstuff2athkatla.com (www.urstuff2athkatla). Discovered via BIO public index; pinned from official host.",
+  "version": "v.1.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/CrevsDaak/www.urstuff2athkatla.com"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/CrevsDaak/www.urstuff2athkatla.com/releases/download/v.1.1/wwwurstuff2athkatlacom-v1.1.iemod",
+      "github_repo": "CrevsDaak/www.urstuff2athkatla.com",
+      "release_tag": "v.1.1",
+      "asset_glob": "wwwurstuff2athkatlacom-v1.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "dae47c55d726ed9d35f0f9b6361b7efc515694741b80372c27a19b4fca2297a6",
+      "size_bytes": 4506
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Don't remove BG1EE items at the start of BG2EE (Cheat)"
+      },
+      "label": "urstuff2athkatla-main",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

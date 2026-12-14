@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "id": "sadoee",
+  "name": "SadoEE",
+  "publisher_id": "indie_github",
+  "authors": [
+    "sad0"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "ui",
+    "bio_discovery"
+  ],
+  "summary": "SadoEE (SadoEE). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0.16",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/sad0/SadoEE"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/sad0/SadoEE/releases/download/v1.0.16/SadoEE-v1.0.16.zip",
+      "github_repo": "sad0/SadoEE",
+      "release_tag": "v1.0.16",
+      "asset_glob": "SadoEE-v1.0.16.zip",
+      "archive_type": "zip",
+      "sha256": "e6851331170cfbbf1c678de817621763b6ae3c5f88570655dbd43b113f62c98c",
+      "size_bytes": 19231756
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 60,
+      "name": {
+        "en": "Component 2021"
+      },
+      "label": "SADOEE-SWITCHABLE-ALL",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 61,
+      "name": {
+        "en": "Component 2022"
+      },
+      "label": "SADOEE-SWITCHABLE-NONE"
+    },
+    {
+      "designated": 62,
+      "name": {
+        "en": "Component 2023"
+      },
+      "label": "SADOEE-SWITCHABLE-CHOOSE"
+    },
+    {
+      "designated": 0,
+      "name": {
+        "en": "Baldur's Gate 1 look (recommended)"
+      },
+      "label": "SADOEE-MAIN",
+      "group": "Component 2000",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Sorted loot: on the ground, in containers and in the loot bar"
+      },
+      "label": "SADOEE-SORTED-LOOT",
+      "group": "Component 2000",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Baldur's Gate II look (recommended)"
+      },
+      "label": "SADOEE-MAIN-BG2-LOOK",
+      "group": "Component 2000",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Baldur's Gate 1 look"
+      },
+      "label": "SADOEE-MAIN-BG1-LOOK-ON-BG2",
+      "group": "Component 2000",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Baldur's Gate II look"
+      },
+      "label": "SADOEE-MAIN-BG2-LOOK-ON-BGEE",
+      "group": "Component 2000",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Option: the stash weighs nothing"
+      },
+      "label": "SADOEE-OPT-WEIGHTLESS",
+      "group": "Component 2000"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Option: keep the party gold through the campaign changes (BG1 to SoD, SoD to BG2 in EET)"
+      },
+      "label": "SADOEE-OPT-KEEPGOLD",
+      "group": "Component 2000",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Option (hardcore): the campaign changes empty the stash too, like everything the party carries"
+      },
+      "label": "SADOEE-OPT-LOSESTASH",
+      "group": "Component 2000",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Component 1100"
+      },
+      "label": "SADOEE-CAMP",
+      "group": "Component 2001",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Component 2012"
+      },
+      "label": "SADOEE-CAMP-MERCHANT",
+      "group": "Component 2001",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Component 1160"
+      },
+      "label": "SADOEE-CAMP-SCHOLAR",
+      "group": "Component 2001"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Component 1174"
+      },
+      "label": "SADOEE-CAMP-WAITING",
+      "group": "Component 2001"
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Component 1175"
+      },
+      "label": "SADOEE-CAMP-WITHERS",
+      "group": "Component 2001"
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Component 1266"
+      },
+      "label": "SADOEE-CAMP-WITHERS-RECRUIT",
+      "group": "Component 2001"
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Quest chronicle: Decard opens the list of every quest of the game (status, journal, hints, full solution)"
+      },
+      "label": "SADOEE-QUEST-CHRONICLE",
+      "group": "Component 2001",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Component 1326"
+      },
+      "label": "SADOEE-CAMP-NECROMANCER",
+      "group": "Component 2001"
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Component 1345"
+      },
+      "label": "SADOEE-CAMP-PRIEST-PRICES-75",
+      "group": "Component 2001",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 51,
+      "name": {
+        "en": "Component 1346"
+      },
+      "label": "SADOEE-CAMP-PRIEST-PRICES-50",
+      "group": "Component 2001",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 52,
+      "name": {
+        "en": "Component 1347"
+      },
+      "label": "SADOEE-CAMP-PRIEST-PRICES-25",
+      "group": "Component 2001",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 53,
+      "name": {
+        "en": "Component 1348"
+      },
+      "label": "SADOEE-CAMP-PRIEST-PRICES-0",
+      "group": "Component 2001",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Component 1001"
+      },
+      "label": "SADOEE-QOL-PASSIVE-TRAPS",
+      "group": "Component 2002"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Component 1004"
+      },
+      "label": "SADOEE-QOL-VALUABLE-CONTAINERS",
+      "group": "Component 2002"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Component 1020"
+      },
+      "label": "SADOEE-QOL-AUTO-DISARM",
+      "group": "Component 2002"
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Component 1050"
+      },
+      "label": "SADOEE-QOL-FPS-COUNTER",
+      "group": "Component 2002"
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Component 1060"
+      },
+      "label": "SADOEE-QOL-ENDLESS-AMMO",
+      "group": "Component 2002"
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Component 1071"
+      },
+      "label": "SADOEE-QOL-FOOTPRINT-ONE",
+      "group": "Component 2002",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Component 1072"
+      },
+      "label": "SADOEE-QOL-FOOTPRINT-NONE",
+      "group": "Component 2002",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Component 1090"
+      },
+      "label": "SADOEE-QOL-LASTING-MODES",
+      "group": "Component 2002"
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "Component 1120"
+      },
+      "label": "SADOEE-QOL-ATTACK-MOVE",
+      "group": "Component 2002"
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Component 1130"
+      },
+      "label": "SADOEE-QOL-MOUSE-BUTTONS",
+      "group": "Component 2002"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Component 1150"
+      },
+      "label": "SADOEE-QOL-KEEP-GEAR",
+      "group": "Component 2002"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Component 1151"
+      },
+      "label": "SADOEE-QOL-CHESTS-IN-GROUND-BAR",
+      "group": "Component 2002"
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Component 1209"
+      },
+      "label": "SADOEE-QOL-AUTO-ROLLER",
+      "group": "Component 2002"
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Component 1600"
+      },
+      "label": "SADOEE-QOL-PAIRS-SEPARATE",
+      "group": "Component 2002",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Component 1640"
+      },
+      "label": "SADOEE-QOL-ALLIES-CLEAR-FOG",
+      "group": "Component 2002"
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "Component 1661"
+      },
+      "label": "SADOEE-QOL-JOIN-LEVEL",
+      "group": "Component 2002"
+    },
+    {
+      "designated": 36,
+      "name": {
+        "en": "Component 1664"
+      },
+      "label": "SADOEE-QOL-ROMANCES-CONFLICTS",
+      "group": "Component 2002",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 37,
+      "name": {
+        "en": "Component 1665"
+      },
+      "label": "SADOEE-QOL-ROMANCES-NO-CONFLICTS",
+      "group": "Component 2002",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Big party: 7 to 32 members (an extra portrait bar, the game's scripts and dialogues extended to members 7+)"
+      },
+      "label": "SADOEE-PARTY-BIG",
+      "group": "Component 2003",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "Vanilla: the game's own sharing"
+      },
+      "label": "SADOEE-PARTY-XP-VANILLA",
+      "group": "Component 2003"
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "Same XP per member (BG2 style): each member gets what a party of 6 gets in total, divided by 6"
+      },
+      "label": "SADOEE-PARTY-XP-PER-MEMBER",
+      "group": "Component 2003"
+    },
+    {
+      "designated": 43,
+      "name": {
+        "en": "Same total XP (BG1 style): each member gets what a party of 6 gets in total, divided by the number of members"
+      },
+      "label": "SADOEE-PARTY-XP-TOTAL",
+      "group": "Component 2003"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

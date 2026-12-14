@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "id": "3ed",
+  "name": "Baldur's Gate DnD 3.5",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Holic75"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Baldur's Gate DnD 3.5 (3ed). Discovered via BIO public index; pinned from official host.",
+  "version": "2.16.5",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Holic75/Baldurs-gate-dnd-3.5"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Holic75/Baldurs-gate-dnd-3.5/archive/refs/tags/2.16.5.zip",
+      "github_repo": "Holic75/Baldurs-gate-dnd-3.5",
+      "release_tag": "2.16.5",
+      "asset_glob": "2.16.5.zip",
+      "archive_type": "zip",
+      "sha256": "6261b6f9b88a00b1cd97f96ac440935e767aff82c851e53a37ae8ff691f4c68a",
+      "size_bytes": 2481883
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Classes and their abilities descriptions and changes, 2da files"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Feats"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Equipment overhaul"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Spell modifications"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "New spells and spell redistribution"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Spontaneous casting"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Ranger and Druid animal companion"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Racial enemies"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Creatures regularization"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Level up by one level per pass"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "More powerful enemies"
+      }
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Point buy system"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Update NPCs"
+      }
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Rest once in 8 hours"
+      }
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Free scrolls for arcane casters at level up"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

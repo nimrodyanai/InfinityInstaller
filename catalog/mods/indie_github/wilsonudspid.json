@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "wilsonudspid",
+  "name": "Wilson spider transformation in underdark",
+  "publisher_id": "indie_github",
+  "authors": [
+    "badungu"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Wilson spider transformation in underdark (wilsonudspid). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.1b",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/badungu/Wilson_spider_transformation"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/badungu/Wilson_spider_transformation/archive/refs/tags/v0.1b.zip",
+      "github_repo": "badungu/Wilson_spider_transformation",
+      "release_tag": "v0.1b",
+      "asset_glob": "v0.1b.zip",
+      "archive_type": "zip",
+      "sha256": "16e180a70370f1b5a962712328f3860cebbbf663ecb140c96dca45d74ccb0250",
+      "size_bytes": 892715
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Wilson spider transformation in underdark"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

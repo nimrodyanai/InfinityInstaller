@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "derats_todd",
+  "name": "Derat's Todd",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Derat's Todd (Derats_Todd). Discovered via BIO public index; pinned from official host.",
+  "version": "v9.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Todd"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/Todd/releases/download/v9.1/Derats_Todd-v9.1.iemod",
+      "github_repo": "Deratiseur/Todd",
+      "release_tag": "v9.1",
+      "asset_glob": "Derats_Todd-v9.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "0523ffb6bdff404f4bfa4eac5bcf77a88206b6327139eb67b58c7b2b64a6f4e8",
+      "size_bytes": 1257284
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Todd the super tester guy"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 177 target = 1 parameter1 = 6  parameter2 = 5 timing = 2 insert_point = 50 STR_VAR resource = pxpacha1 END"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

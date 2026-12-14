@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "searchguild",
+  "name": "Detective Guild of Athkatla",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Austin-BG"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Detective Guild of Athkatla (searchguild). Discovered via BIO public index; pinned from official host.",
+  "version": "v.1.5.4",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Austin-BG/SearchGuild"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Austin-BG/SearchGuild/releases/download/v.1.5.4/detective-guild-of-athkatla-1.5.4.iemod",
+      "github_repo": "Austin-BG/SearchGuild",
+      "release_tag": "v.1.5.4",
+      "asset_glob": "detective-guild-of-athkatla-1.5.4.iemod",
+      "archive_type": "iemod",
+      "sha256": "2b3574c8974374cd2e239ba955e2e98f000f230fbe09c736e13ac0767ce944d3",
+      "size_bytes": 19019273
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Detective Guild of Athkatla (by Scheele, Alisia, Austin & Arcanecoast Team)"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "COPY ~%MOD_FOLDER%\\portraits\\Vanilla~ ~override"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

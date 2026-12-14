@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "id": "godcall",
+  "name": "Call of the Lost Goddess",
+  "publisher_id": "indie_github",
+  "authors": [
+    "AciferBG"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Call of the Lost Goddess (Godcall). Discovered via BIO public index; pinned from official host.",
+  "version": "v3.4",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/AciferBG/Call-of-the-Lost-Goddess"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/AciferBG/Call-of-the-Lost-Goddess/releases/download/v3.4/Call_of_the_lost_goddess_V_3.4.zip",
+      "github_repo": "AciferBG/Call-of-the-Lost-Goddess",
+      "release_tag": "v3.4",
+      "asset_glob": "Call_of_the_lost_goddess_V_3.4.zip",
+      "archive_type": "zip",
+      "sha256": "cff2132c1c550633d01b35ac1f2edf76d38a99c19eb98c3d3fce5bbb7bfaf6c3",
+      "size_bytes": 334170143
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Call Of The Lost Goddess"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "EXTEND_TOP ~%summon%.bcs~ ~godcall/scripts/abyss_inner_planes_summon_failure.baf"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "EXTEND_TOP ~%summon%.bcs~ ~godcall/scripts/abyss_summon_animals.baf"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "EXTEND_TOP ~%summon%.bcs~ ~godcall/scripts/abyss_summon_monsters.baf"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "EXTEND_TOP ~%area%.bcs~ ~godcall/scripts/Nabassu_death_gaze.baf"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "EXTEND_BOTTOM ~%area%.bcs~ ~godcall/scripts/rescue_timer_waukeen.baf"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "EXTEND_BOTTOM ~%area%.bcs~ ~godcall/scripts/abyss_spell_effects.baf"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "EXTEND_BOTTOM ~%area%.bcs~ ~godcall/scripts/Hephernaan.baf"
+      }
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Install portraits for the major NPCs of the mod"
+      }
+    },
+    {
+      "designated": 200,
+      "name": {
+        "en": "Install AI voiceover for major NPCs of the mod (mostly in English)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

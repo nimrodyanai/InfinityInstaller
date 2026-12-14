@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "kinfriendship",
+  "name": "M'Khiin Friendship",
+  "publisher_id": "indie_github",
+  "authors": [
+    "dark0dave"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "bio_discovery"
+  ],
+  "summary": "M'Khiin Friendship (kinfriendship). Discovered via BIO public index; pinned from official host.",
+  "version": "V1.4",
+  "supported_games": [
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/dark0dave/M-khiin-Friendship"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/dark0dave/M-khiin-Friendship/archive/refs/tags/V1.4.zip",
+      "github_repo": "dark0dave/M-khiin-Friendship",
+      "release_tag": "V1.4",
+      "asset_glob": "V1.4.zip",
+      "archive_type": "zip",
+      "sha256": "9fa5e4edba01bbc20a5623e6ed890ffb4b5e75d9c93bf714b8955223c3ba4179",
+      "size_bytes": 1310083
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "We need every fighter we can get. Even a goblin."
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

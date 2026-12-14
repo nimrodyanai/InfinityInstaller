@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "alassa",
+  "name": "Alassa NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Alassa NPC (alassa). Discovered via BIO public index; pinned from official host.",
+  "version": "v4.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/1D_NPC_Alassa"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/1D_NPC_Alassa/releases/download/v4.1/alassa-v4.1.iemod",
+      "github_repo": "Plutonium-X/1D_NPC_Alassa",
+      "release_tag": "v4.1",
+      "asset_glob": "alassa-v4.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "7e35c747cd283465e2689fa238e7e23d99d4412b514576f2b7ebe2fd4e1aa81e",
+      "size_bytes": 2324696
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Alassa NPC"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

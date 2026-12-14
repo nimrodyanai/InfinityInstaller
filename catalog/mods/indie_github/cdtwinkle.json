@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "cdtwinkle",
+  "name": "Make Twinkle a True 'Defender' Weapon",
+  "publisher_id": "indie_github",
+  "authors": [
+    "CamDawg"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items",
+    "bio_discovery"
+  ],
+  "summary": "Make Twinkle a True 'Defender' Weapon (cdtwinkle). Discovered via BIO public index; pinned from official host.",
+  "version": "v1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/CamDawg/Twinkle_Defender"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/CamDawg/Twinkle_Defender/releases/download/v1/cdtwinkle-v1.exe",
+      "github_repo": "CamDawg/Twinkle_Defender",
+      "release_tag": "v1",
+      "asset_glob": "cdtwinkle-v1.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "fba39c0ea9486e5c5d92ef4c099169bb8cbd1caa166b0f699c146730ed032252",
+      "size_bytes": 2174781,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/CamDawg/Twinkle_Defender/releases/download/v1/lin-cdtwinkle-v1.zip",
+      "github_repo": "CamDawg/Twinkle_Defender",
+      "release_tag": "v1",
+      "asset_glob": "lin-cdtwinkle-v1.zip",
+      "archive_type": "zip",
+      "sha256": "d169f107229694b1da56e614f5e602879456d307f714f6e0c46af09a565302ce",
+      "size_bytes": 82813,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/CamDawg/Twinkle_Defender/releases/download/v1/mac-cdtwinkle-v1.zip",
+      "github_repo": "CamDawg/Twinkle_Defender",
+      "release_tag": "v1",
+      "asset_glob": "mac-cdtwinkle-v1.zip",
+      "archive_type": "zip",
+      "sha256": "7c62edf14e552c576d4b04ba47b9dd1c3b2a2afc00515e480f09ee8adbf86995",
+      "size_bytes": 1353107,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Make Twinkle a True 'Defender' Weapon"
+      },
+      "label": "cd_make_twinkle_a_defender",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

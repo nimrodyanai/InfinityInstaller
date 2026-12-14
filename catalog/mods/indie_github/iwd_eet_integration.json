@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "id": "iwd_eet_integration",
+  "name": "IWD EET Integration",
+  "publisher_id": "indie_github",
+  "authors": [
+    "subtledoctor"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "ui",
+    "bio_discovery"
+  ],
+  "summary": "IWD EET Integration (IWD_EET_integration). Discovered via BIO public index; pinned from official host.",
+  "version": "1.2.1",
+  "supported_games": [
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/subtledoctor/IWD_EET_Integration"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/subtledoctor/IWD_EET_Integration/archive/refs/tags/1.2.1.zip",
+      "github_repo": "subtledoctor/IWD_EET_Integration",
+      "release_tag": "1.2.1",
+      "asset_glob": "1.2.1.zip",
+      "archive_type": "zip",
+      "sha256": "73be00797c46b756c8357073c1d9048c0fc204716c6b0b583977bd1b813abe2f",
+      "size_bytes": 5911918
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "Add IWD Campaigns to the EET Menu"
+      },
+      "label": "D5_TIPUN_IWD_CAMPAIGNS"
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Adjust IWD1 XP for Full Campaign"
+      },
+      "label": "D5_IWD1_CAMPAIGN_XP"
+    },
+    {
+      "designated": 115,
+      "name": {
+        "en": "Adjust IWD1 Creature Stats for Full Campaign"
+      },
+      "label": "D5_IWD1_CREATURE_STATS"
+    },
+    {
+      "designated": 130,
+      "name": {
+        "en": "Adjust IWD2 XP for Full Campaign"
+      },
+      "label": "D5_IWD2_CAMPAIGN_XP"
+    },
+    {
+      "designated": 135,
+      "name": {
+        "en": "Adjust IWD2 Creature Stats for Full Campaign"
+      },
+      "label": "D5_IWD2_CREATURE_STATS"
+    },
+    {
+      "designated": 150,
+      "name": {
+        "en": "Add HoW access to BG2"
+      },
+      "label": "D5_HOW_SOA_INTEGRATION"
+    },
+    {
+      "designated": 155,
+      "name": {
+        "en": "Remove Overpowered Items from HoW"
+      },
+      "label": "D5_HOW_OP_ITEMS"
+    },
+    {
+      "designated": 160,
+      "name": {
+        "en": "Add IWD1 Easter Egg Content to BG2"
+      },
+      "label": "D5_IWD1_SOA_INTEGRATION"
+    },
+    {
+      "designated": 180,
+      "name": {
+        "en": "Play NWN after the IWD1 Campaign"
+      },
+      "label": "D5_IWD1_NWN_INTEGRATION"
+    },
+    {
+      "designated": 190,
+      "name": {
+        "en": "Overwrite Some Items with SD Versions"
+      },
+      "label": "D5_IWD1_ITEMS"
+    },
+    {
+      "designated": 191,
+      "name": {
+        "en": "Adjust IWD Random Drops"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

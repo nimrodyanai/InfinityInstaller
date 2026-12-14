@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "mystra",
+  "name": "Pr\u00eatre de Mystra",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Plutonium-X"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Pr\u00eatre de Mystra (Mystra). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/KIT_Mystra"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Plutonium-X/KIT_Mystra/releases/download/v2.1/Mystra.iemod",
+      "github_repo": "Plutonium-X/KIT_Mystra",
+      "release_tag": "v2.1",
+      "asset_glob": "Mystra.iemod",
+      "archive_type": "iemod",
+      "sha256": "348a483e0f263746d5ac8a154aa8b575bf999cf302c8f586872c42102b659470",
+      "size_bytes": 14071
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 0"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

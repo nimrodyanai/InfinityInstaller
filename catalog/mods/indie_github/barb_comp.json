@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "barb_comp",
+  "name": "Barbarian Companion: Overpowered Edition",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Endarire"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Barbarian Companion: Overpowered Edition (Barb_Comp). Discovered via BIO public index; pinned from official host.",
+  "version": "1.01",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Endarire/Diablo-II-Barbarian-Companion-for-BG2-Overpowered-Edition"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Endarire/Diablo-II-Barbarian-Companion-for-BG2-Overpowered-Edition/releases/download/1.01/Diablo.II.Barbarian.Companion.for.BGIIEE.EET.1.01.zIp",
+      "github_repo": "Endarire/Diablo-II-Barbarian-Companion-for-BG2-Overpowered-Edition",
+      "release_tag": "1.01",
+      "asset_glob": "Diablo.II.Barbarian.Companion.for.BGIIEE.EET.1.01.zIp",
+      "archive_type": "zip",
+      "sha256": "8b732e14db87998af6b6a804d170c0df97a8463acbd7b24a61fd2973cb2da247",
+      "size_bytes": 202240283
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "customs",
+  "name": "Customs",
+  "publisher_id": "indie_github",
+  "authors": [
+    "cgordon"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Customs (customs). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.rb",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/cgordon/customs"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/cgordon/customs/releases/download/v0.rb/customs.zip",
+      "github_repo": "cgordon/customs",
+      "release_tag": "v0.rb",
+      "asset_glob": "customs.zip",
+      "archive_type": "zip",
+      "sha256": "428c5d3e2e92739a62adb8a80162cf88efe24029ab6adbf363f44ae6dd353393",
+      "size_bytes": 3727968
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Sword Coast Customs Core Component"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Remove Ashideena from the game"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Remove or relocate Ashideena",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Relocate Ashideena to later in the game"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Remove or relocate Ashideena",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Remove Varscona from the game"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Remove or relocate Varscona",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Relocate Varscona to later in the game"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Remove or relocate Varscona",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}
