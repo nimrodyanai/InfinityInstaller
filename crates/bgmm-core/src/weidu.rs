@@ -806,7 +806,11 @@ pub fn plan_smoke_install(
             .map(|c| c.default_force_components(id))
             .unwrap_or_else(|| vec![0]);
         let mut batch = smoke_batch_for(id, preferred_language, &langs, &defaults, force_defaults);
-        if let Some(rel) = download::find_staged_tp2_rel(game_dir, id) {
+        let aliases = catalog
+            .as_ref()
+            .map(|c| download::mod_tp2_aliases(c, id))
+            .unwrap_or_default();
+        if let Some(rel) = download::find_staged_tp2_rel(game_dir, id, &aliases) {
             batch.tp2_rel_path = rel;
             notes.push(format!(
                 "mod `{id}` language --language {} (--use-lang {}) via {}; force={} comps={:?}; staged tp2 {}",
@@ -1600,7 +1604,8 @@ pub fn install_mods(
                 continue;
             }
         }
-        if let Some(rel) = download::find_staged_tp2_rel(game_dir, &batch.mod_id) {
+        let aliases = download::mod_tp2_aliases(&bundle, &batch.mod_id);
+        if let Some(rel) = download::find_staged_tp2_rel(game_dir, &batch.mod_id, &aliases) {
             batch.tp2_rel_path = rel;
         }
     }
