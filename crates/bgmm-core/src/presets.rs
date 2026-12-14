@@ -3,10 +3,15 @@
 //! Seed lists follow common community EET shapes (Vanilla+/Light, Recommended
 //! content, Large EET, Complete+-style) but are clipped to catalog-reviewed
 //! mods and sanitized against hard conflicts / unmet requires.
+//!
+//! **Maximum mods** starts from every catalog-reviewed id and uses the same
+//! sanitize path (expand requires, honor compatibility `preferred`).
+
+use std::sync::OnceLock;
 
 use serde::{Deserialize, Serialize};
 
-use crate::catalog::CatalogBundle;
+use crate::catalog::{CatalogBundle, CatalogFilter};
 use crate::error::Result;
 use crate::resolve::{analyze_selection, ConflictDecision};
 
@@ -19,7 +24,13 @@ pub struct MegaModPreset {
 }
 
 /// Built-in presets (id `none` is UI-only and not listed here).
+/// Cached — Maximum sanitizes the full catalog once per process.
 pub fn builtin_presets() -> Vec<MegaModPreset> {
+    static PRESETS: OnceLock<Vec<MegaModPreset>> = OnceLock::new();
+    PRESETS.get_or_init(build_builtin_presets).clone()
+}
+
+fn build_builtin_presets() -> Vec<MegaModPreset> {
     vec![
         MegaModPreset {
             id: "light".into(),
@@ -46,7 +57,24 @@ pub fn builtin_presets() -> Vec<MegaModPreset> {
             mod_ids: sanitize_preset("EET", COMPLETE_PLUS_SEED)
                 .expect("complete_plus preset must validate"),
         },
+        MegaModPreset {
+            id: "maximum".into(),
+            label: "Maximum mods".into(),
+            summary: "Every catalog-reviewed mod that can coexist without hard conflicts — requirements expanded, compatibility preferred sides kept.".into(),
+            mod_ids: sanitize_maximum_preset("EET").expect("maximum preset must validate"),
+        },
     ]
+}
+
+/// All catalog-reviewed mod ids, sanitized like other presets.
+pub fn sanitize_maximum_preset(game: &str) -> Result<Vec<String>> {
+    let catalog_ids: Vec<String> = CatalogBundle::load_embedded()?
+        .summaries(&CatalogFilter::default())
+        .into_iter()
+        .map(|m| m.id)
+        .collect();
+    let seed: Vec<&str> = catalog_ids.iter().map(String::as_str).collect();
+    sanitize_preset(game, &seed)
 }
 
 const LIGHT_SEED: &[&str] = &[
@@ -394,5 +422,46 @@ mod tests {
                 "light missing {id}"
             );
         }
+    }
+
+    #[test]
+    fn maximum_is_largest_conflict_free_preset() {
+        let presets = builtin_presets();
+        let maximum = presets.iter().find(|p| p.id == "maximum").unwrap();
+        let complete = presets.iter().find(|p| p.id == "complete_plus").unwrap();
+        let catalog_len = CatalogBundle::load_embedded()
+            .unwrap()
+            .summaries(&CatalogFilter::default())
+            .len();
+        eprintln!(
+            "preset sizes: {}",
+            presets
+                .iter()
+                .map(|p| format!("{}={}", p.id, p.mod_ids.len()))
+                .collect::<Vec<_>>()
+                .join(", ")
+        );
+        eprintln!(
+            "maximum={}/{} catalog-reviewed (complete_plus={})",
+            maximum.mod_ids.len(),
+            catalog_len,
+            complete.mod_ids.len()
+        );
+        assert!(
+            maximum.mod_ids.len() > complete.mod_ids.len(),
+            "maximum ({}) should exceed complete_plus ({})",
+            maximum.mod_ids.len(),
+            complete.mod_ids.len()
+        );
+        assert!(
+            maximum.mod_ids.len() <= catalog_len,
+            "maximum cannot exceed catalog size"
+        );
+        assert!(
+            maximum.mod_ids.len() >= catalog_len / 2,
+            "maximum unexpectedly dropped most of the catalog: {}/{}",
+            maximum.mod_ids.len(),
+            catalog_len
+        );
     }
 }

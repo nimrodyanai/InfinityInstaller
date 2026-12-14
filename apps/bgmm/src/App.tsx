@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
 
@@ -241,6 +241,161 @@ function sameIdSet(a: Iterable<string>, b: Iterable<string>): boolean {
   return left.every((id, i) => id === right[i]);
 }
 
+const EMPTY_CONFLICTS: ConflictHit[] = [];
+const EMPTY_REQUIRES: RequireHit[] = [];
+
+type CatalogModRowProps = {
+  mod: ModSummary;
+  isInstalled: boolean;
+  isChecked: boolean;
+  focused: boolean;
+  busy: boolean;
+  rowConflicts: ConflictHit[];
+  rowRequires: RequireHit[];
+  selected: Set<string>;
+  modLabel: (id: string) => string;
+  onToggle: (id: string) => void | Promise<void>;
+  onSelectRequired: (subjectId: string, depId: string) => void | Promise<void>;
+  onSkip: (skipModId: string, ruleId?: string | null) => void | Promise<void>;
+};
+
+/** Memoized row — mega-mod applies update hundreds of checkboxes; avoid rebuilding unchanged rows. */
+const CatalogModRow = memo(function CatalogModRow({
+  mod: m,
+  isInstalled,
+  isChecked,
+  focused,
+  busy,
+  rowConflicts,
+  rowRequires,
+  selected,
+  modLabel,
+  onToggle,
+  onSelectRequired,
+  onSkip,
+}: CatalogModRowProps) {
+  return (
+    <div
+      data-mod-id={m.id}
+      className={focused ? "mod-row mod-row-focus" : "mod-row"}
+    >
+      <label className="mod-row-main">
+        <input
+          type="checkbox"
+          checked={isChecked}
+          onChange={() => void onToggle(m.id)}
+        />
+        <div>
+          <div className="mod-title">
+            {m.name} <span className="pill">{m.publisher_id}</span>{" "}
+            <span className="pill muted">{m.primary_category}</span>
+            {isInstalled && <span className="pill ok">installed</span>}
+            {isInstalled && !isChecked && (
+              <span className="pill warn">will uninstall</span>
+            )}
+            {!isInstalled && isChecked && (
+              <span className="pill accent">will install</span>
+            )}
+            {rowRequires.length > 0 && (
+              <span className="pill warn">needs dependency</span>
+            )}
+            {rowConflicts.length > 0 && (
+              <span className="pill warn">conflict</span>
+            )}
+          </div>
+          <div className="muted small">
+            {m.id} · {m.version} · {m.supported_games.join(", ")}
+          </div>
+          <div className="small">{m.summary}</div>
+        </div>
+      </label>
+      {rowRequires.map((r) => (
+        <div
+          key={r.rule_id}
+          className="inline-conflict"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="conflict-title">
+            Needs {r.missing_any_of.length > 1 ? "one of" : ""}{" "}
+            {r.missing_any_of.map((dep, i) => (
+              <span key={dep}>
+                {i > 0 ? " or " : ""}
+                <code>{dep}</code>
+              </span>
+            ))}
+          </div>
+          <p className="small">{r.reason}</p>
+          <div className="row">
+            {r.missing_any_of.map((dep) => (
+              <button
+                key={dep}
+                type="button"
+                className="primary"
+                disabled={busy || selected.has(dep)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  void onSelectRequired(m.id, dep);
+                }}
+              >
+                Select {modLabel(dep)}
+              </button>
+            ))}
+            <button
+              type="button"
+              className="secondary"
+              disabled={busy}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                void onSkip(m.id, r.rule_id);
+              }}
+            >
+              {r.skip_subject_action.label}
+            </button>
+          </div>
+        </div>
+      ))}
+      {rowConflicts.map((c) => (
+        <div
+          key={c.rule_id}
+          className="inline-conflict"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="conflict-title">
+            Conflicts with{" "}
+            <code>{c.left_mod === m.id ? c.right_mod : c.left_mod}</code>
+          </div>
+          <p className="small">{c.reason}</p>
+          <div className="row">
+            {c.actions.map((a) => (
+              <button
+                key={a.label}
+                type="button"
+                className={
+                  c.preferred &&
+                  ((c.preferred === "left" && a.keep_mod_id === c.left_mod) ||
+                    (c.preferred === "right" && a.keep_mod_id === c.right_mod))
+                    ? "primary"
+                    : "secondary"
+                }
+                disabled={busy}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  void onSkip(a.skip_mod_id, c.rule_id);
+                }}
+              >
+                {a.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+});
+
 function App() {
   const [tab, setTab] = useState<TabId>("paths");
   const [info, setInfo] = useState<AppInfo | null>(null);
@@ -267,6 +422,9 @@ function App() {
   const [activePresetId, setActivePresetId] = useState("none");
   /** Skip one divergence check after applying a preset programmatically. */
   const presetApplyRef = useRef(false);
+  /** `applySelection` already ran analyze — skip the selection useEffect once. */
+  const skipAnalysisEffectRef = useRef(0);
+  const analysisDebounceRef = useRef<number | null>(null);
   /** Rule ids already rendered inline in the mod list (bottom panel skips these). */
   const [inlineConflictRuleIds, setInlineConflictRuleIds] = useState<
     Set<string>
@@ -374,10 +532,30 @@ function App() {
   }, [query, publisher, category, gameFilter]);
 
   // Keep Compatibility in sync whenever selection changes (same tab).
+  // Debounced so rapid checkbox toggles coalesce; skipped when applySelection
+  // already performed a single analyze for a batch update (mega-mod / unselect).
   useEffect(() => {
     if (!config) return;
+    if (skipAnalysisEffectRef.current > 0) {
+      skipAnalysisEffectRef.current -= 1;
+      return;
+    }
     const ids = config.selected_mod_ids;
-    void refreshAnalysis(ids, conflictDecisions, activeGame);
+    const decisions = conflictDecisions;
+    const game = activeGame;
+    if (analysisDebounceRef.current != null) {
+      window.clearTimeout(analysisDebounceRef.current);
+    }
+    analysisDebounceRef.current = window.setTimeout(() => {
+      analysisDebounceRef.current = null;
+      void refreshAnalysis(ids, decisions, game);
+    }, 120);
+    return () => {
+      if (analysisDebounceRef.current != null) {
+        window.clearTimeout(analysisDebounceRef.current);
+        analysisDebounceRef.current = null;
+      }
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     config?.selected_mod_ids?.join("\0"),
@@ -484,6 +662,9 @@ function App() {
     opts?: { openedBy?: string; afterDepOf?: string },
   ): Promise<SelectionAnalysis | null> {
     if (!config) return null;
+    // Batch: one config write + one analyze. Skip the selection useEffect so
+    // mega-mod applies and toggles do not double-invoke analyze_mod_selection.
+    skipAnalysisEffectRef.current += 1;
     const nextConfig = { ...config, selected_mod_ids: nextIds };
     setConfig(nextConfig);
     setConflictDecisions([]);
@@ -800,6 +981,7 @@ function App() {
     presetApplyRef.current = true;
     setActivePresetId(presetId);
     setBusy(true);
+    setStatus(`Applying ${preset.label}…`);
     try {
       await applySelection([...preset.mod_ids]);
       setStatus(
@@ -807,6 +989,21 @@ function App() {
       );
     } catch (e) {
       setActivePresetId("none");
+      setStatus(String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function unselectAllMods() {
+    if (!config) return;
+    presetApplyRef.current = true;
+    setActivePresetId("none");
+    setBusy(true);
+    try {
+      await applySelection([]);
+      setStatus("Cleared all mod selections.");
+    } catch (e) {
       setStatus(String(e));
     } finally {
       setBusy(false);
@@ -1195,24 +1392,34 @@ function App() {
             Choose mods for your copy. Missing a mod? Use Submit for review
             (right).
           </p>
-          <label className="field">
-            <span>
-              Default mega-mods
-              <InfoTip text="Curated community-style EET lists from the reviewed catalog. Picking one checks those mods; change any checkbox and this resets to None." />
-            </span>
-            <select
-              value={activePresetId}
-              disabled={busy}
-              onChange={(e) => void applyMegaPreset(e.target.value)}
+          <div className="mega-mod-bar">
+            <label className="field mega-mod-field">
+              <span>
+                Default mega-mods
+                <InfoTip text="Curated community-style EET lists from the reviewed catalog. Picking one checks those mods; change any checkbox and this resets to None. Maximum mods keeps every reviewed mod that can coexist (preferred conflict sides)." />
+              </span>
+              <select
+                value={activePresetId}
+                disabled={busy}
+                onChange={(e) => void applyMegaPreset(e.target.value)}
+              >
+                <option value="none">None</option>
+                {(facets?.presets ?? []).map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.label} ({p.mod_ids.length})
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button
+              type="button"
+              className="secondary mega-mod-unselect"
+              disabled={busy || selected.size === 0}
+              onClick={() => void unselectAllMods()}
             >
-              <option value="none">None</option>
-              {(facets?.presets ?? []).map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.label} ({p.mod_ids.length})
-                </option>
-              ))}
-            </select>
-          </label>
+              Unselect all
+            </button>
+          </div>
           {activePresetId !== "none" && (
             <p className="hint">
               {(facets?.presets ?? []).find((p) => p.id === activePresetId)
@@ -1298,144 +1505,27 @@ function App() {
             )}
           <div className="mod-list">
             {visibleMods.map((m) => {
-              const isInstalled = installedModIds.has(m.id);
               const isChecked = selected.has(m.id);
-              const rowConflicts = isChecked
-                ? (hardConflictsByMod.get(m.id) ?? [])
-                : [];
-              const rowRequires = isChecked
-                ? (requiresByMod.get(m.id) ?? [])
-                : [];
               return (
-                <div
+                <CatalogModRow
                   key={m.id}
-                  data-mod-id={m.id}
-                  className={
-                    focusModId === m.id ? "mod-row mod-row-focus" : "mod-row"
+                  mod={m}
+                  isInstalled={installedModIds.has(m.id)}
+                  isChecked={isChecked}
+                  focused={focusModId === m.id}
+                  busy={busy}
+                  rowConflicts={
+                    isChecked ? (hardConflictsByMod.get(m.id) ?? []) : EMPTY_CONFLICTS
                   }
-                >
-                  <label className="mod-row-main">
-                    <input
-                      type="checkbox"
-                      checked={isChecked}
-                      onChange={() => void toggleMod(m.id)}
-                    />
-                    <div>
-                      <div className="mod-title">
-                        {m.name}{" "}
-                        <span className="pill">{m.publisher_id}</span>{" "}
-                        <span className="pill muted">{m.primary_category}</span>
-                        {isInstalled && (
-                          <span className="pill ok">installed</span>
-                        )}
-                        {isInstalled && !isChecked && (
-                          <span className="pill warn">will uninstall</span>
-                        )}
-                        {!isInstalled && isChecked && (
-                          <span className="pill accent">will install</span>
-                        )}
-                        {rowRequires.length > 0 && (
-                          <span className="pill warn">needs dependency</span>
-                        )}
-                        {rowConflicts.length > 0 && (
-                          <span className="pill warn">conflict</span>
-                        )}
-                      </div>
-                      <div className="muted small">
-                        {m.id} · {m.version} · {m.supported_games.join(", ")}
-                      </div>
-                      <div className="small">{m.summary}</div>
-                    </div>
-                  </label>
-                  {rowRequires.map((r) => (
-                    <div
-                      key={r.rule_id}
-                      className="inline-conflict"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <div className="conflict-title">
-                        Needs{" "}
-                        {r.missing_any_of.length > 1 ? "one of" : ""}{" "}
-                        {r.missing_any_of.map((dep, i) => (
-                          <span key={dep}>
-                            {i > 0 ? " or " : ""}
-                            <code>{dep}</code>
-                          </span>
-                        ))}
-                      </div>
-                      <p className="small">{r.reason}</p>
-                      <div className="row">
-                        {r.missing_any_of.map((dep) => (
-                          <button
-                            key={dep}
-                            type="button"
-                            className="primary"
-                            disabled={busy || selected.has(dep)}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              void selectRequiredMod(m.id, dep);
-                            }}
-                          >
-                            Select {modLabel(dep)}
-                          </button>
-                        ))}
-                        <button
-                          type="button"
-                          className="secondary"
-                          disabled={busy}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            void applySkip(m.id, r.rule_id);
-                          }}
-                        >
-                          {r.skip_subject_action.label}
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                  {rowConflicts.map((c) => (
-                    <div
-                      key={c.rule_id}
-                      className="inline-conflict"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <div className="conflict-title">
-                        Conflicts with{" "}
-                        <code>
-                          {c.left_mod === m.id ? c.right_mod : c.left_mod}
-                        </code>
-                      </div>
-                      <p className="small">{c.reason}</p>
-                      <div className="row">
-                        {c.actions.map((a) => (
-                          <button
-                            key={a.label}
-                            type="button"
-                            className={
-                              c.preferred &&
-                              ((c.preferred === "left" &&
-                                a.keep_mod_id === c.left_mod) ||
-                                (c.preferred === "right" &&
-                                  a.keep_mod_id === c.right_mod))
-                                ? "primary"
-                                : "secondary"
-                            }
-                            disabled={busy}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              void applySkip(a.skip_mod_id, c.rule_id);
-                            }}
-                          >
-                            {a.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                  rowRequires={
+                    isChecked ? (requiresByMod.get(m.id) ?? []) : EMPTY_REQUIRES
+                  }
+                  selected={selected}
+                  modLabel={modLabel}
+                  onToggle={toggleMod}
+                  onSelectRequired={selectRequiredMod}
+                  onSkip={applySkip}
+                />
               );
             })}
           </div>
