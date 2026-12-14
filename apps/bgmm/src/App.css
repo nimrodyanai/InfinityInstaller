@@ -413,6 +413,48 @@ button .info-tip-btn {
   border: 1px solid #b7d0be;
 }
 
+.link-health .linkish,
+button.linkish {
+  appearance: none;
+  background: none;
+  border: none;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(21, 32, 41, 0.45);
+}
+
+.modal {
+  width: min(32rem, 100%);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1.1rem 1.2rem 1.2rem;
+}
+
+.modal h2 {
+  margin-top: 0;
+}
+
+.modal .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
 .detect-list {
   display: grid;
   gap: 0.4rem;

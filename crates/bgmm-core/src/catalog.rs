@@ -47,7 +47,24 @@ pub struct CatalogFilter {
     pub query: Option<String>,
     pub publisher_id: Option<String>,
     pub category_id: Option<String>,
+    /// Exact game-tag match (`BGEE` / `BG2EE` / `EET` / `SOD`) within the Active-copy set.
     pub game: Option<String>,
+    /// Active copy folder: `BGEE` or `BG2EE`. Constrains the catalog to compatible tags.
+    /// - `BGEE`: keep mods tagged `BGEE` or `SOD` (hide BG2EE-only / EET-only).
+    /// - `BG2EE` (default): keep mods tagged `BG2EE` or `EET`.
+    pub active_copy: Option<String>,
+}
+
+/// Whether a mod's `supported_games` tags are valid for the Active copy target.
+pub fn supports_active_copy(supported_games: &[String], active_copy: &str) -> bool {
+    match active_copy {
+        "BGEE" | "SOD" => supported_games
+            .iter()
+            .any(|g| g.eq_ignore_ascii_case("BGEE") || g.eq_ignore_ascii_case("SOD")),
+        _ => supported_games
+            .iter()
+            .any(|g| g.eq_ignore_ascii_case("BG2EE") || g.eq_ignore_ascii_case("EET")),
+    }
 }
 
 impl CatalogBundle {
@@ -124,6 +141,11 @@ impl CatalogBundle {
                 }
                 if let Some(cat) = &filter.category_id {
                     if &primary_category != cat {
+                        return None;
+                    }
+                }
+                if let Some(active) = &filter.active_copy {
+                    if !supports_active_copy(&supported_games, active) {
                         return None;
                     }
                 }
@@ -477,6 +499,38 @@ mod tests {
         assert!(eet.iter().any(|m| m.id == "eet"));
         CatalogBundle::ensure_reviewed("dlcmerger").unwrap();
         assert!(CatalogBundle::ensure_reviewed("not-a-real-mod").is_err());
+    }
+
+    #[test]
+    fn active_copy_bgee_hides_bg2_and_eet_only() {
+        assert!(supports_active_copy(
+            &["BGEE".into(), "SOD".into(), "EET".into()],
+            "BGEE"
+        ));
+        assert!(supports_active_copy(&["SOD".into()], "BGEE"));
+        assert!(!supports_active_copy(&["BG2EE".into(), "EET".into()], "BGEE"));
+        assert!(!supports_active_copy(&["EET".into()], "BGEE"));
+
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let bgee = bundle.summaries(&CatalogFilter {
+            active_copy: Some("BGEE".into()),
+            ..CatalogFilter::default()
+        });
+        assert!(bgee.iter().all(|m| supports_active_copy(&m.supported_games, "BGEE")));
+        assert!(bgee.iter().any(|m| m.id == "bg1npc"));
+        assert!(!bgee.iter().any(|m| m.id == "eet"), "EET-only must be hidden for BG:EE");
+        assert!(
+            !bgee.iter().any(|m| m.id == "ascension"),
+            "BG2EE+EET Ascension must be hidden for BG:EE"
+        );
+
+        let bg2 = bundle.summaries(&CatalogFilter {
+            active_copy: Some("BG2EE".into()),
+            ..CatalogFilter::default()
+        });
+        assert!(bg2.iter().any(|m| m.id == "eet"));
+        assert!(bg2.iter().any(|m| m.id == "ascension"));
+        assert!(bg2.iter().any(|m| m.id == "bg1npc"), "EET-tagged BG1 mods stay for BG2EE");
     }
 
     #[test]

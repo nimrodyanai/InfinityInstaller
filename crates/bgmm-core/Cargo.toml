@@ -22,7 +22,7 @@ sevenz_rust = { version = "0.6.1", package = "sevenz-rust" }
 sha2 = "0.11.3"
 tar = "0.4.46"
 thiserror = "1"
-ureq = "2.12"
+ureq = { version = "2.12", features = ["json"] }
 uuid = { version = "1", features = ["v4", "serde"] }
 walkdir = "2.5"
 zip = "2"
