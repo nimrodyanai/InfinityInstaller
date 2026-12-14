@@ -5,6 +5,7 @@
 *.swp
 .DS_Store
 /catalog/.hash-cache/
+/catalog/review-queue/drafts/
 **/node_modules/
 **/dist/
 **/bgmm-data/

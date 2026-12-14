@@ -346,6 +346,19 @@ interface ReviewSubmission {
   notes?: string;
   status: string;
   submitted_at: string;
+  github_issue_url?: string | null;
+  report_method?: string | null;
+  report_draft_path?: string | null;
+}
+
+interface SubmitReviewResult {
+  submission: ReviewSubmission;
+  report: {
+    method: string;
+    url?: string | null;
+    path?: string | null;
+    message: string;
+  };
 }
 
 /** Backend `BgmmError::AntivirusLikelyBlocked` uses a stable `AV_BLOCK:` prefix. */
@@ -2136,7 +2149,7 @@ function App() {
   async function submitReview() {
     setBusy(true);
     try {
-      await invoke("submit_for_review", {
+      const result = await invoke<SubmitReviewResult>("submit_for_review", {
         officialDownloadUrl: reviewForm.official_download_url,
         homepageUrl: reviewForm.homepage_url || null,
         forumUrl: reviewForm.forum_url || null,
@@ -2144,8 +2157,13 @@ function App() {
         game: reviewForm.game,
         notes: reviewForm.notes || null,
       });
+      const reportBit = result.report.url
+        ? ` ${result.report.url}`
+        : result.report.path
+          ? ` Draft: ${result.report.path}`
+          : "";
       setStatus(
-        "Queued for review. This does not install the mod.",
+        `Queued locally and reported to maintainers (${result.report.method}). This does not install the mod.${reportBit}`,
       );
       setReviewForm({
         official_download_url: "",
@@ -3699,8 +3717,8 @@ function App() {
         <section className="panel panel-aside">
           <h2>Submit for review</h2>
           <p className="hint">
-            Ask the maintainer to review a mod for the catalog. This never
-            installs anything by itself.
+            Saves a local queue entry and opens a GitHub Issue for maintainers
+            (or a pasteable draft if offline). This never installs anything.
           </p>
           <div className="form-grid">
             <label className="field">

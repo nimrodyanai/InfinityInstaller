@@ -39,7 +39,12 @@
         "notes": { "type": "string" },
         "status": { "enum": ["pending", "needs_info", "accepted", "rejected"] },
         "submitted_at": { "type": "string", "format": "date-time" },
-        "reviewer_notes": { "type": "string" }
+        "reviewer_notes": { "type": "string" },
+        "github_issue_url": { "type": "string", "format": "uri" },
+        "report_method": {
+          "enum": ["github_issue_api", "gh_cli", "local_draft"]
+        },
+        "report_draft_path": { "type": "string", "minLength": 1 }
       }
     }
   }

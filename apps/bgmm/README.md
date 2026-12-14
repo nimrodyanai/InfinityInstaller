@@ -7,7 +7,7 @@ Portable Tauri v2 + React shell for clone-first BG:EE / BG2:EE / EET installs.
 
 - Single app binary (`bg-mod-manager`) + sibling `bgmm-data/` created on first run
 - Never writes into original Steam/GOG (or custom) game folders
-- Catalog-reviewed mods only; Submit-for-review is a queue, not an install path
+- Catalog-reviewed mods only; Submit-for-review writes a local queue and opens a GitHub Issue (not an install path)
 - **Copy destinations** (BGEE/BG2EE clone paths) auto-scan `WeiDU.log` — no separate “open profile” flow
 
 ## Develop

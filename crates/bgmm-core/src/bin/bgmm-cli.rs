@@ -230,7 +230,7 @@ fn run() -> bgmm_core::Result<()> {
             forum,
             notes,
         } => {
-            let entry = review::submit(
+            let result = review::submit(
                 &paths,
                 download_url,
                 homepage,
@@ -239,9 +239,18 @@ fn run() -> bgmm_core::Result<()> {
                 game,
                 notes,
             )?;
-            logger.info(&format!("review queued {}", entry.id));
-            println!("{}", serde_json::to_string_pretty(&entry)?);
+            logger.info(&format!(
+                "review queued {} via {}",
+                result.submission.id, result.report.method
+            ));
+            println!("{}", serde_json::to_string_pretty(&result)?);
             println!("note: submissions are NOT installable until catalog review");
+            if let Some(url) = result.report.url.as_ref() {
+                println!("maintainer report: {url}");
+            }
+            if let Some(path) = result.report.path.as_ref() {
+                println!("local draft: {path}");
+            }
         }
         Commands::WeiduSmoke {
             clone_game_dir,
