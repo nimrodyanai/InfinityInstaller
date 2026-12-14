@@ -6,7 +6,7 @@ This repository is owned by [`nimrodyanai`](https://github.com/nimrodyanai).
 
 ## License
 
-Infinity Installer **code and catalog metadata** are [MIT](LICENSE). That does **not** relicense anyone else's mods. Mod archives stay on official publisher hosts (G3, SHS, PPG, Artisan, Weasel, GitHub). This project never re-hosts those files and does not use EE Mod Setup as a source.
+Infinity Installer **code and catalog metadata** are [MIT](LICENSE). That does **not** relicense third-party mods, WeiDU, archives, or other upstream work. Mod archives remain under their authors' licenses and stay on official publisher hosts (G3, SHS, PPG, Artisan, Weasel, GitHub). This project never re-hosts those files and does not use EE Mod Setup as a source.
 
 ## Catalog policy
 
