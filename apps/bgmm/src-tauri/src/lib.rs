@@ -7,7 +7,9 @@ use bgmm_core::catalog::{CatalogBundle, CatalogFilter, ModSummary};
 use bgmm_core::clone::{clone_games, CloneRequest, CloneResult};
 use bgmm_core::config::AppConfig;
 use bgmm_core::detect::{detect_installs, DetectedInstall};
-use bgmm_core::game::{validate_game_folder, GameId, GameValidation, SourcePaths};
+use bgmm_core::game::{
+    validate_clone_destination, validate_game_folder, GameId, GameValidation, SourcePaths,
+};
 use bgmm_core::link_health::{
     self, load_cached_health, probe_catalog_links_with_progress, report_broken_links,
     BrokenLinkReportResult, LinkHealthSnapshot,
@@ -113,6 +115,26 @@ fn validate_game(path: String, game: String) -> Result<GameValidation, String> {
         other => return Err(format!("unsupported game id for folder validation: {other}")),
     };
     validate_game_folder(PathBuf::from(path).as_path(), id).map_err(map_err)
+}
+
+#[tauri::command]
+fn validate_clone_folder(
+    state: State<'_, AppState>,
+    path: String,
+    game: String,
+) -> Result<GameValidation, String> {
+    let id = match game.as_str() {
+        "BGEE" | "SOD" => GameId::Bgee,
+        "BG2EE" => GameId::Bg2ee,
+        other => return Err(format!("unsupported game id for clone validation: {other}")),
+    };
+    let sources = state
+        .config
+        .lock()
+        .map_err(|e| e.to_string())?
+        .sources
+        .clone();
+    validate_clone_destination(PathBuf::from(path).as_path(), id, &sources).map_err(map_err)
 }
 
 #[tauri::command]
@@ -473,6 +495,7 @@ pub fn run() {
             get_config,
             save_config,
             validate_game,
+            validate_clone_folder,
             detect_games,
             list_catalog,
             get_link_health,

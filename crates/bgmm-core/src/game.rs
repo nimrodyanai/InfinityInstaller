@@ -162,6 +162,98 @@ fn override_looks_dirty(game_dir: &Path) -> bool {
         .unwrap_or(false)
 }
 
+/// Validate a **copy destination** folder chosen by the user.
+///
+/// Accepts:
+/// - an empty directory (ready for Create / refresh copies), or
+/// - an existing EE game folder (already-cloned / prior copy).
+///
+/// Rejects non-empty folders that are not a valid EE install, and folders that
+/// match a configured original path.
+pub fn validate_clone_destination(
+    path: &Path,
+    expected: GameId,
+    sources: &SourcePaths,
+) -> Result<GameValidation> {
+    let mut messages = Vec::new();
+    if !path.is_dir() {
+        return Ok(GameValidation {
+            path: path.to_path_buf(),
+            game: expected.as_str().into(),
+            ok: false,
+            has_chitin_key: false,
+            has_engine_lua: false,
+            has_dialog_tlk: false,
+            has_sod_dlc: false,
+            looks_modded: false,
+            messages: vec![format!("not a directory: {}", path.display())],
+        });
+    }
+
+    // Never allow the original install to be used as the write target.
+    if assert_not_original(path, sources).is_err() {
+        return Ok(GameValidation {
+            path: path.to_path_buf(),
+            game: expected.as_str().into(),
+            ok: false,
+            has_chitin_key: false,
+            has_engine_lua: false,
+            has_dialog_tlk: false,
+            has_sod_dlc: false,
+            looks_modded: false,
+            messages: vec![
+                "copy folder must not be the same as an original game folder".into(),
+            ],
+        });
+    }
+
+    let is_empty = fs::read_dir(path)
+        .map(|mut d| d.next().is_none())
+        .unwrap_or(false);
+
+    if is_empty {
+        return Ok(GameValidation {
+            path: path.to_path_buf(),
+            game: expected.as_str().into(),
+            ok: true,
+            has_chitin_key: false,
+            has_engine_lua: false,
+            has_dialog_tlk: false,
+            has_sod_dlc: false,
+            looks_modded: false,
+            messages: vec!["empty — ready for Create / refresh copies".into()],
+        });
+    }
+
+    // Non-empty: must already look like a valid EE game (existing modded copy).
+    let mut game = validate_game_folder(path, expected)?;
+    if game.ok {
+        messages.push("existing game copy detected".into());
+        if game.looks_modded {
+            messages.push("already has mods (weidu.log / override)".into());
+        }
+        game.messages = messages;
+        return Ok(game);
+    }
+
+    messages.push(
+        "folder is not empty and is not a valid EE game install — pick an empty folder or an existing copy"
+            .into(),
+    );
+    messages.extend(game.messages);
+    Ok(GameValidation {
+        path: path.to_path_buf(),
+        game: expected.as_str().into(),
+        ok: false,
+        has_chitin_key: game.has_chitin_key,
+        has_engine_lua: game.has_engine_lua,
+        has_dialog_tlk: game.has_dialog_tlk,
+        has_sod_dlc: game.has_sod_dlc,
+        looks_modded: game.looks_modded,
+        messages,
+    })
+}
+
 /// Assert `candidate` is not equal to either original folder (clone-first safety).
 pub fn assert_not_original(candidate: &Path, sources: &SourcePaths) -> Result<()> {
     let canon = |p: &Path| fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf());
@@ -208,5 +300,21 @@ mod tests {
         assert!(v.ok);
         assert!(!v.looks_modded);
         let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn clone_dest_accepts_empty_and_rejects_junk() {
+        let root = temp_dir().join(format!("bgmm-clone-{}", uuid::Uuid::new_v4()));
+        let empty = root.join("empty");
+        let junk = root.join("junk");
+        fs::create_dir_all(&empty).unwrap();
+        fs::create_dir_all(&junk).unwrap();
+        fs::write(junk.join("notes.txt"), b"nope").unwrap();
+        let sources = SourcePaths::default();
+        let ok = validate_clone_destination(&empty, GameId::Bgee, &sources).unwrap();
+        assert!(ok.ok);
+        let bad = validate_clone_destination(&junk, GameId::Bgee, &sources).unwrap();
+        assert!(!bad.ok);
+        let _ = fs::remove_dir_all(root);
     }
 }

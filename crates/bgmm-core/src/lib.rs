@@ -32,7 +32,7 @@ pub use clone::{CloneProgress, CloneRequest, CloneResult};
 pub use config::AppConfig;
 pub use download::{prepare_mods_for_install, PrepareResult, PrepareStep};
 pub use error::{BgmmError, Result};
-pub use game::{GameId, GameValidation, SourcePaths};
+pub use game::{validate_clone_destination, GameId, GameValidation, SourcePaths};
 pub use link_health::{
     format_broken_link_report, load_cached_health, probe_catalog_links,
     probe_catalog_links_with_progress, report_broken_links, BrokenLinkReportResult,
