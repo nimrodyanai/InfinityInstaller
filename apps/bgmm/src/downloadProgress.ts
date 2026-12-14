@@ -22,12 +22,6 @@ export interface ModProgressItem {
   totalMb?: number;
   /** 0–100 when size is known during download. */
   percent?: number | null;
-  /**
-   * Monotonic order when this mod finished downloading (or was treated as
-   * download-done via cache / skip / fail). Drives per-mod list order — not
-   * alphabetical and not catalog seed order.
-   */
-  downloadDoneOrder?: number;
 }
 
 export interface InstallProgressState {
@@ -35,8 +29,6 @@ export interface InstallProgressState {
   prepareIndex: number;
   prepareTotal: number;
   active: boolean;
-  /** Next value for `downloadDoneOrder` when a mod leaves the download queue. */
-  nextDownloadDoneOrder: number;
 }
 
 export function emptyInstallProgress(): InstallProgressState {
@@ -45,7 +37,6 @@ export function emptyInstallProgress(): InstallProgressState {
     prepareIndex: 0,
     prepareTotal: 0,
     active: false,
-    nextDownloadDoneOrder: 0,
   };
 }
 
@@ -60,7 +51,6 @@ export function seedInstallProgress(modIds: string[]): InstallProgressState {
     prepareIndex: 0,
     prepareTotal: modIds.length,
     active: modIds.length > 0,
-    nextDownloadDoneOrder: 0,
   };
 }
 
@@ -81,50 +71,49 @@ const DOWNLOAD_DONE: ReadonlySet<ModInstallPhase> = new Set([
   "skipped",
 ]);
 
+const TERMINAL: ReadonlySet<ModInstallPhase> = new Set([
+  "installed",
+  "failed",
+  "skipped",
+]);
+
 /**
- * Per-mod list order for the Install progress dashboard:
- * 1. currently downloading / installing (active) at top
- * 2. still queued
- * 3. download finished, waiting to install — in download-finish order
- * 4. terminal (installed / failed / skipped) — same finish order
- *
- * Not alphabetical. Finishing a download appends that mod to the bottom
- * of the finished section so install tracking follows the same sequence.
+ * Move a mod to the bottom only when it finishes a pipeline phase:
+ * download complete → bottom; install/fail/skip complete → bottom again.
+ * Starting download/install does not jump the row to the top — unfinished
+ * work stays above, so the list stays sequential (not alphabetical).
  */
-export function pipelineRank(phase: ModInstallPhase): number {
-  switch (phase) {
-    case "downloading":
-    case "installing":
-      return 0;
-    case "queued":
-      return 1;
-    case "downloaded":
-      return 2;
-    case "installed":
-    case "failed":
-    case "skipped":
-      return 3;
-    default:
-      return 2;
+export function shouldMoveToBottomOnPhaseChange(
+  from: ModInstallPhase,
+  to: ModInstallPhase,
+): boolean {
+  if (from === to) return false;
+  // Download phase finished (first time we treat it as downloaded).
+  if (
+    to === "downloaded" &&
+    from !== "downloaded" &&
+    from !== "installing" &&
+    !TERMINAL.has(from)
+  ) {
+    return true;
   }
+  // Install (or abort) phase finished.
+  if (TERMINAL.has(to) && !TERMINAL.has(from)) {
+    return true;
+  }
+  return false;
 }
 
-export function orderItemsByPipeline(
+export function moveItemToBottom(
   items: ModProgressItem[],
+  id: string,
 ): ModProgressItem[] {
-  return items
-    .map((it, index) => ({ it, index }))
-    .sort((a, b) => {
-      const rankDiff = pipelineRank(a.it.phase) - pipelineRank(b.it.phase);
-      if (rankDiff !== 0) return rankDiff;
-      const ao = a.it.downloadDoneOrder;
-      const bo = b.it.downloadDoneOrder;
-      if (ao != null && bo != null && ao !== bo) return ao - bo;
-      if (ao != null && bo == null) return -1;
-      if (ao == null && bo != null) return 1;
-      return a.index - b.index;
-    })
-    .map(({ it }) => it);
+  const idx = items.findIndex((it) => it.id === id);
+  if (idx < 0 || idx === items.length - 1) return items;
+  const next = items.slice();
+  const [row] = next.splice(idx, 1);
+  next.push(row!);
+  return next;
 }
 
 function upsertItem(
@@ -142,19 +131,8 @@ function upsertItem(
           phase: "queued" as const,
         } satisfies ModProgressItem);
 
-  let nextDownloadDoneOrder = prev.nextDownloadDoneOrder ?? 0;
   const merged: ModProgressItem = { ...existing, ...patch };
-  // First time this mod counts as download-done → stamp finish order (bottom).
-  if (
-    DOWNLOAD_DONE.has(merged.phase) &&
-    existing.downloadDoneOrder == null &&
-    patch.downloadDoneOrder == null
-  ) {
-    merged.downloadDoneOrder = nextDownloadDoneOrder;
-    nextDownloadDoneOrder += 1;
-  }
-
-  const items =
+  let items =
     idx >= 0
       ? (() => {
           const next = prev.items.slice();
@@ -163,10 +141,13 @@ function upsertItem(
         })()
       : [...prev.items, merged];
 
+  if (shouldMoveToBottomOnPhaseChange(existing.phase, merged.phase)) {
+    items = moveItemToBottom(items, id);
+  }
+
   return {
     ...prev,
-    nextDownloadDoneOrder,
-    items: orderItemsByPipeline(items),
+    items,
   };
 }
 
