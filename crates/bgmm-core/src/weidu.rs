@@ -2969,6 +2969,7 @@ mod tests {
             bg2ee_original: None,
             bgee_clone: Some(bgee.clone()),
             bg2ee_clone: None,
+            mod_download_library: None,
         };
         assert_eq!(
             eet_sod_preflight_decision(&["eefixpack".into()], &sources),
@@ -3020,6 +3021,7 @@ mod tests {
             bg2ee_original: None,
             bgee_clone: Some(bgee),
             bg2ee_clone: None,
+            mod_download_library: None,
         };
         match eet_sod_preflight_decision(&["eet".into()], &sources) {
             EetSodPreflight::Fail { detail } => {
