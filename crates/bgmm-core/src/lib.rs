@@ -57,7 +57,8 @@ pub use resolve::{
 };
 pub use review::{ReviewReportResult, ReviewSubmission, SubmitReviewResult};
 pub use weidu::{
-    abort_remaining_mod_ids, abort_uninstall_targets, install_mods, uninstall_mods, InstallFailure,
-    InstallRunResult, UninstallRunResult, WeiduStdinSlot,
+    abort_remaining_mod_ids, abort_uninstall_targets, install_mods, mod_needs_bgee_path,
+    resolve_eet_bgee_path, uninstall_mods, weidu_extra_args_for_mod, InstallFailure,
+    InstallRunResult, UninstallRunResult, WeiduStdinSlot, EET_SOD_MOVIE_MARKER,
 };
 pub use weidulog::{InstalledComponent, WeiduLogSnapshot};
