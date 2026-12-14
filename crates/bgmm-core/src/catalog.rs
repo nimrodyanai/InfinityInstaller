@@ -1,11 +1,15 @@
 use std::fs;
 use std::path::Path;
+use std::sync::OnceLock;
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::error::{BgmmError, Result};
 use crate::paths::PortablePaths;
+
+/// Parsed once per process — full install prep used to re-parse on every mod.
+static EMBEDDED_CATALOG: OnceLock<CatalogBundle> = OnceLock::new();
 
 /// Embedded Milestone 0 compiled catalog (link-only, SHA-256 pins).
 pub const EMBEDDED_CATALOG_JSON: &str = include_str!("../../../catalog/dist/catalog.v1.json");
@@ -80,7 +84,13 @@ pub fn supports_active_copy(supported_games: &[String], active_copy: &str) -> bo
 
 impl CatalogBundle {
     pub fn load_embedded() -> Result<Self> {
-        parse_bundle(EMBEDDED_CATALOG_JSON)
+        if let Some(cached) = EMBEDDED_CATALOG.get() {
+            return Ok(cached.clone());
+        }
+        let parsed = parse_bundle(EMBEDDED_CATALOG_JSON)?;
+        Ok(EMBEDDED_CATALOG
+            .get_or_init(|| parsed.clone())
+            .clone())
     }
 
     pub fn load_with_cache(paths: &PortablePaths) -> Result<Self> {
@@ -93,15 +103,21 @@ impl CatalogBundle {
         parse_bundle(&text)
     }
 
+    /// True when `mod_id` is present in the embedded/loaded catalog (exact id).
+    pub fn has_mod_id(&self, mod_id: &str) -> bool {
+        self.mods
+            .iter()
+            .any(|m| m.get("id").and_then(|v| v.as_str()) == Some(mod_id))
+    }
+
     pub fn ensure_reviewed(mod_id: &str) -> Result<()> {
         let bundle = Self::load_embedded()?;
-        if bundle.summaries(&CatalogFilter {
-            query: Some(mod_id.to_string()),
-            ..CatalogFilter::default()
-        })
-        .into_iter()
-        .any(|m| m.id == mod_id)
-        {
+        bundle.ensure_mod_reviewed(mod_id)
+    }
+
+    /// Same gate as [`Self::ensure_reviewed`] without reloading the catalog.
+    pub fn ensure_mod_reviewed(&self, mod_id: &str) -> Result<()> {
+        if self.has_mod_id(mod_id) {
             Ok(())
         } else {
             Err(BgmmError::NotCatalogReviewed(mod_id.into()))
@@ -613,6 +629,12 @@ mod tests {
         assert!(eet.iter().any(|m| m.id == "eet"));
         CatalogBundle::ensure_reviewed("dlcmerger").unwrap();
         assert!(CatalogBundle::ensure_reviewed("not-a-real-mod").is_err());
+        assert!(bundle.has_mod_id("dlcmerger"));
+        assert!(!bundle.has_mod_id("not-a-real-mod"));
+        // Process-wide cache: second load must not re-parse a different instance identity-wise
+        // beyond Clone, but must succeed quickly and match size.
+        let again = CatalogBundle::load_embedded().unwrap();
+        assert_eq!(again.mods.len(), bundle.mods.len());
     }
 
     #[test]
