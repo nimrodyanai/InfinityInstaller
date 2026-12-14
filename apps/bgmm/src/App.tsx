@@ -240,6 +240,24 @@ interface ChangePlan {
   blocked: boolean;
 }
 
+/** Per-row choice on the post-uninstall Already installed screen. */
+type ReinstallChoice = "skip" | "reinstall";
+
+/**
+ * Install Confirm wizard: uninstall Confirm (when needed), then one
+ * Skip/Reinstall screen for remaining installed mods — not a prior mode picker.
+ */
+type InstallWizard =
+  | { step: "uninstall"; dryRun: boolean }
+  | {
+      step: "reinstall";
+      dryRun: boolean;
+      modIds: string[];
+      choices: Record<string, ReinstallChoice>;
+      /** Index of the last row the user changed individually (list order). */
+      lastTouchedIndex: number | null;
+    };
+
 interface ReviewSubmission {
   id: string;
   official_download_url: string;
@@ -500,6 +518,10 @@ function App() {
     [],
   );
   const [analysis, setAnalysis] = useState<SelectionAnalysis | null>(null);
+  /** Uninstall Confirm → Skip/Reinstall Confirm before Preview/Install. */
+  const [installWizard, setInstallWizard] = useState<InstallWizard | null>(
+    null,
+  );
   const [logs, setLogs] = useState("");
   const [queue, setQueue] = useState<ReviewSubmission[]>([]);
   const [reviewForm, setReviewForm] = useState({
@@ -1307,28 +1329,164 @@ function App() {
     }
   }
 
-  function uninstallComponents(): InstalledComponent[] {
+  function uninstallComponents(
+    reinstallIds: ReadonlySet<string> = new Set(),
+  ): InstalledComponent[] {
     if (!activeScan) return [];
-    // Only uninstall catalog-matched mods that are unchecked. Non-catalog
-    // (orphan) installs stay put until they are reviewed into the catalog.
+    // Catalog-matched unchecked mods uninstall. Reinstall choices also
+    // uninstall first (same ChangeSelection.uninstall modeling), then add.
+    // Non-catalog (orphan) installs stay put until reviewed into the catalog.
     return activeScan.weidu_log.components.filter((c) => {
       const catalogId = resolveComponentCatalogId(activeScan, c);
       if (!catalogId) return false;
-      return !selected.has(catalogId);
+      if (!selected.has(catalogId)) return true;
+      return reinstallIds.has(catalogId);
     });
   }
 
-  function additionsToInstall(): string[] {
+  function additionsToInstall(
+    reinstallIds: ReadonlySet<string> = new Set(),
+  ): string[] {
     if (!config) return [];
-    return config.selected_mod_ids.filter((id) => !installedModIds.has(id));
+    // Fresh selections plus explicit reinstalls (Skip leaves installed alone).
+    return config.selected_mod_ids.filter(
+      (id) => !installedModIds.has(id) || reinstallIds.has(id),
+    );
   }
 
-  async function buildChangePlan() {
+  /** Installed catalog mods still selected — candidates for Skip/Reinstall. */
+  function keptInstalledModIds(): string[] {
+    const kept = [...installedModIds].filter((id) => selected.has(id));
+    if (kept.length === 0) return [];
+    const keptSet = new Set(kept);
+    const order =
+      analysis?.install_order?.length
+        ? analysis.install_order
+        : (config?.selected_mod_ids ?? []);
+    const ordered = order.filter((id) => keptSet.has(id));
+    for (const id of kept) {
+      if (!ordered.includes(id)) ordered.push(id);
+    }
+    return ordered;
+  }
+
+  function uniqueUninstallModIds(
+    components: InstalledComponent[] = uninstallComponents(),
+  ): string[] {
+    if (!activeScan) return [];
+    const ids: string[] = [];
+    const seen = new Set<string>();
+    for (const c of components) {
+      const catalogId = resolveComponentCatalogId(activeScan, c) ?? c.mod_id;
+      if (seen.has(catalogId)) continue;
+      seen.add(catalogId);
+      ids.push(catalogId);
+    }
+    return ids;
+  }
+
+  function openReinstallStep(dryRun: boolean, modIds: string[]) {
+    const choices: Record<string, ReinstallChoice> = {};
+    for (const id of modIds) choices[id] = "skip";
+    setInstallWizard({
+      step: "reinstall",
+      dryRun,
+      modIds,
+      choices,
+      lastTouchedIndex: null,
+    });
+  }
+
+  /** Start Install Confirm: uninstall Confirm (if any), then Skip/Reinstall. */
+  function beginInstallConfirm(dryRun: boolean) {
+    if (!config) return;
+    if (analysis?.hard_blocking) {
+      setStatus("Resolve conflicts in Catalog before installing.");
+      return;
+    }
+    const uninstallIds = uniqueUninstallModIds();
+    const kept = keptInstalledModIds();
+    if (uninstallIds.length > 0) {
+      setInstallWizard({ step: "uninstall", dryRun });
+      return;
+    }
+    if (kept.length > 0) {
+      openReinstallStep(dryRun, kept);
+      return;
+    }
+    void executeInstall(dryRun, new Set());
+  }
+
+  function cancelInstallWizard() {
+    setInstallWizard(null);
+  }
+
+  function continueUninstallConfirm() {
+    if (!installWizard || installWizard.step !== "uninstall") return;
+    const { dryRun } = installWizard;
+    const kept = keptInstalledModIds();
+    if (kept.length > 0) {
+      openReinstallStep(dryRun, kept);
+      return;
+    }
+    setInstallWizard(null);
+    void executeInstall(dryRun, new Set());
+  }
+
+  function continueReinstallConfirm() {
+    if (!installWizard || installWizard.step !== "reinstall") return;
+    const { dryRun, modIds, choices } = installWizard;
+    const reinstallIds = new Set(
+      modIds.filter((id) => choices[id] === "reinstall"),
+    );
+    setInstallWizard(null);
+    void executeInstall(dryRun, reinstallIds);
+  }
+
+  function setReinstallChoice(modId: string, choice: ReinstallChoice) {
+    setInstallWizard((prev) => {
+      if (!prev || prev.step !== "reinstall") return prev;
+      const index = prev.modIds.indexOf(modId);
+      return {
+        ...prev,
+        choices: { ...prev.choices, [modId]: choice },
+        lastTouchedIndex: index >= 0 ? index : prev.lastTouchedIndex,
+      };
+    });
+  }
+
+  function setAllReinstallChoices(choice: ReinstallChoice) {
+    setInstallWizard((prev) => {
+      if (!prev || prev.step !== "reinstall") return prev;
+      const choices: Record<string, ReinstallChoice> = {};
+      for (const id of prev.modIds) choices[id] = choice;
+      return { ...prev, choices, lastTouchedIndex: null };
+    });
+  }
+
+  /** Apply the last individually changed row's choice to every later row. */
+  function applyLatestToSubsequent() {
+    setInstallWizard((prev) => {
+      if (!prev || prev.step !== "reinstall") return prev;
+      const idx = prev.lastTouchedIndex;
+      if (idx == null || idx < 0 || idx >= prev.modIds.length - 1) return prev;
+      const choice = prev.choices[prev.modIds[idx]] ?? "skip";
+      const choices = { ...prev.choices };
+      for (let i = idx + 1; i < prev.modIds.length; i++) {
+        choices[prev.modIds[i]] = choice;
+      }
+      return { ...prev, choices };
+    });
+  }
+
+  async function buildChangePlan(
+    reinstallIds: ReadonlySet<string> = new Set(),
+  ) {
     if (!config || !activeScan) return;
     setBusy(true);
     try {
-      const uninstall = uninstallComponents();
-      const addModIds = additionsToInstall();
+      const uninstall = uninstallComponents(reinstallIds);
+      const addModIds = additionsToInstall(reinstallIds);
       const plan = await invoke<ChangePlan>("plan_clone_changes", {
         game: activeGame,
         uninstall,
@@ -1380,7 +1538,10 @@ function App() {
     }
   }
 
-  async function runWeiduSmoke(dryRun: boolean) {
+  async function executeInstall(
+    dryRun: boolean,
+    reinstallIds: ReadonlySet<string>,
+  ) {
     if (!config) return;
     // Active copy selects the WeiDU target: BGEE → bgee_clone, else bg2ee_clone.
     const cloneDir =
@@ -1393,11 +1554,43 @@ function App() {
       setStatus("Set a BG:EE or BG2:EE copy folder first.");
       return;
     }
-    const modIds = additionsToInstall().length
-      ? additionsToInstall()
-      : config.selected_mod_ids;
-    if (!dryRun && modIds.length === 0) {
-      setStatus("No mods selected to install — pick catalog mods first.");
+    // Refresh the change plan so Skip/Reinstall feed uninstall + add the same
+    // way Catalog checkboxes already model those actions.
+    if (activeScan) {
+      try {
+        const uninstall = uninstallComponents(reinstallIds);
+        const addModIds = additionsToInstall(reinstallIds);
+        const plan = await invoke<ChangePlan>("plan_clone_changes", {
+          game: activeGame,
+          uninstall,
+          addModIds,
+          conflictDecisions,
+        });
+        setChangePlan(plan);
+        if (plan.analysis) setAnalysis(plan.analysis);
+        if (plan.blocked) {
+          setStatus("Plan blocked: resolve conflicts first.");
+          return;
+        }
+      } catch (e) {
+        setStatus(String(e));
+        return;
+      }
+    }
+    const modIds = additionsToInstall(reinstallIds);
+    const uninstallIds = uniqueUninstallModIds(
+      uninstallComponents(reinstallIds),
+    );
+    if (!dryRun && modIds.length === 0 && uninstallIds.length === 0) {
+      setStatus("Nothing to change — pick catalog mods first.");
+      return;
+    }
+    if (modIds.length === 0) {
+      setStatus(
+        dryRun
+          ? "Preview: uninstall-only plan ready (no new installs). See change plan."
+          : "Uninstall-only changes are listed in the change plan. Live uninstall execution is not run from Install yet.",
+      );
       return;
     }
     setBusy(true);
@@ -1608,6 +1801,192 @@ function App() {
                 onClick={() => setBrokenReportOpen(false)}
               >
                 Not now
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {avWarnOpen && (
+        <div className="modal-backdrop" role="presentation">
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="av-block-title"
+          >
+            <h2 id="av-block-title">Antivirus may have blocked a file</h2>
+            <p>
+              A required download (often WeiDU) was missing or unreadable after
+              fetch. Windows Defender sometimes false-positives known tools (for
+              example Suschil on WeiDU).
+            </p>
+            <p>If you choose to recover, typical steps are:</p>
+            <ol className="modal-steps">
+              <li>
+                Open Windows Security → Virus &amp; threat protection →
+                Protection history, and restore the quarantined item only if you
+                decide to.
+              </li>
+              <li>
+                Or add a folder exclusion for this app&apos;s{" "}
+                <code>bgmm-data</code> downloads / tools folders, then retry.
+              </li>
+              <li>Retry download/install from Infinity Installer.</li>
+            </ol>
+            <p className="modal-disclaimer" role="note">
+              Disclaimer: Infinity Installer is not liable or responsible for any
+              approvals, restores, or exclusions you make. Allowing a quarantined
+              file could harm your computer. We do not claim WeiDU or any flagged
+              file is safe — only that Defender sometimes false-positives known
+              tools. You act at your own risk.
+            </p>
+            <div className="row">
+              <button
+                type="button"
+                className="primary"
+                onClick={() => setAvWarnOpen(false)}
+              >
+                Got it
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {installWizard?.step === "uninstall" && (
+        <div className="modal-backdrop" role="presentation">
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="uninstall-confirm-title"
+          >
+            <h2 id="uninstall-confirm-title">Confirm uninstall</h2>
+            <p className="hint">
+              These installed mods are unchecked in Catalog and will be removed
+              from the Active copy before any installs.
+            </p>
+            <ul className="confirm-mod-list">
+              {uniqueUninstallModIds().map((id) => (
+                <li key={id}>{modLabel(id)}</li>
+              ))}
+            </ul>
+            <div className="modal-footer">
+              <button
+                type="button"
+                className="secondary"
+                disabled={busy}
+                onClick={cancelInstallWizard}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="primary"
+                disabled={busy}
+                onClick={continueUninstallConfirm}
+              >
+                Continue
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {installWizard?.step === "reinstall" && (
+        <div className="modal-backdrop" role="presentation">
+          <div
+            className="modal modal-wide"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="reinstall-confirm-title"
+          >
+            <h2 id="reinstall-confirm-title">Already installed mods</h2>
+            <p className="hint">
+              Choose Skip or Reinstall for each mod, or use Apply to remaining.
+            </p>
+            <div className="reinstall-bulk">
+              <button
+                type="button"
+                className="linkish"
+                disabled={busy}
+                onClick={() => setAllReinstallChoices("skip")}
+              >
+                Skip all
+              </button>
+              <span className="reinstall-bulk-sep" aria-hidden="true">
+                |
+              </span>
+              <button
+                type="button"
+                className="linkish"
+                disabled={busy}
+                onClick={() => setAllReinstallChoices("reinstall")}
+              >
+                Reinstall all
+              </button>
+            </div>
+            <div className="reinstall-list" role="list">
+              {installWizard.modIds.map((id) => {
+                const choice = installWizard.choices[id] ?? "skip";
+                return (
+                  <div key={id} className="reinstall-row" role="listitem">
+                    <span className="reinstall-name">{modLabel(id)}</span>
+                    <label className="reinstall-option">
+                      <input
+                        type="radio"
+                        name={`reinstall-${id}`}
+                        checked={choice === "skip"}
+                        disabled={busy}
+                        onChange={() => setReinstallChoice(id, "skip")}
+                      />
+                      Skip
+                    </label>
+                    <label className="reinstall-option">
+                      <input
+                        type="radio"
+                        name={`reinstall-${id}`}
+                        checked={choice === "reinstall"}
+                        disabled={busy}
+                        onChange={() => setReinstallChoice(id, "reinstall")}
+                      />
+                      Reinstall
+                    </label>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="reinstall-apply">
+              <button
+                type="button"
+                className="secondary"
+                disabled={
+                  busy ||
+                  installWizard.lastTouchedIndex == null ||
+                  installWizard.lastTouchedIndex >=
+                    installWizard.modIds.length - 1
+                }
+                onClick={applyLatestToSubsequent}
+              >
+                Apply latest to all subsequent mods
+              </button>
+            </div>
+            <div className="modal-footer">
+              <button
+                type="button"
+                className="secondary"
+                disabled={busy}
+                onClick={cancelInstallWizard}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="primary"
+                disabled={busy}
+                onClick={continueReinstallConfirm}
+              >
+                Continue
               </button>
             </div>
           </div>
@@ -2173,19 +2552,19 @@ function App() {
               type="button"
               className="secondary"
               disabled={busy || Boolean(analysis?.hard_blocking)}
-              onClick={() => void runWeiduSmoke(true)}
+              onClick={() => beginInstallConfirm(true)}
             >
               Preview install
-              <InfoTip text="Shows the install commands without changing your game copy." />
+              <InfoTip text="Shows the install commands without changing your game copy. Confirms uninstalls, then Skip/Reinstall for remaining installed mods." />
             </button>
             <button
               type="button"
               className="primary"
               disabled={busy || Boolean(analysis?.hard_blocking)}
-              onClick={() => void runWeiduSmoke(false)}
+              onClick={() => beginInstallConfirm(false)}
             >
               Install
-              <InfoTip text="Downloads each selected mod into the Active copy's mods-download/ folder (WeiDU stays in bgmm-data/tools), verifies SHA-256, extracts via mods-staging/, then runs WeiDU. Never writes to originals. Failures are reported — steps are not silently skipped." />
+              <InfoTip text="Confirms uninstalls, then Skip/Reinstall for remaining installed mods. Downloads each selected (or reinstall) mod into the Active copy's mods-download/ folder (WeiDU stays in bgmm-data/tools), verifies SHA-256, extracts via mods-staging/, then runs WeiDU. Never writes to originals. Failures are reported — steps are not silently skipped." />
             </button>
           </div>
           {changePlan && (
