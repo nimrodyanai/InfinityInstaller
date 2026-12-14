@@ -54,6 +54,8 @@ interface AppConfig {
   force_default_selections?: boolean;
   /** Max Active-copy snapshots retained (oldest pruned). */
   snapshot_retention?: number;
+  /** Dark theme; default on. */
+  night_mode?: boolean;
 }
 
 interface SnapshotInfo {
@@ -74,6 +76,28 @@ interface DiskSpaceReport {
   estimated_snapshot_bytes: number;
   sufficient: boolean;
   message: string;
+}
+
+const NIGHT_MODE_STORAGE_KEY = "bgmm.night_mode";
+
+function readStoredNightMode(): boolean {
+  try {
+    const v = localStorage.getItem(NIGHT_MODE_STORAGE_KEY);
+    if (v === "0") return false;
+    if (v === "1") return true;
+  } catch {
+    /* ignore */
+  }
+  return true;
+}
+
+function applyNightMode(night: boolean) {
+  document.documentElement.dataset.theme = night ? "night" : "light";
+  try {
+    localStorage.setItem(NIGHT_MODE_STORAGE_KEY, night ? "1" : "0");
+  } catch {
+    /* ignore */
+  }
 }
 
 interface GameValidation {
@@ -909,6 +933,7 @@ function App() {
   const [tab, setTab] = useState<TabId>("paths");
   const [info, setInfo] = useState<AppInfo | null>(null);
   const [config, setConfig] = useState<AppConfig | null>(null);
+  const [nightMode, setNightMode] = useState(readStoredNightMode);
   const [bgeeCheck, setBgeeCheck] = useState<GameValidation | null>(null);
   const [bg2Check, setBg2Check] = useState<GameValidation | null>(null);
   const [bgeeCloneCheck, setBgeeCloneCheck] = useState<GameValidation | null>(
@@ -1169,6 +1194,10 @@ function App() {
       el.scrollTop = el.scrollHeight;
     }
   }, [liveLog, logs]);
+
+  useEffect(() => {
+    applyNightMode(nightMode);
+  }, [nightMode]);
 
   // Live catalog filters (search + dropdowns + Active copy) — no Filter button.
   useEffect(() => {
@@ -1479,16 +1508,22 @@ function App() {
         cfg.force_default_selections === undefined
           ? true
           : Boolean(cfg.force_default_selections);
+      const nightMode =
+        cfg.night_mode === undefined ? true : Boolean(cfg.night_mode);
       const needsPersist =
         cleanedIds.length !== cfg.selected_mod_ids.length ||
         preferred !== (cfg.preferred_install_language ?? "") ||
-        forceDefault !== cfg.force_default_selections;
+        forceDefault !== cfg.force_default_selections ||
+        nightMode !== cfg.night_mode;
       const cleaned: AppConfig = {
         ...cfg,
         selected_mod_ids: cleanedIds,
         preferred_install_language: preferred,
         force_default_selections: forceDefault,
+        night_mode: nightMode,
       };
+      applyNightMode(nightMode);
+      setNightMode(nightMode);
       setConfig(cleaned);
       if (needsPersist) {
         await invoke<DestinationScan>("save_config", { config: cleaned });
@@ -1652,6 +1687,17 @@ function App() {
       setDestScan(scan);
     } catch {
       /* ignore */
+    }
+  }
+
+  async function setNightModePref(next: boolean) {
+    setNightMode(next);
+    applyNightMode(next);
+    if (!config) return;
+    try {
+      await persistConfig({ ...config, night_mode: next });
+    } catch (e) {
+      setStatus(String(e), true);
     }
   }
 
@@ -3592,9 +3638,19 @@ function App() {
           <h1>Infinity Installer</h1>
           {tabLede && <p className="lede">{tabLede}</p>}
         </div>
-        <p className="header-count">
-          {info?.catalog_mod_count ?? "…"} reviewed mods
-        </p>
+        <div className="header-aside">
+          <label className="theme-toggle">
+            <input
+              type="checkbox"
+              checked={nightMode}
+              onChange={(e) => void setNightModePref(e.target.checked)}
+            />
+            Night mode
+          </label>
+          <p className="header-count">
+            {info?.catalog_mod_count ?? "…"} reviewed mods
+          </p>
+        </div>
       </header>
 
       <nav className="tabs" aria-label="Sections">

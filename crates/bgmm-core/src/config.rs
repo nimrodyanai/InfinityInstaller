@@ -27,6 +27,9 @@ pub struct AppConfig {
     /// Max Active-copy snapshots to keep (oldest pruned after each new pre-batch snapshot).
     #[serde(default = "default_snapshot_retention")]
     pub snapshot_retention: u32,
+    /// UI night mode (dark theme). Default on.
+    #[serde(default = "default_night_mode")]
+    pub night_mode: bool,
 }
 
 impl Default for AppConfig {
@@ -40,6 +43,7 @@ impl Default for AppConfig {
             preferred_install_language: default_preferred_install_language(),
             force_default_selections: default_force_default_selections(),
             snapshot_retention: default_snapshot_retention(),
+            night_mode: default_night_mode(),
         }
     }
 }
@@ -111,11 +115,24 @@ pub fn default_snapshot_retention() -> u32 {
     crate::snapshot::DEFAULT_RETENTION as u32
 }
 
+pub fn default_night_mode() -> bool {
+    true
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use std::env::temp_dir;
     use std::path::{Path, PathBuf};
+
+    #[test]
+    fn config_defaults_night_mode_on() {
+        let cfg = AppConfig::default();
+        assert!(cfg.night_mode);
+
+        let parsed: AppConfig = serde_json::from_str(r#"{"schema_version":1}"#).unwrap();
+        assert!(parsed.night_mode);
+    }
 
     #[test]
     fn config_roundtrips_mod_download_library() {
