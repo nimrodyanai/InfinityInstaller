@@ -117,6 +117,30 @@ pub struct PrepareResult {
     pub weidu_bin: PathBuf,
 }
 
+/// Metadata for browser-assisted recovery after a host/WAF HTML challenge.
+///
+/// The UI opens [`Self::browser_url`], then imports a user-selected file and
+/// verifies it against [`Self::expected_sha256`] before resuming install.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct BrowserAssistRecovery {
+    pub browser_url: String,
+    pub download_url: String,
+    pub expected_sha256: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expected_size_bytes: Option<u64>,
+    pub expected_filename: String,
+}
+
+/// True when an error is a Cloudflare / WAF / bot-check HTML response (not AV).
+pub fn is_waf_challenge_error(err: &BgmmError) -> bool {
+    let lower = err.to_string().to_ascii_lowercase();
+    lower.contains("host/waf")
+        || lower.contains("challenge/interstitial")
+        || lower.contains("html challenge")
+        || lower.contains("bot-check")
+        || (lower.contains("cloudflare") && lower.contains("challenge"))
+}
+
 fn current_platform() -> &'static str {
     if cfg!(target_os = "windows") {
         "windows"
@@ -233,6 +257,14 @@ fn source_preference_rank(src: &Value) -> u8 {
 }
 
 fn pick_source(sources: &[Value]) -> Result<DownloadSource> {
+    let ranked = ranked_sources(sources)?;
+    ranked
+        .into_iter()
+        .next()
+        .ok_or_else(|| BgmmError::msg("no download sources listed"))
+}
+
+fn ranked_sources(sources: &[Value]) -> Result<Vec<DownloadSource>> {
     let mut matched = sources
         .iter()
         .filter(|s| source_matches_platform(s))
@@ -241,10 +273,43 @@ fn pick_source(sources: &[Value]) -> Result<DownloadSource> {
         matched = sources.iter().collect();
     }
     matched.sort_by_key(|s| source_preference_rank(s));
-    let Some(src) = matched.first() else {
+    let mut out = Vec::new();
+    let mut seen_urls = std::collections::HashSet::new();
+    for src in matched {
+        let parsed = parse_source(src)?;
+        let key = parsed.url.trim().trim_end_matches('/').to_ascii_lowercase();
+        if seen_urls.insert(key) {
+            out.push(parsed);
+        }
+    }
+    if out.is_empty() {
         return Err(BgmmError::msg("no download sources listed"));
-    };
-    parse_source(src)
+    }
+    Ok(out)
+}
+
+fn url_host_key(url: &str) -> String {
+    let rest = url
+        .trim()
+        .strip_prefix("https://")
+        .or_else(|| url.trim().strip_prefix("HTTPS://"))
+        .unwrap_or(url.trim());
+    let host_port = rest
+        .split('/')
+        .next()
+        .unwrap_or("")
+        .split('?')
+        .next()
+        .unwrap_or("");
+    let host_port = host_port.rsplit('@').next().unwrap_or(host_port);
+    if let Some(end) = host_port.strip_prefix('[').and_then(|_| host_port.find(']')) {
+        return host_port[1..end].to_ascii_lowercase();
+    }
+    host_port
+        .split(':')
+        .next()
+        .unwrap_or(host_port)
+        .to_ascii_lowercase()
 }
 
 fn mod_entry<'a>(bundle: &'a CatalogBundle, mod_id: &str) -> Result<&'a Value> {
@@ -255,28 +320,63 @@ fn mod_entry<'a>(bundle: &'a CatalogBundle, mod_id: &str) -> Result<&'a Value> {
         .ok_or_else(|| BgmmError::NotCatalogReviewed(mod_id.into()))
 }
 
-fn mod_sources(
+/// Platform-matched catalog sources for a mod, cleanest hosts first.
+///
+/// When a local pin exists, it is applied to the first entry (same as install baseline).
+fn ranked_mod_download_sources(
     bundle: &CatalogBundle,
     mod_id: &str,
     paths: Option<&PortablePaths>,
-) -> Result<DownloadSource> {
+) -> Result<Vec<DownloadSource>> {
     let entry = mod_entry(bundle, mod_id)?;
     let sources = entry
         .get("sources")
         .and_then(|v| v.as_array())
         .ok_or_else(|| BgmmError::msg(format!("mod `{mod_id}` has no sources")))?;
-    let mut source =
-        pick_source(sources).map_err(|e| BgmmError::msg(format!("mod `{mod_id}`: {e}")))?;
+    let mut ranked =
+        ranked_sources(sources).map_err(|e| BgmmError::msg(format!("mod `{mod_id}`: {e}")))?;
     if let Some(paths) = paths {
         if let Ok(store) = LocalSourcePinStore::load(paths) {
-            if let Some(pin) = store.find_for_mod(mod_id, &source.platform_filter) {
+            let filter = ranked
+                .first()
+                .map(|s| s.platform_filter.clone())
+                .unwrap_or_default();
+            if let Some(pin) = store.find_for_mod(mod_id, &filter) {
                 if !pin.sha256.is_empty() {
-                    apply_local_pin_to_download_source(&mut source, pin);
+                    if let Some(first) = ranked.first_mut() {
+                        apply_local_pin_to_download_source(first, pin);
+                    }
+                    // Drop later duplicates of the pinned URL.
+                    let pinned_url = ranked
+                        .first()
+                        .map(|s| s.url.trim().trim_end_matches('/').to_ascii_lowercase())
+                        .unwrap_or_default();
+                    ranked = ranked
+                        .into_iter()
+                        .enumerate()
+                        .filter(|(i, s)| {
+                            *i == 0
+                                || s.url.trim().trim_end_matches('/').to_ascii_lowercase()
+                                    != pinned_url
+                        })
+                        .map(|(_, s)| s)
+                        .collect();
                 }
             }
         }
     }
-    Ok(source)
+    Ok(ranked)
+}
+
+fn mod_sources(
+    bundle: &CatalogBundle,
+    mod_id: &str,
+    paths: Option<&PortablePaths>,
+) -> Result<DownloadSource> {
+    ranked_mod_download_sources(bundle, mod_id, paths)?
+        .into_iter()
+        .next()
+        .ok_or_else(|| BgmmError::msg(format!("mod `{mod_id}` has no sources")))
 }
 
 fn apply_local_pin_to_download_source(source: &mut DownloadSource, pin: &LocalSourcePin) {
@@ -490,7 +590,7 @@ fn reject_bad_download_payload(
     if looks_like_html_or_challenge(&prefix) {
         let _ = fs::remove_file(path);
         return Err(BgmmError::msg(format!(
-            "download blocked by host/WAF for `{file_name}` from {}: got an HTML challenge/interstitial page (not the catalog archive; {len} bytes). Open the publisher page in a browser, download the real zip, place it under the Active copy's mods-download/ folder only if its SHA-256 matches {}, then retry. Automated GET cannot pass this bot-check.",
+            "download blocked by host/WAF for `{file_name}` from {}: got an HTML challenge/interstitial page (not the catalog archive; {len} bytes). Automated GET cannot pass this bot-check (expected SHA-256: {}).",
             source.url, source.sha256
         )));
     }
@@ -825,7 +925,7 @@ fn ensure_downloaded_inner(
                 if looks_like_html_or_challenge(&prefix) {
                     let _ = fs::remove_file(&dest);
                     return Err(BgmmError::msg(format!(
-                        "download blocked by host/WAF for `{file_name}`: HTML challenge page failed SHA-256 verify (expected {}). Open the publisher page in a browser, save the real archive, then retry.",
+                        "download blocked by host/WAF for `{file_name}`: HTML challenge page failed SHA-256 verify (expected SHA-256: {}). Automated GET cannot pass this bot-check.",
                         source.sha256
                     )));
                 }
@@ -1038,6 +1138,177 @@ pub fn ensure_downloaded_for_mod(
         progress_label,
         Some(&ctx),
     )
+}
+
+/// Resolve homepage / download URL + pin metadata for browser-assisted WAF recovery.
+pub fn browser_assist_recovery(mod_id: &str) -> Result<BrowserAssistRecovery> {
+    let bundle = CatalogBundle::load_embedded()?;
+    browser_assist_recovery_from_bundle(&bundle, mod_id, None)
+}
+
+fn browser_assist_recovery_from_bundle(
+    bundle: &CatalogBundle,
+    mod_id: &str,
+    paths: Option<&PortablePaths>,
+) -> Result<BrowserAssistRecovery> {
+    bundle.ensure_mod_reviewed(mod_id)?;
+    let entry = mod_entry(bundle, mod_id)?;
+    let source = mod_sources(bundle, mod_id, paths)?;
+    let homepage = entry
+        .get("links")
+        .and_then(|l| l.get("homepage"))
+        .and_then(|v| v.as_str())
+        .map(str::trim)
+        .filter(|s| !s.is_empty());
+    let browser_url = homepage.unwrap_or(source.url.as_str()).to_string();
+    net_guard::require_https_url(&browser_url)?;
+    net_guard::require_https_url(&source.url)?;
+    Ok(BrowserAssistRecovery {
+        browser_url,
+        download_url: source.url.clone(),
+        expected_sha256: source.sha256.clone(),
+        expected_size_bytes: source.size_bytes,
+        expected_filename: filename_for(&source),
+    })
+}
+
+/// Open the mod's official download/homepage URL in the system browser (HTTPS only).
+pub fn open_mod_download_page(mod_id: &str) -> Result<BrowserAssistRecovery> {
+    let info = browser_assist_recovery(mod_id)?;
+    net_guard::preflight_https_url(&info.browser_url)?;
+    open::that(&info.browser_url).map_err(|e| {
+        BgmmError::msg(format!(
+            "failed to open download page in system browser ({}): {e}",
+            info.browser_url
+        ))
+    })?;
+    Ok(info)
+}
+
+/// Copy a user-selected browser download into the Active copy cache after SHA-256 verify.
+///
+/// Never skips hash checks. Never executes the file (PE/SFX stay inert until library extract).
+pub fn import_browser_downloaded_archive(
+    paths: &PortablePaths,
+    sources: &SourcePaths,
+    game_dir: &Path,
+    mod_id: &str,
+    user_file: &Path,
+    logger: &Logger,
+) -> Result<PrepareStep> {
+    require_originals_for_live_install(game_dir, sources)?;
+    assert_not_original(game_dir, sources)?;
+    assert_configured_clone(game_dir, sources)?;
+    let bundle = CatalogBundle::load_embedded()?;
+    bundle.ensure_mod_reviewed(mod_id)?;
+    let source = mod_sources(&bundle, mod_id, Some(paths))?;
+    let file_name = filename_for(&source);
+
+    if !user_file.is_file() {
+        return Err(BgmmError::msg(format!(
+            "browser download import failed: not a file: {}",
+            user_file.display()
+        )));
+    }
+    let prefix = read_file_prefix(user_file, 1024)?;
+    if looks_like_html_or_challenge(&prefix) {
+        return Err(BgmmError::msg(format!(
+            "browser download import refused for `{file_name}`: selected file looks like an HTML/WAF challenge page, not the catalog archive (expected SHA-256: {})",
+            source.sha256
+        )));
+    }
+    let meta = fs::metadata(user_file)?;
+    let len = meta.len();
+    if let Some(expected) = source.size_bytes {
+        if expected > 0 && len > 0 && len < expected / 4 {
+            return Err(BgmmError::msg(format!(
+                "browser download import refused for `{file_name}`: file is {len} bytes, catalog size_bytes={expected} (expected SHA-256: {}). Pick the completed archive, not a partial or challenge page.",
+                source.sha256
+            )));
+        }
+    }
+
+    emit_line(
+        None,
+        logger,
+        &format!(
+            "Importing browser download for `{mod_id}` from {} (verifying SHA-256)…",
+            user_file.display()
+        ),
+    );
+    verify_sha256(user_file, &source.sha256).map_err(|e| {
+        BgmmError::msg(format!(
+            "{e}. Browser-assisted import never skips hash checks — download the official archive that matches the catalog pin, then choose that file again."
+        ))
+    })?;
+
+    let downloads_dir = clone_downloads_dir(game_dir);
+    fs::create_dir_all(&downloads_dir)?;
+    let dest = download_path(&downloads_dir, &source);
+    if let Some(parent) = dest.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    if dest.exists() {
+        let _ = fs::remove_file(&dest);
+    }
+    // Copy (do not move) so the user's browser Downloads copy remains.
+    fs::copy(user_file, &dest).map_err(|e| {
+        BgmmError::msg(format!(
+            "browser download import copy failed → {}: {e}",
+            dest.display()
+        ))
+    })?;
+    if artifact_missing_or_unreadable(&dest) {
+        return Err(av_block_missing_artifact(
+            &format!("Imported browser download `{file_name}`"),
+            &dest,
+            Some(&source.sha256),
+        ));
+    }
+    verify_sha256(&dest, &source.sha256)?;
+    let msg = format!(
+        "Imported browser download for `{mod_id}` → {} (SHA-256 verified)",
+        dest.display()
+    );
+    logger.info(&msg);
+    Ok(PrepareStep {
+        kind: "download".into(),
+        id: mod_id.to_string(),
+        status: "browser_imported".into(),
+        message: msg,
+        path: Some(dest.display().to_string()),
+    })
+}
+
+fn commit_clean_host_local_pin(
+    paths: &PortablePaths,
+    mod_id: &str,
+    previous: &DownloadSource,
+    chosen: &DownloadSource,
+    logger: &Logger,
+    on_line: Option<&ProgressLineFn>,
+) -> Result<()> {
+    let msg = format!(
+        "Local pin updated for `{mod_id}` after host/WAF: preferring clean host {} (was {}). Curated catalog pin unchanged; SHA-256 {}.",
+        chosen.url,
+        previous.url,
+        chosen.sha256
+    );
+    let pin = LocalSourcePin {
+        mod_id: mod_id.to_string(),
+        platform_filter: chosen.platform_filter.clone(),
+        url: chosen.url.clone(),
+        sha256: chosen.sha256.clone(),
+        size_bytes: chosen.size_bytes,
+        release_tag: chosen.release_tag.clone(),
+        asset_glob: chosen.asset_glob.clone(),
+        previous_sha256: Some(previous.sha256.clone()),
+        refreshed_at: Some(chrono::Utc::now().to_rfc3339()),
+        reason: Some("waf_clean_host_fallback".into()),
+    };
+    commit_local_pin(paths, pin, logger, &msg)?;
+    emit_line(on_line, logger, &msg);
+    Ok(())
 }
 
 fn clear_dir(path: &Path) -> Result<()> {
@@ -1686,17 +1957,93 @@ pub fn prepare_one_mod(
         logger,
         &format!("Preparing mod `{mod_id}` for install"),
     );
-    let source = mod_sources(bundle, mod_id, Some(paths))?;
-    let progress_label = format!("{mod_id} · {}", filename_for(&source));
-    let (archive, dl_step) = ensure_downloaded_for_mod(
-        &downloads_dir,
-        &source,
-        logger,
-        on_line,
-        &progress_label,
-        paths,
-        mod_id,
-    )?;
+    let candidates = ranked_mod_download_sources(bundle, mod_id, Some(paths))?;
+    let primary = candidates
+        .first()
+        .cloned()
+        .ok_or_else(|| BgmmError::msg(format!("mod `{mod_id}` has no sources")))?;
+
+    let mut archive = None;
+    let mut dl_step = None;
+    let mut used_source = None;
+    let mut last_waf: Option<BgmmError> = None;
+    let mut waf_hosts: Vec<String> = Vec::new();
+
+    for (idx, source) in candidates.iter().enumerate() {
+        let progress_label = format!("{mod_id} · {}", filename_for(source));
+        if idx > 0 {
+            emit_line(
+                on_line,
+                logger,
+                &format!(
+                    "Host/WAF blocked previous source for `{mod_id}`; trying catalog alternate on {}…",
+                    url_host_key(&source.url)
+                ),
+            );
+        }
+        match ensure_downloaded_for_mod(
+            &downloads_dir,
+            source,
+            logger,
+            on_line,
+            &progress_label,
+            paths,
+            mod_id,
+        ) {
+            Ok((path, step)) => {
+                if idx > 0 {
+                    let _ = commit_clean_host_local_pin(
+                        paths,
+                        mod_id,
+                        &primary,
+                        source,
+                        logger,
+                        on_line,
+                    );
+                }
+                archive = Some(path);
+                dl_step = Some(step);
+                used_source = Some(source.clone());
+                break;
+            }
+            Err(e) if is_waf_challenge_error(&e) => {
+                waf_hosts.push(url_host_key(&source.url));
+                last_waf = Some(e);
+                continue;
+            }
+            Err(e) => return Err(e),
+        }
+    }
+
+    let (archive, dl_step, source) = match (archive, dl_step, used_source) {
+        (Some(a), Some(s), Some(src)) => (a, s, src),
+        _ => {
+            let assist = browser_assist_recovery_from_bundle(bundle, mod_id, Some(paths)).ok();
+            let tried = if waf_hosts.is_empty() {
+                "no hosts".into()
+            } else {
+                waf_hosts.join(", ")
+            };
+            let base = last_waf
+                .map(|e| e.to_string())
+                .unwrap_or_else(|| {
+                    format!("download blocked by host/WAF for `{mod_id}`: no archive fetched")
+                });
+            let assist_note = assist
+                .as_ref()
+                .map(|a| {
+                    format!(
+                        " Browser-assisted recovery available: open {} then import the archive (expected SHA-256: {}).",
+                        a.browser_url, a.expected_sha256
+                    )
+                })
+                .unwrap_or_default();
+            return Err(BgmmError::msg(format!(
+                "{base} Tried catalog host(s): {tried}. No clean alternate catalog source succeeded.{assist_note}"
+            )));
+        }
+    };
+
     let mut steps = vec![PrepareStep {
         kind: "download".into(),
         id: mod_id.to_string(),
@@ -1979,10 +2326,97 @@ mod tests {
         };
         let err = reject_bad_download_payload(&path, &src, "alabaster-sands.zip").unwrap_err();
         assert!(!err.is_antivirus_likely_blocked());
+        assert!(is_waf_challenge_error(&err));
         let text = err.to_string();
         assert!(text.contains("host/WAF") || text.contains("challenge"));
         assert!(!path.exists(), "challenge stub should be deleted");
         let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn ranked_sources_prefers_github_then_allows_waf_fallback_order() {
+        let sources = vec![
+            serde_json::json!({
+                "kind": "direct_url",
+                "url": "https://downloads.weaselmods.net/download/alabaster-sands/?wpdmdl=593",
+                "archive_type": "zip",
+                "sha256": "dd7d2d5b6d660f6bb392c7241270516c5f664b50fd478a96d03dda3a1edeafbc"
+            }),
+            serde_json::json!({
+                "kind": "direct_url",
+                "url": "https://github.com/example/mod/releases/download/v1/AlabasterSands.zip",
+                "archive_type": "zip",
+                "sha256": "dd7d2d5b6d660f6bb392c7241270516c5f664b50fd478a96d03dda3a1edeafbc"
+            }),
+        ];
+        let ranked = ranked_sources(&sources).unwrap();
+        assert_eq!(ranked.len(), 2);
+        assert!(ranked[0].url.contains("github.com"));
+        assert!(ranked[1].url.contains("weaselmods"));
+    }
+
+    #[test]
+    fn import_browser_download_verifies_sha_and_rejects_html() {
+        let root = temp_dir().join(format!("bgmm-import-{}", uuid::Uuid::new_v4()));
+        let app = root.join("app");
+        let clone = root.join("clone");
+        let original = root.join("original");
+        fs::create_dir_all(&app).unwrap();
+        fs::create_dir_all(&clone).unwrap();
+        fs::create_dir_all(&original).unwrap();
+        // Minimal chitin.key so clone looks like a game folder is not required by import
+        // (assert_configured_clone only checks path equality).
+        let paths = PortablePaths::resolve(Some(app)).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = crate::logging::Logger::open(&paths).unwrap();
+        let sources = SourcePaths {
+            bgee_original: Some(original.clone()),
+            bg2ee_original: Some(original.clone()),
+            bgee_clone: Some(clone.clone()),
+            bg2ee_clone: Some(clone.clone()),
+        };
+
+        let html = root.join("challenge.html");
+        fs::write(
+            &html,
+            b"<!DOCTYPE html><html><head><title>One moment, please...</title></head></html>",
+        )
+        .unwrap();
+
+        // Use a real catalog mod id so ensure_mod_reviewed passes.
+        let err = import_browser_downloaded_archive(
+            &paths,
+            &sources,
+            &clone,
+            "alabastersands",
+            &html,
+            &logger,
+        )
+        .unwrap_err();
+        assert!(is_waf_challenge_error(&err) || err.to_string().contains("HTML"));
+
+        // Wrong hash file
+        let bad = root.join("wrong.zip");
+        fs::write(&bad, b"PK\x03\x04not-the-pin").unwrap();
+        let err2 = import_browser_downloaded_archive(
+            &paths,
+            &sources,
+            &clone,
+            "alabastersands",
+            &bad,
+            &logger,
+        )
+        .unwrap_err();
+        assert!(
+            err2.to_string().to_ascii_lowercase().contains("sha-256")
+                || err2.to_string().to_ascii_lowercase().contains("hash"),
+            "unexpected: {err2}"
+        );
+
+        let assist = browser_assist_recovery("alabastersands").unwrap();
+        assert!(assist.browser_url.contains("weaselmods.net"));
+        assert_eq!(assist.expected_sha256.len(), 64);
+        let _ = fs::remove_dir_all(root);
     }
 
     #[test]

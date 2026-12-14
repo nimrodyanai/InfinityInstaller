@@ -629,6 +629,25 @@ button.linkish {
   font-size: 0.92rem;
 }
 
+.waf-assist-box {
+  margin: 0.75rem 0 0.25rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--accent, #3d7ea6) 35%, transparent);
+  background: color-mix(in srgb, var(--accent, #3d7ea6) 8%, transparent);
+}
+
+.waf-assist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+}
+
+.inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+}
+
 .modal-footer {
   display: flex;
   flex-wrap: wrap;
