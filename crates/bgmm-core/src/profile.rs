@@ -155,8 +155,10 @@ pub fn plan_destination_changes(
 ) -> Result<ChangePlan> {
     assert_not_original(game_dir, sources)?;
     if !game_dir.is_dir() {
+        // Backstop: Catalog/Next should stay locked until Create / refresh copies
+        // builds this folder (or the user picks an existing copy).
         return Err(BgmmError::msg(format!(
-            "clone destination missing: {}",
+            "game copy not ready yet at {} — on Paths, use Create / refresh copies (or pick an existing copy folder)",
             game_dir.display()
         )));
     }

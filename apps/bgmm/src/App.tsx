@@ -118,6 +118,14 @@ interface Facets {
   presets?: MegaModPreset[];
 }
 
+interface CloneProgress {
+  phase: string;
+  current_path: string;
+  files_copied: number;
+  bytes_copied: number;
+  message: string;
+}
+
 interface CloneResult {
   bgee_clone?: string;
   bg2ee_clone?: string;
@@ -1020,6 +1028,29 @@ function App() {
     void bootstrap();
   }, []);
 
+  // Live clone copy progress (spawn_blocking emits clone-progress).
+  useEffect(() => {
+    let unlisten: (() => void) | undefined;
+    let last = 0;
+    void listen<CloneProgress>("clone-progress", (event) => {
+      const p = event.payload;
+      if (!p) return;
+      const now = Date.now();
+      // Keep UI responsive: refresh status at most ~4 Hz.
+      if (now - last < 250 && !p.message.startsWith("finished")) return;
+      last = now;
+      const mb = (p.bytes_copied / (1024 * 1024)).toFixed(1);
+      setStatus(
+        `Copying ${p.phase}: ${p.files_copied} files (${mb} MB) — ${p.message}`,
+      );
+    }).then((fn) => {
+      unlisten = fn;
+    });
+    return () => {
+      unlisten?.();
+    };
+  }, []);
+
   // Stream install progress + WeiDU stdout into Logs. Backend already batches
   // ~15 Hz; coalesce here too so React does not re-render on every chunk.
   // Download progress updates overwrite one live line (not append a flood).
@@ -1589,11 +1620,17 @@ function App() {
           `${label} copy folder invalid: ${v?.messages?.join("; ") || "check failed"}.`,
           true,
         );
+      } else if (total) {
+        setStatus(
+          `${label} copy loaded — ${total} installed (${catalogCount} in catalog${orphanCount ? `, ${orphanCount} not in catalog` : ""}). Manage catalog mods in Catalog.`,
+        );
+      } else if (isCloneGamePresent(v)) {
+        setStatus(
+          `${label} copy set — ${v.messages.join("; ") || "existing game copy ready"}.`,
+        );
       } else {
         setStatus(
-          total
-            ? `${label} copy loaded — ${total} installed (${catalogCount} in catalog${orphanCount ? `, ${orphanCount} not in catalog` : ""}). Manage catalog mods in Catalog.`
-            : `${label} copy set — ${v.messages.join("; ") || "ready"}.`,
+          `${label} copy path set — ${v.messages.join("; ") || "ready"}. Press Create / refresh copies before Next.`,
         );
       }
     }
@@ -1706,7 +1743,7 @@ function App() {
       setStatus(
         dryRun
           ? `Preview OK (${result.notes.length} notes). Nothing was copied yet.`
-          : `Copy finished: ${result.files_copied} files.`,
+          : `Copy finished: ${result.files_copied} files. Next unlocks when both copies are present.`,
       );
       await refreshLogs();
     } catch (e) {
@@ -2784,8 +2821,14 @@ function App() {
       config?.sources.bg2ee_clone?.trim(),
   );
   const originalsValid = Boolean(bgeeCheck?.ok && bg2Check?.ok);
+  // Path validation may be OK for a parent/"will create" target; Next stays locked
+  // until each copy exists on disk as a real EE game folder (identified or created).
   const copiesValid = Boolean(bgeeCloneCheck?.ok && bg2CloneCheck?.ok);
-  const pathsReady = pathsSet && originalsValid && copiesValid;
+  const bgeeCopyPresent = isCloneGamePresent(bgeeCloneCheck);
+  const bg2CopyPresent = isCloneGamePresent(bg2CloneCheck);
+  const copiesPresent = bgeeCopyPresent && bg2CopyPresent;
+  const pathsReady =
+    pathsSet && originalsValid && copiesValid && copiesPresent;
   const hasSelection = (config?.selected_mod_ids?.length ?? 0) > 0;
   const catalogLocked = !pathsReady;
   const installLocked = !hasSelection && !uninstallOnlySession;
@@ -2808,10 +2851,18 @@ function App() {
       parts.push(
         `BG:EE copy invalid${bgeeCloneCheck?.messages?.length ? ` (${bgeeCloneCheck.messages[0]})` : " — pick a parent folder, empty folder, or existing copy"}`,
       );
+    } else if (!bgeeCopyPresent) {
+      parts.push(
+        "BG:EE copy not created yet — press Create / refresh copies (or pick an existing copy folder)",
+      );
     }
     if (!bg2CloneCheck?.ok) {
       parts.push(
         `BG2:EE copy invalid${bg2CloneCheck?.messages?.length ? ` (${bg2CloneCheck.messages[0]})` : " — pick a parent folder, empty folder, or existing copy"}`,
+      );
+    } else if (!bg2CopyPresent) {
+      parts.push(
+        "BG2:EE copy not created yet — press Create / refresh copies (or pick an existing copy folder)",
       );
     }
     return parts.length
@@ -2934,6 +2985,7 @@ function App() {
             className={locked ? "primary next-btn locked" : "primary next-btn"}
             aria-disabled={locked || undefined}
             tabIndex={locked ? -1 : undefined}
+            disabled={locked}
             onClick={() => {
               if (locked) return;
               setTab(target);
@@ -3403,8 +3455,9 @@ function App() {
 
           <h2>Modded copies</h2>
           <p className="hint">
-            Folders where the modded game is saved. Existing copies are detected
-            automatically.
+            Pick a parent folder (e.g. F:\), an empty folder, or an existing
+            copy. Next stays disabled until Create / refresh copies finishes, or
+            you select an existing game copy.
           </p>
           <PathRow
             label="BG:EE copy"
@@ -3412,6 +3465,7 @@ function App() {
             value={config.sources.bgee_clone}
             onBrowse={() => void pickFolder("bgee_clone")}
             check={bgeeCloneCheck}
+            clonePending={!bgeeCopyPresent}
           />
           <PathRow
             label="BG2:EE copy"
@@ -3419,6 +3473,7 @@ function App() {
             value={config.sources.bg2ee_clone}
             onBrowse={() => void pickFolder("bg2ee_clone")}
             check={bg2CloneCheck}
+            clonePending={!bg2CopyPresent}
           />
 
           <div className="row">
@@ -4243,19 +4298,47 @@ function ConflictPanel({
   );
 }
 
+/** True when the copy path is an on-disk EE game folder (created or identified). */
+function isCloneGamePresent(check: GameValidation | null | undefined): boolean {
+  return Boolean(
+    check?.ok &&
+      check.has_chitin_key &&
+      check.has_engine_lua &&
+      check.has_dialog_tlk,
+  );
+}
+
 function PathRow({
   label,
   tip,
   value,
   onBrowse,
   check,
+  clonePending,
 }: {
   label: string;
   tip?: string;
   value?: string | null;
   onBrowse: () => void;
   check?: GameValidation | null;
+  /** When true, an OK path still needs Create / refresh copies before Next. */
+  clonePending?: boolean;
 }) {
+  const pending = Boolean(check?.ok && clonePending);
+  const checkClass = !check
+    ? ""
+    : !check.ok
+      ? "check bad"
+      : pending
+        ? "check pending"
+        : "check ok";
+  const checkLabel = !check
+    ? ""
+    : !check.ok
+      ? "Invalid"
+      : pending
+        ? "Needs copy"
+        : "OK";
   return (
     <div className="path-row">
       <div className="path-label">
@@ -4267,8 +4350,8 @@ function PathRow({
         Browse…
       </button>
       {check && (
-        <div className={check.ok ? "check ok" : "check bad"}>
-          {check.ok ? "OK" : "Invalid"}: {check.messages.join("; ") || "ready"}
+        <div className={checkClass}>
+          {checkLabel}: {check.messages.join("; ") || "ready"}
           {check.has_sod_dlc ? " · SoD DLC present" : ""}
           {check.looks_modded ? " · looks already modded" : ""}
         </div>
