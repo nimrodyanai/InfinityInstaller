@@ -60,6 +60,11 @@ impl PortablePaths {
         self.data_dir.join("catalog").join("catalog.v1.json")
     }
 
+    /// Local overlays for GitHub source pins (curated catalog JSON stays untouched).
+    pub fn local_source_pins_file(&self) -> PathBuf {
+        self.data_dir.join("catalog").join("local-source-pins.json")
+    }
+
     pub fn weidu_dir(&self) -> PathBuf {
         self.data_dir.join("tools").join("weidu")
     }

@@ -529,6 +529,12 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
             "If the catalog pin is stale, report a broken download link from Catalog.".into(),
             "For manual_browser mods, download from the official page into the expected folder, then retry.".into(),
         ];
+        if lower.contains("sha-256 mismatch") || lower.contains("sha256 mismatch") {
+            tips.insert(
+                0,
+                "For GitHub-sourced mods, Infinity Installer checks the latest matching release asset and may refresh a local pin (curated catalog pin stays unchanged). If this still fails, the asset name/platform may not match or upstream did not publish a usable release.".into(),
+            );
+        }
         if lower.contains("truncated") || lower.contains("wrong payload") {
             tips.insert(
                 0,
