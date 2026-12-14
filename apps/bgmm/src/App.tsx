@@ -12,9 +12,12 @@ import { open } from "@tauri-apps/plugin-dialog";
 import { ChangePlanSummary, LiveInstallView } from "./LiveInstallView";
 import {
   applyInstallProgressLine,
+  buildInstallFailurePending,
+  continueInstallProgress,
   deactivateInstallProgress,
   emptyInstallProgress,
   markModFailed,
+  markModsSkipped,
   markRemainingSkipped,
   seedInstallProgress,
   stripLiveTs,
@@ -196,7 +199,12 @@ interface InstallFailureSession {
   failure: InstallFailure;
   /** Mods WeiDU-installed during this Install click (across retries). */
   installedThisSession: string[];
-  /** Failed mod + not-yet-attempted mods. */
+  /**
+   * Still-needed install queue after a failure: already-prepared (downloaded/
+   * staged) mods that are not WeiDU-installed yet, plus the failed mod, plus
+   * not-yet-prepared remaining mods. Skip removes only the failed mod (and
+   * cascade dependents); prepared mods must stay here so they still install.
+   */
   pending: string[];
 }
 
@@ -2280,13 +2288,25 @@ function App() {
     modIds: string[],
     dryRun: boolean,
     priorInstalled: string[],
+    /** After failure Skip/Retry: keep completed download rows; only patch skipped/failed. */
+    progressContinue?: { skippedModIds?: string[] },
   ) {
     setBusy(true);
     setInstallFailure(null);
     setLiveLog("");
-    setInstallProgress(
-      dryRun ? emptyInstallProgress() : seedInstallProgress(modIds),
-    );
+    if (dryRun) {
+      setInstallProgress(emptyInstallProgress());
+    } else if (progressContinue) {
+      setInstallProgress((prev) =>
+        continueInstallProgress(
+          prev,
+          modIds,
+          progressContinue.skippedModIds ?? [],
+        ),
+      );
+    } else {
+      setInstallProgress(seedInstallProgress(modIds));
+    }
     setAbortRequested(false);
     setAbortConfirmOpen(false);
     uninstallAfterAbortRef.current = false;
@@ -2358,15 +2378,14 @@ function App() {
       }
 
       if (!dryRun && result.failure) {
-        // Tool failures use mod_id "weidu" — retry the remaining catalog queue,
-        // not a fake catalog id.
-        const remaining = result.remaining_mod_ids ?? [];
-        const pending =
-          result.failure.mod_id === "weidu"
-            ? remaining
-            : [result.failure.mod_id, ...remaining].filter(
-                (id, i, arr) => arr.indexOf(id) === i,
-              );
+        // Include already-prepared (downloaded/staged) mods that are not yet
+        // WeiDU-installed — remaining_mod_ids alone drops them on prepare failure.
+        const pending = buildInstallFailurePending({
+          failureModId: result.failure.mod_id,
+          stagedModIds: result.prepare?.staged_mod_ids ?? [],
+          remainingModIds: result.remaining_mod_ids ?? [],
+          installedThisSession: sessionInstalled,
+        });
         setInstallFailure({
           cloneDir,
           failure: result.failure,
@@ -2697,6 +2716,9 @@ function App() {
       // hit the same missing binary. Mod-level AV can still skip + cascade.
       if (failure.mod_id === "weidu") {
         setInstallFailure(null);
+        setInstallProgress((prev) =>
+          deactivateInstallProgress(markRemainingSkipped(prev)),
+        );
         setStatus(
           "Skipped remaining mods — WeiDU is unavailable. Fix the tool issue or Try again.",
         );
@@ -2705,6 +2727,9 @@ function App() {
         setBusy(false);
         return;
       }
+      // Skip = failed mod + catalog dependents that require it (future
+      // downloads/installs of those dependents leave the plan/dashboard).
+      // Unrelated already-downloaded / queued mods stay on `pending` and install.
       const available = [
         ...installedThisSession,
         ...Array.from(installedModIds),
@@ -2716,10 +2741,14 @@ function App() {
         game: activeGame,
       });
       const skipSet = new Set(skipIds);
+      // Drop only skip set members — staged unrelated mods remain in `pending`.
       const next = pending.filter((id) => !skipSet.has(id));
       const skippedLabel = skipIds.map((id) => modLabel(id)).join(", ");
       if (next.length === 0) {
         setInstallFailure(null);
+        setInstallProgress((prev) =>
+          deactivateInstallProgress(markModsSkipped(prev, skipIds)),
+        );
         setStatus(
           `Skipped ${skippedLabel}. No mods left in this install run.`,
         );
@@ -2732,7 +2761,10 @@ function App() {
         `Skipped ${skippedLabel}. Continuing with ${next.length} remaining mod(s)…`,
       );
       // runInstallQueue owns busy for the continuation.
-      await runInstallQueue(cloneDir, next, false, installedThisSession);
+      // Preserve completed download rows; only mark skipped mods.
+      await runInstallQueue(cloneDir, next, false, installedThisSession, {
+        skippedModIds: skipIds,
+      });
     } catch (e) {
       setStatus(String(e), true);
       setBusy(false);
@@ -2752,7 +2784,10 @@ function App() {
         ? "WeiDU / remaining mods"
         : modLabel(pending[0] ?? failure.mod_id);
     setStatus(`Retrying ${label}…`);
-    await runInstallQueue(cloneDir, pending, false, installedThisSession);
+    // Keep already-downloaded / installed rows; reset the failed mod to queued.
+    await runInstallQueue(cloneDir, pending, false, installedThisSession, {
+      skippedModIds: [],
+    });
   }
 
   async function openWafDownloadPage() {
