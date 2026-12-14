@@ -88,6 +88,36 @@ interface CloneResult {
   notes: string[];
 }
 
+interface PrepareStep {
+  kind: string;
+  id: string;
+  status: string;
+  message: string;
+  path?: string | null;
+}
+
+interface WeiduExecStatus {
+  mod_id: string;
+  command: string;
+  exit_code?: number | null;
+  skipped: boolean;
+  message: string;
+}
+
+interface InstallRunResult {
+  prepare?: {
+    steps: PrepareStep[];
+    staged_mod_ids: string[];
+    weidu_bin: string;
+  } | null;
+  weidu: {
+    dry_run: boolean;
+    executed: WeiduExecStatus[];
+  };
+  ok: boolean;
+  summary: string;
+}
+
 interface InstalledComponent {
   mod_id: string;
   tp2_path: string;
@@ -1160,6 +1190,7 @@ function App() {
 
   async function runWeiduSmoke(dryRun: boolean) {
     if (!config) return;
+    // Active copy selects the WeiDU target: BGEE → bgee_clone, else bg2ee_clone.
     const cloneDir =
       (activeGame === "BGEE"
         ? config.sources.bgee_clone
@@ -1170,24 +1201,48 @@ function App() {
       setStatus("Set a BG:EE or BG2:EE copy folder first.");
       return;
     }
+    const modIds = additionsToInstall().length
+      ? additionsToInstall()
+      : config.selected_mod_ids;
+    if (!dryRun && modIds.length === 0) {
+      setStatus("No mods selected to install — pick catalog mods first.");
+      return;
+    }
     setBusy(true);
+    setStatus(
+      dryRun
+        ? "Building install preview…"
+        : `Downloading + verifying + installing ${modIds.length} mod(s) into the ${
+            activeGame === "BGEE" ? "BG:EE" : "BG2:EE"
+          } copy…`,
+    );
     try {
-      await invoke("weidu_smoke", {
+      const result = await invoke<InstallRunResult>("weidu_smoke", {
         cloneGameDir: cloneDir,
-        modIds: additionsToInstall().length
-          ? additionsToInstall()
-          : config.selected_mod_ids,
+        modIds,
         dryRun,
       });
-      setStatus(
-        dryRun
-          ? "Install preview ready — no files were changed."
-          : "Install finished (skipped steps if tools or mod files are missing).",
-      );
+      const skipped = result.weidu.executed.filter((e) => e.skipped).length;
+      const failed = result.weidu.executed.filter(
+        (e) => !e.skipped && e.exit_code != null && e.exit_code !== 0,
+      ).length;
+      if (!dryRun && (failed > 0 || (!result.ok && skipped > 0))) {
+        setStatus(
+          result.summary ||
+            `Install failed (${failed} WeiDU failure(s), ${skipped} skipped). See Logs.`,
+        );
+      } else {
+        setStatus(result.summary);
+      }
+      if (result.prepare?.steps?.length) {
+        setChangePlan(null);
+      }
       await refreshLogs();
       setTab("logs");
     } catch (e) {
       setStatus(String(e));
+      await refreshLogs().catch(() => undefined);
+      setTab("logs");
     } finally {
       setBusy(false);
     }
@@ -1712,6 +1767,7 @@ function App() {
               onClick={() => void runWeiduSmoke(false)}
             >
               Install
+              <InfoTip text="Downloads each selected mod (and WeiDU) into bgmm-data/downloads, verifies SHA-256, extracts into the Active copy folder, then runs WeiDU. Never writes to originals. Failures are reported — steps are not silently skipped." />
             </button>
           </div>
           {changePlan && (
