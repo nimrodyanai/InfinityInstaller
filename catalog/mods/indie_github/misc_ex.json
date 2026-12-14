@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "id": "misc_ex",
+  "name": "misc_ex",
+  "publisher_id": "indie_github",
+  "authors": [
+    "qvni"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "misc_ex (misc_ex). Discovered via BIO public index; pinned from official host.",
+  "version": "1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/qvni/misc_ex-v1"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/qvni/misc_ex-v1/archive/refs/tags/1.zip",
+      "github_repo": "qvni/misc_ex-v1",
+      "release_tag": "1",
+      "asset_glob": "1.zip",
+      "archive_type": "zip",
+      "sha256": "83a9818c9140ce53019576b4b05020464b84f333dd405f6e69e42fe7a0d8f539",
+      "size_bytes": 1890546
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Wizard Spells"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Priest Spells"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "AoE Spell Fixes"
+      }
+    },
+    {
+      "designated": 105,
+      "name": {
+        "en": "Disband Threshold for Joinable NPCs"
+      }
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Items*See Readme"
+      }
+    },
+    {
+      "designated": 115,
+      "name": {
+        "en": "Item Recharging"
+      }
+    },
+    {
+      "designated": 120,
+      "name": {
+        "en": "Additional NPC Levels"
+      }
+    },
+    {
+      "designated": 300,
+      "name": {
+        "en": "Lore Scaling"
+      }
+    },
+    {
+      "designated": 305,
+      "name": {
+        "en": "Paladin/Ranger Reputation"
+      }
+    },
+    {
+      "designated": 310,
+      "name": {
+        "en": "Enchanted Ranged"
+      }
+    },
+    {
+      "designated": 315,
+      "name": {
+        "en": "Constituion Table"
+      }
+    },
+    {
+      "designated": 325,
+      "name": {
+        "en": "Remove Hotkey from Balthazar"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "NPC Hotkeys"
+    },
+    {
+      "designated": 326,
+      "name": {
+        "en": "Remove Hotkey from Saverok"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "NPC Hotkeys"
+    },
+    {
+      "designated": 327,
+      "name": {
+        "en": "Remove Hotkey from Balthazar and Saverok"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "NPC Hotkeys"
+    },
+    {
+      "designated": 330,
+      "name": {
+        "en": "Modified STR/thac0 Tables"
+      }
+    },
+    {
+      "designated": 400,
+      "name": {
+        "en": "Misc Changes"
+      }
+    },
+    {
+      "designated": 401,
+      "name": {
+        "en": "Area Transitions & NPCs"
+      }
+    },
+    {
+      "designated": 405,
+      "name": {
+        "en": "Thieved Inventory Items"
+      }
+    },
+    {
+      "designated": 410,
+      "name": {
+        "en": "Donation Adjustment"
+      }
+    },
+    {
+      "designated": 415,
+      "name": {
+        "en": "Starting Reputation"
+      }
+    },
+    {
+      "designated": 420,
+      "name": {
+        "en": "Store Discounts"
+      }
+    },
+    {
+      "designated": 425,
+      "name": {
+        "en": "Remove Identification"
+      }
+    },
+    {
+      "designated": 500,
+      "name": {
+        "en": "High Level Ability Table"
+      }
+    },
+    {
+      "designated": 501,
+      "name": {
+        "en": "SET \"arcdesc\" = MATCH2 END ~%MATCH1%%MATCH2%"
+      }
+    },
+    {
+      "designated": 502,
+      "name": {
+        "en": "SET \"monkdesc\" = MATCH2 END ~%MATCH1%%MATCH2%"
+      }
+    },
+    {
+      "designated": 505,
+      "name": {
+        "en": "Corrected Saves for LoB"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "LoB Options"
+    },
+    {
+      "designated": 506,
+      "name": {
+        "en": "Scaling AC and Corrected Saves for LoB"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "LoB Options"
+    },
+    {
+      "designated": 507,
+      "name": {
+        "en": "Increased AC and Corrected Saves for LoB"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "LoB Options"
+    },
+    {
+      "designated": 510,
+      "name": {
+        "en": "Responsive Summons *See Readme"
+      }
+    },
+    {
+      "designated": 515,
+      "name": {
+        "en": "Familiars (EET)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

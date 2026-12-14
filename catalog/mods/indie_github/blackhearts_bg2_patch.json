@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "blackhearts_bg2_patch",
+  "name": "Black Hearts BG2",
+  "publisher_id": "indie_github",
+  "authors": [
+    "A-Wizard-Did-It"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Black Hearts BG2 (blackhearts_bg2 patch). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/A-Wizard-Did-It/Black-Hearts-BG2"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/A-Wizard-Did-It/Black-Hearts-BG2/archive/refs/tags/v1.0.zip",
+      "github_repo": "A-Wizard-Did-It/Black-Hearts-BG2",
+      "release_tag": "v1.0",
+      "asset_glob": "v1.0.zip",
+      "archive_type": "zip",
+      "sha256": "9f46d2f8c57fad1d4c4f5cab682de499544ac750e6cbd5430503e534bb7f7070",
+      "size_bytes": 1180745
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Install Blackhearts BG2 *ILLASERA DIALOGUE PATCH*"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "blackhearts_bg2 patch"
+  ]
+}

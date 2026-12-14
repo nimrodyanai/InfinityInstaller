@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "severian",
+  "name": "Severian de Demerya",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Severian de Demerya (Severian). Discovered via BIO public index; pinned from official host.",
+  "version": "v034",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/Severian-de-Demerya"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/Severian-de-Demerya/releases/download/v034/severian-de-demerya-v034.iemod",
+      "github_repo": "The-Gate-Project/Severian-de-Demerya",
+      "release_tag": "v034",
+      "asset_glob": "severian-de-demerya-v034.iemod",
+      "archive_type": "iemod",
+      "sha256": "fd34b7aa4c6f3977637419b88981f797a4d9f2fee7376488bdac9f0771dbf235",
+      "size_bytes": 76571259
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 0"
+      },
+      "label": "Coyote-Severian-Main"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Component 400030"
+      },
+      "label": "Coyote-Severian-Portraits"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Component 400032"
+      },
+      "label": "Coyote-Severian-\ufffdpilogues"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

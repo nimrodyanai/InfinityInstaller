@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "askaria",
+  "name": "Askaria Quest",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Askaria Quest (ASKARIA). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/Askaria-Quest_ChaosKnight-kit"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/Askaria-Quest_ChaosKnight-kit/releases/download/v2.1/Askaria-Quest_ChaosKnight-kit.v2.1.zip",
+      "github_repo": "The-Gate-Project/Askaria-Quest_ChaosKnight-kit",
+      "release_tag": "v2.1",
+      "asset_glob": "Askaria-Quest_ChaosKnight-kit.v2.1.zip",
+      "archive_type": "zip",
+      "sha256": "76e61d16d45494aacff289fb142673e888c98c8e4cc91fb828d1661abcda58f8",
+      "size_bytes": 8210822
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Askaria Quest for BGT, BGEE or EET"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

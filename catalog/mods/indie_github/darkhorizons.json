@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "darkhorizons",
+  "name": "Dark Horizons",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Dark Horizons (DarkHorizons). Discovered via BIO public index; pinned from official host.",
+  "version": "v3.06",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/DarkHorizons"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/DarkHorizons/releases/download/v3.06/Dark.Horizons-v3.06.iemod",
+      "github_repo": "The-Gate-Project/DarkHorizons",
+      "release_tag": "v3.06",
+      "asset_glob": "Dark.Horizons-v3.06.iemod",
+      "archive_type": "iemod",
+      "sha256": "3e9efdd28860fbf2f940b46fd3a8f92a994744a90be77db06a09f9a87a429a90",
+      "size_bytes": 42740527
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "\"Dark Horizons\" Mod"
+      },
+      "label": "TeamBG_CoM_Solaufein-DarkHorizons"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Option 1 :"
+      },
+      "label": "TeamBG_CoM_Solaufein-DarkHorizons_Nerfs_1",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Nerfs"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Option 2 :"
+      },
+      "label": "TeamBG_CoM_Solaufein-DarkHorizons_Nerfs_2",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Nerfs"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

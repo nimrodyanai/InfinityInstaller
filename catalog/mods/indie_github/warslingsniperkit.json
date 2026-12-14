@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "warslingsniperkit",
+  "name": "Warsling Sniper Kit",
+  "publisher_id": "indie_github",
+  "authors": [
+    "11jo"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "bio_discovery"
+  ],
+  "summary": "Warsling Sniper Kit (WarslingSniperKit). Discovered via BIO public index; pinned from official host.",
+  "version": "Legacy-v2.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/11jo/Warsling_Sniper"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/11jo/Warsling_Sniper/releases/download/Legacy-v2.1/WarslingSniperKit.zip",
+      "github_repo": "11jo/Warsling_Sniper",
+      "release_tag": "Legacy-v2.1",
+      "asset_glob": "WarslingSniperKit.zip",
+      "archive_type": "zip",
+      "sha256": "c2f18a0c21b9bd0366ac843d909ccf02e923c9ac65e50822bb7c4eccf0d64c71",
+      "size_bytes": 613587
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Warsling Sniper Kit for Fighters"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

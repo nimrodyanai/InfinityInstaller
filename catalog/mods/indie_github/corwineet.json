@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "corwineet",
+  "name": "Corwin NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Corwin NPC (CORWINEET). Discovered via BIO public index; pinned from official host.",
+  "version": "V1.3",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/Corwin"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/Corwin/archive/refs/tags/V1.3.zip",
+      "github_repo": "RoxanneSHS/Corwin",
+      "release_tag": "V1.3",
+      "asset_glob": "V1.3.zip",
+      "archive_type": "zip",
+      "sha256": "f93249fe36ea95c3404e0ce076fb751e69b55cb1c8762f1d22f49c6bf2562f8d",
+      "size_bytes": 1089214
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Corwin NPC"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

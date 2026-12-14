@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "blackhearts",
+  "name": "Blackhearts",
+  "publisher_id": "indie_github",
+  "authors": [
+    "A-Wizard-Did-It"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Blackhearts (Blackhearts). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.05",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/A-Wizard-Did-It/Black-Hearts-EET"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/A-Wizard-Did-It/Black-Hearts/releases/download/v2.05/BlackHearts-v2.05.iemod",
+      "github_repo": "A-Wizard-Did-It/Black-Hearts-EET",
+      "release_tag": "v2.05",
+      "asset_glob": "BlackHearts-v2.05.iemod",
+      "archive_type": "iemod",
+      "sha256": "a1a6257a2c21e19c87778bd34dba5c50224fdc3767b9fdbb2e41561f50340301",
+      "size_bytes": 38645056
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Install Blackhearts for \"BGEE\" or \"EET including BGEE and BG2EE\""
+      },
+      "label": "AWizardDidIt-Blackhearts_BG1",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20005,
+      "name": {
+        "en": "Install Blackhearts for \"BG2EE only\""
+      },
+      "label": "AWizardDidIt-Blackhearts_BG2",
+      "supported_games": [
+        "BG2EE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

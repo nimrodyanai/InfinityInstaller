@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "spontaneous_casting",
+  "name": "Spontaneous Casting For Clerics and Druids",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Renegade0"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Spontaneous Casting For Clerics and Druids (Spontaneous_Casting). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.32",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Renegade0/SpontaneousCasting"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Renegade0/SpontaneousCasting/archive/refs/tags/v1.32.zip",
+      "github_repo": "Renegade0/SpontaneousCasting",
+      "release_tag": "v1.32",
+      "asset_glob": "v1.32.zip",
+      "archive_type": "zip",
+      "sha256": "46d0eab425f52f9ca4d1578f542ad940fc601588472a81bef5ab6db6cd9309c2",
+      "size_bytes": 1011754
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Aggiungi Lancio Spontaneo per chierici e druidi"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "LPF ~FJ_SPL_ITM_REINDEX~ END"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Aggiungi l'incantesimo Zanna Magica"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

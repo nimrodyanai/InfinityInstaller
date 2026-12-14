@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "compassofwomanhood",
+  "name": "Compass Of Womanhood",
+  "publisher_id": "indie_github",
+  "authors": [
+    "WitchesOfThePlanes"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Compass Of Womanhood (CompassOfWomanhood). Discovered via BIO public index; pinned from official host.",
+  "version": "test-001",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/WitchesOfThePlanes/CompassOfWomanhood"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/WitchesOfThePlanes/CompassOfWomanhood/releases/download/test-001/CompassOfWomanhood-test-001.zip",
+      "github_repo": "WitchesOfThePlanes/CompassOfWomanhood",
+      "release_tag": "test-001",
+      "asset_glob": "CompassOfWomanhood-test-001.zip",
+      "archive_type": "zip",
+      "sha256": "75e9f180e8790c07c862b834ab8b3b3271e578f670819659f81267f3561e4086",
+      "size_bytes": 151588268
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Shithri the Pirate - companion"
+      },
+      "supported_games": [
+        "BG2EE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

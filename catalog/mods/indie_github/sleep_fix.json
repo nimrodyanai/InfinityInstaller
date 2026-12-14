@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "sleep_fix",
+  "name": "Sleep Fix",
+  "publisher_id": "indie_github",
+  "authors": [
+    "4Luke4"
+  ],
+  "primary_category": "fixpack_restoration",
+  "tags": [
+    "restoration",
+    "bio_discovery"
+  ],
+  "summary": "Sleep Fix (sleep_fix). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.2.1-beta",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/4Luke4/Sleep-Fix"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/4Luke4/Sleep-Fix/releases/download/v0.2.1-beta/sleep-fix-v0.2.1.iemod",
+      "github_repo": "4Luke4/Sleep-Fix",
+      "release_tag": "v0.2.1-beta",
+      "asset_glob": "sleep-fix-v0.2.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "36afe24a88b3bdd4b25f93db485613f87f5f0356b9964ae89c626d51e732f8dd",
+      "size_bytes": 167625
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Sleep Fix"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

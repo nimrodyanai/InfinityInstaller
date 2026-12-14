@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "id": "derats_kits",
+  "name": "Deratiseur's Unused Kits Pack",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Deratiseur's Unused Kits Pack (Derats_kits). Discovered via BIO public index; pinned from official host.",
+  "version": "v19.0",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/DUKP"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/DUKP/releases/download/v19.0/Derats_kits-v19.iemod",
+      "github_repo": "Deratiseur/DUKP",
+      "release_tag": "v19.0",
+      "asset_glob": "Derats_kits-v19.iemod",
+      "archive_type": "iemod",
+      "sha256": "68e15928a5f51bba215846352468bc80e04e05fe4a0e8d1ae538101d4416d2d6",
+      "size_bytes": 28480056
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 30,
+      "name": {
+        "en": "Fighter (half-orc) Kit: Hatred Carrier"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Ranger Kit: Vermin Hunter"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Ranger Kit Modification: Improved Beast Master"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Cleric Kit: Preacher of Flames"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 140,
+      "name": {
+        "en": "Cleric Kit: Crusader of Garagos"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 120,
+      "name": {
+        "en": "Thief Kit: Shadow Walker"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Thief Kit (gnome): Shadowmage"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "LPF ADD_SPELL_EFFECT"
+      }
+    },
+    {
+      "designated": 90,
+      "name": {
+        "en": "Mage Kit (original BG2: replaces the invoker): Savant Artilleryman"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 70,
+      "name": {
+        "en": "Dual-Class Fighter -> Mage Kit: Warlord"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 71,
+      "name": {
+        "en": "LPF ADD_SPELL_EFFECT"
+      }
+    },
+    {
+      "designated": 72,
+      "name": {
+        "en": "LPF ADD_SPELL_EFFECT"
+      }
+    },
+    {
+      "designated": 73,
+      "name": {
+        "en": "READ_LONG 0x64 abilities_off"
+      }
+    },
+    {
+      "designated": 80,
+      "name": {
+        "en": "Multiclass Fighter/Mage Kit (elf): Bladesinger"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 60,
+      "name": {
+        "en": "Multiclass Cleric/Wild Mage Kit (human): Theurgical Explorer"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 150,
+      "name": {
+        "en": "Multiclass Thief/Necromancer Kit: Anatomist"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "roterror",
+  "name": "Region of Terror (Roxanne EE variant)",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Region of Terror (Roxanne EE variant) (RoTerror). Discovered via BIO public index; pinned from official host.",
+  "version": "v5.07",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/RoT"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/RoT/archive/refs/tags/v5.07.zip",
+      "github_repo": "RoxanneSHS/RoT",
+      "release_tag": "v5.07",
+      "asset_glob": "v5.07.zip",
+      "archive_type": "zip",
+      "sha256": "24ef51585db1ebf2952d60b75e3d405ae7d3b90ff5b64df5692a5dd16e91ee5a",
+      "size_bytes": 344742412
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Region of Terror"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

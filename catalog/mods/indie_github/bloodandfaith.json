@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "bloodandfaith",
+  "name": "Blood and Faith",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Glittergear"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Blood and Faith (BloodAndFaith). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.4",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Glittergear/BloodAndFaith"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Glittergear/BloodAndFaith/releases/download/v1.4/Blood-And-Faith-v1.4.iemod",
+      "github_repo": "Glittergear/BloodAndFaith",
+      "release_tag": "v1.4",
+      "asset_glob": "Blood-And-Faith-v1.4.iemod",
+      "archive_type": "iemod",
+      "sha256": "6ae384366b3a89b9dab0421c507d719201e15642c0afc2004af99d2ecccc59a5",
+      "size_bytes": 38704703
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Blood and Faith"
+      },
+      "label": "Blood-And-Faith-Glittergear",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

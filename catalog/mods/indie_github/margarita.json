@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "margarita",
+  "name": "Margarita Zelleod",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Margarita Zelleod (Margarita). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/Margarita"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/Margarita/releases/download/v1.1/Margarita-v1.1.iemod",
+      "github_repo": "The-Gate-Project/Margarita",
+      "release_tag": "v1.1",
+      "asset_glob": "Margarita-v1.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "5f9ffeea8a60bdbc503cc696f37398d7234a056d236417588b0b6630654b3890",
+      "size_bytes": 812163
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Margarita for Baldur's Gate: Enhanced Edition"
+      },
+      "label": "Margarita-Xavioria",
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

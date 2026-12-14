@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "nathaniel",
+  "name": "Nathaniel NPC",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Nathaniel NPC (Nathaniel). Discovered via BIO public index; pinned from official host.",
+  "version": "v4.4",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Nathaniel-NPC"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Nathaniel-NPC/archive/refs/tags/v4.4.zip",
+      "github_repo": "Spellhold-Studios/Nathaniel-NPC",
+      "release_tag": "v4.4",
+      "asset_glob": "v4.4.zip",
+      "archive_type": "zip",
+      "sha256": "537145f0aadd9709ad0b163580f10bc7b25b9298d2085f5a12912d8afe64937d",
+      "size_bytes": 21920167
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Nathaniel NPC Mod for BGII"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "COMPILE ~Nathaniel/dialogues/ToB"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Default portrait by Feuille"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Alternate portrait by K'aeloree (NWN remake)"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Alternate portrait by Amaurea (Milo Ventimiglia)"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Solaufein Conflict"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Kelsey Content"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

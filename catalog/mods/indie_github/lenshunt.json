@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "lenshunt",
+  "name": "The Broken Lanthorn",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "The Broken Lanthorn (LENSHUNT). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.4b",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/LensHunt"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/LensHunt/archive/refs/tags/v0.4b.zip",
+      "github_repo": "RoxanneSHS/LensHunt",
+      "release_tag": "v0.4b",
+      "asset_glob": "v0.4b.zip",
+      "archive_type": "zip",
+      "sha256": "3ca67aa3d9e2b75cd3fa32ffa7a5fa5e0e50430b00e91b4befaa67ba6f49dc6f",
+      "size_bytes": 1820113
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "The Broken Lanthorn"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "dialoguechoiceadditions",
+  "name": "Dialogue Choice Additions",
+  "publisher_id": "indie_github",
+  "authors": [
+    "virginviolet"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Dialogue Choice Additions (DialogueChoiceAdditions). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.4.0",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/virginviolet/DialogueChoiceAdditions"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/virginviolet/DialogueChoiceAdditions/releases/download/v1.4.0/DialogueChoiceAdditions-v1.0.1.iemod",
+      "github_repo": "virginviolet/DialogueChoiceAdditions",
+      "release_tag": "v1.4.0",
+      "asset_glob": "DialogueChoiceAdditions-v1.0.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "4acf93b5eaa079e02a4f0f2d49061465d1c0ee3add43efc3dba0b87ea5158297",
+      "size_bytes": 1542354
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Dialogue Choice Additions: Core"
+      },
+      "label": "DialogueChoiceAdditions-Core"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Dialogue Choice Additions: VVE Compatibility Patch"
+      },
+      "label": "DialogueChoiceAdditions-VVECompatibilityPatch"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

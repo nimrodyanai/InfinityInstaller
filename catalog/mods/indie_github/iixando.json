@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "iixando",
+  "name": "iiXando",
+  "publisher_id": "indie_github",
+  "authors": [
+    "btigi"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "iiXando (iiXando). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/btigi/iixando"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/btigi/iixando/releases/download/v2.1/iixando-2.1.iemod",
+      "github_repo": "btigi/iixando",
+      "release_tag": "v2.1",
+      "asset_glob": "iixando-2.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "00209567dcefd92571c4d6ba120794a3a9befed22050741d73ad58b25f387f1a",
+      "size_bytes": 22148
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Xando - 1 Day TC"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

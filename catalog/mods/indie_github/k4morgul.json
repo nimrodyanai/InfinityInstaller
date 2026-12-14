@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "k4morgul",
+  "name": "Morg NPC for BGEE",
+  "publisher_id": "indie_github",
+  "authors": [
+    "toopok4k3"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Morg NPC for BGEE (k4morgul). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.1",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/toopok4k3/Morg_BG1"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/toopok4k3/Morg_BG1/releases/download/v1.1/Morg_BG1_v1.1.zip",
+      "github_repo": "toopok4k3/Morg_BG1",
+      "release_tag": "v1.1",
+      "asset_glob": "Morg_BG1_v1.1.zip",
+      "archive_type": "zip",
+      "sha256": "50964c957cc8d3bf8888d76a72f0c3fb221d395bb6e11599e91d845d50ef5ef6",
+      "size_bytes": 6204812
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Morgul NPC"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

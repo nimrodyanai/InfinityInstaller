@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "amwimoen",
+  "name": "A Moment With Imoen",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Woooombat"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "bio_discovery"
+  ],
+  "summary": "A Moment With Imoen (amwimoen). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Woooombat/AMWI"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Woooombat/AMWI/releases/download/v1.0/A.Moment.With.Imoen.1.0.7z",
+      "github_repo": "Woooombat/AMWI",
+      "release_tag": "v1.0",
+      "asset_glob": "A.Moment.With.Imoen.1.0.7z",
+      "archive_type": "7z",
+      "sha256": "c3c61ec5ecd07791eb1f24e90fc0e0aa852d781e3fe44b730f59c5a62a2fb781",
+      "size_bytes": 42669963
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

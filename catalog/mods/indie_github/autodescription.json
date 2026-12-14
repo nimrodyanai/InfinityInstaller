@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "autodescription",
+  "name": "AutoDescription",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Selphira"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "AutoDescription (AutoDescription). Discovered via BIO public index; pinned from official host.",
+  "version": "0.9.38",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Selphira/AutoDescription"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Selphira/AutoDescription/releases/download/0.9.38/AutoDescription-v0.9.38.iemod",
+      "github_repo": "Selphira/AutoDescription",
+      "release_tag": "0.9.38",
+      "asset_glob": "AutoDescription-v0.9.38.iemod",
+      "archive_type": "iemod",
+      "sha256": "f49596efa81bd95f067aadb4862633d9cd0ea6529ed8abce7f6d9698d7f33dd5",
+      "size_bytes": 1784961
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Standardize item descriptions"
+      }
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Standardize spell descriptions"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Standardize item descriptions of a mod"
+      }
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Uniformisation des descriptions des sortil\u00e8ges d'un mod"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

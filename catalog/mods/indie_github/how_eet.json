@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "how_eet",
+  "name": "Heart of Winter",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Heart of Winter (how_eet). Discovered via BIO public index; pinned from official host.",
+  "version": "v001",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/HoW_EET"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/HoW_EET/archive/refs/tags/v001.zip",
+      "github_repo": "The-Gate-Project/HoW_EET",
+      "release_tag": "v001",
+      "asset_glob": "v001.zip",
+      "archive_type": "zip",
+      "sha256": "020538789f7ad1aac4d0fae82665dacdf8749f33df95e55c0c98bc8a2d0493db",
+      "size_bytes": 242815630
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Unnamed component"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Heart of Winter in Baldur's Gate Enhanced Edition (Trilogy)"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

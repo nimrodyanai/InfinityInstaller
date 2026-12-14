@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "shineoncaelar",
+  "name": "Shine on Caelar",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Shine on Caelar (SHINEONCAELAR). Discovered via BIO public index; pinned from official host.",
+  "version": "V1.5",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/Caelar"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/Caelar/archive/refs/tags/V1.5.zip",
+      "github_repo": "RoxanneSHS/Caelar",
+      "release_tag": "V1.5",
+      "asset_glob": "V1.5.zip",
+      "archive_type": "zip",
+      "sha256": "6df1a3230781a41beff3954f45f42427f9cbebf2eee1811dda6372bc0d739ac5",
+      "size_bytes": 1193286
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "SoD Alternative"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Caelar's Rescue"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

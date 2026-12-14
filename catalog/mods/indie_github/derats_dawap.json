@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "derats_dawap",
+  "name": "Derat's Absolute Wacky Adventurers Pack",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Derat's Absolute Wacky Adventurers Pack (Derats_dawap). Discovered via BIO public index; pinned from official host.",
+  "version": "v12.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/DAWAP"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/DAWAP/releases/download/v12.1/default.-v12.iemod",
+      "github_repo": "Deratiseur/DAWAP",
+      "release_tag": "v12.1",
+      "asset_glob": "default.-v12.iemod",
+      "archive_type": "iemod",
+      "sha256": "4e083f1161ede379d0d56770a7a9209c57ab103ed5e940c49f2969c34a14a291",
+      "size_bytes": 12966109
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 992,
+      "name": {
+        "en": "With changed animations"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 993,
+      "name": {
+        "en": "Without changed animations"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "derats_dawap_tout"
+  ]
+}

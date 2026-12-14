@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "id": "forgotten-armament",
+  "name": "Forgotten Armament",
+  "publisher_id": "indie_github",
+  "authors": [
+    "morpheus562"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Forgotten Armament (forgotten-armament). Discovered via BIO public index; pinned from official host.",
+  "version": "v7.10",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://gitlab.com/morpheus562/Forgotten-Armament"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://gitlab.com/morpheus562/Forgotten-Armament/-/archive/v7.10/Forgotten-Armament-v7.10.zip",
+      "archive_type": "zip",
+      "sha256": "0e425b4600a8f39823ee66135b5956faccf75ad3d14abedb6a8083e0b218d15a",
+      "release_tag": "v7.10",
+      "asset_glob": "Forgotten-Armament-v7.10.zip",
+      "size_bytes": 9646915
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 20,
+      "name": {
+        "en": "Add New Items to the Game"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Update Existing In-Game Items"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Add Breach Scrolls to Sorcerous Sundries"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Add Ruby Ray Scrolls to Trademeet Store"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Add Freedom Scrolls to Ribald's Store (Pre-Underdark)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Add more Items and Scrolls to Orrick's Store"
+      }
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Add more Items to Conlan's Smithy"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Replace Boots of Speed (Paws of the Cheetah)"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "Create Potions of Acid Resistance"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "NWN2 Style Weapons"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 36,
+      "name": {
+        "en": "Update Axes to Deal Crushing or Slashing Damage"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 37,
+      "name": {
+        "en": "Update Short Swords to Deal Piercing or Slashing Damage"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Update Items Setting an Ability Score to Increment the Increase"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Nerf APR Increasing One-Handed Melee Weapons"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Remove Critical Hit Immunity from Difficult Enemies"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Allow Difficult Enemies to Remain Immune to Critical Hits"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 38,
+      "name": {
+        "en": "Use Bucklers with Two-Handed Weapons"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "Add Set Bonuses to Items"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Install Armor Overhaul"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "One Use Per Day"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Two Uses Per Day"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "Three Uses Per Day"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Discovered via BIO public index; GitLab tag/release pin."
+}

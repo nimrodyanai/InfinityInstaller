@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "rgr_warden",
+  "name": "Ranger Warden Kit",
+  "publisher_id": "indie_github",
+  "authors": [
+    "DaerosTrollkiller"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "bio_discovery"
+  ],
+  "summary": "Ranger Warden Kit (rgr_warden). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0.1",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/DaerosTrollkiller/Ranger-Warden-Kit"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/DaerosTrollkiller/Ranger-Warden-Kit/releases/download/v1.0.1/Ranger-Warden-Kit.zip",
+      "github_repo": "DaerosTrollkiller/Ranger-Warden-Kit",
+      "release_tag": "v1.0.1",
+      "asset_glob": "Ranger-Warden-Kit.zip",
+      "archive_type": "zip",
+      "sha256": "bcad312feb3b7ce0b52b60da7ba7b696554ce47dfe21427eb4770ba366be9d49",
+      "size_bytes": 12037710
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Ranger Warden Kit"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

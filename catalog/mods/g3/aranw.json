@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "aranw",
+  "name": "Aran Whitehand",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Aran Whitehand (aranw). Discovered via BIO public index; pinned from official host.",
+  "version": "Beta_Luridel",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Aran-Whitehand"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Aran-Whitehand/archive/refs/tags/Beta_Luridel.zip",
+      "github_repo": "Gibberlings3/Aran-Whitehand",
+      "release_tag": "Beta_Luridel",
+      "asset_glob": "Beta_Luridel.zip",
+      "archive_type": "zip",
+      "sha256": "c65c8938076d8f82fedaa7398c5245bdfd3b59bb0a25a7a1f3d0f3c1de82c2d6",
+      "size_bytes": 32159161
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Install Aran Whitehand for SoA and ToB"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Install Soundset, Voiced lines, and Music NOTE: no voiced lines yet. I suggest using 2, 3, or 4. This forced subcomponent is included to keep the component numbers stable when voicing is added."
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Install Only Soundset and Music"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Install Only Soundset"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Do not install any audio"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Aran Whitehand, default configuration (Soldier)"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Aran Whitehand, Mage Dual-Class stats, choose configuration (Tinker)"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Aran Whitehand, Cleric Dual-Class stats, choose configuration (Tailor)"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Aran Whitehand, Fighter stats, choose configuration (Soldier)"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Aran Whitehand, Thief Dual-Class stats, choose configuration (Spy)"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Choose Aran's Portrait"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

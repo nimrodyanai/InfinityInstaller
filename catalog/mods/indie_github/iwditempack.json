@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "id": "iwditempack",
+  "name": "IWD Item Pack",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items",
+    "bio_discovery"
+  ],
+  "summary": "IWD Item Pack (IWDITEMPACK). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.3",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/IWD_Item-Pack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/IWD_Item-Pack/releases/download/v1.3/iwd-item-pack-1.3.iemod",
+      "github_repo": "The-Gate-Project/IWD_Item-Pack",
+      "release_tag": "v1.3",
+      "asset_glob": "iwd-item-pack-1.3.iemod",
+      "archive_type": "iemod",
+      "sha256": "3a49aade02e20f9c20ba06b4d655b7f2ebe3e7c96e295736a5c286fb09243030",
+      "size_bytes": 796818
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 100,
+      "name": {
+        "en": "12 new items in Joluv store"
+      },
+      "label": "Malek-iwditempack_100"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Black Wolf Talisman"
+      },
+      "label": "Malek-iwditempack_1"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Chain of Drakkas' Fury"
+      },
+      "label": "Malek-iwditempack_6"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "House of Despana Insignia"
+      },
+      "label": "Malek-iwditempack_11"
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Kegsplitter of Shaengarne Ford"
+      },
+      "label": "Malek-iwditempack_19"
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Kresselack's Full Plate Mail"
+      },
+      "label": "Malek-iwditempack_24"
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Mantle of the Coming Storm"
+      },
+      "label": "Malek-iwditempack_29"
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "SkullFlail"
+      },
+      "label": "Malek-iwditempack_35"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Spear of White Ash"
+      },
+      "label": "Malek-iwditempack_40"
+    },
+    {
+      "designated": 45,
+      "name": {
+        "en": "Twelve Paces"
+      },
+      "label": "Malek-iwditempack_45"
+    },
+    {
+      "designated": 51,
+      "name": {
+        "en": "Belib's Everlasting Torch"
+      },
+      "label": "Malek-iwditempack_51"
+    },
+    {
+      "designated": 56,
+      "name": {
+        "en": "Binding Sash of the Black Raven"
+      },
+      "label": "Malek-iwditempack_56"
+    },
+    {
+      "designated": 61,
+      "name": {
+        "en": "Young Ned's Knucky"
+      },
+      "label": "Malek-iwditempack_61"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "edwinbromance",
+  "name": "Edwin Bromance",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Glittergear"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "quest",
+    "bio_discovery"
+  ],
+  "summary": "Edwin Bromance (EdwinBromance). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Glittergear/EdwinBromance"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Glittergear/EdwinBromance/releases/download/v1.2/EdwinBromance.zip",
+      "github_repo": "Glittergear/EdwinBromance",
+      "release_tag": "v1.2",
+      "asset_glob": "EdwinBromance.zip",
+      "archive_type": "zip",
+      "sha256": "b322711786753e8d37896b87f802dd915f0385afc0d2ea48d16cea164f0b54a5",
+      "size_bytes": 2636612
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

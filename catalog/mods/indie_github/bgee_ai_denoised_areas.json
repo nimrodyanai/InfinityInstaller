@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "bgee_ai_denoised_areas",
+  "name": "BGEE AI Denoised Areas",
+  "publisher_id": "indie_github",
+  "authors": [
+    "WillScarlettOhara"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "BGEE AI Denoised Areas (bgee_ai_denoised_areas). Discovered via BIO public index; pinned from official host.",
+  "version": "v220506",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/WillScarlettOhara/BGEE_AI_Denoised_Areas"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/WillScarlettOhara/BGEE_AI_Denoised_Areas/archive/refs/tags/v220506.zip",
+      "github_repo": "WillScarlettOhara/BGEE_AI_Denoised_Areas",
+      "release_tag": "v220506",
+      "asset_glob": "v220506.zip",
+      "archive_type": "zip",
+      "sha256": "7e84a96c1e67c02ef75602cd1685753f4b579fb8cfa1d1649757e2a4ca0905c2",
+      "size_bytes": 644676603
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "BGEE_AI_Denoised_Areas"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

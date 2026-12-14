@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "id": "iinobanter",
+  "name": "No Banter",
+  "publisher_id": "indie_github",
+  "authors": [
+    "btigi"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "bio_discovery"
+  ],
+  "summary": "No Banter (iiNoBanter). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/btigi/iiNoBanter"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/btigi/iiNoBanter/releases/download/v2.1/iinobanter-2.1.iemod",
+      "github_repo": "btigi/iiNoBanter",
+      "release_tag": "v2.1",
+      "asset_glob": "iinobanter-2.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "9278451bf05bb963dcb0759b6aff4e02a965f72a0bc96fbcacdc6c82450b81a5",
+      "size_bytes": 3487
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 900,
+      "name": {
+        "en": "View readme file now"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "View Readme"
+    },
+    {
+      "designated": 1000,
+      "name": {
+        "en": "View readme file after installation"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "View Readme"
+    },
+    {
+      "designated": 2000,
+      "name": {
+        "en": "Do not view readme file"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "View Readme"
+    },
+    {
+      "designated": 5000,
+      "name": {
+        "en": "No Banter (version 2)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

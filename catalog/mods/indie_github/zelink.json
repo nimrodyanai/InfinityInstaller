@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "zelink",
+  "name": "Zelink NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Endarire"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Zelink NPC (ZELINK). Discovered via BIO public index; pinned from official host.",
+  "version": "1.7",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Endarire/Zelink-Zelda-Link-Mod-for-BG2"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Endarire/Zelink-Zelda-Link-Mod-for-BG2/releases/download/1.7/Zelink.1.7.0.for.BG2.BG2EE.and.EET.zip",
+      "github_repo": "Endarire/Zelink-Zelda-Link-Mod-for-BG2",
+      "release_tag": "1.7",
+      "asset_glob": "Zelink.1.7.0.for.BG2.BG2EE.and.EET.zip",
+      "archive_type": "zip",
+      "sha256": "bf4369c84bb8d38e2f7fb4aa70e17f7b47cabb0785e50b06fb3fa55d8cfa247b",
+      "size_bytes": 104422693
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

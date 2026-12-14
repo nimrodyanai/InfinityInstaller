@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "id": "ui_ex",
+  "name": "ui_ex",
+  "publisher_id": "indie_github",
+  "authors": [
+    "qvni"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "ui",
+    "bio_discovery"
+  ],
+  "summary": "ui_ex (ui_ex). Discovered via BIO public index; pinned from official host.",
+  "version": "1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/qvni/ui_ex-v1"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/qvni/ui_ex-v1/archive/refs/tags/1.zip",
+      "github_repo": "qvni/ui_ex-v1",
+      "release_tag": "1",
+      "asset_glob": "1.zip",
+      "archive_type": "zip",
+      "sha256": "94650dfdbb8e074246e75ad981dde11ab0625cac8c16854dec6d756bc69d5f9e",
+      "size_bytes": 240917457
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Main UI"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "SET \"profdesc\" = MATCH2 END ~%MATCH1%%MATCH2%"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "SET \"thiefdesc\" = MATCH2 END ~%MATCH1%%MATCH2%"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "SET \"druiddesc\" = MATCH2 END ~%MATCH1%%MATCH2%"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "SET \"magedesc\" = MATCH2 END ~%MATCH1%%MATCH2%"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "SET \"sorcdesc\" = MATCH2 END ~%MATCH1%%MATCH2%"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "SET \"wilddesc\" = MATCH2 END ~%MATCH1%%MATCH2%"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "SET \"helpdesc\" = MATCH2 END ~%MATCH1%%MATCH2%"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Prevent Permadeath Normal (check readme for details before installing)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Prevent Permadeath Options"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Prevent Permadeath EEex (check readme for details before installing)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Prevent Permadeath Options"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Interactive Spell Menu"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Add Both"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Add NPC and/or DLC Portraits"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Add DLC"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Add NPC and/or DLC Portraits"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Add NPC"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Add NPC and/or DLC Portraits"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Remove Both"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Remove Import Characters and/or Rest Cutsecnes"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Remove Characters"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Remove Import Characters and/or Rest Cutsecnes"
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Remove Cutscenes"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Remove Import Characters and/or Rest Cutsecnes"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "derats_combino",
+  "name": "Kurosa\u00ef le combineur",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Kurosa\u00ef le combineur (Derats_Combino). Discovered via BIO public index; pinned from official host.",
+  "version": "v8",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Combino"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/Combino/releases/download/v8/Derats_Combino-v8.iemod",
+      "github_repo": "Deratiseur/Combino",
+      "release_tag": "v8",
+      "asset_glob": "Derats_Combino-v8.iemod",
+      "archive_type": "iemod",
+      "sha256": "5d8808e5c3f83ea04fbcdc678eea4f9f3c84b07452e7ebf891851bdd3e7b22ce",
+      "size_bytes": 329529
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Kurosa\u00ef the Combiner"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Recipes cost less but require rare gems"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Kurosa\u00ef also appears in Amkethran (cheat)"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Kurosa\u00ef also appears at the Nashkel Carnival"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "An extra +1 item of each type in Shadows of Amn"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "vampiretales",
+  "name": "Vampire Tales",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Vampire Tales (vampiretales). Discovered via BIO public index; pinned from official host.",
+  "version": "v108",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/VampireTales"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/VampireTales/releases/download/v108/vampire-tales-v108.iemod",
+      "github_repo": "The-Gate-Project/VampireTales",
+      "release_tag": "v108",
+      "asset_glob": "vampire-tales-v108.iemod",
+      "archive_type": "iemod",
+      "sha256": "0426380dedc91285343f703d9875bbe722420207dd0d11d8b04c58e1fa71704e",
+      "size_bytes": 3254202
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Vampire Tales (Requires Throne of Bhaal)"
+      },
+      "label": "Dark_Raven-Vampire_Tales_Main",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Improved Cult of the Unseeing Eye"
+      },
+      "label": "Dark_Raven-Improved_Cult"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Improved Harper Fight"
+      },
+      "label": "Dark_Raven-Improved_Harper"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "CoM Store 1"
+      },
+      "label": "Dark_Raven-COM_Store_NumberOne"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

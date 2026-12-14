@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "planarspheremod",
+  "name": "Planar Sphere Mod",
+  "publisher_id": "indie_github",
+  "authors": [
+    "11jo"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Planar Sphere Mod (planarspheremod). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.9.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/11jo/PlanarSphere"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/11jo/PlanarSphere/releases/download/v2.9.1/planarspheremod-v2.9.1.iemod",
+      "github_repo": "11jo/PlanarSphere",
+      "release_tag": "v2.9.1",
+      "asset_glob": "planarspheremod-v2.9.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "02f1b09487d9173eb0328767194a1e35276eeee150080ba91072bed5a4ec3e5e",
+      "size_bytes": 9581756
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "PlanarSphereMod, main component"
+      },
+      "label": "Inferno-PlanarSpheremod"
+    },
+    {
+      "designated": 623,
+      "name": {
+        "en": "Planar Sphere Store"
+      },
+      "label": "Inferno-PlanarSpheremod-PlanarSphere-Store"
+    },
+    {
+      "designated": 624,
+      "name": {
+        "en": "Waukeen's Promenade Store"
+      },
+      "label": "Inferno-PlanarSpheremod-Waukeen's-Promenade-Store"
+    },
+    {
+      "designated": 625,
+      "name": {
+        "en": "Planar Sphere Return v2"
+      },
+      "label": "Inferno-PlanarSpheremod-PlanarSphere-Return"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

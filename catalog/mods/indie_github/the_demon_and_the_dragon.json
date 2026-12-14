@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "the_demon_and_the_dragon",
+  "name": "The Demon and the Dragon (The Demon in Ust Natha)",
+  "publisher_id": "indie_github",
+  "authors": [
+    "11jo"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "The Demon and the Dragon (The Demon in Ust Natha) (The Demon and the Dragon). Discovered via BIO public index; pinned from official host.",
+  "version": "0.0.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/11jo/Unarchived_Mods"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/11jo/Unarchived_Mods/releases/download/0.0.0/Demon_and_the_dragon-Temnix.zip",
+      "github_repo": "11jo/Unarchived_Mods",
+      "release_tag": "0.0.0",
+      "asset_glob": "Demon_and_the_dragon-Temnix.zip",
+      "archive_type": "zip",
+      "sha256": "0a8d623dcf09594b0b3fb4672700d510cb8091a384bad87bc667caff586d4eba",
+      "size_bytes": 105689994
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+  "tp2_aliases": [
+    "the demon and the dragon"
+  ]
+}

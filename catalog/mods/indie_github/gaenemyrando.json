@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "id": "gaenemyrando",
+  "name": "Enemy Randomizer",
+  "publisher_id": "indie_github",
+  "authors": [
+    "GuardianAnubite"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Enemy Randomizer (gaenemyrando). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.1.3",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/GuardianAnubite/bg_enemy_randomizer"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/GuardianAnubite/bg_enemy_randomizer/releases/download/v1.1.3/enemy-randomizer-v1.1.3.iemod",
+      "github_repo": "GuardianAnubite/bg_enemy_randomizer",
+      "release_tag": "v1.1.3",
+      "asset_glob": "enemy-randomizer-v1.1.3.iemod",
+      "archive_type": "iemod",
+      "sha256": "edfea7761f06576e51e436666c67619068936c722631939c2f83d959aa77afd0",
+      "size_bytes": 210387
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "BG creatures only"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "BG1 Spawn Point Randomizer",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "With SoD creatures (Makes BG1 slightly tougher)"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "BG1 Spawn Point Randomizer"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "BG2 Spawn Point Randomizer"
+      },
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "With SoD creatures (Makes BG1 slightly tougher)"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "EET Spawn Point Randomizer",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Without SoD creatures"
+      },
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "EET Spawn Point Randomizer",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "BG creatures only"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "BG1 Rest Encounter Randomizer",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "With SoD creatures (Makes BG1 slightly tougher)"
+      },
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "BG1 Rest Encounter Randomizer"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Include starting dungeon"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "BG2 Rest Encounter Randomizer",
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Exclude starting dungeon"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "BG2 Rest Encounter Randomizer",
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "With SoD creatures (Makes BG1 slightly tougher) - Exclude Chateau Irenicus"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "EET Rest Encounter Randomizer",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Without SoD creatures - Exclude Chateau Irenicus"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "EET Rest Encounter Randomizer",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "With SoD creatures (Makes BG1 slightly tougher) - Include Chateau Irenicus"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "EET Rest Encounter Randomizer",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Without SoD creatures - Include Chateau Irenicus"
+      },
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "EET Rest Encounter Randomizer",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "BG creatures only - Keep enemies roughly similar in power"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "BG1 Set Creature Randomizer",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "BG creatures only - Completely random"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "BG1 Set Creature Randomizer",
+      "supported_games": [
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "With SoD creatures (Makes BG1 slightly tougher) - Keep enemies roughly similar in power"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "BG1 Set Creature Randomizer"
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "With SoD creatures (Makes BG1 slightly tougher) - Completely random"
+      },
+      "choice_group": {
+        "group_id": "sub-6",
+        "mode": "at_most_one"
+      },
+      "group": "BG1 Set Creature Randomizer"
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Include starting dungeon - Keep enemies roughly similar in power"
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "BG2 Set Creature Randomizer",
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "Include starting dungeon - Completely random"
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "BG2 Set Creature Randomizer",
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Exclude starting dungeon - Keep enemies roughly similar in power"
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "BG2 Set Creature Randomizer",
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Exclude starting dungeon - Completely random"
+      },
+      "choice_group": {
+        "group_id": "sub-7",
+        "mode": "at_most_one"
+      },
+      "group": "BG2 Set Creature Randomizer",
+      "supported_games": [
+        "BG2EE"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "With SoD creatures (Makes BG1 slightly tougher) - Exclude Chateau Irenicus - Keep enemies roughly similar in power"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "EET Set Encounter Randomizer",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "With SoD creatures (Makes BG1 slightly tougher) - Exclude Chateau Irenicus - Completely random"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "EET Set Encounter Randomizer",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Without SoD creatures - Exclude Chateau Irenicus - Keep enemies roughly similar in power"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "EET Set Encounter Randomizer",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Without SoD creatures - Exclude Chateau Irenicus - Completely random"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "EET Set Encounter Randomizer",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "With SoD creatures (Makes BG1 slightly tougher) - Include Chateau Irenicus - Keep enemies roughly similar in power"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "EET Set Encounter Randomizer",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "With SoD creatures (Makes BG1 slightly tougher) - Include Chateau Irenicus - Completely random"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "EET Set Encounter Randomizer",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Without SoD creatures - Include Chateau Irenicus - Keep enemies roughly similar in power"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "EET Set Encounter Randomizer",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "Without SoD creatures - Include Chateau Irenicus - Completely random"
+      },
+      "choice_group": {
+        "group_id": "sub-8",
+        "mode": "at_most_one"
+      },
+      "group": "EET Set Encounter Randomizer",
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "k9sharteelnpc",
+  "name": "Sharteel NPC for SoD",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Sharteel NPC for SoD (k9SharteelNPC). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.5",
+  "supported_games": [
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/Sharteel-NPC-SoD"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/Sharteel-NPC-SoD/releases/download/v1.5/K9SharteelSoD-v1.5.iemod",
+      "github_repo": "The-Gate-Project/Sharteel-NPC-SoD",
+      "release_tag": "v1.5",
+      "asset_glob": "K9SharteelSoD-v1.5.iemod",
+      "archive_type": "iemod",
+      "sha256": "39347b8d6b4b587156ef9fbf07fd515116396b6c549a25dbafc14e41d37bdd97",
+      "size_bytes": 78699
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Install Shar-Teel NPC Mod"
+      },
+      "label": "k9SHarteel-SoD",
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

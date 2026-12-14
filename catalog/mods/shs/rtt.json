@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "rtt",
+  "name": "Return to Trademeet",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Return to Trademeet (rtt). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.5",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Return-to-Trademeet"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Return-to-Trademeet/archive/refs/tags/v1.5.zip",
+      "github_repo": "Spellhold-Studios/Return-to-Trademeet",
+      "release_tag": "v1.5",
+      "asset_glob": "v1.5.zip",
+      "archive_type": "zip",
+      "sha256": "797ed93b0570b122481aa85ceaa871eda5fd327d1f22916d2bcd154d290956d6",
+      "size_bytes": 176362236
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Return To Trademeet - Main"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Return To Trademeet - Tiz (don't skip)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

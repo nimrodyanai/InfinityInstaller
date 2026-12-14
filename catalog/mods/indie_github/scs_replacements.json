@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "scs_replacements",
+  "name": "scs_replacements",
+  "publisher_id": "indie_github",
+  "authors": [
+    "qvni"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "scs_replacements (scs_replacements). Discovered via BIO public index; pinned from official host.",
+  "version": "1",
+  "supported_games": [
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/qvni/scs_replacements-v1"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/qvni/scs_replacements-v1/archive/refs/tags/1.zip",
+      "github_repo": "qvni/scs_replacements-v1",
+      "release_tag": "1",
+      "asset_glob": "1.zip",
+      "archive_type": "zip",
+      "sha256": "6c63e3efa702d5234ca173f8dbd16c24a4b127ff01e8d9ef2eacf20831aaa9a1",
+      "size_bytes": 1368205
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Replacements"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

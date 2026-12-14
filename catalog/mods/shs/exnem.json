@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "exnem",
+  "name": "Exnem's Addon",
+  "publisher_id": "shs",
+  "authors": [
+    "Spellhold Studios"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Exnem's Addon (exnem). Discovered via BIO public index; pinned from official host.",
+  "version": "v5",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Exnem-Vault"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Spellhold-Studios/Exnem-Vault/archive/refs/tags/v5.zip",
+      "github_repo": "Spellhold-Studios/Exnem-Vault",
+      "release_tag": "v5",
+      "asset_glob": "v5.zip",
+      "archive_type": "zip",
+      "sha256": "2f7d4eb255373de5477771092102297f779aab1ea1ef28b1052740be3afe516d",
+      "size_bytes": 527172
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Exnem Vault v5, Install Items"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Add items to creatures"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Add items to areas (affects SOA areas only - not BGT, TDD, CtB, etc. areas)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

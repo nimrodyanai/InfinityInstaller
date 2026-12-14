@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "correctfrbg2ee",
+  "name": "Correction de la traduction de Baldur's Gate II : Enhanced Edition",
+  "publisher_id": "indie_github",
+  "authors": [
+    "r-e-d"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Correction de la traduction de Baldur's Gate II : Enhanced Edition (correctfrbg2ee). Discovered via BIO public index; pinned from official host.",
+  "version": "0.24",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/r-e-d/correctfrBG2EE"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/r-e-d/correctfrBG2EE/releases/download/0.24/correctfrbg2ee-0.24.iemod",
+      "github_repo": "r-e-d/correctfrBG2EE",
+      "release_tag": "0.24",
+      "asset_glob": "correctfrbg2ee-0.24.iemod",
+      "archive_type": "iemod",
+      "sha256": "7fc0064ff02e9fc33db55bf6ecb781610e997e3c998c4d60765d30201d5917cf",
+      "size_bytes": 402925219
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Component 1"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Component 2"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Component 3"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Component 4"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

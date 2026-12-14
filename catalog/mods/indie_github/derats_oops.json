@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "derats_oops",
+  "name": "Oops le magicien",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Oops le magicien (Derats_Oops). Discovered via BIO public index; pinned from official host.",
+  "version": "v7",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Oops"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/Oops/releases/download/v7/Derats_Oops-v7.iemod",
+      "github_repo": "Deratiseur/Oops",
+      "release_tag": "v7",
+      "asset_glob": "Derats_Oops-v7.iemod",
+      "archive_type": "iemod",
+      "sha256": "c6464cdebb57a1f1a87c92d5799da67dbfb96fba5db3d21e62b6268201248afa",
+      "size_bytes": 949760
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Oops the magician"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Install Blips, Oops's familiar (warning: extremely overpowered)."
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

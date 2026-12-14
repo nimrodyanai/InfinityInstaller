@@ -8,20 +8,20 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 
 | Metric | Value |
 | --- | --- |
-| Mods | 347 |
+| Mods | 547 |
 | Errors | 0 |
 | Warnings | 0 |
 | Sources missing SHA-256 | 0 |
 | Bundle | `catalog/dist/catalog.v1.json` |
-| Bundle SHA-256 | `bee325385a7035e8ca6b9bc4229c0f7bb95ec7a3c1d8621b1406b494098b558d` |
+| Bundle SHA-256 | `749bdf12df30c74b38ee64c9f98124e94b184501c03193fab4627c4d1c951664` |
 
 ## Publisher coverage
 
 - `artisan`: 21
-- `g3`: 77
-- `indie_github`: 56
-- `ppg`: 25
-- `shs`: 108
+- `g3`: 79
+- `indie_github`: 245
+- `ppg`: 28
+- `shs`: 114
 - `weasel`: 60
 
 
@@ -36,21 +36,21 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
   1. `leui_sod`
   1. `hq_soundclips_bg2ee`
   1. `lighting_pack_ee`
+  1. `b3enhancedwidescreen`
+  1. `candlelight-for-uipp`
+  1. `d2-party-adder`
+  1. `dragonspear_ui`
+  1. `eeuitweaks`
+  1. `infinity_ui`
+  1. `pocket_play_ui`
   1. `recolored_buttons`
+  1. `tipun_gui`
+  1. `ui_ex`
   1. `1pp`
   1. `alabastersands`
   1. `innershade`
   1. `ntotsc`
   1. `oozeslounge`
-  1. `sotsc`
-  1. `southernedge`
-  1. `tangledoak`
-  1. `c#sb_towers`
-  1. `fishingfortrouble`
-  1. `cowledmenace`
-  1. `towerofdeception`
-  1. `drizzt_saga`
-  1. `alternatives`
 
 
 ## Findings

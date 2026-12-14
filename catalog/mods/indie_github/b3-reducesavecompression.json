@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "b3-reducesavecompression",
+  "name": "Reduce Save Compression",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Bubb13"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Reduce Save Compression (B3-ReduceSaveCompression). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.2",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Bubb13/B3-ReduceSaveCompression"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Bubb13/B3-ReduceSaveCompression/releases/download/v1.2/B3-ReduceSaveCompression-v1.2.iemod",
+      "github_repo": "Bubb13/B3-ReduceSaveCompression",
+      "release_tag": "v1.2",
+      "asset_glob": "B3-ReduceSaveCompression-v1.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "11a7d396210872ec029b5f6be755d87aaee7212e8d9e45daabe01cac8e27df67",
+      "size_bytes": 3340
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Reduce Save Compression"
+      },
+      "label": "B3-ReduceSaveCompression-Main",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "id": "mih_ip",
+  "name": "Made in Heaven: Item Pack",
+  "publisher_id": "indie_github",
+  "authors": [
+    "AngelGryph"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items",
+    "bio_discovery"
+  ],
+  "summary": "Made in Heaven: Item Pack (mih_ip). Discovered via BIO public index; pinned from official host.",
+  "version": "v7",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/AngelGryph/MadeInHeaven_ItemPack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/AngelGryph/MadeInHeaven_ItemPack/releases/download/v7/mih_ip-v7.zip",
+      "github_repo": "AngelGryph/MadeInHeaven_ItemPack",
+      "release_tag": "v7",
+      "asset_glob": "mih_ip-v7.zip",
+      "archive_type": "zip",
+      "sha256": "cf92bf38fbf9656d7a726d3eccd63145bb14c60e1426af348ccb3b741fb4d153",
+      "size_bytes": 83424465,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/AngelGryph/MadeInHeaven_ItemPack/releases/download/v7/lin-mih_ip-v7.tar.gz",
+      "github_repo": "AngelGryph/MadeInHeaven_ItemPack",
+      "release_tag": "v7",
+      "asset_glob": "lin-mih_ip-v7.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "fc905aa03cb01347651c59e2ee4e264d94c64443ba455ffb5139353ac8caa907",
+      "size_bytes": 81849964,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/AngelGryph/MadeInHeaven_ItemPack/releases/download/v7/mac-mih_ip-v7.tar.gz",
+      "github_repo": "AngelGryph/MadeInHeaven_ItemPack",
+      "release_tag": "v7",
+      "asset_glob": "mac-mih_ip-v7.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "236aaaa6777a0b814ac62342e9cad6038804d60b86508de27766054c708e06f6",
+      "size_bytes": 83152799,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Made in Heaven: Item Pack"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Personal Items for NPCs"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Icewind Dale items for Baldur's Gate 1 & 2"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Planescape Torment items for Baldur's Gate 1 & 2"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "BG1-style Wands of Frost & -Lightning"
+      },
+      "group": "Item Functionality Tweaks"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Healing potions work as in Pen & Paper"
+      },
+      "group": "Item Functionality Tweaks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Healing Potions work as in Icewind Dale"
+      },
+      "group": "Item Functionality Tweaks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "Healing Potions work as in Baldur's Gate"
+      },
+      "group": "Item Functionality Tweaks",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Holy Symbols are Amulets"
+      },
+      "group": "Item Functionality Tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Holy Symbols are Belts"
+      },
+      "group": "Item Functionality Tweaks",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Turn generic Full Plate into Field Plate"
+      },
+      "group": "Item Functionality Tweaks"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Turn all Dragon Scale Armor into Scale Mail"
+      },
+      "group": "Item Functionality Tweaks"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "P&P Mace of Disruption (and similar items)"
+      },
+      "group": "Item Functionality Tweaks"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Improved Tome of Golems"
+      },
+      "group": "Item Functionality Tweaks"
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Miscellaneous Item Improvements (see readme)"
+      },
+      "group": "Item Functionality Tweaks"
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Add Potions of Extra Healing in BG1"
+      },
+      "group": "Item Availability Tweaks"
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Nerf BG1 easter egg items"
+      },
+      "group": "Item Availability Tweaks"
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Sensible Shops (see readme)"
+      },
+      "group": "Item Availability Tweaks"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

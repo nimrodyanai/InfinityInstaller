@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "klatu",
+  "name": "Klatu Tweaks and Fixes",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Klatu Tweaks and Fixes (klatu). Discovered via BIO public index; pinned from official host.",
+  "version": "Version-1.7.4",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/klatu-tweaks-and-fixes"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/klatu-tweaks-and-fixes/releases/download/Version-1.7.4/klatu-tweaks-and-fixes-1.7.4.iemod",
+      "github_repo": "The-Gate-Project/klatu-tweaks-and-fixes",
+      "release_tag": "Version-1.7.4",
+      "asset_glob": "klatu-tweaks-and-fixes-1.7.4.iemod",
+      "archive_type": "iemod",
+      "sha256": "7393116098ee549d9b53fdd0600d56a779ccc7feb0046667162fd10118856daa",
+      "size_bytes": 2461213
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

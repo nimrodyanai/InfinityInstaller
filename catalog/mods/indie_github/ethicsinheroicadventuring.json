@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "ethicsinheroicadventuring",
+  "name": "Restore Minsc's original SoD Ethics line",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Dapbler"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Restore Minsc's original SoD Ethics line (ethicsinheroicadventuring). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0",
+  "supported_games": [
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Dapbler/SoD-Ethics"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Dapbler/SoD-Ethics/archive/refs/tags/v1.0.zip",
+      "github_repo": "Dapbler/SoD-Ethics",
+      "release_tag": "v1.0",
+      "asset_glob": "v1.0.zip",
+      "archive_type": "zip",
+      "sha256": "c7e069bb32e2753fcdc1ca1b7cec04287c9dfb7a73d6ee5ec201865caa473d21",
+      "size_bytes": 1465907
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Restore Minsc's original SoD Ethics line"
+      }
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "AI Script to toggle Minsc's original SoD Ethics line"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

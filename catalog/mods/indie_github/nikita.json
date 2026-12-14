@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "nikita",
+  "name": "NikitaRedux",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "NikitaRedux (Nikita). Discovered via BIO public index; pinned from official host.",
+  "version": "Beta2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/NikitaRedux"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/NikitaRedux/archive/refs/tags/Beta2.zip",
+      "github_repo": "The-Gate-Project/NikitaRedux",
+      "release_tag": "Beta2",
+      "asset_glob": "Beta2.zip",
+      "archive_type": "zip",
+      "sha256": "1a201ffe317212738b5a511c7f71d722321a023424564177427f4b7ea7d5d27f",
+      "size_bytes": 1727599
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Nikita NPC Mod (Requires Throne of Bhaal)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

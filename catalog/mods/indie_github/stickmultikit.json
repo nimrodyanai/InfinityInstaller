@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "stickmultikit",
+  "name": "StickMultiKit",
+  "publisher_id": "indie_github",
+  "authors": [
+    "xbigxiangx-dot"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "StickMultiKit (Setup-StickMultiKit). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.5.0-Alpha",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/xbigxiangx-dot/StickMultiKit"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/xbigxiangx-dot/StickMultiKit/releases/download/v0.5.0-Alpha/StickMultiKit_v0.5.0-Alpha.zip",
+      "github_repo": "xbigxiangx-dot/StickMultiKit",
+      "release_tag": "v0.5.0-Alpha",
+      "asset_glob": "StickMultiKit_v0.5.0-Alpha.zip",
+      "archive_type": "zip",
+      "sha256": "971f9b36c72666861b51f3a725762dbe59a73dd0185c1070f2e432ad9b2b5cc0",
+      "size_bytes": 1316057
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Core component"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "setup-stickmultikit"
+  ]
+}

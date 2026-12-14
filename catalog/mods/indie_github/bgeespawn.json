@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "bgeespawn",
+  "name": "BGEE Leveling Spawns",
+  "publisher_id": "indie_github",
+  "authors": [
+    "GraionDilach"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "BGEE Leveling Spawns (bgeespawn). Discovered via BIO public index; pinned from official host.",
+  "version": "0.7",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/GraionDilach/BGEESpawn"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/GraionDilach/BGEESpawn/releases/download/0.7/bgee-leveled-spawns-v0.7.iemod",
+      "github_repo": "GraionDilach/BGEESpawn",
+      "release_tag": "0.7",
+      "asset_glob": "bgee-leveled-spawns-v0.7.iemod",
+      "archive_type": "iemod",
+      "sha256": "c5b96dc889b228c0bde24c2e737c617973c8ba16df2d94c7c92f0fd9be285596",
+      "size_bytes": 605270
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 101,
+      "name": {
+        "en": "BGEE Leveling Spawns Mod"
+      },
+      "supported_games": [
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

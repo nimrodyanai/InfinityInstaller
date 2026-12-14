@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "magestronghold_eet",
+  "name": "Expanded Mage Stronghold",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Expanded Mage Stronghold (MAGESTRONGHOLD_EET). Discovered via BIO public index; pinned from official host.",
+  "version": "V0.5",
+  "supported_games": [
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/Magestronghold"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/Magestronghold/archive/refs/tags/V0.5.zip",
+      "github_repo": "RoxanneSHS/Magestronghold",
+      "release_tag": "V0.5",
+      "asset_glob": "V0.5.zip",
+      "archive_type": "zip",
+      "sha256": "8bda2fe73c381b251b8834fde3d7e3a73f75144c3b8f96d95b1bfcd68baf2358",
+      "size_bytes": 3822930
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Professor Wielter! The Demon's staring at me again!"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

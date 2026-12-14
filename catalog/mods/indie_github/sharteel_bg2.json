@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "sharteel_bg2",
+  "name": "Shar-Teel NPC for BG2 (Nicolas Peters)",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Shar-Teel NPC for BG2 (Nicolas Peters) (Sharteel_BG2). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.00",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/Sharteel-NPC-BG2"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/Sharteel-NPC-BG2/releases/download/v2.00/Sharteel_BG2-v2.00.iemod",
+      "github_repo": "The-Gate-Project/Sharteel-NPC-BG2",
+      "release_tag": "v2.00",
+      "asset_glob": "Sharteel_BG2-v2.00.iemod",
+      "archive_type": "iemod",
+      "sha256": "d0c31056e1026c56596ea600632dcb8d477b75e2dcbdda238e69d4b2f27ba5e7",
+      "size_bytes": 1082166
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Neue Portraits f\u00fcr Shar-Teel ?"
+      },
+      "label": "Nicolas-Peters_Sharteel_BG2_Neue",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 1",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "BG1 Portraits f\u00fcr Shar-Teel ?"
+      },
+      "label": "Nicolas-Peters_Sharteel_BG2_Portraits",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Component 1",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

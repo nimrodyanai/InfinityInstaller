@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "id": "derats_powerkits",
+  "name": "CrossClass Powerkits",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "CrossClass Powerkits (Derats_Powerkits). Discovered via BIO public index; pinned from official host.",
+  "version": "v5.2",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/CrossClass"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/CrossClass/releases/download/v5.2/Derats_Powerkits-v5.2.iemod",
+      "github_repo": "Deratiseur/CrossClass",
+      "release_tag": "v5.2",
+      "asset_glob": "Derats_Powerkits-v5.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "c16a19a23744e00c35ebb3ca252b761a1547b75b8d425a5fed25d770689443b5",
+      "size_bytes": 63091
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 99,
+      "name": {
+        "en": "Dragon Disciple Kensai"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 109,
+      "name": {
+        "en": "Barbarian Defender"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 179,
+      "name": {
+        "en": "Bounty hunter Stalker"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 199,
+      "name": {
+        "en": "Assassin Stalker"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 129,
+      "name": {
+        "en": "Inquisitor Archer"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 139,
+      "name": {
+        "en": "Undead hunter Cavalier"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 119,
+      "name": {
+        "en": "Swashbuckler Cleric"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 269,
+      "name": {
+        "en": "Berserker Shapeshifter"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 59,
+      "name": {
+        "en": "Assassin Monk"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 69,
+      "name": {
+        "en": "Wizard slayer Monk"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 39,
+      "name": {
+        "en": "Master-Shi Monk"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 209,
+      "name": {
+        "en": "Inquisitor Monk"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 239,
+      "name": {
+        "en": "Stalker Dark Moon Monk"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Shapeshifter Thief"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Tyrran Thief"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 149,
+      "name": {
+        "en": "Tempuran Thief"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 189,
+      "name": {
+        "en": "Kensai Thief"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 219,
+      "name": {
+        "en": "Blade Thief"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 289,
+      "name": {
+        "en": "Shaman Bard"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 49,
+      "name": {
+        "en": "Totemic Skald"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 229,
+      "name": {
+        "en": "Lathanderian Blade"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 249,
+      "name": {
+        "en": "Talassan Invoker"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 159,
+      "name": {
+        "en": "Wild Sorcerer"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 169,
+      "name": {
+        "en": "Monk Sorcerer"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 79,
+      "name": {
+        "en": "Beast master Shaman"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 89,
+      "name": {
+        "en": "Avenger Shaman"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 259,
+      "name": {
+        "en": "Archer Shaman"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 279,
+      "name": {
+        "en": "Skald Shaman"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

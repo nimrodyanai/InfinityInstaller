@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "c4gas",
+  "name": "Game Assistant Scripts",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Sebastian-c4"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Game Assistant Scripts (c4GAS). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.6",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Sebastian-c4/Game_Assistant_Scripts"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Game_Assistant_Scripts/releases/download/v1.6/c4GAS-v1.6.exe",
+      "github_repo": "Sebastian-c4/Game_Assistant_Scripts",
+      "release_tag": "v1.6",
+      "asset_glob": "c4GAS-v1.6.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "118d5b0a321516bac5da11ff4947fb02b5317ceb51251055785af6cc0a883f24",
+      "size_bytes": 1594718,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Game_Assistant_Scripts/releases/download/v1.6/lin-c4GAS-v1.6.zip",
+      "github_repo": "Sebastian-c4/Game_Assistant_Scripts",
+      "release_tag": "v1.6",
+      "asset_glob": "lin-c4GAS-v1.6.zip",
+      "archive_type": "zip",
+      "sha256": "4efdb4cae470235d4e2eb1c47ca211a2e01b95268be83041baa20d22e6b3f87b",
+      "size_bytes": 483706,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/Game_Assistant_Scripts/releases/download/v1.6/osx-c4GAS-v1.6.zip",
+      "github_repo": "Sebastian-c4/Game_Assistant_Scripts",
+      "release_tag": "v1.6",
+      "asset_glob": "osx-c4GAS-v1.6.zip",
+      "archive_type": "zip",
+      "sha256": "c8594148988ed8e91e06bf58825e5d7c1aa4b7b893b18de7387895b251b186f3",
+      "size_bytes": 1368957,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

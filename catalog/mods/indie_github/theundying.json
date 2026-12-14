@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "theundying",
+  "name": "The Undying",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Endarire"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "The Undying (TheUndying). Discovered via BIO public index; pinned from official host.",
+  "version": "2.53",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Endarire/The-Undying-Mod-for-BG2EE-EET"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Endarire/The-Undying-Mod-for-BG2EE-EET/archive/refs/tags/2.53.zip",
+      "github_repo": "Endarire/The-Undying-Mod-for-BG2EE-EET",
+      "release_tag": "2.53",
+      "asset_glob": "2.53.zip",
+      "archive_type": "zip",
+      "sha256": "3d2863ba98b758fb289bae6f8e611c5a5b440ebcd16f3ee58c988f16dbcf1249",
+      "size_bytes": 3465
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

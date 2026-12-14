@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "rttitempack",
+  "name": "Return to Trademeet: Item Pack",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items",
+    "bio_discovery"
+  ],
+  "summary": "Return to Trademeet: Item Pack (RTTITEMPACK). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.4",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/RTT-ItemPack"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/RTT-ItemPack/releases/download/v1.4/return-to-trademeet-item-pack-v1.4.iemod",
+      "github_repo": "The-Gate-Project/RTT-ItemPack",
+      "release_tag": "v1.4",
+      "asset_glob": "return-to-trademeet-item-pack-v1.4.iemod",
+      "archive_type": "iemod",
+      "sha256": "dbba67af4b34980ed6f6d60f1f7105dd7a05e27a8652706ddfbf39d867839028",
+      "size_bytes": 772119
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 200,
+      "name": {
+        "en": "The 51 items are added to the \"special\" store of Ribald (Adventure's Mart, Waukeen's Promenade) available after SpellHold."
+      },
+      "label": "al17_rttitempack-Main"
+    },
+    {
+      "designated": 201,
+      "name": {
+        "en": "The 51 items are spread to several stores Ribald (available after SpellHold.), Trademeet merchants after the Djinns departure and the merchants of the Umar Hills"
+      },
+      "label": "al17_rttitempack-Dispatch"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "a7-biffedareasfix",
+  "name": "Fix area-related crashes",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Argent77"
+  ],
+  "primary_category": "fixpack_restoration",
+  "tags": [
+    "restoration",
+    "bio_discovery"
+  ],
+  "summary": "Fix area-related crashes (A7-BiffedAreasFix). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Argent77/A7-BiffedAreasFix"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Argent77/A7-BiffedAreasFix/releases/download/v1.0/A7-BiffedAreasFix-v1.0.iemod",
+      "github_repo": "Argent77/A7-BiffedAreasFix",
+      "release_tag": "v1.0",
+      "asset_glob": "A7-BiffedAreasFix-v1.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "ed04d0c6af77212e7191f9c43934f99fa2a2d318e8baa51d838f53463a453c33",
+      "size_bytes": 7786
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "By placing only WAV files in the override folder (recommended)"
+      },
+      "label": "A7-BIFFEDAREASFIX-OVERRIDE_WAV",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Fix areas"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "By placing all except TIS files in the override folder"
+      },
+      "label": "A7-BIFFEDAREASFIX-OVERRIDE_NO_TIS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Fix areas"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "By placing all files in the override folder (requires lots of disk space)"
+      },
+      "label": "A7-BIFFEDAREASFIX-OVERRIDE_ALL",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Fix areas"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "By decompressing compressed BIFF files (requires lots of disk space) - See README!"
+      },
+      "label": "A7-BIFFEDAREASFIX-DECOMPRESS_BIFFS",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Fix areas"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

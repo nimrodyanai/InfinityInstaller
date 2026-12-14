@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "tactics-remix",
+  "name": "Tactics Remix",
+  "publisher_id": "indie_github",
+  "authors": [
+    "morpheus562"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Tactics Remix (tactics-remix). Discovered via BIO public index; pinned from official host.",
+  "version": "v9.4",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://gitlab.com/morpheus562/Tactics-Remix"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://gitlab.com/morpheus562/Tactics-Remix/-/archive/v9.4/Tactics-Remix-v9.4.zip",
+      "archive_type": "zip",
+      "sha256": "5181597fbb42e1c153932a574eabed4e5ef100c1396fe55661e2ee066d8bbc7a",
+      "release_tag": "v9.4",
+      "asset_glob": "Tactics-Remix-v9.4.zip",
+      "size_bytes": 793879772
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Discovered via BIO public index; GitLab tag/release pin."
+}

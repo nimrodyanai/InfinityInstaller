@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "hollyelf",
+  "name": "Holly the Elf",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Holly the Elf (HOLLYELF). Discovered via BIO public index; pinned from official host.",
+  "version": "03j",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/HollytheElf"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/HollytheElf/archive/refs/tags/03j.zip",
+      "github_repo": "RoxanneSHS/HollytheElf",
+      "release_tag": "03j",
+      "asset_glob": "03j.zip",
+      "archive_type": "zip",
+      "sha256": "89fdf805455850648027530e92a1b78e50aaa722665bb419bad8e113b47ab996",
+      "size_bytes": 1078059
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Holly the Elf"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "out__brief_candlekeep",
+  "name": "Out, Brief Candlekeep!",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Endarire"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Out, Brief Candlekeep! (OUT, BRIEF CANDLEKEEP!). Discovered via BIO public index; pinned from official host.",
+  "version": "1.3.1",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Endarire/Out-Brief-Candlekeep-for-BG1EE-EET"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Endarire/Out-Brief-Candlekeep-for-BG1EE-EET/releases/download/1.3.1/Out.Brief.Candlekeep.1.3.1.zip",
+      "github_repo": "Endarire/Out-Brief-Candlekeep-for-BG1EE-EET",
+      "release_tag": "1.3.1",
+      "asset_glob": "Out.Brief.Candlekeep.1.3.1.zip",
+      "archive_type": "zip",
+      "sha256": "dcfa1ddaf161cf301b2c14fa68c5ce997146b18a0abe45c3cda9cfb0886b9390",
+      "size_bytes": 2968675
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+  "tp2_aliases": [
+    "out, brief candlekeep!"
+  ]
+}

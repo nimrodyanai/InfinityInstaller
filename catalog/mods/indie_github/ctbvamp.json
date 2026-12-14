@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "ctbvamp",
+  "name": "Master Vampire",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Master Vampire (CtBVamp). Discovered via BIO public index; pinned from official host.",
+  "version": "v03mv",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/MasterVampire"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/MasterVampire/archive/refs/tags/v03mv.zip",
+      "github_repo": "RoxanneSHS/MasterVampire",
+      "release_tag": "v03mv",
+      "asset_glob": "v03mv.zip",
+      "archive_type": "zip",
+      "sha256": "d3f36c058cf90c91da1d261033d91625a0ee6797c622952f425a4209739229d5",
+      "size_bytes": 12482295
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Master Vampire"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

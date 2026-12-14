@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "c4eternalforce",
+  "name": "Eternal Force",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Sebastian-c4"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Eternal Force (c4EternalForce). Discovered via BIO public index; pinned from official host.",
+  "version": "v4.4",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Sebastian-c4/EternalForce"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/EternalForce/releases/download/v4.4/c4EternalForce-v4.4.exe",
+      "github_repo": "Sebastian-c4/EternalForce",
+      "release_tag": "v4.4",
+      "asset_glob": "c4EternalForce-v4.4.exe",
+      "archive_type": "sfx_exe",
+      "sha256": "9be24e648bbdccfad584082ab8ce1b6bbdaf805b1fa25cb993dad2cec44f024e",
+      "size_bytes": 1844876,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/EternalForce/releases/download/v4.4/lin-c4EternalForce-v4.4.zip",
+      "github_repo": "Sebastian-c4/EternalForce",
+      "release_tag": "v4.4",
+      "asset_glob": "lin-c4EternalForce-v4.4.zip",
+      "archive_type": "zip",
+      "sha256": "5f276b983816007a2ab26557b1681302177147d478c4257b9b22339ec56a6080",
+      "size_bytes": 752995,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Sebastian-c4/EternalForce/releases/download/v4.4/osx-c4EternalForce-v4.4.zip",
+      "github_repo": "Sebastian-c4/EternalForce",
+      "release_tag": "v4.4",
+      "asset_glob": "osx-c4EternalForce-v4.4.zip",
+      "archive_type": "zip",
+      "sha256": "54b66f00024e9cafafbc99d11dfc7b76d215a2cc10758c6efd4b417181fbf019",
+      "size_bytes": 1638291,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

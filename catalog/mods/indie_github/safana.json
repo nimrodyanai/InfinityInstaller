@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "safana",
+  "name": "Safana in Amn",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Safana in Amn (Safana). Discovered via BIO public index; pinned from official host.",
+  "version": "v05",
+  "supported_games": [
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/SafanaBG2"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/SafanaBG2/archive/refs/tags/v05.zip",
+      "github_repo": "RoxanneSHS/SafanaBG2",
+      "release_tag": "v05",
+      "asset_glob": "v05.zip",
+      "archive_type": "zip",
+      "sha256": "29672c878cfb8dbec35d106e4baa4559b1eded55b035e80fdbf831f08f69cad6",
+      "size_bytes": 1097005
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Safana in Amn"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

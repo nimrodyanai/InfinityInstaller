@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "dgitems",
+  "name": "DGItems",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "DGItems (DGITEMS). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.0",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/DGItems"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/DGItems/releases/download/v2.0/dgitems-2.0.iemod",
+      "github_repo": "The-Gate-Project/DGItems",
+      "release_tag": "v2.0",
+      "asset_glob": "dgitems-2.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "3b29b33add0a4e169fd01c6bf0bc47684891e2cde9c63f59337e08940883ed28",
+      "size_bytes": 2381753
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Mod DGItems for BG2ToB / BGT or BG2EE / EET"
+      },
+      "label": "DGItems-Daniel-Goodrich",
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1000,
+      "name": {
+        "en": "Delay some powerful items to ToB (Zodesak store at Amkethran)"
+      },
+      "label": "IRStore-Daniel-Goodrich-DelayItemVolcano"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

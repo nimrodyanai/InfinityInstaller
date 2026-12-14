@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "underrep",
+  "name": "Under-Represented Items",
+  "publisher_id": "ppg",
+  "authors": [
+    "Pocket Plane Group"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Under-Represented Items (underrep). Discovered via BIO public index; pinned from official host.",
+  "version": "v14",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/Under-Respresented_Items"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Pocket-Plane-Group/Under-Respresented_Items/releases/download/v14/underrepresented-items-v14.iemod",
+      "github_repo": "Pocket-Plane-Group/Under-Respresented_Items",
+      "release_tag": "v14",
+      "asset_glob": "underrepresented-items-v14.iemod",
+      "archive_type": "iemod",
+      "sha256": "1947868aa187581dd5201a84a9be5d2e0b45452b4f4ac2ff6d069a74c3037fa9",
+      "size_bytes": 1305073
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Underrepresented Items From Icewind Dale II"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Underrepresented Items From Icewind Dale II"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Underrepresented Items From Icewind Dale II"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

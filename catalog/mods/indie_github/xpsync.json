@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "xpsync",
+  "name": "XPSync - a BG(2)EE mod for matching XP for party members",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Dapbler"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "XPSync - a BG(2)EE mod for matching XP for party members (xpsync). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.6.0",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Dapbler/BGEE-XPSync"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Dapbler/BGEE-XPSync/archive/refs/tags/v0.6.0.zip",
+      "github_repo": "Dapbler/BGEE-XPSync",
+      "release_tag": "v0.6.0",
+      "asset_glob": "v0.6.0.zip",
+      "archive_type": "zip",
+      "sha256": "73c065a2a905d6a5aec2bd6bffd9cd9562c0c7e8000f4655e3403d7254f81792",
+      "size_bytes": 1450275
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "XPSync Train Party power (Core component)"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "XPSync on joining the party (Experimental)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

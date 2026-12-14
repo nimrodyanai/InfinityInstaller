@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "ehlastra",
+  "name": "Ehlastra ToB",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Ehlastra ToB (EHLASTRA). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.6a",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/Ehlastra"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/Ehlastra/archive/refs/tags/v0.6a.zip",
+      "github_repo": "RoxanneSHS/Ehlastra",
+      "release_tag": "v0.6a",
+      "asset_glob": "v0.6a.zip",
+      "archive_type": "zip",
+      "sha256": "53288ed092ca8417d2e66c891f431c7d0b9f16cd22d90a41fdba90d3b623c5b7",
+      "size_bytes": 1209254
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Ehlastra ToB"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

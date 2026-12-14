@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "iikeynames",
+  "name": "Infinity Innovations: Key Names",
+  "publisher_id": "indie_github",
+  "authors": [
+    "btigi"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Infinity Innovations: Key Names (iiKeyNames). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/btigi/iiKeyNames"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/btigi/iiKeyNames/releases/download/v2.1/iikeynames-2.1.iemod",
+      "github_repo": "btigi/iiKeyNames",
+      "release_tag": "v2.1",
+      "asset_glob": "iikeynames-2.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "e2ac5ead4b497fec4088bf0d490cc3b67d809529749ef01ff53eaa8a213ed762",
+      "size_bytes": 8178
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1000,
+      "name": {
+        "en": "Show readme after installation"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "View Readme"
+    },
+    {
+      "designated": 2000,
+      "name": {
+        "en": "Do not show readme after installation"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "View Readme"
+    },
+    {
+      "designated": 2001,
+      "name": {
+        "en": "Key Names"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "fullplate",
+  "name": "Full Plate and Packing Steel",
+  "publisher_id": "g3",
+  "authors": [
+    "The Gibberlings Three"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Full Plate and Packing Steel (fullplate). Discovered via BIO public index; pinned from official host.",
+  "version": "v3beta",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Full_Plate_and_Packing_Steel"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Gibberlings3/Full_Plate_and_Packing_Steel/archive/refs/tags/v3beta.zip",
+      "github_repo": "Gibberlings3/Full_Plate_and_Packing_Steel",
+      "release_tag": "v3beta",
+      "asset_glob": "v3beta.zip",
+      "archive_type": "zip",
+      "sha256": "88856cc04b112021150636deb77e4312758b2c527d261fa5c732604898c35667",
+      "size_bytes": 542687
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Full Plate And Packing Steel: Between You And Harm (alternate armour system)"
+      }
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "Full Plate And Packing Steel: Field Improvisation (convenience tweak, remove restrictions on combining protective items)"
+      }
+    },
+    {
+      "designated": 204,
+      "name": {
+        "en": "Full Plate And Packing Steel: Little He Knows Where a Foe May Lurk (everyone can backstab at x2, thieves/assassins do better)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

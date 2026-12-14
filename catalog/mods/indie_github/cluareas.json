@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "cluareas",
+  "name": "CluAreas",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "CluAreas (CluAreas). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.0",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/CluAreas"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/CluAreas/releases/download/v2.0/CluAreas-v2.0.iemod",
+      "github_repo": "The-Gate-Project/CluAreas",
+      "release_tag": "v2.0",
+      "asset_glob": "CluAreas-v2.0.iemod",
+      "archive_type": "iemod",
+      "sha256": "90b149a93ba44a2660eb8754b64864b5a2ebe3520b24b24319ec9717e685c9ec",
+      "size_bytes": 157849
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 12,
+      "name": {
+        "en": "Component 12"
+      },
+      "label": "CluArea-Main",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Component 13"
+      },
+      "label": "CluArea-All",
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Component 11"
+      },
+      "label": "CluArea-Mods"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

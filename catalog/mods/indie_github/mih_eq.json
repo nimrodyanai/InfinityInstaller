@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "id": "mih_eq",
+  "name": "Made in Heaven: Encounters & Quests",
+  "publisher_id": "indie_github",
+  "authors": [
+    "AngelGryph"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Made in Heaven: Encounters & Quests (mih_eq). Discovered via BIO public index; pinned from official host.",
+  "version": "v5",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/AngelGryph/MadeInHeaven_EncountersAndQuests"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/AngelGryph/MadeInHeaven_EncountersAndQuests/releases/download/v5/mih_eq-v5.3.zip",
+      "github_repo": "AngelGryph/MadeInHeaven_EncountersAndQuests",
+      "release_tag": "v5",
+      "asset_glob": "mih_eq-v5.3.zip",
+      "archive_type": "zip",
+      "sha256": "cf4ebd2034168540019094714405410d28a6040bedcc5c97413d47b62d88da82",
+      "size_bytes": 71782123,
+      "platform_filter": [
+        "windows"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/AngelGryph/MadeInHeaven_EncountersAndQuests/releases/download/v5/lin-mih_eq-v5.3.tar.gz",
+      "github_repo": "AngelGryph/MadeInHeaven_EncountersAndQuests",
+      "release_tag": "v5",
+      "asset_glob": "lin-mih_eq-v5.3.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "4e3f783bb370cd56411a684d34eb057e77199059b356c488dddb137727b35341",
+      "size_bytes": 69984794,
+      "platform_filter": [
+        "linux"
+      ]
+    },
+    {
+      "kind": "github_release",
+      "url": "https://github.com/AngelGryph/MadeInHeaven_EncountersAndQuests/releases/download/v5/osx-mih_eq-v5.3.tar.gz",
+      "github_repo": "AngelGryph/MadeInHeaven_EncountersAndQuests",
+      "release_tag": "v5",
+      "asset_glob": "osx-mih_eq-v5.3.tar.gz",
+      "archive_type": "tar_gz",
+      "sha256": "4e94fc928ef3dd02a4f329c14bc6dd674738c0e25051c12ac9bb8124c607ccbc",
+      "size_bytes": 71304943,
+      "platform_filter": [
+        "macos"
+      ]
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Victims of Petrification I saved a dwarven warrior from petrification. He gave me a nice reward."
+      },
+      "group": "I just saved you from being a pidgeon stool. Any chance of a reward?"
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Revised Dragons"
+      },
+      "group": "I just saved you from being a pidgeon stool. Any chance of a reward?"
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Revised Golems"
+      },
+      "group": "I just saved you from being a pidgeon stool. Any chance of a reward?"
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Revised Liches"
+      },
+      "group": "I just saved you from being a pidgeon stool. Any chance of a reward?"
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Petrified, eh? Yeah, I do remember some sort of lizard staring at me..."
+      },
+      "group": "I just saved you from being a pidgeon stool. Any chance of a reward?"
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Hmph, can't say I like your attitude, but I suppose I do owe you."
+      },
+      "group": "I just saved you from being a pidgeon stool. Any chance of a reward?"
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Very well, take this gold. Good luck and goodbye!"
+      },
+      "group": "I just saved you from being a pidgeon stool. Any chance of a reward?"
+    },
+    {
+      "designated": 7,
+      "name": {
+        "en": "And you saved me? Thanks pal, I owe you one. Here, it's not much but take these."
+      },
+      "group": "I just saved you from being a pidgeon stool. Any chance of a reward?"
+    },
+    {
+      "designated": 8,
+      "name": {
+        "en": "Victims of Petrification I saved a dwarven warrior from petrification, but all he have me were some lousy coins!"
+      },
+      "group": "I just saved you from being a pidgeon stool. Any chance of a reward?"
+    },
+    {
+      "designated": 9,
+      "name": {
+        "en": "Enhanced Battles: Ankheg Pit"
+      },
+      "group": "@10  GAME_INCLUDES \"bg1"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Freedom! Thank you so much, kind stranger!"
+      },
+      "group": "@10  GAME_INCLUDES \"bg1"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Yeah, yeah, whatever. Any chance of a reward for saving your elven arse?"
+      },
+      "group": "@10  GAME_INCLUDES \"bg1"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Here, take this scroll with my blessing. I make sure all the fair folk will know what you have done for me!"
+      },
+      "group": "@10  GAME_INCLUDES \"bg1"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Enhanced Battles: The Spider Plague"
+      },
+      "group": "@10  GAME_INCLUDES \"bg1"
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Enhanced Battles: Thieves' Maze & Undercity"
+      },
+      "group": "@10  GAME_INCLUDES \"bg1"
+    },
+    {
+      "designated": 15,
+      "name": {
+        "en": "Hmph, you may have saved me, but you are downright rude! Very well, take this scroll and be gone with you!"
+      },
+      "group": "@10  GAME_INCLUDES \"bg1"
+    },
+    {
+      "designated": 16,
+      "name": {
+        "en": "Victims of Petrification I saved a pretty elven lass from petrification, but all she gave me was a lousy scroll!"
+      },
+      "group": "@10  GAME_INCLUDES \"bg1"
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Oh my, you make me blush... Mm..."
+      },
+      "group": "@10  GAME_INCLUDES \"bg1"
+    },
+    {
+      "designated": 18,
+      "name": {
+        "en": "You're pretty handsome yourself, you know. How about a kiss?"
+      },
+      "group": "@10  GAME_INCLUDES \"totsc"
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "Victims of Petrification I saved a pretty elven lass from petrification. She was most thankful."
+      },
+      "group": "@44  GAME_INCLUDES \"bg1"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "I just couldn't let a pretty elven lass like you stay that way forever!"
+      },
+      "group": "@44  GAME_INCLUDES \"bg1"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Easy, friend. You were petrified by a basilisk."
+      },
+      "group": "@44  GAME_INCLUDES \"bg1"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Thanks for the compliment, but you're not really my type."
+      },
+      "group": "@44  GAME_INCLUDES \"bg1"
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Oh my, aren't you a naughty one! Mm, maybe if circumstances were different, but this really isn't the time or place. Just a kiss will have to do!"
+      },
+      "group": "@21  GAME_INCLUDES \"sod"
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Look, but no touch, eh? That's a pity, your lover is truly lucky. Oh well..."
+      },
+      "group": "@21  GAME_INCLUDES \"sod"
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "(She is a good kisser, and her nubile elven body feels warm and soft against yours even with all your gear on.)"
+      },
+      "group": "@21  GAME_INCLUDES \"sod"
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "Alright, close your eyes... *SMOOCH*"
+      },
+      "group": "@21  GAME_INCLUDES \"sod"
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "Mm, if circumstances are different, perhaps we could... But no, this will have to do for now."
+      },
+      "group": "@21  GAME_INCLUDES \"sod"
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "Just a kiss? I'd hoped for something more..."
+      },
+      "group": "@45  GAME_INCLUDES \"sod"
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Oh-ho, I'll not say no to a kiss from a pretty elf!"
+      },
+      "group": "@45  GAME_INCLUDES \"sod"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Enhanced Battles: Athkatla Liches"
+      },
+      "group": "@29  GAME_INCLUDES \"bg2"
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Enhanced Battles: Firkraag's Lair"
+      },
+      "group": "@29  GAME_INCLUDES \"bg2"
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Brundul"
+      },
+      "group": "@29  GAME_INCLUDES \"bg2"
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "You really are a handful, <CHARNAME>..."
+      },
+      "group": "@29  GAME_INCLUDES \"bg2"
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Enhanced Battles: Slum Sewers"
+      },
+      "group": "@29  GAME_INCLUDES \"bg2"
+    },
+    {
+      "designated": 35,
+      "name": {
+        "en": "Enhanced Battles: Spellhold"
+      },
+      "group": "@29  GAME_INCLUDES \"bg2"
+    },
+    {
+      "designated": 36,
+      "name": {
+        "en": "Enhanced Battles: Suldanessenar"
+      },
+      "group": "@29  GAME_INCLUDES \"bg2"
+    },
+    {
+      "designated": 37,
+      "name": {
+        "en": "Enhanced Battles: Temple Ruins"
+      },
+      "group": "@29  GAME_INCLUDES \"bg2"
+    },
+    {
+      "designated": 38,
+      "name": {
+        "en": "Enhanced Battles: Trademeet"
+      },
+      "group": "@29  GAME_INCLUDES \"bg2"
+    },
+    {
+      "designated": 39,
+      "name": {
+        "en": "Enhanced Battles: Underdark"
+      },
+      "group": "@29  GAME_INCLUDES \"bg2"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Enhanced Battles: Amkethran"
+      },
+      "group": "@40  GAME_INCLUDES \"tob"
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "Enhanced Battles: Forest of Mir"
+      },
+      "group": "@40  GAME_INCLUDES \"tob"
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "Enhanced Battles: Pocket Plane"
+      },
+      "group": "@40  GAME_INCLUDES \"tob"
+    },
+    {
+      "designated": 43,
+      "name": {
+        "en": "Enhanced Battles: Saradush"
+      },
+      "group": "@40  GAME_INCLUDES \"tob"
+    },
+    {
+      "designated": 44,
+      "name": {
+        "en": "Enhanced Battles: Sendai's Enclave"
+      },
+      "group": "@40  GAME_INCLUDES \"tob"
+    },
+    {
+      "designated": 45,
+      "name": {
+        "en": "Enhanced Battles: Watcher's Keep"
+      },
+      "group": "@40  GAME_INCLUDES \"tob"
+    },
+    {
+      "designated": 46,
+      "name": {
+        "en": "Enhanced Battles: Yaga-Shura's Army"
+      },
+      "group": "@40  GAME_INCLUDES \"tob"
+    },
+    {
+      "designated": 47,
+      "name": {
+        "en": "Minor Quest Tweaks (ToB)"
+      },
+      "group": "@46  GAME_INCLUDES \"tob"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

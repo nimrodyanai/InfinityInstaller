@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "oozelord",
+  "name": "Oozelord Cleric Kit",
+  "publisher_id": "indie_github",
+  "authors": [
+    "ZhalekXishailri"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "bio_discovery"
+  ],
+  "summary": "Oozelord Cleric Kit (Oozelord). Discovered via BIO public index; pinned from official host.",
+  "version": "1.4.3",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/ZhalekXishailri/Oozelord-Cleric"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/ZhalekXishailri/Oozelord-Cleric/releases/download/1.4.3/Oozelord-Cleric.zip",
+      "github_repo": "ZhalekXishailri/Oozelord-Cleric",
+      "release_tag": "1.4.3",
+      "asset_glob": "Oozelord-Cleric.zip",
+      "archive_type": "zip",
+      "sha256": "b06831f9f0f720682f0af0e4ef127f51065e14ccc3cb9efd26b8c261dc063e9f",
+      "size_bytes": 1362555
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Preliminary Setup (Install this if you are going to install the rest of the kit)"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Oozelord Cleric Kit for BGEE and BG2EE"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Copying (INSTALL THIS)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

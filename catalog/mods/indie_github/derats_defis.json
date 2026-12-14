@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "id": "derats_defis",
+  "name": "Telim'Gar's Insurmountable Challenges",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Telim'Gar's Insurmountable Challenges (derats_defis). Discovered via BIO public index; pinned from official host.",
+  "version": "v2",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Defis"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/Defis/releases/download/v2/Derats_Defis-v1.iemod",
+      "github_repo": "Deratiseur/Defis",
+      "release_tag": "v2",
+      "asset_glob": "Derats_Defis-v1.iemod",
+      "archive_type": "iemod",
+      "sha256": "3ce0d7bb29ab2a0ffa3031fcc045bcc6f126c72138b17f94bada55724f3ce8ce",
+      "size_bytes": 277267484
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1161,
+      "name": {
+        "en": "Impossible difficulty, Golem in Athkatla"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1162,
+      "name": {
+        "en": "Variable difficulty, Golem in Watcher's Keep"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 1163,
+      "name": {
+        "en": "Standard difficulty, Golem in Amkethran"
+      },
+      "supported_games": [
+        "BG2EE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Add an additional disadvantage to each area"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Random monsters do not yield XP."
+      }
+    },
+    {
+      "designated": 1120,
+      "name": {
+        "en": "Remove the component: no random treasure"
+      }
+    },
+    {
+      "designated": 1121,
+      "name": {
+        "en": "of little value"
+      }
+    },
+    {
+      "designated": 1122,
+      "name": {
+        "en": "of average value"
+      }
+    },
+    {
+      "designated": 1123,
+      "name": {
+        "en": "of great value"
+      }
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Remove the component: one monster at a time"
+      }
+    },
+    {
+      "designated": 112,
+      "name": {
+        "en": "Double"
+      }
+    },
+    {
+      "designated": 113,
+      "name": {
+        "en": "Triple"
+      }
+    },
+    {
+      "designated": 114,
+      "name": {
+        "en": "Quadruple"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

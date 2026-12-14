@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "id": "derats_autorest",
+  "name": "AutoRest",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Deratiseur"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "AutoRest (Derats_AutoRest). Discovered via BIO public index; pinned from official host.",
+  "version": "v8.0",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Deratiseur/AutoRest"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Deratiseur/AutoRest/releases/download/v8.0/Derats_AutoRest-v8.iemod",
+      "github_repo": "Deratiseur/AutoRest",
+      "release_tag": "v8.0",
+      "asset_glob": "Derats_AutoRest-v8.iemod",
+      "archive_type": "iemod",
+      "sha256": "5a574f0b8ce45044eaeec36e0abcfff259c7114aeaad67f6eb0e8d3c8889f11c",
+      "size_bytes": 13099
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 11,
+      "name": {
+        "en": "By pressing the D key"
+      }
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Automatic after each battle"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Automatic after each battle + by pressing the D key"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "all spells restored + 3D8 hp healed"
+      }
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "all spells restored + 3D8 hp healed + dispel 100%"
+      }
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "all spells restored + Heal"
+      }
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "all spells restored + Heal + dispel 100%"
+      }
+    },
+    {
+      "designated": 25,
+      "name": {
+        "en": "all spells restored + Greater Restoration"
+      }
+    },
+    {
+      "designated": 26,
+      "name": {
+        "en": "all spells restored + Greater Restoration + dispel 100%"
+      }
+    },
+    {
+      "designated": 27,
+      "name": {
+        "en": "all spells restored + Resurrection + Greater Restoration"
+      }
+    },
+    {
+      "designated": 28,
+      "name": {
+        "en": "all spells restored + Resurrection + Greater Restoration + dispel 100%"
+      }
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Minimum life points fixed at 1"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Minimum life points fixed at 1 + Simulated death"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Minimum life points fixed at 1 + Immunity to all forms of death"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Minimum life points fixed at 1 + Simulated death + Immunity to all forms of death"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

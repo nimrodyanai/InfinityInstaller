@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "a4auror",
+  "name": "Auror Ranger Kit",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "bio_discovery"
+  ],
+  "summary": "Auror Ranger Kit (A4Auror). Discovered via BIO public index; pinned from official host.",
+  "version": "v4.4.1",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/A4Auror"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/A4Auror/archive/refs/tags/v4.4.1.zip",
+      "github_repo": "The-Gate-Project/A4Auror",
+      "release_tag": "v4.4.1",
+      "asset_glob": "v4.4.1.zip",
+      "archive_type": "zip",
+      "sha256": "ba24e0b611cc94e810fc7a96ac4f7dcc834216f6409340eee638f27a67aa200f",
+      "size_bytes": 5520591
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Auror Ranger Class Kit for BGII-TOB & BGII-EE"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

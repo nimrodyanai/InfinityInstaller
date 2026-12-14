@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "snares_check_weapon_immunity",
+  "name": "Snares Check Weapon Immunity",
+  "publisher_id": "indie_github",
+  "authors": [
+    "ThorThunderfist"
+  ],
+  "primary_category": "items_stores",
+  "tags": [
+    "items",
+    "bio_discovery"
+  ],
+  "summary": "Snares Check Weapon Immunity (snares_check_weapon_immunity). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.0.0",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/ThorThunderfist/Snares-Check-Weapon-Immunity"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/ThorThunderfist/Snares-Check-Weapon-Immunity/releases/download/v1.0.0/SnaresCheckWeaponImmunity.zip",
+      "github_repo": "ThorThunderfist/Snares-Check-Weapon-Immunity",
+      "release_tag": "v1.0.0",
+      "asset_glob": "SnaresCheckWeaponImmunity.zip",
+      "archive_type": "zip",
+      "sha256": "cdb5349a496aede3a3404865e07e1f71a17c00fa9ad61b549eab25854516a2d7",
+      "size_bytes": 1093396
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "08_items_stores",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Snares Check Weapon Immunity"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

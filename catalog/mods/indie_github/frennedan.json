@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "frennedan",
+  "name": "Frennedan NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "11jo"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Frennedan NPC (frennedan). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.3",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/11jo/Frennedan"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/11jo/Frennedan/releases/download/v1.3/frennedanmod_v1_03.zip",
+      "github_repo": "11jo/Frennedan",
+      "release_tag": "v1.3",
+      "asset_glob": "frennedanmod_v1_03.zip",
+      "archive_type": "zip",
+      "sha256": "a8f666346d77fb7c2d44afc91cddcdf6f795c4664d18475d441d468f7ba11832",
+      "size_bytes": 1104524
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Component 1"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "tp2_aliases": [
+    "frennedan_npc"
+  ]
+}

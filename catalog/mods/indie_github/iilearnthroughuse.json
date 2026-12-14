@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "iilearnthroughuse",
+  "name": "iiLearn Through Use",
+  "publisher_id": "indie_github",
+  "authors": [
+    "btigi"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "iiLearn Through Use (iiLearnThroughUse). Discovered via BIO public index; pinned from official host.",
+  "version": "v2.1",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/btigi/iiLearnThroughUse"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/btigi/iiLearnThroughUse/releases/download/v2.1/iilearnthroughuse-2.1.iemod",
+      "github_repo": "btigi/iiLearnThroughUse",
+      "release_tag": "v2.1",
+      "asset_glob": "iilearnthroughuse-2.1.iemod",
+      "archive_type": "iemod",
+      "sha256": "22cab6837bcb50087fe45139568266b9ef0f054c5b6f58233461c4179a1ae782",
+      "size_bytes": 58209
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 1000,
+      "name": {
+        "en": "Show readme after installation"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "View Readme"
+    },
+    {
+      "designated": 2000,
+      "name": {
+        "en": "Do not show readme after installation"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "View Readme"
+    },
+    {
+      "designated": 2001,
+      "name": {
+        "en": "Learn Through Use"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

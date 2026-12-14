@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "id": "d2-party-adder",
+  "name": "Premade Party Adder",
+  "publisher_id": "indie_github",
+  "authors": [
+    "D2-mods"
+  ],
+  "primary_category": "graphics_audio_ui",
+  "tags": [
+    "ui",
+    "bio_discovery"
+  ],
+  "summary": "Premade Party Adder (d2-party-adder). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.5",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/D2-mods/Premade-Party-Adder"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/D2-mods/Premade-Party-Adder/releases/download/v1.5/premade-party-adder-v1.5.iemod",
+      "github_repo": "D2-mods/Premade-Party-Adder",
+      "release_tag": "v1.5",
+      "asset_glob": "premade-party-adder-v1.5.iemod",
+      "archive_type": "iemod",
+      "sha256": "623a2ed5d5b9e1f5c70f907e8cc45d6a25fbfe0eff34f52b2abc5909014a4e8c",
+      "size_bytes": 13343
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Party 1"
+      },
+      "label": "D2-IWDEE-PARTY1",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for IWD"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Party 2"
+      },
+      "label": "D2-IWDEE-PARTY2",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for IWD"
+    },
+    {
+      "designated": 12,
+      "name": {
+        "en": "Party 3"
+      },
+      "label": "D2-IWDEE-PARTY3",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for IWD"
+    },
+    {
+      "designated": 13,
+      "name": {
+        "en": "Party 4"
+      },
+      "label": "D2-IWDEE-PARTY4",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for IWD"
+    },
+    {
+      "designated": 14,
+      "name": {
+        "en": "Remove default party"
+      },
+      "label": "D2-IWDEE-PARTY0",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for IWD"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Party 1"
+      },
+      "label": "D2-IWDEE-HPARTY1",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for HoW"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Party 2"
+      },
+      "label": "D2-IWDEE-HPARTY2",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for HoW"
+    },
+    {
+      "designated": 22,
+      "name": {
+        "en": "Party 3"
+      },
+      "label": "D2-IWDEE-HPARTY3",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for HoW"
+    },
+    {
+      "designated": 23,
+      "name": {
+        "en": "Party 4"
+      },
+      "label": "D2-IWDEE-HPARTY4",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for HoW"
+    },
+    {
+      "designated": 24,
+      "name": {
+        "en": "Remove default party"
+      },
+      "label": "D2-IWDEE-HPARTY0",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for HoW"
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Party 1"
+      },
+      "label": "D2-BGEE-BPPARTY1",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for The Black Pits",
+      "supported_games": [
+        "BG2EE",
+        "BGEE"
+      ]
+    },
+    {
+      "designated": 31,
+      "name": {
+        "en": "Party 2"
+      },
+      "label": "D2-BGEE-BPPARTY2",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for The Black Pits"
+    },
+    {
+      "designated": 32,
+      "name": {
+        "en": "Party 3"
+      },
+      "label": "D2-BGEE-BPPARTY3",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for The Black Pits"
+    },
+    {
+      "designated": 33,
+      "name": {
+        "en": "Party 4"
+      },
+      "label": "D2-BGEE-BPPARTY4",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for The Black Pits"
+    },
+    {
+      "designated": 34,
+      "name": {
+        "en": "Remove default party"
+      },
+      "label": "D2-BGEE-BPPARTY0",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for The Black Pits"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Party 1"
+      },
+      "label": "D2-EET-BPPARTY1",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for The Black Pits (EET)",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 41,
+      "name": {
+        "en": "Party 2"
+      },
+      "label": "D2-EET-BPPARTY2",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for The Black Pits (EET)"
+    },
+    {
+      "designated": 42,
+      "name": {
+        "en": "Party 3"
+      },
+      "label": "D2-EET-BPPARTY3",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for The Black Pits (EET)"
+    },
+    {
+      "designated": 43,
+      "name": {
+        "en": "Party 4"
+      },
+      "label": "D2-EET-BPPARTY4",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for The Black Pits (EET)"
+    },
+    {
+      "designated": 44,
+      "name": {
+        "en": "Remove default party"
+      },
+      "label": "D2-EET-BPPARTY0",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for The Black Pits (EET)"
+    },
+    {
+      "designated": 50,
+      "name": {
+        "en": "Party 1"
+      },
+      "label": "D2-EET-BP2PARTY1",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for The Black Pits II (EET)",
+      "supported_games": [
+        "EET"
+      ]
+    },
+    {
+      "designated": 51,
+      "name": {
+        "en": "Party 2"
+      },
+      "label": "D2-EET-BP2PARTY2",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for The Black Pits II (EET)"
+    },
+    {
+      "designated": 52,
+      "name": {
+        "en": "Party 3"
+      },
+      "label": "D2-EET-BP2PARTY3",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for The Black Pits II (EET)"
+    },
+    {
+      "designated": 53,
+      "name": {
+        "en": "Party 4"
+      },
+      "label": "D2-EET-BP2PARTY4",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for The Black Pits II (EET)"
+    },
+    {
+      "designated": 54,
+      "name": {
+        "en": "Remove default party"
+      },
+      "label": "D2-EET-BP2PARTY0",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Choose a party for The Black Pits II (EET)"
+    },
+    {
+      "designated": 99,
+      "name": {
+        "en": "Patch CHR files to fix biography bug when importing (IWD:EE)"
+      },
+      "label": "D2-IWDEE-BIOFIX"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

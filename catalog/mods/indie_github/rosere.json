@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "rosere",
+  "name": "Rose NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Rose NPC (ROSERE). Discovered via BIO public index; pinned from official host.",
+  "version": "v08re",
+  "supported_games": [
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/RoseRE"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/RoseRE/archive/refs/tags/v08re.zip",
+      "github_repo": "RoxanneSHS/RoseRE",
+      "release_tag": "v08re",
+      "asset_glob": "v08re.zip",
+      "archive_type": "zip",
+      "sha256": "b55a46e511ab2540bf68031bfdcf30755f757e5ec86084d73444b4fab152f8a2",
+      "size_bytes": 1117987
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Rose NPC for EET"
+      },
+      "supported_games": [
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

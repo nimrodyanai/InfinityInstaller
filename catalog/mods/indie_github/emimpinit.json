@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "emimpinit",
+  "name": "Better Initiative",
+  "publisher_id": "indie_github",
+  "authors": [
+    "MindTyrant"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Better Initiative (emimpinit). Discovered via BIO public index; pinned from official host.",
+  "version": "v0.1.2",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/MindTyrant/Better-Initiative"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/MindTyrant/Better-Initiative/releases/download/v0.1.2/emimpinit-v0.1.2.iemod",
+      "github_repo": "MindTyrant/Better-Initiative",
+      "release_tag": "v0.1.2",
+      "asset_glob": "emimpinit-v0.1.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "a897b17474ce5b0e63e7000d14930b6e1112bbae2b00ea79f956166840e7b6cd",
+      "size_bytes": 543568
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 10,
+      "name": {
+        "en": "Better Initiative"
+      },
+      "supported_games": [
+        "BG2EE",
+        "BGEE",
+        "EET"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

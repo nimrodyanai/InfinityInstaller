@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "chloe",
+  "name": "Chloe NPC",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "npc_banter_romance",
+  "tags": [
+    "banter",
+    "bio_discovery"
+  ],
+  "summary": "Chloe NPC (chloe). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.9_EE",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/ChloeEET"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/ChloeEET/archive/refs/tags/v1.9_EE.zip",
+      "github_repo": "RoxanneSHS/ChloeEET",
+      "release_tag": "v1.9_EE",
+      "asset_glob": "v1.9_EE.zip",
+      "archive_type": "zip",
+      "sha256": "ecc0f6c7bfa6926d354ba1150daeadc561cc56f315e579e7044072cb508f9503",
+      "size_bytes": 10113008
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Chloe for EET (Original Contents)"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Chloe EET (Extended content)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

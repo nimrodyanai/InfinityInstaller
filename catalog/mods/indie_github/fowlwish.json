@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "fowlwish",
+  "name": "Fowl Wish",
+  "publisher_id": "indie_github",
+  "authors": [
+    "Glittergear"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Fowl Wish (FowlWish). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.3",
+  "supported_games": [
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/Glittergear/A-Fowl-Wish"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/Glittergear/A-Fowl-Wish/releases/download/v1.3/FowlWish.v1.3.zip",
+      "github_repo": "Glittergear/A-Fowl-Wish",
+      "release_tag": "v1.3",
+      "asset_glob": "FowlWish.v1.3.zip",
+      "archive_type": "zip",
+      "sha256": "ebf4e3aa34b10757f1e19b2d13105553b89538193ba18ebc393b9d2ab2cd0dae",
+      "size_bytes": 1112411
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "seatower",
+  "name": "Balduran's Sea Tower (Roxanne and Within Amnesia variant)",
+  "publisher_id": "indie_github",
+  "authors": [
+    "RoxanneSHS"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Balduran's Sea Tower (Roxanne and Within Amnesia variant) (SeaTower). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.2bt",
+  "supported_games": [
+    "BGEE",
+    "SOD",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/Balduran-s-Sea-Tower"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/RoxanneSHS/Balduran-s-Sea-Tower/archive/refs/tags/v1.2bt.zip",
+      "github_repo": "RoxanneSHS/Balduran-s-Sea-Tower",
+      "release_tag": "v1.2bt",
+      "asset_glob": "v1.2bt.zip",
+      "archive_type": "zip",
+      "sha256": "8daa95cb68f34ecb6c74455147d9bd1bfc045ff57584f022b954ed797518a6e8",
+      "size_bytes": 18882258
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Balduran's Sea Tower Quests"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Increase mind flayer dungeon difficulty"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Ghost Knights at Ulcaster"
+      }
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Hull's Sword extension"
+      }
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Baldur's Gate Arms and Armour Emporium"
+      }
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Extra Encounters"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

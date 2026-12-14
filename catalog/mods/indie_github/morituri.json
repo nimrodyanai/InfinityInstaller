@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "morituri",
+  "name": "Morituri Kit",
+  "publisher_id": "indie_github",
+  "authors": [
+    "The-Gate-Project"
+  ],
+  "primary_category": "kits_classes",
+  "tags": [
+    "kits",
+    "bio_discovery"
+  ],
+  "summary": "Morituri Kit (Morituri). Discovered via BIO public index; pinned from official host.",
+  "version": "v5.2",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/Morituri_Kit"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/The-Gate-Project/Morituri_Kit/releases/download/v5.2/morituri-kit-5.2.iemod",
+      "github_repo": "The-Gate-Project/Morituri_Kit",
+      "release_tag": "v5.2",
+      "asset_glob": "morituri-kit-5.2.iemod",
+      "archive_type": "iemod",
+      "sha256": "82c9dbd5ac4cac8c3c06c94d854f70811dc01c053fe69492a5be0e53a5ae92ef",
+      "size_bytes": 789588
+    }
+  ],
+  "label_type": "globally_unique",
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 35,
+      "name": {
+        "en": "Install the Morituri as a warrior"
+      },
+      "label": "Aroc-Morituri_Fighter"
+    },
+    {
+      "designated": 36,
+      "name": {
+        "en": "Install the Morituri as a paladin"
+      },
+      "label": "Aroc-Morituri_Paladin"
+    },
+    {
+      "designated": 37,
+      "name": {
+        "en": "Install both"
+      },
+      "label": "Aroc-Morituri"
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

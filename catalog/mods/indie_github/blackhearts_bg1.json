@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "blackhearts_bg1",
+  "name": "Black Hearts BG1",
+  "publisher_id": "indie_github",
+  "authors": [
+    "A-Wizard-Did-It"
+  ],
+  "primary_category": "npc_joinable",
+  "tags": [
+    "npc",
+    "bio_discovery"
+  ],
+  "summary": "Black Hearts BG1 (blackhearts_bg1). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.02",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/A-Wizard-Did-It/Black-Hearts-BG1"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/A-Wizard-Did-It/Black-Hearts-BG1/archive/refs/tags/v1.02.zip",
+      "github_repo": "A-Wizard-Did-It/Black-Hearts-BG1",
+      "release_tag": "v1.02",
+      "asset_glob": "v1.02.zip",
+      "archive_type": "zip",
+      "sha256": "689ace71d7a934ac4c92e45b5141edc2168c919af5fffeec8440c34c225f32aa",
+      "size_bytes": 32039307
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "06_joinable_npcs",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Install Black Hearts BG1 - The Hunter"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}

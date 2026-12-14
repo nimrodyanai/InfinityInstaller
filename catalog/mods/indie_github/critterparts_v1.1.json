@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "critterparts_v1.1",
+  "name": "Critter Parts",
+  "publisher_id": "indie_github",
+  "authors": [
+    "shadowhawk703"
+  ],
+  "primary_category": "quest_expansion",
+  "tags": [
+    "content",
+    "bio_discovery"
+  ],
+  "summary": "Critter Parts (CritterParts_v1.1). Discovered via BIO public index; pinned from official host.",
+  "version": "v1.1",
+  "supported_games": [
+    "BGEE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://github.com/shadowhawk703/CritterParts"
+  },
+  "sources": [
+    {
+      "kind": "github_release",
+      "url": "https://github.com/shadowhawk703/CritterParts/archive/refs/tags/v1.1.zip",
+      "github_repo": "shadowhawk703/CritterParts",
+      "release_tag": "v1.1",
+      "asset_glob": "v1.1.zip",
+      "archive_type": "zip",
+      "sha256": "12788f04712bccb3ecc292465e2615875d37d4dc320fd5da24704bb6ffb3f659",
+      "size_bytes": 1495927
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "05_quests_encounters",
+  "default_order_weight": 50,
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "CritterParts"
+      },
+      "supported_games": [
+        "BGEE"
+      ]
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+}
