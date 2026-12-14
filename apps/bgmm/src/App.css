@@ -749,6 +749,292 @@ button.linkish {
   max-height: 520px;
 }
 
+/* —— Install progress dashboard (above WeiDU console) —— */
+
+.ipd-panel {
+  margin: 0.85rem 0 1rem;
+  padding: 0.85rem 0.95rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f7fafc;
+}
+
+.ipd-panel.ipd-live {
+  border-color: #9eb9c4;
+  box-shadow: inset 0 0 0 1px rgba(15, 95, 110, 0.08);
+}
+
+.ipd-header h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.15rem;
+}
+
+.ipd-sub {
+  margin: 0 0 0.75rem;
+}
+
+.ipd-overall {
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.ipd-overall-headline {
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+
+.ipd-overall-row {
+  margin: 0.4rem 0;
+}
+
+.ipd-overall-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+
+.ipd-overall-label {
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+}
+
+.ipd-overall-breakdown {
+  margin-top: 0.45rem;
+}
+
+.ipd-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #d9e3ea;
+  overflow: hidden;
+}
+
+.ipd-bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+.ipd-overall-install .ipd-bar-fill {
+  background: #3d6f82;
+}
+
+.ipd-overall-overall .ipd-bar-fill {
+  background: var(--ok);
+}
+
+.ipd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.ipd-head,
+.ipd-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1.4fr) 7.5rem minmax(8rem, 1.2fr);
+  gap: 0.55rem;
+  align-items: center;
+  font-size: 0.86rem;
+}
+
+.ipd-head {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0 0.15rem 0.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.ipd-row {
+  padding: 0.35rem 0.15rem;
+  border-radius: 8px;
+}
+
+.ipd-row-active {
+  background: rgba(15, 95, 110, 0.06);
+}
+
+.ipd-mod-name {
+  font-weight: 600;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ipd-mod-file {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ipd-status {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.ipd-status-downloaded,
+.ipd-status-installed {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.ipd-status-failed {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.ipd-status-downloading,
+.ipd-status-installing {
+  color: var(--ink);
+}
+
+.ipd-status-skipped {
+  color: #8a7340;
+}
+
+.ipd-progress {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.ipd-phase-text {
+  font-size: 0.82rem;
+}
+
+.ipd-bytes {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.live-install-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  align-items: flex-start;
+  margin-bottom: 0.35rem;
+}
+
+.live-install-sub {
+  margin: 0.15rem 0 0;
+}
+
+.live-install-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.live-install-pill {
+  display: inline-block;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.live-console-block {
+  margin-top: 0.35rem;
+}
+
+.live-console-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.live-log-tools {
+  margin: 0.35rem 0 0.55rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.change-plan-summary {
+  margin-top: 1rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f7fafc;
+}
+
+.change-plan-summary.blocked {
+  border-color: #d4a0a0;
+  background: #f8ecec;
+}
+
+.change-plan-path {
+  margin: 0.25rem 0 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow-wrap: anywhere;
+}
+
+.change-plan-block {
+  margin: 0.65rem 0;
+}
+
+.change-plan-block-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.change-plan-list {
+  margin: 0.2rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.change-plan-list.ordered {
+  list-style: decimal;
+}
+
+.change-plan-name {
+  font-weight: 600;
+}
+
+.change-plan-notes {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.change-plan-commands {
+  margin-top: 0.75rem;
+}
+
+.change-plan-commands > summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .ipd-head,
+  .ipd-row {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .ipd-head {
+    display: none;
+  }
+}
+
 .conflict-panel {
   margin-top: 1.25rem;
   padding-top: 0.85rem;
