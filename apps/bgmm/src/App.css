@@ -449,6 +449,13 @@ button .info-tip-btn {
   border: 1px solid #b7d0be;
 }
 
+/* Errors only — keep default `.status` green for success / progress. */
+.status.bad {
+  background: #f6ecec;
+  border-color: #d4a3a3;
+  color: var(--bad);
+}
+
 .link-health .linkish,
 button.linkish {
   appearance: none;

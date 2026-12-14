@@ -270,6 +270,19 @@ interface ReviewSubmission {
   submitted_at: string;
 }
 
+/** Backend `BgmmError::AntivirusLikelyBlocked` uses a stable `AV_BLOCK:` prefix. */
+function looksLikeAvBlock(err: unknown): boolean {
+  return String(err).startsWith("AV_BLOCK:");
+}
+
+function avBlockStatusMessage(err: unknown): string {
+  const raw = String(err);
+  if (raw.startsWith("AV_BLOCK:")) {
+    return raw.slice("AV_BLOCK:".length).trim();
+  }
+  return raw;
+}
+
 /** Unique raw WeiDU.log mod ids (includes non-catalog / smoke installs). */
 function uniqueWeiduModIds(scan?: CloneScan | null): Set<string> {
   const ids = new Set<string>();
@@ -491,6 +504,8 @@ function App() {
   /** Ask once per completed probe that found broken links. */
   const [brokenReportOpen, setBrokenReportOpen] = useState(false);
   const brokenReportPromptedRef = useRef<number>(0);
+  /** Antivirus likely quarantined a download (WeiDU / archive). */
+  const [avWarnOpen, setAvWarnOpen] = useState(false);
   /** Catalog list view: exclusive quick filters (checkbox UI, radio behavior). */
   const [viewFilter, setViewFilter] = useState<
     "all" | "installed" | "selected" | "unselected"
@@ -509,7 +524,13 @@ function App() {
   const [inlineRequireRuleIds, setInlineRequireRuleIds] = useState<Set<string>>(
     new Set(),
   );
-  const [status, setStatus] = useState("");
+  const [status, setStatusText] = useState("");
+  /** When true, `.status.bad` paints the strip red (errors); success stays green. */
+  const [statusBad, setStatusBad] = useState(false);
+  const setStatus = (msg: string, bad = false) => {
+    setStatusText(msg);
+    setStatusBad(bad);
+  };
   const [busy, setBusy] = useState(false);
   const [cloneResult, setCloneResult] = useState<CloneResult | null>(null);
   const [destScan, setDestScan] = useState<DestinationScan | null>(null);
@@ -613,7 +634,7 @@ function App() {
       category,
       gameFilter,
       activeGame,
-    ).catch((e) => setStatus(String(e)));
+    ).catch((e) => setStatus(String(e), true));
   }, [query, publisher, category, gameFilter, activeGame]);
 
   // Poll link-health while a background probe runs; prompt to report when done.
@@ -788,7 +809,7 @@ function App() {
       setAnalysis(next);
       return next;
     } catch (e) {
-      setStatus(String(e));
+      setStatus(String(e), true);
       return null;
     }
   }
@@ -815,6 +836,7 @@ function App() {
         scrollToMod(openedBy);
         setStatus(
           `${modLabel(openedBy)} needs another mod — pick one in the box on its row.`,
+          true,
         );
       } else {
         const conflicts = next.hard_conflicts.filter(
@@ -828,6 +850,7 @@ function App() {
               : conflicts[0].left_mod;
           setStatus(
             `Conflict: ${modLabel(openedBy)} vs ${modLabel(other)} — resolve in the list.`,
+            true,
           );
         }
       }
@@ -855,6 +878,7 @@ function App() {
           scrollToMod(target);
           setStatus(
             `Requirements cleared — resolve conflict on ${modLabel(target)}.`,
+            true,
           );
         }
       } else {
@@ -926,7 +950,7 @@ function App() {
         cleaned.active_clone_game ?? "BG2EE",
       );
     } catch (e) {
-      setStatus(String(e));
+      setStatus(String(e), true);
     }
   }
 
@@ -962,7 +986,7 @@ function App() {
             : result.message,
       );
     } catch (e) {
-      setStatus(String(e));
+      setStatus(String(e), true);
     } finally {
       setBusy(false);
     }
@@ -1075,6 +1099,7 @@ function App() {
       if (!v.ok) {
         setStatus(
           `${label} copy folder invalid: ${v.messages.join("; ") || "fix failed"}.`,
+          true,
         );
       } else {
         setStatus(
@@ -1134,7 +1159,7 @@ function App() {
           : "No Steam/GOG installs found — browse to your game folders.",
       );
     } catch (e) {
-      setStatus(String(e));
+      setStatus(String(e), true);
     } finally {
       setBusy(false);
     }
@@ -1187,7 +1212,7 @@ function App() {
       );
       await refreshLogs();
     } catch (e) {
-      setStatus(String(e));
+      setStatus(String(e), true);
     } finally {
       setBusy(false);
     }
@@ -1219,7 +1244,7 @@ function App() {
     const preset = facets?.presets?.find((p) => p.id === presetId);
     if (!preset) {
       setActivePresetId("none");
-      setStatus("That mega-mod preset is unavailable.");
+      setStatus("That mega-mod preset is unavailable.", true);
       return;
     }
     presetApplyRef.current = true;
@@ -1233,7 +1258,7 @@ function App() {
       );
     } catch (e) {
       setActivePresetId("none");
-      setStatus(String(e));
+      setStatus(String(e), true);
     } finally {
       setBusy(false);
     }
@@ -1248,7 +1273,7 @@ function App() {
       await applySelection([]);
       setStatus("Cleared all mod selections.");
     } catch (e) {
-      setStatus(String(e));
+      setStatus(String(e), true);
     } finally {
       setBusy(false);
     }
@@ -1315,9 +1340,10 @@ function App() {
         next.hard_blocking
           ? `Kept opposing mod · skipped ${skipModId}.${cascade} ${next.hard_conflicts.length} conflict(s) remain.`
           : `Kept opposing mod · skipped ${skipModId}.${cascade} Ready to install.`,
+        next.hard_blocking,
       );
     } catch (e) {
-      setStatus(String(e));
+      setStatus(String(e), true);
       // Re-sync analysis after a failed skip.
       await refreshAnalysis(
         config.selected_mod_ids,
@@ -1401,7 +1427,7 @@ function App() {
   function beginInstallConfirm(dryRun: boolean) {
     if (!config) return;
     if (analysis?.hard_blocking) {
-      setStatus("Resolve conflicts in Catalog before installing.");
+      setStatus("Resolve conflicts in Catalog before installing.", true);
       return;
     }
     const uninstallIds = uniqueUninstallModIds();
@@ -1499,9 +1525,10 @@ function App() {
         plan.blocked
           ? `Plan blocked: resolve conflicts first.`
           : `Plan ready: ${plan.steps.length} step(s) on the ${activeGame === "BGEE" ? "BG:EE" : "BG2:EE"} copy.`,
+        plan.blocked,
       );
     } catch (e) {
-      setStatus(String(e));
+      setStatus(String(e), true);
     } finally {
       setBusy(false);
     }
@@ -1532,7 +1559,7 @@ function App() {
       await refreshQueue();
       await refreshLogs();
     } catch (e) {
-      setStatus(String(e));
+      setStatus(String(e), true);
     } finally {
       setBusy(false);
     }
@@ -1551,7 +1578,7 @@ function App() {
       config.sources.bg2ee_clone ||
       config.sources.bgee_clone;
     if (!cloneDir) {
-      setStatus("Set a BG:EE or BG2:EE copy folder first.");
+      setStatus("Set a BG:EE or BG2:EE copy folder first.", true);
       return;
     }
     // Refresh the change plan so Skip/Reinstall feed uninstall + add the same
@@ -1569,11 +1596,11 @@ function App() {
         setChangePlan(plan);
         if (plan.analysis) setAnalysis(plan.analysis);
         if (plan.blocked) {
-          setStatus("Plan blocked: resolve conflicts first.");
+          setStatus("Plan blocked: resolve conflicts first.", true);
           return;
         }
       } catch (e) {
-        setStatus(String(e));
+        setStatus(String(e), true);
         return;
       }
     }
@@ -1582,7 +1609,7 @@ function App() {
       uninstallComponents(reinstallIds),
     );
     if (!dryRun && modIds.length === 0 && uninstallIds.length === 0) {
-      setStatus("Nothing to change — pick catalog mods first.");
+      setStatus("Nothing to change — pick catalog mods first.", true);
       return;
     }
     if (modIds.length === 0) {
@@ -1615,6 +1642,7 @@ function App() {
         setStatus(
           result.summary ||
             `Install failed (${failed} WeiDU failure(s), ${skipped} skipped). See Logs.`,
+          true,
         );
       } else {
         setStatus(result.summary);
@@ -1625,7 +1653,12 @@ function App() {
       await refreshLogs();
       setTab("logs");
     } catch (e) {
-      setStatus(String(e));
+      if (looksLikeAvBlock(e)) {
+        setAvWarnOpen(true);
+        setStatus(avBlockStatusMessage(e), true);
+      } else {
+        setStatus(String(e), true);
+      }
       await refreshLogs().catch(() => undefined);
       setTab("logs");
     } finally {
@@ -2016,7 +2049,9 @@ function App() {
         {tabControl("review", "Submit for review", { aside: true })}
       </nav>
 
-      {status && <div className="status">{status}</div>}
+      {status && (
+        <div className={statusBad ? "status bad" : "status"}>{status}</div>
+      )}
 
       {tab === "paths" && config && (
         <section className="panel">
@@ -2132,7 +2167,7 @@ function App() {
                       ? "Active copy = BG:EE — catalog shows BG1EE/SoD-compatible mods only."
                       : "Active copy = BG2:EE — catalog shows BG2EE/EET-compatible mods.",
                   );
-                })().catch((err) => setStatus(String(err)));
+                })().catch((err) => setStatus(String(err), true));
               }}
             >
               <option value="BG2EE">BG2:EE copy</option>
@@ -2308,7 +2343,7 @@ function App() {
                     force: true,
                   })
                     .then((snap) => setLinkHealth(snap))
-                    .catch((e) => setStatus(String(e)));
+                    .catch((e) => setStatus(String(e), true));
                 }}
               >
                 Re-check links
