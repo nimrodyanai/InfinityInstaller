@@ -144,6 +144,14 @@ interface WeiduExecStatus {
   message: string;
 }
 
+interface BrowserAssistRecovery {
+  browser_url: string;
+  download_url: string;
+  expected_sha256: string;
+  expected_size_bytes?: number | null;
+  expected_filename: string;
+}
+
 interface InstallFailure {
   mod_id: string;
   kind: string;
@@ -151,6 +159,8 @@ interface InstallFailure {
   suggestions: string[];
   exit_code?: number | null;
   antivirus: boolean;
+  /** Host/WAF recovery: open page + import verified archive. */
+  browser_assist?: BrowserAssistRecovery | null;
 }
 
 interface InstallRunResult {
@@ -481,6 +491,8 @@ function FailureActionModal({
   onAbort,
   onSkip,
   onRetry,
+  onOpenDownloadPage,
+  onChooseDownloadedFile,
 }: {
   titleId: string;
   title: string;
@@ -493,7 +505,10 @@ function FailureActionModal({
   onAbort: () => void;
   onSkip: () => void;
   onRetry: () => void;
+  onOpenDownloadPage?: () => void;
+  onChooseDownloadedFile?: () => void;
 }) {
+  const wafAssist = Boolean(failure.browser_assist);
   return (
     <div className="modal-backdrop" role="presentation">
       <div
@@ -509,6 +524,36 @@ function FailureActionModal({
             message={failure.message}
             exitCode={failure.exit_code}
           />
+          {wafAssist && failure.browser_assist && (
+            <div className="waf-assist-box" role="region" aria-label="Browser-assisted download">
+              <p className="hint">
+                Browser-assisted recovery: open the official page, finish the
+                download, then choose the file. SHA-256{" "}
+                <code className="inline-code">
+                  {failure.browser_assist.expected_sha256.slice(0, 16)}…
+                </code>{" "}
+                must match before install continues.
+              </p>
+              <div className="waf-assist-actions">
+                <button
+                  type="button"
+                  className="secondary"
+                  disabled={busy || !onOpenDownloadPage}
+                  onClick={onOpenDownloadPage}
+                >
+                  Open download page
+                </button>
+                <button
+                  type="button"
+                  className="primary"
+                  disabled={busy || !onChooseDownloadedFile}
+                  onClick={onChooseDownloadedFile}
+                >
+                  Choose downloaded file…
+                </button>
+              </div>
+            </div>
+          )}
           {failure.suggestions.length > 0 && (
             <>
               <p className="hint">Suggested solutions</p>
@@ -2599,6 +2644,66 @@ function App() {
     await runInstallQueue(cloneDir, pending, false, installedThisSession);
   }
 
+  async function openWafDownloadPage() {
+    if (!installFailure?.failure.browser_assist) return;
+    const modId = installFailure.failure.mod_id;
+    setBusy(true);
+    try {
+      const info = await invoke<BrowserAssistRecovery>(
+        "open_mod_download_page_cmd",
+        { modId },
+      );
+      setStatus(
+        `Opened ${info.browser_url} — download the archive, then Choose downloaded file…`,
+      );
+    } catch (e) {
+      setStatus(String(e), true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function chooseWafDownloadedFile() {
+    const session = installFailure;
+    const assist = session?.failure.browser_assist;
+    if (!session || !assist) return;
+    const { cloneDir, failure, installedThisSession, pending } = session;
+    const selected = await open({
+      multiple: false,
+      directory: false,
+      title: `Choose downloaded archive for ${modLabel(failure.mod_id)}`,
+      filters: [
+        {
+          name: "Mod archives",
+          extensions: ["zip", "iemod", "7z", "rar", "gz", "tgz", "exe"],
+        },
+        { name: "All files", extensions: ["*"] },
+      ],
+    });
+    if (!selected || Array.isArray(selected)) return;
+    setBusy(true);
+    try {
+      const step = await invoke<{
+        status: string;
+        message: string;
+        path?: string | null;
+      }>("import_browser_mod_archive", {
+        modId: failure.mod_id,
+        cloneGameDir: cloneDir,
+        filePath: selected,
+      });
+      setStatus(
+        `${step.message} Resuming install (pin ${assist.expected_sha256.slice(0, 12)}…)…`,
+      );
+      await refreshLogs().catch(() => undefined);
+      // Cached verified archive lets prepare continue past WAF.
+      await runInstallQueue(cloneDir, pending, false, installedThisSession);
+    } catch (e) {
+      setStatus(String(e), true);
+      setBusy(false);
+    }
+  }
+
   const tabLede =
     tab === "paths"
       ? "Point at your original game folders and then choose where to save modded copies"
@@ -2883,12 +2988,17 @@ function App() {
           title={
             installFailure.failure.antivirus
               ? "Antivirus may have blocked a file"
-              : `Install failed: ${modLabel(installFailure.failure.mod_id)}`
+              : installFailure.failure.kind === "waf" ||
+                  installFailure.failure.browser_assist
+                ? `Download blocked (host/WAF): ${modLabel(installFailure.failure.mod_id)}`
+                : `Install failed: ${modLabel(installFailure.failure.mod_id)}`
           }
           hint={
             installFailure.failure.antivirus
               ? avBlockHint(installFailure.failure.message)
-              : "Installation stopped on this mod. Choose how to continue."
+              : installFailure.failure.browser_assist
+                ? "Automated download hit a bot-check page. Open the official page, import the finished download (SHA-256 verified), or Abort / Skip / Try again."
+                : "Installation stopped on this mod. Choose how to continue."
           }
           failure={installFailure.failure}
           sessionHints={
@@ -2907,6 +3017,16 @@ function App() {
           onAbort={() => void abortInstallSession()}
           onSkip={() => void skipFailedInstallMod()}
           onRetry={() => void retryFailedInstallMod()}
+          onOpenDownloadPage={
+            installFailure.failure.browser_assist
+              ? () => void openWafDownloadPage()
+              : undefined
+          }
+          onChooseDownloadedFile={
+            installFailure.failure.browser_assist
+              ? () => void chooseWafDownloadedFile()
+              : undefined
+          }
         />
       )}
 

@@ -352,13 +352,16 @@ pub struct WeiduRunResult {
 pub struct InstallFailure {
     /// Catalog mod id that failed, or `weidu` for tool/binary failures.
     pub mod_id: String,
-    /// `antivirus` | `download` | `extract` | `path` | `weidu` | `conflict` | `other`
+    /// `antivirus` | `waf` | `download` | `extract` | `path` | `weidu` | `conflict` | `other`
     pub kind: String,
     pub message: String,
     pub suggestions: Vec<String>,
     pub exit_code: Option<i32>,
     /// True when the backend used the stable `AV_BLOCK:` path.
     pub antivirus: bool,
+    /// Present for host/WAF failures that can use browser-assisted recovery.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub browser_assist: Option<crate::download::BrowserAssistRecovery>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -501,18 +504,19 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
             "Disclaimer: Infinity Installer is not liable for restores or exclusions you make. Allowing a quarantined file could harm your computer. You act at your own risk.".into(),
         );
         ("antivirus", tips)
-    } else if lower.contains("host/waf")
+    } else if crate::download::is_waf_challenge_error(err)
+        || lower.contains("host/waf")
         || lower.contains("bot-check")
         || lower.contains("challenge/interstitial")
         || lower.contains("html challenge")
     {
         (
-            "download",
+            "waf",
             vec![
                 "The publisher returned a bot-check / Cloudflare HTML page (HTTP 200) instead of the mod archive — this is not antivirus quarantine.".into(),
-                "Open the mod's official download page in a normal browser, save the real zip, and place it under the Active copy's mods-download/ folder only if its SHA-256 matches the catalog pin — then Retry.".into(),
-                "Do not add a mods-download exclusion for this failure; Defender did not remove the file.".into(),
-                "If the catalog later gains a direct GitHub/release mirror, Infinity Installer will prefer that over weaselmods gated URLs.".into(),
+                "If the catalog lists a cleaner host (for example GitHub Releases), Infinity Installer tries that first and may save a local pin; curated catalog pins stay unchanged.".into(),
+                "Use Open download page, finish the download in your browser, then Choose downloaded file — Infinity Installer verifies SHA-256 against the catalog pin and resumes. Abort / Skip / Try again still work.".into(),
+                "Do not add a mods-download exclusion for this failure; Defender did not remove the file. Hash checks are never skipped.".into(),
             ],
         )
     } else if lower.contains("sha-256")
@@ -595,6 +599,12 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
         )
     };
 
+    let browser_assist = if kind == "waf" && mod_id != "weidu" {
+        crate::download::browser_assist_recovery(mod_id).ok()
+    } else {
+        None
+    };
+
     InstallFailure {
         mod_id: mod_id.to_string(),
         kind: kind.into(),
@@ -609,6 +619,7 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
         suggestions,
         exit_code: exit_code_from_message(&err.to_string()),
         antivirus,
+        browser_assist,
     }
 }
 
@@ -2060,7 +2071,7 @@ mod tests {
         );
         let f4 = classify_install_failure(&waf, "alabastersands");
         assert!(!f4.antivirus);
-        assert_eq!(f4.kind, "download");
+        assert_eq!(f4.kind, "waf");
         assert!(f4
             .suggestions
             .iter()
@@ -2070,6 +2081,17 @@ mod tests {
             .suggestions
             .iter()
             .any(|s| s.to_ascii_lowercase().contains("not antivirus")));
+        assert!(f4
+            .suggestions
+            .iter()
+            .any(|s| s.to_ascii_lowercase().contains("choose downloaded file")
+                || s.to_ascii_lowercase().contains("open download page")));
+        let assist = f4.browser_assist.expect("waf recovery metadata");
+        assert!(assist.browser_url.starts_with("https://"));
+        assert_eq!(
+            assist.expected_sha256,
+            "dd7d2d5b6d660f6bb392c7241270516c5f664b50fd478a96d03dda3a1edeafbc"
+        );
     }
 
     #[test]

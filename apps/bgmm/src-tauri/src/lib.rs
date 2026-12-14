@@ -27,6 +27,10 @@ use bgmm_core::resolve::{
     SelectionAnalysis,
 };
 use bgmm_core::review::{self, ReviewSubmission};
+use bgmm_core::download::{
+    import_browser_downloaded_archive, open_mod_download_page, BrowserAssistRecovery,
+    PrepareStep,
+};
 use bgmm_core::weidu::{
     install_mods, uninstall_mods, InstallRunResult, UninstallRunResult, WeiduStdinSlot,
 };
@@ -590,6 +594,34 @@ fn install_failure_skip_mods(
     .map_err(map_err)
 }
 
+/// Open the catalog homepage / download page for a mod in the system browser (HTTPS only).
+#[tauri::command]
+fn open_mod_download_page_cmd(mod_id: String) -> Result<BrowserAssistRecovery, String> {
+    CatalogBundle::ensure_reviewed(&mod_id).map_err(map_err)?;
+    open_mod_download_page(&mod_id).map_err(map_err)
+}
+
+/// Import a user-selected browser download into the Active copy cache after SHA-256 verify.
+#[tauri::command]
+fn import_browser_mod_archive(
+    state: State<'_, AppState>,
+    mod_id: String,
+    clone_game_dir: String,
+    file_path: String,
+) -> Result<PrepareStep, String> {
+    CatalogBundle::ensure_reviewed(&mod_id).map_err(map_err)?;
+    let cfg = state.config.lock().map_err(|e| e.to_string())?.clone();
+    import_browser_downloaded_archive(
+        &state.paths,
+        &cfg.sources,
+        PathBuf::from(clone_game_dir).as_path(),
+        &mod_id,
+        PathBuf::from(file_path).as_path(),
+        state.logger.as_ref(),
+    )
+    .map_err(map_err)
+}
+
 /// Keep catalog-reviewed ids only. Installed WeiDU leftovers (e.g. `cdlore`) may
 /// sit in the selection for keep/uninstall planning; they must not hard-fail
 /// conflict analysis or keep/skip actions.
@@ -732,6 +764,8 @@ pub fn run() {
             uninstall_clone_mods,
             send_weidu_input,
             install_failure_skip_mods,
+            open_mod_download_page_cmd,
+            import_browser_mod_archive,
             analyze_mod_selection,
             apply_conflict_skip,
             plan_clone_changes,

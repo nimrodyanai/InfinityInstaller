@@ -33,7 +33,10 @@ pub use catalog::{
 };
 pub use clone::{CloneProgress, CloneRequest, CloneResult};
 pub use config::AppConfig;
-pub use download::{prepare_mods_for_install, PrepareResult, PrepareStep};
+pub use download::{
+    browser_assist_recovery, import_browser_downloaded_archive, open_mod_download_page,
+    prepare_mods_for_install, BrowserAssistRecovery, PrepareResult, PrepareStep,
+};
 pub use error::{BgmmError, Result};
 pub use game::{
     assert_not_original, require_originals_for_live_install, validate_clone_destination, GameId,
