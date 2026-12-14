@@ -346,6 +346,41 @@ function extractExpectedSha256(text: string): string | null {
   return bare?.[1]?.toLowerCase() ?? null;
 }
 
+type AvBlockKind = "mod_download" | "weidu" | "generic";
+
+function classifyAvBlockDetail(detail: string): AvBlockKind {
+  const lower = detail.toLowerCase();
+  if (lower.includes("mods-download") || lower.includes("not weidu")) {
+    return "mod_download";
+  }
+  if (lower.includes("weidu") || lower.includes("tools/weidu")) {
+    return "weidu";
+  }
+  return "generic";
+}
+
+function avBlockHint(detail: string): string {
+  switch (classifyAvBlockDetail(detail)) {
+    case "mod_download":
+      return "A mod archive under the Active copy's mods-download/ folder was missing or unreadable after fetch. Windows Defender sometimes quarantines third-party mod downloads — this is not WeiDU.";
+    case "weidu":
+      return "A required WeiDU/tool download was missing or unreadable after fetch. Windows Defender sometimes false-positives known tools (for example Suschil on WeiDU).";
+    default:
+      return "A required download was missing or unreadable after fetch. Windows Defender sometimes false-positives installer tools or mod archives.";
+  }
+}
+
+function avBlockExclusionStep(detail: string): string {
+  switch (classifyAvBlockDetail(detail)) {
+    case "mod_download":
+      return "Only if restore is unavailable, add a narrow Windows Security exclusion for this Active copy's mods-download/ folder (not the whole drive) — then retry. Do not disable antivirus globally.";
+    case "weidu":
+      return "Only if restore is unavailable, consider a narrow exclusion for bgmm-data/tools (or the specific WeiDU path) — then retry. Do not disable antivirus globally.";
+    default:
+      return "Only if restore is unavailable, consider a narrow exclusion for the specific pinned download/tool path — then retry. Do not disable antivirus globally.";
+  }
+}
+
 /** Unique raw WeiDU.log mod ids (includes non-catalog / smoke installs). */
 function uniqueWeiduModIds(scan?: CloneScan | null): Set<string> {
   const ids = new Set<string>();
@@ -475,9 +510,10 @@ function FailureActionModal({
             <p className="modal-disclaimer" role="note">
               Disclaimer: Infinity Installer is not liable or responsible for
               any approvals, restores, or exclusions you make. Allowing a
-              quarantined file could harm your computer. We do not claim WeiDU
-              or any flagged file is safe — only that Defender sometimes
-              false-positives known tools. You act at your own risk.
+              quarantined file could harm your computer. We do not claim WeiDU,
+              mod archives, or any flagged file is safe — only that Defender
+              sometimes false-positives known tools and third-party downloads.
+              You act at your own risk.
             </p>
           )}
           {sessionHints}
@@ -2673,11 +2709,7 @@ function App() {
             aria-labelledby="av-block-title"
           >
             <h2 id="av-block-title">Antivirus may have blocked a file</h2>
-            <p>
-              A required download (often WeiDU) was missing or unreadable after
-              fetch. Windows Defender sometimes false-positives known tools (for
-              example Suschil on WeiDU).
-            </p>
+            <p>{avBlockHint(avWarnDetail)}</p>
             {extractExpectedSha256(avWarnDetail) && (
               <p className="install-failure-why" role="status">
                 Expected SHA-256 (restore only a file that matches this hash):{" "}
@@ -2700,18 +2732,16 @@ function App() {
                 Prefer restoring the hash-matched file over adding broad folder
                 exclusions. Do not disable antivirus globally.
               </li>
-              <li>
-                Only if restore is unavailable, consider a narrow exclusion for
-                the specific pinned download/tool path — then retry.
-              </li>
+              <li>{avBlockExclusionStep(avWarnDetail)}</li>
               <li>Retry download/install from Infinity Installer.</li>
             </ol>
             <p className="modal-disclaimer" role="note">
               Disclaimer: Infinity Installer is not liable or responsible for any
               approvals, restores, or exclusions you make. Allowing a quarantined
-              file could harm your computer. We do not claim WeiDU or any flagged
-              file is safe — only that Defender sometimes false-positives known
-              tools. You act at your own risk.
+              file could harm your computer. We do not claim WeiDU, mod archives,
+              or any flagged file is safe — only that Defender sometimes
+              false-positives known tools and third-party downloads. You act at
+              your own risk.
             </p>
             <div className="row">
               <button
@@ -2739,7 +2769,7 @@ function App() {
           }
           hint={
             installFailure.failure.antivirus
-              ? "A required download (often WeiDU) was missing or unreadable after fetch. Windows Defender sometimes false-positives known tools."
+              ? avBlockHint(installFailure.failure.message)
               : "Installation stopped on this mod. Choose how to continue."
           }
           failure={installFailure.failure}
@@ -2772,7 +2802,7 @@ function App() {
           }
           hint={
             uninstallFailure.failure.antivirus
-              ? "WeiDU was missing or unreadable. Windows Defender sometimes false-positives known tools."
+              ? avBlockHint(uninstallFailure.failure.message)
               : uninstallFailure.mode === "before-install"
                 ? "Uninstall stopped before install. Skip this mod’s uninstall to continue remaining uninstalls and then install, retry, or abort the whole run."
                 : "Uninstall stopped on this mod. Choose how to continue."

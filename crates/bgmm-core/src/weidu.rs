@@ -433,10 +433,22 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
     let expected_sha = extract_expected_sha256(&message);
     let (kind, suggestions) = if antivirus {
         let mut tips = Vec::new();
+        let is_mod_download = lower.contains("mods-download");
+        let is_weidu_tool = lower.contains("weidu")
+            || (lower.contains("tools") && !is_mod_download);
         if let Some(sha) = &expected_sha {
             tips.push(format!(
                 "Expected SHA-256 for the blocked file (restore only a file that matches this hash): {sha}"
             ));
+        }
+        if is_mod_download {
+            tips.push(
+                "This is a mod archive under the Active copy's mods-download/ folder — not WeiDU. Defender sometimes quarantines third-party mod binaries.".into(),
+            );
+        } else if is_weidu_tool {
+            tips.push(
+                "This looks like a WeiDU/tool download. Defender sometimes false-positives known tools (for example Suschil on WeiDU).".into(),
+            );
         }
         tips.push(
             "Open Windows Security → Virus & threat protection → Protection history, and restore the quarantined item only if its SHA-256 matches the expected catalog pin.".into(),
@@ -444,10 +456,20 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
         tips.push(
             "Prefer restoring the hash-matched file over adding broad folder exclusions. Do not disable antivirus globally.".into(),
         );
-        tips.push(
-            "If restore is unavailable, a narrow exclusion for only the specific pinned download/tool path may be needed — then retry.".into(),
-        );
-        tips.push("Retry install from Infinity Installer after a hash-matched restore.".into());
+        if is_mod_download {
+            tips.push(
+                "If restore is unavailable, add a narrow Windows Security exclusion for only this Active copy's mods-download/ folder (not the whole drive, and do not turn AV off) — then retry.".into(),
+            );
+        } else if is_weidu_tool {
+            tips.push(
+                "If restore is unavailable, a narrow exclusion for only bgmm-data/tools (or the specific WeiDU path) may be needed — then retry.".into(),
+            );
+        } else {
+            tips.push(
+                "If restore is unavailable, a narrow exclusion for only the specific pinned download/tool path may be needed — then retry.".into(),
+            );
+        }
+        tips.push("Retry install from Infinity Installer after a hash-matched restore (or after the narrow exclusion).".into());
         tips.push(
             "Disclaimer: Infinity Installer is not liable for restores or exclusions you make. Allowing a quarantined file could harm your computer. You act at your own risk.".into(),
         );
@@ -1764,6 +1786,22 @@ mod tests {
         assert!(!f2.message.starts_with("AV_BLOCK:"));
         assert!(f2.suggestions.iter().any(|s| s.contains("881c6b62")));
         assert!(f2.suggestions.iter().any(|s| s.contains("hash-matched")));
+        assert!(f2.suggestions.iter().any(|s| s.to_ascii_lowercase().contains("weidu")));
+
+        let mod_av = BgmmError::antivirus_likely_blocked(
+            "Download `alabaster-sands.zip` is missing or unreadable at F:/copy/mods-download/dd7d2d5b6d660f6b_alabaster-sands.zip. This is a mod archive under mods-download/ (not WeiDU). Restore only a file matching expected SHA-256: dd7d2d5b6d660f6bb392c7241270516c5f664b50fd478a96d03dda3a1edeafbc.",
+        );
+        let f3 = classify_install_failure(&mod_av, "alabastersands");
+        assert!(f3.antivirus);
+        assert!(f3.suggestions.iter().any(|s| s.contains("mods-download")));
+        assert!(f3
+            .suggestions
+            .iter()
+            .any(|s| s.to_ascii_lowercase().contains("not weidu")));
+        assert!(f3
+            .suggestions
+            .iter()
+            .any(|s| s.contains("mods-download/") && s.to_ascii_lowercase().contains("exclusion")));
     }
 
     #[test]
