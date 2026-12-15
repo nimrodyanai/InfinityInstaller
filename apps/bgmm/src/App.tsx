@@ -131,6 +131,23 @@ interface DetectedInstall {
   source: string;
 }
 
+/** Mirror backend pick order: steam → gog → other. */
+function pickPreferredDetected(
+  rows: DetectedInstall[],
+  game: string,
+): DetectedInstall | null {
+  const rank = (source: string) =>
+    source === "steam" ? 0 : source === "gog" ? 1 : 2;
+  const matches = rows
+    .filter((r) => r.game === game)
+    .slice()
+    .sort(
+      (a, b) =>
+        rank(a.source) - rank(b.source) || a.path.localeCompare(b.path),
+    );
+  return matches[0] ?? null;
+}
+
 interface ModSummary {
   id: string;
   name: string;
@@ -1947,13 +1964,39 @@ function App() {
   }
 
   async function runDetect() {
+    if (!config) return;
     setBusy(true);
     try {
       const rows = await invoke<DetectedInstall[]>("detect_games");
       setDetected(rows);
+      // Auto-fill blank originals only — never overwrite Browse… choices.
+      let next = config;
+      let filled = 0;
+      const bgee = pickPreferredDetected(rows, "BGEE");
+      const bg2 = pickPreferredDetected(rows, "BG2EE");
+      if (bgee && !config.sources.bgee_original?.trim()) {
+        next = {
+          ...next,
+          sources: { ...next.sources, bgee_original: bgee.path },
+        };
+        filled += 1;
+      }
+      if (bg2 && !next.sources.bg2ee_original?.trim()) {
+        next = {
+          ...next,
+          sources: { ...next.sources, bg2ee_original: bg2.path },
+        };
+        filled += 1;
+      }
+      if (filled > 0) {
+        await persistConfig(next);
+        await revalidatePaths(next);
+      }
       setStatus(
         rows.length
-          ? `Found ${rows.length} Steam/GOG install(s). Use them only as originals — never as the modded copy.`
+          ? filled > 0
+            ? `Found ${rows.length} Steam/GOG install(s); filled ${filled} empty original path(s). Browse… to change. Use originals only — never as the modded copy.`
+            : `Found ${rows.length} Steam/GOG install(s). Use them only as originals — never as the modded copy.`
           : "No Steam/GOG installs found — browse to your game folders.",
       );
     } catch (e) {
@@ -1965,8 +2008,17 @@ function App() {
 
   async function applyDetected(item: DetectedInstall) {
     if (!config) return;
+    // SoD is modeled on the BG:EE tree (zip / merged movie), not as its own original path.
+    if (item.game === "SOD") {
+      setStatus(
+        "Siege of Dragonspear is detected separately. Point BG:EE original at your BG:EE install (SoD zip or merged movie lives there for EET).",
+        true,
+      );
+      return;
+    }
     const field =
       item.game === "BGEE" ? "bgee_original" : ("bg2ee_original" as const);
+    const validateGame = item.game === "BGEE" ? "BGEE" : "BG2EE";
     const next: AppConfig = {
       ...config,
       sources: { ...config.sources, [field]: item.path },
@@ -1974,7 +2026,7 @@ function App() {
     await persistConfig(next);
     const v = await invoke<GameValidation>("validate_game", {
       path: item.path,
-      game: item.game,
+      game: validateGame,
     });
     if (item.game === "BGEE") setBgeeCheck(v);
     else setBg2Check(v);
@@ -3989,6 +4041,12 @@ function App() {
             clonePending={!bg2CopyPresent}
           />
 
+          <p className="hint">
+            On first run, empty BG:EE / BG2:EE originals are filled from default
+            Steam / GOG folders when those installs exist. Browse… always
+            overrides. Siege of Dragonspear is detected when present; EET uses
+            SoD on the BG:EE copy (zip or merged movie).
+          </p>
           <div className="row">
             <button type="button" disabled={busy} onClick={() => void runDetect()}>
               Find Steam / GOG installs

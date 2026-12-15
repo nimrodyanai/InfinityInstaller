@@ -9,7 +9,7 @@ use std::time::{Duration, Instant};
 use bgmm_core::catalog::{CatalogBundle, CatalogFilter, ModSummary};
 use bgmm_core::clone::{clone_games, CloneProgress, CloneRequest, CloneResult};
 use bgmm_core::config::AppConfig;
-use bgmm_core::detect::{detect_installs, DetectedInstall};
+use bgmm_core::detect::{detect_installs, fill_empty_original_paths, DetectedInstall};
 use bgmm_core::game::{
     validate_clone_destination, validate_game_folder, GameId, GameValidation, SourcePaths,
 };
@@ -909,7 +909,18 @@ pub fn run() {
     paths.ensure_layout().expect("bgmm-data layout");
     let logger = Arc::new(Logger::open(&paths).expect("logger"));
     logger.info("Infinity Installer starting (portable clone-first mode)");
-    let config = AppConfig::load(&paths).unwrap_or_default();
+    let mut config = AppConfig::load(&paths).unwrap_or_default();
+    // Auto-fill blank BG:EE / BG2:EE originals from default Steam/GOG folders when
+    // those installs exist on disk. Browse… still overrides; never invents paths.
+    let filled = fill_empty_original_paths(&mut config.sources);
+    if !filled.is_empty() {
+        let summary = filled
+            .iter()
+            .map(|i| format!("{} [{}] {}", i.game, i.source, i.path.display()))
+            .collect::<Vec<_>>()
+            .join("; ");
+        logger.info(&format!("auto-detected original game folders: {summary}"));
+    }
     let _ = config.save(&paths);
     let _ = CatalogBundle::load_with_cache(&paths);
 

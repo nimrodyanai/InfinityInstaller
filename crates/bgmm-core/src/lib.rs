@@ -36,6 +36,7 @@ pub use catalog::{
 };
 pub use clone::{CloneProgress, CloneRequest, CloneResult};
 pub use config::AppConfig;
+pub use detect::{detect_installs, fill_empty_original_paths, DetectedInstall};
 pub use download::{
     browser_assist_recovery, import_browser_downloaded_archive, open_mod_download_page,
     prepare_mods_for_install, BrowserAssistRecovery, PrepareResult, PrepareStep,
