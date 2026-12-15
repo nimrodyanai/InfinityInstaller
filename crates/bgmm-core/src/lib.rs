@@ -70,9 +70,10 @@ pub use snapshot::{
     restore_snapshot, DiskSpaceReport, SnapshotInfo, DEFAULT_RETENTION,
 };
 pub use weidu::{
-    abort_remaining_mod_ids, abort_uninstall_targets, eet_sod_preflight_decision, install_mods,
+    abort_remaining_mod_ids, abort_uninstall_targets, bgee_has_eefixpack_installed,
+    eet_bgee_fixpack_preflight_decision, eet_sod_preflight_decision, install_mods,
     mod_needs_bgee_path, resolve_eet_bgee_path, uninstall_mods, weidu_extra_args_for_mod,
-    EetSodPreflight, InstallFailure, InstallRunResult, UninstallRunResult, WeiduStdinSlot,
-    EET_SOD_MOVIE_MARKER,
+    EetBgeeFixpackPreflight, EetSodPreflight, InstallFailure, InstallRunResult, UninstallRunResult,
+    WeiduStdinSlot, DLCMERGER_MOD_ID, EEFIXPACK_MOD_ID, EET_SOD_MOVIE_MARKER,
 };
 pub use weidulog::{InstalledComponent, WeiduLogSnapshot};
