@@ -646,6 +646,12 @@ mod tests {
         assert!(bundle.prepare_patches.iter().any(|p| {
             p.get("id").and_then(|v| v.as_str()) == Some("leui-t-alias-27")
         }));
+        assert!(
+            bundle.prepare_patches.iter().any(|p| {
+                p.get("id").and_then(|v| v.as_str()) == Some("eet_tweaks-kpor-spl-eet-v15")
+            }),
+            "eet_tweaks K#POR*.SPL EET v15 prepare-patch must be embedded"
+        );
         assert!(bundle.prepare_patches.iter().all(|p| {
             p.get("attribution")
                 .and_then(|v| v.as_str())
