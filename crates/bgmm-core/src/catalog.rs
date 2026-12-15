@@ -1071,5 +1071,12 @@ mod tests {
             vec![0],
             "c#sodrt must default to main Tracking System, not DEPRECATED 80"
         );
+
+        let bigg = bundle.default_force_components("the_bigg_tweaks");
+        assert_eq!(
+            bigg,
+            vec![100],
+            "the_bigg_tweaks must default to Nature's Beauty, not DEPRECATED 0"
+        );
     }
 }

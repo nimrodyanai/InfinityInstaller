@@ -52,48 +52,6 @@
   "default_order_weight": 50,
   "components": [
     {
-      "designated": 0,
-      "name": {
-        "en": "Deprecated component."
-      }
-    },
-    {
-      "designated": 1,
-      "name": {
-        "en": "Deprecated component."
-      }
-    },
-    {
-      "designated": 2,
-      "name": {
-        "en": "Deprecated component."
-      }
-    },
-    {
-      "designated": 3,
-      "name": {
-        "en": "Deprecated component."
-      }
-    },
-    {
-      "designated": 4,
-      "name": {
-        "en": "Deprecated component."
-      }
-    },
-    {
-      "designated": 5,
-      "name": {
-        "en": "Deprecated component."
-      }
-    },
-    {
-      "designated": 6,
-      "name": {
-        "en": "Deprecated component."
-      }
-    },
-    {
       "designated": 100,
       "name": {
         "en": "Nature's Beauty Tweak."
@@ -115,12 +73,6 @@
       "designated": 300,
       "name": {
         "en": "Drop Weapons in Panic Effect Removal."
-      }
-    },
-    {
-      "designated": 1000,
-      "name": {
-        "en": "Unlimited Limited Wish & Wish."
       }
     },
     {
@@ -264,12 +216,6 @@
       }
     },
     {
-      "designated": 5500,
-      "name": {
-        "en": "3rd edition style Intelligence"
-      }
-    },
-    {
       "designated": 6000,
       "name": {
         "en": "3rd edition style Wisdom"
@@ -341,12 +287,6 @@
         "mode": "at_most_one"
       },
       "group": "Gain stats as you level up"
-    },
-    {
-      "designated": 8000,
-      "name": {
-        "en": "Trivial dual-classing."
-      }
     },
     {
       "designated": 8500,
@@ -545,9 +485,79 @@
         "mode": "at_most_one"
       },
       "group": "Mages drop spellbooks."
+    },
+    {
+      "designated": 0,
+      "name": {
+        "en": "Deprecated component."
+      },
+      "deprecated": true
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Deprecated component."
+      },
+      "deprecated": true
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Deprecated component."
+      },
+      "deprecated": true
+    },
+    {
+      "designated": 3,
+      "name": {
+        "en": "Deprecated component."
+      },
+      "deprecated": true
+    },
+    {
+      "designated": 4,
+      "name": {
+        "en": "Deprecated component."
+      },
+      "deprecated": true
+    },
+    {
+      "designated": 5,
+      "name": {
+        "en": "Deprecated component."
+      },
+      "deprecated": true
+    },
+    {
+      "designated": 6,
+      "name": {
+        "en": "Deprecated component."
+      },
+      "deprecated": true
+    },
+    {
+      "designated": 1000,
+      "name": {
+        "en": "Unlimited Limited Wish & Wish."
+      },
+      "deprecated": true
+    },
+    {
+      "designated": 5500,
+      "name": {
+        "en": "3rd edition style Intelligence"
+      },
+      "deprecated": true
+    },
+    {
+      "designated": 8000,
+      "name": {
+        "en": "Trivial dual-classing."
+      },
+      "deprecated": true
     }
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned. DESIGNATED 0\u20136 / 1000 / 5500 / 8000 are DEPRECATED in tb#tweaks.tp2 (WeiDU rejects --force-install-list for them); default force-install uses Nature's Beauty (100)."
 }

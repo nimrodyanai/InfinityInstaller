@@ -85855,48 +85855,6 @@
       ],
       "components": [
         {
-          "designated": 0,
-          "name": {
-            "en": "Deprecated component."
-          }
-        },
-        {
-          "designated": 1,
-          "name": {
-            "en": "Deprecated component."
-          }
-        },
-        {
-          "designated": 2,
-          "name": {
-            "en": "Deprecated component."
-          }
-        },
-        {
-          "designated": 3,
-          "name": {
-            "en": "Deprecated component."
-          }
-        },
-        {
-          "designated": 4,
-          "name": {
-            "en": "Deprecated component."
-          }
-        },
-        {
-          "designated": 5,
-          "name": {
-            "en": "Deprecated component."
-          }
-        },
-        {
-          "designated": 6,
-          "name": {
-            "en": "Deprecated component."
-          }
-        },
-        {
           "designated": 100,
           "name": {
             "en": "Nature's Beauty Tweak."
@@ -85918,12 +85876,6 @@
           "designated": 300,
           "name": {
             "en": "Drop Weapons in Panic Effect Removal."
-          }
-        },
-        {
-          "designated": 1000,
-          "name": {
-            "en": "Unlimited Limited Wish & Wish."
           }
         },
         {
@@ -86067,12 +86019,6 @@
           }
         },
         {
-          "designated": 5500,
-          "name": {
-            "en": "3rd edition style Intelligence"
-          }
-        },
-        {
           "designated": 6000,
           "name": {
             "en": "3rd edition style Wisdom"
@@ -86143,12 +86089,6 @@
           "group": "Gain stats as you level up",
           "name": {
             "en": "5 points for a full BGT game; everybody can advance exactly one point over their racial maximum; not retroactive (Quester)."
-          }
-        },
-        {
-          "designated": 8000,
-          "name": {
-            "en": "Trivial dual-classing."
           }
         },
         {
@@ -86348,6 +86288,76 @@
           "name": {
             "en": "25% of mages drop spellbooks, spellbooks contain 25% of memorized spells."
           }
+        },
+        {
+          "deprecated": true,
+          "designated": 0,
+          "name": {
+            "en": "Deprecated component."
+          }
+        },
+        {
+          "deprecated": true,
+          "designated": 1,
+          "name": {
+            "en": "Deprecated component."
+          }
+        },
+        {
+          "deprecated": true,
+          "designated": 2,
+          "name": {
+            "en": "Deprecated component."
+          }
+        },
+        {
+          "deprecated": true,
+          "designated": 3,
+          "name": {
+            "en": "Deprecated component."
+          }
+        },
+        {
+          "deprecated": true,
+          "designated": 4,
+          "name": {
+            "en": "Deprecated component."
+          }
+        },
+        {
+          "deprecated": true,
+          "designated": 5,
+          "name": {
+            "en": "Deprecated component."
+          }
+        },
+        {
+          "deprecated": true,
+          "designated": 6,
+          "name": {
+            "en": "Deprecated component."
+          }
+        },
+        {
+          "deprecated": true,
+          "designated": 1000,
+          "name": {
+            "en": "Unlimited Limited Wish & Wish."
+          }
+        },
+        {
+          "deprecated": true,
+          "designated": 5500,
+          "name": {
+            "en": "3rd edition style Intelligence"
+          }
+        },
+        {
+          "deprecated": true,
+          "designated": 8000,
+          "name": {
+            "en": "Trivial dual-classing."
+          }
         }
       ],
       "default_order_weight": 50,
@@ -86365,7 +86375,7 @@
         "homepage": "https://github.com/Spellhold-Studios/The-Bigg-Tweaks"
       },
       "name": "The Bigg Tweaks",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned. DESIGNATED 0–6 / 1000 / 5500 / 8000 are DEPRECATED in tb#tweaks.tp2 (WeiDU rejects --force-install-list for them); default force-install uses Nature's Beauty (100).",
       "primary_category": "quest_expansion",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
