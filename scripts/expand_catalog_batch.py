@@ -762,6 +762,10 @@ def parse_tp2_components(tp2: str, tra: dict[int, str]) -> tuple[list[dict], str
             r"(?i)\bINSTALL_BY_DEFAULT\b", first_line
         ):
             entry["install_by_default"] = True
+        if re.search(r"(?im)^\s*DEPRECATED\b", block) or re.search(
+            r"(?i)\bDEPRECATED\b", first_line
+        ):
+            entry["deprecated"] = True
         if sm:
             stok = re.split(r"(?i)\s+\b(?:DESIGNATED|LABEL)\b", sm.group(1).strip(), maxsplit=1)[0]
             key = resolve_name(stok.strip(), tra)[:80]
