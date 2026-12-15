@@ -17,6 +17,10 @@ pub struct CloneRequest {
     pub clone_bgee: bool,
     pub clone_bg2ee: bool,
     pub dry_run: bool,
+    /// When true, a non-empty clone destination is emptied and recopied.
+    /// UI must confirm before setting this; CLI uses `--overwrite`.
+    #[serde(default)]
+    pub overwrite: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -89,6 +93,7 @@ pub fn clone_games(
             ));
         }
         assert_not_original(&target, &request.sources)?;
+        prepare_clone_destination(&target, request.overwrite, request.dry_run, &mut notes)?;
         if request.dry_run {
             notes.push(format!(
                 "DRY RUN: would copy {} -> {}",
@@ -96,9 +101,10 @@ pub fn clone_games(
                 target.display()
             ));
             logger.info(&format!(
-                "dry-run BGEE clone plan: {} -> {}",
+                "dry-run BGEE clone plan: {} -> {} overwrite={}",
                 src.display(),
-                target.display()
+                target.display(),
+                request.overwrite
             ));
         } else {
             let (f, b) = copy_tree(src, &target, logger, on_progress.as_ref(), "BGEE")?;
@@ -141,6 +147,7 @@ pub fn clone_games(
             ));
         }
         assert_not_original(&target, &request.sources)?;
+        prepare_clone_destination(&target, request.overwrite, request.dry_run, &mut notes)?;
         if request.dry_run {
             notes.push(format!(
                 "DRY RUN: would copy {} -> {}",
@@ -148,9 +155,10 @@ pub fn clone_games(
                 target.display()
             ));
             logger.info(&format!(
-                "dry-run BG2EE clone plan: {} -> {}",
+                "dry-run BG2EE clone plan: {} -> {} overwrite={}",
                 src.display(),
-                target.display()
+                target.display(),
+                request.overwrite
             ));
         } else {
             let (f, b) = copy_tree(src, &target, logger, on_progress.as_ref(), "BG2EE")?;
@@ -195,6 +203,63 @@ fn write_clone_marker(clone_dir: &Path, game: &str) -> Result<()> {
     Ok(())
 }
 
+fn destination_is_non_empty(dest: &Path) -> bool {
+    dest.exists()
+        && fs::read_dir(dest)
+            .map(|mut d| d.next().is_some())
+            .unwrap_or(false)
+}
+
+/// Ensure the resolved clone root is ready to receive a fresh copy.
+///
+/// Missing/empty destinations are fine. A non-empty destination requires
+/// `overwrite` (UI confirm / CLI `--overwrite`); otherwise we refuse so an
+/// accidental Create cannot wipe an existing modded copy.
+fn prepare_clone_destination(
+    dest: &Path,
+    overwrite: bool,
+    dry_run: bool,
+    notes: &mut Vec<String>,
+) -> Result<()> {
+    if !destination_is_non_empty(dest) {
+        if !dry_run && !dest.exists() {
+            fs::create_dir_all(dest)?;
+        }
+        return Ok(());
+    }
+
+    if !overwrite {
+        if dry_run {
+            notes.push(format!(
+                "WARNING: destination is not empty ({}); Create / refresh will ask before replacing it",
+                dest.display()
+            ));
+            return Ok(());
+        }
+        return Err(BgmmError::msg(format!(
+            "clone destination is not empty (refusing overwrite): {}",
+            dest.display()
+        )));
+    }
+
+    notes.push(format!(
+        "refreshing existing copy at {} (folder contents will be replaced from the original)",
+        dest.display()
+    ));
+    if dry_run {
+        return Ok(());
+    }
+
+    fs::remove_dir_all(dest).map_err(|e| {
+        BgmmError::msg(format!(
+            "failed to clear clone destination for refresh {}: {e}",
+            dest.display()
+        ))
+    })?;
+    fs::create_dir_all(dest)?;
+    Ok(())
+}
+
 fn copy_tree(
     src: &Path,
     dest: &Path,
@@ -203,19 +268,9 @@ fn copy_tree(
     phase: &str,
 ) -> Result<(u64, u64)> {
     // `dest` is the resolved clone root (may be nested under a parent the user picked).
-    // Only empty or missing roots are filled; existing game copies are used as-is via
-    // validation and are not overwritten here.
-    if dest.exists() {
-        let is_empty = fs::read_dir(dest)
-            .map(|mut d| d.next().is_none())
-            .unwrap_or(false);
-        if !is_empty {
-            return Err(BgmmError::msg(format!(
-                "clone destination is not empty (refusing overwrite): {}",
-                dest.display()
-            )));
-        }
-    } else {
+    // Caller must have run `prepare_clone_destination` so the root exists and is empty
+    // (or was cleared after a confirmed overwrite).
+    if !dest.exists() {
         fs::create_dir_all(dest)?;
     }
 
@@ -315,6 +370,7 @@ mod tests {
             clone_bgee: true,
             clone_bg2ee: false,
             dry_run: false,
+            overwrite: false,
         };
         let result = clone_games(&req, &logger, None).unwrap();
         let clone_path = result.bgee_clone.unwrap();
@@ -357,6 +413,7 @@ mod tests {
             clone_bgee: false,
             clone_bg2ee: true,
             dry_run: false,
+            overwrite: false,
         };
         let result = clone_games(&req, &logger, None).unwrap();
         let clone_path = result.bg2ee_clone.unwrap();
@@ -391,9 +448,170 @@ mod tests {
             clone_bgee: true,
             clone_bg2ee: false,
             dry_run: true,
+            overwrite: false,
         };
         let err = clone_games(&req, &logger, None).unwrap_err();
         assert!(matches!(err, BgmmError::WouldMutateOriginal(_)));
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn refuses_non_empty_destination_without_overwrite() {
+        let base = temp_dir().join(format!("bgmm-clone-refuse-{}", uuid::Uuid::new_v4()));
+        let original = base.join("original-bgee");
+        let clone = base.join("copy-bgee");
+        fake_game(&original);
+        fake_game(&clone);
+        fs::write(clone.join("weidu.log"), b"modded-copy").unwrap();
+
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = Logger::open(&paths).unwrap();
+
+        let req = CloneRequest {
+            sources: SourcePaths {
+                bgee_original: Some(original.clone()),
+                bg2ee_original: None,
+                bgee_clone: Some(clone.clone()),
+                bg2ee_clone: None,
+                mod_download_library: None,
+            },
+            clone_bgee: true,
+            clone_bg2ee: false,
+            dry_run: false,
+            overwrite: false,
+        };
+        let err = clone_games(&req, &logger, None).unwrap_err();
+        let msg = err.to_string();
+        assert!(
+            msg.contains("refusing overwrite"),
+            "expected refuse-overwrite error, got: {msg}"
+        );
+        assert!(clone.join("weidu.log").is_file());
+        assert_eq!(
+            fs::read_to_string(clone.join("weidu.log")).unwrap(),
+            "modded-copy"
+        );
+
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn overwrite_refreshes_non_empty_destination() {
+        let base = temp_dir().join(format!("bgmm-clone-overwrite-{}", uuid::Uuid::new_v4()));
+        let original = base.join("original-bgee");
+        let clone = base.join("copy-bgee");
+        fake_game(&original);
+        fake_game(&clone);
+        fs::write(clone.join("weidu.log"), b"old-mods").unwrap();
+        fs::write(clone.join("stale-extra.txt"), b"gone-after-refresh").unwrap();
+        fs::write(original.join("data/new-from-original.bif"), b"fresh").unwrap();
+
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = Logger::open(&paths).unwrap();
+
+        let req = CloneRequest {
+            sources: SourcePaths {
+                bgee_original: Some(original.clone()),
+                bg2ee_original: None,
+                bgee_clone: Some(clone.clone()),
+                bg2ee_clone: None,
+                mod_download_library: None,
+            },
+            clone_bgee: true,
+            clone_bg2ee: false,
+            dry_run: false,
+            overwrite: true,
+        };
+        let result = clone_games(&req, &logger, None).unwrap();
+        let clone_path = result.bgee_clone.unwrap();
+        assert!(result
+            .notes
+            .iter()
+            .any(|n| n.contains("refreshing existing copy")));
+        assert!(clone_path.join("chitin.key").is_file());
+        assert!(clone_path.join("data/new-from-original.bif").is_file());
+        assert!(clone_path.join("bgmm-clone.json").is_file());
+        assert!(!clone_path.join("weidu.log").exists());
+        assert!(!clone_path.join("stale-extra.txt").exists());
+        assert!(!original.join("bgmm-clone.json").exists());
+
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn dry_run_overwrite_notes_refresh_without_deleting() {
+        let base = temp_dir().join(format!("bgmm-clone-dry-ow-{}", uuid::Uuid::new_v4()));
+        let original = base.join("original-bgee");
+        let clone = base.join("copy-bgee");
+        fake_game(&original);
+        fake_game(&clone);
+        fs::write(clone.join("weidu.log"), b"keep-me").unwrap();
+
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = Logger::open(&paths).unwrap();
+
+        let req = CloneRequest {
+            sources: SourcePaths {
+                bgee_original: Some(original.clone()),
+                bg2ee_original: None,
+                bgee_clone: Some(clone.clone()),
+                bg2ee_clone: None,
+                mod_download_library: None,
+            },
+            clone_bgee: true,
+            clone_bg2ee: false,
+            dry_run: true,
+            overwrite: true,
+        };
+        let result = clone_games(&req, &logger, None).unwrap();
+        assert!(result.dry_run);
+        assert!(result
+            .notes
+            .iter()
+            .any(|n| n.contains("refreshing existing copy")));
+        assert_eq!(
+            fs::read_to_string(clone.join("weidu.log")).unwrap(),
+            "keep-me"
+        );
+
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn dry_run_without_overwrite_warns_about_non_empty() {
+        let base = temp_dir().join(format!("bgmm-clone-dry-warn-{}", uuid::Uuid::new_v4()));
+        let original = base.join("original-bgee");
+        let clone = base.join("copy-bgee");
+        fake_game(&original);
+        fake_game(&clone);
+
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = Logger::open(&paths).unwrap();
+
+        let req = CloneRequest {
+            sources: SourcePaths {
+                bgee_original: Some(original.clone()),
+                bg2ee_original: None,
+                bgee_clone: Some(clone.clone()),
+                bg2ee_clone: None,
+                mod_download_library: None,
+            },
+            clone_bgee: true,
+            clone_bg2ee: false,
+            dry_run: true,
+            overwrite: false,
+        };
+        let result = clone_games(&req, &logger, None).unwrap();
+        assert!(result
+            .notes
+            .iter()
+            .any(|n| n.contains("destination is not empty")));
+        assert!(clone.join("chitin.key").is_file());
+
         let _ = fs::remove_dir_all(base);
     }
 }

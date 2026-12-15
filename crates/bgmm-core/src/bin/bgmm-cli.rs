@@ -49,6 +49,9 @@ enum Commands {
         bg2ee_clone: Option<PathBuf>,
         #[arg(long, default_value_t = false)]
         dry_run: bool,
+        /// Replace an existing non-empty copy destination (destructive).
+        #[arg(long, default_value_t = false)]
+        overwrite: bool,
     },
     /// Scan copy destinations for WeiDU.log / installed components.
     ScanDest {
@@ -168,6 +171,7 @@ fn run() -> bgmm_core::Result<()> {
             bgee_clone,
             bg2ee_clone,
             dry_run,
+            overwrite,
         } => {
             let sources = SourcePaths {
                 bgee_original,
@@ -181,6 +185,7 @@ fn run() -> bgmm_core::Result<()> {
                 clone_bg2ee: sources.bg2ee_original.is_some() && sources.bg2ee_clone.is_some(),
                 sources,
                 dry_run,
+                overwrite,
             };
             let result = clone_games(&req, &logger, None)?;
             println!("{}", serde_json::to_string_pretty(&result)?);
