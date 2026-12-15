@@ -1661,6 +1661,42 @@ fn tp2_search_stems(mod_id: &str, aliases: &[String]) -> Vec<String> {
     stems
 }
 
+/// Direct candidate paths for a WeiDU stem (avoids walking when the archive
+/// uses the usual `{stem}/{stem}.tp2` layout — including catalog aliases).
+fn tp2_direct_candidates(dir: &Path, stem: &str) -> Vec<PathBuf> {
+    let stem = stem.trim();
+    if stem.is_empty() {
+        return Vec::new();
+    }
+    vec![
+        dir.join(stem).join(format!("{stem}.tp2")),
+        dir.join(format!("{stem}.tp2")),
+        dir.join(format!("setup-{stem}.tp2")),
+        dir.join(stem).join(format!("setup-{stem}.tp2")),
+    ]
+}
+
+fn tp2_name_matches(file_name_lc: &str, stems_lc: &[String]) -> bool {
+    if !file_name_lc.ends_with(".tp2") {
+        return false;
+    }
+    for stem in stems_lc {
+        if file_name_lc == format!("{stem}.tp2")
+            || file_name_lc == format!("setup-{stem}.tp2")
+        {
+            return true;
+        }
+        // Filename stem equality only (no loose substring). Avoids matching
+        // unrelated `.tp2` files and keeps missing-alias cases a fast None.
+        let bare = file_name_lc.trim_end_matches(".tp2");
+        let bare = bare.strip_prefix("setup-").unwrap_or(bare);
+        if bare == stem {
+            return true;
+        }
+    }
+    false
+}
+
 fn find_tp2_in(dir: &Path, mod_id: &str, aliases: &[String]) -> Option<PathBuf> {
     let stems = tp2_search_stems(mod_id, aliases);
     if stems.is_empty() {
@@ -1668,22 +1704,30 @@ fn find_tp2_in(dir: &Path, mod_id: &str, aliases: &[String]) -> Option<PathBuf> 
     }
     let stems_lc: Vec<String> = stems.iter().map(|s| s.to_ascii_lowercase()).collect();
     let exact_names: Vec<String> = stems_lc.iter().map(|s| format!("{s}.tp2")).collect();
-    let setup_names: Vec<String> = stems_lc.iter().map(|s| format!("setup-{s}.tp2")).collect();
+
+    // Fast path: usual layout `{stem}/{stem}.tp2` (and root / setup- variants).
+    // Catalog aliases like c#sodrt → sodrtd hit here without walking.
+    for stem in &stems {
+        for candidate in tp2_direct_candidates(dir, stem) {
+            if candidate.is_file() {
+                return Some(candidate);
+            }
+        }
+    }
 
     let mut matches = Vec::new();
-    for entry in walkdir::WalkDir::new(dir).max_depth(6) {
+    // follow_links(false): on Windows, directory junctions are still entered as
+    // dirs; keep depth bounded so a junction into the game tree cannot hang stage.
+    for entry in walkdir::WalkDir::new(dir)
+        .follow_links(false)
+        .max_depth(6)
+    {
         let Ok(entry) = entry else { continue };
         if !entry.file_type().is_file() {
             continue;
         }
         let name = entry.file_name().to_string_lossy().to_ascii_lowercase();
-        if !name.ends_with(".tp2") {
-            continue;
-        }
-        let hit = exact_names.contains(&name)
-            || setup_names.contains(&name)
-            || stems_lc.iter().any(|stem| name.contains(stem));
-        if hit {
+        if tp2_name_matches(&name, &stems_lc) {
             matches.push(entry.path().to_path_buf());
         }
     }
@@ -1703,7 +1747,10 @@ fn find_tp2_in(dir: &Path, mod_id: &str, aliases: &[String]) -> Option<PathBuf> 
 
 fn copy_dir_recursive(src: &Path, dest: &Path) -> Result<()> {
     fs::create_dir_all(dest)?;
-    for entry in walkdir::WalkDir::new(src) {
+    for entry in walkdir::WalkDir::new(src)
+        .follow_links(false)
+        .max_depth(32)
+    {
         let entry = entry.map_err(|e| BgmmError::msg(e.to_string()))?;
         let rel = entry.path().strip_prefix(src).unwrap_or(entry.path());
         let target = dest.join(rel);
@@ -2277,7 +2324,18 @@ pub fn prepare_one_mod(
         &format!("Staging `{mod_id}` into game folder…"),
     );
     let aliases = mod_tp2_aliases(bundle, mod_id);
-    let staged_tp2 = stage_mod_into_game(&extract_dir, game_dir, mod_id, sources, &aliases)?;
+    let staged_tp2 =
+        match stage_mod_into_game(&extract_dir, game_dir, mod_id, sources, &aliases) {
+            Ok(p) => p,
+            Err(e) => {
+                // Flush immediately so "no .tp2" / stage errors appear in the log
+                // even when INFO batching would otherwise delay them (overnight hang
+                // for c#sodrt looked like a stall with no failure line).
+                logger.error(&format!("stage failed for `{mod_id}`: {e}"));
+                logger.flush();
+                return Err(e);
+            }
+        };
     let rel = relative_tp2(game_dir, &staged_tp2)?;
     steps.push(PrepareStep {
         kind: "stage".into(),
@@ -2697,6 +2755,64 @@ mod tests {
         );
         let found = find_tp2_in(&dir, "restored_rhynn_lanthorn", &aliases).unwrap();
         assert_eq!(found, tp2_path);
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn find_tp2_uses_alias_for_c_sodrt_road_to_discovery() {
+        // Overnight hang 2026-12-15: catalog id c#sodrt stages as sodrtd/sodrtd.tp2.
+        let dir = temp_dir().join(format!("bgmm-tp2-sodrt-{}", uuid::Uuid::new_v4()));
+        let nested = dir.join("sodrtd");
+        fs::create_dir_all(&nested).unwrap();
+        let tp2_path = nested.join("sodrtd.tp2");
+        fs::write(&tp2_path, b"BACKUP ~sodrtd/backup~\n").unwrap();
+
+        assert!(
+            find_tp2_in(&dir, "c#sodrt", &[]).is_none(),
+            "without aliases, sodrtd.tp2 must not match catalog id c#sodrt"
+        );
+        let found = find_tp2_in(&dir, "c#sodrt", &["sodrtd".into()])
+            .expect("alias should locate sodrtd.tp2");
+        assert_eq!(found, tp2_path);
+
+        let aliases = mod_tp2_aliases(&CatalogBundle::load_embedded().unwrap(), "c#sodrt");
+        assert!(
+            aliases.iter().any(|a| a.eq_ignore_ascii_case("sodrtd")),
+            "embedded catalog must pin tp2_aliases for c#sodrt → sodrtd"
+        );
+        let via_catalog = find_tp2_in(&dir, "c#sodrt", &aliases).unwrap();
+        assert_eq!(via_catalog, tp2_path);
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn stage_missing_tp2_errors_with_searched_stems() {
+        let dir = temp_dir().join(format!("bgmm-stage-miss-{}", uuid::Uuid::new_v4()));
+        let extract = dir.join("extract");
+        let game = dir.join("game");
+        fs::create_dir_all(&extract).unwrap();
+        fs::create_dir_all(game.join("lang/en_US")).unwrap();
+        fs::write(game.join("chitin.key"), b"k").unwrap();
+        fs::write(game.join("engine.lua"), b"e").unwrap();
+        fs::write(game.join("lang/en_US/dialog.tlk"), b"t").unwrap();
+        // Layout like Road to Discovery without providing the sodrtd alias.
+        let nested = extract.join("sodrtd");
+        fs::create_dir_all(&nested).unwrap();
+        fs::write(nested.join("sodrtd.tp2"), b"BACKUP ~sodrtd/backup~\n").unwrap();
+
+        let sources = SourcePaths {
+            bgee_original: None,
+            bg2ee_original: None,
+            bgee_clone: None,
+            bg2ee_clone: Some(game.clone()),
+            mod_download_library: None,
+        };
+        let err = stage_mod_into_game(&extract, &game, "c#sodrt", &sources, &[])
+            .expect_err("missing alias must fail fast with no .tp2");
+        let msg = err.to_string();
+        assert!(msg.contains("no .tp2"), "{msg}");
+        assert!(msg.contains("searched stems"), "{msg}");
+        assert!(msg.contains("c#sodrt"), "{msg}");
         let _ = fs::remove_dir_all(dir);
     }
 
