@@ -1,10 +1,12 @@
-import { type ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { InstallProgressDashboard } from "./InstallProgressDashboard";
 import type { InstallProgressState } from "./downloadProgress";
 
 /**
  * Layout: progress dashboard ABOVE the WeiDU / log console.
- * Does not replace logs — children (console) always stay visible below.
+ * Each panel uses the same disclosure/chevron pattern as the Resolve
+ * "Install order" list (`order-preview`): dashboard defaults open,
+ * console defaults collapsed; users can toggle independently.
  */
 export function LiveInstallView({
   live,
@@ -32,6 +34,9 @@ export function LiveInstallView({
   children: ReactNode;
 }) {
   const showDash = progress.items.length > 0;
+  /** Match Resolve order-preview: uncontrolled-style defaults via state. */
+  const [dashboardOpen, setDashboardOpen] = useState(true);
+  const [consoleOpen, setConsoleOpen] = useState(false);
 
   return (
     <div className="live-install">
@@ -40,7 +45,8 @@ export function LiveInstallView({
           <div>
             <h2>{live ? "Installing" : "Install progress"}</h2>
             <p className="hint live-install-sub">
-              Per-mod status above · WeiDU log console below
+              Per-mod status above · WeiDU log console below — expand or
+              collapse each panel as you prefer
             </p>
           </div>
           {live ? (
@@ -60,7 +66,21 @@ export function LiveInstallView({
       ) : null}
 
       {showDash ? (
-        <InstallProgressDashboard state={progress} modLabel={modLabel} />
+        <details
+          className="order-preview live-collapse"
+          open={dashboardOpen}
+          onToggle={(e) => setDashboardOpen(e.currentTarget.open)}
+        >
+          <summary>
+            Install progress ({progress.items.length} mod
+            {progress.items.length === 1 ? "" : "s"})
+          </summary>
+          <InstallProgressDashboard
+            state={progress}
+            modLabel={modLabel}
+            hideTitle
+          />
+        </details>
       ) : null}
 
       {weiduInteractive && live ? (
@@ -85,12 +105,14 @@ export function LiveInstallView({
         </div>
       ) : null}
 
-      <div className="live-console-block">
-        <div className="row live-log-tools">
-          <h3 className="live-console-title">WeiDU / log console</h3>
-        </div>
-        {children}
-      </div>
+      <details
+        className="order-preview live-collapse"
+        open={consoleOpen}
+        onToggle={(e) => setConsoleOpen(e.currentTarget.open)}
+      >
+        <summary>WeiDU / log console</summary>
+        <div className="live-console-block">{children}</div>
+      </details>
     </div>
   );
 }

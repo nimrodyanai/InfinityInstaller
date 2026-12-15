@@ -1209,6 +1209,19 @@ button.linkish {
   font-size: 1rem;
 }
 
+/* Same disclosure/chevron as Resolve "Install order" (.order-preview). */
+.live-collapse.order-preview {
+  margin-top: 0.65rem;
+}
+
+.live-collapse.order-preview > .ipd-panel {
+  margin-top: 0.5rem;
+}
+
+.live-collapse.order-preview > .live-console-block {
+  margin-top: 0.5rem;
+}
+
 .live-log-tools {
   margin: 0.35rem 0 0.55rem;
   align-items: center;
