@@ -36,19 +36,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Sebastian-c4/Hunyuan_Monk/releases/download/v4.3/c4Monk-v4.3.exe",
-      "github_repo": "Sebastian-c4/Hunyuan_Monk",
-      "release_tag": "v4.3",
-      "asset_glob": "c4Monk-v4.3.exe",
-      "archive_type": "sfx_exe",
-      "sha256": "b7d915d8453fd88c4c523589dd063b1f7209b8ac60b581457a66bbbc8fd8f901",
-      "size_bytes": 1605374,
-      "platform_filter": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Sebastian-c4/Hunyuan_Monk/releases/download/v4.3/lin-c4Monk-v4.3.tar.gz",
       "github_repo": "Sebastian-c4/Hunyuan_Monk",
       "release_tag": "v4.3",
@@ -57,7 +44,8 @@
       "sha256": "949bcc892d13bca58fa263570bda60362dd045c136c4853e7c85af7881a8f1e7",
       "size_bytes": 475800,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ]
     },
     {
@@ -80,5 +68,5 @@
   "components": [],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
 }

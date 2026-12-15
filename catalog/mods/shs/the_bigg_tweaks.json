@@ -34,19 +34,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Spellhold-Studios/The-Bigg-Tweaks/releases/download/v2.61/tb_tweaks_windows_2.61.exe",
-      "github_repo": "Spellhold-Studios/The-Bigg-Tweaks",
-      "release_tag": "v2.61",
-      "asset_glob": "tb_tweaks_windows_2.61.exe",
-      "archive_type": "sfx_exe",
-      "sha256": "6a08670a3c57bd972e274f1f2166e4cfdb420b2764ede9aac7f7c0f57f8127a1",
-      "size_bytes": 1111368,
-      "platform_filter": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Spellhold-Studios/The-Bigg-Tweaks/releases/download/v2.61/tb_tweaks_linux_2.61.zip",
       "github_repo": "Spellhold-Studios/The-Bigg-Tweaks",
       "release_tag": "v2.61",
@@ -55,7 +42,8 @@
       "sha256": "d4ac9f8af3a480dfba1f27338149a9748e33c29cbe5e3572c70a5f1ac1a8c4ea",
       "size_bytes": 463891,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ]
     }
   ],
@@ -561,5 +549,5 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
 }

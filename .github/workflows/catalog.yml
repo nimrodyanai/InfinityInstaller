@@ -46,5 +46,7 @@ jobs:
             git diff --stat -- catalog/dist/catalog.v1.json catalog/VALIDATION.md
             exit 1
           fi
+      - name: Fail Windows PE pins that still have extractable siblings
+        run: python3 scripts/check_windows_exe_pins.py
       - name: Test bgmm-core (incl. GitHub pin refresh)
         run: cargo test -p bgmm-core --lib

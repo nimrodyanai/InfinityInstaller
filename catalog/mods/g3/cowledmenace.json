@@ -35,19 +35,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Gibberlings3/CowledMenace/releases/download/2.1.0/cowledmenace-v2.1.0.exe",
-      "github_repo": "Gibberlings3/CowledMenace",
-      "release_tag": "2.1.0",
-      "asset_glob": "cowledmenace-v2.1.0.exe",
-      "archive_type": "sfx_exe",
-      "size_bytes": 2480457,
-      "platform_filter": [
-        "windows"
-      ],
-      "sha256": "8690949c61e1c6d734b4337dfdb13767fe290f912540c9de001c92be25624f36"
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Gibberlings3/CowledMenace/releases/download/2.1.0/lin-cowledmenace-v2.1.0.zip",
       "github_repo": "Gibberlings3/CowledMenace",
       "release_tag": "2.1.0",
@@ -55,7 +42,8 @@
       "archive_type": "zip",
       "size_bytes": 1049352,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ],
       "sha256": "3b02ae69eb047089391cc17795997a5908a43360dd840062bcc3ae0085e8377d"
     },
@@ -92,5 +80,5 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
 }

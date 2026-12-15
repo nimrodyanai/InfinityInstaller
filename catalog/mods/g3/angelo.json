@@ -34,19 +34,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Gibberlings3/Angelo/releases/download/v9/angelo-v9.exe",
-      "github_repo": "Gibberlings3/Angelo",
-      "release_tag": "v9",
-      "asset_glob": "angelo-v9.exe",
-      "archive_type": "sfx_exe",
-      "sha256": "aae922229614e8b737e595d454cf6d314c3beaf567c18836d4d8898b6eee5f46",
-      "size_bytes": 14420522,
-      "platform_filter": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Gibberlings3/Angelo/releases/download/v9/lin-angelo-v9.zip",
       "github_repo": "Gibberlings3/Angelo",
       "release_tag": "v9",
@@ -55,7 +42,8 @@
       "sha256": "dd896a65d692f0b81016327ac9e0b6d4a33e05ce2b010af47d1c5622d8e35f03",
       "size_bytes": 11363711,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ]
     },
     {
@@ -122,5 +110,5 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
 }

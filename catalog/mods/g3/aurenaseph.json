@@ -35,19 +35,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Gibberlings3/AurenAseph/releases/download/v13/aurenaseph-v13.exe",
-      "github_repo": "Gibberlings3/AurenAseph",
-      "release_tag": "v13",
-      "asset_glob": "aurenaseph-v13.exe",
-      "archive_type": "sfx_exe",
-      "sha256": "fd24ff80ab52a537aaa8275fede310f79d964eb816676acb97c3cfddeea3a2d9",
-      "size_bytes": 19732617,
-      "platform_filter": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Gibberlings3/AurenAseph/releases/download/v13/lin-aurenaseph-v13.zip",
       "github_repo": "Gibberlings3/AurenAseph",
       "release_tag": "v13",
@@ -56,7 +43,8 @@
       "sha256": "bd7f74caaab25c2b2f63665880f84119a35ce6fbf0d8d44ad4d5a97407be3056",
       "size_bytes": 16427765,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ]
     },
     {
@@ -111,5 +99,5 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
 }

@@ -36,19 +36,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/FredrikLindgren/randomiser/releases/download/v7/win-randomiser-v7.exe",
-      "github_repo": "FredrikLindgren/randomiser",
-      "release_tag": "v7",
-      "asset_glob": "win-randomiser-v7.exe",
-      "archive_type": "sfx_exe",
-      "sha256": "697e6e4afc0548d0e8ddf0df1e3fe0ed7b7f134194852f9c965b28ca2005f19a",
-      "size_bytes": 3955520,
-      "platform_filter": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/FredrikLindgren/randomiser/releases/download/v7/lin-randomiser-v7.tar.gz",
       "github_repo": "FredrikLindgren/randomiser",
       "release_tag": "v7",
@@ -57,7 +44,8 @@
       "sha256": "d594e1362d7ceceab825a9596bdffc02a5d9c97f07b8e546685a7063243e3ef3",
       "size_bytes": 3058723,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ]
     },
     {
@@ -311,5 +299,5 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
 }

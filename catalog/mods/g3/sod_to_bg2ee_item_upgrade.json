@@ -34,19 +34,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Gibberlings3/SoD-to-BG2EE-Item-Upgrade/releases/download/v2.0.6/sod2bg2_iu-v2.0.6.exe",
-      "github_repo": "Gibberlings3/SoD-to-BG2EE-Item-Upgrade",
-      "release_tag": "v2.0.6",
-      "asset_glob": "sod2bg2_iu-v2.0.6.exe",
-      "archive_type": "sfx_exe",
-      "sha256": "c4248266cd09f78759bcbd56719f1091bece77567a2cec365aaf59b63d8f7d0f",
-      "size_bytes": 76210531,
-      "platform_filter": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Gibberlings3/SoD-to-BG2EE-Item-Upgrade/releases/download/v2.0.6/lin-sod2bg2_iu-v2.0.6.zip",
       "github_repo": "Gibberlings3/SoD-to-BG2EE-Item-Upgrade",
       "release_tag": "v2.0.6",
@@ -55,7 +42,8 @@
       "sha256": "b510914c270ece8db1fa336da72a3f93b6d05821de5d36834f8dd05c54920080",
       "size_bytes": 78742023,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ]
     },
     {
@@ -548,7 +536,7 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
   "tp2_aliases": [
     "sod2bg2_iu"
   ]

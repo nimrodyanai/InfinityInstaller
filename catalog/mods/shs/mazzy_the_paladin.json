@@ -56,7 +56,7 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release \u2014 library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
   "tp2_aliases": [
     "mtp"
   ]

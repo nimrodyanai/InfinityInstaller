@@ -35,19 +35,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Gibberlings3/WheelsOfProphecy/releases/download/v8.5/wheels-v8.5.exe",
-      "github_repo": "Gibberlings3/WheelsOfProphecy",
-      "release_tag": "v8.5",
-      "asset_glob": "wheels-v8.5.exe",
-      "archive_type": "sfx_exe",
-      "size_bytes": 4363464,
-      "platform_filter": [
-        "windows"
-      ],
-      "sha256": "20b396e4eb7d685d8ecad8370b0bc49f2da153efb0de34ec0a64a8f951fe3cd4"
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Gibberlings3/WheelsOfProphecy/releases/download/v8.5/lin-wheels-v8.5.tar.gz",
       "github_repo": "Gibberlings3/WheelsOfProphecy",
       "release_tag": "v8.5",
@@ -55,7 +42,8 @@
       "archive_type": "tar_gz",
       "size_bytes": 3521828,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ],
       "sha256": "257580e6818dd19574bcb2d90664b110a1d880f01e07c74756f2c93d455ef644"
     },
@@ -86,5 +74,5 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
 }

@@ -34,19 +34,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Spellhold-Studios/The-Bigg-Quest-Pack/releases/download/v2.05/tbquest_windows_2.05.exe",
-      "github_repo": "Spellhold-Studios/The-Bigg-Quest-Pack",
-      "release_tag": "v2.05",
-      "asset_glob": "tbquest_windows_2.05.exe",
-      "archive_type": "sfx_exe",
-      "sha256": "d0f5be9020bc3e4be79d305032e44c9a917f68c7bf68fca709657f8d57f9b549",
-      "size_bytes": 1071733,
-      "platform_filter": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Spellhold-Studios/The-Bigg-Quest-Pack/releases/download/v2.05/tbquest_linux_2.05.zip",
       "github_repo": "Spellhold-Studios/The-Bigg-Quest-Pack",
       "release_tag": "v2.05",
@@ -55,7 +42,8 @@
       "sha256": "72cf139f9f4c936c858d5cfa26a6b1fc0d5892bafe2048ee2cf243d196ecd0f3",
       "size_bytes": 392300,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ]
     }
   ],
@@ -84,5 +72,5 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
 }

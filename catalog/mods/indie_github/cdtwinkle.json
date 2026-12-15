@@ -36,19 +36,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/CamDawg/Twinkle_Defender/releases/download/v1/cdtwinkle-v1.exe",
-      "github_repo": "CamDawg/Twinkle_Defender",
-      "release_tag": "v1",
-      "asset_glob": "cdtwinkle-v1.exe",
-      "archive_type": "sfx_exe",
-      "sha256": "fba39c0ea9486e5c5d92ef4c099169bb8cbd1caa166b0f699c146730ed032252",
-      "size_bytes": 2174781,
-      "platform_filter": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/CamDawg/Twinkle_Defender/releases/download/v1/lin-cdtwinkle-v1.zip",
       "github_repo": "CamDawg/Twinkle_Defender",
       "release_tag": "v1",
@@ -57,7 +44,8 @@
       "sha256": "d169f107229694b1da56e614f5e602879456d307f714f6e0c46af09a565302ce",
       "size_bytes": 82813,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ]
     },
     {
@@ -93,5 +81,5 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
 }

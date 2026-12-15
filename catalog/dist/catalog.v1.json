@@ -4274,7 +4274,7 @@
         "homepage": "https://github.com/Spellhold-Studios/Allison-One-Day-NPC"
       },
       "name": "Allison One Day NPC",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
       "primary_category": "npc_joinable",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
@@ -4843,32 +4843,20 @@
         "homepage": "https://github.com/Gibberlings3/Angelo"
       },
       "name": "Angelo",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "quest_expansion",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "angelo-v9.exe",
-          "github_repo": "Gibberlings3/Angelo",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v9",
-          "sha256": "aae922229614e8b737e595d454cf6d314c3beaf567c18836d4d8898b6eee5f46",
-          "size_bytes": 14420522,
-          "url": "https://github.com/Gibberlings3/Angelo/releases/download/v9/angelo-v9.exe"
-        },
-        {
           "archive_type": "zip",
           "asset_glob": "lin-angelo-v9.zip",
           "github_repo": "Gibberlings3/Angelo",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v9",
           "sha256": "dd896a65d692f0b81016327ac9e0b6d4a33e05ce2b010af47d1c5622d8e35f03",
@@ -7796,32 +7784,20 @@
         "homepage": "https://github.com/Gibberlings3/AurenAseph"
       },
       "name": "AurenAseph",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "kits_classes",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "aurenaseph-v13.exe",
-          "github_repo": "Gibberlings3/AurenAseph",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v13",
-          "sha256": "fd24ff80ab52a537aaa8275fede310f79d964eb816676acb97c3cfddeea3a2d9",
-          "size_bytes": 19732617,
-          "url": "https://github.com/Gibberlings3/AurenAseph/releases/download/v13/aurenaseph-v13.exe"
-        },
-        {
           "archive_type": "zip",
           "asset_glob": "lin-aurenaseph-v13.zip",
           "github_repo": "Gibberlings3/AurenAseph",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v13",
           "sha256": "bd7f74caaab25c2b2f63665880f84119a35ce6fbf0d8d44ad4d5a97407be3056",
@@ -13700,7 +13676,7 @@
         "homepage": "https://github.com/zed-nocear/BG_Travel-MOD-for-BG1-BGEE-BGT-Tutu-EET"
       },
       "name": "New Travel System Between BG City Areas",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
@@ -16001,32 +15977,20 @@
         "homepage": "https://github.com/Gibberlings3/bullet_sponge"
       },
       "name": "bullet sponge",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "quest_expansion",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "cd_bs-v2.exe",
-          "github_repo": "Gibberlings3/bullet_sponge",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v2",
-          "sha256": "6cf7a08430e89d0c0f8fff5f1ef819eed45c2f77d2b9cfdf62955e17afad0c2d",
-          "size_bytes": 1580707,
-          "url": "https://github.com/Gibberlings3/bullet_sponge/releases/download/v2/cd_bs-v2.exe"
-        },
-        {
           "archive_type": "zip",
           "asset_glob": "lin-cd_bs-v2.zip",
           "github_repo": "Gibberlings3/bullet_sponge",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v2",
           "sha256": "aa9421f8c030d76852be760e5f4b28d29cba125c3f20a98cce2c6028c09c147f",
@@ -17683,32 +17647,20 @@
         "homepage": "https://github.com/Sebastian-c4/Celtic_Bard"
       },
       "name": "Celtic Bard",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "c4CelticBard-v4.0.exe",
-          "github_repo": "Sebastian-c4/Celtic_Bard",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v4.0",
-          "sha256": "1323d854c24f0245ebc1efb671656a81f42dcc6510bb4f5bf4888cd743960fd6",
-          "size_bytes": 1421267,
-          "url": "https://github.com/Sebastian-c4/Celtic_Bard/releases/download/v4.0/c4CelticBard-v4.0.exe"
-        },
-        {
           "archive_type": "tar_gz",
           "asset_glob": "lin-c4CelticBard-v4.0.tar.gz",
           "github_repo": "Sebastian-c4/Celtic_Bard",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v4.0",
           "sha256": "dbdee042c1fe37e55899095e9626bf596b5e30cfc7e4bf07d36e671348595baa",
@@ -17767,32 +17719,20 @@
         "homepage": "https://github.com/Sebastian-c4/EternalForce"
       },
       "name": "Eternal Force",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "c4EternalForce-v4.4.exe",
-          "github_repo": "Sebastian-c4/EternalForce",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v4.4",
-          "sha256": "9be24e648bbdccfad584082ab8ce1b6bbdaf805b1fa25cb993dad2cec44f024e",
-          "size_bytes": 1844876,
-          "url": "https://github.com/Sebastian-c4/EternalForce/releases/download/v4.4/c4EternalForce-v4.4.exe"
-        },
-        {
           "archive_type": "zip",
           "asset_glob": "lin-c4EternalForce-v4.4.zip",
           "github_repo": "Sebastian-c4/EternalForce",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v4.4",
           "sha256": "5f276b983816007a2ab26557b1681302177147d478c4257b9b22339ec56a6080",
@@ -17851,32 +17791,20 @@
         "homepage": "https://github.com/Sebastian-c4/Game_Assistant_Scripts"
       },
       "name": "Game Assistant Scripts",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "c4GAS-v1.6.exe",
-          "github_repo": "Sebastian-c4/Game_Assistant_Scripts",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v1.6",
-          "sha256": "118d5b0a321516bac5da11ff4947fb02b5317ceb51251055785af6cc0a883f24",
-          "size_bytes": 1594718,
-          "url": "https://github.com/Sebastian-c4/Game_Assistant_Scripts/releases/download/v1.6/c4GAS-v1.6.exe"
-        },
-        {
           "archive_type": "zip",
           "asset_glob": "lin-c4GAS-v1.6.zip",
           "github_repo": "Sebastian-c4/Game_Assistant_Scripts",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v1.6",
           "sha256": "4efdb4cae470235d4e2eb1c47ca211a2e01b95268be83041baa20d22e6b3f87b",
@@ -17970,32 +17898,20 @@
         "homepage": "https://github.com/Sebastian-c4/Improved_Kits"
       },
       "name": "Improved Kits",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "c4ImprovedKits-v1.0.exe",
-          "github_repo": "Sebastian-c4/Improved_Kits",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v1.0",
-          "sha256": "739b48eeb1ab2ee4d1c574cc303c1435542dc982843fe9260e0e12367f50f9dc",
-          "size_bytes": 2003309,
-          "url": "https://github.com/Sebastian-c4/Improved_Kits/releases/download/v1.0/c4ImprovedKits-v1.0.exe"
-        },
-        {
           "archive_type": "tar_gz",
           "asset_glob": "lin-c4ImprovedKits-v1.0.tar.gz",
           "github_repo": "Sebastian-c4/Improved_Kits",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v1.0",
           "sha256": "84e646ca09443f90559f4d8737bc5b84ac1ac7870d329aa779922860491d25db",
@@ -18054,32 +17970,20 @@
         "homepage": "https://github.com/Sebastian-c4/Hunyuan_Monk"
       },
       "name": "Hunyuan Monk",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "c4Monk-v4.3.exe",
-          "github_repo": "Sebastian-c4/Hunyuan_Monk",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v4.3",
-          "sha256": "b7d915d8453fd88c4c523589dd063b1f7209b8ac60b581457a66bbbc8fd8f901",
-          "size_bytes": 1605374,
-          "url": "https://github.com/Sebastian-c4/Hunyuan_Monk/releases/download/v4.3/c4Monk-v4.3.exe"
-        },
-        {
           "archive_type": "tar_gz",
           "asset_glob": "lin-c4Monk-v4.3.tar.gz",
           "github_repo": "Sebastian-c4/Hunyuan_Monk",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v4.3",
           "sha256": "949bcc892d13bca58fa263570bda60362dd045c136c4853e7c85af7881a8f1e7",
@@ -18138,32 +18042,20 @@
         "homepage": "https://github.com/Sebastian-c4/Qin06Kits_Rework"
       },
       "name": "Kits Rework",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "c4Q06KitPack-v1.1.0.exe",
-          "github_repo": "Sebastian-c4/Qin06Kits_Rework",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v1.1.0",
-          "sha256": "6c8a6d8f2cf6d19841f99a9fcb7c821965000b4f6d23667c6c3ddcf0452d57b4",
-          "size_bytes": 1810012,
-          "url": "https://github.com/Sebastian-c4/Qin06Kits_Rework/releases/download/v1.1.0/c4Q06KitPack-v1.1.0.exe"
-        },
-        {
           "archive_type": "zip",
           "asset_glob": "lin-c4Q06KitPack-v1.1.0.zip",
           "github_repo": "Sebastian-c4/Qin06Kits_Rework",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v1.1.0",
           "sha256": "05dcc7b603264f4aea721af9bdcb4080a4b623a49f0e93600fcca18d09d140ed",
@@ -18223,32 +18115,20 @@
         "homepage": "https://github.com/Sebastian-c4/Weapon_Style_Rebalance"
       },
       "name": "Weapon Style Rebalance",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "items_stores",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "c4WSREE-v1.0.exe",
-          "github_repo": "Sebastian-c4/Weapon_Style_Rebalance",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v1.0",
-          "sha256": "fe00125936e9155dda55c99443a5f1fb218080dd19e64b69faf1599d2531fedb",
-          "size_bytes": 1342309,
-          "url": "https://github.com/Sebastian-c4/Weapon_Style_Rebalance/releases/download/v1.0/c4WSREE-v1.0.exe"
-        },
-        {
           "archive_type": "zip",
           "asset_glob": "lin-c4WSREE-v1.0.zip",
           "github_repo": "Sebastian-c4/Weapon_Style_Rebalance",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v1.0",
           "sha256": "e7f3d412e6a18cfd48f5ecf7e154e6678237cc1cfa3b91458ad5efa0117941bc",
@@ -24237,32 +24117,20 @@
         "homepage": "https://github.com/CamDawg/Twinkle_Defender"
       },
       "name": "Make Twinkle a True 'Defender' Weapon",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "items_stores",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "cdtwinkle-v1.exe",
-          "github_repo": "CamDawg/Twinkle_Defender",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v1",
-          "sha256": "fba39c0ea9486e5c5d92ef4c099169bb8cbd1caa166b0f699c146730ed032252",
-          "size_bytes": 2174781,
-          "url": "https://github.com/CamDawg/Twinkle_Defender/releases/download/v1/cdtwinkle-v1.exe"
-        },
-        {
           "archive_type": "zip",
           "asset_glob": "lin-cdtwinkle-v1.zip",
           "github_repo": "CamDawg/Twinkle_Defender",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v1",
           "sha256": "d169f107229694b1da56e614f5e602879456d307f714f6e0c46af09a565302ce",
@@ -27979,32 +27847,20 @@
         "homepage": "https://www.gibberlings3.net/mods/quests/the-cowled-menace/"
       },
       "name": "The Cowled Menace",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "quest_expansion",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "cowledmenace-v2.1.0.exe",
-          "github_repo": "Gibberlings3/CowledMenace",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "2.1.0",
-          "sha256": "8690949c61e1c6d734b4337dfdb13767fe290f912540c9de001c92be25624f36",
-          "size_bytes": 2480457,
-          "url": "https://github.com/Gibberlings3/CowledMenace/releases/download/2.1.0/cowledmenace-v2.1.0.exe"
-        },
-        {
           "archive_type": "zip",
           "asset_glob": "lin-cowledmenace-v2.1.0.zip",
           "github_repo": "Gibberlings3/CowledMenace",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "2.1.0",
           "sha256": "3b02ae69eb047089391cc17795997a5908a43360dd840062bcc3ae0085e8377d",
@@ -47015,32 +46871,20 @@
         "homepage": "https://github.com/Gibberlings3/Haldamir"
       },
       "name": "Haldamir",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "quest_expansion",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "haldamir-v4.exe",
-          "github_repo": "Gibberlings3/Haldamir",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v4",
-          "sha256": "14e66bcd21592f6fe514652d10e216dda7b5eb084e36d1f168fd86fe393c6ee0",
-          "size_bytes": 4059438,
-          "url": "https://github.com/Gibberlings3/Haldamir/releases/download/v4/haldamir-v4.exe"
-        },
-        {
           "archive_type": "tar_gz",
           "asset_glob": "lin-haldamir-v4.tar.gz",
           "github_repo": "Gibberlings3/Haldamir",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v4",
           "sha256": "bbe9d3ecfbbc24b56042aff633183a9febe934660cd309632796aa68aa5f6baf",
@@ -50684,7 +50528,7 @@
         "homepage": "https://github.com/Spellhold-Studios/Improved-Asylum"
       },
       "name": "Improved Asylum",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
       "primary_category": "quest_expansion",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
@@ -50747,32 +50591,20 @@
         "homepage": "https://github.com/Gibberlings3/Improved_Horns_of_Valhalla"
       },
       "name": "Improved Horns of Valhalla",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "kits_classes",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "valhorn-v2.exe",
-          "github_repo": "Gibberlings3/Improved_Horns_of_Valhalla",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v2",
-          "sha256": "d5fab20afa7be8f0185a275eaf4fc49b7d1c57ec60b47a29bfbc9a08eb36150f",
-          "size_bytes": 1188432,
-          "url": "https://github.com/Gibberlings3/Improved_Horns_of_Valhalla/releases/download/v2/valhorn-v2.exe"
-        },
-        {
           "archive_type": "tar_gz",
           "asset_glob": "lin-valhorn-v2.tar.gz",
           "github_repo": "Gibberlings3/Improved_Horns_of_Valhalla",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v2",
           "sha256": "5c3a3b3fa8b13dd7bd36c224c81151ba27891741a964ea3a8f44d54f4256202f",
@@ -52772,32 +52604,20 @@
         "homepage": "https://www.gibberlings3.net/mods/items/item_rev/"
       },
       "name": "Item Revisions",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "items_stores",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "item_rev-v3.0.17.exe",
-          "github_repo": "Gibberlings3/ItemRevisions",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v3.0.17",
-          "sha256": "106a80cc549881cf30d56bd8ac2aae31f8b94847679b3b0ddb29a505c0be2a4d",
-          "size_bytes": 16740649,
-          "url": "https://github.com/Gibberlings3/ItemRevisions/releases/download/v3.0.17/item_rev-v3.0.17.exe"
-        },
-        {
           "archive_type": "tar_gz",
           "asset_glob": "lin-item_rev-v3.0.17.tar.gz",
           "github_repo": "Gibberlings3/ItemRevisions",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v3.0.17",
           "sha256": "ecf20ca78571ef37b8c90124e1c3050d42c6f36b65ff5a89739dfde1e203725a",
@@ -60821,7 +60641,7 @@
         "homepage": "https://github.com/Spellhold-Studios/Mazzy-the-Paladin"
       },
       "name": "Mazzy the Paladin",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
       "primary_category": "quest_expansion",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
@@ -65840,7 +65660,7 @@
         "homepage": "https://github.com/Spellhold-Studios/NPC-Damage"
       },
       "name": "NPC Damage",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
       "primary_category": "npc_joinable",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
@@ -66392,32 +66212,20 @@
         "homepage": "https://github.com/Gibberlings3/NPCTweak"
       },
       "name": "NPCTweak",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "npc_joinable",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "npc_tweak-v7.exe",
-          "github_repo": "Gibberlings3/NPCTweak",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v7",
-          "sha256": "17cfcee9cc1222c00a712de92053c1a05751fa7c8f40839faa3414981fe9daaf",
-          "size_bytes": 1807567,
-          "url": "https://github.com/Gibberlings3/NPCTweak/releases/download/v7/npc_tweak-v7.exe"
-        },
-        {
           "archive_type": "tar_gz",
           "asset_glob": "lin-npc_tweak-v7.tar.gz",
           "github_repo": "Gibberlings3/NPCTweak",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v7",
           "sha256": "714d70d7b33d70f5bc21f33446815e3514f22d4db7cff9e83e7e7364fc7edc6e",
@@ -68538,32 +68346,20 @@
         "homepage": "https://github.com/Sebastian-c4/PrettySpells"
       },
       "name": "Pretty Spells",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "PrettySpells-v1.0.exe",
-          "github_repo": "Sebastian-c4/PrettySpells",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v1.0",
-          "sha256": "0aef20cd546a6ab8e960a2392da5bbdc3fdedda1f532efe8367936c261ffb440",
-          "size_bytes": 3646284,
-          "url": "https://github.com/Sebastian-c4/PrettySpells/releases/download/v1.0/PrettySpells-v1.0.exe"
-        },
-        {
           "archive_type": "tar_gz",
           "asset_glob": "lin-PrettySpells-v1.0.tar.gz",
           "github_repo": "Sebastian-c4/PrettySpells",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v1.0",
           "sha256": "6e6b2055d115a760a8c1122f798243d5e322f8fdd92377e59fadd69c602f4895",
@@ -69768,32 +69564,20 @@
         "homepage": "https://github.com/FredrikLindgren/randomiser"
       },
       "name": "Randomiser",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "win-randomiser-v7.exe",
-          "github_repo": "FredrikLindgren/randomiser",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v7",
-          "sha256": "697e6e4afc0548d0e8ddf0df1e3fe0ed7b7f134194852f9c965b28ca2005f19a",
-          "size_bytes": 3955520,
-          "url": "https://github.com/FredrikLindgren/randomiser/releases/download/v7/win-randomiser-v7.exe"
-        },
-        {
           "archive_type": "tar_gz",
           "asset_glob": "lin-randomiser-v7.tar.gz",
           "github_repo": "FredrikLindgren/randomiser",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v7",
           "sha256": "d594e1362d7ceceab825a9596bdffc02a5d9c97f07b8e546685a7063243e3ef3",
@@ -70809,7 +70593,7 @@
         "homepage": "https://github.com/Spellhold-Studios/Redemption"
       },
       "name": "Redemption",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher archive where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher archive where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
       "primary_category": "quest_expansion",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
@@ -71074,32 +70858,20 @@
         "homepage": "https://github.com/Spellhold-Studios/Refinements"
       },
       "name": "Refinements",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "kits_classes",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "refinements_windows_3.31.exe",
-          "github_repo": "Spellhold-Studios/Refinements",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v3.31",
-          "sha256": "853c7cf3a2818498acb53ae4065dde02d0839a59aca935c5f25be3ec1d138633",
-          "size_bytes": 8389826,
-          "url": "https://github.com/Spellhold-Studios/Refinements/releases/download/v3.31/refinements_windows_3.31.exe"
-        },
-        {
           "archive_type": "zip",
           "asset_glob": "refinements_linux_3.31.zip",
           "github_repo": "Spellhold-Studios/Refinements",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v3.31",
           "sha256": "0a7ec96e5258b718a88eff2f1ba8fff4f0b23f05cb1f5c565eed593638449bf0",
@@ -72714,7 +72486,7 @@
         "homepage": "https://github.com/Spellhold-Studios/RPG-Dungeon-Item-Pack"
       },
       "name": "RPG Dungeon Item Pack",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
       "primary_category": "items_stores",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
@@ -80559,32 +80331,20 @@
         "homepage": "https://github.com/Gibberlings3/SoD-to-BG2EE-Item-Upgrade"
       },
       "name": "SoD to BG2EE Item Upgrade",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "items_stores",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "sod2bg2_iu-v2.0.6.exe",
-          "github_repo": "Gibberlings3/SoD-to-BG2EE-Item-Upgrade",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v2.0.6",
-          "sha256": "c4248266cd09f78759bcbd56719f1091bece77567a2cec365aaf59b63d8f7d0f",
-          "size_bytes": 76210531,
-          "url": "https://github.com/Gibberlings3/SoD-to-BG2EE-Item-Upgrade/releases/download/v2.0.6/sod2bg2_iu-v2.0.6.exe"
-        },
-        {
           "archive_type": "zip",
           "asset_glob": "lin-sod2bg2_iu-v2.0.6.zip",
           "github_repo": "Gibberlings3/SoD-to-BG2EE-Item-Upgrade",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v2.0.6",
           "sha256": "b510914c270ece8db1fa336da72a3f93b6d05821de5d36834f8dd05c54920080",
@@ -83317,32 +83077,20 @@
         "homepage": "https://www.gibberlings3.net/mods/ai/scs/"
       },
       "name": "Sword Coast Stratagems",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "tactical_ai",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "stratagems-35.21.exe",
-          "github_repo": "Gibberlings3/SwordCoastStratagems",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v35.21",
-          "sha256": "7e8754e1bb541fce1686314e0d4967b66c5740615907521dca5e63153326602f",
-          "size_bytes": 58464696,
-          "url": "https://github.com/Gibberlings3/SwordCoastStratagems/releases/download/v35.21/stratagems-35.21.exe"
-        },
-        {
           "archive_type": "zip",
           "asset_glob": "lin-stratagems-35.21.zip",
           "github_repo": "Gibberlings3/SwordCoastStratagems",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v35.21",
           "sha256": "dd6b0dbe3b9f65cf70e5f57601ff667c791e968a62136254292e7521a6be99cb",
@@ -85329,32 +85077,20 @@
         "homepage": "https://github.com/Gibberlings3/TalentsOfFaerun"
       },
       "name": "TalentsOfFaerun",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "quest_expansion",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "dw_talents-beta-15.exe",
-          "github_repo": "Gibberlings3/TalentsOfFaerun",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "ToF-beta-15",
-          "sha256": "68a71fb0e9a8776990163d8b5a51894c25da199ff79ad7a8dc4b8caadbc1daef",
-          "size_bytes": 60283932,
-          "url": "https://github.com/Gibberlings3/TalentsOfFaerun/releases/download/ToF-beta-15/dw_talents-beta-15.exe"
-        },
-        {
           "archive_type": "zip",
           "asset_glob": "lin-dw_talents-beta-15.zip",
           "github_repo": "Gibberlings3/TalentsOfFaerun",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "ToF-beta-15",
           "sha256": "ad63d61667edc178e0575494becbdeac8a1b3f9db9cbcb2e2022a2f0aff3f9b8",
@@ -86069,32 +85805,20 @@
         "homepage": "https://github.com/Spellhold-Studios/The-Bigg-Quest-Pack"
       },
       "name": "The Bigg Quest Pack",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "quest_expansion",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "tbquest_windows_2.05.exe",
-          "github_repo": "Spellhold-Studios/The-Bigg-Quest-Pack",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v2.05",
-          "sha256": "d0f5be9020bc3e4be79d305032e44c9a917f68c7bf68fca709657f8d57f9b549",
-          "size_bytes": 1071733,
-          "url": "https://github.com/Spellhold-Studios/The-Bigg-Quest-Pack/releases/download/v2.05/tbquest_windows_2.05.exe"
-        },
-        {
           "archive_type": "zip",
           "asset_glob": "tbquest_linux_2.05.zip",
           "github_repo": "Spellhold-Studios/The-Bigg-Quest-Pack",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v2.05",
           "sha256": "72cf139f9f4c936c858d5cfa26a6b1fc0d5892bafe2048ee2cf243d196ecd0f3",
@@ -86634,32 +86358,20 @@
         "homepage": "https://github.com/Spellhold-Studios/The-Bigg-Tweaks"
       },
       "name": "The Bigg Tweaks",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "quest_expansion",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "tb_tweaks_windows_2.61.exe",
-          "github_repo": "Spellhold-Studios/The-Bigg-Tweaks",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v2.61",
-          "sha256": "6a08670a3c57bd972e274f1f2166e4cfdb420b2764ede9aac7f7c0f57f8127a1",
-          "size_bytes": 1111368,
-          "url": "https://github.com/Spellhold-Studios/The-Bigg-Tweaks/releases/download/v2.61/tb_tweaks_windows_2.61.exe"
-        },
-        {
           "archive_type": "zip",
           "asset_glob": "tb_tweaks_linux_2.61.zip",
           "github_repo": "Spellhold-Studios/The-Bigg-Tweaks",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v2.61",
           "sha256": "d4ac9f8af3a480dfba1f27338149a9748e33c29cbe5e3572c70a5f1ac1a8c4ea",
@@ -89802,32 +89514,20 @@
         "homepage": "https://github.com/Gibberlings3/Totemic_Cernd"
       },
       "name": "Totemic Cernd",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "kits_classes",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "totemiccernd-v3.exe",
-          "github_repo": "Gibberlings3/Totemic_Cernd",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v3",
-          "sha256": "5a652bd927fc546dd4e0509c5b011a77511f0f64f2842bc16f854605732c0c73",
-          "size_bytes": 1189166,
-          "url": "https://github.com/Gibberlings3/Totemic_Cernd/releases/download/v3/totemiccernd-v3.exe"
-        },
-        {
           "archive_type": "tar_gz",
           "asset_glob": "lin-totemiccernd-v3.tar.gz",
           "github_repo": "Gibberlings3/Totemic_Cernd",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v3",
           "sha256": "fe373a3612bd9bfc7d2d0c469a295d720ef725529a4a179fcfce9e06e0687cff",
@@ -94263,32 +93963,20 @@
         "homepage": "https://www.gibberlings3.net/mods/quests/wheels/"
       },
       "name": "Wheels of Prophecy",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "quest_expansion",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "wheels-v8.5.exe",
-          "github_repo": "Gibberlings3/WheelsOfProphecy",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v8.5",
-          "sha256": "20b396e4eb7d685d8ecad8370b0bc49f2da153efb0de34ec0a64a8f951fe3cd4",
-          "size_bytes": 4363464,
-          "url": "https://github.com/Gibberlings3/WheelsOfProphecy/releases/download/v8.5/wheels-v8.5.exe"
-        },
-        {
           "archive_type": "tar_gz",
           "asset_glob": "lin-wheels-v8.5.tar.gz",
           "github_repo": "Gibberlings3/WheelsOfProphecy",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v8.5",
           "sha256": "257580e6818dd19574bcb2d90664b110a1d880f01e07c74756f2c93d455ef644",
@@ -95056,7 +94744,7 @@
         "homepage": "https://github.com/Spellhold-Studios/Wizard-Slayer-Rebalancing"
       },
       "name": "Wizard Slayer Rebalancing",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher archive where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher archive where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
       "primary_category": "kits_classes",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
@@ -96276,7 +95964,7 @@
         "homepage": "https://github.com/Spellhold-Studios/Yikari-NPC"
       },
       "name": "Yikari NPC",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
       "primary_category": "npc_joinable",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",

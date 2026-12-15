@@ -34,19 +34,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Gibberlings3/Totemic_Cernd/releases/download/v3/totemiccernd-v3.exe",
-      "github_repo": "Gibberlings3/Totemic_Cernd",
-      "release_tag": "v3",
-      "asset_glob": "totemiccernd-v3.exe",
-      "archive_type": "sfx_exe",
-      "sha256": "5a652bd927fc546dd4e0509c5b011a77511f0f64f2842bc16f854605732c0c73",
-      "size_bytes": 1189166,
-      "platform_filter": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Gibberlings3/Totemic_Cernd/releases/download/v3/lin-totemiccernd-v3.tar.gz",
       "github_repo": "Gibberlings3/Totemic_Cernd",
       "release_tag": "v3",
@@ -55,7 +42,8 @@
       "sha256": "fe373a3612bd9bfc7d2d0c469a295d720ef725529a4a179fcfce9e06e0687cff",
       "size_bytes": 72765,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ]
     },
     {
@@ -85,7 +73,7 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
   "tp2_aliases": [
     "totemiccernd"
   ]
