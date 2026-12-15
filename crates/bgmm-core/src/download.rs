@@ -2786,6 +2786,35 @@ mod tests {
     }
 
     #[test]
+    fn find_tp2_uses_alias_for_improved_asylum() {
+        // Bulk library scan: ImpAsylumV101.exe extracts to impasylum/setup-impasylum.tp2.
+        let dir = temp_dir().join(format!("bgmm-tp2-asylum-{}", uuid::Uuid::new_v4()));
+        let nested = dir.join("impasylum");
+        fs::create_dir_all(&nested).unwrap();
+        let tp2_path = nested.join("setup-impasylum.tp2");
+        fs::write(&tp2_path, b"BACKUP ~impasylum/backup~\n").unwrap();
+
+        assert!(
+            find_tp2_in(&dir, "improved_asylum", &[]).is_none(),
+            "without aliases, setup-impasylum.tp2 must not match catalog id improved_asylum"
+        );
+        let found = find_tp2_in(&dir, "improved_asylum", &["impasylum".into()])
+            .expect("alias should locate setup-impasylum.tp2");
+        assert_eq!(found, tp2_path);
+
+        let aliases = mod_tp2_aliases(&CatalogBundle::load_embedded().unwrap(), "improved_asylum");
+        assert!(
+            aliases
+                .iter()
+                .any(|a| a.eq_ignore_ascii_case("impasylum")),
+            "embedded catalog must pin tp2_aliases for improved_asylum → impasylum"
+        );
+        let via_catalog = find_tp2_in(&dir, "improved_asylum", &aliases).unwrap();
+        assert_eq!(via_catalog, tp2_path);
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
     fn stage_missing_tp2_errors_with_searched_stems() {
         let dir = temp_dir().join(format!("bgmm-stage-miss-{}", uuid::Uuid::new_v4()));
         let extract = dir.join("extract");

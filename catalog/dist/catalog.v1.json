@@ -50727,6 +50727,9 @@
         "quest"
       ],
       "tested_eet_version": "v15.0",
+      "tp2_aliases": [
+        "impasylum"
+      ],
       "version": "v1.0.1"
     },
     {
