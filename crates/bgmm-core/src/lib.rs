@@ -70,7 +70,8 @@ pub use snapshot::{
     restore_snapshot, DiskSpaceReport, SnapshotInfo, DEFAULT_RETENTION,
 };
 pub use weidu::{
-    abort_remaining_mod_ids, abort_uninstall_targets, bgee_has_eefixpack_installed,
+    abort_remaining_mod_ids, abort_uninstall_targets, bgee_has_dlcmerger_installed,
+    bgee_has_eefixpack_installed, eefixpack_bgee_smoke_plan_ids,
     eet_bgee_fixpack_preflight_decision, eet_sod_preflight_decision, install_mods,
     mod_needs_bgee_path, resolve_eet_bgee_path, uninstall_mods, weidu_extra_args_for_mod,
     EetBgeeFixpackPreflight, EetSodPreflight, InstallFailure, InstallRunResult, UninstallRunResult,
