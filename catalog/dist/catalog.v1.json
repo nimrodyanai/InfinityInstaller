@@ -12778,31 +12778,19 @@
         "homepage": "https://www.gibberlings3.net/mods/npcs/bg1npc/"
       },
       "name": "BG1 NPC Music Pack",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows/Linux use lin-bg1npcmusic-v6.tar.gz (library-extractable); bg1npcmusic-v6.exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "graphics_audio_ui",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "sfx_exe",
-          "asset_glob": "bg1npcmusic-v6.exe",
-          "github_repo": "Gibberlings3/bg1npcmusic",
-          "kind": "github_release",
-          "platform_filter": [
-            "windows"
-          ],
-          "release_tag": "v6-rc1",
-          "sha256": "eb4b86e5bac3e9e8b04977d429955e2bfc3d5a112fd92dc181f99a5b3b9d71a6",
-          "size_bytes": 20645603,
-          "url": "https://github.com/Gibberlings3/bg1npcmusic/releases/download/v6-rc1/bg1npcmusic-v6.exe"
-        },
-        {
           "archive_type": "tar_gz",
           "asset_glob": "lin-bg1npcmusic-v6.tar.gz",
           "github_repo": "Gibberlings3/bg1npcmusic",
           "kind": "github_release",
           "platform_filter": [
+            "windows",
             "linux"
           ],
           "release_tag": "v6-rc1",

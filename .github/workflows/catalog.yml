@@ -36,5 +36,15 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.83.0
       - name: Validate catalog
         run: cargo run -p catalog-validator -- validate --catalog catalog --schema schema --report catalog/VALIDATION.md --bundle catalog/dist/catalog.v1.json
+      # validate recompiles the bundle into the workspace. Fail when the committed
+      # dist/VALIDATION.md were not regenerated from catalog/mods (stale embed).
+      - name: Ensure committed catalog dist matches compile
+        run: |
+          set -euo pipefail
+          if ! git diff --quiet -- catalog/dist/catalog.v1.json catalog/VALIDATION.md; then
+            echo "::error::catalog/dist/catalog.v1.json (or VALIDATION.md) is stale relative to catalog/mods. Run: cargo run -p catalog-validator -- validate"
+            git diff --stat -- catalog/dist/catalog.v1.json catalog/VALIDATION.md
+            exit 1
+          fi
       - name: Test bgmm-core (incl. GitHub pin refresh)
         run: cargo test -p bgmm-core --lib
