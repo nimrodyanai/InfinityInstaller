@@ -62,7 +62,9 @@ pub use resolve::{
     analyze_selection, install_failure_skip_set, resolve_conflict_step, ConflictDecision,
     SelectionAnalysis,
 };
-pub use review::{ReviewReportResult, ReviewSubmission, SubmitReviewResult};
+pub use review::{
+    ReviewDelivery, ReviewReportResult, ReviewSubmission, SubmitReviewResult,
+};
 pub use snapshot::{
     check_disk_space, create_snapshot, delete_snapshot, list_snapshots, restore_latest_snapshot,
     restore_snapshot, DiskSpaceReport, SnapshotInfo, DEFAULT_RETENTION,

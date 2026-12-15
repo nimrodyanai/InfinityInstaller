@@ -213,6 +213,12 @@ pub fn format_catalog_review_issue(entry: &ReviewSubmission) -> String {
 }
 
 fn try_github_api(title: &str, body: &str) -> Option<ReviewReportResult> {
+    // Hard stop: `cargo test` must never open real Issues even if a test
+    // forgets LocalDraftOnly and GITHUB_TOKEN / Cursor credentials are present.
+    if cfg!(test) {
+        let _ = (title, body);
+        return None;
+    }
     let token = github_token_from_env()?;
     let payload = serde_json::json!({
         "title": title,
@@ -276,6 +282,10 @@ fn try_github_api(title: &str, body: &str) -> Option<ReviewReportResult> {
 }
 
 fn try_gh_cli(paths: &PortablePaths, title: &str, body: &str) -> Option<ReviewReportResult> {
+    if cfg!(test) {
+        let _ = (paths, title, body);
+        return None;
+    }
     let report_dir = paths.data_dir.join("reports");
     if fs::create_dir_all(&report_dir).is_err() {
         return None;
@@ -357,26 +367,53 @@ fn write_local_draft(paths: &PortablePaths, title: &str, body: &str) -> Result<R
     })
 }
 
+/// How maintainer delivery reaches GitHub (or stays local).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ReviewDelivery {
+    /// Prefer Issues API, then `gh`, then a local draft (production default).
+    PreferGithub,
+    /// Never call the GitHub API or `gh`; always write a local draft.
+    /// Unit tests must use this so `cargo test` cannot open real Issues
+    /// when `GITHUB_TOKEN`/`GH_TOKEN` or an authenticated `gh` are present.
+    LocalDraftOnly,
+}
+
 /// Prefer GitHub Issues API, then `gh`, then a local draft under bgmm-data/reports.
-pub fn report_catalog_review(paths: &PortablePaths, entry: &ReviewSubmission) -> Result<ReviewReportResult> {
+pub fn report_catalog_review(
+    paths: &PortablePaths,
+    entry: &ReviewSubmission,
+) -> Result<ReviewReportResult> {
+    report_catalog_review_with(paths, entry, ReviewDelivery::PreferGithub)
+}
+
+/// Same as [`report_catalog_review`], with an explicit delivery mode.
+pub fn report_catalog_review_with(
+    paths: &PortablePaths,
+    entry: &ReviewSubmission,
+    delivery: ReviewDelivery,
+) -> Result<ReviewReportResult> {
     let title = issue_title(entry);
     let body = format_catalog_review_issue(entry);
 
-    if let Some(r) = try_github_api(&title, &body) {
-        if let Some(ref url) = r.url {
-            let _ = open::that(url);
+    if delivery == ReviewDelivery::PreferGithub {
+        if let Some(r) = try_github_api(&title, &body) {
+            if let Some(ref url) = r.url {
+                let _ = open::that(url);
+            }
+            return Ok(r);
         }
-        return Ok(r);
-    }
-    if let Some(r) = try_gh_cli(paths, &title, &body) {
-        if let Some(ref url) = r.url {
-            let _ = open::that(url);
+        if let Some(r) = try_gh_cli(paths, &title, &body) {
+            if let Some(ref url) = r.url {
+                let _ = open::that(url);
+            }
+            return Ok(r);
         }
-        return Ok(r);
     }
     let r = write_local_draft(paths, &title, &body)?;
-    if let Some(ref url) = r.url {
-        let _ = open::that(url);
+    if delivery == ReviewDelivery::PreferGithub {
+        if let Some(ref url) = r.url {
+            let _ = open::that(url);
+        }
     }
     Ok(r)
 }
@@ -390,6 +427,29 @@ pub fn submit(
     publisher: String,
     game: String,
     notes: Option<String>,
+) -> Result<SubmitReviewResult> {
+    submit_with(
+        paths,
+        official_download_url,
+        homepage_url,
+        forum_url,
+        publisher,
+        game,
+        notes,
+        ReviewDelivery::PreferGithub,
+    )
+}
+
+/// Same as [`submit`], with an explicit delivery mode (tests use [`ReviewDelivery::LocalDraftOnly`]).
+pub fn submit_with(
+    paths: &PortablePaths,
+    official_download_url: String,
+    homepage_url: Option<String>,
+    forum_url: Option<String>,
+    publisher: String,
+    game: String,
+    notes: Option<String>,
+    delivery: ReviewDelivery,
 ) -> Result<SubmitReviewResult> {
     if official_download_url.trim().is_empty() {
         return Err(BgmmError::msg("official_download_url is required"));
@@ -425,7 +485,7 @@ pub fn submit(
     submissions.push(entry.clone());
     save_queue(paths, &submissions)?;
 
-    let report = report_catalog_review(paths, &entry)?;
+    let report = report_catalog_review_with(paths, &entry, delivery)?;
     entry.github_issue_url = report.url.clone();
     entry.report_method = Some(report.method.clone());
     entry.report_draft_path = report.path.clone();
@@ -456,9 +516,8 @@ mod tests {
         let paths = PortablePaths::resolve(Some(root.clone())).unwrap();
         paths.ensure_layout().unwrap();
 
-        // Ensure we exercise local_draft path (no token in this unit test env is typical;
-        // if a token is present, API may succeed — still must persist locally).
-        let result = submit(
+        // LocalDraftOnly: never hit GitHub API / authenticated `gh` even when credentials exist.
+        let result = submit_with(
             &paths,
             "https://example.com/mod.zip".into(),
             Some("https://example.com".into()),
@@ -466,12 +525,33 @@ mod tests {
             "Test Publisher".into(),
             "BG2EE".into(),
             Some("unit test".into()),
+            ReviewDelivery::LocalDraftOnly,
         )
         .unwrap();
 
         assert!(result.submission.id.starts_with("sub-"));
         assert_eq!(result.submission.status, "pending");
-        assert!(result.submission.report_method.is_some());
+        assert_eq!(result.report.method, "local_draft");
+        assert_eq!(
+            result.submission.report_method.as_deref(),
+            Some("local_draft")
+        );
+        assert!(
+            result
+                .report
+                .url
+                .as_deref()
+                .is_some_and(|u| u.ends_with("/issues/new")),
+            "local draft must not point at a created issue"
+        );
+        assert!(
+            result
+                .report
+                .path
+                .as_deref()
+                .is_some_and(|p| p.contains("DRAFT-catalog-review-")),
+            "expected local draft path"
+        );
         let queue = load_queue(&paths).unwrap();
         assert_eq!(queue.len(), 1);
         assert_eq!(queue[0].id, result.submission.id);
@@ -490,28 +570,57 @@ mod tests {
     }
 
     #[test]
+    fn submit_prefer_github_stays_offline_under_cargo_test() {
+        // Defense in depth: even PreferGithub must not open Issues during `cargo test`
+        // (authenticated `gh` / tokens are common in CI agent environments).
+        let root = std::env::temp_dir().join(format!("bgmm-review-offline-{}", Uuid::new_v4()));
+        let _ = fs::remove_dir_all(&root);
+        let paths = PortablePaths::resolve(Some(root.clone())).unwrap();
+        paths.ensure_layout().unwrap();
+
+        let result = submit(
+            &paths,
+            "https://example.com/offline-guard.zip".into(),
+            None,
+            None,
+            "Offline Guard".into(),
+            "BGEE".into(),
+            None,
+        )
+        .unwrap();
+
+        assert_eq!(result.report.method, "local_draft");
+        assert_eq!(load_queue(&paths).unwrap().len(), 1);
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
     fn rejects_empty_url_and_bad_game() {
         let root = std::env::temp_dir().join(format!("bgmm-review-bad-{}", Uuid::new_v4()));
         let _ = fs::remove_dir_all(&root);
         let paths = PortablePaths::resolve(Some(root.clone())).unwrap();
-        assert!(submit(
+        // Validation fails before delivery; still use LocalDraftOnly so a future
+        // refactor cannot accidentally open Issues from this test.
+        assert!(submit_with(
             &paths,
             "  ".into(),
             None,
             None,
             "Pub".into(),
             "BG2EE".into(),
-            None
+            None,
+            ReviewDelivery::LocalDraftOnly,
         )
         .is_err());
-        assert!(submit(
+        assert!(submit_with(
             &paths,
             "https://example.com/a.zip".into(),
             None,
             None,
             "Pub".into(),
             "IWD".into(),
-            None
+            None,
+            ReviewDelivery::LocalDraftOnly,
         )
         .is_err());
         let _ = fs::remove_dir_all(&root);
