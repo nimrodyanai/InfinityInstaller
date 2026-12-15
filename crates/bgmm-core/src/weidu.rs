@@ -27,6 +27,7 @@ use crate::game::{
 use crate::logging::Logger;
 use crate::path_guard::{assert_configured_clone, confine_under_root, safe_archive_rel_path};
 use crate::paths::PortablePaths;
+use crate::weidulog::parse_weidu_log;
 
 /// Absolute confined `.tp2` (security / existence checks) plus the relative argv
 /// WeiDU should receive when `current_dir` is the game/clone directory.
@@ -347,9 +348,27 @@ pub const EET_SOD_MOVIE_MARKER: &str = "movies/sodcin05.wbm";
 /// Catalog id installed onto the BG:EE copy when SoD is zip-only.
 pub const DLCMERGER_MOD_ID: &str = "dlcmerger";
 
+/// Catalog id that must be on the BG:EE copy before EET (AR1801 rest-spawn cleanup).
+pub const EEFIXPACK_MOD_ID: &str = "eefixpack";
+
 /// True when this catalog mod needs a BG:EE(+SoD) path fed into WeiDU.
 pub fn mod_needs_bgee_path(mod_id: &str) -> bool {
     mod_id.eq_ignore_ascii_case("eet")
+}
+
+/// True when BG:EE `WeiDU.log` records EE Fixpack as installed (any component).
+pub fn bgee_has_eefixpack_installed(bgee: &Path) -> bool {
+    let log_path = bgee.join("weidu.log");
+    if !log_path.is_file() {
+        return false;
+    }
+    match parse_weidu_log(&log_path) {
+        Ok(snap) => snap
+            .components
+            .iter()
+            .any(|c| c.mod_id.eq_ignore_ascii_case(EEFIXPACK_MOD_ID)),
+        Err(_) => false,
+    }
 }
 
 /// Pure decision for EET SoD readiness / auto DLC Merger on the BG:EE copy.
@@ -413,6 +432,69 @@ pub fn eet_sod_preflight_decision(mod_ids: &[String], sources: &SourcePaths) -> 
              Own/install SoD (Steam/GOG) on that copy or place sod-dlc.zip under the copy (or dlc/), then retry.",
             raw.display()
         ),
+    }
+}
+
+/// Pure decision for EE Fixpack on the BG:EE copy before EET core import.
+///
+/// Stock BG:EE `AR1801.ARE` has junk rest-spawn resrefs; EET's `bgee_fixpack.tph`
+/// calls `FILE_EXISTS_IN_GAME` on those bytes and fatals on Windows. EE Fixpack's
+/// BG:EE cleaner blanks slots beyond `cre_num` safely — so Fixpack must be on the
+/// **BG:EE** tree (not only BG2) before EET runs.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum EetBgeeFixpackPreflight {
+    /// Selection does not include EET (or equivalent).
+    NotNeeded,
+    /// `bgee_clone` WeiDU.log already records `eefixpack`.
+    Ready,
+    /// Path valid, Fixpack missing → auto-install onto BG:EE before EET.
+    AutoInstallFixpack { bgee_clone: PathBuf },
+    /// Cannot automate: missing/invalid BG:EE path.
+    Fail { detail: String },
+}
+
+/// Decide whether EET's BG:EE copy already has EE Fixpack, needs auto-install, or must fail.
+pub fn eet_bgee_fixpack_preflight_decision(
+    mod_ids: &[String],
+    sources: &SourcePaths,
+) -> EetBgeeFixpackPreflight {
+    if !mod_ids.iter().any(|id| mod_needs_bgee_path(id)) {
+        return EetBgeeFixpackPreflight::NotNeeded;
+    }
+    let Some(raw) = sources
+        .bgee_clone
+        .as_ref()
+        .filter(|p| !p.as_os_str().is_empty())
+    else {
+        return EetBgeeFixpackPreflight::Fail {
+            detail: "EET needs a BG:EE copy path before install. Set Paths → BG:EE copy (bgee_clone), then retry. \
+                     EE Fixpack must be installed on that BG:EE tree before EET (vanilla AR1801 rest-spawn junk)."
+                .into(),
+        };
+    };
+    if !raw.is_dir() {
+        return EetBgeeFixpackPreflight::Fail {
+            detail: format!(
+                "EET BG:EE copy path is not a directory: {}. Fix Paths → BG:EE copy before installing EET \
+                 (EE Fixpack on BG:EE is required first).",
+                raw.display()
+            ),
+        };
+    }
+    if !raw.join("chitin.key").is_file() {
+        return EetBgeeFixpackPreflight::Fail {
+            detail: format!(
+                "EET BG:EE copy at {} is missing chitin.key. Point Paths → BG:EE copy at a valid BG:EE(+SoD) install \
+                 so EE Fixpack can run there before EET.",
+                raw.display()
+            ),
+        };
+    }
+    if bgee_has_eefixpack_installed(raw) {
+        return EetBgeeFixpackPreflight::Ready;
+    }
+    EetBgeeFixpackPreflight::AutoInstallFixpack {
+        bgee_clone: raw.to_path_buf(),
     }
 }
 
@@ -870,6 +952,8 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
         ("download", tips)
     } else if looks_like_weidu_fatal(&message) || looks_like_partial_weidu_install(&lower) {
         // OCaml fatal / partial WeiDU.log — game-data crash, not SoD path tips or mod conflict.
+        // Prefer this over Fixpack/AR1801 path tips when a real mid-EET Sys_error already happened
+        // (Abort + Restore); preflight Fixpack failures do not match looks_like_weidu_fatal.
         let mut tips = Vec::new();
         if let Some(excerpt) = extract_weidu_fatal_excerpt(&message) {
             tips.push(format!(
@@ -901,6 +985,21 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
             "Open Logs for the full weidu_*_stdio.log / .debug if you need more context.".into(),
         );
         ("weidu_fatal", tips)
+    } else if lower.contains("ee fixpack")
+        || lower.contains("eefixpack")
+        || lower.contains("ar1801")
+        || lower.contains("rest-spawn")
+    {
+        // EET BG:EE Fixpack gate (AR1801) — preflight only; before generic SoD/path tips.
+        (
+            "path",
+            vec![
+                "Install EE Fixpack on the BG:EE copy (Paths → BG:EE copy / bgee_clone) before EET — Fixpack on BG2 alone does not clean AR1801.".into(),
+                "Infinity Installer auto-installs EE Fixpack onto that BG:EE tree when it is missing; if this failed, fix the prepare/WeiDU error above and retry.".into(),
+                "Do not start EET until BG:EE WeiDU.log records EE Fixpack — otherwise EET can fatal late on vanilla AR1801 rest-spawn junk.".into(),
+                "Recloning BG:EE from GOG/Steam alone does not help: stock AR1801.ARE already has the junk bytes.".into(),
+            ],
+        )
     } else if lower.contains("eet needs a bg:ee")
         || lower.contains("eet bg:ee copy")
         || lower.contains("sodcin05.wbm")
@@ -1229,6 +1328,27 @@ pub fn plan_smoke_install(
         // Plan preview may see zip-only SoD; live WeiDU still requires the movie marker
         // (auto DLC Merger runs before EET in install_mods).
         batch.extra_args = weidu_extra_args_for_mod_plan(id, sources, &mut notes)?;
+        if mod_needs_bgee_path(id) {
+            match eet_bgee_fixpack_preflight_decision(mod_ids, sources) {
+                EetBgeeFixpackPreflight::Ready => {
+                    notes.push(
+                        "BG:EE copy already has EE Fixpack in WeiDU.log; EET AR1801 rest-spawn cleanup prerequisite is met."
+                            .into(),
+                    );
+                }
+                EetBgeeFixpackPreflight::AutoInstallFixpack { ref bgee_clone } => {
+                    notes.push(format!(
+                        "BG:EE copy at {} lacks EE Fixpack; live install will auto-install it on that tree before EET \
+                         (vanilla AR1801 rest-spawn junk otherwise fatals EET on Windows).",
+                        bgee_clone.display()
+                    ));
+                }
+                EetBgeeFixpackPreflight::Fail { detail } => {
+                    notes.push(format!("EE Fixpack-before-EET gate: {detail}"));
+                }
+                EetBgeeFixpackPreflight::NotNeeded => {}
+            }
+        }
         let aliases = catalog
             .as_ref()
             .map(|c| download::mod_tp2_aliases(c, id))
@@ -1928,6 +2048,155 @@ fn ensure_bgee_sod_merged_for_eet(
     Ok(())
 }
 
+/// When the plan includes EET and the BG:EE copy lacks EE Fixpack in WeiDU.log,
+/// download/stage/install catalog `eefixpack` onto the **BG:EE copy** (force defaults),
+/// then verify the log records it — before EET runs on BG2:EE.
+fn ensure_bgee_eefixpack_for_eet(
+    paths: &PortablePaths,
+    sources: &SourcePaths,
+    mod_ids: &[String],
+    preferred_language: &str,
+    logger: &Logger,
+    on_line: Option<&WeiduLineFn>,
+    cancel: Option<&AtomicBool>,
+) -> Result<()> {
+    let bgee = match eet_bgee_fixpack_preflight_decision(mod_ids, sources) {
+        EetBgeeFixpackPreflight::NotNeeded | EetBgeeFixpackPreflight::Ready => return Ok(()),
+        EetBgeeFixpackPreflight::Fail { detail } => return Err(BgmmError::msg(detail)),
+        EetBgeeFixpackPreflight::AutoInstallFixpack { bgee_clone } => bgee_clone,
+    };
+
+    let emit = |msg: &str| {
+        logger.info(msg);
+        if let Some(cb) = on_line {
+            cb(msg);
+        }
+    };
+
+    emit(&format!(
+        "Installing EE Fixpack on BG:EE before EET… ({})",
+        bgee.display()
+    ));
+
+    if cancel_requested(cancel) {
+        return Err(BgmmError::cancelled(
+            "EE Fixpack-on-BG:EE aborted: install Abort requested before Fixpack",
+        ));
+    }
+
+    let bundle = CatalogBundle::load_embedded()?;
+    let progress = download::ProgressHooks::new(on_line, cancel);
+    let weidu_bin = match download::ensure_weidu_tool(paths, logger, progress) {
+        Ok((bin, _)) => bin,
+        Err(e) if e.is_cancelled() => {
+            return Err(BgmmError::cancelled(
+                "EE Fixpack-on-BG:EE aborted: WeiDU tool download stopped",
+            ));
+        }
+        Err(e) => {
+            return Err(BgmmError::msg(format!(
+                "Tried to install EE Fixpack on BG:EE at {} before EET (required for AR1801 rest-spawn cleanup), \
+                 but WeiDU tool prepare failed: {e}",
+                bgee.display()
+            )));
+        }
+    };
+
+    let prep_steps = match download::prepare_one_mod(
+        paths,
+        sources,
+        &bgee,
+        EEFIXPACK_MOD_ID,
+        &bundle,
+        logger,
+        progress,
+    ) {
+        Ok(steps) => steps,
+        Err(e) if e.is_cancelled() => {
+            return Err(BgmmError::cancelled(
+                "EE Fixpack-on-BG:EE aborted during Fixpack download/stage",
+            ));
+        }
+        Err(e) => {
+            return Err(BgmmError::msg(format!(
+                "Tried to download/stage EE Fixpack onto BG:EE copy at {} before EET \
+                 (vanilla AR1801 rest-spawn junk fatals EET without Fixpack's safer cleaner), \
+                 but prepare failed: {e}. Install EE Fixpack on that BG:EE tree manually, then retry EET.",
+                bgee.display()
+            )));
+        }
+    };
+
+    let staged_tp2 = prep_steps
+        .iter()
+        .rev()
+        .find(|s| s.kind == "stage")
+        .and_then(|s| s.path.as_ref())
+        .map(PathBuf::from);
+
+    let mut plan = plan_smoke_install(
+        paths,
+        sources,
+        &bgee,
+        &[EEFIXPACK_MOD_ID.to_string()],
+        preferred_language,
+        true, // force catalog defaults (core fixes)
+    )?;
+    plan.weidu_bin = weidu_bin;
+    if let Some(abs) = staged_tp2 {
+        if let Ok(rel) = abs.strip_prefix(&bgee) {
+            if let Some(batch) = plan.batches.first_mut() {
+                batch.tp2_rel_path = rel.to_string_lossy().replace('\\', "/");
+            }
+        }
+    } else {
+        let aliases = download::mod_tp2_aliases(&bundle, EEFIXPACK_MOD_ID);
+        if let Some(rel) = download::find_staged_tp2_rel(&bgee, EEFIXPACK_MOD_ID, &aliases) {
+            if let Some(batch) = plan.batches.first_mut() {
+                batch.tp2_rel_path = rel;
+            }
+        }
+    }
+    plan.commands = plan
+        .batches
+        .iter()
+        .map(|b| format_weidu_command(&plan.weidu_bin, &bgee, b, paths))
+        .collect();
+
+    match run_plan(paths, &plan, logger, false, on_line, None, cancel)? {
+        RunPlanOutcome::Completed(_) => {}
+        RunPlanOutcome::Cancelled { .. } => {
+            return Err(BgmmError::cancelled(
+                "EE Fixpack-on-BG:EE aborted during Fixpack WeiDU",
+            ));
+        }
+        RunPlanOutcome::Failed { error, .. } => {
+            return Err(BgmmError::msg(format!(
+                "Tried to install EE Fixpack onto BG:EE copy at {} before EET \
+                 (required so AR1801 rest-spawn junk is blanked safely), but WeiDU failed: {error}. \
+                 Install EE Fixpack on that BG:EE tree, confirm WeiDU.log lists it, then retry EET — \
+                 do not start EET without Fixpack on BG:EE.",
+                bgee.display()
+            )));
+        }
+    }
+
+    if !bgee_has_eefixpack_installed(&bgee) {
+        return Err(BgmmError::msg(format!(
+            "Tried to install EE Fixpack on BG:EE at {} before EET. \
+             WeiDU finished without errors, but WeiDU.log still does not record eefixpack. \
+             Install EE Fixpack on that BG:EE tree so AR1801 rest-spawn cleanup is present, then retry EET.",
+            bgee.display()
+        )));
+    }
+
+    emit(&format!(
+        "EE Fixpack installed on BG:EE — WeiDU.log records eefixpack at {}",
+        bgee.display()
+    ));
+    Ok(())
+}
+
 pub fn install_mods(
     paths: &PortablePaths,
     sources: &SourcePaths,
@@ -2035,6 +2304,96 @@ pub fn install_mods(
                     Vec::new(),
                     mod_ids[idx..].to_vec(),
                 ));
+            }
+        }
+
+        // EET BG:EE Fixpack gate: auto-install EE Fixpack on BG:EE when missing, else fail hard
+        // before EET can run ~26 minutes and fatal on AR1801 rest-spawn junk.
+        let fixpack_decision = eet_bgee_fixpack_preflight_decision(mod_ids, sources);
+        match &fixpack_decision {
+            EetBgeeFixpackPreflight::NotNeeded => {}
+            EetBgeeFixpackPreflight::Ready => {
+                if let Some(path) = sources.bgee_clone.as_ref() {
+                    emit(&format!(
+                        "EET BG:EE path already has EE Fixpack (WeiDU.log): {}",
+                        path.display()
+                    ));
+                }
+            }
+            EetBgeeFixpackPreflight::AutoInstallFixpack { bgee_clone } => {
+                if dry_run {
+                    emit(&format!(
+                        "Preview: would install EE Fixpack on BG:EE at {} before EET \
+                         (AR1801 rest-spawn cleanup)",
+                        bgee_clone.display()
+                    ));
+                } else {
+                    match ensure_bgee_eefixpack_for_eet(
+                        paths,
+                        sources,
+                        mod_ids,
+                        preferred_language,
+                        logger,
+                        on_line,
+                        cancel,
+                    ) {
+                        Ok(()) => {
+                            emit(&format!(
+                                "EET BG:EE path ready with EE Fixpack: {}",
+                                bgee_clone.display()
+                            ));
+                        }
+                        Err(e) if e.is_cancelled() => {
+                            emit("Install abort requested during EE Fixpack-on-BG:EE preflight.");
+                            return Ok(cancelled_run_result(
+                                None,
+                                empty_weidu_result(game_dir, dry_run),
+                                Vec::new(),
+                                mod_ids[idx..].to_vec(),
+                            ));
+                        }
+                        Err(e) => {
+                            return Ok(failure_run_result(
+                                None,
+                                empty_weidu_result(game_dir, dry_run),
+                                classify_install_failure(&e, "eet"),
+                                Vec::new(),
+                                mod_ids[idx..].to_vec(),
+                            ));
+                        }
+                    }
+                }
+            }
+            EetBgeeFixpackPreflight::Fail { detail } => {
+                return Ok(failure_run_result(
+                    None,
+                    empty_weidu_result(game_dir, dry_run),
+                    classify_install_failure(&BgmmError::msg(detail), "eet"),
+                    Vec::new(),
+                    mod_ids[idx..].to_vec(),
+                ));
+            }
+        }
+
+        // Live install: require Fixpack recorded on BG:EE after any auto-install.
+        if !dry_run {
+            if let Some(path) = sources.bgee_clone.as_ref() {
+                if !bgee_has_eefixpack_installed(path) {
+                    let err = BgmmError::msg(format!(
+                        "EET blocked: BG:EE copy at {} does not have EE Fixpack in WeiDU.log. \
+                         Install EE Fixpack on that BG:EE tree before EET (vanilla AR1801 rest-spawn junk \
+                         otherwise causes a late WeiDU fatal). Infinity Installer tried to auto-install Fixpack \
+                         when missing; fix the error above or install Fixpack on BG:EE manually, then retry.",
+                        path.display()
+                    ));
+                    return Ok(failure_run_result(
+                        None,
+                        empty_weidu_result(game_dir, false),
+                        classify_install_failure(&err, "eet"),
+                        Vec::new(),
+                        mod_ids[idx..].to_vec(),
+                    ));
+                }
             }
         }
     }
@@ -3356,6 +3715,172 @@ mod tests {
             other => panic!("expected Fail, got {other:?}"),
         }
         let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn bgee_eefixpack_detection_reads_weidu_log() {
+        let base = temp_dir().join(format!("bgmm-eet-fp-detect-{}", uuid::Uuid::new_v4()));
+        let bgee = write_eet_bgee_fixture(&base);
+        assert!(!bgee_has_eefixpack_installed(&bgee));
+
+        fs::write(
+            bgee.join("weidu.log"),
+            "// Log of Currently Installed WeiDU Mods\n\
+             ~DLCMERGER/DLCMERGER.TP2~ #0 #1 // DLC Merger\n",
+        )
+        .unwrap();
+        assert!(!bgee_has_eefixpack_installed(&bgee));
+
+        fs::write(
+            bgee.join("weidu.log"),
+            "// Log of Currently Installed WeiDU Mods\n\
+             ~DLCMERGER/DLCMERGER.TP2~ #0 #1 // DLC Merger\n\
+             ~EEFIXPACK/EEFIXPACK.TP2~ #0 #0 // EE Fixpack: Core Fixes\n",
+        )
+        .unwrap();
+        assert!(bgee_has_eefixpack_installed(&bgee));
+
+        // Uninstall comment lines must not count as installed.
+        fs::write(
+            bgee.join("weidu.log"),
+            "// Recently Uninstalled: ~EEFIXPACK/EEFIXPACK.TP2~ #0 #0 // EE Fixpack\n",
+        )
+        .unwrap();
+        assert!(!bgee_has_eefixpack_installed(&bgee));
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn eet_bgee_fixpack_preflight_auto_when_missing() {
+        let base = temp_dir().join(format!("bgmm-eet-fp-dec-{}", uuid::Uuid::new_v4()));
+        let bgee = write_eet_bgee_fixture(&base);
+        let sources = SourcePaths {
+            bgee_original: None,
+            bg2ee_original: None,
+            bgee_clone: Some(bgee.clone()),
+            bg2ee_clone: None,
+            mod_download_library: None,
+        };
+        assert_eq!(
+            eet_bgee_fixpack_preflight_decision(&["eefixpack".into()], &sources),
+            EetBgeeFixpackPreflight::NotNeeded
+        );
+        match eet_bgee_fixpack_preflight_decision(&["eet".into()], &sources) {
+            EetBgeeFixpackPreflight::AutoInstallFixpack { bgee_clone } => {
+                assert_eq!(bgee_clone, bgee);
+            }
+            other => panic!("expected AutoInstallFixpack, got {other:?}"),
+        }
+
+        fs::write(
+            bgee.join("weidu.log"),
+            "~EEFIXPACK/EEFIXPACK.TP2~ #0 #0 // EE Fixpack\n",
+        )
+        .unwrap();
+        assert_eq!(
+            eet_bgee_fixpack_preflight_decision(&["eet".into()], &sources),
+            EetBgeeFixpackPreflight::Ready
+        );
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn eet_bgee_fixpack_preflight_fail_without_path() {
+        let sources = SourcePaths {
+            bgee_original: None,
+            bg2ee_original: None,
+            bgee_clone: None,
+            bg2ee_clone: None,
+            mod_download_library: None,
+        };
+        match eet_bgee_fixpack_preflight_decision(&["eet".into()], &sources) {
+            EetBgeeFixpackPreflight::Fail { detail } => {
+                let lower = detail.to_ascii_lowercase();
+                assert!(lower.contains("bg:ee") || lower.contains("bgee"));
+                assert!(lower.contains("fixpack") || lower.contains("ar1801"));
+            }
+            other => panic!("expected Fail, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn eet_plan_notes_fixpack_auto_install_when_missing() {
+        let base = temp_dir().join(format!("bgmm-eet-fp-plan-{}", uuid::Uuid::new_v4()));
+        let original = base.join("bg2-original");
+        let clone = base.join("bg2-clone");
+        let bgee = write_eet_bgee_fixture(&base);
+        fs::create_dir_all(&original).unwrap();
+        fs::create_dir_all(&clone).unwrap();
+        fs::create_dir_all(base.join("bgee-original")).unwrap();
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let sources = SourcePaths {
+            bgee_original: Some(base.join("bgee-original")),
+            bg2ee_original: Some(original),
+            bgee_clone: Some(bgee.clone()),
+            bg2ee_clone: Some(clone.clone()),
+            mod_download_library: None,
+        };
+
+        let plan = plan_smoke_install(&paths, &sources, &clone, &["eet".into()], "en", true)
+            .unwrap();
+        assert!(
+            plan.notes.iter().any(|n| {
+                let l = n.to_ascii_lowercase();
+                l.contains("ee fixpack") && l.contains("auto-install")
+            }),
+            "expected auto-install Fixpack note, got: {:?}",
+            plan.notes
+        );
+
+        fs::write(
+            bgee.join("weidu.log"),
+            "~EEFIXPACK/EEFIXPACK.TP2~ #0 #0 // EE Fixpack\n",
+        )
+        .unwrap();
+        let plan2 = plan_smoke_install(&paths, &sources, &clone, &["eet".into()], "en", true)
+            .unwrap();
+        assert!(
+            plan2.notes.iter().any(|n| {
+                let l = n.to_ascii_lowercase();
+                l.contains("ee fixpack") && l.contains("already")
+            }),
+            "expected Ready Fixpack note, got: {:?}",
+            plan2.notes
+        );
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn classify_eet_fixpack_failure_tips() {
+        let err = BgmmError::msg(
+            "Tried to install EE Fixpack onto BG:EE copy at /tmp/bgee before EET \
+             (required so AR1801 rest-spawn junk is blanked safely), but WeiDU failed: boom",
+        );
+        let f = classify_install_failure(&err, "eet");
+        assert_eq!(f.kind, "path");
+        assert!(
+            f.suggestions
+                .iter()
+                .any(|s| s.to_ascii_lowercase().contains("fixpack")),
+            "tips: {:?}",
+            f.suggestions
+        );
+        assert!(
+            f.suggestions
+                .iter()
+                .any(|s| s.to_ascii_lowercase().contains("bg:ee")),
+            "tips must mention BG:EE: {:?}",
+            f.suggestions
+        );
+        assert!(
+            !f.suggestions.iter().any(|s| {
+                let l = s.to_ascii_lowercase();
+                l.contains("delete the cached") || l.contains("mods-download")
+            }),
+            "must not suggest deleting download cache: {:?}",
+            f.suggestions
+        );
     }
 
     #[test]
