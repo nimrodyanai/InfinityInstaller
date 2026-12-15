@@ -40,6 +40,25 @@ export function emptyInstallProgress(): InstallProgressState {
   };
 }
 
+/**
+ * Arrange mod ids in Resolve-stage install order (WeiDU / prepare sequence).
+ * Falls back to `ids` order when `installOrder` is empty. Leftovers not in the
+ * plan append in their original relative order — never A–Z resorted.
+ */
+export function orderIdsByInstallPlan(
+  ids: string[],
+  installOrder: string[] | undefined | null,
+): string[] {
+  if (ids.length === 0) return [];
+  const wanted = new Set(ids);
+  const plan = installOrder?.length ? installOrder : ids;
+  const ordered = plan.filter((id) => wanted.has(id));
+  for (const id of ids) {
+    if (!ordered.includes(id)) ordered.push(id);
+  }
+  return ordered;
+}
+
 /** Seed one row per selected mod when Install starts. */
 export function seedInstallProgress(modIds: string[]): InstallProgressState {
   return {
@@ -71,51 +90,11 @@ const DOWNLOAD_DONE: ReadonlySet<ModInstallPhase> = new Set([
   "skipped",
 ]);
 
-const TERMINAL: ReadonlySet<ModInstallPhase> = new Set([
-  "installed",
-  "failed",
-  "skipped",
-]);
-
 /**
- * Move a mod to the bottom only when it finishes a pipeline phase:
- * download complete → bottom; install/fail/skip complete → bottom again.
- * Starting download/install does not jump the row to the top — unfinished
- * work stays above, so the list stays sequential (not alphabetical).
+ * Per-mod rows keep seed order for the whole run (active, queued, completed).
+ * Caller seeds with Resolve-stage `install_order` (same sequence WeiDU uses);
+ * phase updates must not re-sort alphabetically or by finish time.
  */
-export function shouldMoveToBottomOnPhaseChange(
-  from: ModInstallPhase,
-  to: ModInstallPhase,
-): boolean {
-  if (from === to) return false;
-  // Download phase finished (first time we treat it as downloaded).
-  if (
-    to === "downloaded" &&
-    from !== "downloaded" &&
-    from !== "installing" &&
-    !TERMINAL.has(from)
-  ) {
-    return true;
-  }
-  // Install (or abort) phase finished.
-  if (TERMINAL.has(to) && !TERMINAL.has(from)) {
-    return true;
-  }
-  return false;
-}
-
-export function moveItemToBottom(
-  items: ModProgressItem[],
-  id: string,
-): ModProgressItem[] {
-  const idx = items.findIndex((it) => it.id === id);
-  if (idx < 0 || idx === items.length - 1) return items;
-  const next = items.slice();
-  const [row] = next.splice(idx, 1);
-  next.push(row!);
-  return next;
-}
-
 function upsertItem(
   prev: InstallProgressState,
   id: string,
@@ -132,7 +111,7 @@ function upsertItem(
         } satisfies ModProgressItem);
 
   const merged: ModProgressItem = { ...existing, ...patch };
-  let items =
+  const items =
     idx >= 0
       ? (() => {
           const next = prev.items.slice();
@@ -140,10 +119,6 @@ function upsertItem(
           return next;
         })()
       : [...prev.items, merged];
-
-  if (shouldMoveToBottomOnPhaseChange(existing.phase, merged.phase)) {
-    items = moveItemToBottom(items, id);
-  }
 
   return {
     ...prev,

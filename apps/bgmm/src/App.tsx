@@ -19,6 +19,7 @@ import {
   markModFailed,
   markModsSkipped,
   markRemainingSkipped,
+  orderIdsByInstallPlan,
   seedInstallProgress,
   stripLiveTs,
   type InstallProgressState,
@@ -2142,25 +2143,18 @@ function App() {
   ): string[] {
     if (!config) return [];
     // Fresh selections plus explicit reinstalls (Skip leaves installed alone).
-    return config.selected_mod_ids.filter(
+    // Prefer Resolve-stage install_order (WeiDU / prepare) — selected_mod_ids
+    // alone is often A–Z from analysis and must not seed the download list.
+    const additions = config.selected_mod_ids.filter(
       (id) => !installedModIds.has(id) || reinstallIds.has(id),
     );
+    return orderIdsByInstallPlan(additions, analysis?.install_order);
   }
 
   /** Installed catalog mods still selected — candidates for Skip/Reinstall. */
   function keptInstalledModIds(): string[] {
     const kept = [...installedModIds].filter((id) => selected.has(id));
-    if (kept.length === 0) return [];
-    const keptSet = new Set(kept);
-    const order =
-      analysis?.install_order?.length
-        ? analysis.install_order
-        : (config?.selected_mod_ids ?? []);
-    const ordered = order.filter((id) => keptSet.has(id));
-    for (const id of kept) {
-      if (!ordered.includes(id)) ordered.push(id);
-    }
-    return ordered;
+    return orderIdsByInstallPlan(kept, analysis?.install_order);
   }
 
   function uniqueUninstallModIds(
