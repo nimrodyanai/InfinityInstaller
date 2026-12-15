@@ -680,8 +680,41 @@ button .info-tip-btn {
   min-width: 0;
 }
 
+.status-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  flex: 0 0 auto;
+}
+
 .status-row button {
   flex: 0 0 auto;
+}
+
+.status-dismiss {
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 0;
+  line-height: 1;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border-radius: 8px;
+  background: transparent;
+  border-color: transparent;
+  color: inherit;
+  opacity: 0.72;
+}
+
+.status-dismiss:hover:not(:disabled) {
+  opacity: 1;
+  background: var(--btn-bg);
+  border-color: var(--line);
+}
+
+.status.bad .status-dismiss:hover:not(:disabled),
+.status.warn .status-dismiss:hover:not(:disabled) {
+  background: transparent;
+  border-color: currentColor;
 }
 
 /* Errors only — keep default `.status` green for success / progress. */
@@ -689,6 +722,12 @@ button .info-tip-btn {
   background: var(--status-bad-bg);
   border-color: var(--status-bad-line);
   color: var(--bad);
+}
+
+.status.warn {
+  background: var(--soft-warn-bg);
+  border-color: var(--soft-warn-line);
+  color: var(--warn);
 }
 
 .link-health .linkish,

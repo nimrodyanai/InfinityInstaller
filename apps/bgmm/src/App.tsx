@@ -24,6 +24,11 @@ import {
   stripLiveTs,
   type InstallProgressState,
 } from "./downloadProgress";
+import {
+  parseStatusLevel,
+  statusClassName,
+  type StatusLevel,
+} from "./statusToast";
 
 type TabId = "paths" | "catalog" | "review" | "install" | "logs";
 
@@ -989,11 +994,15 @@ function App() {
     new Set(),
   );
   const [status, setStatusText] = useState("");
-  /** When true, `.status.bad` paints the strip red (errors); success stays green. */
-  const [statusBad, setStatusBad] = useState(false);
-  const setStatus = (msg: string, bad = false) => {
+  /** Info (green) / warn (amber) / error (red). Legacy `true` maps to error. */
+  const [statusLevel, setStatusLevel] = useState<StatusLevel>("info");
+  const setStatus = (msg: string, badOrLevel: boolean | StatusLevel = false) => {
     setStatusText(msg);
-    setStatusBad(bad);
+    setStatusLevel(parseStatusLevel(badOrLevel));
+  };
+  const dismissStatus = () => {
+    setStatusText("");
+    setStatusLevel("info");
   };
   const [busy, setBusy] = useState(false);
   const [cloneResult, setCloneResult] = useState<CloneResult | null>(null);
@@ -3672,23 +3681,40 @@ function App() {
         {tabControl("review", "Submit for review", { aside: true })}
       </nav>
 
-      {status && (
-        <div className={statusBad ? "status bad" : "status"}>
+      {(status || (liveInstallActive && !installFailure)) && (
+        <div
+          className={statusClassName(statusLevel)}
+          role="status"
+          aria-live="polite"
+        >
           <div className="status-row">
             <span className="status-text">{status}</span>
-            {liveInstallActive && !installFailure && (
-              <button
-                type="button"
-                className="danger"
-                disabled={abortRequested || abortConfirmOpen}
-                onClick={() => {
-                  setAbortUninstallAlso(false);
-                  setAbortConfirmOpen(true);
-                }}
-              >
-                {abortRequested ? "Aborting…" : "Abort"}
-              </button>
-            )}
+            <div className="status-actions">
+              {liveInstallActive && !installFailure && (
+                <button
+                  type="button"
+                  className="danger"
+                  disabled={abortRequested || abortConfirmOpen}
+                  onClick={() => {
+                    setAbortUninstallAlso(false);
+                    setAbortConfirmOpen(true);
+                  }}
+                >
+                  {abortRequested ? "Aborting…" : "Abort"}
+                </button>
+              )}
+              {status && (
+                <button
+                  type="button"
+                  className="status-dismiss"
+                  aria-label="Dismiss message"
+                  title="Dismiss"
+                  onClick={dismissStatus}
+                >
+                  ×
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}
