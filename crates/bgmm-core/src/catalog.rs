@@ -54,6 +54,8 @@ pub struct ModLanguage {
 pub struct CatalogComponent {
     pub designated: u32,
     pub install_by_default: bool,
+    /// True when the .tp2 marks the component `DEPRECATED` (not force-installable).
+    pub deprecated: bool,
     /// WeiDU SUBCOMPONENT / choice group id when present.
     pub choice_group_id: Option<String>,
     /// `at_most_one` | `exactly_one` when `choice_group_id` is set.
@@ -274,10 +276,10 @@ impl CatalogBundle {
     /// DESIGNATED ids to pass to WeiDU `--force-install-list` for this mod.
     ///
     /// Order of preference:
-    /// 1. Components marked `install_by_default` (from `.tp2` `INSTALL_BY_DEFAULT`)
+    /// 1. Non-deprecated components marked `install_by_default` (from `.tp2` `INSTALL_BY_DEFAULT`)
     /// 2. First member of each `exactly_one` choice group still unrepresented
-    /// 3. If still empty: first catalog component's `designated` (primary)
-    /// 4. If the catalog has no components: `[0]`
+    /// 3. If still empty: first non-deprecated catalog component's `designated` (primary)
+    /// 4. If the catalog has no installable components: `[0]`
     pub fn default_force_components(&self, mod_id: &str) -> Vec<u32> {
         resolve_default_force_components(&self.components_for(mod_id))
     }
@@ -480,14 +482,18 @@ fn normalize_weidu_key(key: &str) -> String {
 
 /// Resolve `--force-install-list` components from a parsed catalog component tree.
 pub fn resolve_default_force_components(components: &[CatalogComponent]) -> Vec<u32> {
-    if components.is_empty() {
+    // WeiDU rejects `--force-install-list` for `DEPRECATED` components ("does not have
+    // a component N"), so never select them as install defaults.
+    let installable: Vec<&CatalogComponent> =
+        components.iter().filter(|c| !c.deprecated).collect();
+    if installable.is_empty() {
         return vec![0];
     }
 
     let mut selected: Vec<u32> = Vec::new();
     let mut seen = std::collections::HashSet::new();
 
-    for c in components {
+    for c in &installable {
         if c.install_by_default && seen.insert(c.designated) {
             selected.push(c.designated);
         }
@@ -496,7 +502,7 @@ pub fn resolve_default_force_components(components: &[CatalogComponent]) -> Vec<
     // `exactly_one` SUBCOMPONENT groups require a pick when none were defaulted.
     let mut exactly_one_groups: std::collections::BTreeMap<String, Vec<u32>> =
         std::collections::BTreeMap::new();
-    for c in components {
+    for c in &installable {
         if c.choice_group_mode.as_deref() == Some("exactly_one") {
             if let Some(gid) = c.choice_group_id.as_ref() {
                 exactly_one_groups
@@ -521,10 +527,10 @@ pub fn resolve_default_force_components(components: &[CatalogComponent]) -> Vec<
         return selected;
     }
 
-    // No INSTALL_BY_DEFAULT / exactly_one defaults: use the first listed component
+    // No INSTALL_BY_DEFAULT / exactly_one defaults: use the first installable component
     // (catalog order matches WeiDU order). Do **not** invent DESIGNATED 0 when the
     // mod's real primary is e.g. 1 (DLC Merger).
-    vec![components[0].designated]
+    vec![installable[0].designated]
 }
 
 fn parse_mod_components(m: &Value) -> Vec<CatalogComponent> {
@@ -536,6 +542,10 @@ fn parse_mod_components(m: &Value) -> Vec<CatalogComponent> {
                     let designated = c.get("designated")?.as_u64()? as u32;
                     let install_by_default = c
                         .get("install_by_default")
+                        .and_then(|v| v.as_bool())
+                        .unwrap_or(false);
+                    let deprecated = c
+                        .get("deprecated")
                         .and_then(|v| v.as_bool())
                         .unwrap_or(false);
                     let (choice_group_id, choice_group_mode) = c
@@ -552,6 +562,7 @@ fn parse_mod_components(m: &Value) -> Vec<CatalogComponent> {
                     Some(CatalogComponent {
                         designated,
                         install_by_default,
+                        deprecated,
                         choice_group_id,
                         choice_group_mode,
                     })
@@ -972,12 +983,14 @@ mod tests {
             CatalogComponent {
                 designated: 10,
                 install_by_default: false,
+                deprecated: false,
                 choice_group_id: None,
                 choice_group_mode: None,
             },
             CatalogComponent {
                 designated: 20,
                 install_by_default: true,
+                deprecated: false,
                 choice_group_id: None,
                 choice_group_mode: None,
             },
@@ -989,12 +1002,14 @@ mod tests {
             CatalogComponent {
                 designated: 1,
                 install_by_default: false,
+                deprecated: false,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
             CatalogComponent {
                 designated: 2,
                 install_by_default: false,
+                deprecated: false,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
@@ -1005,21 +1020,56 @@ mod tests {
             CatalogComponent {
                 designated: 5,
                 install_by_default: false,
+                deprecated: false,
                 choice_group_id: Some("pick".into()),
                 choice_group_mode: Some("exactly_one".into()),
             },
             CatalogComponent {
                 designated: 6,
                 install_by_default: false,
+                deprecated: false,
                 choice_group_id: Some("pick".into()),
                 choice_group_mode: Some("exactly_one".into()),
             },
         ];
         assert_eq!(resolve_default_force_components(&exactly), vec![5]);
 
+        // Road to Discovery-style: DEPRECATED stub listed first must not be force-installed.
+        let sodrt_like = vec![
+            CatalogComponent {
+                designated: 80,
+                install_by_default: false,
+                deprecated: true,
+                choice_group_id: None,
+                choice_group_mode: None,
+            },
+            CatalogComponent {
+                designated: 0,
+                install_by_default: false,
+                deprecated: false,
+                choice_group_id: None,
+                choice_group_mode: None,
+            },
+            CatalogComponent {
+                designated: 10,
+                install_by_default: false,
+                deprecated: false,
+                choice_group_id: None,
+                choice_group_mode: None,
+            },
+        ];
+        assert_eq!(resolve_default_force_components(&sodrt_like), vec![0]);
+
         let bundle = CatalogBundle::load_embedded().unwrap();
         let dlc = bundle.default_force_components("dlcmerger");
         assert!(!dlc.is_empty());
         assert_ne!(dlc, vec![0], "dlcmerger must not invent DESIGNATED 0");
+
+        let sodrt = bundle.default_force_components("c#sodrt");
+        assert_eq!(
+            sodrt,
+            vec![0],
+            "c#sodrt must default to main Tracking System, not DEPRECATED 80"
+        );
     }
 }
