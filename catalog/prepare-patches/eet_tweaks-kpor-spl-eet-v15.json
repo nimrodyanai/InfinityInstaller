@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "eet_tweaks-kpor-spl-eet-v15",
+  "mod_id": "eet_tweaks",
+  "versions": "any",
+  "reason": "EET_Tweaks v1.12 writes small/large portrait RESREFs at 0xde and 0x10e on K#POR*.SPL. EET v15 ships a 250-byte K#PORTR.SPL template with a single resource slot at 0xde (EET itself writes the large portrait there), so WRITE at 0x10e fails with illegal 8-byte write / write out of bounds and WeiDU exit 2 on Consistent NPCs appearance components (e.g. DESIGNATED 1000 Edwin appearance → BG1).",
+  "attribution": "Match EET v15 K#PORTR.SPL layout (single large-portrait slot at 0xde); Infinity Installer prepare remediation",
+  "source_url": null,
+  "applies_when": {},
+  "operations": [
+    {
+      "op": "replace",
+      "files": "EET_Tweaks.tp2",
+      "pattern": "([ \\t]*)WRITE_ASCIIE ~0xde~ ~%small%~ #8 //Small portrait\\r?\\n[ \\t]*WRITE_ASCIIE ~0x10e~ ~%medium%~ #8 //Large portrait",
+      "with": "${1}WRITE_ASCIIE ~0xde~ ~%medium%~ #8 //Large portrait // Infinity Installer: EET v15 single-slot K#POR*.SPL (250 bytes)\n"
+    }
+  ]
+}

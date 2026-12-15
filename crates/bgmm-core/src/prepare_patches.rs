@@ -493,4 +493,34 @@ READ_2DA_ENTRIES_NOW stats 2
         assert!(body.contains("READ_2DA_ENTRY_FORMER ds_rows"));
         let _ = fs::remove_dir_all(base);
     }
+
+    #[test]
+    fn eet_tweaks_kpor_spl_single_slot_replace() {
+        let base = temp_dir().join(format!("bgmm-pp-eet-tweaks-{}", uuid::Uuid::new_v4()));
+        let mod_root = base.join("EET_Tweaks");
+        fs::create_dir_all(&mod_root).unwrap();
+        let path = mod_root.join("EET_Tweaks.tp2");
+        // Tabs match upstream v1.12 Consistent NPCs appearance blocks (and Viconia’s nested indent).
+        let sample = "COPY_EXISTING ~K#POREDW.SPL~ ~override~\n\
+\tWRITE_ASCIIE ~0xde~ ~%small%~ #8 //Small portrait\n\
+\tWRITE_ASCIIE ~0x10e~ ~%medium%~ #8 //Large portrait\n\
+BUT_ONLY\n\
+\t\tWRITE_ASCIIE ~0xde~ ~%small%~ #8 //Small portrait\n\
+\t\tWRITE_ASCIIE ~0x10e~ ~%medium%~ #8 //Large portrait\n\
+\tBUT_ONLY\n";
+        fs::write(&path, sample).unwrap();
+        let op = PreparePatchOp::Replace {
+            files: "EET_Tweaks.tp2".into(),
+            pattern: r"([ \t]*)WRITE_ASCIIE ~0xde~ ~%small%~ #8 //Small portrait\r?\n[ \t]*WRITE_ASCIIE ~0x10e~ ~%medium%~ #8 //Large portrait".into(),
+            with: "${1}WRITE_ASCIIE ~0xde~ ~%medium%~ #8 //Large portrait // Infinity Installer: EET v15 single-slot K#POR*.SPL (250 bytes)\n".into(),
+        };
+        let touched = apply_op(&mod_root, &op).unwrap();
+        assert_eq!(touched, vec!["EET_Tweaks.tp2".to_string()]);
+        let body = fs::read_to_string(&path).unwrap();
+        assert!(body.contains("WRITE_ASCIIE ~0xde~ ~%medium%~ #8 //Large portrait // Infinity Installer:"));
+        assert!(!body.contains("0x10e"));
+        assert!(!body.contains("%small%"));
+        assert_eq!(body.matches("WRITE_ASCIIE ~0xde~").count(), 2);
+        let _ = fs::remove_dir_all(base);
+    }
 }
