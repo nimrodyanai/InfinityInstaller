@@ -667,6 +667,54 @@ mod tests {
         assert_eq!(again.mods.len(), bundle.mods.len());
     }
 
+    /// Guards the PR #62-class failure: mods JSON updated to lin tar.gz but
+    /// `catalog/dist/catalog.v1.json` (embedded) left on the PE installer.
+    #[test]
+    fn embedded_bg1npcmusic_windows_uses_lin_tar_gz() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let mod_entry = bundle
+            .mods
+            .iter()
+            .find(|m| m.get("id").and_then(|v| v.as_str()) == Some("bg1npcmusic"))
+            .expect("bg1npcmusic must be in the embedded catalog");
+        let sources = mod_entry
+            .get("sources")
+            .and_then(|v| v.as_array())
+            .expect("bg1npcmusic sources");
+        let windows: Vec<&Value> = sources
+            .iter()
+            .filter(|s| {
+                s.get("platform_filter")
+                    .and_then(|v| v.as_array())
+                    .map(|arr| {
+                        arr.iter()
+                            .filter_map(|x| x.as_str())
+                            .any(|p| p.eq_ignore_ascii_case("windows"))
+                    })
+                    .unwrap_or(false)
+            })
+            .collect();
+        assert!(
+            !windows.is_empty(),
+            "bg1npcmusic must advertise a Windows source"
+        );
+        for src in &windows {
+            let url = src.get("url").and_then(|v| v.as_str()).unwrap_or("");
+            let archive = src
+                .get("archive_type")
+                .and_then(|v| v.as_str())
+                .unwrap_or("");
+            assert!(
+                url.contains("lin-bg1npcmusic-v6.tar.gz") && archive.eq_ignore_ascii_case("tar_gz"),
+                "Windows bg1npcmusic must pin lin-bg1npcmusic-v6.tar.gz (tar_gz), not a PE .exe; got url={url} archive_type={archive}"
+            );
+            assert!(
+                !url.ends_with(".exe"),
+                "Windows bg1npcmusic must not pin bg1npcmusic-v6.exe: {url}"
+            );
+        }
+    }
+
     #[test]
     fn active_copy_bgee_hides_bg2_and_eet_only() {
         assert!(supports_active_copy(
