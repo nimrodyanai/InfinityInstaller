@@ -358,17 +358,61 @@ pub fn mod_needs_bgee_path(mod_id: &str) -> bool {
 
 /// True when BG:EE `WeiDU.log` records EE Fixpack as installed (any component).
 pub fn bgee_has_eefixpack_installed(bgee: &Path) -> bool {
-    let log_path = bgee.join("weidu.log");
-    if !log_path.is_file() {
-        return false;
+    weidu_log_lists_mod_ci(bgee, EEFIXPACK_MOD_ID)
+}
+
+/// True when BG:EE `WeiDU.log` records DLC Merger as installed (any component).
+pub fn bgee_has_dlcmerger_installed(bgee: &Path) -> bool {
+    weidu_log_lists_mod_ci(bgee, DLCMERGER_MOD_ID)
+}
+
+/// Case-insensitive WeiDU.log path (`weidu.log` / `WeiDU.log`) + mod id / folder match.
+fn weidu_log_lists_mod_ci(game_dir: &Path, mod_id: &str) -> bool {
+    for name in ["weidu.log", "WeiDU.log"] {
+        let log_path = game_dir.join(name);
+        if !log_path.is_file() {
+            continue;
+        }
+        if let Ok(snap) = parse_weidu_log(&log_path) {
+            let want = mod_id.to_ascii_lowercase();
+            if snap.components.iter().any(|c| {
+                c.mod_id.eq_ignore_ascii_case(&want)
+                    || crate::weidulog::tp2_folder(&c.tp2_path)
+                        .map(|f| f.eq_ignore_ascii_case(&want))
+                        .unwrap_or(false)
+            }) {
+                return true;
+            }
+        }
     }
-    match parse_weidu_log(&log_path) {
-        Ok(snap) => snap
-            .components
-            .iter()
-            .any(|c| c.mod_id.eq_ignore_ascii_case(EEFIXPACK_MOD_ID)),
-        Err(_) => false,
+    false
+}
+
+/// Mod ids for the EE Fixpack-on-BG:EE smoke plan used by the EET gate.
+///
+/// Catalog edge `req-dlcmerger-bgee` makes a lone `[eefixpack]` selection hard-block.
+/// For this preflight only, treat DLC Merger as already satisfied when it is on the
+/// BG:EE WeiDU.log **or** SoD is already merged (`movies/sodcin05.wbm` / SoD Ready).
+/// In those cases include `dlcmerger` in the analysis selection so the require edge
+/// does not block; callers must run **only** the `eefixpack` WeiDU batch (do not
+/// re-install DLC Merger). Does not weaken catalog requires for the user's full plan.
+pub fn eefixpack_bgee_smoke_plan_ids(bgee: &Path) -> Result<Vec<String>> {
+    let dlc_satisfied =
+        bgee_has_dlcmerger_installed(bgee) || sod_movie_merged(bgee);
+    if dlc_satisfied {
+        return Ok(vec![
+            DLCMERGER_MOD_ID.to_string(),
+            EEFIXPACK_MOD_ID.to_string(),
+        ]);
     }
+    Err(BgmmError::msg(format!(
+        "Cannot auto-install EE Fixpack on BG:EE at {} before EET: catalog require \
+         req-dlcmerger-bgee is unmet — DLC Merger is not in that tree's WeiDU.log and \
+         SoD is not merged ({EET_SOD_MOVIE_MARKER} missing). \
+         Install/merge DLC Merger on the BG:EE copy first (SoD preflight / sod-dlc.zip), \
+         then retry EE Fixpack / EET.",
+        bgee.display()
+    )))
 }
 
 /// Pure decision for EET SoD readiness / auto DLC Merger on the BG:EE copy.
@@ -778,17 +822,7 @@ pub fn extract_weidu_fatal_excerpt(stdio: &str) -> Option<String> {
 
 /// Whether `game_dir/WeiDU.log` already lists `mod_id` (case-insensitive stem/folder).
 pub fn weidu_log_lists_mod(game_dir: &Path, mod_id: &str) -> bool {
-    let log_path = game_dir.join("WeiDU.log");
-    let Ok(snap) = crate::weidulog::parse_weidu_log(&log_path) else {
-        return false;
-    };
-    let want = mod_id.to_ascii_lowercase();
-    snap.components.iter().any(|c| {
-        c.mod_id.eq_ignore_ascii_case(&want)
-            || crate::weidulog::tp2_folder(&c.tp2_path)
-                .map(|f| f.eq_ignore_ascii_case(&want))
-                .unwrap_or(false)
-    })
+    weidu_log_lists_mod_ci(game_dir, mod_id)
 }
 
 /// Build the user-facing WeiDU failure message, attaching fatal excerpt + partial-install note.
@@ -2134,15 +2168,28 @@ fn ensure_bgee_eefixpack_for_eet(
         .and_then(|s| s.path.as_ref())
         .map(PathBuf::from);
 
+    // Include dlcmerger in the analyze selection when already satisfied on BG:EE
+    // (WeiDU.log / SoD Ready) so req-dlcmerger-bgee does not hard-block this
+    // Fixpack-only preflight. Still run only the eefixpack batch below.
+    let plan_ids = eefixpack_bgee_smoke_plan_ids(&bgee)?;
     let mut plan = plan_smoke_install(
         paths,
         sources,
         &bgee,
-        &[EEFIXPACK_MOD_ID.to_string()],
+        &plan_ids,
         preferred_language,
         true, // force catalog defaults (core fixes)
     )?;
     plan.weidu_bin = weidu_bin;
+    plan.batches
+        .retain(|b| b.mod_id.eq_ignore_ascii_case(EEFIXPACK_MOD_ID));
+    if plan.batches.is_empty() {
+        return Err(BgmmError::msg(format!(
+            "Tried to plan EE Fixpack on BG:EE at {} before EET, but the smoke plan \
+             had no eefixpack batch after satisfying DLC Merger for req-dlcmerger-bgee.",
+            bgee.display()
+        )));
+    }
     if let Some(abs) = staged_tp2 {
         if let Ok(rel) = abs.strip_prefix(&bgee) {
             if let Some(batch) = plan.batches.first_mut() {
@@ -2353,10 +2400,11 @@ pub fn install_mods(
                             ));
                         }
                         Err(e) => {
+                            // Label as eefixpack (not eet) so UI/tips match the Fixpack-on-BG:EE gate.
                             return Ok(failure_run_result(
                                 None,
                                 empty_weidu_result(game_dir, dry_run),
-                                classify_install_failure(&e, "eet"),
+                                classify_install_failure(&e, EEFIXPACK_MOD_ID),
                                 Vec::new(),
                                 mod_ids[idx..].to_vec(),
                             ));
@@ -2368,7 +2416,7 @@ pub fn install_mods(
                 return Ok(failure_run_result(
                     None,
                     empty_weidu_result(game_dir, dry_run),
-                    classify_install_failure(&BgmmError::msg(detail), "eet"),
+                    classify_install_failure(&BgmmError::msg(detail), EEFIXPACK_MOD_ID),
                     Vec::new(),
                     mod_ids[idx..].to_vec(),
                 ));
@@ -3801,6 +3849,136 @@ mod tests {
             }
             other => panic!("expected Fail, got {other:?}"),
         }
+    }
+
+    #[test]
+    fn eefixpack_bgee_smoke_with_dlcmerger_in_weidu_log_proceeds() {
+        // Regression: lone [eefixpack] trips req-dlcmerger-bgee; EET Fixpack preflight
+        // must treat WeiDU.log DLC Merger as satisfying that edge for planning only.
+        let base = temp_dir().join(format!("bgmm-eet-fp-dlc-ok-{}", uuid::Uuid::new_v4()));
+        let original = base.join("bgee-original");
+        let bgee = base.join("bgee-clone");
+        fs::create_dir_all(&original).unwrap();
+        fs::create_dir_all(&bgee).unwrap();
+        fs::write(bgee.join("chitin.key"), b"k").unwrap();
+        // No SoD movie — satisfaction comes only from WeiDU.log DLC Merger.
+        fs::write(
+            bgee.join("weidu.log"),
+            "// Log of Currently Installed WeiDU Mods\n\
+             ~DLCMERGER\\DLCMERGER.TP2~ #0 #1 // Merge all available DLCs into the main game: 2.1\n",
+        )
+        .unwrap();
+        assert!(bgee_has_dlcmerger_installed(&bgee));
+        assert!(!sod_movie_merged(&bgee));
+
+        let ids = eefixpack_bgee_smoke_plan_ids(&bgee).expect("DLC Merger in log should satisfy");
+        assert_eq!(ids, vec!["dlcmerger".to_string(), "eefixpack".to_string()]);
+
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let sources = SourcePaths {
+            bgee_original: Some(original),
+            bg2ee_original: None,
+            bgee_clone: Some(bgee.clone()),
+            bg2ee_clone: None,
+            mod_download_library: None,
+        };
+        let mut plan =
+            plan_smoke_install(&paths, &sources, &bgee, &ids, "en", true).expect("plan");
+        // Preflight runs only Fixpack WeiDU (DLC Merger already on the tree).
+        plan.batches
+            .retain(|b| b.mod_id.eq_ignore_ascii_case(EEFIXPACK_MOD_ID));
+        assert_eq!(plan.batches.len(), 1);
+        assert_eq!(plan.batches[0].mod_id, "eefixpack");
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn eefixpack_bgee_smoke_without_dlcmerger_fails_with_tip() {
+        let base = temp_dir().join(format!("bgmm-eet-fp-dlc-fail-{}", uuid::Uuid::new_v4()));
+        let bgee = base.join("bgee-clone");
+        fs::create_dir_all(&bgee).unwrap();
+        fs::write(bgee.join("chitin.key"), b"k").unwrap();
+        // No WeiDU.log DLC Merger and no SoD movie → require must still fail.
+        assert!(!bgee_has_dlcmerger_installed(&bgee));
+        assert!(!sod_movie_merged(&bgee));
+
+        let err = eefixpack_bgee_smoke_plan_ids(&bgee).expect_err("must fail without DLC Merger");
+        let lower = err.to_string().to_ascii_lowercase();
+        assert!(
+            lower.contains("req-dlcmerger-bgee") || lower.contains("dlc merger"),
+            "expected clear DLC Merger tip, got: {err}"
+        );
+        assert!(
+            lower.contains("eefixpack") || lower.contains("ee fixpack"),
+            "tip should mention Fixpack: {err}"
+        );
+
+        // Lone Fixpack smoke plan still hard-blocks via catalog analysis (global requires intact).
+        let original = base.join("bgee-original");
+        fs::create_dir_all(&original).unwrap();
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let sources = SourcePaths {
+            bgee_original: Some(original),
+            bg2ee_original: None,
+            bgee_clone: Some(bgee.clone()),
+            bg2ee_clone: None,
+            mod_download_library: None,
+        };
+        let plan_err = plan_smoke_install(
+            &paths,
+            &sources,
+            &bgee,
+            &["eefixpack".into()],
+            "en",
+            true,
+        )
+        .expect_err("lone eefixpack must still hard-block");
+        assert!(
+            plan_err
+                .to_string()
+                .to_ascii_lowercase()
+                .contains("unmet require")
+                || plan_err
+                    .to_string()
+                    .to_ascii_lowercase()
+                    .contains("hard conflict"),
+            "unexpected: {plan_err}"
+        );
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn eefixpack_bgee_smoke_sod_ready_satisfies_without_weidu_log() {
+        // Native/merged SoD (movie present) without DLC Merger in the log still counts
+        // as SoD Ready for this preflight-only require waiver.
+        let base = temp_dir().join(format!("bgmm-eet-fp-sod-ready-{}", uuid::Uuid::new_v4()));
+        let bgee = write_eet_bgee_fixture(&base);
+        assert!(!bgee_has_dlcmerger_installed(&bgee));
+        assert!(sod_movie_merged(&bgee));
+        let ids = eefixpack_bgee_smoke_plan_ids(&bgee).expect("SoD Ready should satisfy");
+        assert!(ids.iter().any(|id| id == "dlcmerger"));
+        assert!(ids.iter().any(|id| id == "eefixpack"));
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn classify_fixpack_dlcmerger_require_failure_is_path_not_conflict() {
+        let err = BgmmError::msg(
+            "Cannot auto-install EE Fixpack on BG:EE at /tmp/bgee before EET: catalog require \
+             req-dlcmerger-bgee is unmet — DLC Merger is not in that tree's WeiDU.log",
+        );
+        let f = classify_install_failure(&err, EEFIXPACK_MOD_ID);
+        assert_eq!(f.mod_id, "eefixpack");
+        assert_eq!(f.kind, "path");
+        assert!(
+            !f.suggestions
+                .iter()
+                .any(|s| s.to_ascii_lowercase().contains("return to catalog")),
+            "must not send user to Catalog keep/skip for this preflight bug class: {:?}",
+            f.suggestions
+        );
     }
 
     #[test]
