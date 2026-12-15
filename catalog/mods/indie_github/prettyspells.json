@@ -37,19 +37,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Sebastian-c4/PrettySpells/releases/download/v1.0/PrettySpells-v1.0.exe",
-      "github_repo": "Sebastian-c4/PrettySpells",
-      "release_tag": "v1.0",
-      "asset_glob": "PrettySpells-v1.0.exe",
-      "archive_type": "sfx_exe",
-      "sha256": "0aef20cd546a6ab8e960a2392da5bbdc3fdedda1f532efe8367936c261ffb440",
-      "size_bytes": 3646284,
-      "platform_filter": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Sebastian-c4/PrettySpells/releases/download/v1.0/lin-PrettySpells-v1.0.tar.gz",
       "github_repo": "Sebastian-c4/PrettySpells",
       "release_tag": "v1.0",
@@ -58,7 +45,8 @@
       "sha256": "6e6b2055d115a760a8c1122f798243d5e322f8fdd92377e59fadd69c602f4895",
       "size_bytes": 2528591,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ]
     },
     {
@@ -118,5 +106,5 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
 }

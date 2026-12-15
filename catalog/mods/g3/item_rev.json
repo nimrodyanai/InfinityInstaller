@@ -38,19 +38,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Gibberlings3/ItemRevisions/releases/download/v3.0.17/item_rev-v3.0.17.exe",
-      "github_repo": "Gibberlings3/ItemRevisions",
-      "release_tag": "v3.0.17",
-      "asset_glob": "item_rev-v3.0.17.exe",
-      "archive_type": "sfx_exe",
-      "size_bytes": 16740649,
-      "platform_filter": [
-        "windows"
-      ],
-      "sha256": "106a80cc549881cf30d56bd8ac2aae31f8b94847679b3b0ddb29a505c0be2a4d"
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Gibberlings3/ItemRevisions/releases/download/v3.0.17/lin-item_rev-v3.0.17.tar.gz",
       "github_repo": "Gibberlings3/ItemRevisions",
       "release_tag": "v3.0.17",
@@ -58,7 +45,8 @@
       "archive_type": "tar_gz",
       "size_bytes": 15018071,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ],
       "sha256": "ecf20ca78571ef37b8c90124e1c3050d42c6f36b65ff5a89739dfde1e203725a"
     },
@@ -436,5 +424,5 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
 }

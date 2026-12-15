@@ -36,19 +36,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Sebastian-c4/Improved_Kits/releases/download/v1.0/c4ImprovedKits-v1.0.exe",
-      "github_repo": "Sebastian-c4/Improved_Kits",
-      "release_tag": "v1.0",
-      "asset_glob": "c4ImprovedKits-v1.0.exe",
-      "archive_type": "sfx_exe",
-      "sha256": "739b48eeb1ab2ee4d1c574cc303c1435542dc982843fe9260e0e12367f50f9dc",
-      "size_bytes": 2003309,
-      "platform_filter": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Sebastian-c4/Improved_Kits/releases/download/v1.0/lin-c4ImprovedKits-v1.0.tar.gz",
       "github_repo": "Sebastian-c4/Improved_Kits",
       "release_tag": "v1.0",
@@ -57,7 +44,8 @@
       "sha256": "84e646ca09443f90559f4d8737bc5b84ac1ac7870d329aa779922860491d25db",
       "size_bytes": 267923,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ]
     },
     {
@@ -114,5 +102,5 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
 }

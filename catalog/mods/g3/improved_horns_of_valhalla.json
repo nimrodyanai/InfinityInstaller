@@ -34,19 +34,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Gibberlings3/Improved_Horns_of_Valhalla/releases/download/v2/valhorn-v2.exe",
-      "github_repo": "Gibberlings3/Improved_Horns_of_Valhalla",
-      "release_tag": "v2",
-      "asset_glob": "valhorn-v2.exe",
-      "archive_type": "sfx_exe",
-      "sha256": "d5fab20afa7be8f0185a275eaf4fc49b7d1c57ec60b47a29bfbc9a08eb36150f",
-      "size_bytes": 1188432,
-      "platform_filter": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Gibberlings3/Improved_Horns_of_Valhalla/releases/download/v2/lin-valhorn-v2.tar.gz",
       "github_repo": "Gibberlings3/Improved_Horns_of_Valhalla",
       "release_tag": "v2",
@@ -55,7 +42,8 @@
       "sha256": "5c3a3b3fa8b13dd7bd36c224c81151ba27891741a964ea3a8f44d54f4256202f",
       "size_bytes": 70569,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ]
     },
     {
@@ -85,7 +73,7 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
   "tp2_aliases": [
     "valhorn"
   ]

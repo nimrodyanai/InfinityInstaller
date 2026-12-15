@@ -34,19 +34,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Spellhold-Studios/Refinements/releases/download/v3.31/refinements_windows_3.31.exe",
-      "github_repo": "Spellhold-Studios/Refinements",
-      "release_tag": "v3.31",
-      "asset_glob": "refinements_windows_3.31.exe",
-      "archive_type": "sfx_exe",
-      "sha256": "853c7cf3a2818498acb53ae4065dde02d0839a59aca935c5f25be3ec1d138633",
-      "size_bytes": 8389826,
-      "platform_filter": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Spellhold-Studios/Refinements/releases/download/v3.31/refinements_linux_3.31.zip",
       "github_repo": "Spellhold-Studios/Refinements",
       "release_tag": "v3.31",
@@ -55,7 +42,8 @@
       "sha256": "0a7ec96e5258b718a88eff2f1ba8fff4f0b23f05cb1f5c565eed593638449bf0",
       "size_bytes": 8346533,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ]
     }
   ],
@@ -277,5 +265,5 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
 }

@@ -37,19 +37,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Sebastian-c4/Qin06Kits_Rework/releases/download/v1.1.0/c4Q06KitPack-v1.1.0.exe",
-      "github_repo": "Sebastian-c4/Qin06Kits_Rework",
-      "release_tag": "v1.1.0",
-      "asset_glob": "c4Q06KitPack-v1.1.0.exe",
-      "archive_type": "sfx_exe",
-      "sha256": "6c8a6d8f2cf6d19841f99a9fcb7c821965000b4f6d23667c6c3ddcf0452d57b4",
-      "size_bytes": 1810012,
-      "platform_filter": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Sebastian-c4/Qin06Kits_Rework/releases/download/v1.1.0/lin-c4Q06KitPack-v1.1.0.zip",
       "github_repo": "Sebastian-c4/Qin06Kits_Rework",
       "release_tag": "v1.1.0",
@@ -58,7 +45,8 @@
       "sha256": "05dcc7b603264f4aea721af9bdcb4080a4b623a49f0e93600fcca18d09d140ed",
       "size_bytes": 744719,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ]
     },
     {
@@ -81,5 +69,5 @@
   "components": [],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
 }

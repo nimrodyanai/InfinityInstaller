@@ -715,6 +715,130 @@ mod tests {
         }
     }
 
+    /// Wheels of Prophecy was the second live PE/MZ hit after bg1npcmusic.
+    #[test]
+    fn embedded_wheels_windows_uses_lin_tar_gz() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let mod_entry = bundle
+            .mods
+            .iter()
+            .find(|m| m.get("id").and_then(|v| v.as_str()) == Some("wheels"))
+            .expect("wheels must be in the embedded catalog");
+        let sources = mod_entry
+            .get("sources")
+            .and_then(|v| v.as_array())
+            .expect("wheels sources");
+        let windows: Vec<&Value> = sources
+            .iter()
+            .filter(|s| {
+                s.get("platform_filter")
+                    .and_then(|v| v.as_array())
+                    .map(|arr| {
+                        arr.iter()
+                            .filter_map(|x| x.as_str())
+                            .any(|p| p.eq_ignore_ascii_case("windows"))
+                    })
+                    .unwrap_or(false)
+            })
+            .collect();
+        assert!(!windows.is_empty(), "wheels must advertise a Windows source");
+        for src in &windows {
+            let url = src.get("url").and_then(|v| v.as_str()).unwrap_or("");
+            let archive = src
+                .get("archive_type")
+                .and_then(|v| v.as_str())
+                .unwrap_or("");
+            assert!(
+                url.contains("lin-wheels-v8.5.tar.gz") && archive.eq_ignore_ascii_case("tar_gz"),
+                "Windows wheels must pin lin-wheels-v8.5.tar.gz (tar_gz), not a PE .exe; got url={url} archive_type={archive}"
+            );
+            assert!(!url.ends_with(".exe"), "Windows wheels must not pin wheels-v8.5.exe: {url}");
+        }
+    }
+
+    /// Bulk PE re-pin regression: when a mod has an extractable lin-/linux archive,
+    /// Windows must not still pin a .exe / sfx_exe.
+    #[test]
+    fn embedded_windows_exe_not_kept_when_lin_or_linux_archive_exists() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let mut offenders: Vec<String> = Vec::new();
+        for mod_entry in &bundle.mods {
+            let Some(id) = mod_entry.get("id").and_then(|v| v.as_str()) else {
+                continue;
+            };
+            let Some(sources) = mod_entry.get("sources").and_then(|v| v.as_array()) else {
+                continue;
+            };
+            let has_extractable_lin_or_linux = sources.iter().any(|s| {
+                let url = s.get("url").and_then(|v| v.as_str()).unwrap_or("").to_ascii_lowercase();
+                let glob = s
+                    .get("asset_glob")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("")
+                    .to_ascii_lowercase();
+                let name = if glob.is_empty() { url.as_str() } else { glob.as_str() };
+                let archive = s
+                    .get("archive_type")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("")
+                    .to_ascii_lowercase();
+                let extractable = matches!(
+                    archive.as_str(),
+                    "zip" | "tar_gz" | "tgz" | "seven_zip" | "7z"
+                ) || name.ends_with(".zip")
+                    || name.ends_with(".tar.gz")
+                    || name.ends_with(".tgz")
+                    || name.ends_with(".7z");
+                extractable
+                    && (name.starts_with("lin-")
+                        || name.contains("_linux_")
+                        || url.contains("/lin-")
+                        || url.contains("_linux_"))
+            });
+            if !has_extractable_lin_or_linux {
+                continue;
+            }
+            for s in sources {
+                let pf = s
+                    .get("platform_filter")
+                    .and_then(|v| v.as_array())
+                    .map(|arr| {
+                        arr.iter()
+                            .filter_map(|x| x.as_str())
+                            .any(|p| p.eq_ignore_ascii_case("windows"))
+                    })
+                    .unwrap_or(false);
+                // Unfiltered sources also apply to Windows.
+                let applies_to_windows = pf
+                    || s.get("platform_filter")
+                        .and_then(|v| v.as_array())
+                        .map(|a| a.is_empty())
+                        .unwrap_or(true);
+                if !applies_to_windows {
+                    continue;
+                }
+                let url = s.get("url").and_then(|v| v.as_str()).unwrap_or("");
+                let glob = s.get("asset_glob").and_then(|v| v.as_str()).unwrap_or("");
+                let archive = s
+                    .get("archive_type")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("")
+                    .to_ascii_lowercase();
+                let is_exe = archive == "sfx_exe"
+                    || archive == "exe"
+                    || url.to_ascii_lowercase().ends_with(".exe")
+                    || glob.to_ascii_lowercase().ends_with(".exe");
+                if is_exe {
+                    offenders.push(format!("{id}: {glob} ({url})"));
+                }
+            }
+        }
+        assert!(
+            offenders.is_empty(),
+            "Windows must not pin PE/.exe when a lin-/linux extractable archive exists: {offenders:?}"
+        );
+    }
+
     #[test]
     fn active_copy_bgee_hides_bg2_and_eet_only() {
         assert!(supports_active_copy(

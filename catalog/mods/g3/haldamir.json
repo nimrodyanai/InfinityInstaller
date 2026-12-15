@@ -34,19 +34,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Gibberlings3/Haldamir/releases/download/v4/haldamir-v4.exe",
-      "github_repo": "Gibberlings3/Haldamir",
-      "release_tag": "v4",
-      "asset_glob": "haldamir-v4.exe",
-      "archive_type": "sfx_exe",
-      "sha256": "14e66bcd21592f6fe514652d10e216dda7b5eb084e36d1f168fd86fe393c6ee0",
-      "size_bytes": 4059438,
-      "platform_filter": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Gibberlings3/Haldamir/releases/download/v4/lin-haldamir-v4.tar.gz",
       "github_repo": "Gibberlings3/Haldamir",
       "release_tag": "v4",
@@ -55,7 +42,8 @@
       "sha256": "bbe9d3ecfbbc24b56042aff633183a9febe934660cd309632796aa68aa5f6baf",
       "size_bytes": 2260765,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ]
     },
     {
@@ -85,5 +73,5 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
 }

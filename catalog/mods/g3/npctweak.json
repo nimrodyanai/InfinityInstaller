@@ -34,19 +34,6 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Gibberlings3/NPCTweak/releases/download/v7/npc_tweak-v7.exe",
-      "github_repo": "Gibberlings3/NPCTweak",
-      "release_tag": "v7",
-      "asset_glob": "npc_tweak-v7.exe",
-      "archive_type": "sfx_exe",
-      "sha256": "17cfcee9cc1222c00a712de92053c1a05751fa7c8f40839faa3414981fe9daaf",
-      "size_bytes": 1807567,
-      "platform_filter": [
-        "windows"
-      ]
-    },
-    {
-      "kind": "github_release",
       "url": "https://github.com/Gibberlings3/NPCTweak/releases/download/v7/lin-npc_tweak-v7.tar.gz",
       "github_repo": "Gibberlings3/NPCTweak",
       "release_tag": "v7",
@@ -55,7 +42,8 @@
       "sha256": "714d70d7b33d70f5bc21f33446815e3514f22d4db7cff9e83e7e7364fc7edc6e",
       "size_bytes": 83834,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ]
     },
     {
@@ -97,7 +85,7 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
   "tp2_aliases": [
     "npc_tweak"
   ]
