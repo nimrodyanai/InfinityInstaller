@@ -540,7 +540,7 @@ pub struct WeiduRunResult {
 pub struct InstallFailure {
     /// Catalog mod id that failed, or `weidu` for tool/binary failures.
     pub mod_id: String,
-    /// `antivirus` | `waf` | `download` | `extract` | `path` | `weidu` | `conflict` | `other`
+    /// `antivirus` | `waf` | `download` | `extract` | `path` | `weidu` | `weidu_fatal` | `conflict` | `other`
     pub kind: String,
     pub message: String,
     pub suggestions: Vec<String>,
@@ -627,20 +627,128 @@ pub struct UninstallRunResult {
     pub remaining_mod_ids: Vec<String>,
 }
 
+/// Strip `[weidu:stdout]` / `[weidu:stderr]` prefixes from streamed log lines.
+pub fn strip_weidu_stream_prefix(line: &str) -> &str {
+    let trimmed = line.trim_start();
+    for prefix in ["[weidu:stdout] ", "[weidu:stderr] ", "[weidu:stdout]", "[weidu:stderr]"] {
+        if let Some(rest) = trimmed.strip_prefix(prefix) {
+            return rest.trim_start();
+        }
+    }
+    trimmed
+}
+
+/// True when WeiDU stdio/debug shows an OCaml fatal (`Sys_error` / `Fatal error: exception`).
+pub fn looks_like_weidu_fatal(text: &str) -> bool {
+    let lower = text.to_ascii_lowercase();
+    lower.contains("fatal error: exception") || lower.contains("sys_error")
+}
+
+/// True when the failure text marks a partial / half-installed Active copy.
+pub fn looks_like_partial_weidu_install(text: &str) -> bool {
+    let lower = text.to_ascii_lowercase();
+    lower.contains("partial install")
+        || lower.contains("weidu.log already lists")
+        || lower.contains("half-installed")
+        || lower.contains("half-eet")
+}
+
+/// Pull a short excerpt around WeiDU OCaml fatals for failure UI / solutions.
+///
+/// Prefers lines near `Fatal error: exception` / `Sys_error`, including nearby
+/// game-data warnings (for example `BG1801.ARE` / missing `.cre`).
+pub fn extract_weidu_fatal_excerpt(stdio: &str) -> Option<String> {
+    let lines: Vec<&str> = stdio.lines().collect();
+    let mut hit_idxs: Vec<usize> = Vec::new();
+    for (i, line) in lines.iter().enumerate() {
+        let bare = strip_weidu_stream_prefix(line);
+        if looks_like_weidu_fatal(bare) {
+            hit_idxs.push(i);
+        }
+    }
+    if hit_idxs.is_empty() {
+        return None;
+    }
+    let first = hit_idxs[0];
+    let last = *hit_idxs.last().unwrap_or(&first);
+    // Include a few preceding context lines (ARE/CRE warnings often land just above).
+    let start = first.saturating_sub(3);
+    let end = (last + 1).min(lines.len());
+    let mut selected: Vec<String> = Vec::new();
+    for line in &lines[start..end] {
+        let bare = strip_weidu_stream_prefix(line).trim();
+        if bare.is_empty() {
+            continue;
+        }
+        selected.push(bare.to_string());
+    }
+    if selected.is_empty() {
+        return None;
+    }
+    let mut out = selected.join("\n");
+    const MAX: usize = 800;
+    if out.len() > MAX {
+        out.truncate(MAX);
+        out.push('…');
+    }
+    Some(out)
+}
+
+/// Whether `game_dir/WeiDU.log` already lists `mod_id` (case-insensitive stem/folder).
+pub fn weidu_log_lists_mod(game_dir: &Path, mod_id: &str) -> bool {
+    let log_path = game_dir.join("WeiDU.log");
+    let Ok(snap) = crate::weidulog::parse_weidu_log(&log_path) else {
+        return false;
+    };
+    let want = mod_id.to_ascii_lowercase();
+    snap.components.iter().any(|c| {
+        c.mod_id.eq_ignore_ascii_case(&want)
+            || crate::weidulog::tp2_folder(&c.tp2_path)
+                .map(|f| f.eq_ignore_ascii_case(&want))
+                .unwrap_or(false)
+    })
+}
+
+/// Build the user-facing WeiDU failure message, attaching fatal excerpt + partial-install note.
+pub fn enrich_weidu_failure_message(
+    mod_id: &str,
+    exit_detail: &str,
+    stdio_dump: &str,
+    game_dir: &Path,
+) -> String {
+    let mut detail = format!(
+        "WeiDU failed for `{mod_id}` ({exit_detail}). See logs under bgmm-data/logs/."
+    );
+    if let Some(excerpt) = extract_weidu_fatal_excerpt(stdio_dump) {
+        detail.push_str("\n\nFatal excerpt:\n");
+        detail.push_str(&excerpt);
+    }
+    if weidu_log_lists_mod(game_dir, mod_id) {
+        detail.push_str(&format!(
+            "\n\nPartial install detected: WeiDU.log already lists `{mod_id}` after this non-zero exit. \
+             The Active copy may be half-installed/inconsistent. Prefer Abort and Restore snapshot — Retry is unsafe."
+        ));
+    }
+    detail
+}
+
 /// Classify a WeiDU uninstall exit into the same failure shape used by install recovery UX.
 pub fn classify_uninstall_exit(mod_id: &str, exit_code: Option<i32>, detail: &str) -> InstallFailure {
     let message = format!(
         "WeiDU uninstall failed for `{mod_id}` (exit={exit_code:?}). {detail}"
     );
     let mut failure = classify_install_failure(&BgmmError::msg(&message), mod_id);
-    failure.kind = "weidu".into();
+    // Preserve distinct fatal classification; otherwise mark as ordinary WeiDU uninstall.
+    if failure.kind != "weidu_fatal" {
+        failure.kind = "weidu".into();
+    }
     failure.exit_code = exit_code;
     if failure.suggestions.is_empty() {
         failure.suggestions = vec![
             "Open Logs for the WeiDU uninstall debug / stdio output for this mod.".into(),
             "Skip this uninstall and continue with remaining mods, retry after fixing the issue, or abort the run.".into(),
         ];
-    } else {
+    } else if failure.kind != "weidu_fatal" {
         failure.suggestions.push(
             "Skip this uninstall to continue with remaining mods (and install, if this was a reinstall), or abort the whole run.".into(),
         );
@@ -760,6 +868,39 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
             );
         }
         ("download", tips)
+    } else if looks_like_weidu_fatal(&message) || looks_like_partial_weidu_install(&lower) {
+        // OCaml fatal / partial WeiDU.log — game-data crash, not SoD path tips or mod conflict.
+        let mut tips = Vec::new();
+        if let Some(excerpt) = extract_weidu_fatal_excerpt(&message) {
+            tips.push(format!(
+                "WeiDU fatal (game data), not a typical mod conflict: {excerpt}"
+            ));
+        } else {
+            tips.push(
+                "WeiDU hit a fatal OCaml exception (Sys_error / Fatal error: exception) — this is a game-data / WeiDU crash, not a typical mod-order conflict.".into(),
+            );
+        }
+        tips.push(
+            "Abort the install and use Restore snapshot (or equivalent). Do not keep Retrying on a half-installed Active copy.".into(),
+        );
+        if looks_like_partial_weidu_install(&lower) {
+            tips.push(
+                "WeiDU.log already lists this mod after a non-zero exit — the Active copy may be half-EET'd / inconsistent. Prefer Abort + Restore; Retry is unsafe.".into(),
+            );
+        } else {
+            tips.push(
+                "If WeiDU.log lists this mod after the failure, treat it as a partial install: Abort + Restore rather than Retry.".into(),
+            );
+        }
+        if let Some(code) = exit_code_from_message(&message) {
+            tips.push(format!(
+                "WeiDU exited with code {code}; the fatal excerpt above matters more than the exit code alone."
+            ));
+        }
+        tips.push(
+            "Open Logs for the full weidu_*_stdio.log / .debug if you need more context.".into(),
+        );
+        ("weidu_fatal", tips)
     } else if lower.contains("eet needs a bg:ee")
         || lower.contains("eet bg:ee copy")
         || lower.contains("sodcin05.wbm")
@@ -1585,7 +1726,7 @@ pub fn run_plan(
             paths
                 .logs_dir()
                 .join(format!("weidu_{}_stdio.log", batch.mod_id)),
-            stdio_dump,
+            &stdio_dump,
         );
         executed.push(WeiduExecStatus {
             mod_id: batch.mod_id.clone(),
@@ -1595,9 +1736,11 @@ pub fn run_plan(
             message: message.clone(),
         });
         if code != Some(0) {
-            let error = BgmmError::msg(format!(
-                "WeiDU failed for `{}` ({message}). See logs under bgmm-data/logs/.",
-                batch.mod_id
+            let error = BgmmError::msg(enrich_weidu_failure_message(
+                &batch.mod_id,
+                &message,
+                &stdio_dump,
+                &plan.game_dir,
             ));
             let remaining_mod_ids: Vec<String> = plan.batches[idx + 1..]
                 .iter()
@@ -2540,7 +2683,15 @@ pub fn uninstall_mods(
             message: message.clone(),
         });
         if code != Some(0) {
-            let failure = classify_uninstall_exit(&mod_id, code, &message);
+            let detail = {
+                let mut detail = message.clone();
+                if let Some(excerpt) = extract_weidu_fatal_excerpt(&stdio_dump) {
+                    detail.push_str("\n\nFatal excerpt:\n");
+                    detail.push_str(&excerpt);
+                }
+                detail
+            };
+            let failure = classify_uninstall_exit(&mod_id, code, &detail);
             let remaining_mod_ids = queue_ids[idx + 1..].to_vec();
             let summary = format!(
                 "Uninstall stopped on `{}`. {} mod(s) left unattempted. See Logs.",
@@ -3333,5 +3484,116 @@ mod tests {
             .iter()
             .any(|s| s.to_ascii_lowercase().contains("args-list")
                 || s.to_ascii_lowercase().contains("end_of_file")));
+    }
+
+    #[test]
+    fn extract_weidu_fatal_excerpt_from_eet_sys_error_sample() {
+        let stdio = r#"[weidu:stdout] Copying and patching 1 file ...
+[weidu:stdout] BG1801.ARE issue: Rest Spawn creature file does not exist (��.cre)! Nulling...
+[weidu:stdout] Fatal error: exception Sys_error("Invalid argument")
+[weidu:stderr] WeiDU ending
+"#;
+        let excerpt = extract_weidu_fatal_excerpt(stdio).expect("excerpt");
+        let lower = excerpt.to_ascii_lowercase();
+        assert!(lower.contains("bg1801.are"), "missing ARE context: {excerpt}");
+        assert!(lower.contains("sys_error"), "missing Sys_error: {excerpt}");
+        assert!(
+            lower.contains("fatal error: exception"),
+            "missing Fatal error: {excerpt}"
+        );
+        assert!(
+            !excerpt.contains("[weidu:stdout]"),
+            "should strip stream prefixes: {excerpt}"
+        );
+    }
+
+    #[test]
+    fn classify_eet_sys_error_is_weidu_fatal_not_conflict() {
+        let detail = enrich_weidu_failure_message(
+            "eet",
+            "exit=Some(2) stdout_bytes=400 stderr_bytes=20",
+            r#"[weidu:stdout] BG1801.ARE issue: Rest Spawn creature file does not exist (xx.cre)! Nulling...
+[weidu:stdout] Fatal error: exception Sys_error("Invalid argument")
+"#,
+            Path::new("/tmp/no-such-game-dir-for-weidu-log"),
+        );
+        assert!(detail.to_ascii_lowercase().contains("sys_error"));
+        assert!(detail.contains("BG1801.ARE"));
+
+        let f = classify_install_failure(&BgmmError::msg(&detail), "eet");
+        assert_eq!(f.kind, "weidu_fatal");
+        assert_eq!(f.exit_code, Some(2));
+        let tips = f.suggestions.join("\n").to_ascii_lowercase();
+        assert!(
+            tips.contains("abort") && tips.contains("restore"),
+            "must prefer Abort + Restore: {:?}",
+            f.suggestions
+        );
+        assert!(
+            tips.contains("retry")
+                && (tips.contains("unsafe") || tips.contains("do not") || tips.contains("half")),
+            "must discourage Retry: {:?}",
+            f.suggestions
+        );
+        assert!(
+            !tips.contains("another mod conflict"),
+            "must not look like generic mod conflict: {:?}",
+            f.suggestions
+        );
+        assert!(
+            tips.contains("bg1801") || tips.contains("sys_error") || tips.contains("fatal"),
+            "solutions should surface fatal excerpt: {:?}",
+            f.suggestions
+        );
+    }
+
+    #[test]
+    fn classify_partial_eet_in_weidu_log_prefers_abort() {
+        let base = temp_dir().join(format!("bgmm-partial-eet-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&base).unwrap();
+        fs::write(
+            base.join("WeiDU.log"),
+            "// Log of Currently Installed WeiDU Mods\n\
+             ~EET/EET.TP2~ #0 #0 // EET core (resource importation)\n",
+        )
+        .unwrap();
+        assert!(weidu_log_lists_mod(&base, "eet"));
+        assert!(!weidu_log_lists_mod(&base, "cdtweaks"));
+
+        let detail = enrich_weidu_failure_message(
+            "eet",
+            "exit=Some(2) stdout_bytes=10 stderr_bytes=0",
+            "[weidu:stdout] Fatal error: exception Sys_error(\"Invalid argument\")\n",
+            &base,
+        );
+        assert!(
+            detail.to_ascii_lowercase().contains("partial install"),
+            "expected partial note: {detail}"
+        );
+        let f = classify_install_failure(&BgmmError::msg(&detail), "eet");
+        assert_eq!(f.kind, "weidu_fatal");
+        let tips = f.suggestions.join("\n").to_ascii_lowercase();
+        assert!(
+            tips.contains("half-eet") || tips.contains("weidu.log already lists"),
+            "partial guidance missing: {:?}",
+            f.suggestions
+        );
+        assert!(tips.contains("abort") && tips.contains("restore"));
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn ordinary_weidu_exit_still_conflict_style_tips() {
+        let f = classify_install_failure(
+            &BgmmError::msg(
+                "WeiDU failed for `cdtweaks` (exit=Some(2) stdout_bytes=1 stderr_bytes=0). See logs under bgmm-data/logs/.",
+            ),
+            "cdtweaks",
+        );
+        assert_eq!(f.kind, "weidu");
+        assert!(f
+            .suggestions
+            .iter()
+            .any(|s| s.to_ascii_lowercase().contains("mod conflict")));
     }
 }

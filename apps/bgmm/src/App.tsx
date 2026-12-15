@@ -669,7 +669,7 @@ function FailureActionModal({
         <div className="modal-footer">
           <button
             type="button"
-            className="danger"
+            className={failure.kind === "weidu_fatal" ? "primary" : "danger"}
             disabled={busy}
             onClick={onAbort}
           >
@@ -686,7 +686,9 @@ function FailureActionModal({
           {onRestoreSnapshot && (
             <button
               type="button"
-              className="secondary"
+              className={
+                failure.kind === "weidu_fatal" ? "primary" : "secondary"
+              }
               disabled={busy}
               onClick={onRestoreSnapshot}
             >
@@ -695,7 +697,7 @@ function FailureActionModal({
           )}
           <button
             type="button"
-            className="primary"
+            className={failure.kind === "weidu_fatal" ? "secondary" : "primary"}
             disabled={busy}
             onClick={onRetry}
           >
@@ -3351,14 +3353,18 @@ function App() {
               : installFailure.failure.kind === "waf" ||
                   installFailure.failure.browser_assist
                 ? `Download blocked (host/WAF): ${modLabel(installFailure.failure.mod_id)}`
-                : `Install failed: ${modLabel(installFailure.failure.mod_id)}`
+                : installFailure.failure.kind === "weidu_fatal"
+                  ? `WeiDU fatal (game data): ${modLabel(installFailure.failure.mod_id)}`
+                  : `Install failed: ${modLabel(installFailure.failure.mod_id)}`
           }
           hint={
             installFailure.failure.antivirus
               ? avBlockHint(installFailure.failure.message)
               : installFailure.failure.browser_assist
                 ? "Automated download hit a bot-check page. Open the official page, import the finished download (SHA-256 verified), or Abort / Skip / Try again."
-                : "Installation stopped on this mod. Choose how to continue."
+                : installFailure.failure.kind === "weidu_fatal"
+                  ? "WeiDU crashed with a fatal game-data error (Sys_error / OCaml exception). Prefer Abort + Restore snapshot — Retry is unsafe if the Active copy is already half-installed (for example half-EET’d)."
+                  : "Installation stopped on this mod. Choose how to continue."
           }
           failure={installFailure.failure}
           sessionHints={
