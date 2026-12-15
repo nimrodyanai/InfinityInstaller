@@ -1058,6 +1058,7 @@ button.linkish {
 }
 
 .ipd-status-downloading,
+.ipd-status-extracting,
 .ipd-status-installing {
   color: var(--ink);
 }
@@ -1069,6 +1070,38 @@ button.linkish {
 .ipd-progress {
   display: grid;
   gap: 0.15rem;
+}
+
+.ipd-dual-bars {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.ipd-mini {
+  display: grid;
+  grid-template-columns: 3.6rem 1fr;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.ipd-mini-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ipd-mini-idle .ipd-bar {
+  opacity: 0.35;
+}
+
+.ipd-mini-extract .ipd-bar-fill {
+  background: var(--ok);
+  opacity: 0.85;
+}
+
+.ipd-bar-empty {
+  background: color-mix(in srgb, var(--muted) 18%, transparent);
 }
 
 .ipd-bar-indeterminate {

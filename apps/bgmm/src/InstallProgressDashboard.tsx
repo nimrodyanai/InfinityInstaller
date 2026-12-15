@@ -1,10 +1,12 @@
 import { memo, useEffect, useRef } from "react";
 import {
+  downloadBarPercent,
+  extractBarPercent,
   formatDownloadBytes,
   installProgressCounts,
   isIndeterminateDownload,
+  isIndeterminateExtract,
   phaseLabel,
-  progressBarPercent,
   type InstallProgressState,
   type ModProgressItem,
 } from "./downloadProgress";
@@ -43,6 +45,60 @@ function OverallBar({
   );
 }
 
+function MiniBar({
+  label,
+  percent,
+  indeterminate,
+  kind,
+}: {
+  label: string;
+  percent: number | null;
+  indeterminate: boolean;
+  kind: "download" | "extract";
+}) {
+  if (percent != null) {
+    return (
+      <div className={`ipd-mini ipd-mini-${kind}`}>
+        <span className="ipd-mini-label">{label}</span>
+        <div
+          className="ipd-bar"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={percent}
+          aria-label={label}
+        >
+          <div className="ipd-bar-fill" style={{ width: `${percent}%` }} />
+        </div>
+      </div>
+    );
+  }
+  if (indeterminate) {
+    return (
+      <div className={`ipd-mini ipd-mini-${kind}`}>
+        <span className="ipd-mini-label">{label}</span>
+        <div
+          className="ipd-bar ipd-bar-indeterminate"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label={label}
+        >
+          <div className="ipd-bar-fill ipd-bar-fill-pulse" />
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className={`ipd-mini ipd-mini-${kind} ipd-mini-idle`}>
+      <span className="ipd-mini-label">{label}</span>
+      <div className="ipd-bar ipd-bar-empty" aria-hidden="true">
+        <div className="ipd-bar-fill" style={{ width: "0%" }} />
+      </div>
+    </div>
+  );
+}
+
 function ModRow({
   item,
   displayName,
@@ -54,10 +110,22 @@ function ModRow({
   isActive: boolean;
   rowRef?: (el: HTMLDivElement | null) => void;
 }) {
-  const barPct = progressBarPercent(item);
-  const indeterminate = isIndeterminateDownload(item);
+  const dlPct = downloadBarPercent(item);
+  const exPct = extractBarPercent(item);
+  const dlIndeterminate = isIndeterminateDownload(item);
+  const exIndeterminate = isIndeterminateExtract(item);
   const bytes = formatDownloadBytes(item);
   const status = phaseLabel(item.phase);
+  const showDual =
+    item.phase === "downloading" ||
+    item.phase === "extracting" ||
+    item.phase === "downloaded" ||
+    item.phase === "installing" ||
+    item.phase === "installed" ||
+    dlPct != null ||
+    dlIndeterminate ||
+    exPct != null ||
+    exIndeterminate;
 
   return (
     <div
@@ -77,26 +145,20 @@ function ModRow({
         {status}
       </div>
       <div className="ipd-progress">
-        {barPct != null ? (
-          <div
-            className="ipd-bar"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={barPct}
-            aria-label={`${displayName} ${status}`}
-          >
-            <div className="ipd-bar-fill" style={{ width: `${barPct}%` }} />
-          </div>
-        ) : indeterminate ? (
-          <div
-            className="ipd-bar ipd-bar-indeterminate"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={`${displayName} ${status}`}
-          >
-            <div className="ipd-bar-fill ipd-bar-fill-pulse" />
+        {showDual ? (
+          <div className="ipd-dual-bars">
+            <MiniBar
+              label="download"
+              percent={dlPct}
+              indeterminate={dlIndeterminate}
+              kind="download"
+            />
+            <MiniBar
+              label="extract"
+              percent={exPct}
+              indeterminate={exIndeterminate}
+              kind="extract"
+            />
           </div>
         ) : (
           <div className="ipd-phase-text muted">{status}</div>
@@ -110,8 +172,9 @@ function ModRow({
 /**
  * Dashboard above the WeiDU / log console:
  * overall summary → per-mod phase rows (logs stay below in the parent).
- * Per-mod list stays in Resolve-stage install order (same as WeiDU) for
- * queued, active, and completed rows — not alphabetical / finish-time.
+ * Per-mod list is a circular queue over Resolve-stage install_order: finished
+ * prepare/install rows move to the bottom; when every mod finishes a phase the
+ * visible order matches the original install sequence again.
  */
 export const InstallProgressDashboard = memo(function InstallProgressDashboard({
   state,

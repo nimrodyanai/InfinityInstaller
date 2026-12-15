@@ -3,12 +3,17 @@ import {
   applyInstallProgressLine,
   buildInstallFailurePending,
   continueInstallProgress,
+  downloadBarPercent,
+  extractBarPercent,
   installProgressCounts,
   isIndeterminateDownload,
+  isIndeterminateExtract,
   markModFailed,
+  moveItemToBottom,
   orderIdsByInstallPlan,
   progressBarPercent,
   seedInstallProgress,
+  shouldMoveToBottomOnPhaseChange,
   stripLiveTs,
 } from "./downloadProgress.ts";
 
@@ -35,67 +40,124 @@ assert.deepEqual(
   "ids missing from plan append in input order",
 );
 
+assert.equal(shouldMoveToBottomOnPhaseChange("downloading", "downloaded"), true);
+assert.equal(shouldMoveToBottomOnPhaseChange("extracting", "downloaded"), true);
+assert.equal(shouldMoveToBottomOnPhaseChange("queued", "downloading"), false);
+assert.equal(shouldMoveToBottomOnPhaseChange("downloading", "extracting"), false);
+assert.equal(shouldMoveToBottomOnPhaseChange("installing", "installed"), true);
+assert.equal(shouldMoveToBottomOnPhaseChange("downloaded", "installing"), false);
+assert.equal(shouldMoveToBottomOnPhaseChange("downloaded", "downloaded"), false);
+
+assert.deepEqual(
+  moveItemToBottom(
+    [
+      { id: "a", archiveLabel: "", phase: "downloaded" },
+      { id: "b", archiveLabel: "", phase: "queued" },
+      { id: "c", archiveLabel: "", phase: "queued" },
+    ],
+    "a",
+  ).map((it) => it.id),
+  ["b", "c", "a"],
+);
+
 // Seed order = Resolve-stage install_order (caller responsibility).
 let state = seedInstallProgress(["zeta", "alpha", "mu"]);
 assert.deepEqual(ids(state), ["zeta", "alpha", "mu"], "seed keeps caller order");
 
-// Phase changes must not reshuffle — active/queued/completed stay put.
-state = applyInstallProgressLine(state, "Downloading [alpha · a.zip]");
+// Circular prepare: finish download+extract → bottom; all done → original order.
+state = applyInstallProgressLine(state, "Downloading [zeta · z.zip]");
 assert.deepEqual(
   ids(state),
   ["zeta", "alpha", "mu"],
   "starting download keeps install-order position",
 );
-assert.equal(state.items[1]!.phase, "downloading");
+assert.equal(state.items[0]!.phase, "downloading");
 
 state = applyInstallProgressLine(
   state,
-  "Download complete [alpha · a.zip]: ok",
+  "Download progress [zeta · z.zip]: 1.0/2.0 MB (50%)",
 );
-assert.equal(state.items.find((it) => it.id === "alpha")?.phase, "downloaded");
+assert.equal(state.items[0]!.percent, 50);
+assert.equal(downloadBarPercent(state.items[0]!), 50);
+assert.equal(extractBarPercent(state.items[0]!), null);
+
+state = applyInstallProgressLine(
+  state,
+  "Download complete [zeta · z.zip]: ok",
+);
+assert.equal(
+  state.items.find((it) => it.id === "zeta")?.phase,
+  "downloading",
+  "download complete alone is not prepare-complete",
+);
 assert.deepEqual(
   ids(state),
   ["zeta", "alpha", "mu"],
-  "finished download stays in install order (not moved to bottom / A–Z)",
+  "download complete does not rotate yet",
+);
+
+state = applyInstallProgressLine(state, "Extracting `zeta`…");
+assert.equal(state.items.find((it) => it.id === "zeta")?.phase, "extracting");
+assert.equal(isIndeterminateExtract(state.items.find((it) => it.id === "zeta")!), true);
+assert.equal(downloadBarPercent(state.items.find((it) => it.id === "zeta")!), 100);
+assert.deepEqual(ids(state), ["zeta", "alpha", "mu"], "extract start stays put");
+
+state = applyInstallProgressLine(state, "Staging `zeta` into game folder…");
+assert.equal(state.items.find((it) => it.id === "zeta")?.phase, "downloaded");
+assert.deepEqual(
+  ids(state),
+  ["alpha", "mu", "zeta"],
+  "prepare success rotates finished mod to bottom",
+);
+
+state = applyInstallProgressLine(state, "Downloading [alpha · a.zip]");
+state = applyInstallProgressLine(state, "Download complete [alpha · a.zip]: ok");
+state = applyInstallProgressLine(state, "Extracting `alpha`…");
+state = applyInstallProgressLine(state, "staged_tp2 alpha=alpha/alpha.tp2");
+assert.deepEqual(
+  ids(state),
+  ["mu", "zeta", "alpha"],
+  "second prepare success rotates again",
 );
 
 state = applyInstallProgressLine(state, "Downloading [mu · m.zip]");
-assert.deepEqual(ids(state), ["zeta", "alpha", "mu"]);
-
 state = applyInstallProgressLine(state, "Download complete [mu · m.zip]: ok");
-assert.deepEqual(ids(state), ["zeta", "alpha", "mu"]);
-
-state = applyInstallProgressLine(state, "Downloading [zeta · z.zip]");
-state = applyInstallProgressLine(state, "Download complete [zeta · z.zip]: ok");
+state = applyInstallProgressLine(state, "Extracting `mu`…");
+state = applyInstallProgressLine(state, "Staging `mu` into game folder…");
 assert.deepEqual(
   ids(state),
   ["zeta", "alpha", "mu"],
-  "all downloaded → still install order, not alphabetical or finish order",
+  "all prepared → circular queue back to original install order",
+);
+assert.ok(
+  state.items.every((it) => it.phase === "downloaded"),
+  "all rows prepared",
 );
 
-state = applyInstallProgressLine(state, "Installing `alpha`");
-assert.deepEqual(ids(state), ["zeta", "alpha", "mu"]);
-assert.equal(state.items[1]!.phase, "installing");
-
-state = applyInstallProgressLine(state, "SUCCESSFULLY INSTALLED `alpha`");
-assert.deepEqual(
-  ids(state),
-  ["zeta", "alpha", "mu"],
-  "finished install keeps install-order slot",
-);
-
-state = applyInstallProgressLine(state, "Installing `mu`");
-assert.deepEqual(ids(state), ["zeta", "alpha", "mu"]);
-state = applyInstallProgressLine(state, "SUCCESSFULLY INSTALLED `mu`");
-assert.deepEqual(ids(state), ["zeta", "alpha", "mu"]);
-
+// Circular WeiDU install: finish → bottom; all installed → original order.
 state = applyInstallProgressLine(state, "Installing `zeta`");
+assert.deepEqual(ids(state), ["zeta", "alpha", "mu"]);
+assert.equal(state.items[0]!.phase, "installing");
+
 state = applyInstallProgressLine(state, "SUCCESSFULLY INSTALLED `zeta`");
 assert.deepEqual(
   ids(state),
-  ["zeta", "alpha", "mu"],
-  "terminal rows stay in install order across the whole run",
+  ["alpha", "mu", "zeta"],
+  "finished install rotates to bottom",
 );
+
+state = applyInstallProgressLine(state, "Installing `alpha`");
+state = applyInstallProgressLine(state, "SUCCESSFULLY INSTALLED `alpha`");
+assert.deepEqual(ids(state), ["mu", "zeta", "alpha"]);
+
+state = applyInstallProgressLine(state, "Installing `mu`");
+state = applyInstallProgressLine(state, "SUCCESSFULLY INSTALLED `mu`");
+assert.deepEqual(
+  ids(state),
+  ["zeta", "alpha", "mu"],
+  "all installed → original install order again",
+);
+assert.ok(state.items.every((it) => it.phase === "installed"));
 
 // Cache hit: verifying stays downloading until Download complete (cached).
 let cacheState = seedInstallProgress(["alpha", "beta"]);
@@ -115,29 +177,39 @@ cacheState = applyInstallProgressLine(
 );
 assert.equal(
   cacheState.items.find((it) => it.id === "alpha")?.phase,
-  "downloaded",
+  "downloading",
+  "cache complete waits for extract before prepare-done",
 );
-assert.deepEqual(ids(cacheState), ["alpha", "beta"], "cache complete keeps order");
+assert.deepEqual(ids(cacheState), ["alpha", "beta"]);
+
+cacheState = applyInstallProgressLine(cacheState, "Extracting `alpha`…");
+cacheState = applyInstallProgressLine(
+  cacheState,
+  "Staging `alpha` into game folder…",
+);
+assert.equal(cacheState.items.find((it) => it.id === "alpha")?.phase, "downloaded");
+assert.deepEqual(
+  ids(cacheState),
+  ["beta", "alpha"],
+  "cache prepare rotates finished mod",
+);
 
 cacheState = applyInstallProgressLine(cacheState, "Prepare 2/2: `beta`");
 cacheState = applyInstallProgressLine(
   cacheState,
   "Downloading [beta · b.zip]",
 );
-assert.deepEqual(ids(cacheState), ["alpha", "beta"]);
-assert.equal(
-  cacheState.items.find((it) => it.id === "alpha")?.phase,
-  "downloaded",
-  "prior cache finish stays downloaded while next mod downloads",
-);
+assert.deepEqual(ids(cacheState), ["beta", "alpha"]);
 cacheState = applyInstallProgressLine(
   cacheState,
   "Download complete [beta · b.zip]: 1.0 MB → /tmp/b.zip",
 );
+cacheState = applyInstallProgressLine(cacheState, "Extracting `beta`…");
+cacheState = applyInstallProgressLine(cacheState, "staged_tp2 beta=beta/beta.tp2");
 assert.deepEqual(
-  cacheState.items.map((it) => it.id),
+  ids(cacheState),
   ["alpha", "beta"],
-  "cache then fresh still install order",
+  "cache then fresh circular back to seed order",
 );
 
 // SHA verify after complete must not regress phase.
@@ -146,14 +218,15 @@ shaState = applyInstallProgressLine(
   shaState,
   "Download complete [gamma · g.zip]: 2.0 MB → /tmp/g.zip",
 );
+shaState = applyInstallProgressLine(shaState, "Extracting `gamma`…");
 shaState = applyInstallProgressLine(
   shaState,
   "Verifying SHA-256 for [gamma · g.zip] g.zip",
 );
 assert.equal(
   shaState.items.find((it) => it.id === "gamma")?.phase,
-  "downloaded",
-  "SHA verify does not regress completed download",
+  "extracting",
+  "SHA verify does not regress extracting",
 );
 
 // Mid-prepare headline must not claim WeiDU has started.
@@ -162,6 +235,11 @@ prepHeadline = applyInstallProgressLine(prepHeadline, "Prepare 1/2: `a`");
 prepHeadline = applyInstallProgressLine(
   prepHeadline,
   "Download complete [a · a.zip]: cached (reused) → /tmp/a.zip",
+);
+prepHeadline = applyInstallProgressLine(prepHeadline, "Extracting `a`…");
+prepHeadline = applyInstallProgressLine(
+  prepHeadline,
+  "Staging `a` into game folder…",
 );
 const midPrep = installProgressCounts(prepHeadline);
 assert.match(
@@ -215,9 +293,19 @@ skipState = applyInstallProgressLine(
   skipState,
   "Download complete [a · a.zip]: cached (reused) → /tmp/a.zip",
 );
+skipState = applyInstallProgressLine(skipState, "Extracting `a`…");
+skipState = applyInstallProgressLine(
+  skipState,
+  "Staging `a` into game folder…",
+);
 skipState = applyInstallProgressLine(
   skipState,
   "Download complete [b · b.zip]: 1.0 MB → /tmp/b.zip",
+);
+skipState = applyInstallProgressLine(skipState, "Extracting `b`…");
+skipState = applyInstallProgressLine(
+  skipState,
+  "Staging `b` into game folder…",
 );
 skipState = markModFailed(skipState, "b");
 skipState = continueInstallProgress(skipState, ["a", "c"], ["b", "d"]);
@@ -225,11 +313,6 @@ assert.equal(skipState.items.find((it) => it.id === "a")?.phase, "downloaded");
 assert.equal(skipState.items.find((it) => it.id === "b")?.phase, "skipped");
 assert.equal(skipState.items.find((it) => it.id === "c")?.phase, "queued");
 assert.equal(skipState.items.find((it) => it.id === "d")?.phase, "skipped");
-assert.deepEqual(
-  ids(skipState),
-  ["a", "b", "c", "d"],
-  "Skip/continue keeps install-order rows in place",
-);
 assert.equal(
   skipState.items.filter((it) => it.phase === "downloaded").length,
   1,
@@ -242,11 +325,15 @@ retryState = applyInstallProgressLine(
   retryState,
   "Download complete [x · x.zip]: ok",
 );
+retryState = applyInstallProgressLine(retryState, "Extracting `x`…");
+retryState = applyInstallProgressLine(
+  retryState,
+  "Staging `x` into game folder…",
+);
 retryState = markModFailed(retryState, "y");
 retryState = continueInstallProgress(retryState, ["y"], []);
 assert.equal(retryState.items.find((it) => it.id === "x")?.phase, "downloaded");
 assert.equal(retryState.items.find((it) => it.id === "y")?.phase, "queued");
-assert.deepEqual(ids(retryState), ["x", "y"]);
 
 // Live byte progress must update the *current* mod (not only completion).
 let live = seedInstallProgress(["queued_mod", "live_mod", "later"]);
@@ -273,6 +360,8 @@ live = applyInstallProgressLine(
   assert.equal(row.phase, "downloading");
   assert.equal(row.percent, 25);
   assert.equal(progressBarPercent(row), 25);
+  assert.equal(downloadBarPercent(row), 25);
+  assert.equal(extractBarPercent(row), null);
   assert.equal(isIndeterminateDownload(row), false);
 }
 live = applyInstallProgressLine(
@@ -294,8 +383,18 @@ live = applyInstallProgressLine(
   live,
   "Download complete [live_mod · big.zip]: 20.0 MB → F:/mods/big.zip",
 );
+live = applyInstallProgressLine(live, "Extracting `live_mod`…");
+assert.equal(live.items.find((it) => it.id === "live_mod")?.phase, "extracting");
+assert.equal(installProgressCounts(live).activeId, "live_mod");
+live = applyInstallProgressLine(
+  live,
+  "Staging `live_mod` into game folder…",
+);
 assert.equal(live.items.find((it) => it.id === "live_mod")?.phase, "downloaded");
-assert.equal(installProgressCounts(live).activeId, null);
-assert.deepEqual(ids(live), ["queued_mod", "live_mod", "later"]);
+assert.deepEqual(
+  ids(live),
+  ["queued_mod", "later", "live_mod"],
+  "live prepare success rotates finished mod to bottom",
+);
 
 console.log("downloadProgress.pipeline.test.ts: ok");

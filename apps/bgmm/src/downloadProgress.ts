@@ -1,12 +1,19 @@
 /**
  * Install progress dashboard model.
- * Phases (user-facing): downloading → downloaded → installing → installed
- * (+ failed / skipped). Driven by existing throttled `weidu-output` lines.
+ * Phases (user-facing): downloading → extracting → downloaded → installing →
+ * installed (+ failed / skipped). Driven by existing throttled `weidu-output`
+ * lines.
+ *
+ * List order is a circular queue seeded from Resolve-stage `install_order`:
+ * when a mod finishes prepare (download+extract) or WeiDU install, it moves to
+ * the bottom. Sequential processing in that same order returns the list to the
+ * original install order once every mod finishes the phase.
  */
 
 export type ModInstallPhase =
   | "queued"
   | "downloading"
+  | "extracting"
   | "downloaded"
   | "installing"
   | "installed"
@@ -81,7 +88,7 @@ function unwrapWeiduChannel(bare: string): string {
   return bare.replace(/^\[weidu:(?:stdout|stderr)\]\s*/i, "").trim();
 }
 
-/** Phases that count as “download finished” for the overall download bar. */
+/** Phases that count as “prepare finished” for the overall download bar. */
 const DOWNLOAD_DONE: ReadonlySet<ModInstallPhase> = new Set([
   "downloaded",
   "installing",
@@ -90,10 +97,53 @@ const DOWNLOAD_DONE: ReadonlySet<ModInstallPhase> = new Set([
   "skipped",
 ]);
 
+const TERMINAL: ReadonlySet<ModInstallPhase> = new Set([
+  "installed",
+  "failed",
+  "skipped",
+]);
+
 /**
- * Per-mod rows keep seed order for the whole run (active, queued, completed).
- * Caller seeds with Resolve-stage `install_order` (same sequence WeiDU uses);
- * phase updates must not re-sort alphabetically or by finish time.
+ * Circular queue: move a mod to the bottom when it finishes prepare
+ * (download+extract → downloaded) or finishes WeiDU (installed / failed /
+ * skipped). Starting a phase does not reorder — unfinished work stays ahead.
+ */
+export function shouldMoveToBottomOnPhaseChange(
+  from: ModInstallPhase,
+  to: ModInstallPhase,
+): boolean {
+  if (from === to) return false;
+  // Prepare finished (download + extract + stage).
+  if (
+    to === "downloaded" &&
+    from !== "downloaded" &&
+    from !== "installing" &&
+    !TERMINAL.has(from)
+  ) {
+    return true;
+  }
+  // Install (or abort) phase finished.
+  if (TERMINAL.has(to) && !TERMINAL.has(from)) {
+    return true;
+  }
+  return false;
+}
+
+export function moveItemToBottom(
+  items: ModProgressItem[],
+  id: string,
+): ModProgressItem[] {
+  const idx = items.findIndex((it) => it.id === id);
+  if (idx < 0 || idx === items.length - 1) return items;
+  const next = items.slice();
+  const [row] = next.splice(idx, 1);
+  next.push(row!);
+  return next;
+}
+
+/**
+ * Upsert a row; rotate to bottom on prepare/install completion so the list
+ * stays a circular queue over install_order (not A–Z).
  */
 function upsertItem(
   prev: InstallProgressState,
@@ -111,7 +161,7 @@ function upsertItem(
         } satisfies ModProgressItem);
 
   const merged: ModProgressItem = { ...existing, ...patch };
-  const items =
+  let items =
     idx >= 0
       ? (() => {
           const next = prev.items.slice();
@@ -119,6 +169,10 @@ function upsertItem(
           return next;
         })()
       : [...prev.items, merged];
+
+  if (shouldMoveToBottomOnPhaseChange(existing.phase, merged.phase)) {
+    items = moveItemToBottom(items, id);
+  }
 
   return {
     ...prev,
@@ -177,9 +231,10 @@ export function applyInstallProgressLine(
     const prepareTotal = Number(m[2]);
     const id = m[3]!;
     const existing = prev.items.find((it) => it.id === id);
-    // Don't regress past downloading once bytes are flowing.
+    // Don't regress past an in-flight / finished prepare or install phase.
     const phase: ModInstallPhase =
       existing?.phase === "downloading" ||
+      existing?.phase === "extracting" ||
       existing?.phase === "downloaded" ||
       existing?.phase === "installing" ||
       existing?.phase === "installed"
@@ -244,10 +299,27 @@ export function applyInstallProgressLine(
   m = RE_COMPLETE.exec(bare);
   if (m) {
     const { id, archive } = parseProgressLabel(m[1]!);
+    const existing = prev.items.find((it) => it.id === id);
+    // Bytes are done; extract still pending — do not mark prepare-complete yet
+    // (circular rotate waits for extract/stage success → downloaded).
+    if (
+      existing?.phase === "extracting" ||
+      existing?.phase === "downloaded" ||
+      existing?.phase === "installing" ||
+      existing?.phase === "installed"
+    ) {
+      return {
+        ...upsertItem(prev, id, {
+          archiveLabel: withArchive(prev.items, id, archive),
+          percent: 100,
+        }),
+        active: true,
+      };
+    }
     return {
       ...upsertItem(prev, id, {
         archiveLabel: withArchive(prev.items, id, archive),
-        phase: "downloaded",
+        phase: "downloading",
         percent: 100,
       }),
       active: true,
@@ -274,6 +346,7 @@ export function applyInstallProgressLine(
     const existing = prev.items.find((it) => it.id === id);
     // Hash after a finished download must not regress the row to downloading.
     const phase: ModInstallPhase =
+      existing?.phase === "extracting" ||
       existing?.phase === "downloaded" ||
       existing?.phase === "installing" ||
       existing?.phase === "installed"
@@ -283,6 +356,7 @@ export function applyInstallProgressLine(
       ...upsertItem(prev, id, {
         archiveLabel: withArchive(prev.items, id, archive),
         phase,
+        percent: phase === "downloading" ? existing?.percent : 100,
       }),
       active: true,
     };
@@ -290,10 +364,9 @@ export function applyInstallProgressLine(
 
   m = RE_EXTRACTING.exec(bare);
   if (m) {
-    // Extract is post-download prep; surface as downloaded until WeiDU starts.
     return {
       ...upsertItem(prev, m[1]!, {
-        phase: "downloaded",
+        phase: "extracting",
         percent: 100,
       }),
       active: true,
@@ -302,6 +375,7 @@ export function applyInstallProgressLine(
 
   m = RE_STAGING.exec(bare);
   if (m) {
+    // Staging means extract succeeded — prepare complete → rotate to bottom.
     return {
       ...upsertItem(prev, m[1]!, {
         phase: "downloaded",
@@ -448,6 +522,7 @@ export function continueInstallProgress(
     if (
       existing.phase === "failed" ||
       existing.phase === "downloading" ||
+      existing.phase === "extracting" ||
       existing.phase === "installing"
     ) {
       next = upsertItem(next, id, {
@@ -470,6 +545,7 @@ export function markRemainingSkipped(
     if (
       it.phase === "queued" ||
       it.phase === "downloading" ||
+      it.phase === "extracting" ||
       it.phase === "installing"
     ) {
       next = upsertItem(next, it.id, { phase: "skipped" });
@@ -491,6 +567,8 @@ export function phaseLabel(phase: ModInstallPhase): string {
       return "queued";
     case "downloading":
       return "downloading";
+    case "extracting":
+      return "extracting";
     case "downloaded":
       return "downloaded";
     case "installing":
@@ -506,24 +584,48 @@ export function phaseLabel(phase: ModInstallPhase): string {
   }
 }
 
-/** Progress bar fill when we have real download %; otherwise null (show text only). */
-export function progressBarPercent(item: ModProgressItem): number | null {
+/**
+ * Download bar fill (0–100), or null when the download slot should stay empty /
+ * text-only. Indeterminate download uses `isIndeterminateDownload` instead.
+ */
+export function downloadBarPercent(item: ModProgressItem): number | null {
   if (item.phase === "downloading" && typeof item.percent === "number") {
     return item.percent;
   }
+  if (
+    item.phase === "extracting" ||
+    item.phase === "downloaded" ||
+    item.phase === "installing" ||
+    item.phase === "installed"
+  ) {
+    return 100;
+  }
+  return null;
+}
+
+/**
+ * Extract bar fill. Indeterminate while extracting (no byte events yet);
+ * full once prepare finished. Null while still queued / downloading.
+ */
+export function extractBarPercent(item: ModProgressItem): number | null {
   if (
     item.phase === "downloaded" ||
     item.phase === "installing" ||
     item.phase === "installed"
   ) {
-    // Full bar as a quiet “this step is complete / underway” cue only when
-    // we already finished download; installing has no byte progress.
-    if (item.phase === "downloaded" || item.phase === "installed") {
-      return 100;
-    }
-    return null;
+    return 100;
   }
   return null;
+}
+
+/** True when the extract bar should pulse (extract in progress, no %). */
+export function isIndeterminateExtract(item: ModProgressItem): boolean {
+  return item.phase === "extracting";
+}
+
+/** @deprecated Prefer downloadBarPercent — kept for older call sites / tests. */
+export function progressBarPercent(item: ModProgressItem): number | null {
+  return downloadBarPercent(item);
 }
 
 /** True when the row is actively downloading but has no byte % yet (cache verify / unknown size). */
@@ -570,6 +672,7 @@ export function installProgressCounts(state: InstallProgressState): {
   );
   const queued = mods.filter((it) => it.phase === "queued").length;
   const downloading = mods.filter((it) => it.phase === "downloading").length;
+  const extracting = mods.filter((it) => it.phase === "extracting").length;
   const downloaded = mods.filter((it) => it.phase === "downloaded").length;
   const installing = mods.filter((it) => it.phase === "installing").length;
   const installed = mods.filter((it) => it.phase === "installed").length;
@@ -580,11 +683,14 @@ export function installProgressCounts(state: InstallProgressState): {
     total > 0 ? Math.min(100, Math.round((installed / total) * 100)) : 0;
   const active =
     state.items.find(
-      (it) => it.phase === "downloading" || it.phase === "installing",
+      (it) =>
+        it.phase === "downloading" ||
+        it.phase === "extracting" ||
+        it.phase === "installing",
     ) ?? null;
 
   let headline = "Waiting to start…";
-  if (downloading > 0) {
+  if (downloading > 0 || extracting > 0) {
     headline = `Downloading … ${downloadDone} / ${total} mods · ${
       total > 0 ? Math.round((downloadDone / total) * 100) : 0
     }%`;
@@ -599,13 +705,19 @@ export function installProgressCounts(state: InstallProgressState): {
     downloaded > 0 &&
     installing === 0 &&
     downloading === 0 &&
+    extracting === 0 &&
     state.prepareIndex > 0 &&
     state.prepareTotal > 0 &&
     state.prepareIndex < state.prepareTotal
   ) {
     // Still preparing later mods (hash / extract / stage) — not WeiDU yet.
     headline = `Preparing mods … ${downloadDone} / ${total} ready · ${state.prepareIndex}/${state.prepareTotal}`;
-  } else if (downloaded > 0 && installing === 0 && downloading === 0) {
+  } else if (
+    downloaded > 0 &&
+    installing === 0 &&
+    downloading === 0 &&
+    extracting === 0
+  ) {
     headline = `Downloaded ${downloadDone} / ${total} · starting WeiDU…`;
   } else if (state.active && total > 0) {
     headline = `In progress · ${installed} / ${total} installed · ${overallPercent}%`;
