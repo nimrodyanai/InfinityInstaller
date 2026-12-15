@@ -4729,8 +4729,9 @@ function App() {
               <p className="hint">
                 This session starts empty. Live WeiDU and app output appear here
                 during Install; use Browse logs for previous on-disk log files.
-                During Install, a per-mod progress dashboard appears above this
-                console (download → install status); the log stream stays here.
+                During Install, a per-mod progress dashboard (open by default)
+                and the WeiDU console (collapsed by default) appear here — each
+                can be shown or hidden independently.
               </p>
               <pre className="code log" ref={liveLogRef}>
                 {[logs, liveLog].filter(Boolean).join("\n\n— live —\n\n") ||

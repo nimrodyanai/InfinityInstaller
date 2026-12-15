@@ -179,9 +179,12 @@ function ModRow({
 export const InstallProgressDashboard = memo(function InstallProgressDashboard({
   state,
   modLabel,
+  hideTitle = false,
 }: {
   state: InstallProgressState;
   modLabel: (id: string) => string;
+  /** When parent owns the disclosure summary, skip the duplicate h3. */
+  hideTitle?: boolean;
 }) {
   const listRef = useRef<HTMLDivElement | null>(null);
   const activeRowRef = useRef<HTMLDivElement | null>(null);
@@ -209,12 +212,18 @@ export const InstallProgressDashboard = memo(function InstallProgressDashboard({
       className={`ipd-panel${state.active ? " ipd-live" : ""}`}
       aria-live="polite"
     >
-      <div className="ipd-header">
-        <h3>Install progress</h3>
+      {hideTitle ? (
         <p className="hint ipd-sub">
           Selected mods at a glance — WeiDU detail stays in the console below.
         </p>
-      </div>
+      ) : (
+        <div className="ipd-header">
+          <h3>Install progress</h3>
+          <p className="hint ipd-sub">
+            Selected mods at a glance — WeiDU detail stays in the console below.
+          </p>
+        </div>
+      )}
 
       <div className="ipd-overall">
         <div className="ipd-overall-headline">{counts.headline}</div>
