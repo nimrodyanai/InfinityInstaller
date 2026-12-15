@@ -110,8 +110,8 @@ function ModRow({
 /**
  * Dashboard above the WeiDU / log console:
  * overall summary → per-mod phase rows (logs stay below in the parent).
- * Per-mod list: finishing download/install moves that row to the bottom
- * (completion order); starting a phase does not jump it to the top.
+ * Per-mod list stays in Resolve-stage install order (same as WeiDU) for
+ * queued, active, and completed rows — not alphabetical / finish-time.
  */
 export const InstallProgressDashboard = memo(function InstallProgressDashboard({
   state,

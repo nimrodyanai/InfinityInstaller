@@ -6,10 +6,9 @@ import {
   installProgressCounts,
   isIndeterminateDownload,
   markModFailed,
-  moveItemToBottom,
+  orderIdsByInstallPlan,
   progressBarPercent,
   seedInstallProgress,
-  shouldMoveToBottomOnPhaseChange,
   stripLiveTs,
 } from "./downloadProgress.ts";
 
@@ -17,21 +16,35 @@ function ids(state: { items: { id: string }[] }) {
   return state.items.map((it) => it.id);
 }
 
-assert.equal(shouldMoveToBottomOnPhaseChange("queued", "downloading"), false);
-assert.equal(shouldMoveToBottomOnPhaseChange("downloading", "downloaded"), true);
-assert.equal(shouldMoveToBottomOnPhaseChange("downloaded", "installing"), false);
-assert.equal(shouldMoveToBottomOnPhaseChange("installing", "installed"), true);
-assert.equal(shouldMoveToBottomOnPhaseChange("downloaded", "downloaded"), false);
+assert.deepEqual(
+  orderIdsByInstallPlan(
+    ["zeta", "alpha", "mu"],
+    ["mu", "zeta", "alpha", "extra"],
+  ),
+  ["mu", "zeta", "alpha"],
+  "plan order wins over alphabetical selection",
+);
+assert.deepEqual(
+  orderIdsByInstallPlan(["c", "a", "b"], []),
+  ["c", "a", "b"],
+  "empty plan keeps caller order",
+);
+assert.deepEqual(
+  orderIdsByInstallPlan(["a", "orphan", "b"], ["b", "a"]),
+  ["b", "a", "orphan"],
+  "ids missing from plan append in input order",
+);
 
+// Seed order = Resolve-stage install_order (caller responsibility).
 let state = seedInstallProgress(["zeta", "alpha", "mu"]);
 assert.deepEqual(ids(state), ["zeta", "alpha", "mu"], "seed keeps caller order");
 
-// Active download must NOT jump to the top.
+// Phase changes must not reshuffle — active/queued/completed stay put.
 state = applyInstallProgressLine(state, "Downloading [alpha · a.zip]");
 assert.deepEqual(
   ids(state),
   ["zeta", "alpha", "mu"],
-  "starting download keeps position",
+  "starting download keeps install-order position",
 );
 assert.equal(state.items[1]!.phase, "downloading");
 
@@ -42,12 +55,12 @@ state = applyInstallProgressLine(
 assert.equal(state.items.find((it) => it.id === "alpha")?.phase, "downloaded");
 assert.deepEqual(
   ids(state),
-  ["zeta", "mu", "alpha"],
-  "finished download moves to bottom",
+  ["zeta", "alpha", "mu"],
+  "finished download stays in install order (not moved to bottom / A–Z)",
 );
 
 state = applyInstallProgressLine(state, "Downloading [mu · m.zip]");
-assert.deepEqual(ids(state), ["zeta", "mu", "alpha"], "active install stays put");
+assert.deepEqual(ids(state), ["zeta", "alpha", "mu"]);
 
 state = applyInstallProgressLine(state, "Download complete [mu · m.zip]: ok");
 assert.deepEqual(ids(state), ["zeta", "alpha", "mu"]);
@@ -56,24 +69,23 @@ state = applyInstallProgressLine(state, "Downloading [zeta · z.zip]");
 state = applyInstallProgressLine(state, "Download complete [zeta · z.zip]: ok");
 assert.deepEqual(
   ids(state),
-  ["alpha", "mu", "zeta"],
-  "download completion order, not alphabetical",
+  ["zeta", "alpha", "mu"],
+  "all downloaded → still install order, not alphabetical or finish order",
 );
 
-// Install: finish moves to bottom again; starting install does not float.
 state = applyInstallProgressLine(state, "Installing `alpha`");
-assert.deepEqual(ids(state), ["alpha", "mu", "zeta"]);
-assert.equal(state.items[0]!.phase, "installing");
+assert.deepEqual(ids(state), ["zeta", "alpha", "mu"]);
+assert.equal(state.items[1]!.phase, "installing");
 
 state = applyInstallProgressLine(state, "SUCCESSFULLY INSTALLED `alpha`");
 assert.deepEqual(
   ids(state),
-  ["mu", "zeta", "alpha"],
-  "finished install moves to bottom",
+  ["zeta", "alpha", "mu"],
+  "finished install keeps install-order slot",
 );
 
 state = applyInstallProgressLine(state, "Installing `mu`");
-assert.deepEqual(ids(state), ["mu", "zeta", "alpha"]);
+assert.deepEqual(ids(state), ["zeta", "alpha", "mu"]);
 state = applyInstallProgressLine(state, "SUCCESSFULLY INSTALLED `mu`");
 assert.deepEqual(ids(state), ["zeta", "alpha", "mu"]);
 
@@ -81,20 +93,8 @@ state = applyInstallProgressLine(state, "Installing `zeta`");
 state = applyInstallProgressLine(state, "SUCCESSFULLY INSTALLED `zeta`");
 assert.deepEqual(
   ids(state),
-  ["alpha", "mu", "zeta"],
-  "install completion order matches download finish order",
-);
-
-assert.deepEqual(
-  moveItemToBottom(
-    [
-      { id: "a", archiveLabel: "", phase: "queued" },
-      { id: "b", archiveLabel: "", phase: "queued" },
-      { id: "c", archiveLabel: "", phase: "queued" },
-    ],
-    "a",
-  ).map((it) => it.id),
-  ["b", "c", "a"],
+  ["zeta", "alpha", "mu"],
+  "terminal rows stay in install order across the whole run",
 );
 
 // Cache hit: verifying stays downloading until Download complete (cached).
@@ -117,14 +117,14 @@ assert.equal(
   cacheState.items.find((it) => it.id === "alpha")?.phase,
   "downloaded",
 );
-assert.equal(cacheState.items[cacheState.items.length - 1]!.id, "alpha");
+assert.deepEqual(ids(cacheState), ["alpha", "beta"], "cache complete keeps order");
 
 cacheState = applyInstallProgressLine(cacheState, "Prepare 2/2: `beta`");
 cacheState = applyInstallProgressLine(
   cacheState,
   "Downloading [beta · b.zip]",
 );
-assert.equal(cacheState.items[0]!.id, "beta");
+assert.deepEqual(ids(cacheState), ["alpha", "beta"]);
 assert.equal(
   cacheState.items.find((it) => it.id === "alpha")?.phase,
   "downloaded",
@@ -135,9 +135,9 @@ cacheState = applyInstallProgressLine(
   "Download complete [beta · b.zip]: 1.0 MB → /tmp/b.zip",
 );
 assert.deepEqual(
-  cacheState.items.filter((it) => it.phase === "downloaded").map((it) => it.id),
+  cacheState.items.map((it) => it.id),
   ["alpha", "beta"],
-  "cache then fresh finish order",
+  "cache then fresh still install order",
 );
 
 // SHA verify after complete must not regress phase.
@@ -225,6 +225,11 @@ assert.equal(skipState.items.find((it) => it.id === "a")?.phase, "downloaded");
 assert.equal(skipState.items.find((it) => it.id === "b")?.phase, "skipped");
 assert.equal(skipState.items.find((it) => it.id === "c")?.phase, "queued");
 assert.equal(skipState.items.find((it) => it.id === "d")?.phase, "skipped");
+assert.deepEqual(
+  ids(skipState),
+  ["a", "b", "c", "d"],
+  "Skip/continue keeps install-order rows in place",
+);
 assert.equal(
   skipState.items.filter((it) => it.phase === "downloaded").length,
   1,
@@ -241,6 +246,7 @@ retryState = markModFailed(retryState, "y");
 retryState = continueInstallProgress(retryState, ["y"], []);
 assert.equal(retryState.items.find((it) => it.id === "x")?.phase, "downloaded");
 assert.equal(retryState.items.find((it) => it.id === "y")?.phase, "queued");
+assert.deepEqual(ids(retryState), ["x", "y"]);
 
 // Live byte progress must update the *current* mod (not only completion).
 let live = seedInstallProgress(["queued_mod", "live_mod", "later"]);
@@ -279,11 +285,17 @@ assert.equal(
   "queued",
   "other mods stay queued while current downloads",
 );
+assert.deepEqual(
+  ids(live),
+  ["queued_mod", "live_mod", "later"],
+  "live progress does not reorder rows",
+);
 live = applyInstallProgressLine(
   live,
   "Download complete [live_mod · big.zip]: 20.0 MB → F:/mods/big.zip",
 );
 assert.equal(live.items.find((it) => it.id === "live_mod")?.phase, "downloaded");
 assert.equal(installProgressCounts(live).activeId, null);
+assert.deepEqual(ids(live), ["queued_mod", "live_mod", "later"]);
 
 console.log("downloadProgress.pipeline.test.ts: ok");
