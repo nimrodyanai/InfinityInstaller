@@ -775,6 +775,22 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
                 "Hardlinks reduce space when available; the warning uses a worst-case full-copy estimate.".into(),
             ],
         )
+    } else if lower.contains("no .tp2")
+        || lower.contains("searched stems")
+        || lower.contains("staged tp2 missing")
+    {
+        // Prepare/stage lookup failure (missing catalog tp2_aliases, bad extract).
+        // Must run before the generic "tp2" → weidu branch so Abort/Skip/Retry
+        // shows stage guidance instead of WeiDU tips.
+        (
+            "stage",
+            vec![
+                "The archive extracted, but Infinity Installer could not find a matching .tp2 (catalog id and tp2_aliases).".into(),
+                "If this mod ships under a different WeiDU folder name, the catalog needs a tp2_aliases entry (same class of fix as Almateria / Road to Discovery).".into(),
+                "Skip this mod (and dependents) to continue the rest of the install, or Abort and report a catalog bug.".into(),
+                "Try again only after the catalog alias/extract issue is fixed — retrying the same archive will fail the same way.".into(),
+            ],
+        )
     } else if lower.contains("extract") || lower.contains("zip") || lower.contains("archive") {
         (
             "extract",
@@ -2678,6 +2694,20 @@ mod tests {
         let waf = BgmmError::msg(
             "download blocked by host/WAF for `alabaster-sands.zip` from https://downloads.weaselmods.net/download/alabaster-sands/?wpdmdl=593: got an HTML challenge/interstitial page (not the catalog archive; 12212 bytes).",
         );
+        let stage_tp2 = BgmmError::msg(
+            "no .tp2 for `c#sodrt` found after extract in F:/copy/mods-staging/c#sodrt (searched stems: c#sodrt)",
+        );
+        let f_stage = classify_install_failure(&stage_tp2, "c#sodrt");
+        assert_eq!(f_stage.kind, "stage");
+        assert!(f_stage
+            .suggestions
+            .iter()
+            .any(|s| s.to_ascii_lowercase().contains("tp2_aliases")));
+        assert!(f_stage
+            .suggestions
+            .iter()
+            .any(|s| s.to_ascii_lowercase().contains("skip")));
+
         let f4 = classify_install_failure(&waf, "alabastersands");
         assert!(!f4.antivirus);
         assert_eq!(f4.kind, "waf");
