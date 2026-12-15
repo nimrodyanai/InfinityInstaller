@@ -25,6 +25,10 @@ import {
   type InstallProgressState,
 } from "./downloadProgress";
 import {
+  buildFailureReportPayload,
+  planGithubIssueOpen,
+} from "./installFailureReport";
+import {
   parseStatusLevel,
   statusClassName,
   type StatusLevel,
@@ -161,6 +165,14 @@ interface LinkHealthSnapshot {
   message: string;
   cache_path?: string | null;
   updated_at_unix: number;
+}
+
+interface FailureReportOpenResult {
+  method: string;
+  url?: string | null;
+  path?: string | null;
+  message: string;
+  truncated_for_url: boolean;
 }
 
 interface BrokenLinkReportResult {
@@ -583,6 +595,7 @@ function FailureActionModal({
   onAbort,
   onSkip,
   onRetry,
+  onReport,
   onRestoreSnapshot,
   onOpenDownloadPage,
   onChooseDownloadedFile,
@@ -598,6 +611,8 @@ function FailureActionModal({
   onAbort: () => void;
   onSkip: () => void;
   onRetry: () => void;
+  /** Open a prefilled GitHub issue with failure + log details. */
+  onReport?: () => void;
   /** Restore Active copy from latest pre-batch snapshot (install failures). */
   onRestoreSnapshot?: () => void;
   onOpenDownloadPage?: () => void;
@@ -680,6 +695,16 @@ function FailureActionModal({
           >
             {abortLabel}
           </button>
+          {onReport && (
+            <button
+              type="button"
+              className="secondary"
+              disabled={busy}
+              onClick={onReport}
+            >
+              Report
+            </button>
+          )}
           <button
             type="button"
             className="secondary"
@@ -3137,6 +3162,74 @@ function App() {
     }
   }
 
+  /** Prefill a GitHub issue with failure details + log excerpts (does not Abort/Skip/Retry). */
+  async function reportFailureToGithub(args: {
+    kind: "install" | "uninstall";
+    failure: InstallFailure;
+    sessionModIds: string[];
+  }) {
+    const { kind, failure, sessionModIds } = args;
+    setBusy(true);
+    try {
+      let diskLogExcerpt = "";
+      try {
+        diskLogExcerpt = await invoke<string>("read_mod_weidu_logs", {
+          modId: failure.mod_id,
+          uninstall: kind === "uninstall",
+          maxChars: 4500,
+        });
+      } catch {
+        diskLogExcerpt = "";
+      }
+      const combinedLive = [logs, liveLog].filter(Boolean).join("\n\n");
+      const payload = buildFailureReportPayload({
+        kind,
+        modId: failure.mod_id,
+        modName: modLabel(failure.mod_id),
+        failureKind: failure.kind,
+        message: failure.message,
+        suggestions: failure.suggestions,
+        exitCode: failure.exit_code,
+        sessionModIds,
+        sessionModLabels: sessionModIds.map((id) => modLabel(id)),
+        liveLog: combinedLive,
+        diskLogExcerpt,
+        appVersionHint: info
+          ? `Infinity Installer (data ${info.data_dir})`
+          : undefined,
+      });
+      const plan = planGithubIssueOpen(payload);
+      if (plan.truncatedForUrl) {
+        try {
+          await navigator.clipboard.writeText(plan.body);
+        } catch {
+          // Draft on disk is the durable fallback.
+        }
+      }
+      const result = await invoke<FailureReportOpenResult>(
+        "open_install_failure_report",
+        {
+          url: plan.url,
+          title: plan.title,
+          body: plan.body,
+          truncatedForUrl: plan.truncatedForUrl,
+        },
+      );
+      const extra = result.path ? ` Draft: ${result.path}` : "";
+      setStatus(
+        result.truncated_for_url
+          ? `${result.message}${extra}`
+          : result.url
+            ? `${result.message} ${result.url}`
+            : result.message,
+      );
+    } catch (e) {
+      setStatus(String(e), true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const tabLede =
     tab === "paths"
       ? "Point at your original game folders and then choose where to save modded copies"
@@ -3463,12 +3556,19 @@ function App() {
               </p>
             ) : null
           }
-          abortLabel="Abort entire installation"
+          abortLabel="Abort installation"
           skipLabel="Skip mod"
           busy={busy}
           onAbort={() => void abortInstallSession()}
           onSkip={() => void skipFailedInstallMod()}
           onRetry={() => void retryFailedInstallMod()}
+          onReport={() =>
+            void reportFailureToGithub({
+              kind: "install",
+              failure: installFailure.failure,
+              sessionModIds: installFailure.installedThisSession,
+            })
+          }
           onRestoreSnapshot={() => void restoreSnapshotById(null)}
           onOpenDownloadPage={
             installFailure.failure.browser_assist
@@ -3582,6 +3682,13 @@ function App() {
           onAbort={() => void abortUninstallSession()}
           onSkip={() => void skipFailedUninstallMod()}
           onRetry={() => void retryFailedUninstallMod()}
+          onReport={() =>
+            void reportFailureToGithub({
+              kind: "uninstall",
+              failure: uninstallFailure.failure,
+              sessionModIds: uninstallFailure.uninstalledThisSession,
+            })
+          }
         />
       )}
 

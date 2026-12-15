@@ -14,6 +14,7 @@ pub mod config;
 pub mod detect;
 pub mod download;
 pub mod error;
+pub mod failure_report;
 pub mod game;
 pub mod link_health;
 pub mod local_pins;
@@ -40,6 +41,10 @@ pub use download::{
     prepare_mods_for_install, BrowserAssistRecovery, PrepareResult, PrepareStep,
 };
 pub use error::{BgmmError, Result};
+pub use failure_report::{
+    open_external_url, open_failure_github_issue, read_mod_weidu_log_excerpt,
+    save_failure_report_draft, FailureReportOpenResult,
+};
 pub use game::{
     assert_not_original, require_originals_for_live_install, resolve_clone_target,
     sod_dlc_zip_present, sod_movie_merged, validate_clone_destination, GameId, GameValidation,

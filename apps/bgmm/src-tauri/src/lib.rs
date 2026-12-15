@@ -17,6 +17,9 @@ use bgmm_core::link_health::{
     self, load_cached_health, probe_catalog_links_with_progress, report_broken_links,
     BrokenLinkReportResult, LinkHealthSnapshot,
 };
+use bgmm_core::failure_report::{
+    self, FailureReportOpenResult,
+};
 use bgmm_core::logging::{self, Logger};
 use bgmm_core::paths::PortablePaths;
 use bgmm_core::profile::{
@@ -863,6 +866,43 @@ fn open_logs_dir(state: State<'_, AppState>) -> Result<(), String> {
     logging::open_logs_dir(&state.paths).map_err(map_err)
 }
 
+#[tauri::command]
+fn read_mod_weidu_logs(
+    state: State<'_, AppState>,
+    mod_id: String,
+    uninstall: Option<bool>,
+    max_chars: Option<usize>,
+) -> Result<String, String> {
+    let capped = max_chars.unwrap_or(4500).clamp(200, 20_000);
+    failure_report::read_mod_weidu_log_excerpt(
+        &state.paths,
+        &mod_id,
+        uninstall.unwrap_or(false),
+        capped,
+    )
+    .map_err(map_err)
+}
+
+/// Open a prefilled GitHub issue URL for an install/uninstall failure report.
+/// When `truncated_for_url` is true, also writes the full body under bgmm-data/reports/.
+#[tauri::command]
+fn open_install_failure_report(
+    state: State<'_, AppState>,
+    url: String,
+    title: String,
+    body: String,
+    truncated_for_url: bool,
+) -> Result<FailureReportOpenResult, String> {
+    failure_report::open_failure_github_issue(
+        &state.paths,
+        &url,
+        &title,
+        &body,
+        truncated_for_url,
+    )
+    .map_err(map_err)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let paths = PortablePaths::resolve(None).expect("portable paths");
@@ -917,6 +957,8 @@ pub fn run() {
             delete_active_snapshot,
             read_logs,
             open_logs_dir,
+            read_mod_weidu_logs,
+            open_install_failure_report,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Infinity Installer");
