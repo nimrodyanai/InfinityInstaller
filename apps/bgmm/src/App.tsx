@@ -1144,18 +1144,25 @@ function App() {
   }, []);
 
   // Stream install progress + WeiDU stdout into Logs. Backend already batches
-  // ~15 Hz; coalesce here too so React does not re-render on every chunk.
+  // ~15 Hz; coalesce the console here so React does not re-render on every chunk.
   // Download progress updates overwrite one live line (not append a flood).
-  // The same lines drive the per-mod dashboard (~2 Hz throttle upstream).
+  // Dashboard state updates immediately (not on the 66ms log timer) so a fast
+  // download cannot skip the “downloading” phase in the UI.
   useEffect(() => {
     let unlisten: (() => void) | undefined;
     const pending: string[] = [];
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const flush = () => {
+    const flushLog = () => {
       timer = undefined;
       if (pending.length === 0) return;
       const lines = pending.splice(0, pending.length);
       setLiveLog((prev) => mergeLiveLogLines(prev, lines));
+    };
+    const scheduleLog = () => {
+      if (timer !== undefined) return;
+      timer = setTimeout(flushLog, 66);
+    };
+    const applyDashboardLines = (lines: string[]) => {
       setInstallProgress((prev) => {
         let next = prev;
         for (const line of lines) {
@@ -1164,23 +1171,21 @@ function App() {
         return next === prev ? prev : next;
       });
     };
-    const schedule = () => {
-      if (timer !== undefined) return;
-      timer = setTimeout(flush, 66);
-    };
     void listen<string>("weidu-output", (event) => {
       const payload = event.payload ?? "";
       if (!payload) return;
       const ts = formatLiveLogTs();
-      pending.push(...stampLiveLogLines(payload, ts));
-      schedule();
+      const lines = stampLiveLogLines(payload, ts);
+      applyDashboardLines(lines);
+      pending.push(...lines);
+      scheduleLog();
     }).then((fn) => {
       unlisten = fn;
     });
     return () => {
       unlisten?.();
       if (timer !== undefined) clearTimeout(timer);
-      flush();
+      flushLog();
     };
   }, []);
 

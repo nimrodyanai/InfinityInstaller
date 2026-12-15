@@ -551,6 +551,11 @@ export function progressBarPercent(item: ModProgressItem): number | null {
   return null;
 }
 
+/** True when the row is actively downloading but has no byte % yet (cache verify / unknown size). */
+export function isIndeterminateDownload(item: ModProgressItem): boolean {
+  return item.phase === "downloading" && typeof item.percent !== "number";
+}
+
 export function formatDownloadBytes(item: ModProgressItem): string {
   if (
     typeof item.writtenMb === "number" &&

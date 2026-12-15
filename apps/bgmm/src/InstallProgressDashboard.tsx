@@ -1,7 +1,8 @@
-import { memo } from "react";
+import { memo, useEffect, useRef } from "react";
 import {
   formatDownloadBytes,
   installProgressCounts,
+  isIndeterminateDownload,
   phaseLabel,
   progressBarPercent,
   type InstallProgressState,
@@ -46,19 +47,24 @@ function ModRow({
   item,
   displayName,
   isActive,
+  rowRef,
 }: {
   item: ModProgressItem;
   displayName: string;
   isActive: boolean;
+  rowRef?: (el: HTMLDivElement | null) => void;
 }) {
   const barPct = progressBarPercent(item);
+  const indeterminate = isIndeterminateDownload(item);
   const bytes = formatDownloadBytes(item);
   const status = phaseLabel(item.phase);
 
   return (
     <div
+      ref={rowRef}
       className={`ipd-row${isActive ? " ipd-row-active" : ""}`}
       data-phase={item.phase}
+      data-active={isActive ? "true" : undefined}
     >
       <div className="ipd-mod" title={item.id}>
         <span className="ipd-mod-name">{displayName}</span>
@@ -82,6 +88,16 @@ function ModRow({
           >
             <div className="ipd-bar-fill" style={{ width: `${barPct}%` }} />
           </div>
+        ) : indeterminate ? (
+          <div
+            className="ipd-bar ipd-bar-indeterminate"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`${displayName} ${status}`}
+          >
+            <div className="ipd-bar-fill ipd-bar-fill-pulse" />
+          </div>
         ) : (
           <div className="ipd-phase-text muted">{status}</div>
         )}
@@ -104,11 +120,26 @@ export const InstallProgressDashboard = memo(function InstallProgressDashboard({
   state: InstallProgressState;
   modLabel: (id: string) => string;
 }) {
-  if (state.items.length === 0) return null;
-
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const activeRowRef = useRef<HTMLDivElement | null>(null);
   const counts = installProgressCounts(state);
   const total = counts.total || state.items.length;
   const rows = state.items;
+
+  useEffect(() => {
+    const row = activeRowRef.current;
+    const list = listRef.current;
+    if (!row || !list || !counts.activeId) return;
+    const rowTop = row.offsetTop - list.offsetTop;
+    const rowBottom = rowTop + row.offsetHeight;
+    const viewTop = list.scrollTop;
+    const viewBottom = viewTop + list.clientHeight;
+    if (rowTop < viewTop || rowBottom > viewBottom) {
+      row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  }, [counts.activeId, state.items]);
+
+  if (state.items.length === 0) return null;
 
   return (
     <div
@@ -159,7 +190,12 @@ export const InstallProgressDashboard = memo(function InstallProgressDashboard({
         </div>
       </div>
 
-      <div className="ipd-list" role="table" aria-label="Selected mods progress">
+      <div
+        className="ipd-list"
+        role="table"
+        aria-label="Selected mods progress"
+        ref={listRef}
+      >
         <div className="ipd-head" role="row">
           <span role="columnheader">mod</span>
           <span role="columnheader">status</span>
@@ -173,6 +209,13 @@ export const InstallProgressDashboard = memo(function InstallProgressDashboard({
               item.id === "weidu" ? "WeiDU" : modLabel(item.id) || item.id
             }
             isActive={item.id === counts.activeId}
+            rowRef={
+              item.id === counts.activeId
+                ? (el) => {
+                    activeRowRef.current = el;
+                  }
+                : undefined
+            }
           />
         ))}
       </div>
