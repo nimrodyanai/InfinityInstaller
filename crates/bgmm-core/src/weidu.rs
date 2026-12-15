@@ -713,11 +713,31 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
                 "Do not add a mods-download exclusion for this failure; Defender did not remove the file. Hash checks are never skipped.".into(),
             ],
         )
+    } else if lower.contains("pe/mz")
+        || lower.contains("not a 7z sfx")
+        || lower.contains("wrong archive type")
+        || lower.contains("library extract refused")
+        || (lower.contains("self-extracting exe was not executed")
+            && lower.contains("library extract"))
+    {
+        // Must run before the generic download branch: error paths often include
+        // `mods-download/` which would otherwise look like a network failure.
+        (
+            "extract",
+            vec![
+                "This pin is a Windows PE/MZ executable (installer or non-7z self-extractor), not a library-extractable zip/7z/tar.gz archive.".into(),
+                "Infinity Installer never spawns arbitrary .exe installers. Prefer an official zip/7z/tar.gz asset (same approach as EET’s lin-*.zip).".into(),
+                "After the catalog pin is updated to a library-extractable archive, delete the cached .exe under the Mod download library (or Active copy mods-download/) and retry.".into(),
+                "Skip this mod (and dependents) to continue the rest of the install, or Abort to stop.".into(),
+            ],
+        )
     } else if lower.contains("sha-256")
         || lower.contains("sha256")
-        || lower.contains("hash")
-        || lower.contains("download")
-        || lower.contains("http")
+        || lower.contains("hash mismatch")
+        || lower.contains("download failed")
+        || lower.contains("download aborted")
+        || lower.contains("download blocked")
+        || lower.contains("http ")
         || lower.contains("manual_browser")
         || lower.contains("truncated")
         || lower.contains("wrong payload")
@@ -2707,6 +2727,30 @@ mod tests {
             .suggestions
             .iter()
             .any(|s| s.to_ascii_lowercase().contains("skip")));
+
+        let pe = BgmmError::msg(
+            "wrong archive type: F:/Baldur's Gate II - Enhanced Edition/mods-download/eb4b86e5bac3e9e8_bg1npcmusic-v6.exe is a PE/MZ executable, not a 7z SFX payload (library extract refused; exe was not spawned). Re-pin the catalog source to an official zip/7z/tar.gz asset.",
+        );
+        let f_pe = classify_install_failure(&pe, "bg1npcmusic");
+        assert_eq!(f_pe.kind, "extract");
+        assert!(
+            !f_pe.suggestions.iter().any(|s| {
+                let l = s.to_ascii_lowercase();
+                l.contains("network connection") || l.contains("check your network")
+            }),
+            "PE/MZ must not look like a network tip: {:?}",
+            f_pe.suggestions
+        );
+        assert!(f_pe
+            .suggestions
+            .iter()
+            .any(|s| s.to_ascii_lowercase().contains("never spawn")
+                || s.to_ascii_lowercase().contains("pe/mz")));
+        assert!(f_pe
+            .suggestions
+            .iter()
+            .any(|s| s.to_ascii_lowercase().contains("zip/7z")
+                || s.to_ascii_lowercase().contains("tar.gz")));
 
         let f4 = classify_install_failure(&waf, "alabastersands");
         assert!(!f4.antivirus);

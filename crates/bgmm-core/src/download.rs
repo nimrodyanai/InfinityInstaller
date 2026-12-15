@@ -1572,14 +1572,15 @@ fn extract_sfx_exe(archive: &Path, dest: &Path, logger: &Logger) -> Result<()> {
             BgmmError::msg(format!(
                 "wrong archive type: {} is a PE/MZ executable, not a 7z SFX payload \
                  (library extract refused; exe was not spawned). \
-                 Re-pin the catalog source to an official zip/7z asset \
-                 (for EET v15: lin-EET-v15.0.zip). Underlying: {base}",
+                 Re-pin the catalog source to an official zip/7z/tar.gz asset \
+                 (example: EET uses lin-EET-v15.0.zip; bg1npcmusic uses lin-bg1npcmusic-v6.tar.gz). \
+                 Underlying: {base}",
                 archive.display()
             ))
         } else {
             BgmmError::msg(format!(
                 "{base}; self-extracting exe was not executed (library extract only). \
-                 Re-pin as zip/7z if this archive is not a 7z SFX payload."
+                 Re-pin as zip/7z/tar.gz if this archive is not a 7z SFX payload."
             ))
         }
     })

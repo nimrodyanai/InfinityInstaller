@@ -58,6 +58,23 @@ struct AppState {
 const WEIDU_OUTPUT_FLUSH: Duration = Duration::from_millis(66);
 const WEIDU_OUTPUT_MAX_BATCH: usize = 16_384;
 
+/// Lines that drive the Install progress dashboard. Emit immediately so a fast
+/// prepare/download does not collapse Prepare→Complete into one React paint
+/// (which looks like “queued” then jumps to “downloaded”).
+fn is_dashboard_progress_line(line: &str) -> bool {
+    line.starts_with("Download progress [")
+        || line.starts_with("Downloading [")
+        || line.starts_with("Download complete [")
+        || line.starts_with("Verifying cached download [")
+        || line.starts_with("Verifying SHA-256 for [")
+        || line.starts_with("Prepare ")
+        || line.starts_with("Preparing mod `")
+        || line.starts_with("Extracting `")
+        || line.starts_with("Staging `")
+        || line.starts_with("staged_tp2 ")
+        || line.starts_with("Installing `")
+}
+
 struct WeiduOutputBridge {
     tx: mpsc::SyncSender<Option<String>>,
     join: Option<thread::JoinHandle<()>>,
@@ -79,6 +96,14 @@ impl WeiduOutputBridge {
             loop {
                 match rx.recv_timeout(WEIDU_OUTPUT_FLUSH) {
                     Ok(Some(line)) => {
+                        if is_dashboard_progress_line(&line) {
+                            // Flush any pending WeiDU chatter first, then emit
+                            // this line alone so the dashboard can paint each tick.
+                            flush(&app, &mut buf);
+                            let _ = app.emit("weidu-output", line.as_str());
+                            last = Instant::now();
+                            continue;
+                        }
                         if !buf.is_empty() {
                             buf.push('\n');
                         }

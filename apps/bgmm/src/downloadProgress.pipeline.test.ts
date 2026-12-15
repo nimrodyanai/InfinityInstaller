@@ -4,10 +4,13 @@ import {
   buildInstallFailurePending,
   continueInstallProgress,
   installProgressCounts,
+  isIndeterminateDownload,
   markModFailed,
   moveItemToBottom,
+  progressBarPercent,
   seedInstallProgress,
   shouldMoveToBottomOnPhaseChange,
+  stripLiveTs,
 } from "./downloadProgress.ts";
 
 function ids(state: { items: { id: string }[] }) {
@@ -238,5 +241,49 @@ retryState = markModFailed(retryState, "y");
 retryState = continueInstallProgress(retryState, ["y"], []);
 assert.equal(retryState.items.find((it) => it.id === "x")?.phase, "downloaded");
 assert.equal(retryState.items.find((it) => it.id === "y")?.phase, "queued");
+
+// Live byte progress must update the *current* mod (not only completion).
+let live = seedInstallProgress(["queued_mod", "live_mod", "later"]);
+assert.equal(live.items.find((it) => it.id === "live_mod")?.phase, "queued");
+live = applyInstallProgressLine(live, "Prepare 2/3: `live_mod`");
+assert.equal(live.items.find((it) => it.id === "live_mod")?.phase, "downloading");
+assert.equal(
+  isIndeterminateDownload(live.items.find((it) => it.id === "live_mod")!),
+  true,
+  "prepare without bytes → indeterminate download bar",
+);
+live = applyInstallProgressLine(
+  live,
+  "Downloading [live_mod · big.zip] https://example.test/big.zip",
+);
+live = applyInstallProgressLine(
+  live,
+  stripLiveTs(
+    "[2026-12-15T12:00:00+02:00] Download progress [live_mod · big.zip]: 5.0/20.0 MB (25%)",
+  ),
+);
+{
+  const row = live.items.find((it) => it.id === "live_mod")!;
+  assert.equal(row.phase, "downloading");
+  assert.equal(row.percent, 25);
+  assert.equal(progressBarPercent(row), 25);
+  assert.equal(isIndeterminateDownload(row), false);
+}
+live = applyInstallProgressLine(
+  live,
+  "Download progress [live_mod · big.zip]: 15.0/20.0 MB (75%)",
+);
+assert.equal(live.items.find((it) => it.id === "live_mod")?.percent, 75);
+assert.equal(
+  live.items.find((it) => it.id === "queued_mod")?.phase,
+  "queued",
+  "other mods stay queued while current downloads",
+);
+live = applyInstallProgressLine(
+  live,
+  "Download complete [live_mod · big.zip]: 20.0 MB → F:/mods/big.zip",
+);
+assert.equal(live.items.find((it) => it.id === "live_mod")?.phase, "downloaded");
+assert.equal(installProgressCounts(live).activeId, null);
 
 console.log("downloadProgress.pipeline.test.ts: ok");
