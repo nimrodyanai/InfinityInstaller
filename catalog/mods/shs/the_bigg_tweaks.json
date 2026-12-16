@@ -559,5 +559,8 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned. DESIGNATED 0\u20136 / 1000 / 5500 / 8000 are DEPRECATED in tb#tweaks.tp2 (WeiDU rejects --force-install-list for them); default force-install uses Nature's Beauty (100)."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned. DESIGNATED 0\u20136 / 1000 / 5500 / 8000 are DEPRECATED in tb#tweaks.tp2 (WeiDU rejects --force-install-list for them); default force-install uses Nature's Beauty (100).",
+  "tp2_aliases": [
+    "tb#tweaks"
+  ]
 }

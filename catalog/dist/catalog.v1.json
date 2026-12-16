@@ -85847,6 +85847,9 @@
         "quest"
       ],
       "tested_eet_version": "v15.0",
+      "tp2_aliases": [
+        "tb#quest"
+      ],
       "version": "v2.05"
     },
     {
@@ -86410,6 +86413,9 @@
         "content"
       ],
       "tested_eet_version": "v15.0",
+      "tp2_aliases": [
+        "tb#tweaks"
+      ],
       "version": "v2.61"
     },
     {

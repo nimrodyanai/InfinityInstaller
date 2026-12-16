@@ -13,7 +13,7 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 | Warnings | 0 |
 | Sources missing SHA-256 | 0 |
 | Bundle | `catalog/dist/catalog.v1.json` |
-| Bundle SHA-256 | `fead6f5d035f6ebcd34d8ff85507b85dea9f0c54362ff9109adfc94be3bb209d` |
+| Bundle SHA-256 | `8eb6f81dc286fd3d475f8b4e7e7177c79dac3f903fdbc2193c1c1303446f6301` |
 
 ## Publisher coverage
 

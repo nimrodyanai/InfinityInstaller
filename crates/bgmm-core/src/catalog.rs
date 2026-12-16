@@ -933,6 +933,18 @@ mod tests {
                 .as_deref(),
             Some("bardic_appraisal")
         );
+        assert_eq!(
+            index
+                .resolve("tb#quest", r"tb#quest\tb#quest.tp2")
+                .as_deref(),
+            Some("the_bigg_quest_pack")
+        );
+        assert_eq!(
+            index
+                .resolve("tb#tweaks", r"tb#tweaks\tb#tweaks.tp2")
+                .as_deref(),
+            Some("the_bigg_tweaks")
+        );
         assert!(index
             .resolve("totally_unknown_smoke_mod", "unknown/unknown.tp2")
             .is_none());
