@@ -2816,6 +2816,61 @@ mod tests {
     }
 
     #[test]
+    fn find_tp2_uses_alias_for_the_bigg_quest_pack() {
+        // Live stage 2026-12-16: catalog id the_bigg_quest_pack extracts to tb#quest/tb#quest.tp2.
+        let dir = temp_dir().join(format!("bgmm-tp2-bigg-quest-{}", uuid::Uuid::new_v4()));
+        let nested = dir.join("tb#quest");
+        fs::create_dir_all(&nested).unwrap();
+        let tp2_path = nested.join("tb#quest.tp2");
+        fs::write(&tp2_path, b"BACKUP ~tb#quest/backup~\n").unwrap();
+
+        assert!(
+            find_tp2_in(&dir, "the_bigg_quest_pack", &[]).is_none(),
+            "without aliases, tb#quest.tp2 must not match catalog id the_bigg_quest_pack"
+        );
+        let found = find_tp2_in(&dir, "the_bigg_quest_pack", &["tb#quest".into()])
+            .expect("alias should locate tb#quest.tp2");
+        assert_eq!(found, tp2_path);
+
+        let aliases =
+            mod_tp2_aliases(&CatalogBundle::load_embedded().unwrap(), "the_bigg_quest_pack");
+        assert!(
+            aliases.iter().any(|a| a.eq_ignore_ascii_case("tb#quest")),
+            "embedded catalog must pin tp2_aliases for the_bigg_quest_pack → tb#quest"
+        );
+        let via_catalog = find_tp2_in(&dir, "the_bigg_quest_pack", &aliases).unwrap();
+        assert_eq!(via_catalog, tp2_path);
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn find_tp2_uses_alias_for_the_bigg_tweaks() {
+        // Catalog notes record the pinned v2.61 file as tb#tweaks.tp2.
+        let dir = temp_dir().join(format!("bgmm-tp2-bigg-tweaks-{}", uuid::Uuid::new_v4()));
+        let nested = dir.join("tb#tweaks");
+        fs::create_dir_all(&nested).unwrap();
+        let tp2_path = nested.join("tb#tweaks.tp2");
+        fs::write(&tp2_path, b"BACKUP ~tb#tweaks/backup~\n").unwrap();
+
+        assert!(
+            find_tp2_in(&dir, "the_bigg_tweaks", &[]).is_none(),
+            "without aliases, tb#tweaks.tp2 must not match catalog id the_bigg_tweaks"
+        );
+        let found = find_tp2_in(&dir, "the_bigg_tweaks", &["tb#tweaks".into()])
+            .expect("alias should locate tb#tweaks.tp2");
+        assert_eq!(found, tp2_path);
+
+        let aliases = mod_tp2_aliases(&CatalogBundle::load_embedded().unwrap(), "the_bigg_tweaks");
+        assert!(
+            aliases.iter().any(|a| a.eq_ignore_ascii_case("tb#tweaks")),
+            "embedded catalog must pin tp2_aliases for the_bigg_tweaks → tb#tweaks"
+        );
+        let via_catalog = find_tp2_in(&dir, "the_bigg_tweaks", &aliases).unwrap();
+        assert_eq!(via_catalog, tp2_path);
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
     fn stage_missing_tp2_errors_with_searched_stems() {
         let dir = temp_dir().join(format!("bgmm-stage-miss-{}", uuid::Uuid::new_v4()));
         let extract = dir.join("extract");
