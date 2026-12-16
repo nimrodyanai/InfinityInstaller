@@ -861,6 +861,7 @@
       "name": {
         "en": "Ironman Mode"
       },
+      "deprecated": true,
       "group": "Gameplay",
       "supported_games": [
         "BG2EE",

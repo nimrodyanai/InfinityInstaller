@@ -28,6 +28,7 @@ pub mod profile;
 pub mod resolve;
 pub mod review;
 pub mod snapshot;
+pub mod tp2_components;
 pub mod weidu;
 pub mod weidulog;
 

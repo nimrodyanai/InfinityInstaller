@@ -523,4 +523,39 @@ BUT_ONLY\n\
         assert_eq!(body.matches("WRITE_ASCIIE ~0xde~").count(), 2);
         let _ = fs::remove_dir_all(base);
     }
+
+    #[test]
+    fn bg1ub_eet_game_is_prepare_patch() {
+        let base = temp_dir().join(format!("bgmm-pp-bg1ub-{}", uuid::Uuid::new_v4()));
+        let mod_root = base.join("bg1ub");
+        fs::create_dir_all(mod_root.join("lib")).unwrap();
+        fs::write(
+            mod_root.join("lib/bg1ub_always.tpa"),
+            "ACTION_IF GAME_IS ~bgee~ THEN BEGIN\nEND\nACTION_IF !(GAME_IS ~bg1 totsc bgt bgee tutu tutu_totsc~) THEN BEGIN\n FAIL @90013\nEND\n",
+        )
+        .unwrap();
+        fs::write(
+            mod_root.join("bg1ub.tp2"),
+            "REQUIRE_PREDICATE GAME_IS ~totsc tutu_totsc bgt bgee~ @1\nREQUIRE_PREDICATE (NOT GAME_IS ~bgt bgee~) @90019\nREQUIRE_PREDICATE (NOT GAME_IS ~bgee~) @90016\n",
+        )
+        .unwrap();
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let results =
+            apply_prepare_patches_for_mod(&bundle, "bg1ub", &base, &mod_root).unwrap();
+        assert!(
+            results.iter().any(|r| r.patch_id == "bg1ub-eet-game-is" && !r.skipped),
+            "{results:?}"
+        );
+        let always = fs::read_to_string(mod_root.join("lib/bg1ub_always.tpa")).unwrap();
+        assert!(always.contains("GAME_IS ~bgee eet~"), "{always}");
+        assert!(
+            always.contains("GAME_IS ~bg1 totsc bgt bgee eet tutu tutu_totsc~"),
+            "{always}"
+        );
+        let tp2 = fs::read_to_string(mod_root.join("bg1ub.tp2")).unwrap();
+        assert!(tp2.contains("GAME_IS ~totsc tutu_totsc bgt bgee eet~"), "{tp2}");
+        assert!(tp2.contains("GAME_IS ~bgt bgee eet~"), "{tp2}");
+        assert!(tp2.contains("NOT GAME_IS ~bgee eet~"), "{tp2}");
+        let _ = fs::remove_dir_all(base);
+    }
 }

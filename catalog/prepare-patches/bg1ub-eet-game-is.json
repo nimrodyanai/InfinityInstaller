@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "bg1ub-eet-game-is",
+  "mod_id": "bg1ub",
+  "versions": "any",
+  "reason": "BG1UB v17.1 ALWAYS fails unless GAME_IS is bg1, totsc, bgt, bgee, tutu, or tutu_totsc. WeiDU reports an EET install as eet, not bgee, so every component fails with \"Please install on BG, BGT, Tutu, or BGEE.\" Charset handling already treats eet as an EE game, and BGEE area ids match the imported BG1 campaign, so EET must follow the BGEE branches.",
+  "attribution": "Infinity Installer prepare remediation; BG1UB v17.1 lib/bg1ub_always.tpa and bg1ub.tp2 GAME_IS lists omitted eet",
+  "source_url": "https://github.com/Pocket-Plane-Group/bg1ub",
+  "applies_when": {},
+  "operations": [
+    {
+      "op": "replace",
+      "files": "lib/bg1ub_always.tpa",
+      "pattern": "GAME_IS ~bgee~",
+      "with": "GAME_IS ~bgee eet~"
+    },
+    {
+      "op": "replace",
+      "files": "lib/bg1ub_always.tpa",
+      "pattern": "GAME_IS ~bg1 totsc bgt bgee tutu tutu_totsc~",
+      "with": "GAME_IS ~bg1 totsc bgt bgee eet tutu tutu_totsc~"
+    },
+    {
+      "op": "replace",
+      "files": "bg1ub.tp2",
+      "pattern": "GAME_IS ~bgee~",
+      "with": "GAME_IS ~bgee eet~"
+    },
+    {
+      "op": "replace",
+      "files": "bg1ub.tp2",
+      "pattern": "GAME_IS ~bgt bgee~",
+      "with": "GAME_IS ~bgt bgee eet~"
+    },
+    {
+      "op": "replace",
+      "files": "bg1ub.tp2",
+      "pattern": "GAME_IS ~totsc tutu_totsc bgt bgee~",
+      "with": "GAME_IS ~totsc tutu_totsc bgt bgee eet~"
+    }
+  ]
+}

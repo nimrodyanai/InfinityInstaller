@@ -659,6 +659,12 @@ mod tests {
             }),
             "eet_tweaks K#POR*.SPL EET v15 prepare-patch must be embedded"
         );
+        assert!(
+            bundle.prepare_patches.iter().any(|p| {
+                p.get("id").and_then(|v| v.as_str()) == Some("bg1ub-eet-game-is")
+            }),
+            "bg1ub EET GAME_IS prepare-patch must be embedded"
+        );
         assert!(bundle.prepare_patches.iter().all(|p| {
             p.get("attribution")
                 .and_then(|v| v.as_str())
@@ -1198,6 +1204,14 @@ mod tests {
         assert!(
             eet_tweaks.contains(&1050),
             "eet_tweaks must include independent Cameo NPCs appearance"
+        );
+        assert!(
+            !eet_tweaks.contains(&3040),
+            "eet_tweaks must skip DEPRECATED Ironman Mode 3040"
+        );
+        assert!(
+            eet_tweaks.contains(&4080),
+            "eet_tweaks must still select Replace movies 4080"
         );
 
         let aurora = bundle.default_force_components("aurora");

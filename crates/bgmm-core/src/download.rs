@@ -2369,7 +2369,203 @@ pub fn prepare_one_mod(
         &patch_results,
     ));
 
+    if mod_id.eq_ignore_ascii_case("eet_tweaks") {
+        let movie_step = ensure_eet_ee_movies(game_dir, sources)?;
+        emit_line(on_line, logger, &movie_step.message);
+        steps.push(movie_step);
+    }
+    if mod_id.eq_ignore_ascii_case("cdtweaks") {
+        let config_step = ensure_cdtweaks_unattended_config(&staged_mod_root)?;
+        emit_line(on_line, logger, &config_step.message);
+        steps.push(config_step);
+    }
+
     Ok(steps)
+}
+
+/// EET v15 leaves `MKDIR ~EET/EE_movies~` commented out, but EET Tweaks 4080
+/// `COPY_LARGE`s that folder. Copy BG:EE `.wbm` movies there so the component can install.
+pub fn ensure_eet_ee_movies(game_dir: &Path, sources: &SourcePaths) -> Result<PrepareStep> {
+    let dest = game_dir.join("EET").join("EE_movies");
+    fs::create_dir_all(&dest)?;
+    let mut copied = 0usize;
+    for dir in eet_movie_source_dirs(game_dir, sources) {
+        copied += copy_wbm_movies(&dir, &dest)?;
+    }
+    let present = dest
+        .read_dir()
+        .map(|rd| {
+            rd.filter_map(|e| e.ok())
+                .filter(|e| {
+                    e.path()
+                        .extension()
+                        .and_then(|s| s.to_str())
+                        .map(|ext| ext.eq_ignore_ascii_case("wbm"))
+                        .unwrap_or(false)
+                })
+                .count()
+        })
+        .unwrap_or(0);
+    let message = if present == 0 {
+        format!(
+            "EET/EE_movies is empty at {} — no BG:EE .wbm movies were found to stage for EET Tweaks 4080",
+            dest.display()
+        )
+    } else {
+        format!(
+            "Staged {present} movie(s) into EET/EE_movies ({copied} newly copied) for EET Tweaks component 4080"
+        )
+    };
+    Ok(PrepareStep {
+        kind: "prepare_movies".into(),
+        id: "eet_tweaks".into(),
+        status: if present == 0 {
+            "missing".into()
+        } else {
+            "staged".into()
+        },
+        message,
+        path: Some(dest.display().to_string()),
+    })
+}
+
+fn eet_movie_source_dirs(game_dir: &Path, sources: &SourcePaths) -> Vec<PathBuf> {
+    let mut dirs = Vec::new();
+    let mut roots = Vec::new();
+    if let Some(bgee) = sources.bgee_clone.as_ref() {
+        roots.push(bgee.clone());
+    }
+    roots.push(game_dir.to_path_buf());
+    for root in roots {
+        dirs.push(root.join("movies"));
+        let lang = root.join("lang");
+        if let Ok(entries) = fs::read_dir(&lang) {
+            for entry in entries.flatten() {
+                let movies = entry.path().join("movies");
+                if movies.is_dir() {
+                    dirs.push(movies);
+                }
+            }
+        }
+    }
+    dirs
+}
+
+fn copy_wbm_movies(src_dir: &Path, dest: &Path) -> Result<usize> {
+    if !src_dir.is_dir() {
+        return Ok(0);
+    }
+    let mut copied = 0usize;
+    for entry in fs::read_dir(src_dir)? {
+        let entry = entry?;
+        let path = entry.path();
+        if !path.is_file() {
+            continue;
+        }
+        let is_wbm = path
+            .extension()
+            .and_then(|s| s.to_str())
+            .map(|ext| ext.eq_ignore_ascii_case("wbm"))
+            .unwrap_or(false);
+        if !is_wbm {
+            continue;
+        }
+        let Some(name) = path.file_name() else {
+            continue;
+        };
+        let target = dest.join(name);
+        if target.is_file() {
+            continue;
+        }
+        fs::copy(&path, &target)?;
+        copied += 1;
+    }
+    Ok(copied)
+}
+
+/// Tweaks Anthology pauses for romance / minimum-stat input unless `cdtweaks.txt`
+/// supplies the official unattended values. Minimum stats rejects an all-zero set,
+/// so the default strength floor is 6 and the other stats stay 0.
+pub fn ensure_cdtweaks_unattended_config(staged_mod_root: &Path) -> Result<PrepareStep> {
+    let dest = staged_mod_root.join("cdtweaks.txt");
+    if dest.is_file() {
+        return Ok(PrepareStep {
+            kind: "prepare_config".into(),
+            id: "cdtweaks".into(),
+            status: "kept".into(),
+            message: format!(
+                "cdtweaks.txt already present at {} — leaving existing unattended answers",
+                dest.display()
+            ),
+            path: Some(dest.display().to_string()),
+        });
+    }
+    let template = staged_mod_root.join("cdtweaks.disabled.txt");
+    let mut body = if template.is_file() {
+        fs::read_to_string(&template)?
+    } else {
+        cdtweaks_unattended_config_fallback()
+    };
+    body = enable_cdtweaks_config_flag(&body, "romance_speed_use_config_values");
+    body = enable_cdtweaks_config_flag(&body, "romance_use_config_values");
+    body = enable_cdtweaks_config_flag(&body, "minimum_stats_use_config_values");
+    body = set_cdtweaks_config_value(&body, "minimum_stats_strength", "6");
+    // Romance-cheat config is ignored when every option is still 0, and WeiDU then prompts.
+    body = set_cdtweaks_config_value(&body, "remove_romance_racial_requirements", "1");
+    fs::write(&dest, body)?;
+    Ok(PrepareStep {
+        kind: "prepare_config".into(),
+        id: "cdtweaks".into(),
+        status: "written".into(),
+        message: format!(
+            "Wrote unattended cdtweaks.txt at {} (minimum STRENGTH 6, other stats 0, romance speed 100%)",
+            dest.display()
+        ),
+        path: Some(dest.display().to_string()),
+    })
+}
+
+fn cdtweaks_unattended_config_fallback() -> String {
+    "\
+OUTER_SET romance_speed_use_config_values = 1\n\
+OUTER_SET romance_speed_factor = 100\n\
+OUTER_SET romance_use_config_values = 1\n\
+OUTER_SET remove_romance_racial_requirements = 1\n\
+OUTER_SET remove_romance_gender_requirements = 0\n\
+OUTER_SET romance_multiple = 0\n\
+OUTER_SET romance_nothing_kills = 0\n\
+OUTER_SET romance_starts_in_ToB = 0\n\
+OUTER_SET minimum_stats_use_config_values = 1\n\
+OUTER_SET minimum_stats_strength = 6\n\
+OUTER_SET minimum_stats_constitution = 0\n\
+OUTER_SET minimum_stats_dexterity = 0\n\
+OUTER_SET minimum_stats_intelligence = 0\n\
+OUTER_SET minimum_stats_wisdom = 0\n\
+OUTER_SET minimum_stats_charisma = 0\n"
+        .into()
+}
+
+fn enable_cdtweaks_config_flag(body: &str, name: &str) -> String {
+    set_cdtweaks_config_value(body, name, "1")
+}
+
+fn set_cdtweaks_config_value(body: &str, name: &str, value: &str) -> String {
+    let needle = format!("OUTER_SET {name}");
+    let mut out = String::new();
+    let mut replaced = false;
+    for line in body.lines() {
+        if !replaced && line.contains(&needle) {
+            out.push_str(&format!("OUTER_SET {name} = {value}"));
+            replaced = true;
+        } else {
+            out.push_str(line);
+        }
+        out.push('\n');
+    }
+    if !replaced {
+        out.push_str(&format!("OUTER_SET {name} = {value}\n"));
+    }
+    out
 }
 
 /// Download, verify, extract, and stage each catalog mod into the clone game dir.
@@ -2871,6 +3067,48 @@ mod tests {
         );
         let via_catalog = find_tp2_in(&dir, "the_bigg_tweaks", &aliases).unwrap();
         assert_eq!(via_catalog, tp2_path);
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn eet_tweaks_stages_bgee_movies_into_ee_movies() {
+        let dir = temp_dir().join(format!("bgmm-ee-movies-{}", uuid::Uuid::new_v4()));
+        let game = dir.join("eet");
+        let bgee = dir.join("bgee");
+        fs::create_dir_all(bgee.join("lang/en_US/movies")).unwrap();
+        fs::create_dir_all(&game).unwrap();
+        fs::write(bgee.join("lang/en_US/movies/intro.wbm"), b"wbm").unwrap();
+        let sources = SourcePaths {
+            bgee_original: None,
+            bg2ee_original: None,
+            bgee_clone: Some(bgee),
+            bg2ee_clone: None,
+            mod_download_library: None,
+        };
+        let step = ensure_eet_ee_movies(&game, &sources).unwrap();
+        assert_eq!(step.status, "staged");
+        assert!(game.join("EET/EE_movies/intro.wbm").is_file());
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn cdtweaks_unattended_config_sets_strength_default() {
+        let dir = temp_dir().join(format!("bgmm-cdtweaks-cfg-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(
+            dir.join("cdtweaks.disabled.txt"),
+            "OUTER_SET minimum_stats_use_config_values = 0\nOUTER_SET minimum_stats_strength     = 0\nOUTER_SET romance_speed_use_config_values = 0\nOUTER_SET romance_use_config_values = 0\nOUTER_SET remove_romance_racial_requirements = 0\n",
+        )
+        .unwrap();
+        let step = ensure_cdtweaks_unattended_config(&dir).unwrap();
+        assert_eq!(step.status, "written");
+        let body = fs::read_to_string(dir.join("cdtweaks.txt")).unwrap();
+        assert!(body.contains("OUTER_SET minimum_stats_use_config_values = 1"));
+        assert!(body.contains("OUTER_SET minimum_stats_strength = 6"));
+        assert!(body.contains("OUTER_SET romance_use_config_values = 1"));
+        assert!(body.contains("OUTER_SET remove_romance_racial_requirements = 1"));
+        let again = ensure_cdtweaks_unattended_config(&dir).unwrap();
+        assert_eq!(again.status, "kept");
         let _ = fs::remove_dir_all(dir);
     }
 
