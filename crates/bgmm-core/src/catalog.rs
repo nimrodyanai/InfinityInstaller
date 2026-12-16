@@ -275,11 +275,14 @@ impl CatalogBundle {
 
     /// DESIGNATED ids to pass to WeiDU `--force-install-list` for this mod.
     ///
-    /// Order of preference:
-    /// 1. Non-deprecated components marked `install_by_default` (from `.tp2` `INSTALL_BY_DEFAULT`)
-    /// 2. First member of each `exactly_one` choice group still unrepresented
-    /// 3. If still empty: first non-deprecated catalog component's `designated` (primary)
-    /// 4. If the catalog has no installable components: `[0]`
+    /// Force-defaults policy (catalog order):
+    /// 1. Skip `deprecated` components.
+    /// 2. Keep non-deprecated `install_by_default` components (`INSTALL_BY_DEFAULT`).
+    /// 3. For each `exactly_one` or `at_most_one` choice group, pick one option:
+    ///    prefer `install_by_default` if any member has it; otherwise the first
+    ///    non-deprecated member in catalog order.
+    /// 4. Also install remaining independent (non-exclusive) components.
+    /// 5. If the catalog has no installable components: `[0]`.
     pub fn default_force_components(&self, mod_id: &str) -> Vec<u32> {
         resolve_default_force_components(&self.components_for(mod_id))
     }
@@ -480,6 +483,17 @@ fn normalize_weidu_key(key: &str) -> String {
         .to_ascii_lowercase()
 }
 
+/// Exclusive SUBCOMPONENT modes: force-defaults must pick at most one member.
+fn exclusive_choice_group_id(c: &CatalogComponent) -> Option<&str> {
+    match (
+        c.choice_group_id.as_deref(),
+        c.choice_group_mode.as_deref(),
+    ) {
+        (Some(gid), Some("at_most_one" | "exactly_one")) => Some(gid),
+        _ => None,
+    }
+}
+
 /// Resolve `--force-install-list` components from a parsed catalog component tree.
 pub fn resolve_default_force_components(components: &[CatalogComponent]) -> Vec<u32> {
     // WeiDU rejects `--force-install-list` for `DEPRECATED` components ("does not have
@@ -490,47 +504,40 @@ pub fn resolve_default_force_components(components: &[CatalogComponent]) -> Vec<
         return vec![0];
     }
 
+    // One pick per exclusive group: INSTALL_BY_DEFAULT if present, else first
+    // non-deprecated member in catalog order. Independent components are all kept.
+    let mut group_pick: std::collections::HashMap<&str, u32> = std::collections::HashMap::new();
+    for c in &installable {
+        if let Some(gid) = exclusive_choice_group_id(c) {
+            if c.install_by_default {
+                group_pick.entry(gid).or_insert(c.designated);
+            }
+        }
+    }
+    for c in &installable {
+        if let Some(gid) = exclusive_choice_group_id(c) {
+            group_pick.entry(gid).or_insert(c.designated);
+        }
+    }
+
     let mut selected: Vec<u32> = Vec::new();
     let mut seen = std::collections::HashSet::new();
-
     for c in &installable {
-        if c.install_by_default && seen.insert(c.designated) {
+        let keep = match exclusive_choice_group_id(c) {
+            Some(gid) => group_pick.get(gid) == Some(&c.designated),
+            None => true,
+        };
+        if keep && seen.insert(c.designated) {
             selected.push(c.designated);
         }
     }
 
-    // `exactly_one` SUBCOMPONENT groups require a pick when none were defaulted.
-    let mut exactly_one_groups: std::collections::BTreeMap<String, Vec<u32>> =
-        std::collections::BTreeMap::new();
-    for c in &installable {
-        if c.choice_group_mode.as_deref() == Some("exactly_one") {
-            if let Some(gid) = c.choice_group_id.as_ref() {
-                exactly_one_groups
-                    .entry(gid.clone())
-                    .or_default()
-                    .push(c.designated);
-            }
-        }
+    if selected.is_empty() {
+        // Do **not** invent DESIGNATED 0 when the mod's real primary is e.g. 1
+        // (DLC Merger). Fall back to the first installable catalog component.
+        return vec![installable[0].designated];
     }
-    for members in exactly_one_groups.values() {
-        if members.iter().any(|d| seen.contains(d)) {
-            continue;
-        }
-        if let Some(&first) = members.first() {
-            if seen.insert(first) {
-                selected.push(first);
-            }
-        }
-    }
-
-    if !selected.is_empty() {
-        return selected;
-    }
-
-    // No INSTALL_BY_DEFAULT / exactly_one defaults: use the first installable component
-    // (catalog order matches WeiDU order). Do **not** invent DESIGNATED 0 when the
-    // mod's real primary is e.g. 1 (DLC Merger).
-    vec![installable[0].designated]
+    selected
 }
 
 fn parse_mod_components(m: &Value) -> Vec<CatalogComponent> {
@@ -1001,9 +1008,14 @@ mod tests {
                 choice_group_mode: None,
             },
         ];
-        assert_eq!(resolve_default_force_components(&with_flag), vec![20]);
+        // install_by_default is honored; remaining independent components also install.
+        assert_eq!(resolve_default_force_components(&with_flag), vec![10, 20]);
+        assert!(
+            resolve_default_force_components(&with_flag).contains(&20),
+            "install_by_default components must stay selected"
+        );
 
-        // DLC Merger-style: no DESIGNATED 0, first catalog component wins.
+        // DLC Merger-style: no DESIGNATED 0; at_most_one picks one sibling.
         let dlc_like = vec![
             CatalogComponent {
                 designated: 1,
@@ -1019,8 +1031,41 @@ mod tests {
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
+            CatalogComponent {
+                designated: 10,
+                install_by_default: false,
+                deprecated: false,
+                choice_group_id: None,
+                choice_group_mode: None,
+            },
         ];
-        assert_eq!(resolve_default_force_components(&dlc_like), vec![1]);
+        assert_eq!(resolve_default_force_components(&dlc_like), vec![1, 10]);
+
+        // Exclusive group prefers install_by_default over the first catalog sibling.
+        let at_most_ibd = vec![
+            CatalogComponent {
+                designated: 1,
+                install_by_default: false,
+                deprecated: false,
+                choice_group_id: Some("sub-1".into()),
+                choice_group_mode: Some("at_most_one".into()),
+            },
+            CatalogComponent {
+                designated: 2,
+                install_by_default: true,
+                deprecated: false,
+                choice_group_id: Some("sub-1".into()),
+                choice_group_mode: Some("at_most_one".into()),
+            },
+            CatalogComponent {
+                designated: 3,
+                install_by_default: false,
+                deprecated: false,
+                choice_group_id: Some("sub-1".into()),
+                choice_group_mode: Some("at_most_one".into()),
+            },
+        ];
+        assert_eq!(resolve_default_force_components(&at_most_ibd), vec![2]);
 
         let exactly = vec![
             CatalogComponent {
@@ -1064,25 +1109,89 @@ mod tests {
                 choice_group_mode: None,
             },
         ];
-        assert_eq!(resolve_default_force_components(&sodrt_like), vec![0]);
+        assert_eq!(resolve_default_force_components(&sodrt_like), vec![0, 10]);
+
+        // Deprecated exclusive siblings are skipped; the first live option is kept.
+        let dep_group = vec![
+            CatalogComponent {
+                designated: 1,
+                install_by_default: false,
+                deprecated: true,
+                choice_group_id: Some("sub-1".into()),
+                choice_group_mode: Some("at_most_one".into()),
+            },
+            CatalogComponent {
+                designated: 2,
+                install_by_default: false,
+                deprecated: false,
+                choice_group_id: Some("sub-1".into()),
+                choice_group_mode: Some("at_most_one".into()),
+            },
+            CatalogComponent {
+                designated: 3,
+                install_by_default: false,
+                deprecated: false,
+                choice_group_id: Some("sub-1".into()),
+                choice_group_mode: Some("at_most_one".into()),
+            },
+        ];
+        assert_eq!(resolve_default_force_components(&dep_group), vec![2]);
 
         let bundle = CatalogBundle::load_embedded().unwrap();
         let dlc = bundle.default_force_components("dlcmerger");
         assert!(!dlc.is_empty());
         assert_ne!(dlc, vec![0], "dlcmerger must not invent DESIGNATED 0");
+        assert!(dlc.contains(&1), "dlcmerger must pick the first merge option");
+        assert!(!dlc.contains(&2) && !dlc.contains(&3), "dlcmerger must not install exclusive siblings");
 
         let sodrt = bundle.default_force_components("c#sodrt");
-        assert_eq!(
-            sodrt,
-            vec![0],
-            "c#sodrt must default to main Tracking System, not DEPRECATED 80"
+        assert!(
+            sodrt.contains(&0),
+            "c#sodrt must include main Tracking System"
+        );
+        assert!(
+            !sodrt.contains(&80),
+            "c#sodrt must skip DEPRECATED 80"
+        );
+        assert!(
+            sodrt.len() > 1,
+            "c#sodrt must install remaining independent components, got {sodrt:?}"
         );
 
         let bigg = bundle.default_force_components("the_bigg_tweaks");
-        assert_eq!(
-            bigg,
-            vec![100],
-            "the_bigg_tweaks must default to Nature's Beauty, not DEPRECATED 0"
+        assert!(
+            bigg.contains(&100),
+            "the_bigg_tweaks must include Nature's Beauty"
+        );
+        assert!(
+            !bigg.contains(&0),
+            "the_bigg_tweaks must not force DEPRECATED 0"
+        );
+        assert!(
+            bigg.len() > 1,
+            "the_bigg_tweaks must install more than the first live component, got {bigg:?}"
+        );
+
+        let eet_tweaks = bundle.default_force_components("eet_tweaks");
+        assert_ne!(
+            eet_tweaks,
+            vec![1000],
+            "eet_tweaks force-defaults must no longer be only [1000]"
+        );
+        assert!(eet_tweaks.contains(&1000));
+        assert!(
+            !eet_tweaks.contains(&1001),
+            "eet_tweaks must pick one Consistent NPCs option, not both 1000 and 1001"
+        );
+        assert!(
+            eet_tweaks.contains(&1050),
+            "eet_tweaks must include independent Cameo NPCs appearance"
+        );
+
+        let aurora = bundle.default_force_components("aurora");
+        assert!(
+            aurora.contains(&9000),
+            "aurora must still honor install_by_default DESIGNATED 9000, got {aurora:?}"
         );
     }
 }

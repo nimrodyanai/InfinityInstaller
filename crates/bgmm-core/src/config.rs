@@ -20,8 +20,9 @@ pub struct AppConfig {
     /// Preferred WeiDU install language code (catalog `languages[].code`), e.g. `en`.
     /// Per mod: use this if listed, else English, else index 0.
     pub preferred_install_language: String,
-    /// When true, WeiDU uses `--force-install-list` with each mod's catalog/WeiDU
-    /// default components. When false, WeiDU runs interactively (answers via Logs UI).
+    /// When true, WeiDU uses `--force-install-list` with each mod's catalog force-defaults
+    /// (INSTALL_BY_DEFAULT, one option per exclusive group, remaining independent
+    /// components; deprecated skipped). When false, WeiDU runs interactively (answers via Logs UI).
     #[serde(default = "default_force_default_selections")]
     pub force_default_selections: bool,
     /// Max Active-copy snapshots to keep (oldest pruned after each new pre-batch snapshot).

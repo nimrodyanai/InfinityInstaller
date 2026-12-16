@@ -4624,7 +4624,7 @@ function App() {
             />
             <span>
               Force Default Selections
-              <InfoTip text="This will force-install all mods with their default selection values. If you wish to manually select for each mod, uncheck this box." />
+              <InfoTip text="Force-installs each mod's catalog defaults: INSTALL_BY_DEFAULT components, one option per exclusive group, and remaining independent components. Deprecated stubs are skipped. Uncheck this box to choose components yourself." />
             </span>
           </label>
 
