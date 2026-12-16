@@ -533,6 +533,7 @@ async fn weidu_smoke(
     // Fresh cancel flag for this invoke (UI may set it mid-run via request_install_abort).
     state.install_cancel.store(false, Ordering::SeqCst);
     let force_defaults = cfg.force_default_selections;
+    let skip_errored = cfg.skip_errored_mods;
     let paths = state.paths.clone();
     let logger = Arc::clone(&state.logger);
     let stdin_slot = Arc::clone(&state.weidu_stdin);
@@ -570,6 +571,7 @@ async fn weidu_smoke(
             logger.as_ref(),
             dry_run,
             force_defaults,
+            skip_errored,
             Some(&on_line),
             stdin,
             cancel,
@@ -648,18 +650,26 @@ fn send_weidu_input(state: State<'_, AppState>, line: String) -> Result<bool, St
 
 #[tauri::command]
 fn install_failure_skip_mods(
+    state: State<'_, AppState>,
     skip_mod_id: String,
     pending_mod_ids: Vec<String>,
     available_mod_ids: Vec<String>,
     game: Option<String>,
 ) -> Result<Vec<String>, String> {
-    install_failure_skip_set(
+    let skip_ids = install_failure_skip_set(
         &skip_mod_id,
         &pending_mod_ids,
         &available_mod_ids,
         game.as_deref(),
     )
-    .map_err(map_err)
+    .map_err(map_err)?;
+    let skip_set: HashSet<&str> = skip_ids.iter().map(|s| s.as_str()).collect();
+    let remaining: Vec<String> = pending_mod_ids
+        .into_iter()
+        .filter(|id| !skip_set.contains(id.as_str()))
+        .collect();
+    bgmm_core::logging::log_install_skip(state.logger.as_ref(), &skip_ids, &remaining);
+    Ok(skip_ids)
 }
 
 /// Open the catalog homepage / download page for a mod in the system browser (HTTPS only).
@@ -779,8 +789,8 @@ fn plan_clone_changes(
     .map_err(map_err)
 }
 
-const READ_LOGS_MAX_LINES: usize = 2000;
-const READ_LOGS_DEFAULT_LINES: usize = 120;
+const READ_LOGS_MAX_LINES: usize = 100_000;
+const READ_LOGS_DEFAULT_LINES: usize = 50_000;
 
 #[tauri::command]
 fn list_active_snapshots(

@@ -33,6 +33,10 @@ import {
   statusClassName,
   type StatusLevel,
 } from "./statusToast";
+import {
+  installConsoleText,
+  shouldShowInstallFailureDialog,
+} from "./skipErrored";
 
 type TabId = "paths" | "catalog" | "review" | "install" | "logs";
 
@@ -62,6 +66,8 @@ interface AppConfig {
   preferred_install_language?: string;
   /** Checked = --force-install-list with catalog/WeiDU defaults. */
   force_default_selections?: boolean;
+  /** Checked = auto Skip mod on mod-level install failures and continue. */
+  skip_errored_mods?: boolean;
   /** Max Active-copy snapshots retained (oldest pruned). */
   snapshot_retention?: number;
   /** Dark theme; default on. */
@@ -1571,18 +1577,24 @@ function App() {
         cfg.force_default_selections === undefined
           ? true
           : Boolean(cfg.force_default_selections);
+      const skipErrored =
+        cfg.skip_errored_mods === undefined
+          ? false
+          : Boolean(cfg.skip_errored_mods);
       const nightMode =
         cfg.night_mode === undefined ? true : Boolean(cfg.night_mode);
       const needsPersist =
         cleanedIds.length !== cfg.selected_mod_ids.length ||
         preferred !== (cfg.preferred_install_language ?? "") ||
         forceDefault !== cfg.force_default_selections ||
+        skipErrored !== cfg.skip_errored_mods ||
         nightMode !== cfg.night_mode;
       const cleaned: AppConfig = {
         ...cfg,
         selected_mod_ids: cleanedIds,
         preferred_install_language: preferred,
         force_default_selections: forceDefault,
+        skip_errored_mods: skipErrored,
         night_mode: nightMode,
       };
       applyNightMode(nightMode);
@@ -1646,7 +1658,7 @@ function App() {
   }
 
   async function refreshLogs() {
-    const text = await invoke<string>("read_logs", { maxLines: 160 });
+    const text = await invoke<string>("read_logs", { maxLines: 50000 });
     setLogs(text);
   }
 
@@ -2662,6 +2674,7 @@ function App() {
     setBusy(true);
     setInstallFailure(null);
     setLiveLog("");
+    setLogs("");
     if (dryRun) {
       setInstallProgress(emptyInstallProgress());
     } else if (progressContinue) {
@@ -2754,6 +2767,22 @@ function App() {
           remainingModIds: result.remaining_mod_ids ?? [],
           installedThisSession: sessionInstalled,
         });
+        const skipErrored = config?.skip_errored_mods ?? false;
+        if (
+          !shouldShowInstallFailureDialog(skipErrored, result.failure) &&
+          skipErrored
+        ) {
+          // Backend normally auto-skips before returning. If a mod-level failure
+          // still arrives with the box checked, choose Skip mod and continue.
+          setBusy(false);
+          await skipFailedInstallModFromSession({
+            cloneDir,
+            failure: result.failure,
+            installedThisSession: sessionInstalled,
+            pending,
+          });
+          return;
+        }
         setInstallFailure({
           cloneDir,
           failure: result.failure,
@@ -2770,6 +2799,7 @@ function App() {
           setChangePlan(null);
         }
         await refreshLogs().catch(() => undefined);
+        setLiveLog("");
         return;
       }
 
@@ -2784,7 +2814,11 @@ function App() {
           true,
         );
       } else if (!dryRun && result.ok) {
-        setStatus("Mods installed successfully.");
+        setStatus(
+          result.summary && /skipped/i.test(result.summary)
+            ? result.summary
+            : "Mods installed successfully.",
+        );
       } else {
         setStatus(result.summary);
       }
@@ -2793,7 +2827,10 @@ function App() {
       }
       setInstallProgress((prev) => deactivateInstallProgress(prev));
       await refreshLogs();
-      if (!dryRun) setTab("logs");
+      if (!dryRun) {
+        setLiveLog("");
+        setTab("logs");
+      }
     } catch (e) {
       if (looksLikeAvBlock(e)) {
         setAvWarnDetail(avBlockStatusMessage(e));
@@ -3073,7 +3110,11 @@ function App() {
 
   async function skipFailedInstallMod() {
     if (!installFailure) return;
-    const { cloneDir, failure, installedThisSession, pending } = installFailure;
+    await skipFailedInstallModFromSession(installFailure);
+  }
+
+  async function skipFailedInstallModFromSession(session: InstallFailureSession) {
+    const { cloneDir, failure, installedThisSession, pending } = session;
     setBusy(true);
     try {
       // WeiDU/tool failure: Skip stops the rest of this run. Continuing would
@@ -3087,6 +3128,7 @@ function App() {
           "Skipped remaining mods — WeiDU is unavailable. Fix the tool issue or Try again.",
         );
         await refreshLogs().catch(() => undefined);
+        setLiveLog("");
         setTab("logs");
         setBusy(false);
         return;
@@ -3117,6 +3159,7 @@ function App() {
           `Skipped ${skippedLabel}. No mods left in this install run.`,
         );
         await refreshLogs().catch(() => undefined);
+        setLiveLog("");
         setTab("logs");
         setBusy(false);
         return;
@@ -4628,6 +4671,25 @@ function App() {
             </span>
           </label>
 
+          <label className="force-default-check">
+            <input
+              type="checkbox"
+              checked={config.skip_errored_mods ?? false}
+              disabled={busy}
+              onChange={(e) => {
+                const next = {
+                  ...config,
+                  skip_errored_mods: e.target.checked,
+                };
+                void persistConfig(next);
+              }}
+            />
+            <span>
+              Skip errored mods.
+              <InfoTip text="When checked, a mod failure (download, extract, missing .tp2, WeiDU error, or hard conflict / unmet require for that mod) automatically chooses Skip mod, writes the error to the app log, and continues the run. Missing WeiDU, a lost Active copy, a disk error, or Abort still stop the install. Uncheck this box to keep the failure dialog." />
+            </span>
+          </label>
+
           <ConflictPanel
             analysis={analysis}
             busy={busy}
@@ -4710,9 +4772,11 @@ function App() {
                 </button>
               </div>
               <pre className="code log" ref={liveLogRef}>
-                {/* Live stream last so stick-to-bottom shows newest progress. */}
-                {[logs, liveLog].filter(Boolean).join("\n\n— live —\n\n") ||
-                  "(empty)"}
+                {installConsoleText(
+                  logs,
+                  liveLog,
+                  liveInstallActive && !installFailure,
+                ) || "(empty)"}
               </pre>
             </LiveInstallView>
           ) : (
@@ -4727,15 +4791,15 @@ function App() {
                 </button>
               </div>
               <p className="hint">
-                This session starts empty. Live WeiDU and app output appear here
-                during Install; use Browse logs for previous on-disk log files.
+                This session starts empty. The current run’s app log and WeiDU
+                output appear here in install order, including earlier mods. Use
+                Browse logs for previous on-disk log files.
                 During Install, a per-mod progress dashboard (open by default)
                 and the WeiDU console (collapsed by default) appear here — each
                 can be shown or hidden independently.
               </p>
               <pre className="code log" ref={liveLogRef}>
-                {[logs, liveLog].filter(Boolean).join("\n\n— live —\n\n") ||
-                  "(empty)"}
+                {installConsoleText(logs, liveLog, false) || "(empty)"}
               </pre>
             </>
           )}

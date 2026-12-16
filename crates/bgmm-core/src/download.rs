@@ -1682,9 +1682,7 @@ fn tp2_name_matches(file_name_lc: &str, stems_lc: &[String]) -> bool {
         return false;
     }
     for stem in stems_lc {
-        if file_name_lc == format!("{stem}.tp2")
-            || file_name_lc == format!("setup-{stem}.tp2")
-        {
+        if file_name_lc == format!("{stem}.tp2") || file_name_lc == format!("setup-{stem}.tp2") {
             return true;
         }
         // Filename stem equality only (no loose substring). Avoids matching
@@ -1719,10 +1717,7 @@ fn find_tp2_in(dir: &Path, mod_id: &str, aliases: &[String]) -> Option<PathBuf> 
     let mut matches = Vec::new();
     // follow_links(false): on Windows, directory junctions are still entered as
     // dirs; keep depth bounded so a junction into the game tree cannot hang stage.
-    for entry in walkdir::WalkDir::new(dir)
-        .follow_links(false)
-        .max_depth(6)
-    {
+    for entry in walkdir::WalkDir::new(dir).follow_links(false).max_depth(6) {
         let Ok(entry) = entry else { continue };
         if !entry.file_type().is_file() {
             continue;
@@ -1748,10 +1743,7 @@ fn find_tp2_in(dir: &Path, mod_id: &str, aliases: &[String]) -> Option<PathBuf> 
 
 fn copy_dir_recursive(src: &Path, dest: &Path) -> Result<()> {
     fs::create_dir_all(dest)?;
-    for entry in walkdir::WalkDir::new(src)
-        .follow_links(false)
-        .max_depth(32)
-    {
+    for entry in walkdir::WalkDir::new(src).follow_links(false).max_depth(32) {
         let entry = entry.map_err(|e| BgmmError::msg(e.to_string()))?;
         let rel = entry.path().strip_prefix(src).unwrap_or(entry.path());
         let target = dest.join(rel);
@@ -2252,7 +2244,15 @@ pub fn prepare_one_mod(
                 last_waf = Some(e);
                 continue;
             }
-            Err(e) => return Err(e),
+            Err(e) => {
+                crate::logging::log_prepare_phase_failure(
+                    logger,
+                    "download",
+                    mod_id,
+                    &e.to_string(),
+                );
+                return Err(e);
+            }
         }
     }
 
@@ -2277,9 +2277,11 @@ pub fn prepare_one_mod(
                     )
                 })
                 .unwrap_or_default();
-            return Err(BgmmError::msg(format!(
+            let err = BgmmError::msg(format!(
                 "{base} Tried catalog host(s): {tried}. No clean alternate catalog source succeeded.{assist_note}"
-            )));
+            ));
+            crate::logging::log_prepare_phase_failure(logger, "download", mod_id, &err.to_string());
+            return Err(err);
         }
     };
 
@@ -2299,12 +2301,15 @@ pub fn prepare_one_mod(
 
     let extract_dir = staging_root.join(mod_id);
     emit_line(on_line, logger, &format!("Extracting `{mod_id}`…"));
-    extract_archive(
+    if let Err(e) = extract_archive(
         &archive,
         source.archive_type.as_deref(),
         &extract_dir,
         logger,
-    )?;
+    ) {
+        crate::logging::log_prepare_phase_failure(logger, "extract", mod_id, &e.to_string());
+        return Err(e);
+    }
     steps.push(PrepareStep {
         kind: "extract".into(),
         id: mod_id.to_string(),
@@ -2325,18 +2330,17 @@ pub fn prepare_one_mod(
         &format!("Staging `{mod_id}` into game folder…"),
     );
     let aliases = mod_tp2_aliases(bundle, mod_id);
-    let staged_tp2 =
-        match stage_mod_into_game(&extract_dir, game_dir, mod_id, sources, &aliases) {
-            Ok(p) => p,
-            Err(e) => {
-                // Flush immediately so "no .tp2" / stage errors appear in the log
-                // even when INFO batching would otherwise delay them (overnight hang
-                // for c#sodrt looked like a stall with no failure line).
-                logger.error(&format!("stage failed for `{mod_id}`: {e}"));
-                logger.flush();
-                return Err(e);
-            }
-        };
+    let staged_tp2 = match stage_mod_into_game(&extract_dir, game_dir, mod_id, sources, &aliases) {
+        Ok(p) => p,
+        Err(e) => {
+            // Flush immediately so "no .tp2" / stage errors appear in the log
+            // even when INFO batching would otherwise delay them (overnight hang
+            // for c#sodrt looked like a stall with no failure line).
+            logger.error(&format!("stage failed for `{mod_id}`: {e}"));
+            logger.flush();
+            return Err(e);
+        }
+    };
     let rel = relative_tp2(game_dir, &staged_tp2)?;
     steps.push(PrepareStep {
         kind: "stage".into(),
@@ -2805,9 +2809,7 @@ mod tests {
 
         let aliases = mod_tp2_aliases(&CatalogBundle::load_embedded().unwrap(), "improved_asylum");
         assert!(
-            aliases
-                .iter()
-                .any(|a| a.eq_ignore_ascii_case("impasylum")),
+            aliases.iter().any(|a| a.eq_ignore_ascii_case("impasylum")),
             "embedded catalog must pin tp2_aliases for improved_asylum → impasylum"
         );
         let via_catalog = find_tp2_in(&dir, "improved_asylum", &aliases).unwrap();
@@ -2832,8 +2834,10 @@ mod tests {
             .expect("alias should locate tb#quest.tp2");
         assert_eq!(found, tp2_path);
 
-        let aliases =
-            mod_tp2_aliases(&CatalogBundle::load_embedded().unwrap(), "the_bigg_quest_pack");
+        let aliases = mod_tp2_aliases(
+            &CatalogBundle::load_embedded().unwrap(),
+            "the_bigg_quest_pack",
+        );
         assert!(
             aliases.iter().any(|a| a.eq_ignore_ascii_case("tb#quest")),
             "embedded catalog must pin tp2_aliases for the_bigg_quest_pack → tb#quest"
