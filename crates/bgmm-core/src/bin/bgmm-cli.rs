@@ -14,7 +14,10 @@ use bgmm_core::weidulog::InstalledComponent;
 use clap::{Parser, Subcommand};
 
 #[derive(Parser, Debug)]
-#[command(name = "bgmm-cli", about = "Infinity Installer headless smoke / helper CLI")]
+#[command(
+    name = "bgmm-cli",
+    about = "Infinity Installer headless smoke / helper CLI"
+)]
 struct Cli {
     /// Override portable root (directory that will contain bgmm-data/). Defaults to exe dir.
     #[arg(long, global = true)]
@@ -221,7 +224,10 @@ fn run() -> bgmm_core::Result<()> {
                 game,
                 ..CatalogFilter::default()
             });
-            println!("catalog mods matching: {} (showing up to {limit})", rows.len());
+            println!(
+                "catalog mods matching: {} (showing up to {limit})",
+                rows.len()
+            );
             for row in rows.into_iter().take(limit) {
                 println!(
                     "{:<24} {:<8} {:<22} {}",
@@ -282,9 +288,12 @@ fn run() -> bgmm_core::Result<()> {
             let preferred = AppConfig::load(&paths)
                 .map(|c| c.preferred_install_language)
                 .unwrap_or_else(|_| "en".into());
-            let force_defaults = AppConfig::load(&paths)
+            let cfg = AppConfig::load(&paths).ok();
+            let force_defaults = cfg
+                .as_ref()
                 .map(|c| c.force_default_selections)
                 .unwrap_or(true);
+            let skip_errored = cfg.as_ref().map(|c| c.skip_errored_mods).unwrap_or(false);
             let result = install_mods(
                 &paths,
                 &sources,
@@ -294,6 +303,7 @@ fn run() -> bgmm_core::Result<()> {
                 &logger,
                 dry_run,
                 force_defaults,
+                skip_errored,
                 None,
                 None,
                 None,
@@ -323,7 +333,9 @@ fn run() -> bgmm_core::Result<()> {
             }
             let scan = scan_destinations(&sources)?;
             let components = if game == "BGEE" {
-                scan.bgee.map(|s| s.weidu_log.components).unwrap_or_default()
+                scan.bgee
+                    .map(|s| s.weidu_log.components)
+                    .unwrap_or_default()
             } else {
                 scan.bg2ee
                     .map(|s| s.weidu_log.components)

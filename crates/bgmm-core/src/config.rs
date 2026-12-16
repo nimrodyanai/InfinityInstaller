@@ -25,6 +25,10 @@ pub struct AppConfig {
     /// components; deprecated skipped). When false, WeiDU runs interactively (answers via Logs UI).
     #[serde(default = "default_force_default_selections")]
     pub force_default_selections: bool,
+    /// When true, a mod-level install failure auto-chooses Skip mod and continues.
+    /// Installer-level stops (missing WeiDU, lost Active copy, disk, Abort) still pause.
+    #[serde(default = "default_skip_errored_mods")]
+    pub skip_errored_mods: bool,
     /// Max Active-copy snapshots to keep (oldest pruned after each new pre-batch snapshot).
     #[serde(default = "default_snapshot_retention")]
     pub snapshot_retention: u32,
@@ -43,6 +47,7 @@ impl Default for AppConfig {
             active_clone_game: Some("BG2EE".into()),
             preferred_install_language: default_preferred_install_language(),
             force_default_selections: default_force_default_selections(),
+            skip_errored_mods: default_skip_errored_mods(),
             snapshot_retention: default_snapshot_retention(),
             night_mode: default_night_mode(),
         }
@@ -97,11 +102,7 @@ impl AppConfig {
 
 /// Small smoke set for Milestone 1 local testing (catalog-reviewed only).
 pub fn default_smoke_selection() -> Vec<String> {
-    vec![
-        "dlcmerger".into(),
-        "eefixpack".into(),
-        "eet".into(),
-    ]
+    vec!["dlcmerger".into(), "eefixpack".into(), "eet".into()]
 }
 
 pub fn default_preferred_install_language() -> String {
@@ -110,6 +111,10 @@ pub fn default_preferred_install_language() -> String {
 
 pub fn default_force_default_selections() -> bool {
     true
+}
+
+pub fn default_skip_errored_mods() -> bool {
+    false
 }
 
 pub fn default_snapshot_retention() -> u32 {
@@ -130,9 +135,11 @@ mod tests {
     fn config_defaults_night_mode_on() {
         let cfg = AppConfig::default();
         assert!(cfg.night_mode);
+        assert!(!cfg.skip_errored_mods);
 
         let parsed: AppConfig = serde_json::from_str(r#"{"schema_version":1}"#).unwrap();
         assert!(parsed.night_mode);
+        assert!(!parsed.skip_errored_mods);
     }
 
     #[test]
