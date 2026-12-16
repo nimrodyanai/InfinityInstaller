@@ -716,7 +716,7 @@ fn analyze_mod_selection(
     game: Option<String>,
 ) -> Result<SelectionAnalysis, String> {
     let reviewed = reviewed_selection(selected_mod_ids)?;
-    analyze_selection(&reviewed, &decisions, game.as_deref()).map_err(map_err)
+    analyze_selection(&reviewed, &decisions, game.as_deref(), &[]).map_err(map_err)
 }
 
 #[tauri::command]

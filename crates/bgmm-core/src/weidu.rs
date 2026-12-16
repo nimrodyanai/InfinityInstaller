@@ -825,6 +825,31 @@ pub fn weidu_log_lists_mod(game_dir: &Path, mod_id: &str) -> bool {
     weidu_log_lists_mod_ci(game_dir, mod_id)
 }
 
+/// Catalog-reviewed mod ids already recorded in `game_dir`'s WeiDU.log.
+///
+/// Used when planning/validating a remaining install queue so `requires` edges
+/// are satisfied by mods installed earlier in the session (or before Skip).
+pub fn catalog_ids_installed_on_game(game_dir: &Path) -> Vec<String> {
+    for name in ["weidu.log", "WeiDU.log"] {
+        let log_path = game_dir.join(name);
+        if !log_path.is_file() {
+            continue;
+        }
+        let Ok(snap) = parse_weidu_log(&log_path) else {
+            continue;
+        };
+        if let Ok(bundle) = CatalogBundle::load_embedded() {
+            return bundle.classify_installed(&snap.components).catalog_mod_ids;
+        }
+        // Catalog unavailable — fall back to unique WeiDU stems (often = catalog id).
+        let mut ids: Vec<String> = snap.components.iter().map(|c| c.mod_id.clone()).collect();
+        ids.sort();
+        ids.dedup();
+        return ids;
+    }
+    Vec::new()
+}
+
 /// Build the user-facing WeiDU failure message, attaching fatal excerpt + partial-install note.
 pub fn enrich_weidu_failure_message(
     mod_id: &str,
@@ -1319,7 +1344,9 @@ pub fn plan_smoke_install(
         CatalogBundle::ensure_reviewed(id)?;
     }
 
-    let analysis = crate::resolve::analyze_selection(mod_ids, &[], None)?;
+    let already_available = catalog_ids_installed_on_game(game_dir);
+    let analysis =
+        crate::resolve::analyze_selection(mod_ids, &[], None, &already_available)?;
     notes.extend(analysis.notes.clone());
     if analysis.hard_blocking {
         return Err(BgmmError::msg(
@@ -2486,8 +2513,20 @@ pub fn install_mods(
 
     // Order first so prepare + WeiDU follow the same sequence and remaining ids
     // after a failure match what the user expected to install next.
-    let analysis = crate::resolve::analyze_selection(mod_ids, &[], None)?;
+    // Already-installed mods (WeiDU.log) satisfy requires so continue-after-Skip
+    // does not false-block on edges like req-eetend-eet when eet is present.
+    let already_available = catalog_ids_installed_on_game(game_dir);
+    let analysis =
+        crate::resolve::analyze_selection(mod_ids, &[], None, &already_available)?;
     if analysis.hard_blocking {
+        let blocked = crate::resolve::blocking_mod_id(&analysis)
+            .unwrap_or_else(|| mod_ids.first().map(|s| s.as_str()).unwrap_or("selection"))
+            .to_string();
+        let remaining: Vec<String> = mod_ids
+            .iter()
+            .filter(|id| id.as_str() != blocked)
+            .cloned()
+            .collect();
         return Ok(failure_run_result(
             None,
             empty_weidu_result(game_dir, false),
@@ -2495,10 +2534,10 @@ pub fn install_mods(
                 &BgmmError::msg(
                     "hard conflicts or unmet requires block the WeiDU plan — resolve keep/skip in the UI first",
                 ),
-                mod_ids.first().map(|s| s.as_str()).unwrap_or("selection"),
+                &blocked,
             ),
             Vec::new(),
-            mod_ids[1..].to_vec(),
+            remaining,
         ));
     }
     if analysis.cycle.is_some() {
@@ -4248,6 +4287,41 @@ mod tests {
             "solutions should surface fatal excerpt: {:?}",
             f.suggestions
         );
+    }
+
+    #[test]
+    fn catalog_ids_from_weidu_log_satisfy_continue_after_skip_plan() {
+        let base = temp_dir().join(format!("bgmm-skip-continue-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&base).unwrap();
+        fs::write(
+            base.join("WeiDU.log"),
+            "// Log of Currently Installed WeiDU Mods\n\
+             ~EET\\EET.TP2~ #0 #0 // EET core (resource importation): v15.0\n",
+        )
+        .unwrap();
+        let installed = catalog_ids_installed_on_game(&base);
+        assert!(
+            installed.iter().any(|id| id == "eet"),
+            "expected eet from WeiDU.log, got {installed:?}"
+        );
+
+        // Remaining queue after Skip of eet_tweaks — must not hard-block.
+        let pending = vec![
+            "cdtweaks".to_string(),
+            "wheels".to_string(),
+            "ascension".to_string(),
+            "eet_end".to_string(),
+        ];
+        let analysis =
+            crate::resolve::analyze_selection(&pending, &[], Some("EET"), &installed).unwrap();
+        assert!(
+            !analysis.hard_blocking,
+            "installed eet should satisfy req-eetend-eet; missing={:?}",
+            analysis.missing_requires
+        );
+        assert!(analysis.can_start_install);
+        assert_eq!(crate::resolve::blocking_mod_id(&analysis), None);
+        let _ = fs::remove_dir_all(base);
     }
 
     #[test]

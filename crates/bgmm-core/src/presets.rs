@@ -280,7 +280,7 @@ pub fn sanitize_preset(game: &str, seed: &[&str]) -> Result<Vec<String>> {
 
     // Iteratively add missing requires and drop conflicting mods.
     for _ in 0..32 {
-        let analysis = analyze_selection(&selected, &[], Some(game))?;
+        let analysis = analyze_selection(&selected, &[], Some(game), &[])?;
         let mut changed = false;
 
         for miss in &analysis.missing_requires {
@@ -327,7 +327,7 @@ pub fn sanitize_preset(game: &str, seed: &[&str]) -> Result<Vec<String>> {
 
         if !changed {
             // Final gate: must not be hard-blocking. Soft without preferred may remain.
-            let final_analysis = analyze_selection(&selected, &[], Some(game))?;
+            let final_analysis = analyze_selection(&selected, &[], Some(game), &[])?;
             if final_analysis.hard_blocking {
                 // Last resort: apply skip decisions for every hard conflict preferring preferred side.
                 let mut decisions = Vec::new();
@@ -344,9 +344,9 @@ pub fn sanitize_preset(game: &str, seed: &[&str]) -> Result<Vec<String>> {
                         });
                     }
                 }
-                let repaired = analyze_selection(&selected, &decisions, Some(game))?;
+                let repaired = analyze_selection(&selected, &decisions, Some(game), &[])?;
                 selected = repaired.selected_mod_ids;
-                let check = analyze_selection(&selected, &[], Some(game))?;
+                let check = analyze_selection(&selected, &[], Some(game), &[])?;
                 if check.hard_blocking {
                     return Err(crate::error::BgmmError::msg(format!(
                         "preset still hard-blocking after sanitize ({})",
@@ -385,7 +385,7 @@ mod tests {
                 "{} produced an empty selection",
                 preset.id
             );
-            let analysis = analyze_selection(&preset.mod_ids, &[], Some("EET")).unwrap();
+            let analysis = analyze_selection(&preset.mod_ids, &[], Some("EET"), &[]).unwrap();
             assert!(
                 !analysis.hard_blocking,
                 "{} hard-blocking: hard={:?} missing={:?}",
