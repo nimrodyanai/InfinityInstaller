@@ -27,6 +27,7 @@ use crate::game::{
 use crate::logging::Logger;
 use crate::path_guard::{assert_configured_clone, confine_under_root, safe_archive_rel_path};
 use crate::paths::PortablePaths;
+use crate::tp2_components::filter_force_components_to_tp2;
 use crate::weidulog::parse_weidu_log;
 
 /// Absolute confined `.tp2` (security / existence checks) plus the relative argv
@@ -173,6 +174,51 @@ impl WeiduStdinSlot {
         // Consume the prompt arm until the next prompt-looking line.
         self.prompt_expected.store(false, Ordering::SeqCst);
         Ok(true)
+    }
+}
+
+/// Default answers for Tweaks Anthology prompts when Force Default Selections is on.
+///
+/// Minimum Stats Cheat rejects six zeros (`No changes selected`), so STRENGTH is 6
+/// and the other stats are 0. Romance cheats likewise need one enabled option.
+#[derive(Default)]
+pub struct UnattendedAnswerState;
+
+impl UnattendedAnswerState {
+    pub fn answer_for_line(&mut self, line: &str) -> Option<&'static str> {
+        let raw = line
+            .strip_prefix("[weidu:stdout] ")
+            .or_else(|| line.strip_prefix("[weidu:stderr] "))
+            .unwrap_or(line);
+        let lower = raw.to_ascii_lowercase();
+        if lower.contains("select a minimum strength value") {
+            return Some("6");
+        }
+        if lower.contains("select a minimum dexterity value")
+            || lower.contains("select a minimum constitution value")
+            || lower.contains("select a minimum intelligence value")
+            || lower.contains("select a minimum wisdom value")
+            || lower.contains("select a minimum charisma value")
+        {
+            return Some("0");
+        }
+        if lower.contains("enter a percentage between 20 and 500") {
+            return Some("100");
+        }
+        if lower.contains("remove racial requirements for romances") {
+            return Some("1");
+        }
+        if lower.contains("remove gender requirements for romances")
+            || lower.contains("allow multiple romances")
+            || lower.contains("nothing kills romances")
+            || lower.contains("start romances for new games in tob")
+        {
+            return Some("2");
+        }
+        if lower.contains("are these choices correct") {
+            return Some("1");
+        }
+        None
     }
 }
 
@@ -628,6 +674,26 @@ fn weidu_extra_args_for_mod_plan(
         "p".into(),
         path.to_string_lossy().into_owned(),
     ])
+}
+
+/// Drop force-list ids the staged tp2 does not contain, plus cdtweaks batch installer 0.
+pub fn filter_staged_force_components(
+    mod_id: &str,
+    requested: &[u32],
+    game_dir: &Path,
+    tp2_rel: &str,
+) -> Vec<u32> {
+    let path = game_dir.join(tp2_rel.replace('\\', "/"));
+    let mut ids = match fs::read_to_string(&path) {
+        Ok(text) => filter_force_components_to_tp2(requested, &text),
+        Err(_) => requested.to_vec(),
+    };
+    // Component 0 is the experimental batch wrapper. It re-prompts and then
+    // AT_EXIT-launches another WeiDU, which is unsafe for unattended installs.
+    if mod_id.eq_ignore_ascii_case("cdtweaks") {
+        ids.retain(|id| *id != 0);
+    }
+    ids
 }
 
 fn shell_quote_arg(arg: &str) -> String {
@@ -1485,6 +1551,14 @@ pub fn plan_smoke_install(
             .unwrap_or_default();
         if let Some(rel) = download::find_staged_tp2_rel(game_dir, id, &aliases) {
             batch.tp2_rel_path = rel;
+            if batch.force_install {
+                batch.components = filter_staged_force_components(
+                    id,
+                    &batch.components,
+                    game_dir,
+                    &batch.tp2_rel_path,
+                );
+            }
             notes.push(format!(
                 "mod `{id}` language --language {} (--use-lang {}) via {}; force={} comps={:?}; staged tp2 {}; extra_args={:?}",
                 batch.language_index,
@@ -1693,6 +1767,20 @@ pub fn run_plan(
     };
 
     for (idx, (batch, command)) in plan.batches.iter().zip(plan.commands.iter()).enumerate() {
+        if !dry_run && batch.force_install && batch.components.is_empty() {
+            emit(&format!(
+                "Skipping WeiDU for `{}`: staged tp2 has none of the force-default components.",
+                batch.mod_id
+            ));
+            executed.push(WeiduExecStatus {
+                mod_id: batch.mod_id.clone(),
+                command: command.clone(),
+                exit_code: Some(0),
+                skipped: true,
+                message: "no staged force-install components".into(),
+            });
+            continue;
+        }
         if !dry_run && cancel_requested(cancel) {
             let remaining_mod_ids: Vec<String> = plan.batches[idx..]
                 .iter()
@@ -1873,13 +1961,16 @@ pub fn run_plan(
             }
         };
 
+        let mut unattended_stdin = None;
+        let mut unattended_answers = UnattendedAnswerState;
         if let Some(slot) = stdin_slot {
             if let Some(stdin) = child.stdin.take() {
                 slot.set(stdin);
             }
         } else {
-            // Non-interactive: drop stdin handle so WeiDU sees EOF on unexpected prompts.
-            drop(child.stdin.take());
+            // Force-defaults keeps stdin so known prompts can be answered.
+            // Unknown prompts still see EOF when this handle is dropped after the run.
+            unattended_stdin = child.stdin.take();
         }
 
         let stdout = child.stdout.take();
@@ -1927,6 +2018,11 @@ pub fn run_plan(
         while let Ok(line) = out_rx.recv() {
             if let Some(slot) = stdin_slot {
                 slot.note_output_line(&line);
+            } else if let Some(answer) = unattended_answers.answer_for_line(&line) {
+                if let Some(stdin) = unattended_stdin.as_mut() {
+                    let _ = writeln!(stdin, "{answer}");
+                    let _ = stdin.flush();
+                }
             }
             if let Some(cb) = on_line {
                 cb(&line);
@@ -1940,6 +2036,7 @@ pub fn run_plan(
         if let Some(slot) = stdin_slot {
             slot.clear();
         }
+        drop(unattended_stdin);
 
         let status = match child.wait() {
             Ok(s) => s,
@@ -3025,15 +3122,33 @@ fn install_mods_once(
     )?;
     plan.weidu_bin = weidu_bin;
     for batch in &mut plan.batches {
+        let mut path_set = false;
         if let Some(abs) = staged_tp2_abs.get(&batch.mod_id) {
             if let Ok(rel) = abs.strip_prefix(game_dir) {
                 batch.tp2_rel_path = rel.to_string_lossy().replace('\\', "/");
-                continue;
+                path_set = true;
             }
         }
-        let aliases = download::mod_tp2_aliases(&bundle, &batch.mod_id);
-        if let Some(rel) = download::find_staged_tp2_rel(game_dir, &batch.mod_id, &aliases) {
-            batch.tp2_rel_path = rel;
+        if !path_set {
+            let aliases = download::mod_tp2_aliases(&bundle, &batch.mod_id);
+            if let Some(rel) = download::find_staged_tp2_rel(game_dir, &batch.mod_id, &aliases) {
+                batch.tp2_rel_path = rel;
+            }
+        }
+        if batch.force_install {
+            let before = batch.components.clone();
+            batch.components = filter_staged_force_components(
+                &batch.mod_id,
+                &batch.components,
+                game_dir,
+                &batch.tp2_rel_path,
+            );
+            if batch.components != before {
+                emit(&format!(
+                    "Force-defaults for `{}` dropped component ids the staged tp2 cannot install: {:?} -> {:?}",
+                    batch.mod_id, before, batch.components
+                ));
+            }
         }
     }
     logger.flush();
@@ -4683,5 +4798,80 @@ mod tests {
         assert!(text.contains("kind=weidu"), "{text}");
         assert!(text.contains("exit_code=2"), "{text}");
         let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn staged_force_filter_drops_missing_neera_and_eet_end_ids() {
+        let base = temp_dir().join(format!("bgmm-force-filter-{}", uuid::Uuid::new_v4()));
+        let game = base.join("game");
+        fs::create_dir_all(game.join("neera")).unwrap();
+        fs::create_dir_all(game.join("eet_end")).unwrap();
+        fs::write(
+            game.join("neera/neera.tp2"),
+            "BEGIN ~Neera~ DESIGNATED 0\nBEGIN ~talk~ DESIGNATED 1\nBEGIN ~women~ DESIGNATED 6\nBEGIN ~men~ DESIGNATED 7\n",
+        )
+        .unwrap();
+        fs::write(
+            game.join("eet_end/eet_end.tp2"),
+            "BEGIN ~Standard~\nBEGIN ~Also update saves~\n",
+        )
+        .unwrap();
+        assert_eq!(
+            filter_staged_force_components(
+                "neera_expansion",
+                &[0, 1, 6, 7, 8, 9, 10, 11],
+                &game,
+                "neera/neera.tp2",
+            ),
+            vec![0, 1, 6, 7]
+        );
+        assert_eq!(
+            filter_staged_force_components("eet_end", &[0, 100], &game, "eet_end/eet_end.tp2"),
+            vec![0]
+        );
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn cdtweaks_force_filter_drops_batch_installer() {
+        let base = temp_dir().join(format!("bgmm-cdtweaks-filter-{}", uuid::Uuid::new_v4()));
+        let game = base.join("game");
+        fs::create_dir_all(game.join("cdtweaks")).unwrap();
+        fs::write(
+            game.join("cdtweaks/setup-cdtweaks.tp2"),
+            "BEGIN ~Batch~ DESIGNATED 0\nBEGIN ~Minimum Stats Cheat~ DESIGNATED 3210\n",
+        )
+        .unwrap();
+        assert_eq!(
+            filter_staged_force_components(
+                "cdtweaks",
+                &[0, 3210],
+                &game,
+                "cdtweaks/setup-cdtweaks.tp2",
+            ),
+            vec![3210]
+        );
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn cdtweaks_minimum_stats_prompt_gets_default_answer() {
+        let mut answers = UnattendedAnswerState;
+        assert_eq!(
+            answers.answer_for_line(
+                "[weidu:stdout] Select a minimum STRENGTH value, between 6 and 15, or 0 for no minimum:"
+            ),
+            Some("6")
+        );
+        assert_eq!(
+            answers.answer_for_line(
+                "Select a minimum DEXTERITY value, between 6 and 15, or 0 for no minimum:"
+            ),
+            Some("0")
+        );
+        assert_eq!(
+            answers.answer_for_line("Are these choices correct? (Select 1 or 2)"),
+            Some("1")
+        );
     }
 }
