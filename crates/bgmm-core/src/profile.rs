@@ -174,10 +174,13 @@ pub fn plan_destination_changes(
         "Hard conflicts: keep one mod (skip the other) — one action per conflict; plan re-evaluates after each.".into(),
     );
 
+    // Mods already on this clone (WeiDU.log) satisfy requires for add planning.
+    let already_available = crate::weidu::catalog_ids_installed_on_game(game_dir);
     let analysis = crate::resolve::analyze_selection(
         &selection.add_mod_ids,
         &selection.conflict_decisions,
         Some(game),
+        &already_available,
     )?;
     notes.extend(analysis.notes.clone());
     let blocked = analysis.hard_blocking || analysis.cycle.is_some();

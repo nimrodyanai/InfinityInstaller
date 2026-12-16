@@ -133,13 +133,19 @@ struct ModMeta {
 
 /// Analyze a user selection with optional one-sided keep/skip decisions.
 /// Re-evaluates conflicts + requires after applying skips (including cascades).
+///
+/// `already_available` mods (WeiDU.log / session-installed) satisfy `requires`
+/// without being added to the working selection or install order — used when
+/// continuing a queue after Skip so pending dependents of already-installed
+/// mods are not false-blocked.
 pub fn analyze_selection(
     selected: &[String],
     decisions: &[ConflictDecision],
     game: Option<&str>,
+    already_available: &[String],
 ) -> Result<SelectionAnalysis> {
     let bundle = CatalogBundle::load_embedded()?;
-    analyze_with_bundle(&bundle, selected, decisions, game)
+    analyze_with_bundle(&bundle, selected, decisions, game, already_available)
 }
 
 pub fn analyze_with_bundle(
@@ -147,6 +153,7 @@ pub fn analyze_with_bundle(
     selected: &[String],
     decisions: &[ConflictDecision],
     game: Option<&str>,
+    already_available: &[String],
 ) -> Result<SelectionAnalysis> {
     let rules = load_rules(bundle)?;
     let meta = load_mod_meta(bundle)?;
@@ -179,12 +186,17 @@ pub fn analyze_with_bundle(
         v
     };
 
+    let available: HashSet<String> = working
+        .iter()
+        .cloned()
+        .chain(already_available.iter().cloned())
+        .collect();
+
     let hard_conflicts = active_conflicts(&rules, &working, game, ConflictSeverity::Hard);
     let soft_conflicts = active_conflicts(&rules, &working, game, ConflictSeverity::Soft);
-    let missing_requires = unmet_requires(&rules, &working, game);
+    let missing_requires = unmet_requires(&rules, &working, &available, game);
 
     let hard_blocking = !hard_conflicts.is_empty() || !missing_requires.is_empty();
-
     let (install_order, cycle) = if hard_blocking {
         (Vec::new(), None)
     } else {
@@ -248,8 +260,20 @@ pub fn resolve_conflict_step(
 ) -> Result<(Vec<ConflictDecision>, SelectionAnalysis)> {
     let mut decisions = prior_decisions.to_vec();
     decisions.push(step);
-    let analysis = analyze_selection(selected, &decisions, game)?;
+    let analysis = analyze_selection(selected, &decisions, game, &[])?;
     Ok((decisions, analysis))
+}
+
+/// Best mod id to surface when analysis hard-blocks (prefer unmet require subject
+/// over an arbitrary first pending id).
+pub fn blocking_mod_id(analysis: &SelectionAnalysis) -> Option<&str> {
+    if let Some(r) = analysis.missing_requires.first() {
+        return Some(r.subject_mod.as_str());
+    }
+    analysis
+        .hard_conflicts
+        .first()
+        .map(|c| c.left_mod.as_str())
 }
 
 /// Mods in `pending` that (transitively) require `skip_root` via catalog `requires`
@@ -535,6 +559,7 @@ fn active_conflicts(
 fn unmet_requires(
     rules: &RuleSet,
     selected: &HashSet<String>,
+    available: &HashSet<String>,
     game: Option<&str>,
 ) -> Vec<RequireHit> {
     let mut hits = Vec::new();
@@ -545,7 +570,9 @@ fn unmet_requires(
         if !selected.contains(&r.subject) {
             continue;
         }
-        let satisfied = r.any_of.iter().any(|t| selected.contains(t));
+        // Satisfiers may be pending in this selection or already installed
+        // (WeiDU.log / session) — see `already_available` on analyze_selection.
+        let satisfied = r.any_of.iter().any(|t| available.contains(t));
         if !satisfied {
             hits.push(RequireHit {
                 rule_id: r.id.clone(),
@@ -694,6 +721,7 @@ mod tests {
             &["leui".into(), "leui_bg1ee".into(), "cdtweaks".into()],
             &[],
             Some("BG2EE"),
+            &[],
         )
         .unwrap();
         assert!(analysis.hard_blocking);
@@ -726,6 +754,7 @@ mod tests {
             &["skipchateauirenicus".into(), "ub".into()],
             &[],
             Some("BG2EE"),
+            &[],
         )
         .unwrap();
         assert!(!analysis.hard_blocking || analysis.hard_conflicts.is_empty());
@@ -740,7 +769,7 @@ mod tests {
     fn unmet_requires_stay_selected_for_ui_prompt() {
         let selected = vec!["eet_end".into(), "cdtweaks".into()];
         // eet_end requires eet — keep eet_end selected and report the gap.
-        let analysis = analyze_selection(&selected, &[], Some("EET")).unwrap();
+        let analysis = analyze_selection(&selected, &[], Some("EET"), &[]).unwrap();
         assert!(analysis.selected_mod_ids.contains(&"eet_end".to_string()));
         assert!(analysis.cascaded_skips.is_empty());
         assert!(analysis
@@ -748,6 +777,44 @@ mod tests {
             .iter()
             .any(|r| r.subject_mod == "eet_end" && r.missing_any_of.iter().any(|m| m == "eet")));
         assert!(analysis.hard_blocking);
+    }
+
+    #[test]
+    fn continue_after_skip_treats_installed_eet_as_satisfying_eet_end() {
+        // Live bug: after Skip of eet_tweaks, remaining pending is
+        // {cdtweaks,wheels,ascension,eet_end} while eet is already in WeiDU.log.
+        // Pending-only analysis false-blocked on req-eetend-eet and mislabeled cdtweaks.
+        let pending = vec![
+            "cdtweaks".into(),
+            "wheels".into(),
+            "ascension".into(),
+            "eet_end".into(),
+        ];
+        let pending_only = analyze_selection(&pending, &[], Some("EET"), &[]).unwrap();
+        assert!(pending_only.hard_blocking);
+        assert!(pending_only
+            .missing_requires
+            .iter()
+            .any(|r| r.rule_id == "req-eetend-eet" || r.subject_mod == "eet_end"));
+        assert_eq!(blocking_mod_id(&pending_only), Some("eet_end"));
+
+        let with_installed = analyze_selection(
+            &pending,
+            &[],
+            Some("EET"),
+            &["eet".into()],
+        )
+        .unwrap();
+        assert!(!with_installed.hard_blocking);
+        assert!(with_installed.missing_requires.is_empty());
+        assert!(with_installed.can_start_install);
+        assert!(with_installed
+            .install_order
+            .iter()
+            .any(|id| id == "eet_end"));
+        // Already-installed eet must not re-enter the install queue.
+        assert!(!with_installed.selected_mod_ids.iter().any(|id| id == "eet"));
+        assert!(!with_installed.install_order.iter().any(|id| id == "eet"));
     }
 
     #[test]
@@ -780,6 +847,7 @@ mod tests {
             ],
             &[],
             Some("BGEE"),
+            &[],
         )
         .unwrap();
         assert!(!analysis.hard_blocking);
@@ -792,7 +860,7 @@ mod tests {
     #[test]
     fn alternatives_vs_transitions_hard_conflict_skip_clears() {
         let selected = vec!["alternatives".into(), "transitions".into()];
-        let analysis = analyze_selection(&selected, &[], Some("BG2EE")).unwrap();
+        let analysis = analyze_selection(&selected, &[], Some("BG2EE"), &[]).unwrap();
         assert!(analysis.hard_blocking);
         assert!(analysis.hard_conflicts.iter().any(|c| {
             (c.left_mod == "alternatives" && c.right_mod == "transitions")
@@ -823,7 +891,7 @@ mod tests {
             "leui_bg1ee".into(),
             "leui_sod".into(),
         ];
-        let first = analyze_selection(&selected, &[], None).unwrap();
+        let first = analyze_selection(&selected, &[], None, &[]).unwrap();
         assert!(first.hard_conflicts.len() >= 2);
         // Skip leui entirely — conflicts with leui_bg1ee and leui_sod should clear.
         let (_, next) = resolve_conflict_step(
