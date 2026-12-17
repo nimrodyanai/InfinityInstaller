@@ -1,4 +1,4 @@
-//! Pre-batch Active-copy snapshots (restore points).
+//! Active-copy snapshots (restore points).
 //!
 //! Policy:
 //! - Snapshot the **Active copy** only — never originals.
@@ -6,7 +6,11 @@
 //!   always byte-copy mutable game state (`chitin.key`, `dialog.tlk*`, `weidu.log`,
 //!   `override/`, configs, binaries, …).
 //! - Warn / block when free disk is insufficient for a worst-case full copy.
-//! - Retention: capped (default 3); user can delete from the UI.
+//! - A live install snapshots **after a successful install**, not after downloads.
+//! - After each successful install, rewrite the one success snapshot.
+//! - If an installation failed, keep the snapshot taken before that failure; the
+//!   next snapshot is additional and does not replace it.
+//! - User can still create, restore, or delete snapshots from the UI.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -21,13 +25,20 @@ use crate::path_guard::assert_configured_clone;
 
 pub const SNAPSHOT_ROOT_NAME: &str = "bgmm-snapshots";
 pub const DEFAULT_RETENTION: usize = 3;
+const INSTALL_STATE_FILE: &str = ".install-snapshot-state.json";
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+struct InstallSnapshotState {
+    /// True after a failed or aborted install until the next snapshot is written.
+    #[serde(default)]
+    failed: bool,
+    /// Snapshot ids that must survive the next rewrite (taken before a failed save).
+    #[serde(default)]
+    pinned_ids: Vec<String>,
+}
 
 /// Directories under the Active copy that must not be snapshotted or wiped on restore.
-pub const PRESERVED_DIR_NAMES: &[&str] = &[
-    SNAPSHOT_ROOT_NAME,
-    "mods-download",
-    "mods-staging",
-];
+pub const PRESERVED_DIR_NAMES: &[&str] = &[SNAPSHOT_ROOT_NAME, "mods-download", "mods-staging"];
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DiskSpaceReport {
@@ -49,6 +60,9 @@ pub struct SnapshotInfo {
     pub bytes_logical: u64,
     pub bytes_copied: u64,
     pub bytes_hardlinked: u64,
+    /// `success` after a successful install rewrite, `pinned` when kept across a failure.
+    #[serde(default)]
+    pub role: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -99,7 +113,9 @@ pub fn free_disk_bytes(path: &Path) -> Result<u64> {
     {
         use std::ffi::CString;
         let c = CString::new(probe.to_string_lossy().as_bytes()).map_err(|e| {
-            BgmmError::msg(format!("path for free-space probe is not CString-safe: {e}"))
+            BgmmError::msg(format!(
+                "path for free-space probe is not CString-safe: {e}"
+            ))
         })?;
         unsafe {
             let mut st: libc::statvfs = std::mem::zeroed();
@@ -179,7 +195,9 @@ pub fn estimate_snapshot_bytes(game_dir: &Path) -> Result<u64> {
 pub fn check_disk_space(game_dir: &Path) -> Result<DiskSpaceReport> {
     let estimated = estimate_snapshot_bytes(game_dir)?;
     // Worst-case full copy + 5% margin (hardlinks usually use far less).
-    let needed = estimated.saturating_add(estimated / 20).saturating_add(64 * 1024 * 1024);
+    let needed = estimated
+        .saturating_add(estimated / 20)
+        .saturating_add(64 * 1024 * 1024);
     let free = free_disk_bytes(game_dir).unwrap_or(0);
     let sufficient = free >= needed;
     let message = if sufficient {
@@ -190,7 +208,7 @@ pub fn check_disk_space(game_dir: &Path) -> Result<DiskSpaceReport> {
         )
     } else {
         format!(
-            "Insufficient free disk for a safe Active-copy snapshot: ~{:.1} GiB free, need ~{:.1} GiB worst-case. Free space on this drive or delete older snapshots, then retry.",
+            "Insufficient free disk for a safe Active-copy snapshot after install: ~{:.1} GiB free, need ~{:.1} GiB worst-case. Free space on this drive or delete snapshots, then retry.",
             free as f64 / (1024.0 * 1024.0 * 1024.0),
             needed as f64 / (1024.0 * 1024.0 * 1024.0),
         )
@@ -235,12 +253,33 @@ fn copy_file_bytes(src: &Path, dest: &Path) -> Result<()> {
     Ok(())
 }
 
-/// Create a restore point of the Active copy. Never touches originals.
-pub fn create_snapshot(
+fn install_state_path(game_dir: &Path) -> PathBuf {
+    snapshots_root(game_dir).join(INSTALL_STATE_FILE)
+}
+
+fn load_install_state(game_dir: &Path) -> InstallSnapshotState {
+    let path = install_state_path(game_dir);
+    let Ok(text) = fs::read_to_string(&path) else {
+        return InstallSnapshotState::default();
+    };
+    serde_json::from_str(&text).unwrap_or_default()
+}
+
+fn save_install_state(game_dir: &Path, state: &InstallSnapshotState) -> Result<()> {
+    let root = snapshots_root(game_dir);
+    fs::create_dir_all(&root)?;
+    fs::write(
+        install_state_path(game_dir),
+        serde_json::to_string_pretty(state)?,
+    )?;
+    Ok(())
+}
+
+fn write_snapshot(
     game_dir: &Path,
     sources: &SourcePaths,
     label: &str,
-    retention: usize,
+    role: &str,
 ) -> Result<SnapshotInfo> {
     assert_not_original(game_dir, sources)?;
     assert_configured_clone(game_dir, sources)?;
@@ -318,7 +357,7 @@ pub fn create_snapshot(
         id: id.clone(),
         created_unix_s: now_unix_s(),
         label: if label.trim().is_empty() {
-            "pre-batch".into()
+            "last successful install".into()
         } else {
             label.trim().into()
         },
@@ -328,19 +367,105 @@ pub fn create_snapshot(
         bytes_logical,
         bytes_copied,
         bytes_hardlinked,
+        role: role.to_string(),
     };
     let manifest = SnapshotManifest {
         schema_version: 1,
         info: info.clone(),
     };
     let manifest_path = snap_dir.join("manifest.json");
-    fs::write(
-        &manifest_path,
-        serde_json::to_string_pretty(&manifest)?,
-    )?;
+    fs::write(&manifest_path, serde_json::to_string_pretty(&manifest)?)?;
 
+    Ok(info)
+}
+
+/// Create a restore point of the Active copy. Never touches originals.
+pub fn create_snapshot(
+    game_dir: &Path,
+    sources: &SourcePaths,
+    label: &str,
+    retention: usize,
+) -> Result<SnapshotInfo> {
+    let info = write_snapshot(game_dir, sources, label, "manual")?;
     prune_snapshots(game_dir, retention.max(1))?;
     Ok(info)
+}
+
+/// After a successful install: rewrite the one success snapshot, unless the
+/// previous installation failed. In that case keep the pre-failure snapshot
+/// and write an additional one.
+pub fn record_successful_install(
+    game_dir: &Path,
+    sources: &SourcePaths,
+    label: &str,
+) -> Result<SnapshotInfo> {
+    let mut state = load_install_state(game_dir);
+    let additional = state.failed;
+    let info = write_snapshot(game_dir, sources, label, "success")?;
+    if additional {
+        state.failed = false;
+        save_install_state(game_dir, &state)?;
+    } else {
+        rewrite_success_snapshot(game_dir, &info.id, &state.pinned_ids)?;
+        state.failed = false;
+        save_install_state(game_dir, &state)?;
+    }
+    Ok(info)
+}
+
+/// Keep every current snapshot. The next snapshot must not replace them.
+pub fn record_install_failed(game_dir: &Path) -> Result<()> {
+    let mut state = load_install_state(game_dir);
+    state.failed = true;
+    for info in list_snapshots(game_dir)? {
+        if !state.pinned_ids.iter().any(|id| id == &info.id) {
+            state.pinned_ids.push(info.id);
+        }
+    }
+    save_install_state(game_dir, &state)
+}
+
+fn rewrite_success_snapshot(game_dir: &Path, keep_id: &str, pinned_ids: &[String]) -> Result<()> {
+    let root = snapshots_root(game_dir);
+    if !root.is_dir() {
+        return Ok(());
+    }
+    for entry in fs::read_dir(&root)? {
+        let entry = entry?;
+        if !entry.file_type()?.is_dir() {
+            continue;
+        }
+        let name = entry.file_name();
+        let id = name.to_string_lossy();
+        if id == keep_id || pinned_ids.iter().any(|p| p == id.as_ref()) {
+            continue;
+        }
+        let _ = fs::remove_dir_all(entry.path());
+    }
+    Ok(())
+}
+
+/// Delete every snapshot for this Active copy. Does not touch downloads or game files.
+pub fn delete_all_snapshots(game_dir: &Path, sources: &SourcePaths) -> Result<u32> {
+    assert_not_original(game_dir, sources)?;
+    assert_configured_clone(game_dir, sources)?;
+    let root = snapshots_root(game_dir);
+    if !root.is_dir() {
+        return Ok(0);
+    }
+    let mut deleted = 0u32;
+    for entry in fs::read_dir(&root)? {
+        let entry = entry?;
+        let path = entry.path();
+        if entry.file_type()?.is_dir() {
+            fs::remove_dir_all(&path)?;
+            deleted = deleted.saturating_add(1);
+        } else {
+            fs::remove_file(&path)?;
+        }
+    }
+    let _ = fs::remove_dir(&root);
+    Ok(deleted)
 }
 
 fn read_manifest(snap_dir: &Path) -> Result<SnapshotInfo> {
@@ -366,7 +491,11 @@ pub fn list_snapshots(game_dir: &Path) -> Result<Vec<SnapshotInfo>> {
             Err(_) => continue,
         }
     }
-    out.sort_by(|a, b| b.created_unix_s.cmp(&a.created_unix_s).then(b.id.cmp(&a.id)));
+    out.sort_by(|a, b| {
+        b.created_unix_s
+            .cmp(&a.created_unix_s)
+            .then(b.id.cmp(&a.id))
+    });
     Ok(out)
 }
 
@@ -375,11 +504,13 @@ pub fn latest_snapshot(game_dir: &Path) -> Result<Option<SnapshotInfo>> {
 }
 
 fn prune_snapshots(game_dir: &Path, keep: usize) -> Result<()> {
+    let pinned = load_install_state(game_dir).pinned_ids;
     let mut all = list_snapshots(game_dir)?;
+    all.retain(|info| !pinned.iter().any(|id| id == &info.id));
     if all.len() <= keep {
         return Ok(());
     }
-    // list is newest-first; drop oldest beyond keep.
+    // list is newest-first; drop oldest unpinned beyond keep.
     let drop_list: Vec<_> = all.split_off(keep);
     let root = snapshots_root(game_dir);
     for info in drop_list {
@@ -419,9 +550,7 @@ pub fn restore_snapshot(
     let snap_dir = snapshots_root(game_dir).join(id);
     let files_dir = snap_dir.join("files");
     if !files_dir.is_dir() {
-        return Err(BgmmError::msg(format!(
-            "snapshot files missing for `{id}`"
-        )));
+        return Err(BgmmError::msg(format!("snapshot files missing for `{id}`")));
     }
     let info = read_manifest(&snap_dir)?;
 
@@ -463,10 +592,7 @@ pub fn restore_snapshot(
 }
 
 /// Convenience: restore the newest snapshot.
-pub fn restore_latest_snapshot(
-    game_dir: &Path,
-    sources: &SourcePaths,
-) -> Result<SnapshotInfo> {
+pub fn restore_latest_snapshot(game_dir: &Path, sources: &SourcePaths) -> Result<SnapshotInfo> {
     let latest = latest_snapshot(game_dir)?
         .ok_or_else(|| BgmmError::msg("no snapshots available for this Active copy"))?;
     restore_snapshot(game_dir, sources, &latest.id)
@@ -528,7 +654,10 @@ mod tests {
 
         let snap = create_snapshot(&clone, &sources, "test", 3).unwrap();
         assert!(snap.files >= 5);
-        assert!(snapshots_root(&clone).join(&snap.id).join("manifest.json").is_file());
+        assert!(snapshots_root(&clone)
+            .join(&snap.id)
+            .join("manifest.json")
+            .is_file());
 
         // Mutate Active copy after snapshot.
         fs::write(clone.join("chitin.key"), b"key-MUTATED").unwrap();
@@ -627,6 +756,93 @@ mod tests {
         let mut w = fs::File::create(&f).unwrap();
         w.write_all(b"abc").unwrap();
         assert_eq!(file_sha_prefix(&f).len(), 16);
+        let _ = fs::remove_dir_all(base);
+    }
+
+    fn snap_sources(original: PathBuf, clone: PathBuf) -> SourcePaths {
+        SourcePaths {
+            bgee_original: Some(original),
+            bg2ee_original: None,
+            bgee_clone: Some(clone),
+            bg2ee_clone: None,
+            mod_download_library: None,
+        }
+    }
+
+    #[test]
+    fn download_success_does_not_create_a_snapshot() {
+        let base = temp_dir().join(format!("bgmm-snap-dl-{}", uuid::Uuid::new_v4()));
+        let original = base.join("original");
+        let clone = base.join("clone");
+        fake_clone(&original);
+        fake_clone(&clone);
+        fs::write(clone.join("mods-download/new-mod.zip"), b"archive").unwrap();
+        assert!(
+            list_snapshots(&clone).unwrap().is_empty(),
+            "a successful download must not create a snapshot"
+        );
+        assert!(!snapshots_root(&clone).exists());
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn successful_install_rewrites_the_single_snapshot() {
+        let base = temp_dir().join(format!("bgmm-snap-ok-{}", uuid::Uuid::new_v4()));
+        let original = base.join("original");
+        let clone = base.join("clone");
+        fake_clone(&original);
+        fake_clone(&clone);
+        let sources = snap_sources(original, clone.clone());
+
+        let first = record_successful_install(&clone, &sources, "install-1").unwrap();
+        fs::write(clone.join("chitin.key"), b"key-v2").unwrap();
+        std::thread::sleep(std::time::Duration::from_millis(1100));
+        let second = record_successful_install(&clone, &sources, "install-2").unwrap();
+        let listed = list_snapshots(&clone).unwrap();
+        assert_eq!(listed.len(), 1, "success must leave one snapshot");
+        assert_eq!(listed[0].id, second.id);
+        assert_ne!(first.id, second.id);
+        assert!(!snapshots_root(&clone).join(&first.id).exists());
+        assert_eq!(
+            fs::read(
+                snapshots_root(&clone)
+                    .join(&second.id)
+                    .join("files/chitin.key")
+            )
+            .unwrap(),
+            b"key-v2"
+        );
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn failed_install_keeps_prior_snapshot_and_next_is_additional() {
+        let base = temp_dir().join(format!("bgmm-snap-fail-{}", uuid::Uuid::new_v4()));
+        let original = base.join("original");
+        let clone = base.join("clone");
+        fake_clone(&original);
+        fake_clone(&clone);
+        let sources = snap_sources(original, clone.clone());
+
+        let before = record_successful_install(&clone, &sources, "before-fail").unwrap();
+        record_install_failed(&clone).unwrap();
+        let listed_after_fail = list_snapshots(&clone).unwrap();
+        assert_eq!(listed_after_fail.len(), 1);
+        assert_eq!(listed_after_fail[0].id, before.id);
+
+        fs::write(clone.join("chitin.key"), b"key-after-fail").unwrap();
+        std::thread::sleep(std::time::Duration::from_millis(1100));
+        let next = record_successful_install(&clone, &sources, "after-fail").unwrap();
+        let listed = list_snapshots(&clone).unwrap();
+        assert_eq!(
+            listed.len(),
+            2,
+            "next snapshot must not replace the pre-failure one"
+        );
+        let ids: Vec<_> = listed.iter().map(|s| s.id.as_str()).collect();
+        assert!(ids.contains(&before.id.as_str()));
+        assert!(ids.contains(&next.id.as_str()));
+        assert!(snapshots_root(&clone).join(&before.id).is_dir());
         let _ = fs::remove_dir_all(base);
     }
 }

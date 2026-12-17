@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   applyInstallProgressLine,
   buildInstallFailurePending,
   continueInstallProgress,
+  dashboardBars,
   downloadBarPercent,
   extractBarPercent,
   installProgressCounts,
@@ -11,6 +15,7 @@ import {
   markModFailed,
   moveItemToBottom,
   orderIdsByInstallPlan,
+  overallInstallPercent,
   progressBarPercent,
   seedInstallProgress,
   shouldMoveToBottomOnPhaseChange,
@@ -396,5 +401,49 @@ assert.deepEqual(
   ["queued_mod", "later", "live_mod"],
   "live prepare success rotates finished mod to bottom",
 );
+
+{
+  let dash = seedInstallProgress(["a", "b"]);
+  dash = applyInstallProgressLine(dash, "Prepare 1/2: `a`");
+  dash = applyInstallProgressLine(
+    dash,
+    "Download progress [a · a.zip]: 5.0/10.0 MB (50%)",
+  );
+  const bars = dashboardBars(dash);
+  assert.equal(bars.length, 2, "dashboard has exactly two summary bars");
+  assert.equal(bars[0].id, "current");
+  assert.equal(bars[1].id, "overall");
+  assert.equal(bars[0].label, "Current operation");
+  assert.equal(bars[1].label, "Overall installation");
+  assert.equal(bars[0].percent, 50);
+  assert.ok(
+    (bars[1].percent ?? 0) < 50,
+    "overall stays behind a half-finished first download",
+  );
+  dash = applyInstallProgressLine(dash, "Download complete [a · a.zip]: ok");
+  dash = applyInstallProgressLine(dash, "Extracting `a`…");
+  const extractBars = dashboardBars(dash);
+  assert.equal(extractBars.length, 2);
+  assert.equal(extractBars[0].indeterminate, true);
+  dash = applyInstallProgressLine(dash, "Staging `a` into game folder…");
+  dash = applyInstallProgressLine(dash, "Installing `a`");
+  const installBars = dashboardBars(dash);
+  assert.equal(installBars[0].detail.startsWith("Install"), true);
+  assert.ok(overallInstallPercent(dash) > overallInstallPercent(seedInstallProgress(["a", "b"])));
+}
+
+{
+  const dashSrc = readFileSync(
+    join(dirname(fileURLToPath(import.meta.url)), "InstallProgressDashboard.tsx"),
+    "utf8",
+  );
+  assert.equal(
+    (dashSrc.match(/dashboardBars\(state\)/g) ?? []).length,
+    1,
+  );
+  assert.doesNotMatch(dashSrc, /label="complete"/);
+  assert.doesNotMatch(dashSrc, /<OverallBar/);
+  assert.match(dashSrc, /Current operation|dashboardBars/);
+}
 
 console.log("downloadProgress.pipeline.test.ts: ok");

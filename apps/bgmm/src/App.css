@@ -1020,7 +1020,7 @@ button.linkish {
   transition: width 0.2s ease;
 }
 
-.ipd-overall-install .ipd-bar-fill {
+.ipd-overall-current .ipd-bar-fill {
   background: var(--install-bar);
 }
 

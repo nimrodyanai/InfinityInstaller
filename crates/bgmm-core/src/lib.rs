@@ -39,8 +39,9 @@ pub use clone::{CloneProgress, CloneRequest, CloneResult};
 pub use config::AppConfig;
 pub use detect::{detect_installs, fill_empty_original_paths, DetectedInstall};
 pub use download::{
-    browser_assist_recovery, import_browser_downloaded_archive, open_mod_download_page,
-    prepare_mods_for_install, BrowserAssistRecovery, PrepareResult, PrepareStep,
+    browser_assist_recovery, delete_downloaded_mod_archives, import_browser_downloaded_archive,
+    open_mod_download_page, prepare_mods_for_install, BrowserAssistRecovery, PrepareResult,
+    PrepareStep,
 };
 pub use error::{BgmmError, Result};
 pub use failure_report::{
@@ -52,12 +53,12 @@ pub use game::{
     sod_dlc_zip_present, sod_movie_merged, validate_clone_destination, GameId, GameValidation,
     SourcePaths,
 };
-pub use path_guard::{assert_configured_clone, confine_under_root};
 pub use link_health::{
     format_broken_link_report, load_cached_health, probe_catalog_links,
     probe_catalog_links_with_progress, report_broken_links, BrokenLinkReportResult,
     LinkHealthSnapshot, LinkStatus, ModLinkProbe,
 };
+pub use path_guard::{assert_configured_clone, confine_under_root};
 pub use paths::PortablePaths;
 pub use prepare_patches::{
     apply_prepare_patches_for_mod, load_prepare_patches, prepare_steps_from_patch_results,
@@ -69,12 +70,11 @@ pub use resolve::{
     analyze_selection, blocking_mod_id, install_failure_skip_set, resolve_conflict_step,
     ConflictDecision, SelectionAnalysis,
 };
-pub use review::{
-    ReviewDelivery, ReviewReportResult, ReviewSubmission, SubmitReviewResult,
-};
+pub use review::{ReviewDelivery, ReviewReportResult, ReviewSubmission, SubmitReviewResult};
 pub use snapshot::{
-    check_disk_space, create_snapshot, delete_snapshot, list_snapshots, restore_latest_snapshot,
-    restore_snapshot, DiskSpaceReport, SnapshotInfo, DEFAULT_RETENTION,
+    check_disk_space, create_snapshot, delete_all_snapshots, delete_snapshot, list_snapshots,
+    record_install_failed, record_successful_install, restore_latest_snapshot, restore_snapshot,
+    DiskSpaceReport, SnapshotInfo, DEFAULT_RETENTION,
 };
 pub use weidu::{
     abort_remaining_mod_ids, abort_uninstall_targets, bgee_has_dlcmerger_installed,

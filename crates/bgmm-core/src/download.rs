@@ -563,6 +563,32 @@ pub fn clone_staging_dir(game_dir: &Path) -> PathBuf {
     game_dir.join("mods-staging")
 }
 
+/// Delete downloaded mod archives from the configured download library
+/// (or `{clone}/mods-download/`). Leaves the folder, staging, snapshots, and game files.
+pub fn delete_downloaded_mod_archives(game_dir: &Path, sources: &SourcePaths) -> Result<u32> {
+    assert_not_original(game_dir, sources)?;
+    assert_configured_clone(game_dir, sources)?;
+    let downloads = resolve_mod_downloads_dir(game_dir, sources);
+    if downloads.exists() {
+        assert_not_original(&downloads, sources)?;
+    }
+    if !downloads.is_dir() {
+        return Ok(0);
+    }
+    let mut deleted = 0u32;
+    for entry in fs::read_dir(&downloads)? {
+        let entry = entry?;
+        let path = entry.path();
+        if entry.file_type()?.is_dir() {
+            fs::remove_dir_all(&path)?;
+        } else {
+            fs::remove_file(&path)?;
+        }
+        deleted = deleted.saturating_add(1);
+    }
+    Ok(deleted)
+}
+
 fn download_path(downloads_dir: &Path, source: &DownloadSource) -> PathBuf {
     downloads_dir.join(format!("{}_{}", &source.sha256[..16], filename_for(source)))
 }
@@ -2677,6 +2703,41 @@ mod tests {
         assert!(!dest.exists());
         assert!(!download_partial_path(&dest).exists());
         let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn delete_downloaded_archives_leaves_snapshots_and_staging() {
+        let base = temp_dir().join(format!("bgmm-dl-clean-{}", uuid::Uuid::new_v4()));
+        let original = base.join("original");
+        let clone = base.join("clone");
+        fs::create_dir_all(original.join("data")).unwrap();
+        fs::write(original.join("chitin.key"), b"orig").unwrap();
+        fs::create_dir_all(clone.join("data")).unwrap();
+        fs::write(clone.join("chitin.key"), b"clone").unwrap();
+        fs::create_dir_all(clone.join("mods-download")).unwrap();
+        fs::write(clone.join("mods-download/a.zip"), b"zip").unwrap();
+        fs::create_dir_all(clone.join("mods-staging/mod")).unwrap();
+        fs::write(clone.join("mods-staging/mod/keep.txt"), b"stage").unwrap();
+        fs::create_dir_all(clone.join("bgmm-snapshots/snap1")).unwrap();
+        fs::write(clone.join("bgmm-snapshots/snap1/manifest.json"), b"{}").unwrap();
+        let sources = SourcePaths {
+            bgee_original: Some(original),
+            bg2ee_original: None,
+            bgee_clone: Some(clone.clone()),
+            bg2ee_clone: None,
+            mod_download_library: None,
+        };
+        let n = delete_downloaded_mod_archives(&clone, &sources).unwrap();
+        assert!(n >= 1);
+        assert!(!clone.join("mods-download/a.zip").exists());
+        assert!(clone.join("mods-download").is_dir());
+        assert_eq!(
+            fs::read(clone.join("mods-staging/mod/keep.txt")).unwrap(),
+            b"stage"
+        );
+        assert!(clone.join("bgmm-snapshots/snap1/manifest.json").is_file());
+        assert_eq!(fs::read(clone.join("chitin.key")).unwrap(), b"clone");
+        let _ = fs::remove_dir_all(base);
     }
 
     #[test]

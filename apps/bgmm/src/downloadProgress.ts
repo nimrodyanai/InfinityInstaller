@@ -649,6 +649,119 @@ export function formatDownloadBytes(item: ModProgressItem): string {
   return "";
 }
 
+export type DashboardBarId = "current" | "overall";
+
+export interface DashboardBar {
+  id: DashboardBarId;
+  label: string;
+  percent: number | null;
+  indeterminate: boolean;
+  detail: string;
+}
+
+/** Overall installation progress across prepare + WeiDU for every selected mod. */
+export function overallInstallPercent(state: InstallProgressState): number {
+  const mods = state.items.filter((it) => it.id !== "weidu");
+  const total = Math.max(
+    state.prepareTotal > 0 ? state.prepareTotal : 0,
+    mods.length,
+  );
+  if (total <= 0) return 0;
+  let units = 0;
+  for (const it of mods) {
+    if (
+      it.phase !== "queued" &&
+      it.phase !== "downloading" &&
+      it.phase !== "extracting"
+    ) {
+      units += 1;
+    } else if (it.phase === "downloading" && typeof it.percent === "number") {
+      units += Math.max(0, Math.min(1, it.percent / 100)) * 0.5;
+    }
+    if (it.phase === "installed" || it.phase === "failed" || it.phase === "skipped") {
+      units += 1;
+    }
+  }
+  return Math.max(0, Math.min(100, Math.round((units / (total * 2)) * 100)));
+}
+
+/**
+ * Dashboard summary bars: exactly two.
+ * Current operation tracks the step running now; overall tracks the whole install.
+ */
+export function dashboardBars(state: InstallProgressState): DashboardBar[] {
+  const counts = installProgressCounts(state);
+  const active =
+    state.items.find((it) => it.id === counts.activeId) ??
+    state.items.find(
+      (it) =>
+        it.phase === "downloading" ||
+        it.phase === "extracting" ||
+        it.phase === "installing",
+    ) ??
+    null;
+
+  let current: DashboardBar = {
+    id: "current",
+    label: "Current operation",
+    percent: 0,
+    indeterminate: false,
+    detail: state.active ? "Waiting for the next step" : "Idle",
+  };
+  if (active) {
+    if (active.phase === "downloading") {
+      const pct = downloadBarPercent(active);
+      current = {
+        id: "current",
+        label: "Current operation",
+        percent: pct,
+        indeterminate: isIndeterminateDownload(active),
+        detail: `Download · ${active.archiveLabel || active.id}`,
+      };
+    } else if (active.phase === "extracting") {
+      current = {
+        id: "current",
+        label: "Current operation",
+        percent: extractBarPercent(active),
+        indeterminate: isIndeterminateExtract(active),
+        detail: `Extract · ${active.id}`,
+      };
+    } else if (active.phase === "installing") {
+      current = {
+        id: "current",
+        label: "Current operation",
+        percent: null,
+        indeterminate: true,
+        detail: `Install · ${active.id}`,
+      };
+    }
+  } else if (
+    !state.active &&
+    counts.total > 0 &&
+    counts.installed + counts.failed + counts.skipped >= counts.total
+  ) {
+    current = {
+      id: "current",
+      label: "Current operation",
+      percent: 100,
+      indeterminate: false,
+      detail: "Finished",
+    };
+  }
+
+  const overallPct = overallInstallPercent(state);
+  return [
+    current,
+    {
+      id: "overall",
+      label: "Overall installation",
+      percent: overallPct,
+      indeterminate: false,
+      detail: `${counts.installed} / ${counts.total} installed · ${overallPct}%`,
+    },
+  ];
+}
+
 export function installProgressCounts(state: InstallProgressState): {
   total: number;
   queued: number;
