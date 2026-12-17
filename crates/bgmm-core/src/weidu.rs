@@ -760,10 +760,10 @@ pub struct InstallRunResult {
     /// Mods not yet attempted after the failed/cancelled mod (excludes that mod).
     #[serde(default)]
     pub remaining_mod_ids: Vec<String>,
-    /// Pre-batch Active-copy snapshot created before prepare/WeiDU (live installs).
+    /// Active-copy snapshot written after a successful live install.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub snapshot: Option<crate::snapshot::SnapshotInfo>,
-    /// Disk-space check reported before snapshot / install.
+    /// Disk-space check reported before the post-install snapshot.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub disk_space: Option<crate::snapshot::DiskSpaceReport>,
 }
@@ -1447,6 +1447,68 @@ fn attach_snapshot_meta(
     result.snapshot = snapshot;
     result.disk_space = disk_space;
     result
+}
+
+fn finalize_install_snapshots(
+    sources: &SourcePaths,
+    game_dir: &Path,
+    logger: &Logger,
+    dry_run: bool,
+    on_line: Option<&WeiduLineFn>,
+    mut result: InstallRunResult,
+) -> InstallRunResult {
+    if dry_run {
+        return result;
+    }
+    let emit = |msg: &str| {
+        logger.info(msg);
+        if let Some(cb) = on_line {
+            cb(msg);
+        }
+    };
+    if result.cancelled || result.failure.is_some() || !result.ok {
+        if let Err(e) = crate::snapshot::record_install_failed(game_dir) {
+            emit(&format!("Could not keep the pre-failure snapshot: {e}"));
+        } else {
+            emit("Install did not succeed — keeping the snapshot from before this save.");
+        }
+        return result;
+    }
+
+    let disk_space = match crate::snapshot::check_disk_space(game_dir) {
+        Ok(report) => {
+            emit(&report.message);
+            Some(report)
+        }
+        Err(e) => {
+            emit(&format!("Disk space check skipped: {e}"));
+            None
+        }
+    };
+    if let Some(report) = disk_space.as_ref() {
+        if !report.sufficient {
+            let message = report.message.clone();
+            emit(&message);
+            result.disk_space = disk_space;
+            result.summary = format!("{} Snapshot was not rewritten: {}", result.summary, message);
+            return result;
+        }
+    }
+    match crate::snapshot::record_successful_install(game_dir, sources, "last successful install") {
+        Ok(info) => {
+            emit(&format!(
+                "Active-copy snapshot `{}` saved after successful install ({}, {} files).",
+                info.id, info.method, info.files
+            ));
+            attach_snapshot_meta(result, Some(info), disk_space)
+        }
+        Err(e) => {
+            emit(&format!("Snapshot after successful install failed: {e}"));
+            result.disk_space = disk_space;
+            result.summary = format!("{} Snapshot was not rewritten: {e}", result.summary);
+            result
+        }
+    }
 }
 
 /// Resolve the catalog-pinned, content-addressed WeiDU binary (re-hashes on success).
@@ -2449,6 +2511,39 @@ pub fn install_mods(
     stdin_slot: Option<&WeiduStdinSlot>,
     cancel: Option<&AtomicBool>,
 ) -> Result<InstallRunResult> {
+    let result = install_mods_run(
+        paths,
+        sources,
+        game_dir,
+        mod_ids,
+        preferred_language,
+        logger,
+        dry_run,
+        force_defaults,
+        skip_errored,
+        on_line,
+        stdin_slot,
+        cancel,
+    )?;
+    Ok(finalize_install_snapshots(
+        sources, game_dir, logger, dry_run, on_line, result,
+    ))
+}
+
+fn install_mods_run(
+    paths: &PortablePaths,
+    sources: &SourcePaths,
+    game_dir: &Path,
+    mod_ids: &[String],
+    preferred_language: &str,
+    logger: &Logger,
+    dry_run: bool,
+    force_defaults: bool,
+    skip_errored: bool,
+    on_line: Option<&WeiduLineFn>,
+    stdin_slot: Option<&WeiduStdinSlot>,
+    cancel: Option<&AtomicBool>,
+) -> Result<InstallRunResult> {
     if dry_run || !skip_errored {
         return install_mods_once(
             paths,
@@ -2513,6 +2608,7 @@ pub fn install_mods(
         result.disk_space = last_disk.clone();
 
         if result.cancelled {
+            let _ = crate::snapshot::record_install_failed(game_dir);
             return Ok(result);
         }
         let Some(failure) = result.failure.clone() else {
@@ -2528,6 +2624,7 @@ pub fn install_mods(
             }
             return Ok(result);
         };
+        let _ = crate::snapshot::record_install_failed(game_dir);
         if !auto_skip_mod_failure(&failure) {
             return Ok(result);
         }
@@ -2914,65 +3011,9 @@ fn install_mods_once(
         )));
     }
 
-    // Pre-batch Active-copy snapshot + disk-space gate (never originals).
-    let disk_space = match crate::snapshot::check_disk_space(game_dir) {
-        Ok(report) => {
-            emit(&report.message);
-            Some(report)
-        }
-        Err(e) => {
-            emit(&format!("Disk space check skipped: {e}"));
-            None
-        }
-    };
-    if let Some(report) = disk_space.as_ref() {
-        if !report.sufficient {
-            return Ok(attach_snapshot_meta(
-                failure_run_result(
-                    logger,
-                    None,
-                    empty_weidu_result(game_dir, false),
-                    classify_install_failure(&BgmmError::msg(&report.message), "snapshot"),
-                    Vec::new(),
-                    ordered.clone(),
-                ),
-                None,
-                disk_space,
-            ));
-        }
-    }
-    let snapshot = match crate::snapshot::create_snapshot(
-        game_dir,
-        sources,
-        &format!("pre-batch ({} mods)", ordered.len()),
-        crate::snapshot::DEFAULT_RETENTION,
-    ) {
-        Ok(info) => {
-            emit(&format!(
-                "Active-copy snapshot `{}` saved ({}, {} files).",
-                info.id, info.method, info.files
-            ));
-            Some(info)
-        }
-        Err(e) => {
-            return Ok(attach_snapshot_meta(
-                failure_run_result(
-                    logger,
-                    None,
-                    empty_weidu_result(game_dir, false),
-                    classify_install_failure(&e, "snapshot"),
-                    Vec::new(),
-                    ordered.clone(),
-                ),
-                None,
-                disk_space,
-            ));
-        }
-    };
-
-    let finish = |result: InstallRunResult| {
-        attach_snapshot_meta(result, snapshot.clone(), disk_space.clone())
-    };
+    // Downloads and prepare do not snapshot. The restore point is written only
+    // after a successful install (see finalize_install_snapshots).
+    let finish = |result: InstallRunResult| result;
 
     let bundle = CatalogBundle::load_embedded()?;
     let mut steps: Vec<PrepareStep> = Vec::new();

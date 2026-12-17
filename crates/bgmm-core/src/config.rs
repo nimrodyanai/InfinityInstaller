@@ -29,7 +29,7 @@ pub struct AppConfig {
     /// Installer-level stops (missing WeiDU, lost Active copy, disk, Abort) still pause.
     #[serde(default = "default_skip_errored_mods")]
     pub skip_errored_mods: bool,
-    /// Max Active-copy snapshots to keep (oldest pruned after each new pre-batch snapshot).
+    /// Max unpinned manual snapshots to keep. Successful installs rewrite one success snapshot.
     #[serde(default = "default_snapshot_retention")]
     pub snapshot_retention: u32,
     /// UI night mode (dark theme). Default on.

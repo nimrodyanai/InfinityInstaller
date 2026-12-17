@@ -37,6 +37,13 @@ import {
   installConsoleText,
   shouldShowInstallFailureDialog,
 } from "./skipErrored";
+import {
+  ABORT_CLEANUP_QUESTIONS,
+  cleanupDecisionFromAnswers,
+  END_CLEANUP_QUESTIONS,
+  type CleanupAnswer,
+  type CleanupQuestion,
+} from "./installCleanup";
 
 type TabId = "paths" | "catalog" | "review" | "install" | "logs";
 
@@ -636,7 +643,7 @@ function FailureActionModal({
   onRetry: () => void;
   /** Open a prefilled GitHub issue with failure + log details. */
   onReport?: () => void;
-  /** Restore Active copy from latest pre-batch snapshot (install failures). */
+  /** Restore Active copy from latest snapshot (install failures). */
   onRestoreSnapshot?: () => void;
   onOpenDownloadPage?: () => void;
   onChooseDownloadedFile?: () => void;
@@ -1088,7 +1095,16 @@ function App() {
   const [abortRequested, setAbortRequested] = useState(false);
   /** After cooperative cancel returns, run uninstall for session installs. */
   const uninstallAfterAbortRef = useRef(false);
-  /** Active-copy restore points (pre-batch / manual). */
+  /** Abort / end-of-install cleanup questions (downloads, then snapshots). */
+  const [cleanupPrompt, setCleanupPrompt] = useState<{
+    cloneDir: string;
+    reason: "abort" | "end";
+    index: number;
+    downloads: CleanupAnswer | null;
+    snapshots: CleanupAnswer | null;
+  } | null>(null);
+  const cleanupAskedRef = useRef(false);
+  /** Active-copy restore points (after successful install / manual). */
   const [snapshots, setSnapshots] = useState<SnapshotInfo[]>([]);
   const [snapshotDisk, setSnapshotDisk] = useState<DiskSpaceReport | null>(null);
   const [queue, setQueue] = useState<ReviewSubmission[]>([]);
@@ -1753,6 +1769,77 @@ function App() {
     } finally {
       setBusy(false);
     }
+  }
+
+  function beginCleanupQuestions(cloneDir: string, reason: "abort" | "end") {
+    if (cleanupAskedRef.current) return;
+    cleanupAskedRef.current = true;
+    setCleanupPrompt({
+      cloneDir,
+      reason,
+      index: 0,
+      downloads: null,
+      snapshots: null,
+    });
+  }
+
+  async function answerCleanupQuestion(answer: CleanupAnswer) {
+    if (!cleanupPrompt) return;
+    const questions =
+      cleanupPrompt.reason === "abort"
+        ? ABORT_CLEANUP_QUESTIONS
+        : END_CLEANUP_QUESTIONS;
+    const current = questions[cleanupPrompt.index];
+    if (!current) {
+      setCleanupPrompt(null);
+      return;
+    }
+    const nextDownloads =
+      current.id === "downloads" ? answer : cleanupPrompt.downloads;
+    const nextSnapshots =
+      current.id === "snapshots" ? answer : cleanupPrompt.snapshots;
+    if (cleanupPrompt.index + 1 < questions.length) {
+      setCleanupPrompt({
+        ...cleanupPrompt,
+        index: cleanupPrompt.index + 1,
+        downloads: nextDownloads,
+        snapshots: nextSnapshots,
+      });
+      return;
+    }
+    const decision = cleanupDecisionFromAnswers(
+      nextDownloads ?? "dismiss",
+      nextSnapshots ?? "dismiss",
+    );
+    setCleanupPrompt(null);
+    try {
+      if (decision.deleteDownloads) {
+        await invoke<number>("delete_downloaded_mods", {
+          cloneGameDir: cleanupPrompt.cloneDir,
+        });
+      }
+      if (decision.deleteSnapshots) {
+        await invoke<number>("delete_all_active_snapshots", {
+          cloneGameDir: cleanupPrompt.cloneDir,
+        });
+        await refreshSnapshots(cleanupPrompt.cloneDir);
+      }
+      if (decision.deleteDownloads || decision.deleteSnapshots) {
+        const parts = [
+          decision.deleteDownloads ? "downloaded mod zip files" : null,
+          decision.deleteSnapshots ? "snapshots" : null,
+        ].filter(Boolean);
+        setStatus(`Deleted ${parts.join(" and ")}.`);
+      }
+    } catch (e) {
+      setStatus(String(e), true);
+    }
+  }
+
+  function cleanupQuestionsForPrompt(): CleanupQuestion[] {
+    return cleanupPrompt?.reason === "abort"
+      ? ABORT_CLEANUP_QUESTIONS
+      : END_CLEANUP_QUESTIONS;
   }
 
   /** Re-read WeiDU.log / clone scan so Catalog “Already installed” stays current. */
@@ -2691,6 +2778,8 @@ function App() {
     setAbortRequested(false);
     setAbortConfirmOpen(false);
     uninstallAfterAbortRef.current = false;
+    cleanupAskedRef.current = false;
+    setCleanupPrompt(null);
     if (!dryRun) setLiveInstallActive(true);
     const interactive = !(config?.force_default_selections ?? true);
     setWeiduInteractive(interactive && !dryRun);
@@ -2746,6 +2835,7 @@ function App() {
             [],
             [],
           );
+          beginCleanupQuestions(cloneDir, "abort");
           return;
         }
         setStatus(
@@ -2755,6 +2845,7 @@ function App() {
         );
         await refreshLogs();
         setTab("logs");
+        beginCleanupQuestions(cloneDir, "abort");
         return;
       }
 
@@ -2830,6 +2921,9 @@ function App() {
       if (!dryRun) {
         setLiveLog("");
         setTab("logs");
+        if (result.ok && !result.cancelled && !result.failure) {
+          beginCleanupQuestions(cloneDir, "end");
+        }
       }
     } catch (e) {
       if (looksLikeAvBlock(e)) {
@@ -3077,6 +3171,7 @@ function App() {
         setStatus("Install aborted. No mods from this run needed uninstalling.");
         await refreshLogs().catch(() => undefined);
         setTab("logs");
+        beginCleanupQuestions(cloneDir, "abort");
         return;
       }
       setStatus(
@@ -3093,6 +3188,7 @@ function App() {
       await refreshLogs();
       setTab("logs");
       await refreshDestScan();
+      beginCleanupQuestions(cloneDir, "abort");
     } catch (e) {
       if (looksLikeAvBlock(e)) {
         setAvWarnDetail(avBlockStatusMessage(e));
@@ -3162,6 +3258,7 @@ function App() {
         setLiveLog("");
         setTab("logs");
         setBusy(false);
+        beginCleanupQuestions(cloneDir, "end");
         return;
       }
       setStatus(
@@ -3405,10 +3502,14 @@ function App() {
 
   // Escape = Abort on install/uninstall failure dialogs (buttons stay reachable via sticky footer).
   useEffect(() => {
-    if (!installFailure && !uninstallFailure) return;
+    if (!installFailure && !uninstallFailure && !cleanupPrompt) return;
     function onKeyDown(e: KeyboardEvent) {
       if (e.key !== "Escape") return;
       e.preventDefault();
+      if (cleanupPrompt) {
+        void answerCleanupQuestion("dismiss");
+        return;
+      }
       if (installFailure) {
         void abortInstallSession();
       } else if (uninstallFailure) {
@@ -3417,7 +3518,7 @@ function App() {
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [installFailure, uninstallFailure]);
+  }, [installFailure, uninstallFailure, cleanupPrompt]);
 
   function tabControl(
     id: TabId,
@@ -3676,6 +3777,50 @@ function App() {
               : undefined
           }
         />
+      )}
+
+      {cleanupPrompt && (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onClick={() => void answerCleanupQuestion("dismiss")}
+        >
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="install-cleanup-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 id="install-cleanup-title">
+              {cleanupQuestionsForPrompt()[cleanupPrompt.index]?.title}
+            </h2>
+            <div className="modal-body">
+              <p className="hint">
+                {cleanupQuestionsForPrompt()[cleanupPrompt.index]?.prompt}
+              </p>
+              <p className="hint">
+                No, or closing this question, leaves that set in place.
+              </p>
+            </div>
+            <div className="modal-footer">
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => void answerCleanupQuestion("no")}
+              >
+                No
+              </button>
+              <button
+                type="button"
+                className="danger"
+                onClick={() => void answerCleanupQuestion("yes")}
+              >
+                Yes
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {abortConfirmOpen && liveInstallActive && (
@@ -4239,11 +4384,12 @@ function App() {
 
           <h2>Active-copy snapshots</h2>
           <p className="hint">
-            Before each install batch, Infinity Installer saves a restore point
-            of this Active copy (never originals). Prefer hardlinks for large
-            media when the filesystem allows; mutable game files are always
-            copied. Retention keeps the newest{" "}
-            {config.snapshot_retention ?? 3} snapshots.
+            After each successful install, Infinity Installer rewrites one
+            restore point of this Active copy (never originals). Downloads do
+            not take snapshots. If an installation failed, the previous snapshot
+            is kept and the next snapshot is added instead of rewritten. Prefer
+            hardlinks for large media when the filesystem allows; mutable game
+            files are always copied.
           </p>
           {snapshotDisk && (
             <p

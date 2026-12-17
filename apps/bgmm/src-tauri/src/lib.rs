@@ -10,15 +10,17 @@ use bgmm_core::catalog::{CatalogBundle, CatalogFilter, ModSummary};
 use bgmm_core::clone::{clone_games, CloneProgress, CloneRequest, CloneResult};
 use bgmm_core::config::AppConfig;
 use bgmm_core::detect::{detect_installs, fill_empty_original_paths, DetectedInstall};
+use bgmm_core::download::{
+    delete_downloaded_mod_archives, import_browser_downloaded_archive, open_mod_download_page,
+    BrowserAssistRecovery, PrepareStep,
+};
+use bgmm_core::failure_report::{self, FailureReportOpenResult};
 use bgmm_core::game::{
     validate_clone_destination, validate_game_folder, GameId, GameValidation, SourcePaths,
 };
 use bgmm_core::link_health::{
     self, load_cached_health, probe_catalog_links_with_progress, report_broken_links,
     BrokenLinkReportResult, LinkHealthSnapshot,
-};
-use bgmm_core::failure_report::{
-    self, FailureReportOpenResult,
 };
 use bgmm_core::logging::{self, Logger};
 use bgmm_core::paths::PortablePaths;
@@ -30,13 +32,9 @@ use bgmm_core::resolve::{
     SelectionAnalysis,
 };
 use bgmm_core::review::{self, ReviewSubmission, SubmitReviewResult};
-use bgmm_core::download::{
-    import_browser_downloaded_archive, open_mod_download_page, BrowserAssistRecovery,
-    PrepareStep,
-};
 use bgmm_core::snapshot::{
-    check_disk_space, create_snapshot, delete_snapshot, list_snapshots, restore_latest_snapshot,
-    restore_snapshot, DiskSpaceReport, SnapshotInfo,
+    check_disk_space, create_snapshot, delete_all_snapshots, delete_snapshot, list_snapshots,
+    restore_latest_snapshot, restore_snapshot, DiskSpaceReport, SnapshotInfo,
 };
 use bgmm_core::weidu::{
     install_mods, uninstall_mods, InstallRunResult, UninstallRunResult, WeiduStdinSlot,
@@ -239,7 +237,11 @@ fn validate_game(path: String, game: String) -> Result<GameValidation, String> {
     let id = match game.as_str() {
         "BGEE" => GameId::Bgee,
         "BG2EE" => GameId::Bg2ee,
-        other => return Err(format!("unsupported game id for folder validation: {other}")),
+        other => {
+            return Err(format!(
+                "unsupported game id for folder validation: {other}"
+            ))
+        }
     };
     validate_game_folder(PathBuf::from(path).as_path(), id).map_err(map_err)
 }
@@ -540,11 +542,7 @@ async fn weidu_smoke(
     let install_cancel = Arc::clone(&state.install_cancel);
     let sources = cfg.sources.clone();
     let lang = cfg.preferred_language_code().to_string();
-    let cancel_flag = if dry_run {
-        None
-    } else {
-        Some(install_cancel)
-    };
+    let cancel_flag = if dry_run { None } else { Some(install_cancel) };
 
     // Long download/extract/WeiDU must not sit on the UI/async thread — that is
     // what made Windows mark the window Not Responding during large prepares.
@@ -864,6 +862,26 @@ fn delete_active_snapshot(
 }
 
 #[tauri::command]
+fn delete_downloaded_mods(
+    state: State<'_, AppState>,
+    clone_game_dir: String,
+) -> Result<u32, String> {
+    let cfg = state.config.lock().map_err(|e| e.to_string())?.clone();
+    let game_dir = PathBuf::from(clone_game_dir);
+    delete_downloaded_mod_archives(&game_dir, &cfg.sources).map_err(map_err)
+}
+
+#[tauri::command]
+fn delete_all_active_snapshots(
+    state: State<'_, AppState>,
+    clone_game_dir: String,
+) -> Result<u32, String> {
+    let cfg = state.config.lock().map_err(|e| e.to_string())?.clone();
+    let game_dir = PathBuf::from(clone_game_dir);
+    delete_all_snapshots(&game_dir, &cfg.sources).map_err(map_err)
+}
+
+#[tauri::command]
 fn read_logs(state: State<'_, AppState>, max_lines: Option<usize>) -> Result<String, String> {
     let capped = max_lines
         .unwrap_or(READ_LOGS_DEFAULT_LINES)
@@ -903,14 +921,8 @@ fn open_install_failure_report(
     body: String,
     truncated_for_url: bool,
 ) -> Result<FailureReportOpenResult, String> {
-    failure_report::open_failure_github_issue(
-        &state.paths,
-        &url,
-        &title,
-        &body,
-        truncated_for_url,
-    )
-    .map_err(map_err)
+    failure_report::open_failure_github_issue(&state.paths, &url, &title, &body, truncated_for_url)
+        .map_err(map_err)
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -976,6 +988,8 @@ pub fn run() {
             create_active_snapshot,
             restore_active_snapshot,
             delete_active_snapshot,
+            delete_downloaded_mods,
+            delete_all_active_snapshots,
             read_logs,
             open_logs_dir,
             read_mod_weidu_logs,

@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef } from "react";
 import {
+  dashboardBars,
   downloadBarPercent,
   extractBarPercent,
   formatDownloadBytes,
@@ -7,40 +8,41 @@ import {
   isIndeterminateDownload,
   isIndeterminateExtract,
   phaseLabel,
+  type DashboardBar,
   type InstallProgressState,
   type ModProgressItem,
 } from "./downloadProgress";
 
-function OverallBar({
-  label,
-  done,
-  total,
-  kind,
-}: {
-  label: string;
-  done: number;
-  total: number;
-  kind: "download" | "install" | "overall";
-}) {
-  const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
+function SummaryBar({ bar }: { bar: DashboardBar }) {
+  const pct = bar.percent ?? 0;
   return (
-    <div className={`ipd-overall-row ipd-overall-${kind}`}>
+    <div className={`ipd-overall-row ipd-overall-${bar.id}`}>
       <div className="ipd-overall-meta">
-        <span className="ipd-overall-label">{label}</span>
-        <span className="ipd-overall-count">
-          {done} / {total} · {pct}%
-        </span>
+        <span className="ipd-overall-label">{bar.label}</span>
+        <span className="ipd-overall-count">{bar.detail}</span>
       </div>
-      <div
-        className="ipd-bar"
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={pct}
-        aria-label={`${label} ${done} of ${total}`}
-      >
-        <div className="ipd-bar-fill" style={{ width: `${pct}%` }} />
-      </div>
+      {bar.indeterminate ? (
+        <div
+          className="ipd-bar ipd-bar-indeterminate"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label={bar.label}
+        >
+          <div className="ipd-bar-fill ipd-bar-fill-pulse" />
+        </div>
+      ) : (
+        <div
+          className="ipd-bar"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={pct}
+          aria-label={bar.label}
+        >
+          <div className="ipd-bar-fill" style={{ width: `${pct}%` }} />
+        </div>
+      )}
     </div>
   );
 }
@@ -189,7 +191,6 @@ export const InstallProgressDashboard = memo(function InstallProgressDashboard({
   const listRef = useRef<HTMLDivElement | null>(null);
   const activeRowRef = useRef<HTMLDivElement | null>(null);
   const counts = installProgressCounts(state);
-  const total = counts.total || state.items.length;
   const rows = state.items;
 
   useEffect(() => {
@@ -227,24 +228,9 @@ export const InstallProgressDashboard = memo(function InstallProgressDashboard({
 
       <div className="ipd-overall">
         <div className="ipd-overall-headline">{counts.headline}</div>
-        <OverallBar
-          label="download"
-          done={counts.downloadDone}
-          total={total}
-          kind="download"
-        />
-        <OverallBar
-          label="install"
-          done={counts.installed}
-          total={total}
-          kind="install"
-        />
-        <OverallBar
-          label="complete"
-          done={counts.installed}
-          total={total}
-          kind="overall"
-        />
+        {dashboardBars(state).map((bar) => (
+          <SummaryBar key={bar.id} bar={bar} />
+        ))}
         <div className="ipd-overall-breakdown muted small">
           {counts.downloading > 0
             ? `${counts.downloading} downloading · `
