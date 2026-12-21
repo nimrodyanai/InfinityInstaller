@@ -422,7 +422,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 100,
@@ -575,7 +576,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 200,
@@ -592,7 +594,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 201,
@@ -609,7 +612,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 202,
@@ -626,7 +630,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 203,
@@ -643,7 +648,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     }
   ],
   "review_status": "catalog_reviewed",

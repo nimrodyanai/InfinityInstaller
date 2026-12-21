@@ -291,7 +291,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 20,
@@ -307,7 +308,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 21,
@@ -323,7 +325,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 22,

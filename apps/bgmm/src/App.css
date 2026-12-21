@@ -1430,3 +1430,16 @@ button.linkish {
     max-width: none;
   }
 }
+
+.weidu-prompt-text {
+  margin: 0.45rem 0;
+  padding: 0.55rem 0.7rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  max-height: 14rem;
+  overflow: auto;
+}

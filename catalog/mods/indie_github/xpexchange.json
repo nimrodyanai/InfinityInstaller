@@ -61,7 +61,8 @@
       "supported_games": [
         "BG2EE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 1,
@@ -76,7 +77,8 @@
       "supported_games": [
         "BG2EE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     }
   ],
   "review_status": "catalog_reviewed",

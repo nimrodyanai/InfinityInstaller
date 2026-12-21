@@ -11,6 +11,14 @@ import { listen } from "@tauri-apps/api/event";
 import { open } from "@tauri-apps/plugin-dialog";
 import { ChangePlanSummary, LiveInstallView } from "./LiveInstallView";
 import {
+  abortUninstallTargets,
+  neutralLine,
+  normalizeStallMinutes,
+  promptHeading,
+  promptSubject,
+  type WeiduPromptEvent,
+} from "./weiduPrompt";
+import {
   applyInstallProgressLine,
   buildInstallFailurePending,
   continueInstallProgress,
@@ -79,6 +87,8 @@ interface AppConfig {
   snapshot_retention?: number;
   /** Dark theme; default on. */
   night_mode?: boolean;
+  /** Minutes of WeiDU silence before the install asks you to answer or abort; 0 = off. */
+  weidu_stall_minutes?: number;
 }
 
 interface SnapshotInfo {
@@ -290,6 +300,8 @@ interface InstallRunResult {
   cancelled?: boolean;
   installed_this_run?: string[];
   remaining_mod_ids?: string[];
+  /** Abort killed WeiDU while this mod was installing (may be half-installed). */
+  aborted_mod_id?: string | null;
   snapshot?: SnapshotInfo | null;
   disk_space?: DiskSpaceReport | null;
 }
@@ -1085,6 +1097,10 @@ function App() {
     useState<InstallProgressState>(emptyInstallProgress);
   const [weiduAnswer, setWeiduAnswer] = useState("");
   const [weiduInteractive, setWeiduInteractive] = useState(false);
+  /** Unanswered WeiDU prompt / stall raised by the backend (Force Default Selections). */
+  const [weiduPrompt, setWeiduPrompt] = useState<WeiduPromptEvent | null>(null);
+  const [weiduPromptAnswer, setWeiduPromptAnswer] = useState("");
+  const [weiduPromptError, setWeiduPromptError] = useState("");
   /** Allows Install tab while running Catalog → Uninstall with empty selection. */
   const [uninstallOnlySession, setUninstallOnlySession] = useState(false);
   /** Live install (prepare/download/WeiDU) — show mid-run Abort control. */
@@ -1270,6 +1286,40 @@ function App() {
       flushLog();
     };
   }, []);
+
+  useEffect(() => {
+    const unlisteners: Array<() => void> = [];
+    let disposed = false;
+    const keep = (fn: () => void) => {
+      if (disposed) fn();
+      else unlisteners.push(fn);
+    };
+    void listen<WeiduPromptEvent>("weidu-prompt", (event) => {
+      setWeiduPromptAnswer("");
+      setWeiduPromptError("");
+      setWeiduPrompt(event.payload);
+    }).then(keep);
+    void listen("weidu-prompt-clear", () => {
+      setWeiduPrompt(null);
+      setWeiduPromptError("");
+    }).then(keep);
+    return () => {
+      disposed = true;
+      unlisteners.forEach((fn) => fn());
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!liveInstallActive) {
+      setWeiduPrompt(null);
+      return;
+    }
+    void invoke<WeiduPromptEvent | null>("get_pending_weidu_prompt")
+      .then((pending) => {
+        if (pending) setWeiduPrompt(pending);
+      })
+      .catch(() => undefined);
+  }, [liveInstallActive]);
 
   useEffect(() => {
     const el = liveLogRef.current;
@@ -2620,6 +2670,36 @@ function App() {
     await runUninstallQueue(cloneDir, weiduModIds, "uninstall-only", [], []);
   }
 
+  async function answerWeiduPrompt(line: string) {
+    setWeiduPromptError("");
+    try {
+      const ok = await invoke<boolean>("send_weidu_input", { line });
+      if (!ok) {
+        setWeiduPromptError(
+          "WeiDU is not accepting input right now. Wait a moment and try again, or Abort.",
+        );
+        return;
+      }
+      setLiveLog((prev) => {
+        const stamped = `[${formatLiveLogTs()}] > ${line}`;
+        return trimLiveLog(prev ? `${prev}\n${stamped}` : stamped);
+      });
+      setWeiduPrompt(null);
+      setWeiduPromptAnswer("");
+    } catch (e) {
+      setWeiduPromptError(String(e));
+    }
+  }
+
+  async function keepWaitingOnWeiduPrompt() {
+    setWeiduPrompt(null);
+    try {
+      await invoke("dismiss_weidu_prompt");
+    } catch {
+      // The dialog is already hidden; nothing else to undo.
+    }
+  }
+
   async function sendWeiduAnswer() {
     const line = weiduAnswer;
     if (!line.trim() && line !== "0") {
@@ -2817,7 +2897,10 @@ function App() {
         }
         const skipped = result.remaining_mod_ids?.length ?? 0;
         if (wantUninstall) {
-          const targets = sessionInstalled;
+          const targets = abortUninstallTargets(
+            sessionInstalled,
+            result.aborted_mod_id,
+          );
           if (targets.length === 0) {
             setStatus(
               `${result.summary} No mods from this run needed uninstalling.`,
@@ -2841,10 +2924,13 @@ function App() {
           beginCleanupQuestions(cloneDir, "abort");
           return;
         }
+        const killedNote = result.aborted_mod_id
+          ? ` WeiDU was stopped while installing ${modLabel(result.aborted_mod_id)}; it may be partly installed, so uninstall it or restore a snapshot.`
+          : "";
         setStatus(
           skipped > 0
-            ? `${result.summary} Remaining installs were cancelled; mods already installed in this run were left as-is.`
-            : result.summary,
+            ? `${result.summary} Remaining installs were cancelled; mods already installed in this run were left as-is.${killedNote}`
+            : `${result.summary}${killedNote}`,
         );
         await refreshLogs();
         setTab("logs");
@@ -2965,8 +3051,8 @@ function App() {
     setAbortRequested(true);
     setStatus(
       abortUninstallAlso
-        ? "Abort requested — stopping downloads; if WeiDU is running it will finish, then uninstalling everything this run installed so far…"
-        : "Abort requested — stopping downloads; if WeiDU is running it will finish, then cancelling remaining installs…",
+        ? "Abort requested — stopping downloads and killing WeiDU, then uninstalling everything this run installed so far…"
+        : "Abort requested — stopping downloads and killing WeiDU, then cancelling remaining installs…",
     );
     try {
       await invoke("request_install_abort");
@@ -3836,6 +3922,98 @@ function App() {
         </div>
       )}
 
+      {weiduPrompt && liveInstallActive && !abortConfirmOpen && !abortRequested && (
+        <div className="modal-backdrop" role="presentation">
+          <div
+            className="modal"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="weidu-prompt-title"
+          >
+            <h2 id="weidu-prompt-title">
+              {promptHeading(weiduPrompt, modLabel(weiduPrompt.mod_id))}
+            </h2>
+            <div className="modal-body">
+              <p className="hint">
+                {promptSubject(weiduPrompt, modLabel(weiduPrompt.mod_id))}
+              </p>
+              {weiduPrompt.prompt_text ? (
+                <pre className="weidu-prompt-text">{weiduPrompt.prompt_text}</pre>
+              ) : (
+                <p className="hint">WeiDU printed nothing before going quiet.</p>
+              )}
+              {weiduPrompt.kind === "stall" && (
+                <p className="hint">
+                  WeiDU may be busy, or it may be waiting for input. Type an
+                  answer if you know what it needs, keep waiting, or abort.
+                </p>
+              )}
+              {weiduPrompt.recent_lines.length > 1 && (
+                <details>
+                  <summary>Recent WeiDU output</summary>
+                  <pre className="weidu-prompt-text">
+                    {weiduPrompt.recent_lines.join("\n")}
+                  </pre>
+                </details>
+              )}
+              <label className="field">
+                <span>Answer</span>
+                <input
+                  type="text"
+                  autoFocus
+                  value={weiduPromptAnswer}
+                  maxLength={256}
+                  onChange={(e) => setWeiduPromptAnswer(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      void answerWeiduPrompt(weiduPromptAnswer);
+                    }
+                  }}
+                  placeholder="Type the answer and press Enter (blank = just Enter)"
+                />
+              </label>
+              {weiduPromptError && (
+                <p className="status-bad">{weiduPromptError}</p>
+              )}
+            </div>
+            <div className="modal-footer">
+              <button
+                type="button"
+                className="danger"
+                onClick={() => setAbortConfirmOpen(true)}
+              >
+                Abort
+              </button>
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => void keepWaitingOnWeiduPrompt()}
+              >
+                Keep waiting
+              </button>
+              {neutralLine(weiduPrompt) !== null && (
+                <button
+                  type="button"
+                  className="secondary"
+                  onClick={() =>
+                    void answerWeiduPrompt(neutralLine(weiduPrompt) ?? "")
+                  }
+                >
+                  Use neutral/default ({neutralLine(weiduPrompt)})
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => void answerWeiduPrompt(weiduPromptAnswer)}
+              >
+                Send answer
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {abortConfirmOpen && liveInstallActive && (
         <div className="modal-backdrop" role="presentation">
           <div
@@ -3847,10 +4025,11 @@ function App() {
             <h2 id="mid-install-abort-title">Abort installation?</h2>
             <div className="modal-body">
               <p className="hint">
-                Downloads stop immediately. If a WeiDU install is already running
-                for the current mod, that install finishes first. All remaining
-                mods in this run are then cancelled (no half-finished install
-                queue left behind).
+                Downloads stop immediately and any running WeiDU process is
+                killed right away, even if it is stuck waiting for an answer.
+                All remaining mods in this run are cancelled. The mod WeiDU was
+                installing may be partly installed; tick the box below to
+                uninstall it together with this run's other installs.
               </p>
               <label className="force-default-check">
                 <input
@@ -4847,6 +5026,30 @@ function App() {
               Skip errored mods.
               <InfoTip text="When checked, a mod failure (download, extract, missing .tp2, WeiDU error, or hard conflict / unmet require for that mod) automatically chooses Skip mod, writes the error to the app log, and continues the run. Missing WeiDU, a lost Active copy, a disk error, or Abort still stop the install. Uncheck this box to keep the failure dialog." />
             </span>
+          </label>
+
+          <label className="field">
+            <span>
+              Stall watchdog (minutes)
+              <InfoTip text="If WeiDU prints nothing for this long during an install, a dialog lets you type an answer for a hidden prompt, keep waiting, or abort. Unknown prompts are also surfaced a few seconds after output stops at a question. 0 turns the watchdog off." />
+            </span>
+            <input
+              type="number"
+              min={0}
+              max={240}
+              step={1}
+              value={normalizeStallMinutes(config.weidu_stall_minutes)}
+              disabled={busy}
+              onChange={(e) => {
+                const next = {
+                  ...config,
+                  weidu_stall_minutes: normalizeStallMinutes(
+                    e.currentTarget.valueAsNumber,
+                  ),
+                };
+                void persistConfig(next);
+              }}
+            />
           </label>
 
           <ConflictPanel

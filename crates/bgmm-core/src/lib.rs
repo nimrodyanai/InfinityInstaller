@@ -15,6 +15,7 @@ pub mod detect;
 pub mod download;
 pub mod error;
 pub mod failure_report;
+pub mod force_defaults;
 pub mod game;
 pub mod link_health;
 pub mod local_pins;
@@ -30,6 +31,7 @@ pub mod review;
 pub mod snapshot;
 pub mod tp2_components;
 pub mod weidu;
+pub mod weidu_supervisor;
 pub mod weidulog;
 
 pub use catalog::{
@@ -82,7 +84,8 @@ pub use weidu::{
     eet_bgee_fixpack_preflight_decision, eet_sod_preflight_decision, install_mods,
     install_mods_resuming, mod_needs_bgee_path, resolve_eet_bgee_path, skip_resume_prepared_ids,
     uninstall_mods, weidu_extra_args_for_mod, EetBgeeFixpackPreflight, EetSodPreflight,
-    InstallFailure, InstallRunResult, UninstallRunResult, WeiduStdinSlot, DLCMERGER_MOD_ID,
+    InstallFailure, InstallRunResult, UninstallRunResult, WeiduPromptEvent, WeiduStdinSlot,
+    DLCMERGER_MOD_ID,
     EEFIXPACK_MOD_ID, EET_SOD_MOVIE_MARKER,
 };
 pub use weidulog::{InstalledComponent, WeiduLogSnapshot};

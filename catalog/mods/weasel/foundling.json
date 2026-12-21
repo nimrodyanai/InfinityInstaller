@@ -56,7 +56,8 @@
         "group_id": "sub-1",
         "mode": "at_most_one"
       },
-      "group": "Component 249"
+      "group": "Component 249",
+      "reads_input": true
     },
     {
       "designated": 1,
@@ -67,7 +68,8 @@
         "group_id": "sub-1",
         "mode": "at_most_one"
       },
-      "group": "Component 249"
+      "group": "Component 249",
+      "reads_input": true
     }
   ],
   "review_status": "catalog_reviewed",

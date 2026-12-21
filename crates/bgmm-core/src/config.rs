@@ -35,6 +35,10 @@ pub struct AppConfig {
     /// UI night mode (dark theme). Default on.
     #[serde(default = "default_night_mode")]
     pub night_mode: bool,
+    /// Minutes of WeiDU silence before the install asks you to answer or abort.
+    /// `0` turns the stall watchdog off.
+    #[serde(default = "default_weidu_stall_minutes")]
+    pub weidu_stall_minutes: u32,
 }
 
 impl Default for AppConfig {
@@ -50,6 +54,7 @@ impl Default for AppConfig {
             skip_errored_mods: default_skip_errored_mods(),
             snapshot_retention: default_snapshot_retention(),
             night_mode: default_night_mode(),
+            weidu_stall_minutes: default_weidu_stall_minutes(),
         }
     }
 }
@@ -90,6 +95,12 @@ impl AppConfig {
         }
     }
 
+    /// Stall-watchdog timeout, or `None` when disabled (`0` minutes).
+    pub fn weidu_stall_timeout(&self) -> Option<std::time::Duration> {
+        (self.weidu_stall_minutes > 0)
+            .then(|| std::time::Duration::from_secs(u64::from(self.weidu_stall_minutes) * 60))
+    }
+
     pub fn preferred_language_code(&self) -> &str {
         let trimmed = self.preferred_install_language.trim();
         if trimmed.is_empty() {
@@ -125,6 +136,10 @@ pub fn default_night_mode() -> bool {
     true
 }
 
+pub fn default_weidu_stall_minutes() -> u32 {
+    3
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -140,6 +155,20 @@ mod tests {
         let parsed: AppConfig = serde_json::from_str(r#"{"schema_version":1}"#).unwrap();
         assert!(parsed.night_mode);
         assert!(!parsed.skip_errored_mods);
+    }
+
+    #[test]
+    fn stall_watchdog_defaults_to_three_minutes_and_zero_disables() {
+        let mut cfg = AppConfig::default();
+        assert_eq!(cfg.weidu_stall_minutes, 3);
+        assert_eq!(
+            cfg.weidu_stall_timeout(),
+            Some(std::time::Duration::from_secs(180))
+        );
+        let parsed: AppConfig = serde_json::from_str(r#"{"schema_version":1}"#).unwrap();
+        assert_eq!(parsed.weidu_stall_minutes, 3);
+        cfg.weidu_stall_minutes = 0;
+        assert_eq!(cfg.weidu_stall_timeout(), None);
     }
 
     #[test]

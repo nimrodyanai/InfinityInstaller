@@ -37,7 +37,8 @@ use bgmm_core::snapshot::{
     restore_latest_snapshot, restore_snapshot, DiskSpaceReport, SnapshotInfo,
 };
 use bgmm_core::weidu::{
-    install_mods_resuming, uninstall_mods, InstallRunResult, UninstallRunResult, WeiduStdinSlot,
+    install_mods_resuming, uninstall_mods, InstallRunResult, UninstallRunResult, WeiduPromptEvent,
+    WeiduStdinSlot,
 };
 use bgmm_core::weidulog::InstalledComponent;
 use serde::Serialize;
@@ -533,6 +534,23 @@ async fn weidu_smoke(
         bundle.ensure_mod_reviewed(id).map_err(map_err)?;
     }
     state.weidu_stdin.clear();
+    state.weidu_stdin.clear_prompt();
+    state
+        .weidu_stdin
+        .set_stall_timeout(cfg.weidu_stall_timeout());
+    {
+        let prompt_app = app.clone();
+        state.weidu_stdin.set_prompt_sink(Some(Arc::new(
+            move |event: Option<&WeiduPromptEvent>| match event {
+                Some(e) => {
+                    let _ = prompt_app.emit("weidu-prompt", e);
+                }
+                None => {
+                    let _ = prompt_app.emit("weidu-prompt-clear", ());
+                }
+            },
+        )));
+    }
     // Fresh cancel flag for this invoke (UI may set it mid-run via request_install_abort).
     state.install_cancel.store(false, Ordering::SeqCst);
     let force_defaults = cfg.force_default_selections;
@@ -554,7 +572,9 @@ async fn weidu_smoke(
         let on_line = move |line: &str| {
             push_weidu_line(&tx, line);
         };
-        let stdin = if force_defaults || dry_run {
+        // Live runs always register the slot: interactive installs answer through it,
+        // and Force Default Selections uses it to surface unknown prompts / stalls.
+        let stdin = if dry_run {
             None
         } else {
             Some(stdin_slot.as_ref())
@@ -585,14 +605,28 @@ async fn weidu_smoke(
     .map_err(|e| format!("install task join failed: {e}"))?
 }
 
-/// Signal Abort: stop downloads immediately; let an in-progress WeiDU tp2 finish, then skip the rest.
+/// Signal Abort: stop downloads and kill any running WeiDU process tree, then skip the rest.
+/// Works even while WeiDU is blocked waiting for stdin.
 #[tauri::command]
 fn request_install_abort(state: State<'_, AppState>) -> Result<(), String> {
     state.install_cancel.store(true, Ordering::SeqCst);
+    state.weidu_stdin.clear_prompt();
     state.logger.info(
-        "Install Abort requested — stopping downloads immediately; if WeiDU is running for the current mod it will finish, then remaining mods are skipped.",
+        "Install Abort requested — stopping downloads and killing any running WeiDU process (it may be blocked on a prompt); remaining mods are skipped.",
     );
     Ok(())
+}
+
+/// Prompt dialog state for a UI that (re)loaded after the event fired.
+#[tauri::command]
+fn get_pending_weidu_prompt(state: State<'_, AppState>) -> Option<WeiduPromptEvent> {
+    state.weidu_stdin.pending_prompt()
+}
+
+/// Hide the prompt dialog without answering ("keep waiting"); it only returns on new silence.
+#[tauri::command]
+fn dismiss_weidu_prompt(state: State<'_, AppState>) {
+    state.weidu_stdin.clear_prompt();
 }
 
 #[tauri::command]
@@ -980,6 +1014,8 @@ pub fn run() {
             uninstall_session_mods,
             uninstall_clone_mods,
             send_weidu_input,
+            get_pending_weidu_prompt,
+            dismiss_weidu_prompt,
             install_failure_skip_mods,
             open_mod_download_page_cmd,
             import_browser_mod_archive,

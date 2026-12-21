@@ -6,6 +6,11 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::error::{BgmmError, Result};
+pub use crate::force_defaults::{
+    all_prompt_groups, default_selected_prompting, exactly_one_all_prompt_groups,
+    resolve_default_force_components, skipped_prompting_components, CatalogComponent,
+};
+use crate::force_defaults::parse_mod_components;
 use crate::paths::PortablePaths;
 
 /// Parsed once per process — full install prep used to re-parse on every mod.
@@ -47,19 +52,6 @@ pub struct ModLanguage {
     pub code: String,
     pub weidu_index: u32,
     pub label: String,
-}
-
-/// One catalog component row used for default `--force-install-list` resolution.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct CatalogComponent {
-    pub designated: u32,
-    pub install_by_default: bool,
-    /// True when the .tp2 marks the component `DEPRECATED` (not force-installable).
-    pub deprecated: bool,
-    /// WeiDU SUBCOMPONENT / choice group id when present.
-    pub choice_group_id: Option<String>,
-    /// `at_most_one` | `exactly_one` when `choice_group_id` is set.
-    pub choice_group_mode: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -481,102 +473,6 @@ fn normalize_weidu_key(key: &str) -> String {
         .filter(|c| c.is_ascii_alphanumeric())
         .collect::<String>()
         .to_ascii_lowercase()
-}
-
-/// Exclusive SUBCOMPONENT modes: force-defaults must pick at most one member.
-fn exclusive_choice_group_id(c: &CatalogComponent) -> Option<&str> {
-    match (
-        c.choice_group_id.as_deref(),
-        c.choice_group_mode.as_deref(),
-    ) {
-        (Some(gid), Some("at_most_one" | "exactly_one")) => Some(gid),
-        _ => None,
-    }
-}
-
-/// Resolve `--force-install-list` components from a parsed catalog component tree.
-pub fn resolve_default_force_components(components: &[CatalogComponent]) -> Vec<u32> {
-    // WeiDU rejects `--force-install-list` for `DEPRECATED` components ("does not have
-    // a component N"), so never select them as install defaults.
-    let installable: Vec<&CatalogComponent> =
-        components.iter().filter(|c| !c.deprecated).collect();
-    if installable.is_empty() {
-        return vec![0];
-    }
-
-    // One pick per exclusive group: INSTALL_BY_DEFAULT if present, else first
-    // non-deprecated member in catalog order. Independent components are all kept.
-    let mut group_pick: std::collections::HashMap<&str, u32> = std::collections::HashMap::new();
-    for c in &installable {
-        if let Some(gid) = exclusive_choice_group_id(c) {
-            if c.install_by_default {
-                group_pick.entry(gid).or_insert(c.designated);
-            }
-        }
-    }
-    for c in &installable {
-        if let Some(gid) = exclusive_choice_group_id(c) {
-            group_pick.entry(gid).or_insert(c.designated);
-        }
-    }
-
-    let mut selected: Vec<u32> = Vec::new();
-    let mut seen = std::collections::HashSet::new();
-    for c in &installable {
-        let keep = match exclusive_choice_group_id(c) {
-            Some(gid) => group_pick.get(gid) == Some(&c.designated),
-            None => true,
-        };
-        if keep && seen.insert(c.designated) {
-            selected.push(c.designated);
-        }
-    }
-
-    if selected.is_empty() {
-        // Do **not** invent DESIGNATED 0 when the mod's real primary is e.g. 1
-        // (DLC Merger). Fall back to the first installable catalog component.
-        return vec![installable[0].designated];
-    }
-    selected
-}
-
-fn parse_mod_components(m: &Value) -> Vec<CatalogComponent> {
-    m.get("components")
-        .and_then(|v| v.as_array())
-        .map(|arr| {
-            arr.iter()
-                .filter_map(|c| {
-                    let designated = c.get("designated")?.as_u64()? as u32;
-                    let install_by_default = c
-                        .get("install_by_default")
-                        .and_then(|v| v.as_bool())
-                        .unwrap_or(false);
-                    let deprecated = c
-                        .get("deprecated")
-                        .and_then(|v| v.as_bool())
-                        .unwrap_or(false);
-                    let (choice_group_id, choice_group_mode) = c
-                        .get("choice_group")
-                        .map(|g| {
-                            (
-                                g.get("group_id")
-                                    .and_then(|v| v.as_str())
-                                    .map(str::to_string),
-                                g.get("mode").and_then(|v| v.as_str()).map(str::to_string),
-                            )
-                        })
-                        .unwrap_or((None, None));
-                    Some(CatalogComponent {
-                        designated,
-                        install_by_default,
-                        deprecated,
-                        choice_group_id,
-                        choice_group_mode,
-                    })
-                })
-                .collect()
-        })
-        .unwrap_or_default()
 }
 
 fn parse_mod_languages(m: &Value) -> Vec<ModLanguage> {
@@ -1015,6 +911,7 @@ mod tests {
                 designated: 10,
                 install_by_default: false,
                 deprecated: false,
+                reads_input: false,
                 choice_group_id: None,
                 choice_group_mode: None,
             },
@@ -1022,6 +919,7 @@ mod tests {
                 designated: 20,
                 install_by_default: true,
                 deprecated: false,
+                reads_input: false,
                 choice_group_id: None,
                 choice_group_mode: None,
             },
@@ -1039,6 +937,7 @@ mod tests {
                 designated: 1,
                 install_by_default: false,
                 deprecated: false,
+                reads_input: false,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
@@ -1046,6 +945,7 @@ mod tests {
                 designated: 2,
                 install_by_default: false,
                 deprecated: false,
+                reads_input: false,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
@@ -1053,6 +953,7 @@ mod tests {
                 designated: 10,
                 install_by_default: false,
                 deprecated: false,
+                reads_input: false,
                 choice_group_id: None,
                 choice_group_mode: None,
             },
@@ -1065,6 +966,7 @@ mod tests {
                 designated: 1,
                 install_by_default: false,
                 deprecated: false,
+                reads_input: false,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
@@ -1072,6 +974,7 @@ mod tests {
                 designated: 2,
                 install_by_default: true,
                 deprecated: false,
+                reads_input: false,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
@@ -1079,6 +982,7 @@ mod tests {
                 designated: 3,
                 install_by_default: false,
                 deprecated: false,
+                reads_input: false,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
@@ -1090,6 +994,7 @@ mod tests {
                 designated: 5,
                 install_by_default: false,
                 deprecated: false,
+                reads_input: false,
                 choice_group_id: Some("pick".into()),
                 choice_group_mode: Some("exactly_one".into()),
             },
@@ -1097,6 +1002,7 @@ mod tests {
                 designated: 6,
                 install_by_default: false,
                 deprecated: false,
+                reads_input: false,
                 choice_group_id: Some("pick".into()),
                 choice_group_mode: Some("exactly_one".into()),
             },
@@ -1109,6 +1015,7 @@ mod tests {
                 designated: 80,
                 install_by_default: false,
                 deprecated: true,
+                reads_input: false,
                 choice_group_id: None,
                 choice_group_mode: None,
             },
@@ -1116,6 +1023,7 @@ mod tests {
                 designated: 0,
                 install_by_default: false,
                 deprecated: false,
+                reads_input: false,
                 choice_group_id: None,
                 choice_group_mode: None,
             },
@@ -1123,6 +1031,7 @@ mod tests {
                 designated: 10,
                 install_by_default: false,
                 deprecated: false,
+                reads_input: false,
                 choice_group_id: None,
                 choice_group_mode: None,
             },
@@ -1135,6 +1044,7 @@ mod tests {
                 designated: 1,
                 install_by_default: false,
                 deprecated: true,
+                reads_input: false,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
@@ -1142,6 +1052,7 @@ mod tests {
                 designated: 2,
                 install_by_default: false,
                 deprecated: false,
+                reads_input: false,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
@@ -1149,6 +1060,7 @@ mod tests {
                 designated: 3,
                 install_by_default: false,
                 deprecated: false,
+                reads_input: false,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
@@ -1219,5 +1131,62 @@ mod tests {
             aurora.contains(&9000),
             "aurora must still honor install_by_default DESIGNATED 9000, got {aurora:?}"
         );
+    }
+    #[test]
+    fn default_force_components_skip_prompting_members_in_catalog() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+
+        let lighting = bundle.default_force_components("lighting_pack_ee");
+        assert_eq!(
+            lighting,
+            vec![0, 100],
+            "lighting_pack_ee must not force any hue prompt (200-203)"
+        );
+
+        let msfm = bundle.default_force_components("msfm");
+        for id in [19, 20, 21] {
+            assert!(!msfm.contains(&id), "msfm sub-4 must select none, got {msfm:?}");
+        }
+
+        let foundling = bundle.default_force_components("foundling");
+        assert!(
+            !foundling.contains(&0) && !foundling.contains(&1),
+            "foundling sub-1 must select none, got {foundling:?}"
+        );
+
+        let xpexchange = bundle.default_force_components("xpexchange");
+        assert!(
+            !xpexchange.contains(&0) && !xpexchange.contains(&1),
+            "xpexchange sub-1 must select none, got {xpexchange:?}"
+        );
+
+        let npc = bundle.default_force_components("npc_generator");
+        assert!(npc.contains(&4), "npc_generator sub-1 must pick 4, got {npc:?}");
+        assert!(npc.contains(&101), "npc_generator sub-2 must pick 101, got {npc:?}");
+        for id in [1, 2, 3, 100] {
+            assert!(!npc.contains(&id), "npc_generator must skip prompting {id}: {npc:?}");
+        }
+    }
+
+    #[test]
+    fn no_catalog_default_selection_is_flagged_and_no_exactly_one_group_is_all_prompt() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let mut flagged_mods = 0;
+        for m in &bundle.mods {
+            let id = m.get("id").and_then(|v| v.as_str()).unwrap_or("?");
+            let comps = parse_mod_components(m);
+            if comps.iter().any(|c| c.reads_input) {
+                flagged_mods += 1;
+            }
+            assert!(
+                default_selected_prompting(&comps).is_empty(),
+                "`{id}` force-defaults select a reads_input component"
+            );
+            assert!(
+                exactly_one_all_prompt_groups(&comps).is_empty(),
+                "`{id}` has an exactly_one group where every member prompts"
+            );
+        }
+        assert!(flagged_mods >= 5, "expected seeded reads_input flags in the embedded catalog");
     }
 }
