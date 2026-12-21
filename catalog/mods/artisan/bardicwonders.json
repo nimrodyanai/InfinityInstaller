@@ -104,7 +104,8 @@
       "name": {
         "en": "Bardic Wonders: Troubadour Kit"
       },
-      "group": "Kits"
+      "group": "Kits",
+      "reads_input": true
     },
     {
       "designated": 1009,
@@ -184,21 +185,21 @@
     {
       "designated": 2005,
       "name": {
-        "en": "Bardic Wonders: Item Restriction Tweaks\u2014Bards may use mage items and priest scrolls"
+        "en": "Bardic Wonders: Item Restriction Tweaks—Bards may use mage items and priest scrolls"
       },
       "group": "Tweaks & Patches"
     },
     {
       "designated": 2012,
       "name": {
-        "en": "Bardic Wonders: Item Restriction Tweaks\u2014Bards may use Small and Medium Shields"
+        "en": "Bardic Wonders: Item Restriction Tweaks—Bards may use Small and Medium Shields"
       },
       "group": "Tweaks & Patches"
     },
     {
       "designated": 2013,
       "name": {
-        "en": "Bardic Wonders: Item Restriction Tweaks\u2014Bards may use Helmets"
+        "en": "Bardic Wonders: Item Restriction Tweaks—Bards may use Helmets"
       },
       "group": "Tweaks & Patches"
     },
@@ -214,7 +215,8 @@
       "name": {
         "en": "Bardic Wonders: Mage/Bard and Fighter/Mage/Bard multi-class (EEex, under thief multis)"
       },
-      "group": "Tweaks & Patches"
+      "group": "Tweaks & Patches",
+      "reads_input": true
     },
     {
       "designated": 2010,

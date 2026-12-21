@@ -10,10 +10,10 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 | --- | --- |
 | Mods | 726 |
 | Errors | 0 |
-| Warnings | 2 |
+| Warnings | 8 |
 | Sources missing SHA-256 | 0 |
 | Bundle | `catalog/dist/catalog.v1.json` |
-| Bundle SHA-256 | `8aa0f3b3acbbcb0938b88d0ba24c41ab52cc25f92c30c168825d0563928450fd` |
+| Bundle SHA-256 | `e62aadb339e005973dbc0f00a96cc006818b1a38d545968414e32022fe1d3fa6` |
 
 ## Publisher coverage
 
@@ -55,7 +55,13 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 
 ## Findings
 
+- **WARNING** `catalog/mods/artisan/warlock.json`: mod `warlock`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/weasel/foundling.json`: mod `foundling`: every live component reads input; force-defaults skips this mod
+- **WARNING** `catalog/mods/g3/widescreen.json`: mod `widescreen`: every live component reads input; force-defaults skips this mod
+- **WARNING** `catalog/mods/indie_github/detaileddescription.json`: mod `detaileddescription`: every live component reads input; force-defaults skips this mod
+- **WARNING** `catalog/mods/indie_github/bgeespawn.json`: mod `bgeespawn`: every live component reads input; force-defaults skips this mod
+- **WARNING** `catalog/mods/indie_github/gemrb-tweaks.json`: mod `gemrb-tweaks`: every live component reads input; force-defaults skips this mod
+- **WARNING** `catalog/mods/indie_github/lichdom.json`: mod `lichdom`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/xpexchange.json`: mod `xpexchange`: every live component reads input; force-defaults skips this mod
 
 

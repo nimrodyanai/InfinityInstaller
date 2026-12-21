@@ -55,7 +55,8 @@
       "name": {
         "en": "Worldmap for Baldur's Gate - including colored Baldur's Gate map icons"
       },
-      "label": "worldmap-main"
+      "label": "worldmap-main",
+      "reads_input": true
     },
     {
       "designated": 1,

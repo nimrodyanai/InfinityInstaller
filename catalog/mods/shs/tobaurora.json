@@ -58,7 +58,8 @@
       "designated": 1,
       "name": {
         "en": "Choose Aurora's Portrait"
-      }
+      },
+      "reads_input": true
     }
   ],
   "review_status": "catalog_reviewed",

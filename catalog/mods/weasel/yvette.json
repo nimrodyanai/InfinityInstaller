@@ -51,7 +51,8 @@
       "designated": 0,
       "name": {
         "en": "Yvette Romance - BG2 Romance Character"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 1,

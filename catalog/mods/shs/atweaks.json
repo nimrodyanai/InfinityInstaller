@@ -501,7 +501,8 @@
       "choice_group": {
         "group_id": "sub-5",
         "mode": "at_most_one"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 510,

@@ -52,7 +52,8 @@
       "designated": 0,
       "name": {
         "en": "Unnamed component"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 1,

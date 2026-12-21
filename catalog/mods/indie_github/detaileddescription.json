@@ -52,107 +52,117 @@
     {
       "designated": 0,
       "name": {
-        "en": "\u6d4b\u8bd5"
-      }
+        "en": "测试"
+      },
+      "reads_input": true
     },
     {
       "designated": 1,
       "name": {
-        "en": "\u7565\u53bb\u67d0\u4e9b\u529f\u80fd\u63cf\u8ff0\uff08\u9002\u7528\u4e8e\u5927\u90e8\u5206\u73a9\u5bb6\uff09"
+        "en": "略去某些功能描述（适用于大部分玩家）"
       },
       "choice_group": {
         "group_id": "sub-1",
         "mode": "at_most_one"
       },
-      "group": "\u7269\u54c1\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e"
+      "group": "物品增加详细说明",
+      "reads_input": true
     },
     {
       "designated": 2,
       "name": {
-        "en": "\u663e\u793a\u6240\u6709\u529f\u80fd\u63cf\u8ff0\uff08\u9002\u7528\u4e8e\u5bf9\u6e38\u620fMOD\u548c\u5f15\u64ce\u6709\u4e86\u89e3\u7684\u73a9\u5bb6\uff09"
+        "en": "显示所有功能描述（适用于对游戏MOD和引擎有了解的玩家）"
       },
       "choice_group": {
         "group_id": "sub-1",
         "mode": "at_most_one"
       },
-      "group": "\u7269\u54c1\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e"
+      "group": "物品增加详细说明",
+      "reads_input": true
     },
     {
       "designated": 3,
       "name": {
-        "en": "\u663e\u793a\u6240\u6709\u7ec6\u8282\u63cf\u8ff0\uff08\u90e8\u5206\u7269\u54c1\u63cf\u8ff0\u4f1a\u5f88\u957f\uff0c\u9002\u7528\u9700\u8981\u4e86\u89e3\u6e38\u620f\u6bcf\u4e2a\u7ec6\u8282\u7684\u73a9\u5bb6\uff09"
+        "en": "显示所有细节描述（部分物品描述会很长，适用需要了解游戏每个细节的玩家）"
       },
       "choice_group": {
         "group_id": "sub-1",
         "mode": "at_most_one"
       },
-      "group": "\u7269\u54c1\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e"
+      "group": "物品增加详细说明",
+      "reads_input": true
     },
     {
       "designated": 4,
       "name": {
-        "en": "\u4ec5\u5904\u7406\u5df2\u6ce8\u518c\u6cd5\u672f\uff08\u6cd5\u672f\u4e66\u548c\u90e8\u5206\u5929\u751f\u80fd\u529b\uff09\uff0c\u7565\u53bb\u67d0\u4e9b\u529f\u80fd\u63cf\u8ff0"
+        "en": "仅处理已注册法术（法术书和部分天生能力），略去某些功能描述"
       },
       "choice_group": {
         "group_id": "sub-2",
         "mode": "at_most_one"
       },
-      "group": "\u6cd5\u672f\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e\uff08\u968f\u7b49\u7ea7\u6210\u957f\u7684\u6cd5\u672f\u53ea\u663e\u793a\u6700\u4f4e\u7ea7\u548c\u6700\u9ad8\u7ea7\u7684\u6548\u679c\uff09"
+      "group": "法术增加详细说明（随等级成长的法术只显示最低级和最高级的效果）",
+      "reads_input": true
     },
     {
       "designated": 5,
       "name": {
-        "en": "\u4ec5\u5904\u7406\u5df2\u6ce8\u518c\u6cd5\u672f\uff08\u6cd5\u672f\u4e66\u548c\u90e8\u5206\u5929\u751f\u80fd\u529b\uff09\uff0c\u663e\u793a\u6240\u6709\u529f\u80fd\u63cf\u8ff0"
+        "en": "仅处理已注册法术（法术书和部分天生能力），显示所有功能描述"
       },
       "choice_group": {
         "group_id": "sub-2",
         "mode": "at_most_one"
       },
-      "group": "\u6cd5\u672f\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e\uff08\u968f\u7b49\u7ea7\u6210\u957f\u7684\u6cd5\u672f\u53ea\u663e\u793a\u6700\u4f4e\u7ea7\u548c\u6700\u9ad8\u7ea7\u7684\u6548\u679c\uff09"
+      "group": "法术增加详细说明（随等级成长的法术只显示最低级和最高级的效果）",
+      "reads_input": true
     },
     {
       "designated": 6,
       "name": {
-        "en": "\u4ec5\u5904\u7406\u5df2\u6ce8\u518c\u6cd5\u672f\uff08\u6cd5\u672f\u4e66\u548c\u90e8\u5206\u5929\u751f\u80fd\u529b\uff09\uff0c\u663e\u793a\u6240\u6709\u7ec6\u8282\u63cf\u8ff0\uff08\u90e8\u5206\u6cd5\u672f\u63cf\u8ff0\u4f1a\u5f88\u957f\uff09"
+        "en": "仅处理已注册法术（法术书和部分天生能力），显示所有细节描述（部分法术描述会很长）"
       },
       "choice_group": {
         "group_id": "sub-2",
         "mode": "at_most_one"
       },
-      "group": "\u6cd5\u672f\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e\uff08\u968f\u7b49\u7ea7\u6210\u957f\u7684\u6cd5\u672f\u53ea\u663e\u793a\u6700\u4f4e\u7ea7\u548c\u6700\u9ad8\u7ea7\u7684\u6548\u679c\uff09"
+      "group": "法术增加详细说明（随等级成长的法术只显示最低级和最高级的效果）",
+      "reads_input": true
     },
     {
       "designated": 7,
       "name": {
-        "en": "\u5904\u7406\u6240\u6709\u6cd5\u672f\uff0c\u7565\u53bb\u67d0\u4e9b\u529f\u80fd\u63cf\u8ff0"
+        "en": "处理所有法术，略去某些功能描述"
       },
       "choice_group": {
         "group_id": "sub-2",
         "mode": "at_most_one"
       },
-      "group": "\u6cd5\u672f\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e\uff08\u968f\u7b49\u7ea7\u6210\u957f\u7684\u6cd5\u672f\u53ea\u663e\u793a\u6700\u4f4e\u7ea7\u548c\u6700\u9ad8\u7ea7\u7684\u6548\u679c\uff09"
+      "group": "法术增加详细说明（随等级成长的法术只显示最低级和最高级的效果）",
+      "reads_input": true
     },
     {
       "designated": 8,
       "name": {
-        "en": "\u5904\u7406\u6240\u6709\u6cd5\u672f\uff0c\u663e\u793a\u6240\u6709\u529f\u80fd\u63cf\u8ff0"
+        "en": "处理所有法术，显示所有功能描述"
       },
       "choice_group": {
         "group_id": "sub-2",
         "mode": "at_most_one"
       },
-      "group": "\u6cd5\u672f\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e\uff08\u968f\u7b49\u7ea7\u6210\u957f\u7684\u6cd5\u672f\u53ea\u663e\u793a\u6700\u4f4e\u7ea7\u548c\u6700\u9ad8\u7ea7\u7684\u6548\u679c\uff09"
+      "group": "法术增加详细说明（随等级成长的法术只显示最低级和最高级的效果）",
+      "reads_input": true
     },
     {
       "designated": 9,
       "name": {
-        "en": "\u5904\u7406\u6240\u6709\u6cd5\u672f\uff0c\u663e\u793a\u6240\u6709\u7ec6\u8282\u63cf\u8ff0\uff08\u90e8\u5206\u6cd5\u672f\u63cf\u8ff0\u4f1a\u5f88\u957f\uff09"
+        "en": "处理所有法术，显示所有细节描述（部分法术描述会很长）"
       },
       "choice_group": {
         "group_id": "sub-2",
         "mode": "at_most_one"
       },
-      "group": "\u6cd5\u672f\u589e\u52a0\u8be6\u7ec6\u8bf4\u660e\uff08\u968f\u7b49\u7ea7\u6210\u957f\u7684\u6cd5\u672f\u53ea\u663e\u793a\u6700\u4f4e\u7ea7\u548c\u6700\u9ad8\u7ea7\u7684\u6548\u679c\uff09"
+      "group": "法术增加详细说明（随等级成长的法术只显示最低级和最高级的效果）",
+      "reads_input": true
     }
   ],
   "review_status": "catalog_reviewed",

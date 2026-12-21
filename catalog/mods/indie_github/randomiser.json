@@ -80,7 +80,8 @@
       "designated": 510,
       "name": {
         "en": "Randomly not randomise items"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 520,
@@ -134,25 +135,29 @@
       "designated": 1100,
       "name": {
         "en": "Mode 1: Randomise with in-game scripts. No items are lost"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 1200,
       "name": {
         "en": "Mode 1: Randomise with in-game scripts. Some items are lost"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 1300,
       "name": {
         "en": "Mode 2: Randomise with WeiDU. No items are lost"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 1400,
       "name": {
         "en": "Mode 2: Randomise with WeiDU. Some items are lost"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 5005,

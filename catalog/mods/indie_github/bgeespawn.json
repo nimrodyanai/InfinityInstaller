@@ -56,7 +56,8 @@
       "supported_games": [
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     }
   ],
   "review_status": "catalog_reviewed",

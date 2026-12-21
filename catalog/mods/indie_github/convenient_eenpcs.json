@@ -477,7 +477,8 @@
       "supported_games": [
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 502,
@@ -493,7 +494,8 @@
       "supported_games": [
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 503,
@@ -509,7 +511,8 @@
       "supported_games": [
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 504,
@@ -525,7 +528,8 @@
       "supported_games": [
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 505,
@@ -541,7 +545,8 @@
       "supported_games": [
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 506,
@@ -557,7 +562,8 @@
       "supported_games": [
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 507,
@@ -573,7 +579,8 @@
       "supported_games": [
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 508,
@@ -589,7 +596,8 @@
       "supported_games": [
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 509,
@@ -605,7 +613,8 @@
       "supported_games": [
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 510,
@@ -621,7 +630,8 @@
       "supported_games": [
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 511,
@@ -637,7 +647,8 @@
       "supported_games": [
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 512,
@@ -653,7 +664,8 @@
       "supported_games": [
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 513,
@@ -669,7 +681,8 @@
       "supported_games": [
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 514,
@@ -685,7 +698,8 @@
       "supported_games": [
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 515,
@@ -701,7 +715,8 @@
       "supported_games": [
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 520,
@@ -752,7 +767,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 542,
@@ -769,7 +785,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 543,
@@ -786,7 +803,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 544,
@@ -803,7 +821,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 545,
@@ -820,7 +839,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 546,
@@ -837,7 +857,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 547,
@@ -854,7 +875,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 560,
@@ -888,7 +910,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 562,
@@ -905,7 +928,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 563,
@@ -922,7 +946,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 564,
@@ -939,7 +964,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 580,
@@ -984,7 +1010,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 602,
@@ -999,7 +1026,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 603,
@@ -1014,7 +1042,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 604,
@@ -1029,7 +1058,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 620,
@@ -1059,7 +1089,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 622,
@@ -1074,7 +1105,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 623,
@@ -1089,7 +1121,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 624,
@@ -1104,7 +1137,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 625,
@@ -1119,7 +1153,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 640,
@@ -1149,7 +1184,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 642,
@@ -1164,7 +1200,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 643,
@@ -1179,7 +1216,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 644,
@@ -1194,7 +1232,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 645,
@@ -1209,7 +1248,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 646,
@@ -1224,7 +1264,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 647,
@@ -1239,7 +1280,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 648,
@@ -1254,7 +1296,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 649,
@@ -1269,7 +1312,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 650,
@@ -1284,7 +1328,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 651,
@@ -1299,7 +1344,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 660,
@@ -1331,7 +1377,8 @@
       "supported_games": [
         "BG2EE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 662,
@@ -1507,7 +1554,8 @@
       "supported_games": [
         "BG2EE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 682,
@@ -1523,7 +1571,8 @@
       "supported_games": [
         "BG2EE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 683,
@@ -1539,7 +1588,8 @@
       "supported_games": [
         "BG2EE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 684,
@@ -1555,7 +1605,8 @@
       "supported_games": [
         "BG2EE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 685,
@@ -1571,7 +1622,8 @@
       "supported_games": [
         "BG2EE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 691,
@@ -1583,7 +1635,8 @@
       "choice_group": {
         "group_id": "sub-21",
         "mode": "at_most_one"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 692,
@@ -1595,7 +1648,8 @@
       "choice_group": {
         "group_id": "sub-21",
         "mode": "at_most_one"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 693,
@@ -1607,7 +1661,8 @@
       "choice_group": {
         "group_id": "sub-21",
         "mode": "at_most_one"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 694,
@@ -1619,7 +1674,8 @@
       "choice_group": {
         "group_id": "sub-21",
         "mode": "at_most_one"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 695,
@@ -1631,7 +1687,8 @@
       "choice_group": {
         "group_id": "sub-21",
         "mode": "at_most_one"
-      }
+      },
+      "reads_input": true
     }
   ],
   "review_status": "catalog_reviewed",

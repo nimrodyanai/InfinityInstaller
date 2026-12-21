@@ -160,7 +160,8 @@
       "name": {
         "en": "Mr2150's Update Portraits"
       },
-      "group": "Startup/Options/Character Gen"
+      "group": "Startup/Options/Character Gen",
+      "reads_input": true
     },
     {
       "designated": 1050,

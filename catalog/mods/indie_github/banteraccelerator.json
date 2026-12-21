@@ -204,7 +204,8 @@
         "group_id": "sub-1",
         "mode": "at_most_one"
       },
-      "group": "Banter Accelerator"
+      "group": "Banter Accelerator",
+      "reads_input": true
     }
   ],
   "review_status": "catalog_reviewed",
