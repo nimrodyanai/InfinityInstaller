@@ -56,13 +56,13 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 ## Findings
 
 - **WARNING** `catalog/mods/artisan/warlock.json`: mod `warlock`: every live component reads input; force-defaults skips this mod
-- **WARNING** `catalog/mods/weasel/foundling.json`: mod `foundling`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/g3/widescreen.json`: mod `widescreen`: every live component reads input; force-defaults skips this mod
-- **WARNING** `catalog/mods/indie_github/detaileddescription.json`: mod `detaileddescription`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/bgeespawn.json`: mod `bgeespawn`: every live component reads input; force-defaults skips this mod
+- **WARNING** `catalog/mods/indie_github/detaileddescription.json`: mod `detaileddescription`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/gemrb-tweaks.json`: mod `gemrb-tweaks`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/lichdom.json`: mod `lichdom`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/xpexchange.json`: mod `xpexchange`: every live component reads input; force-defaults skips this mod
+- **WARNING** `catalog/mods/weasel/foundling.json`: mod `foundling`: every live component reads input; force-defaults skips this mod
 
 
 ## Remaining catalog gaps
