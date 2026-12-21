@@ -1344,6 +1344,27 @@ pub fn auto_skip_mod_failure(failure: &InstallFailure) -> bool {
     )
 }
 
+/// Staged ids that stay on the continue queue after Skip and must not be prepared again.
+pub fn skip_resume_prepared_ids(
+    staged_mod_ids: &[String],
+    continue_queue: &[String],
+    skipped_ids: &[String],
+) -> Vec<String> {
+    let queued: std::collections::HashSet<&str> =
+        continue_queue.iter().map(|s| s.as_str()).collect();
+    let skipped: std::collections::HashSet<&str> = skipped_ids.iter().map(|s| s.as_str()).collect();
+    let mut out = Vec::new();
+    for id in staged_mod_ids {
+        if id.is_empty() || skipped.contains(id.as_str()) || !queued.contains(id.as_str()) {
+            continue;
+        }
+        if !out.iter().any(|e| e == id) {
+            out.push(id.clone());
+        }
+    }
+    out
+}
+
 /// Queue still needed after a failure (staged mods not yet WeiDU-installed, plus later ids).
 pub fn install_failure_pending_ids(
     failure_mod_id: &str,
@@ -2511,6 +2532,41 @@ pub fn install_mods(
     stdin_slot: Option<&WeiduStdinSlot>,
     cancel: Option<&AtomicBool>,
 ) -> Result<InstallRunResult> {
+    install_mods_resuming(
+        paths,
+        sources,
+        game_dir,
+        mod_ids,
+        preferred_language,
+        logger,
+        dry_run,
+        force_defaults,
+        skip_errored,
+        &[],
+        on_line,
+        stdin_slot,
+        cancel,
+    )
+}
+
+/// Like [`install_mods`], but `already_prepared_mod_ids` are mods this run already
+/// staged. Skip / continue passes those ids so prepare resumes the remaining queue
+/// instead of extracting and staging them again.
+pub fn install_mods_resuming(
+    paths: &PortablePaths,
+    sources: &SourcePaths,
+    game_dir: &Path,
+    mod_ids: &[String],
+    preferred_language: &str,
+    logger: &Logger,
+    dry_run: bool,
+    force_defaults: bool,
+    skip_errored: bool,
+    already_prepared_mod_ids: &[String],
+    on_line: Option<&WeiduLineFn>,
+    stdin_slot: Option<&WeiduStdinSlot>,
+    cancel: Option<&AtomicBool>,
+) -> Result<InstallRunResult> {
     let result = install_mods_run(
         paths,
         sources,
@@ -2521,6 +2577,7 @@ pub fn install_mods(
         dry_run,
         force_defaults,
         skip_errored,
+        already_prepared_mod_ids,
         on_line,
         stdin_slot,
         cancel,
@@ -2540,6 +2597,7 @@ fn install_mods_run(
     dry_run: bool,
     force_defaults: bool,
     skip_errored: bool,
+    already_prepared_mod_ids: &[String],
     on_line: Option<&WeiduLineFn>,
     stdin_slot: Option<&WeiduStdinSlot>,
     cancel: Option<&AtomicBool>,
@@ -2554,6 +2612,7 @@ fn install_mods_run(
             logger,
             dry_run,
             force_defaults,
+            already_prepared_mod_ids,
             on_line,
             stdin_slot,
             cancel,
@@ -2566,6 +2625,7 @@ fn install_mods_run(
     }
 
     let mut queue = mod_ids.to_vec();
+    let mut already_prepared = already_prepared_mod_ids.to_vec();
     let mut installed_session: Vec<String> = Vec::new();
     let mut skipped_session: Vec<String> = Vec::new();
     let mut last_snapshot = None;
@@ -2592,6 +2652,7 @@ fn install_mods_run(
             logger,
             false,
             force_defaults,
+            &already_prepared,
             on_line,
             stdin_slot,
             cancel,
@@ -2682,6 +2743,7 @@ fn install_mods_run(
             // Skip did not shrink the queue — stop rather than loop.
             return Ok(result);
         }
+        already_prepared = skip_resume_prepared_ids(&staged, &next, &skip_ids);
         queue = next;
     }
 
@@ -2694,6 +2756,7 @@ fn install_mods_run(
         logger,
         false,
         force_defaults,
+        &already_prepared,
         on_line,
         stdin_slot,
         cancel,
@@ -2709,6 +2772,7 @@ fn install_mods_once(
     logger: &Logger,
     dry_run: bool,
     force_defaults: bool,
+    already_prepared_mod_ids: &[String],
     on_line: Option<&WeiduLineFn>,
     stdin_slot: Option<&WeiduStdinSlot>,
     cancel: Option<&AtomicBool>,
@@ -3079,8 +3143,16 @@ fn install_mods_once(
             )));
         }
         emit(&format!("Prepare {}/{}: `{mod_id}`", idx + 1, total_mods));
-        match download::prepare_one_mod(paths, sources, game_dir, mod_id, &bundle, logger, progress)
-        {
+        match download::prepare_or_reuse_one_mod(
+            paths,
+            sources,
+            game_dir,
+            mod_id,
+            &bundle,
+            logger,
+            progress,
+            already_prepared_mod_ids,
+        ) {
             Ok(mod_steps) => {
                 if let Some(abs) = mod_steps
                     .iter()
@@ -4913,6 +4985,37 @@ mod tests {
         assert_eq!(
             answers.answer_for_line("Are these choices correct? (Select 1 or 2)"),
             Some("1")
+        );
+    }
+
+    #[test]
+    fn skip_resume_keeps_prepared_mods_and_drops_skipped() {
+        let staged = vec!["dlcmerger".into(), "eet".into()];
+        let skipped = vec!["mazzy_the_paladin".into()];
+        let next = vec!["dlcmerger".into(), "eet".into(), "cdtweaks".into()];
+        assert_eq!(
+            skip_resume_prepared_ids(&staged, &next, &skipped),
+            vec!["dlcmerger".to_string(), "eet".to_string()]
+        );
+        let pending =
+            install_failure_pending_ids("mazzy_the_paladin", &staged, &["cdtweaks".into()], &[]);
+        let skip_set: std::collections::HashSet<&str> =
+            skipped.iter().map(|s| s.as_str()).collect();
+        let remaining: Vec<String> = pending
+            .into_iter()
+            .filter(|id| !skip_set.contains(id.as_str()))
+            .collect();
+        assert_eq!(
+            remaining,
+            vec![
+                "dlcmerger".to_string(),
+                "eet".to_string(),
+                "cdtweaks".to_string()
+            ]
+        );
+        assert!(
+            !remaining.iter().any(|id| id == "mazzy_the_paladin"),
+            "a skipped mod must leave the queue and must not be retried"
         );
     }
 }

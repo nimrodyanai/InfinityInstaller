@@ -2653,6 +2653,69 @@ pub fn find_staged_tp2_rel(game_dir: &Path, mod_id: &str, aliases: &[String]) ->
     })
 }
 
+/// Reuse a mod that this run already downloaded, extracted, and staged.
+///
+/// Returns `None` when the id is not in `already_prepared` or the staged `.tp2`
+/// is gone, so the caller can run a full [`prepare_one_mod`]. A successful reuse
+/// does not re-hash, extract, or stage, and it leaves the download archive in place.
+pub fn reuse_prepared_mod_if_staged(
+    game_dir: &Path,
+    mod_id: &str,
+    already_prepared: &[String],
+    aliases: &[String],
+    logger: &Logger,
+    on_line: Option<&ProgressLineFn<'_>>,
+) -> Result<Option<Vec<PrepareStep>>> {
+    if !already_prepared.iter().any(|id| id == mod_id) {
+        return Ok(None);
+    }
+    let Some(rel) = find_staged_tp2_rel(game_dir, mod_id, aliases) else {
+        return Ok(None);
+    };
+    let abs = game_dir.join(&rel);
+    if !abs.is_file() {
+        return Ok(None);
+    }
+    emit_line(
+        on_line,
+        logger,
+        &format!("Already prepared `{mod_id}` this run — skipping extract and stage"),
+    );
+    emit_line(on_line, logger, &format!("staged_tp2 {mod_id}={rel}"));
+    Ok(Some(vec![PrepareStep {
+        kind: "stage".into(),
+        id: mod_id.to_string(),
+        status: "reused".into(),
+        message: format!("Reused staged `{mod_id}` from this run ({rel})"),
+        path: Some(abs.display().to_string()),
+    }]))
+}
+
+/// Prepare one queued mod, or reuse its staged tree when this run already prepared it.
+pub fn prepare_or_reuse_one_mod(
+    paths: &PortablePaths,
+    sources: &SourcePaths,
+    game_dir: &Path,
+    mod_id: &str,
+    bundle: &CatalogBundle,
+    logger: &Logger,
+    hooks: ProgressHooks<'_>,
+    already_prepared: &[String],
+) -> Result<Vec<PrepareStep>> {
+    let aliases = mod_tp2_aliases(bundle, mod_id);
+    if let Some(steps) = reuse_prepared_mod_if_staged(
+        game_dir,
+        mod_id,
+        already_prepared,
+        &aliases,
+        logger,
+        hooks.on_line,
+    )? {
+        return Ok(steps);
+    }
+    prepare_one_mod(paths, sources, game_dir, mod_id, bundle, logger, hooks)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -3618,6 +3681,134 @@ mod tests {
         assert!(
             msg.contains("PE/MZ") || msg.contains("not a 7z SFX"),
             "expected PE/wrong-type guidance, got: {msg}"
+        );
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn matching_sha_archive_is_kept_on_second_ensure() {
+        let dir = temp_dir().join(format!("bgmm-cache-keep-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&dir).unwrap();
+        let downloads = dir.join("downloads");
+        fs::create_dir_all(&downloads).unwrap();
+        let body = b"already-downloaded-archive";
+        let mut hasher = Sha256::new();
+        hasher.update(body);
+        let sha = hex::encode(hasher.finalize());
+        let source = DownloadSource {
+            kind: "direct_url".into(),
+            url: "https://example.invalid/mod/keep.zip".into(),
+            archive_type: Some("zip".into()),
+            sha256: sha,
+            binary_sha256: None,
+            size_bytes: Some(body.len() as u64),
+            platform_filter: vec![],
+            asset_glob: None,
+            github_repo: None,
+            release_tag: None,
+        };
+        let dest = download_path(&downloads, &source);
+        fs::write(&dest, body).unwrap();
+        let paths = PortablePaths::resolve(Some(dir.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = crate::logging::Logger::open(&paths).unwrap();
+
+        let (first, step) = ensure_downloaded(
+            &downloads,
+            &source,
+            &logger,
+            "keep · keep.zip",
+            ProgressHooks::none(),
+        )
+        .unwrap();
+        assert_eq!(step.status, "cached");
+        let (second, step2) = ensure_downloaded(
+            &downloads,
+            &source,
+            &logger,
+            "keep · keep.zip",
+            ProgressHooks::none(),
+        )
+        .unwrap();
+        assert_eq!(first, dest);
+        assert_eq!(second, dest);
+        assert_eq!(step2.status, "cached");
+        assert_eq!(fs::read(&dest).unwrap(), body);
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn resume_reuses_prepared_mod_without_reextract() {
+        use std::sync::{Arc, Mutex};
+
+        let dir = temp_dir().join(format!("bgmm-resume-prep-{}", uuid::Uuid::new_v4()));
+        let clone = dir.join("clone");
+        fs::create_dir_all(clone.join("dlcmerger")).unwrap();
+        fs::write(clone.join("dlcmerger/dlcmerger.tp2"), b"BACKUP ~x~\n").unwrap();
+        let staging = clone.join("mods-staging/dlcmerger");
+        fs::create_dir_all(&staging).unwrap();
+        fs::write(staging.join("keep-me.txt"), b"already-extracted").unwrap();
+        let downloads = clone.join("mods-download");
+        fs::create_dir_all(&downloads).unwrap();
+        let archive = downloads.join("cached-dlcmerger.zip");
+        fs::write(&archive, b"cached-archive").unwrap();
+
+        let paths = PortablePaths::resolve(Some(dir.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = crate::logging::Logger::open(&paths).unwrap();
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let sources = SourcePaths::default();
+        let lines: Arc<Mutex<Vec<String>>> = Arc::new(Mutex::new(Vec::new()));
+        let lines_cb = Arc::clone(&lines);
+        let on_line = move |msg: &str| {
+            lines_cb.lock().unwrap().push(msg.to_string());
+        };
+
+        let fresh =
+            reuse_prepared_mod_if_staged(&clone, "dlcmerger", &[], &[], &logger, None).unwrap();
+        assert!(
+            fresh.is_none(),
+            "a new install must not treat leftover staged files as already prepared this run"
+        );
+
+        let steps = prepare_or_reuse_one_mod(
+            &paths,
+            &sources,
+            &clone,
+            "dlcmerger",
+            &bundle,
+            &logger,
+            ProgressHooks::new(Some(&on_line), None),
+            &["dlcmerger".into()],
+        )
+        .expect("already prepared mod must resume without extract/stage");
+        assert_eq!(steps.len(), 1);
+        assert_eq!(steps[0].status, "reused");
+        assert_eq!(
+            fs::read(staging.join("keep-me.txt")).unwrap(),
+            b"already-extracted",
+            "resume must not wipe or re-extract staging"
+        );
+        assert_eq!(fs::read(&archive).unwrap(), b"cached-archive");
+        let emitted = lines.lock().unwrap().clone();
+        assert!(
+            emitted
+                .iter()
+                .any(|l| l.contains("Already prepared `dlcmerger` this run")),
+            "expected reuse line, got {emitted:?}"
+        );
+        assert!(
+            !emitted
+                .iter()
+                .any(|l| l.starts_with("Extracting `dlcmerger`")),
+            "resume must not extract again: {emitted:?}"
+        );
+
+        let skipped_retry =
+            reuse_prepared_mod_if_staged(&clone, "dlcmerger", &[], &[], &logger, None).unwrap();
+        assert!(
+            skipped_retry.is_none(),
+            "a skipped mod is removed from already-prepared and must not be reused"
         );
         let _ = fs::remove_dir_all(dir);
     }

@@ -80,8 +80,9 @@ pub use weidu::{
     abort_remaining_mod_ids, abort_uninstall_targets, bgee_has_dlcmerger_installed,
     bgee_has_eefixpack_installed, catalog_ids_installed_on_game, eefixpack_bgee_smoke_plan_ids,
     eet_bgee_fixpack_preflight_decision, eet_sod_preflight_decision, install_mods,
-    mod_needs_bgee_path, resolve_eet_bgee_path, uninstall_mods, weidu_extra_args_for_mod,
-    EetBgeeFixpackPreflight, EetSodPreflight, InstallFailure, InstallRunResult, UninstallRunResult,
-    WeiduStdinSlot, DLCMERGER_MOD_ID, EEFIXPACK_MOD_ID, EET_SOD_MOVIE_MARKER,
+    install_mods_resuming, mod_needs_bgee_path, resolve_eet_bgee_path, skip_resume_prepared_ids,
+    uninstall_mods, weidu_extra_args_for_mod, EetBgeeFixpackPreflight, EetSodPreflight,
+    InstallFailure, InstallRunResult, UninstallRunResult, WeiduStdinSlot, DLCMERGER_MOD_ID,
+    EEFIXPACK_MOD_ID, EET_SOD_MOVIE_MARKER,
 };
 pub use weidulog::{InstalledComponent, WeiduLogSnapshot};

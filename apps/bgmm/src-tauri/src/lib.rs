@@ -37,7 +37,7 @@ use bgmm_core::snapshot::{
     restore_latest_snapshot, restore_snapshot, DiskSpaceReport, SnapshotInfo,
 };
 use bgmm_core::weidu::{
-    install_mods, uninstall_mods, InstallRunResult, UninstallRunResult, WeiduStdinSlot,
+    install_mods_resuming, uninstall_mods, InstallRunResult, UninstallRunResult, WeiduStdinSlot,
 };
 use bgmm_core::weidulog::InstalledComponent;
 use serde::Serialize;
@@ -524,6 +524,7 @@ async fn weidu_smoke(
     clone_game_dir: String,
     mod_ids: Vec<String>,
     dry_run: bool,
+    already_prepared_mod_ids: Option<Vec<String>>,
 ) -> Result<InstallRunResult, String> {
     let cfg = state.config.lock().map_err(|e| e.to_string())?.clone();
     // Single catalog load for the gate (avoid N× parse before spawn_blocking).
@@ -543,6 +544,7 @@ async fn weidu_smoke(
     let sources = cfg.sources.clone();
     let lang = cfg.preferred_language_code().to_string();
     let cancel_flag = if dry_run { None } else { Some(install_cancel) };
+    let already_prepared = already_prepared_mod_ids.unwrap_or_default();
 
     // Long download/extract/WeiDU must not sit on the UI/async thread — that is
     // what made Windows mark the window Not Responding during large prepares.
@@ -560,7 +562,7 @@ async fn weidu_smoke(
         let cancel = cancel_flag.as_deref();
         // Live install: download → SHA-256 → extract/stage → WeiDU.
         // Progress + stdout stream via batched `weidu-output` events.
-        let result = install_mods(
+        let result = install_mods_resuming(
             &paths,
             &sources,
             PathBuf::from(clone_game_dir).as_path(),
@@ -570,6 +572,7 @@ async fn weidu_smoke(
             dry_run,
             force_defaults,
             skip_errored,
+            &already_prepared,
             Some(&on_line),
             stdin,
             cancel,

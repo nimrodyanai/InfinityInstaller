@@ -17,6 +17,7 @@ import {
   orderIdsByInstallPlan,
   overallInstallPercent,
   progressBarPercent,
+  phaseLabel,
   seedInstallProgress,
   shouldMoveToBottomOnPhaseChange,
   stripLiveTs,
@@ -323,6 +324,61 @@ assert.equal(
   1,
   "Skip must not wipe unrelated completed downloads",
 );
+
+// Auto-skip streams a Skip line while the failed mod is still Extracting.
+let autoSkipState = seedInstallProgress(["kept", "mazzy_the_paladin", "later"]);
+autoSkipState = applyInstallProgressLine(
+  autoSkipState,
+  "Extracting `kept`…",
+);
+autoSkipState = applyInstallProgressLine(
+  autoSkipState,
+  "Staging `kept` into game folder…",
+);
+autoSkipState = applyInstallProgressLine(
+  autoSkipState,
+  "Extracting `mazzy_the_paladin`…",
+);
+assert.equal(
+  autoSkipState.items.find((it) => it.id === "mazzy_the_paladin")?.phase,
+  "extracting",
+);
+autoSkipState = applyInstallProgressLine(
+  autoSkipState,
+  "Skip mod skipped=[mazzy_the_paladin] remaining=[kept, later]",
+);
+assert.equal(
+  autoSkipState.items.find((it) => it.id === "mazzy_the_paladin")?.phase,
+  "skipped",
+  "skipped mod must leave Extracting",
+);
+assert.equal(
+  autoSkipState.items.find((it) => it.id === "kept")?.phase,
+  "downloaded",
+);
+autoSkipState = applyInstallProgressLine(
+  autoSkipState,
+  "Prepare 1/2: `kept`",
+);
+autoSkipState = applyInstallProgressLine(
+  autoSkipState,
+  "Already prepared `kept` this run — skipping extract and stage",
+);
+autoSkipState = applyInstallProgressLine(
+  autoSkipState,
+  "staged_tp2 kept=kept/kept.tp2",
+);
+assert.equal(autoSkipState.items.find((it) => it.id === "kept")?.phase, "downloaded");
+autoSkipState = applyInstallProgressLine(
+  autoSkipState,
+  "Extracting `mazzy_the_paladin`…",
+);
+assert.equal(
+  autoSkipState.items.find((it) => it.id === "mazzy_the_paladin")?.phase,
+  "skipped",
+  "a skipped mod must stay skipped if a later extract line arrives",
+);
+assert.equal(phaseLabel("skipped"), "skipped");
 
 // Retry: reset failed to queued; keep other completed downloads.
 let retryState = seedInstallProgress(["x", "y"]);

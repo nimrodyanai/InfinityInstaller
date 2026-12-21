@@ -307,6 +307,8 @@ interface InstallFailureSession {
    * cascade dependents); prepared mods must stay here so they still install.
    */
   pending: string[];
+  /** Mods this run already downloaded, extracted, and staged. Skip must not prepare them again. */
+  stagedModIds: string[];
 }
 
 interface UninstallRunResult {
@@ -2756,7 +2758,7 @@ function App() {
     dryRun: boolean,
     priorInstalled: string[],
     /** After failure Skip/Retry: keep completed download rows; only patch skipped/failed. */
-    progressContinue?: { skippedModIds?: string[] },
+    progressContinue?: { skippedModIds?: string[]; alreadyPreparedModIds?: string[] },
   ) {
     setBusy(true);
     setInstallFailure(null);
@@ -2796,6 +2798,7 @@ function App() {
         cloneGameDir: cloneDir,
         modIds,
         dryRun,
+        alreadyPreparedModIds: progressContinue?.alreadyPreparedModIds ?? [],
       });
       const installedThisRun = result.installed_this_run ?? [];
       const sessionInstalled = [
@@ -2871,6 +2874,7 @@ function App() {
             failure: result.failure,
             installedThisSession: sessionInstalled,
             pending,
+            stagedModIds: result.prepare?.staged_mod_ids ?? [],
           });
           return;
         }
@@ -2879,6 +2883,7 @@ function App() {
           failure: result.failure,
           installedThisSession: sessionInstalled,
           pending,
+          stagedModIds: result.prepare?.staged_mod_ids ?? [],
         });
         setInstallProgress((prev) =>
           deactivateInstallProgress(
@@ -3210,7 +3215,8 @@ function App() {
   }
 
   async function skipFailedInstallModFromSession(session: InstallFailureSession) {
-    const { cloneDir, failure, installedThisSession, pending } = session;
+    const { cloneDir, failure, installedThisSession, pending, stagedModIds } =
+      session;
     setBusy(true);
     try {
       // WeiDU/tool failure: Skip stops the rest of this run. Continuing would
@@ -3268,6 +3274,9 @@ function App() {
       // Preserve completed download rows; only mark skipped mods.
       await runInstallQueue(cloneDir, next, false, installedThisSession, {
         skippedModIds: skipIds,
+        alreadyPreparedModIds: stagedModIds.filter(
+          (id) => next.includes(id) && !skipSet.has(id),
+        ),
       });
     } catch (e) {
       setStatus(String(e), true);
@@ -3277,7 +3286,8 @@ function App() {
 
   async function retryFailedInstallMod() {
     if (!installFailure) return;
-    const { cloneDir, failure, installedThisSession, pending } = installFailure;
+    const { cloneDir, failure, installedThisSession, pending, stagedModIds } =
+      installFailure;
     if (pending.length === 0) {
       setStatus("Nothing left to retry in this install run.", true);
       setInstallFailure(null);
@@ -3291,6 +3301,9 @@ function App() {
     // Keep already-downloaded / installed rows; reset the failed mod to queued.
     await runInstallQueue(cloneDir, pending, false, installedThisSession, {
       skippedModIds: [],
+      alreadyPreparedModIds: stagedModIds.filter(
+        (id) => pending.includes(id) && id !== failure.mod_id,
+      ),
     });
   }
 
