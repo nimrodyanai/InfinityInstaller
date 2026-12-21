@@ -10,14 +10,16 @@ use std::fs;
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
 use std::process::{ChildStdin, Command, Stdio};
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::Mutex;
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 
-use crate::catalog::{CatalogBundle, ModLanguage};
+use crate::catalog::{
+    exactly_one_all_prompt_groups, skipped_prompting_components, CatalogBundle, ModLanguage,
+};
 use crate::download::{self, PrepareResult, PrepareStep};
 use crate::error::{BgmmError, Result};
 use crate::game::{
@@ -28,6 +30,10 @@ use crate::logging::Logger;
 use crate::path_guard::{assert_configured_clone, confine_under_root, safe_archive_rel_path};
 use crate::paths::PortablePaths;
 use crate::tp2_components::filter_force_components_to_tp2;
+use crate::weidu_supervisor::{
+    parse_neutral_default, prepare_command_for_tree_kill, supervise_child,
+    PromptKind, PromptRequest, SuperviseOptions, SuperviseSink,
+};
 use crate::weidulog::parse_weidu_log;
 
 /// Absolute confined `.tp2` (security / existence checks) plus the relative argv
@@ -92,13 +98,40 @@ pub const WEIDU_STDIN_MAX_LINE_BYTES: usize = 256;
 /// Minimum gap between accepted stdin writes.
 pub const WEIDU_STDIN_MIN_INTERVAL: Duration = Duration::from_millis(200);
 
-/// Holds the active WeiDU child stdin so the UI can answer interactive prompts.
+/// A WeiDU prompt (or silence) the UI must show because nothing answered it.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct WeiduPromptEvent {
+    pub id: u64,
+    /// `prompt` (output stopped at a stdin-looking line) or `stall` (watchdog).
+    pub kind: String,
+    pub mod_id: String,
+    pub component: Option<u32>,
+    pub component_name: Option<String>,
+    pub prompt_text: String,
+    pub recent_lines: Vec<String>,
+    /// Parsed neutral/default answer (for example `0.0` from `neutral=0.0`).
+    pub neutral_answer: Option<String>,
+    pub silent_secs: u64,
+}
+
+/// Raise (`Some`) or clear (`None`) the unanswered-prompt dialog in the UI.
+pub type WeiduPromptSink = Arc<dyn Fn(Option<&WeiduPromptEvent>) + Send + Sync>;
+
+/// How long output must stop at a prompt-looking line before the UI is asked.
+pub const WEIDU_PROMPT_QUIET: Duration = Duration::from_secs(4);
+
+/// Holds the active WeiDU child stdin so the UI can answer prompts, plus the
+/// hooks that surface unanswered prompts.
 #[derive(Default)]
 pub struct WeiduStdinSlot {
     inner: Mutex<Option<ChildStdin>>,
     /// Set when recent WeiDU output looks like it is waiting for input.
     prompt_expected: AtomicBool,
     last_write: Mutex<Option<Instant>>,
+    prompt_sink: Mutex<Option<WeiduPromptSink>>,
+    pending_prompt: Mutex<Option<WeiduPromptEvent>>,
+    stall_timeout: Mutex<Option<Duration>>,
+    prompt_seq: AtomicU64,
 }
 
 impl WeiduStdinSlot {
@@ -126,6 +159,74 @@ impl WeiduStdinSlot {
         if looks_like_weidu_prompt(line) {
             self.prompt_expected.store(true, Ordering::SeqCst);
         }
+    }
+
+    pub fn set_prompt_sink(&self, sink: Option<WeiduPromptSink>) {
+        if let Ok(mut g) = self.prompt_sink.lock() {
+            *g = sink;
+        }
+    }
+
+    /// Stall-watchdog timeout for the next WeiDU runs (`None` disables).
+    pub fn set_stall_timeout(&self, timeout: Option<Duration>) {
+        if let Ok(mut g) = self.stall_timeout.lock() {
+            *g = timeout;
+        }
+    }
+
+    pub fn stall_timeout(&self) -> Option<Duration> {
+        self.stall_timeout.lock().ok().and_then(|g| *g)
+    }
+
+    /// Currently raised prompt, if the UI missed the event (for example after a reload).
+    pub fn pending_prompt(&self) -> Option<WeiduPromptEvent> {
+        self.pending_prompt.lock().ok().and_then(|g| g.clone())
+    }
+
+    fn next_prompt_id(&self) -> u64 {
+        self.prompt_seq.fetch_add(1, Ordering::SeqCst) + 1
+    }
+
+    /// Show `event` in the UI and accept typed answers until output resumes.
+    pub fn raise_prompt(&self, event: WeiduPromptEvent) {
+        self.prompt_expected.store(true, Ordering::SeqCst);
+        if let Ok(mut g) = self.pending_prompt.lock() {
+            *g = Some(event.clone());
+        }
+        let sink = self.prompt_sink.lock().ok().and_then(|g| g.clone());
+        if let Some(sink) = sink {
+            sink(Some(&event));
+        }
+    }
+
+    /// Hide the dialog. Typing stays armed until the answer is written or output resumes.
+    pub fn clear_prompt(&self) {
+        let had = self
+            .pending_prompt
+            .lock()
+            .ok()
+            .map(|mut g| g.take().is_some())
+            .unwrap_or(false);
+        if had {
+            let sink = self.prompt_sink.lock().ok().and_then(|g| g.clone());
+            if let Some(sink) = sink {
+                sink(None);
+            }
+        }
+    }
+
+    /// Write an installer-chosen answer (auto-answers); bypasses prompt gating and rate limit.
+    pub fn write_internal(&self, line: &str) -> std::io::Result<bool> {
+        let mut g = self
+            .inner
+            .lock()
+            .map_err(|e| std::io::Error::other(e.to_string()))?;
+        let Some(stdin) = g.as_mut() else {
+            return Ok(false);
+        };
+        writeln!(stdin, "{line}")?;
+        stdin.flush()?;
+        Ok(true)
     }
 
     /// Write one answer line (appends `\n` when missing).
@@ -173,6 +274,8 @@ impl WeiduStdinSlot {
         stdin.flush()?;
         // Consume the prompt arm until the next prompt-looking line.
         self.prompt_expected.store(false, Ordering::SeqCst);
+        drop(g);
+        self.clear_prompt();
         Ok(true)
     }
 }
@@ -222,7 +325,7 @@ impl UnattendedAnswerState {
     }
 }
 
-fn looks_like_weidu_prompt(line: &str) -> bool {
+pub(crate) fn looks_like_weidu_prompt(line: &str) -> bool {
     // Strip our streaming prefixes when present.
     let raw = line
         .strip_prefix("[weidu:stdout] ")
@@ -760,6 +863,10 @@ pub struct InstallRunResult {
     /// Mods not yet attempted after the failed/cancelled mod (excludes that mod).
     #[serde(default)]
     pub remaining_mod_ids: Vec<String>,
+    /// Abort killed WeiDU while this mod was installing; its components may already
+    /// be in WeiDU.log, so uninstall-after-abort must include it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub aborted_mod_id: Option<String>,
     /// Active-copy snapshot written after a successful live install.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub snapshot: Option<crate::snapshot::SnapshotInfo>,
@@ -1423,6 +1530,7 @@ fn failure_run_result(
         cancelled: false,
         installed_this_run,
         remaining_mod_ids,
+        aborted_mod_id: None,
         snapshot: None,
         disk_space: None,
     }
@@ -1436,12 +1544,12 @@ fn cancelled_run_result(
 ) -> InstallRunResult {
     let summary = if remaining_mod_ids.is_empty() {
         format!(
-            "Install aborted (downloads stopped; in-progress WeiDU allowed to finish). {} mod(s) installed in this run.",
+            "Install aborted (downloads stopped; any running WeiDU was killed). {} mod(s) installed in this run.",
             installed_this_run.len()
         )
     } else {
         format!(
-            "Install aborted (downloads stopped; in-progress WeiDU allowed to finish). Skipped {} remaining mod(s). {} mod(s) installed in this run.",
+            "Install aborted (downloads stopped; any running WeiDU was killed). Skipped {} remaining mod(s). {} mod(s) installed in this run.",
             remaining_mod_ids.len(),
             installed_this_run.len()
         )
@@ -1455,6 +1563,7 @@ fn cancelled_run_result(
         cancelled: true,
         installed_this_run,
         remaining_mod_ids,
+        aborted_mod_id: None,
         snapshot: None,
         disk_space: None,
     }
@@ -1604,6 +1713,23 @@ pub fn plan_smoke_install(
             .map(|c| c.default_force_components(id))
             .unwrap_or_else(|| vec![0]);
         let mut batch = smoke_batch_for(id, preferred_language, &langs, &defaults, force_defaults);
+        if force_defaults {
+            if let Some(c) = catalog.as_ref() {
+                let comps = c.components_for(id);
+                let skipped = skipped_prompting_components(&comps);
+                if !skipped.is_empty() {
+                    notes.push(format!(
+                        "mod `{id}`: force-defaults skips component(s) {skipped:?} that read stdin (reads_input)."
+                    ));
+                }
+                let stuck = exactly_one_all_prompt_groups(&comps);
+                if !stuck.is_empty() {
+                    notes.push(format!(
+                        "mod `{id}`: exactly_one group(s) {stuck:?} have only prompting members; none selected."
+                    ));
+                }
+            }
+        }
         // Plan preview may see zip-only SoD; live WeiDU still requires the movie marker
         // (auto DLC Merger runs before EET in install_mods).
         batch.extra_args = weidu_extra_args_for_mod_plan(id, sources, &mut notes)?;
@@ -1706,11 +1832,9 @@ fn smoke_batch_for(
         "eet" => "EET/EET.tp2".into(),
         other => format!("{other}/{other}.tp2"),
     };
-    let components = if default_components.is_empty() {
-        vec![0]
-    } else {
-        default_components.to_vec()
-    };
+    // Empty means every live component reads stdin; force-defaults then skips the mod
+    // instead of forcing a prompting component 0.
+    let components = default_components.to_vec();
     let resolved = resolve_install_language(preferred_language, languages);
     WeiduBatch {
         mod_id: mod_id.into(),
@@ -1818,7 +1942,115 @@ pub enum RunPlanOutcome {
         weidu: WeiduRunResult,
         installed_before: Vec<String>,
         remaining_mod_ids: Vec<String>,
+        /// Mod whose WeiDU process tree was killed by Abort (may be half-installed).
+        interrupted_mod_id: Option<String>,
     },
+}
+
+/// Latest `Installing [Name]` component title seen in recent WeiDU output.
+fn installing_name_from_lines(lines: &[String]) -> Option<String> {
+    lines.iter().rev().find_map(|l| {
+        let rest = l.trim().strip_prefix("Installing [")?;
+        let end = rest.rfind(']')?;
+        Some(rest[..end].trim().to_string()).filter(|n| !n.is_empty())
+    })
+}
+
+/// Component WeiDU is on when it stalled: the newest `WeiDU.log` line for this tp2
+/// that belongs to the batch's force-install list (WeiDU logs it before running it).
+fn component_for_prompt(
+    game_dir: &Path,
+    tp2_rel: &str,
+    force_components: Option<&[u32]>,
+) -> Option<(u32, String)> {
+    let snapshot = parse_weidu_log(&game_dir.join("WeiDU.log")).ok()?;
+    let want = crate::weidulog::mod_id_from_tp2(tp2_rel);
+    snapshot
+        .components
+        .into_iter()
+        .rev()
+        .find(|c| {
+            c.mod_id == want && force_components.map_or(true, |list| list.contains(&c.component))
+        })
+        .map(|c| (c.component, c.title))
+}
+
+struct RunSink<'a> {
+    on_line: Option<&'a WeiduLineFn<'a>>,
+    slot: Option<&'a WeiduStdinSlot>,
+    local_stdin: Option<ChildStdin>,
+    answers: UnattendedAnswerState,
+    interactive: bool,
+    mod_id: &'a str,
+    game_dir: &'a Path,
+    tp2_rel: &'a str,
+    force_components: Option<&'a [u32]>,
+}
+
+impl SuperviseSink for RunSink<'_> {
+    fn line(&mut self, line: &str) {
+        if self.interactive {
+            if let Some(slot) = self.slot {
+                slot.note_output_line(line);
+            }
+        }
+        if let Some(cb) = self.on_line {
+            cb(line);
+        }
+    }
+
+    fn auto_answer(&mut self, line: &str) -> Option<String> {
+        if self.interactive {
+            return None;
+        }
+        self.answers.answer_for_line(line).map(str::to_string)
+    }
+
+    fn write_stdin(&mut self, answer: &str) {
+        match self.slot {
+            Some(slot) => {
+                let _ = slot.write_internal(answer);
+            }
+            None => {
+                if let Some(stdin) = self.local_stdin.as_mut() {
+                    let _ = writeln!(stdin, "{answer}");
+                    let _ = stdin.flush();
+                }
+            }
+        }
+    }
+
+    fn prompt(&mut self, req: PromptRequest) {
+        let Some(slot) = self.slot else {
+            return;
+        };
+        let (component, title) = component_for_prompt(self.game_dir, self.tp2_rel, self.force_components)
+            .map(|(c, t)| (Some(c), Some(t).filter(|t| !t.is_empty())))
+            .unwrap_or((None, None));
+        let component_name = title.or_else(|| installing_name_from_lines(&req.recent));
+        let neutral_answer = parse_neutral_default(&req.text);
+        slot.raise_prompt(WeiduPromptEvent {
+            id: slot.next_prompt_id(),
+            kind: match req.kind {
+                PromptKind::Prompt => "prompt",
+                PromptKind::Stall => "stall",
+            }
+            .into(),
+            mod_id: self.mod_id.to_string(),
+            component,
+            component_name,
+            prompt_text: req.text,
+            recent_lines: req.recent,
+            neutral_answer,
+            silent_secs: req.silent.as_secs(),
+        });
+    }
+
+    fn prompt_cleared(&mut self) {
+        if let Some(slot) = self.slot {
+            slot.clear_prompt();
+        }
+    }
 }
 
 /// Execute planned WeiDU batches.
@@ -1852,7 +2084,7 @@ pub fn run_plan(
     for (idx, (batch, command)) in plan.batches.iter().zip(plan.commands.iter()).enumerate() {
         if !dry_run && batch.force_install && batch.components.is_empty() {
             emit(&format!(
-                "Skipping WeiDU for `{}`: staged tp2 has none of the force-default components.",
+                "Skipping WeiDU for `{}`: no prompt-free force-default components (staged tp2 has none, or every live component reads input).",
                 batch.mod_id
             ));
             executed.push(WeiduExecStatus {
@@ -1881,6 +2113,7 @@ pub fn run_plan(
                 },
                 installed_before,
                 remaining_mod_ids,
+                interrupted_mod_id: None,
             });
         }
         emit(&format!(
@@ -2006,6 +2239,7 @@ pub fn run_plan(
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
         apply_no_window(&mut cmd);
+        prepare_command_for_tree_kill(&mut cmd);
 
         let mut child = match cmd.spawn() {
             Ok(c) => c,
@@ -2044,85 +2278,42 @@ pub fn run_plan(
             }
         };
 
-        let mut unattended_stdin = None;
-        let mut unattended_answers = UnattendedAnswerState;
-        if let Some(slot) = stdin_slot {
-            if let Some(stdin) = child.stdin.take() {
-                slot.set(stdin);
+        let interactive = stdin_slot.is_some() && !batch.force_install;
+        let mut sink = RunSink {
+            on_line,
+            slot: stdin_slot,
+            local_stdin: None,
+            answers: UnattendedAnswerState,
+            interactive,
+            mod_id: &batch.mod_id,
+            game_dir: &plan.game_dir,
+            tp2_rel: &batch.tp2_rel_path,
+            force_components: batch.force_install.then_some(batch.components.as_slice()),
+        };
+        if let Some(stdin) = child.stdin.take() {
+            match stdin_slot {
+                Some(slot) => slot.set(stdin),
+                None => sink.local_stdin = Some(stdin),
             }
-        } else {
-            // Force-defaults keeps stdin so known prompts can be answered.
-            // Unknown prompts still see EOF when this handle is dropped after the run.
-            unattended_stdin = child.stdin.take();
         }
 
-        let stdout = child.stdout.take();
-        let stderr = child.stderr.take();
-        let (out_tx, out_rx) = std::sync::mpsc::channel::<String>();
-        let out_tx2 = out_tx.clone();
-        let stdout_handle = thread::spawn(move || {
-            let mut bytes = 0usize;
-            if let Some(pipe) = stdout {
-                let reader = BufReader::new(pipe);
-                for line in reader.lines() {
-                    match line {
-                        Ok(l) => {
-                            bytes = bytes.saturating_add(l.len().saturating_add(1));
-                            let _ = out_tx.send(format!("[weidu:stdout] {l}"));
-                        }
-                        Err(_) => break,
-                    }
-                }
-            }
-            bytes
-        });
-        let stderr_handle = thread::spawn(move || {
-            let mut bytes = 0usize;
-            if let Some(pipe) = stderr {
-                let reader = BufReader::new(pipe);
-                for line in reader.lines() {
-                    match line {
-                        Ok(l) => {
-                            bytes = bytes.saturating_add(l.len().saturating_add(1));
-                            let _ = out_tx2.send(format!("[weidu:stderr] {l}"));
-                        }
-                        Err(_) => break,
-                    }
-                }
-            }
-            bytes
-        });
-
-        // Drain lines until both reader threads finish (senders drop → disconnect).
-        // Stream to UI via on_line; skip per-line logger.info (stdio dump + batch
-        // IPC already cover observability — flushing the app log per WeiDU line
-        // froze the UI and slowed installs).
-        let mut stdio_dump = String::new();
-        while let Ok(line) = out_rx.recv() {
-            if let Some(slot) = stdin_slot {
-                slot.note_output_line(&line);
-            } else if let Some(answer) = unattended_answers.answer_for_line(&line) {
-                if let Some(stdin) = unattended_stdin.as_mut() {
-                    let _ = writeln!(stdin, "{answer}");
-                    let _ = stdin.flush();
-                }
-            }
-            if let Some(cb) = on_line {
-                cb(&line);
-            }
-            stdio_dump.push_str(&line);
-            stdio_dump.push('\n');
-        }
-        let stdout_bytes = stdout_handle.join().unwrap_or(0);
-        let stderr_bytes = stderr_handle.join().unwrap_or(0);
-
+        // Output stops at a prompt-looking line with no known auto-answer: ask the UI.
+        // Only force-defaults needs this (interactive runs already show a prompt field).
+        let opts = SuperviseOptions {
+            cancel,
+            prompt_quiet: (batch.force_install && stdin_slot.is_some())
+                .then_some(WEIDU_PROMPT_QUIET),
+            stall: stdin_slot.and_then(|slot| slot.stall_timeout()),
+            ..SuperviseOptions::default()
+        };
+        let supervised = supervise_child(&mut child, &opts, &mut sink);
+        drop(sink);
         if let Some(slot) = stdin_slot {
             slot.clear();
+            slot.clear_prompt();
         }
-        drop(unattended_stdin);
-
-        let status = match child.wait() {
-            Ok(s) => s,
+        let outcome = match supervised {
+            Ok(o) => o,
             Err(e) => {
                 let error =
                     BgmmError::msg(format!("failed waiting for WeiDU `{}`: {e}", batch.mod_id));
@@ -2143,7 +2334,44 @@ pub fn run_plan(
                 });
             }
         };
-        let code = status.code();
+        let stdout_bytes = outcome.stdout_bytes;
+        let stderr_bytes = outcome.stderr_bytes;
+        let stdio_dump = outcome.dump;
+        if outcome.aborted {
+            let message = format!(
+                "aborted: WeiDU process tree killed stdout_bytes={stdout_bytes} stderr_bytes={stderr_bytes}"
+            );
+            emit(&format!("WeiDU {} -> {message}", batch.mod_id));
+            let _ = fs::write(
+                paths
+                    .logs_dir()
+                    .join(format!("weidu_{}_stdio.log", batch.mod_id)),
+                &stdio_dump,
+            );
+            executed.push(WeiduExecStatus {
+                mod_id: batch.mod_id.clone(),
+                command: command.clone(),
+                exit_code: None,
+                skipped: false,
+                message,
+            });
+            let remaining_mod_ids: Vec<String> = plan.batches[idx + 1..]
+                .iter()
+                .map(|b| b.mod_id.clone())
+                .collect();
+            return Ok(RunPlanOutcome::Cancelled {
+                weidu: WeiduRunResult {
+                    plan: plan.clone(),
+                    dry_run,
+                    executed,
+                },
+                installed_before,
+                remaining_mod_ids,
+                interrupted_mod_id: Some(batch.mod_id.clone()),
+            });
+        }
+        let status_code = outcome.exit_code;
+        let code = status_code;
         let message =
             format!("exit={code:?} stdout_bytes={stdout_bytes} stderr_bytes={stderr_bytes}");
         emit(&format!("WeiDU {} -> {message}", batch.mod_id));
@@ -2999,7 +3227,8 @@ fn install_mods_once(
             cancelled: false,
             installed_this_run: Vec::new(),
             remaining_mod_ids: Vec::new(),
-            snapshot: None,
+            aborted_mod_id: None,
+        snapshot: None,
             disk_space: None,
         });
     }
@@ -3271,14 +3500,13 @@ fn install_mods_once(
         .map(|b| format_weidu_command(&plan.weidu_bin, game_dir, b, paths))
         .collect();
 
-    let interactive_slot = if force_defaults { None } else { stdin_slot };
     match run_plan(
         paths,
         &plan,
         logger,
         false,
         on_line,
-        interactive_slot,
+        stdin_slot,
         cancel,
     )? {
         RunPlanOutcome::Completed(weidu) => {
@@ -3297,7 +3525,8 @@ fn install_mods_once(
                 cancelled: false,
                 installed_this_run: staged_mod_ids,
                 remaining_mod_ids: Vec::new(),
-                snapshot: None,
+                aborted_mod_id: None,
+        snapshot: None,
                 disk_space: None,
             }))
         }
@@ -3319,12 +3548,17 @@ fn install_mods_once(
             weidu,
             installed_before,
             remaining_mod_ids,
-        } => Ok(finish(cancelled_run_result(
-            Some(prepare),
-            weidu,
-            installed_before,
-            remaining_mod_ids,
-        ))),
+            interrupted_mod_id,
+        } => {
+            let mut result = cancelled_run_result(
+                Some(prepare),
+                weidu,
+                installed_before,
+                remaining_mod_ids,
+            );
+            result.aborted_mod_id = interrupted_mod_id;
+            Ok(finish(result))
+        }
     }
 }
 
@@ -3655,6 +3889,7 @@ mod tests {
     use super::*;
     use crate::game::SourcePaths;
     use std::env::temp_dir;
+    use std::sync::{Arc, Mutex};
 
     #[test]
     fn abort_remaining_skips_after_current() {
@@ -5017,5 +5252,91 @@ mod tests {
             !remaining.iter().any(|id| id == "mazzy_the_paladin"),
             "a skipped mod must leave the queue and must not be retried"
         );
+    }
+    #[cfg(unix)]
+    #[test]
+    fn force_defaults_unknown_prompt_reaches_ui_then_user_answer_reaches_stdin() {
+        use crate::weidu_supervisor::{prepare_command_for_tree_kill, supervise_child};
+        use std::sync::atomic::AtomicBool;
+
+        let game = temp_dir().join(format!("bgmm-prompt-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&game).unwrap();
+        fs::write(
+            game.join("WeiDU.log"),
+            "// Log\n~LIGHTINGPACK/LIGHTINGPACK.TP2~ #0 #0 // Neutral settings\n~LIGHTINGPACK/LIGHTINGPACK.TP2~ #0 #200 // Enter value for hue manually\n",
+        )
+        .unwrap();
+
+        let events: Arc<Mutex<Vec<Option<WeiduPromptEvent>>>> = Arc::default();
+        let slot = WeiduStdinSlot::new();
+        let log = Arc::clone(&events);
+        slot.set_prompt_sink(Some(Arc::new(move |e: Option<&WeiduPromptEvent>| {
+            log.lock().unwrap().push(e.cloned());
+        })));
+
+        let mut cmd = Command::new("sh");
+        cmd.arg("-c").arg(
+            "printf 'Enter a value for hue (interval [-1.0, 1.0], neutral=0.0):'; read v; echo \"hue=$v\"",
+        );
+        prepare_command_for_tree_kill(&mut cmd);
+        let mut child = cmd
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .unwrap();
+        slot.set(child.stdin.take().unwrap());
+        assert!(!slot.write_line("x").unwrap(), "typing is gated until a prompt is raised");
+
+        let forced = [0u32, 100, 200];
+        let lines: Arc<Mutex<Vec<String>>> = Arc::default();
+        let seen = Arc::clone(&lines);
+        let on_line = move |l: &str| seen.lock().unwrap().push(l.to_string());
+        let mut sink = RunSink {
+            on_line: Some(&on_line),
+            slot: Some(&slot),
+            local_stdin: None,
+            answers: UnattendedAnswerState,
+            interactive: false,
+            mod_id: "lighting_pack_ee",
+            game_dir: &game,
+            tp2_rel: "lightingpack/lightingpack.tp2",
+            force_components: Some(&forced),
+        };
+        let cancel = AtomicBool::new(false);
+        let opts = SuperviseOptions {
+            cancel: Some(&cancel),
+            partial_flush: Duration::from_millis(100),
+            prompt_quiet: Some(Duration::from_millis(300)),
+            ..SuperviseOptions::default()
+        };
+        let answered = thread::scope(|scope| {
+            scope.spawn(|| {
+                let deadline = Instant::now() + Duration::from_secs(5);
+                while slot.pending_prompt().is_none() && Instant::now() < deadline {
+                    thread::sleep(Duration::from_millis(50));
+                }
+                let pending = slot.pending_prompt().expect("prompt raised");
+                assert_eq!(pending.kind, "prompt");
+                assert_eq!(pending.mod_id, "lighting_pack_ee");
+                assert_eq!(pending.component, Some(200));
+                assert_eq!(
+                    pending.component_name.as_deref(),
+                    Some("Enter value for hue manually")
+                );
+                assert_eq!(pending.neutral_answer.as_deref(), Some("0.0"));
+                assert!(pending.prompt_text.contains("hue"));
+                slot.write_line(pending.neutral_answer.as_deref().unwrap())
+                    .unwrap()
+            });
+            let out = supervise_child(&mut child, &opts, &mut sink).unwrap();
+            assert_eq!(out.exit_code, Some(0));
+        });
+        let _ = answered;
+        assert!(lines.lock().unwrap().iter().any(|l| l.ends_with("hue=0.0")));
+        let log = events.lock().unwrap();
+        assert!(log.first().unwrap().is_some(), "dialog raised");
+        assert!(log.last().unwrap().is_none(), "dialog cleared after the answer");
+        let _ = fs::remove_dir_all(game);
     }
 }

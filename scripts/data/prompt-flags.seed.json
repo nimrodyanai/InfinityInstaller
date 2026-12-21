@@ -1,0 +1,30 @@
+{
+  "_comment": "Seed from the 2026-12-21 unpacked tp2 prompt scan (exclusive groups where force-defaults used to pick a prompting member). Superseded by a full prompt-flags.json scan; apply that file with scripts/apply_prompt_flags.py.",
+  "mods": {
+    "lighting_pack_ee": {
+      "status": "scanned",
+      "mod_level_read": false,
+      "prompting_components": [21, 108, 200, 201, 202, 203]
+    },
+    "msfm": {
+      "status": "scanned",
+      "mod_level_read": false,
+      "prompting_components": [19, 20, 21]
+    },
+    "foundling": {
+      "status": "scanned",
+      "mod_level_read": false,
+      "prompting_components": [0, 1]
+    },
+    "xpexchange": {
+      "status": "scanned",
+      "mod_level_read": false,
+      "prompting_components": [0, 1]
+    },
+    "npc_generator": {
+      "status": "scanned",
+      "mod_level_read": false,
+      "prompting_components": [1, 2, 3, 100]
+    }
+  }
+}

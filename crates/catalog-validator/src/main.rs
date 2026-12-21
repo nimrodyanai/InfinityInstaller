@@ -14,6 +14,11 @@ use std::path::{Path, PathBuf};
 use thiserror::Error;
 use walkdir::WalkDir;
 
+// Shared with bgmm-core so validation and the installer use one force-defaults resolver.
+#[allow(dead_code)]
+#[path = "../../bgmm-core/src/force_defaults.rs"]
+mod force_defaults;
+
 const BLOCKED_HOST_FRAGMENTS: &[&str] = &[
     "ee-mod-setup",
     "eemodsetup",
@@ -356,6 +361,8 @@ fn validate_cmd(
             ));
         }
 
+        check_prompt_flags(path, id, value, &mut findings);
+
         let raw = fs::read_to_string(path)?;
         if raw.to_ascii_lowercase().contains("sha1") && !raw.to_ascii_lowercase().contains("sha256")
         {
@@ -567,6 +574,69 @@ fn validate_cmd(
         bundle_path.display()
     );
     Ok(errors)
+}
+
+/// `reads_input` must be boolean, and no force-default selection may be flagged.
+fn check_prompt_flags(path: &Path, id: &str, value: &Value, findings: &mut Vec<Finding>) {
+    if let Some(comps) = value.get("components").and_then(|v| v.as_array()) {
+        for c in comps {
+            if let Some(flag) = c.get("reads_input") {
+                if !flag.is_boolean() {
+                    findings.push(error(
+                        path,
+                        &format!(
+                            "component {} reads_input must be a boolean",
+                            c.get("designated").map(|d| d.to_string()).unwrap_or_default()
+                        ),
+                    ));
+                }
+            }
+        }
+    }
+    let components = force_defaults::parse_mod_components(value);
+    let default_on_prompting: Vec<u32> = components
+        .iter()
+        .filter(|c| c.reads_input && c.install_by_default && !c.deprecated)
+        .map(|c| c.designated)
+        .collect();
+    if !default_on_prompting.is_empty() {
+        findings.push(error(
+            path,
+            &format!(
+                "mod `{id}`: component(s) {default_on_prompting:?} are INSTALL_BY_DEFAULT but flagged reads_input; resolve the conflict in the catalog or the scan"
+            ),
+        ));
+    }
+    let live_count = components.iter().filter(|c| !c.deprecated).count();
+    if live_count > 0
+        && force_defaults::resolve_default_force_components(&components).is_empty()
+    {
+        findings.push(Finding {
+            level: "warning",
+            path: path.display().to_string(),
+            message: format!(
+                "mod `{id}`: every live component reads input; force-defaults skips this mod"
+            ),
+        });
+    }
+    let selected_prompting = force_defaults::default_selected_prompting(&components);
+    if !selected_prompting.is_empty() {
+        findings.push(error(
+            path,
+            &format!(
+                "mod `{id}`: force-default selection includes component(s) {selected_prompting:?} flagged reads_input"
+            ),
+        ));
+    }
+    for gid in force_defaults::exactly_one_all_prompt_groups(&components) {
+        findings.push(Finding {
+            level: "warning",
+            path: path.display().to_string(),
+            message: format!(
+                "mod `{id}`: exactly_one group `{gid}` has only prompting members; force-defaults selects none"
+            ),
+        });
+    }
 }
 
 fn check_mod(id: &str, mods: &HashSet<String>, rule_id: &str, findings: &mut Vec<Finding>) {
@@ -943,5 +1013,56 @@ fn error(path: &Path, message: &str) -> Finding {
         level: "error",
         path: path.display().to_string(),
         message: message.to_string(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn run(value: Value) -> Vec<(String, String)> {
+        let mut findings = Vec::new();
+        check_prompt_flags(Path::new("m.json"), "m", &value, &mut findings);
+        findings
+            .into_iter()
+            .map(|f| (f.level.to_string(), f.message))
+            .collect()
+    }
+
+    #[test]
+    fn clean_flags_pass() {
+        let f = run(json!({"components": [
+            {"designated": 0},
+            {"designated": 1, "reads_input": true}
+        ]}));
+        assert!(f.is_empty(), "{f:?}");
+    }
+
+    #[test]
+    fn default_on_flagged_component_is_an_error() {
+        let f = run(json!({"components": [
+            {"designated": 0, "install_by_default": true, "reads_input": true}
+        ]}));
+        assert!(f.iter().any(|(l, m)| l == "error" && m.contains("INSTALL_BY_DEFAULT")), "{f:?}");
+    }
+
+    #[test]
+    fn non_boolean_flag_is_an_error() {
+        let f = run(json!({"components": [{"designated": 0, "reads_input": "yes"}]}));
+        assert!(f.iter().any(|(l, m)| l == "error" && m.contains("boolean")), "{f:?}");
+    }
+
+    #[test]
+    fn all_prompting_mod_and_exactly_one_group_warn() {
+        let f = run(json!({"components": [
+            {"designated": 5, "reads_input": true,
+             "choice_group": {"group_id": "g", "mode": "exactly_one"}},
+            {"designated": 6, "reads_input": true,
+             "choice_group": {"group_id": "g", "mode": "exactly_one"}}
+        ]}));
+        assert!(f.iter().any(|(l, m)| l == "warning" && m.contains("exactly_one")), "{f:?}");
+        assert!(f.iter().any(|(l, m)| l == "warning" && m.contains("skips this mod")), "{f:?}");
+        assert!(f.iter().all(|(l, _)| l != "error"));
     }
 }

@@ -43409,7 +43409,8 @@
           "group": "Component 249",
           "name": {
             "en": "Component 768001"
-          }
+          },
+          "reads_input": true
         },
         {
           "choice_group": {
@@ -43420,7 +43421,8 @@
           "group": "Component 249",
           "name": {
             "en": "Component 768002"
-          }
+          },
+          "reads_input": true
         }
       ],
       "default_order_weight": 40,
@@ -58856,6 +58858,7 @@
           "name": {
             "en": "Enter lighting values manually"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -59009,6 +59012,7 @@
           "name": {
             "en": "Enter value for color temperature manually"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -59026,6 +59030,7 @@
           "name": {
             "en": "Enter value for hue manually"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -59043,6 +59048,7 @@
           "name": {
             "en": "Enter value for saturation manually"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -59060,6 +59066,7 @@
           "name": {
             "en": "Enter value for lightness manually"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -59077,6 +59084,7 @@
           "name": {
             "en": "Enter values for hue, saturation, lightness"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -63779,6 +63787,7 @@
           "name": {
             "en": "Add One Name"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -63795,6 +63804,7 @@
           "name": {
             "en": "Add Two Names"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -63811,6 +63821,7 @@
           "name": {
             "en": "Add Three Names"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -65838,6 +65849,7 @@
           "name": {
             "en": "User characters only"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -65855,6 +65867,7 @@
           "name": {
             "en": "Game characters only"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -65872,6 +65885,7 @@
           "name": {
             "en": "User characters and game characters"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -65929,7 +65943,8 @@
           "label": "A7-NPCGENERATOR-REMOVE_NPC_INDIVIDUAL",
           "name": {
             "en": "Select individually"
-          }
+          },
+          "reads_input": true
         },
         {
           "choice_group": {
@@ -95580,6 +95595,7 @@
           "name": {
             "en": "XP exchange restricted to single-class characters only (Recommended)"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "EET"
@@ -95595,6 +95611,7 @@
           "name": {
             "en": "Allow XP exchange for multi-class characters (Not recommended as it may disrupt game balance)"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "EET"

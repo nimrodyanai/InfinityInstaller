@@ -10,10 +10,10 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 | --- | --- |
 | Mods | 726 |
 | Errors | 0 |
-| Warnings | 0 |
+| Warnings | 2 |
 | Sources missing SHA-256 | 0 |
 | Bundle | `catalog/dist/catalog.v1.json` |
-| Bundle SHA-256 | `05ecdce9bc0931eec1093771bb5e9c7081d9ac42ce7e96cb975c9dea41417c54` |
+| Bundle SHA-256 | `8aa0f3b3acbbcb0938b88d0ba24c41ab52cc25f92c30c168825d0563928450fd` |
 
 ## Publisher coverage
 
@@ -55,7 +55,8 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 
 ## Findings
 
-_No schema or DAG findings._
+- **WARNING** `catalog/mods/weasel/foundling.json`: mod `foundling`: every live component reads input; force-defaults skips this mod
+- **WARNING** `catalog/mods/indie_github/xpexchange.json`: mod `xpexchange`: every live component reads input; force-defaults skips this mod
 
 
 ## Remaining catalog gaps

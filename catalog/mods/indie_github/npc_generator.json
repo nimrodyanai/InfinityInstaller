@@ -65,7 +65,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 2,
@@ -82,7 +83,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 3,
@@ -99,7 +101,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 4,
@@ -152,7 +155,8 @@
         "group_id": "sub-2",
         "mode": "at_most_one"
       },
-      "group": "Remove custom NPCs from the game"
+      "group": "Remove custom NPCs from the game",
+      "reads_input": true
     },
     {
       "designated": 101,

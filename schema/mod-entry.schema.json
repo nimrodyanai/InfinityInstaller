@@ -184,6 +184,10 @@
           "type": "boolean",
           "description": "True when the .tp2 marks this component DEPRECATED. WeiDU rejects --force-install-list for these; do not use as install defaults."
         },
+        "reads_input": {
+          "type": "boolean",
+          "description": "True when this component (or a library it runs) reads stdin with ACTION_READLN / READLN. Force Default Selections never auto-selects these because WeiDU would block waiting for an answer. Applied by scripts/apply_prompt_flags.py from a tp2 prompt scan."
+        },
         "choice_group": {
           "type": "object",
           "additionalProperties": false,
