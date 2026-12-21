@@ -1,0 +1,3830 @@
+{
+ "generated": "2026-12-21 22:20 Asia/Jerusalem",
+ "mods": {
+  "artisanhlas": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "artisansarmory": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "artisanskitpack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "aura": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bardicwonders": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    1008,
+    2009
+   ]
+  },
+  "candlekeeprevisited": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "caravans": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "drake": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "housetweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    16,
+    21
+   ]
+  },
+  "karihi": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "kvel": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "mazzyromance": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "minerva": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "paina": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "rasaadexpansion": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "shadowmagic": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "shamantweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sirene": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sirene_bg2": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "soaextended": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "warlock": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    0
+   ]
+  },
+  "acbre": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ac_quest": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ajantisbg1": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ajantis_bg2": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "alternatives": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "angelo": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "anishai": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "another_fine_hell": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "aranw": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "ascension": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "aurenaseph": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bardic_appraisal": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bg1npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bg1npcmusic": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bg1re": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bgqe": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "biff_the_understudy_tutorialnpc_for_sod": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bullet_sponge": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "c#brage": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "c#brandock": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "c#endlessbg1": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "c#greythedog": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "c#jstweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "c#sb_towers": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "c#sodrt": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "c#solaufein": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "cdtweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    3176,
+    3183,
+    3210
+   ]
+  },
+  "coranbgfriend": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "corthala_romantique": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "cowledmenace": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "crossmodbg2": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "divine_remix": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "eefixpack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "eet": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    0
+   ]
+  },
+  "eet_end": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "eet_tweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    2003,
+    2013,
+    2023,
+    2033,
+    2044,
+    2056,
+    2066
+   ]
+  },
+  "framed": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "fullplate": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "g3anniversary": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "g3_community_item_pack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "gavin": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "gavin_bg2": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "geomantic_sorcerer": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "glam_npc_pack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "haldamir": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "hiddenadventure": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "husam_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "imoen4ever": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "improved_horns_of_valhalla": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "item_rev": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "iwdification": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "kivan_and_deheriana": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "lore_from_learning": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "murneth": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "npctweak": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "pnp_celestials": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "project_javelin": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "re": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "regaim_rangerhood_paladinhood_cheatmod": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "restored_rhynn_lanthorn": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sarah": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "setup_keldorn_rom": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "setup_sos": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "shardsofice": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sod_to_bg2ee_item_upgrade": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "songandsilence": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "spell_rev": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sp_collection": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "stratagems": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sword_and_fist": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "talentsoffaerun": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "thecalling": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "the_boareskyr_bridge_scene": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "totemic_cernd": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "transitions": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "tyrisflare": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "wheels": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "widescreen": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    0
+   ]
+  },
+  "yoshimos_remorse": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "3ed": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "5e_spellcasting": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "7c-yoshi": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "a4auror": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "a7-biffedareasfix": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "a7_achievements": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "a7_commoners": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "a7_customkits": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "a7_misctweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "aelar-wares": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ak#ghost": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "akgear": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "alassa": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "allthingsmazzy": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "alora": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "amdk": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "amwimoen": {
+   "status": "not_scanned",
+   "reason": "archive not in mods-download; catalog pin https://github.com/Woooombat/AMWI/releases/download/v1.0/A.Moment.With.Imoen.1.0.7z returns 404 now (v1.01 and v1.02 exist)",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "animate_dead_now": {
+   "status": "not_scanned",
+   "reason": "pinned archive 5460f722732aab9d_June-21-2023.zip is a GitHub source snapshot with README only, no tp2 inside",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "arath_eet": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "areen": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "areenwildmage": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ariena": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "askaria": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "askiikits": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "aurora": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "aurorkit": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "autodescription": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    20,
+    25
+   ]
+  },
+  "autoidentify": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "autumns_twilight": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "azengaard": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "b3-ie_win11_fixes": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "b3-reducesavecompression": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "b3enhancedwidescreen": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "baldurianbarhop": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "banana": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "banteraccelerator": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    99
+   ]
+  },
+  "barb_comp": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bardsong_bgee_iwd": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bg-redux-movement": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bg1aerie": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bg1_ipm": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bg2eetrans": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bg2ee_ai_denoised_areas": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bgee-graphics-enhanced": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bgee-npc-revamp": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bgeeclassicmovies": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bgeespawn": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    101
+   ]
+  },
+  "bgee_ai_denoised_areas": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bgee_npc_randomiser": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bg_travel": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "blackhearts": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "blackhearts_bg1": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "blackhearts_bg2_patch": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bloodandfaith": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bonehilleet": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bp_in_bg": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bubb_revert_pathfinding": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bubb_spell_menu": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bubb_spell_menu_extended": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "buffbot": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "butchery": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "b_kits": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "b_spells": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "c4celticbard": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "c4eternalforce": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "c4gas": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    1,
+    100
+   ]
+  },
+  "c4improvedkits": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "c4monk": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "c4q06kitpack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "c4wsree": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "candlelight-for-uipp": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "candlemem": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "cassius": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "cdb": {
+   "status": "not_scanned",
+   "reason": "pinned archive 90e43eaf7f74bcc0_V1.1.1.zip is a GitHub source snapshot with README only, no tp2 inside",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "cdtwinkle": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "chaos_sorcerer": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "charlatan": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "chiara": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "chloe": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "chriz-sod-remix": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "class_revisions": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "cluareas": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "combat_skill_proficiencies": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "compassofwomanhood": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "com_encounters": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "continuous_end": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "convenient_eenpcs": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    541,
+    542,
+    543,
+    544,
+    545,
+    546,
+    547,
+    561,
+    562,
+    563,
+    564,
+    601,
+    602,
+    603,
+    604,
+    621,
+    622,
+    623,
+    624,
+    625,
+    641,
+    642,
+    643,
+    644,
+    645,
+    646,
+    647,
+    648,
+    649,
+    650,
+    651,
+    661,
+    681,
+    682,
+    683,
+    684,
+    685,
+    691,
+    692,
+    693,
+    694,
+    695
+   ]
+  },
+  "correctfrbg1ee": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "correctfrbg2ee": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "corwineet": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "creaturesummoning": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "critterparts_v1.1": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ctbice": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ctbliberate": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ctbvamp": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "customs": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "d2#bar": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "d2-party-adder": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "d2-randomkits": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "d2-weapon": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "d2-workshopkits": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "darkhorizons": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "deadgardens": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "death#kn": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "deepgnomes": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "deitiesoffaerun": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_archery": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_autorest": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_combino": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_dawap": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_defis": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_follower_it": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_illo": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_illum": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_jazon": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_kensai": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_kits": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_kribinn": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_levelling": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_magasin_2": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_mods_tweaker": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_ogre": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_oops": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_powerkits": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "derats_todd": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "detaileddescription": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "dgitems": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "diablofication": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "dialoguechoiceadditions": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "disobedience": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "djinni_companion": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "dlcmerger": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    2
+   ]
+  },
+  "dnt": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "dofd": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "dragonspear_ui": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "drizzt_saga": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "drowlib": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "druidgrovemakeover": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "drunkshaders": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "dual_to_kit": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "dusk": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "edwinbromance": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "eecustom": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "eeex": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "eeexremote": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "eet_achievements": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "eet_bgee_ai_denoised_areas": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "eet_stat_continuity": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "eet_swo": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "eeuitweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    1044
+   ]
+  },
+  "ee_cosmetic_enhancements": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ehlastra": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "emily": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "emimpinit": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "emreborn": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "enhanced-powergaming-scripts": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "enhanced_creatures": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ethicsinheroicadventuring": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "extraexpandedenhancedencounters": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "faiths_and_powers": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "forcedslayertransform": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "forgotten-armament": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "fowlwish": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "foxmonster": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "frennedan": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "fr_ombre": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "gaenemyrando": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "garrick-tt": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "gemma": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "gemrb-tweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    0
+   ]
+  },
+  "godcall": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "golem_construction": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "gonenuts": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "gorgon": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "gorionsdream": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "hendak": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "herthimoney": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "hiddengameplayoptions": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "hollyelf": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "homewardbound": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "horace": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "how_eet": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    0
+   ]
+  },
+  "hq_soundclips_bg2ee": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "iatweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "iconfix": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ihateundead": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "iiengineextensions": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "iikeynames": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "iilearnthroughuse": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    2001
+   ]
+  },
+  "iinobanter": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "iixando": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "imoencandie": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "imoenromance": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "improvedanvil": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "improvedsummons": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "improved_archer": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "improved_shamanic_dance": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "infinity_ui": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "irstore": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "isaac_s_missile_storm": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ishlilkamod": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "itemdispatcher": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "item_pack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "iwdee-ui-bgee": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "iwditempack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "iwd_eet_integration": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "jarnip": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "jini": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "jl#zulu": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "joining_party_select": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "jptweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "k0_iskp": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "k4morgul": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "k9eveofwar": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "k9quicksave": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "k9sharteelnpc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "kalah": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "kale": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "karatur": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "kido": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "kimnpc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "kinfriendship": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "kitanya": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "kitmule": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "klatu": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "kwolf": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "larsha": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "lca": {
+   "status": "not_scanned",
+   "reason": "archive not in mods-download; catalog pins https://github.com/LCA-EET/LCA/releases/download/v1.7.2/LoveConquersAll_win.zip and LoveConquersAll_linux.zip return 404 now (only v1.7.4 exists)",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "lena": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "lenshunt": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "leui": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "leui_bg1ee": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "leui_sod": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "lfgp": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "lichdom": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    0
+   ]
+  },
+  "lighting_pack_ee": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    21,
+    108,
+    200,
+    201,
+    202,
+    203
+   ]
+  },
+  "livingclara": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    1
+   ]
+  },
+  "loretakers": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "low_magic": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "lysre": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "m7multikit": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    11,
+    12
+   ]
+  },
+  "m7tweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "magestronghold_eet": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "magic_battles_revised": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "magic_store": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "maltese": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "malthis": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "margarita": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "melynda": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "mercenary": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "merskstore": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "might_and_guile": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "mih_eq": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "mih_ip": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "mih_sp": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "militiaofficer": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "minor_kit_improvement": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "misc_ex": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "mms": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "mod-caster-crafting": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "monasticorders": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "morituri": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "mortis": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "msfm": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    19,
+    20,
+    21
+   ]
+  },
+  "multikits": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    11,
+    21,
+    31,
+    41,
+    51,
+    61,
+    71,
+    81,
+    91,
+    101
+   ]
+  },
+  "mystra": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "nalia_at_last": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "necromancersquestrestored": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "neerabanters": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "nerfed_ankheg_armor": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "nightmareadjustment": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "nikita": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "nina": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "npc_ee": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "npc_generator": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    1,
+    2,
+    3,
+    100
+   ]
+  },
+  "oozelord": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ophysiabg1": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "out__brief_candlekeep": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    9203
+   ]
+  },
+  "partystash": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "partytodiefor": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "passive_warrior_hlas": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "peacespeaker": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "pirate": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "planarspheremod": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "planarteleport": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "pocket_play_ui": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "pofquestpack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "poisoned_pathways": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ppk": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "prettyspells": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "protagonist_be_gone": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "px_chantelame": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "p_bhaal": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "qac": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "raduzielsuniversalspells": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "randomiser": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    510,
+    1100,
+    1200,
+    1300,
+    1400
+   ]
+  },
+  "randomizer": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    0,
+    1
+   ]
+  },
+  "randomrolls": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "rbk": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "reactivitypack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "recolored_buttons": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "reflections_of_destiny": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "relievewizardslayer": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "remastered_spell_icons": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "renal": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "revisedbattles": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "revisitoldhaunt": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "rgenie": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "rgr_warden": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "rjali": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "roguedoubledealing": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "rosere": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "roterror": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "rttitempack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "rttkit": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "run": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ryberg": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "rycerz": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "s#mage": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sadoee": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "saerileth": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "safana": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "saradas_magic": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sb": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "scales_of_balance": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "scs_replacements": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "searchguild": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "seatower": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "selphiratweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "severian": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sharteel_bg2": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "shineoncaelar": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "shohy_s_custom_platform": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    5,
+    8
+   ]
+  },
+  "shurininja": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "silverrealms": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "silver_staff_of_aule": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "simenpc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "skills-and-abilities": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "skipchateauirenicus": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "skitianpcs": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sleep_fix": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "slightlyimprovedilyich": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "smolderingtweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "snares_check_weapon_immunity": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "soa": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sod2bg2_skie_closure": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sodbanter": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "soddialogbanters": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "solaufeinee": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "spiritwalker": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "spontaneous_casting": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "standard-awesome-modpack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "stickmultikit": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sticktweak": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sub-zero": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "subrace": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "subtled_item_tweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "subtled_stat_overhauls": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "tactics-remix": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "teleport": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "test_your_mettle": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "thalan": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "theforgottenedge": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "themed_tweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "therune": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "theundying": {
+   "status": "not_scanned",
+   "reason": "pinned archive 3d2863ba98b758fb_2.53.zip is a GitHub source snapshot with README and LICENSE only, no tp2 inside",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "the_demon_and_the_dragon": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "thoghma": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "throneofthemadgod": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "tidings": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "tipun_gui": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "tlol": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "tnt": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "tob_tourist": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "tomeandblood": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "torturedsoulslite": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "totlm_bg2ee": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "towerofdeception": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "tpoj": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "travellers": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ts_sime": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ttsq": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "tutorils_he": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ui_ex": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "unique_artifacts": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "uot": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "valen": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "valkrana": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "vampiretales": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "vaulteet": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "velvet": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "volcanicarmoury": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "volcano_pack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "vvebg": {
+   "status": "not_scanned",
+   "reason": "pinned archive af5e89fbdc2a4db4_v1.1.zip is a GitHub source snapshot with README only, no tp2 inside",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "vvesod": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "wares_of_the_planes": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "warslingsniperkit": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "weapons_reforged": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "weissmod": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "wildmage": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "will_to_power": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "wilsonudspid": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "wings": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "wladca": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "worgas": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "wtpfamiliars": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "www.urstuff2athkatla": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "w_packmule": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "xardas": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "xgtcumulativecasterlevels": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "xgtcustomizablexpgain": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "xpexchange": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    0,
+    1
+   ]
+  },
+  "xpsync": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "yasraena": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "zdbae": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "zelink": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    9203,
+    9208,
+    9228
+   ]
+  },
+  "zgbg2evermemory": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "zstweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "zs_canistabyou": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "zs_consumables": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "zs_itempack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "zs_shadowdanceroverhaul": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "zs_weaponoils": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "assassinations": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "back_to_brynnlaw": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "banter_pack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bg1ub": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "branwen_for_bgii": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "coran_for_bgii": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "d0questpack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "d0tweak": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "d0xpmod": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "dearnise": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "dungeon_crawl": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "finch_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "fotd": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "indira_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "itemupgrade": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "kelsey": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "keto": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "npcflirt": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "reunion": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sellswords": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sirinescall": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "spell50": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "tiax_for_bgii": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "turnabout": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ub": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "underrep": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "xan": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "xan_bg1_friendship": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "1pp": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "1pp_hq_music_tosc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ac_miscellaneous_tweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "adrian": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "adventures_in_papperland": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ajocmod": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "allison_one_day_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "almateria_restoration_project": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "arath_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "arnel_nalia_romance_revision": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "atweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    502
+   ]
+  },
+  "baldurs_goth": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bank_of_baldurs_gate": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "beyond_the_law": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bg1_npcs_for_soa_tob": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bgspawn": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bolsa": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bp_balancer": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "cernd_friendship": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "check_the_bodies": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "dace": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "darian_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "darron": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "demon_summoning_ritual": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "dorn_friendship": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "dsotsc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "duality_odd_quest_mod": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "edwin_romance": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "epic_endeavours": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "exnem": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "expanded_thief_stronghold": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "fade": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "fading_promises": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "faren_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "fishingfortrouble": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "generalized_biffing": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "golden_horse": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "haerdalis_friendship": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "haerdalis_romance": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "haerdalis_swords": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "heart_of_the_wood": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "hexxat_friendship": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "hubelpot_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "iepbanters": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "imoen_friendship": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "improved_asylum": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "infinity_sounds": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "isra": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "isra_bg2": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "iylos_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "jaheira_friendship": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "jan_alchemy": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "jerry_zinger_show": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "kiara_zaiya": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "kitanya_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "korgan_friendship": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "korgan_redemption": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "longerroad": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "lucy": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "luxley_family": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "mazzy_friendship": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "mazzy_the_paladin": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "minotaur_and_lilacor": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "minsc_friendship": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "nathaniel": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "neera_expansion": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "nephele_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ninde_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "nostalgia_pack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "npc_damage": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ntotsc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "psionics_unleashed": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "redemption": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "red_dragon_summoning_spell": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "refinements": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "region_of_terror": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "rolles": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "rpg_dungeon_item_pack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "rpg_dungeon_kit_pack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "rr": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "rtt": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "rtt_kit_pack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ruad_rofhessa_item_upgrade": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "rupert_the_dye_merchant": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "saradas_magic_bg2": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sarevok_friendship": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sarevok_romance": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "semi_multi_clerics": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "shadows_over_soubar": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "silver_star_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "slithering_menace": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "smilingimpcrossbantermod": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "solaufein_flirt_pack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "spellhold_gauntlet": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "stuff_of_the_magi": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "super_firkraag": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sword_of_noober": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sylmar_battlefield": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "tashia_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "tethyr_forest_patch": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "the_bigg_quest_pack": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "the_bigg_tweaks": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "tobaurora": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    1
+   ]
+  },
+  "trovador_reo": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "unusual_oddities_shop": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "valerie": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "valygar_friendship": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "vault": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "viconia_friendship": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "wizard_slayer_rebalancing": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "worldmap": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    0
+   ]
+  },
+  "xulaye_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "yeslick_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "yikari_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "yoshimo_friendship": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "alabastersands": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "below_below_inn": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bridgesblock": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "bristlelick": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "cernd_romance": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "dvaradime": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "dynaheir_bg2ee": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "eilistraees_song": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "eldoth_for_sod": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "faldorn_bg2ee": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "faldorn_for_sod": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "fhaugy": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "foundling": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    0,
+    1
+   ]
+  },
+  "fyalvara": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "gahesh": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "hephernaan_bg2": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "inkgallery": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "innershade": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "in_love_undeath": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "ishallneverforget": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "juniper_and_the_stone_leech": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "khalid_bg2": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "lhannd": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "mother_lost_for_sod": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "night_of_the_blinking_dead": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "of_heirlooms_and_classes": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "of_paths_and_ways": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "oozeslounge": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "petsy": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "quayle_bg2": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "shar_teel_bg2ee": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "siamorphe": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sir_arkanis_for_sod": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "skiecost": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "snowytoes_hamlet": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "sotsc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "southernedge": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "tale_of_our_lady_dreamless": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "tangledoak": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "terror_of_the_skineater": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "thewhitequeen": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "the_bloodied_stings_of_barovia": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "the_journey_to_the_whin_hill": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "the_life_and_heroism_of_jimothy_the_raccoon": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "the_return_of_xzar_and_montaron": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "the_vanishing_of_skie_silvershield": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "the_war_of_bloom_and_rot": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "totdg": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "varshoon": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "verrsza_bg1ee": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "verrsza_bg2ee": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "viconia_revamped": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "walahnan_bg1ee": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "walahnan_bg2ee": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "weasels": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "white_npc": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "willofthewisps": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "wilsonchronicles": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "yoshimo_romance": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
+  "yvette": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": [
+    0
+   ]
+  }
+ }
+}

@@ -74,7 +74,8 @@
       "designated": 2001,
       "name": {
         "en": "Learn Through Use"
-      }
+      },
+      "reads_input": true
     }
   ],
   "review_status": "catalog_reviewed",

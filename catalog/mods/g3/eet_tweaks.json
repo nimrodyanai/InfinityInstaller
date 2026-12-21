@@ -297,7 +297,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 2010,
@@ -353,7 +354,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 2020,
@@ -409,7 +411,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 2030,
@@ -465,7 +468,8 @@
       },
       "supported_games": [
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 2040,
@@ -545,7 +549,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 2050,
@@ -657,7 +662,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 2060,
@@ -769,7 +775,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 2070,

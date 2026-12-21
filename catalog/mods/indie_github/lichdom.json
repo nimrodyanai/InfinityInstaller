@@ -68,7 +68,8 @@
       "designated": 0,
       "name": {
         "en": "Lichdom for the Baldur's Gate, Enhanced Edition Games."
-      }
+      },
+      "reads_input": true
     }
   ],
   "review_status": "catalog_reviewed",

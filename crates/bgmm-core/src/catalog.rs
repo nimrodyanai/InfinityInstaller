@@ -1189,4 +1189,17 @@ mod tests {
         }
         assert!(flagged_mods >= 5, "expected seeded reads_input flags in the embedded catalog");
     }
+    #[test]
+    fn installer_answered_prompts_stay_selected_after_full_scan_flags() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let eet = bundle.default_force_components("eet");
+        assert!(eet.contains(&0), "eet 0 gets its path via --args-list, got {eet:?}");
+        let cdtweaks = bundle.default_force_components("cdtweaks");
+        for id in [3176, 3183, 3210] {
+            assert!(
+                cdtweaks.contains(&id),
+                "cdtweaks {id} is auto-answered and must stay selected: {cdtweaks:?}"
+            );
+        }
+    }
 }

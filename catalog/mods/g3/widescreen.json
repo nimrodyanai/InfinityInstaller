@@ -51,7 +51,8 @@
       "designated": 0,
       "name": {
         "en": "Widescreen Mod"
-      }
+      },
+      "reads_input": true
     }
   ],
   "review_status": "catalog_reviewed",

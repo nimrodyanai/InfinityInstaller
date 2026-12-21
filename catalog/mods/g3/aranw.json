@@ -56,25 +56,29 @@
       "supported_games": [
         "BG2EE",
         "EET"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 1,
       "name": {
         "en": "Install Soundset, Voiced lines, and Music NOTE: no voiced lines yet. I suggest using 2, 3, or 4. This forced subcomponent is included to keep the component numbers stable when voicing is added."
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 2,
       "name": {
         "en": "Install Only Soundset and Music"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 3,
       "name": {
         "en": "Install Only Soundset"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 4,
@@ -92,31 +96,36 @@
       "designated": 6,
       "name": {
         "en": "Aran Whitehand, Mage Dual-Class stats, choose configuration (Tinker)"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 7,
       "name": {
         "en": "Aran Whitehand, Cleric Dual-Class stats, choose configuration (Tailor)"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 8,
       "name": {
         "en": "Aran Whitehand, Fighter stats, choose configuration (Soldier)"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 9,
       "name": {
         "en": "Aran Whitehand, Thief Dual-Class stats, choose configuration (Spy)"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 10,
       "name": {
         "en": "Choose Aran's Portrait"
-      }
+      },
+      "reads_input": true
     }
   ],
   "review_status": "catalog_reviewed",

@@ -184,7 +184,8 @@
       },
       "supported_games": [
         "BG2EE"
-      ]
+      ],
+      "reads_input": true
     },
     {
       "designated": 17,
@@ -220,7 +221,8 @@
       "designated": 21,
       "name": {
         "en": "House Tweaks: Hoodless Thief Avatars"
-      }
+      },
+      "reads_input": true
     },
     {
       "designated": 22,

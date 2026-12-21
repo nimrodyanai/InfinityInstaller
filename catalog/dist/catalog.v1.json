@@ -5121,6 +5121,7 @@
           "name": {
             "en": "Install Aran Whitehand for SoA and ToB"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "EET"
@@ -5130,19 +5131,22 @@
           "designated": 1,
           "name": {
             "en": "Install Soundset, Voiced lines, and Music NOTE: no voiced lines yet. I suggest using 2, 3, or 4. This forced subcomponent is included to keep the component numbers stable when voicing is added."
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 2,
           "name": {
             "en": "Install Only Soundset and Music"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 3,
           "name": {
             "en": "Install Only Soundset"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 4,
@@ -5160,31 +5164,36 @@
           "designated": 6,
           "name": {
             "en": "Aran Whitehand, Mage Dual-Class stats, choose configuration (Tinker)"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 7,
           "name": {
             "en": "Aran Whitehand, Cleric Dual-Class stats, choose configuration (Tailor)"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 8,
           "name": {
             "en": "Aran Whitehand, Fighter stats, choose configuration (Soldier)"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 9,
           "name": {
             "en": "Aran Whitehand, Thief Dual-Class stats, choose configuration (Spy)"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 10,
           "name": {
             "en": "Choose Aran's Portrait"
-          }
+          },
+          "reads_input": true
         }
       ],
       "default_order_weight": 50,
@@ -7466,7 +7475,8 @@
           "group": "Miscellaneous tweaks",
           "name": {
             "en": "Manually enter the storage capacity value"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 510,
@@ -8610,13 +8620,15 @@
           "designated": 20,
           "name": {
             "en": "Standardize item descriptions of a mod"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 25,
           "name": {
             "en": "Uniformisation des descriptions des sortilèges d'un mod"
-          }
+          },
+          "reads_input": true
         }
       ],
       "default_order_weight": 50,
@@ -10810,7 +10822,8 @@
           "label": "A7-BANTERACCELERATOR-USERDEFINED",
           "name": {
             "en": "User-defined"
-          }
+          },
+          "reads_input": true
         }
       ],
       "default_order_weight": 20,
@@ -11044,7 +11057,8 @@
           "group": "Kits",
           "name": {
             "en": "Bardic Wonders: Troubadour Kit"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 1009,
@@ -11154,7 +11168,8 @@
           "group": "Tweaks & Patches",
           "name": {
             "en": "Bardic Wonders: Mage/Bard and Fighter/Mage/Bard multi-class (EEex, under thief multis)"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 2010,
@@ -14141,6 +14156,7 @@
           "name": {
             "en": "BGEE Leveling Spawns Mod"
           },
+          "reads_input": true,
           "supported_games": [
             "BGEE",
             "EET"
@@ -26123,6 +26139,7 @@
           "name": {
             "en": "Choose your class"
           },
+          "reads_input": true,
           "supported_games": [
             "BGEE",
             "EET"
@@ -26139,6 +26156,7 @@
           "name": {
             "en": "Mage"
           },
+          "reads_input": true,
           "supported_games": [
             "BGEE",
             "EET"
@@ -26155,6 +26173,7 @@
           "name": {
             "en": "Abjurer"
           },
+          "reads_input": true,
           "supported_games": [
             "BGEE",
             "EET"
@@ -26171,6 +26190,7 @@
           "name": {
             "en": "Conjurer"
           },
+          "reads_input": true,
           "supported_games": [
             "BGEE",
             "EET"
@@ -26187,6 +26207,7 @@
           "name": {
             "en": "Diviner"
           },
+          "reads_input": true,
           "supported_games": [
             "BGEE",
             "EET"
@@ -26203,6 +26224,7 @@
           "name": {
             "en": "Enchanter"
           },
+          "reads_input": true,
           "supported_games": [
             "BGEE",
             "EET"
@@ -26219,6 +26241,7 @@
           "name": {
             "en": "Illusionist"
           },
+          "reads_input": true,
           "supported_games": [
             "BGEE",
             "EET"
@@ -26235,6 +26258,7 @@
           "name": {
             "en": "Invoker"
           },
+          "reads_input": true,
           "supported_games": [
             "BGEE",
             "EET"
@@ -26251,6 +26275,7 @@
           "name": {
             "en": "Necromancer"
           },
+          "reads_input": true,
           "supported_games": [
             "BGEE",
             "EET"
@@ -26267,6 +26292,7 @@
           "name": {
             "en": "Transmuter"
           },
+          "reads_input": true,
           "supported_games": [
             "BGEE",
             "EET"
@@ -26283,6 +26309,7 @@
           "name": {
             "en": "Wild Mage"
           },
+          "reads_input": true,
           "supported_games": [
             "BGEE",
             "EET"
@@ -26299,6 +26326,7 @@
           "name": {
             "en": "Dragon Disciple"
           },
+          "reads_input": true,
           "supported_games": [
             "BGEE",
             "EET"
@@ -26315,6 +26343,7 @@
           "name": {
             "en": "Chaos Sorcerer"
           },
+          "reads_input": true,
           "supported_games": [
             "BGEE",
             "EET"
@@ -26331,6 +26360,7 @@
           "name": {
             "en": "Shadow Adept"
           },
+          "reads_input": true,
           "supported_games": [
             "BGEE",
             "EET"
@@ -26347,6 +26377,7 @@
           "name": {
             "en": "Shadow Disciple"
           },
+          "reads_input": true,
           "supported_games": [
             "BGEE",
             "EET"
@@ -26397,6 +26428,7 @@
           "name": {
             "en": "Choose your class"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -26414,6 +26446,7 @@
           "name": {
             "en": "Fighter / Wild Mage"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -26431,6 +26464,7 @@
           "name": {
             "en": "Wild Mage / Thief"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -26448,6 +26482,7 @@
           "name": {
             "en": "Cleric / Wild Mage"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -26465,6 +26500,7 @@
           "name": {
             "en": "Fighter / Wild Mage / Thief"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -26482,6 +26518,7 @@
           "name": {
             "en": "Fighter / Wild Mage / Cleric"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -26499,6 +26536,7 @@
           "name": {
             "en": "Chaos Sorcerer"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -26533,6 +26571,7 @@
           "name": {
             "en": "Choose your class"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -26550,6 +26589,7 @@
           "name": {
             "en": "Monk"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -26567,6 +26607,7 @@
           "name": {
             "en": "Silverstar of Selune"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -26584,6 +26625,7 @@
           "name": {
             "en": "Brawler"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -26631,6 +26673,7 @@
           "name": {
             "en": "Choose your class"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26646,6 +26689,7 @@
           "name": {
             "en": "Cleric"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26661,6 +26705,7 @@
           "name": {
             "en": "Fighter / Cleric"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26676,6 +26721,7 @@
           "name": {
             "en": "Cleric / Illusionist"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26706,6 +26752,7 @@
           "name": {
             "en": "Choose your class"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26721,6 +26768,7 @@
           "name": {
             "en": "Bard"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26736,6 +26784,7 @@
           "name": {
             "en": "Blade"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26751,6 +26800,7 @@
           "name": {
             "en": "Thief"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26766,6 +26816,7 @@
           "name": {
             "en": "Swashbuckler"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26796,6 +26847,7 @@
           "name": {
             "en": "Choose your class"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26811,6 +26863,7 @@
           "name": {
             "en": "Ranger"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26826,6 +26879,7 @@
           "name": {
             "en": "Stalker"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26841,6 +26895,7 @@
           "name": {
             "en": "Fighter"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26856,6 +26911,7 @@
           "name": {
             "en": "Wizard Slayer"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26871,6 +26927,7 @@
           "name": {
             "en": "Cleric"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26886,6 +26943,7 @@
           "name": {
             "en": "Priest of Tyr"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26901,6 +26959,7 @@
           "name": {
             "en": "Priest of Helm"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26916,6 +26975,7 @@
           "name": {
             "en": "Paladin"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26931,6 +26991,7 @@
           "name": {
             "en": "Cavalier"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26946,6 +27007,7 @@
           "name": {
             "en": "Inquisitor"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -26977,6 +27039,7 @@
           "name": {
             "en": "Choose your class"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "EET"
@@ -27153,6 +27216,7 @@
           "name": {
             "en": "Choose your class"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "EET"
@@ -27169,6 +27233,7 @@
           "name": {
             "en": "Bounty Hunter"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "EET"
@@ -27185,6 +27250,7 @@
           "name": {
             "en": "Swashbuckler"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "EET"
@@ -27201,6 +27267,7 @@
           "name": {
             "en": "Shadowdancer"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "EET"
@@ -27217,6 +27284,7 @@
           "name": {
             "en": "Bard"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "EET"
@@ -27232,7 +27300,8 @@
           "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CAELAR_CUSTOM",
           "name": {
             "en": "Choose your class"
-          }
+          },
+          "reads_input": true
         },
         {
           "choice_group": {
@@ -27244,7 +27313,8 @@
           "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CAELAR_CAVALIER",
           "name": {
             "en": "Cavalier"
-          }
+          },
+          "reads_input": true
         },
         {
           "choice_group": {
@@ -27256,7 +27326,8 @@
           "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CAELAR_INQUISITOR",
           "name": {
             "en": "Inquisitor"
-          }
+          },
+          "reads_input": true
         },
         {
           "choice_group": {
@@ -27268,7 +27339,8 @@
           "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CAELAR_UNDEAD_HUNTER",
           "name": {
             "en": "Undead Hunter"
-          }
+          },
+          "reads_input": true
         },
         {
           "choice_group": {
@@ -27280,7 +27352,8 @@
           "label": "A7-CONVENIENTEENPCS-CLASSCHANGE-CAELAR_PRIEST_OF_LATHANDER",
           "name": {
             "en": "Priest of Lathander"
-          }
+          },
+          "reads_input": true
         }
       ],
       "default_order_weight": 15,
@@ -34519,7 +34592,8 @@
           "designated": 0,
           "name": {
             "en": "测试"
-          }
+          },
+          "reads_input": true
         },
         {
           "choice_group": {
@@ -34530,7 +34604,8 @@
           "group": "物品增加详细说明",
           "name": {
             "en": "略去某些功能描述（适用于大部分玩家）"
-          }
+          },
+          "reads_input": true
         },
         {
           "choice_group": {
@@ -34541,7 +34616,8 @@
           "group": "物品增加详细说明",
           "name": {
             "en": "显示所有功能描述（适用于对游戏MOD和引擎有了解的玩家）"
-          }
+          },
+          "reads_input": true
         },
         {
           "choice_group": {
@@ -34552,7 +34628,8 @@
           "group": "物品增加详细说明",
           "name": {
             "en": "显示所有细节描述（部分物品描述会很长，适用需要了解游戏每个细节的玩家）"
-          }
+          },
+          "reads_input": true
         },
         {
           "choice_group": {
@@ -34563,7 +34640,8 @@
           "group": "法术增加详细说明（随等级成长的法术只显示最低级和最高级的效果）",
           "name": {
             "en": "仅处理已注册法术（法术书和部分天生能力），略去某些功能描述"
-          }
+          },
+          "reads_input": true
         },
         {
           "choice_group": {
@@ -34574,7 +34652,8 @@
           "group": "法术增加详细说明（随等级成长的法术只显示最低级和最高级的效果）",
           "name": {
             "en": "仅处理已注册法术（法术书和部分天生能力），显示所有功能描述"
-          }
+          },
+          "reads_input": true
         },
         {
           "choice_group": {
@@ -34585,7 +34664,8 @@
           "group": "法术增加详细说明（随等级成长的法术只显示最低级和最高级的效果）",
           "name": {
             "en": "仅处理已注册法术（法术书和部分天生能力），显示所有细节描述（部分法术描述会很长）"
-          }
+          },
+          "reads_input": true
         },
         {
           "choice_group": {
@@ -34596,7 +34676,8 @@
           "group": "法术增加详细说明（随等级成长的法术只显示最低级和最高级的效果）",
           "name": {
             "en": "处理所有法术，略去某些功能描述"
-          }
+          },
+          "reads_input": true
         },
         {
           "choice_group": {
@@ -34607,7 +34688,8 @@
           "group": "法术增加详细说明（随等级成长的法术只显示最低级和最高级的效果）",
           "name": {
             "en": "处理所有法术，显示所有功能描述"
-          }
+          },
+          "reads_input": true
         },
         {
           "choice_group": {
@@ -34618,7 +34700,8 @@
           "group": "法术增加详细说明（随等级成长的法术只显示最低级和最高级的效果）",
           "name": {
             "en": "处理所有法术，显示所有细节描述（部分法术描述会很长）"
-          }
+          },
+          "reads_input": true
         }
       ],
       "default_order_weight": 50,
@@ -35714,6 +35797,7 @@
           "name": {
             "en": "Merge user-defined DLC"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -39087,6 +39171,7 @@
           "name": {
             "en": "Custom value"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -39145,6 +39230,7 @@
           "name": {
             "en": "Custom value"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -39201,6 +39287,7 @@
           "name": {
             "en": "Custom value"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -39257,6 +39344,7 @@
           "name": {
             "en": "Custom value"
           },
+          "reads_input": true,
           "supported_games": [
             "EET"
           ]
@@ -39335,6 +39423,7 @@
           "name": {
             "en": "Custom value"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -39447,6 +39536,7 @@
           "name": {
             "en": "Custom value"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -39559,6 +39649,7 @@
           "name": {
             "en": "Custom value"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -39919,7 +40010,8 @@
           "group": "Startup/Options/Character Gen",
           "name": {
             "en": "Mr2150's Update Portraits"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 1050,
@@ -45215,7 +45307,8 @@
           "designated": 0,
           "name": {
             "en": "Maximum party size extender for IEScript (usable with GemRB only)"
-          }
+          },
+          "reads_input": true
         }
       ],
       "default_order_weight": 50,
@@ -48243,6 +48336,7 @@
           "name": {
             "en": "House Tweaks: Give Stat Bonuses to EENPCs in BG2 (except Hexxat)"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE"
           ]
@@ -48281,7 +48375,8 @@
           "designated": 21,
           "name": {
             "en": "House Tweaks: Hoodless Thief Avatars"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 22,
@@ -48416,7 +48511,8 @@
           "designated": 0,
           "name": {
             "en": "Unnamed component"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 1,
@@ -49747,7 +49843,8 @@
           "designated": 2001,
           "name": {
             "en": "Learn Through Use"
-          }
+          },
+          "reads_input": true
         }
       ],
       "default_order_weight": 50,
@@ -58417,7 +58514,8 @@
           "designated": 0,
           "name": {
             "en": "Lichdom for the Baldur's Gate, Enhanced Edition Games."
-          }
+          },
+          "reads_input": true
         }
       ],
       "default_order_weight": 50,
@@ -59163,7 +59261,8 @@
           "label": "LivingClara-BG2_Style_Portrait",
           "name": {
             "en": "Optional BG2 Style Portrait for Clara"
-          }
+          },
+          "reads_input": true
         }
       ],
       "default_order_weight": 50,
@@ -63948,6 +64047,7 @@
           "name": {
             "en": "Choose manually"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -63982,6 +64082,7 @@
           "name": {
             "en": "Choose manually"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -64016,6 +64117,7 @@
           "name": {
             "en": "Choose manually"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -64050,6 +64152,7 @@
           "name": {
             "en": "Choose manually"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -64084,6 +64187,7 @@
           "name": {
             "en": "Choose manually"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -64118,6 +64222,7 @@
           "name": {
             "en": "Choose manually"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -64152,6 +64257,7 @@
           "name": {
             "en": "Choose manually"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -64186,6 +64292,7 @@
           "name": {
             "en": "Choose manually"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -64220,6 +64327,7 @@
           "name": {
             "en": "Choose manually"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -64254,6 +64362,7 @@
           "name": {
             "en": "Choose manually"
           },
+          "reads_input": true,
           "supported_games": [
             "BG2EE",
             "BGEE",
@@ -69355,7 +69464,8 @@
           "designated": 510,
           "name": {
             "en": "Randomly not randomise items"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 520,
@@ -69409,25 +69519,29 @@
           "designated": 1100,
           "name": {
             "en": "Mode 1: Randomise with in-game scripts. No items are lost"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 1200,
           "name": {
             "en": "Mode 1: Randomise with in-game scripts. Some items are lost"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 1300,
           "name": {
             "en": "Mode 2: Randomise with WeiDU. No items are lost"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 1400,
           "name": {
             "en": "Mode 2: Randomise with WeiDU. Some items are lost"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 5005,
@@ -77059,7 +77173,8 @@
           "designated": 5,
           "name": {
             "en": "Component 101"
-          }
+          },
+          "reads_input": true
         },
         {
           "choice_group": {
@@ -77087,7 +77202,8 @@
           "designated": 8,
           "name": {
             "en": "Component 201"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 9,
@@ -88924,7 +89040,8 @@
           "designated": 1,
           "name": {
             "en": "Choose Aurora's Portrait"
-          }
+          },
+          "reads_input": true
         }
       ],
       "default_order_weight": 50,
@@ -93448,7 +93565,8 @@
           "designated": 0,
           "name": {
             "en": "Warlock Kit"
-          }
+          },
+          "reads_input": true
         }
       ],
       "default_order_weight": 44,
@@ -94127,7 +94245,8 @@
           "designated": 0,
           "name": {
             "en": "Widescreen Mod"
-          }
+          },
+          "reads_input": true
         }
       ],
       "default_order_weight": 50,
@@ -94945,7 +95064,8 @@
           "label": "worldmap-main",
           "name": {
             "en": "Worldmap for Baldur's Gate - including colored Baldur's Gate map icons"
-          }
+          },
+          "reads_input": true
         },
         {
           "choice_group": {
@@ -96354,7 +96474,8 @@
           "designated": 0,
           "name": {
             "en": "Yvette Romance - BG2 Romance Character"
-          }
+          },
+          "reads_input": true
         },
         {
           "designated": 1,

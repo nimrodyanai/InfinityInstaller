@@ -60,7 +60,8 @@
       "name": {
         "en": "Optional BG2 Style Portrait for Clara"
       },
-      "label": "LivingClara-BG2_Style_Portrait"
+      "label": "LivingClara-BG2_Style_Portrait",
+      "reads_input": true
     }
   ],
   "review_status": "catalog_reviewed",
