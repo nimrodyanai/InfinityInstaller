@@ -6,7 +6,7 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use bgmm_core::catalog::{CatalogBundle, CatalogFilter, ModSummary};
+use bgmm_core::catalog::{CatalogBundle, CatalogFilter, ForceDefaultsNotice, ModSummary};
 use bgmm_core::clone::{clone_games, CloneProgress, CloneRequest, CloneResult};
 use bgmm_core::config::AppConfig;
 use bgmm_core::detect::{detect_installs, fill_empty_original_paths, DetectedInstall};
@@ -617,6 +617,13 @@ fn request_install_abort(state: State<'_, AppState>) -> Result<(), String> {
     Ok(())
 }
 
+/// Mods Force Default Selections skips, trims or cannot vouch for, for the start-install notice.
+#[tauri::command]
+fn force_defaults_notice(mod_ids: Vec<String>) -> Result<ForceDefaultsNotice, String> {
+    let bundle = CatalogBundle::load_embedded().map_err(map_err)?;
+    Ok(bundle.force_defaults_notice(&mod_ids))
+}
+
 /// Prompt dialog state for a UI that (re)loaded after the event fired.
 #[tauri::command]
 fn get_pending_weidu_prompt(state: State<'_, AppState>) -> Option<WeiduPromptEvent> {
@@ -1015,6 +1022,7 @@ pub fn run() {
             uninstall_clone_mods,
             send_weidu_input,
             get_pending_weidu_prompt,
+            force_defaults_notice,
             dismiss_weidu_prompt,
             install_failure_skip_mods,
             open_mod_download_page_cmd,

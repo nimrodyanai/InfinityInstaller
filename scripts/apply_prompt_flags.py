@@ -8,7 +8,9 @@ Input shape:
 For every mod whose status is not `not_scanned`, components listed in
 `prompting_components` get `"reads_input": true`; every other component of that
 mod has the flag removed (the scan is the source of truth). `not_scanned` mods
-are left untouched and listed in the report. Both `catalog/mods/**.json` and the
+keep their component flags untouched, get a mod-level `"prompt_scan": "not_scanned"`
+(the install-start notice names them), and are listed in the report; scanned mods have
+that marker removed. Both `catalog/mods/**.json` and the
 compiled `catalog/dist/catalog.v1.json` are updated; re-run the validator
 afterwards (`--validate` does it) so dist stays byte-identical to a fresh compile
 and the "no default-selected component is flagged" check runs.
@@ -71,6 +73,23 @@ def sync_component(comp: dict, flagged: bool, *, sort_keys: bool) -> bool:
     return True
 
 
+def sync_prompt_scan(mod: dict, not_scanned: bool, *, sort_keys: bool) -> bool:
+    """Set or clear the mod-level `prompt_scan` marker; return True when it changed."""
+    if not_scanned:
+        if mod.get("prompt_scan") == "not_scanned":
+            return False
+        mod["prompt_scan"] = "not_scanned"
+    else:
+        if "prompt_scan" not in mod:
+            return False
+        del mod["prompt_scan"]
+    if sort_keys:
+        items = sorted(mod.items())
+        mod.clear()
+        mod.update(items)
+    return True
+
+
 def apply_to_mod(mod: dict, wanted: set[int], *, sort_keys: bool) -> tuple[int, set[int]]:
     changed = 0
     present: set[int] = set()
@@ -130,15 +149,20 @@ def main() -> int:
         wanted_by_mod[mod_id] = wanted
 
     changed_components = 0
+    changed_markers = 0
     changed_files: list[Path] = []
-    for mod_id, wanted in wanted_by_mod.items():
+    for mod_id in sorted(set(wanted_by_mod) | set(not_scanned)):
         path = mod_files[mod_id]
         original = path.read_text(encoding="utf-8")
         data = json.loads(original)
-        n, missing = apply_to_mod(data, wanted, sort_keys=False)
-        if missing:
-            missing_components[mod_id] = sorted(missing)
-        if n:
+        n = 0
+        if mod_id in wanted_by_mod:
+            n, missing = apply_to_mod(data, wanted_by_mod[mod_id], sort_keys=False)
+            if missing:
+                missing_components[mod_id] = sorted(missing)
+        marker = sync_prompt_scan(data, mod_id in not_scanned, sort_keys=False)
+        changed_markers += int(marker)
+        if n or marker:
             changed_components += n
             changed_files.append(path)
             if not args.dry_run:
@@ -154,10 +178,13 @@ def main() -> int:
         dist_changed = 0
         for mod in dist.get("mods", []):
             wanted = wanted_by_mod.get(mod.get("id"))
-            if wanted is None:
-                continue
-            n, _ = apply_to_mod(mod, wanted, sort_keys=True)
-            dist_changed += n
+            if wanted is not None:
+                n, _ = apply_to_mod(mod, wanted, sort_keys=True)
+                dist_changed += n
+            if wanted is not None or mod.get("id") in not_scanned:
+                dist_changed += int(
+                    sync_prompt_scan(mod, mod.get("id") in not_scanned, sort_keys=True)
+                )
         if dist_changed and not args.dry_run:
             dist_path.write_text(
                 dump_like(original, dist, trailing_newline=original.endswith("\n")),
@@ -169,7 +196,7 @@ def main() -> int:
         "",
         f"- scanned mods applied: {len(wanted_by_mod)}",
         f"- components changed in catalog/mods: {changed_components} across {len(changed_files)} file(s)",
-        f"- mods not_scanned (flags untouched): {len(not_scanned)}",
+        f"- mods not_scanned (flags untouched, prompt_scan marker set/kept): {len(not_scanned)} ({changed_markers} marker change(s))",
         f"- mods with a mod-level read (ALWAYS / preamble): {len(mod_level)}",
         f"- prompting components left unflagged because the installer handles them: {len(handled)}",
         f"- scan mod ids not in catalog: {len(unknown_mods)}",

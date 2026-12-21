@@ -28,6 +28,10 @@
   ],
   "properties": {
     "schema_version": { "const": 1 },
+    "prompt_scan": {
+      "const": "not_scanned",
+      "description": "Present only when the mod's .tp2 files could not be scanned for stdin prompts (see scripts/apply_prompt_flags.py), so reads_input flags are unknown and Force Default Selections may prompt."
+    },
     "id": {
       "type": "string",
       "minLength": 1,

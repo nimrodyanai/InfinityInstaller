@@ -19,6 +19,13 @@ import {
   type WeiduPromptEvent,
 } from "./weiduPrompt";
 import {
+  FORCE_DEFAULTS_GENERIC_NOTE,
+  noticeSections,
+  noticeSummary,
+  startNoticeHost,
+  type ForceDefaultsNotice,
+} from "./forceDefaultsNotice";
+import {
   applyInstallProgressLine,
   buildInstallFailurePending,
   continueInstallProgress,
@@ -454,10 +461,14 @@ type ReinstallChoice = "skip" | "reinstall";
 /**
  * Install Confirm wizard: uninstall Confirm (when needed), then one
  * Skip/Reinstall screen for remaining installed mods — not a prior mode picker.
+ * With Force Default Selections the last of these also carries the prompt notice;
+ * `start` is a one-click confirm used only when none of them would be shown.
  * `uninstallOnly` skips Skip/Reinstall and install-next after uninstall.
  */
 type InstallWizard =
   | { step: "uninstall"; dryRun: boolean; uninstallOnly?: boolean }
+  /** Only shown for Force Default Selections when no other confirm precedes the run. */
+  | { step: "start"; dryRun: boolean }
   | {
       step: "reinstall";
       dryRun: boolean;
@@ -1089,6 +1100,8 @@ function App() {
   const [installWizard, setInstallWizard] = useState<InstallWizard | null>(
     null,
   );
+  /** Force Default Selections notice for the mods the start-install confirm is about. */
+  const [startNotice, setStartNotice] = useState<ForceDefaultsNotice | null>(null);
   const [logs, setLogs] = useState("");
   /** Live WeiDU stream buffer (also mirrored into bgmm log files). */
   const [liveLog, setLiveLog] = useState("");
@@ -2302,6 +2315,83 @@ function App() {
     }
   }
 
+  const forceDefaultsOn = config?.force_default_selections ?? true;
+  const startNoticeModIds = (() => {
+    if (!installWizard) return [] as string[];
+    const hasKept = keptInstalledModIds().length > 0;
+    const host = startNoticeHost({
+      dryRun: installWizard.dryRun,
+      forceDefaults: forceDefaultsOn,
+      uninstallOnly:
+        installWizard.step === "uninstall" ? installWizard.uninstallOnly : false,
+      hasInstalls: additionsToInstall().length > 0,
+      hasUninstallStep: installWizard.step === "uninstall",
+      hasReinstallStep:
+        installWizard.step === "reinstall" ||
+        (installWizard.step === "uninstall" && hasKept),
+    });
+    if (host !== installWizard.step) return [];
+    const reinstallIds =
+      installWizard.step === "reinstall"
+        ? new Set(
+            installWizard.modIds.filter(
+              (id) => installWizard.choices[id] === "reinstall",
+            ),
+          )
+        : new Set<string>();
+    return additionsToInstall(reinstallIds);
+  })();
+  const startNoticeKey = startNoticeModIds.join("\n");
+  useEffect(() => {
+    if (!startNoticeKey) {
+      setStartNotice(null);
+      return;
+    }
+    let cancelled = false;
+    invoke<ForceDefaultsNotice>("force_defaults_notice", {
+      modIds: startNoticeKey.split("\n"),
+    })
+      .then((n) => {
+        if (!cancelled) setStartNotice(n);
+      })
+      .catch(() => {
+        if (!cancelled) setStartNotice(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [startNoticeKey]);
+
+  function renderForceDefaultsNotice() {
+    if (!startNoticeKey) return null;
+    const summary = noticeSummary(startNotice, startNoticeModIds.length);
+    const sections = noticeSections(startNotice);
+    return (
+      <div className="force-defaults-notice" role="note">
+        <p>{FORCE_DEFAULTS_GENERIC_NOTE}</p>
+        {summary && <p>{summary}</p>}
+        {sections.length > 0 && (
+          <details>
+            <summary>Show affected mods</summary>
+            {sections.map((section) => (
+              <div key={section.key}>
+                <h3>{section.title}</h3>
+                <ul className="confirm-mod-list">
+                  {section.mods.map((m) => (
+                    <li key={m.id}>
+                      {m.name}
+                      {m.detail ? <span className="hint"> — {m.detail}</span> : null}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </details>
+        )}
+      </div>
+    );
+  }
+
   // If the user changes checkboxes away from the active preset, clear the dropdown.
   useEffect(() => {
     if (presetApplyRef.current) {
@@ -2517,6 +2607,25 @@ function App() {
       openReinstallStep(dryRun, kept);
       return;
     }
+    if (
+      startNoticeHost({
+        dryRun,
+        forceDefaults: forceDefaultsOn,
+        hasInstalls: additionsToInstall().length > 0,
+        hasUninstallStep: false,
+        hasReinstallStep: false,
+      }) === "start"
+    ) {
+      setInstallWizard({ step: "start", dryRun });
+      return;
+    }
+    void executeInstall(dryRun, new Set());
+  }
+
+  function continueStartConfirm() {
+    if (!installWizard || installWizard.step !== "start") return;
+    const { dryRun } = installWizard;
+    setInstallWizard(null);
     void executeInstall(dryRun, new Set());
   }
 
@@ -4142,6 +4251,7 @@ function App() {
                 <li key={id}>{modLabel(id)}</li>
               ))}
             </ul>
+            {renderForceDefaultsNotice()}
             <div className="modal-footer">
               <button
                 type="button"
@@ -4158,6 +4268,38 @@ function App() {
                 onClick={continueUninstallConfirm}
               >
                 Continue
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {installWizard?.step === "start" && (
+        <div className="modal-backdrop" role="presentation">
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="start-confirm-title"
+          >
+            <h2 id="start-confirm-title">Start install</h2>
+            {renderForceDefaultsNotice()}
+            <div className="modal-footer">
+              <button
+                type="button"
+                className="secondary"
+                disabled={busy}
+                onClick={cancelInstallWizard}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="primary"
+                disabled={busy}
+                onClick={continueStartConfirm}
+              >
+                Start install
               </button>
             </div>
           </div>
@@ -4242,6 +4384,7 @@ function App() {
                 Apply latest to all subsequent mods
               </button>
             </div>
+            {renderForceDefaultsNotice()}
             <div className="modal-footer">
               <button
                 type="button"
