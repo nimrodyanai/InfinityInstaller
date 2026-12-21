@@ -209,6 +209,8 @@ const RE_VERIFY_SHA = /^Verifying SHA-256 for \[([^\]]+)\]/;
 const RE_EXTRACTING = /^Extracting `([^`]+)`/;
 const RE_STAGING = /^Staging `([^`]+)` into game folder/;
 const RE_STAGED = /^staged_tp2 ([^=]+)=/;
+const RE_ALREADY_PREPARED = /^Already prepared `([^`]+)` this run/;
+const RE_SKIP_MOD = /^Skip mod skipped=\[([^\]]*)\]/;
 const RE_INSTALLING = /^Installing `([^`]+)`/;
 const RE_WEIDU_EXIT = /^WeiDU (\S+) -> exit=/;
 const RE_SUCCESS_MOD = /SUCCESSFULLY INSTALLED `([^`]+)`/i;
@@ -218,6 +220,19 @@ const RE_SUCCESS_ANY = /SUCCESSFULLY INSTALLED/i;
  * Apply one bare live line to the dashboard.
  * Returns previous state when the line is unrelated.
  */
+function skippedIdsFromLog(list: string): string[] {
+  const trimmed = list.trim();
+  if (!trimmed || trimmed === "(none)") return [];
+  return trimmed
+    .split(",")
+    .map((id) => id.trim())
+    .filter(Boolean);
+}
+
+function rowIsSkipped(prev: InstallProgressState, id: string): boolean {
+  return prev.items.find((it) => it.id === id)?.phase === "skipped";
+}
+
 export function applyInstallProgressLine(
   prev: InstallProgressState,
   bareIn: string,
@@ -225,11 +240,27 @@ export function applyInstallProgressLine(
   const bare = unwrapWeiduChannel(bareIn);
   let m: RegExpExecArray | null;
 
+  m = RE_SKIP_MOD.exec(bare);
+  if (m) {
+    return {
+      ...markModsSkipped(prev, skippedIdsFromLog(m[1]!)),
+      active: true,
+    };
+  }
+
   m = RE_PREPARE.exec(bare);
   if (m) {
     const prepareIndex = Number(m[1]);
     const prepareTotal = Number(m[2]);
     const id = m[3]!;
+    if (rowIsSkipped(prev, id)) {
+      return {
+        ...prev,
+        active: true,
+        prepareIndex: Number(m[1]),
+        prepareTotal: Math.max(prev.prepareTotal, Number(m[2])),
+      };
+    }
     const existing = prev.items.find((it) => it.id === id);
     // Don't regress past an in-flight / finished prepare or install phase.
     const phase: ModInstallPhase =
@@ -364,6 +395,9 @@ export function applyInstallProgressLine(
 
   m = RE_EXTRACTING.exec(bare);
   if (m) {
+    if (rowIsSkipped(prev, m[1]!)) {
+      return { ...prev, active: true };
+    }
     return {
       ...upsertItem(prev, m[1]!, {
         phase: "extracting",
@@ -387,8 +421,27 @@ export function applyInstallProgressLine(
 
   m = RE_STAGED.exec(bare);
   if (m) {
+    const id = m[1]!.trim();
+    if (rowIsSkipped(prev, id)) {
+      return { ...prev, active: true };
+    }
     return {
-      ...upsertItem(prev, m[1]!.trim(), {
+      ...upsertItem(prev, id, {
+        phase: "downloaded",
+        percent: 100,
+      }),
+      active: true,
+    };
+  }
+
+  m = RE_ALREADY_PREPARED.exec(bare);
+  if (m) {
+    const id = m[1]!;
+    if (rowIsSkipped(prev, id)) {
+      return { ...prev, active: true };
+    }
+    return {
+      ...upsertItem(prev, id, {
         phase: "downloaded",
         percent: 100,
       }),
