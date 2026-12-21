@@ -257,7 +257,7 @@ fn validate_cmd(
 
     let mut mods: Vec<(PathBuf, Value)> = Vec::new();
     let mods_root = catalog.join("mods");
-    for entry in WalkDir::new(&mods_root).into_iter().filter_map(|e| e.ok()) {
+    for entry in WalkDir::new(&mods_root).sort_by_file_name().into_iter().filter_map(|e| e.ok()) {
         if entry.file_type().is_file()
             && entry.path().extension().and_then(|s| s.to_str()) == Some("json")
         {
