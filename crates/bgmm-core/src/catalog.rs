@@ -47,6 +47,27 @@ pub struct ModSummary {
     pub review_status: Option<String>,
 }
 
+/// One selected mod named in the Force Default Selections start notice.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ForceDefaultsNoticeMod {
+    pub id: String,
+    pub name: String,
+    /// Components the notice is about (left out because they read input); empty for unscanned mods.
+    #[serde(default)]
+    pub components: Vec<u32>,
+}
+
+/// What Force Default Selections is known to skip or may stop to ask about, for the selected mods.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ForceDefaultsNotice {
+    /// Every live component reads input, so the mod is not installed at all.
+    pub skipped: Vec<ForceDefaultsNoticeMod>,
+    /// Installed, but some components were left out because they read input.
+    pub left_out: Vec<ForceDefaultsNoticeMod>,
+    /// Never tp2-scanned (`prompt_scan: not_scanned`): may prompt in ways the catalog cannot say.
+    pub unscanned: Vec<ForceDefaultsNoticeMod>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct ModLanguage {
     pub code: String,
@@ -277,6 +298,43 @@ impl CatalogBundle {
     /// 5. If the catalog has no installable components: `[0]`.
     pub fn default_force_components(&self, mod_id: &str) -> Vec<u32> {
         resolve_default_force_components(&self.components_for(mod_id))
+    }
+
+    /// Which of `mod_ids` Force Default Selections skips, trims or cannot vouch for.
+    pub fn force_defaults_notice(&self, mod_ids: &[String]) -> ForceDefaultsNotice {
+        let mut notice = ForceDefaultsNotice::default();
+        for id in mod_ids {
+            let Some(m) = self
+                .mods
+                .iter()
+                .find(|m| m.get("id").and_then(|v| v.as_str()) == Some(id.as_str()))
+            else {
+                continue;
+            };
+            let name = m
+                .get("name")
+                .and_then(|v| v.as_str())
+                .unwrap_or(id)
+                .to_string();
+            let components = parse_mod_components(m);
+            let left_out = skipped_prompting_components(&components);
+            let entry = |components: Vec<u32>| ForceDefaultsNoticeMod {
+                id: id.clone(),
+                name: name.clone(),
+                components,
+            };
+            if !left_out.is_empty() {
+                if resolve_default_force_components(&components).is_empty() {
+                    notice.skipped.push(entry(left_out));
+                } else {
+                    notice.left_out.push(entry(left_out));
+                }
+            }
+            if m.get("prompt_scan").and_then(|v| v.as_str()) == Some("not_scanned") {
+                notice.unscanned.push(entry(Vec::new()));
+            }
+        }
+        notice
     }
 
     /// Build a lookup from WeiDU stems / folders / `tp2_aliases` → catalog id.
@@ -1189,6 +1247,46 @@ mod tests {
         }
         assert!(flagged_mods >= 5, "expected seeded reads_input flags in the embedded catalog");
     }
+    #[test]
+    fn force_defaults_notice_names_skipped_trimmed_and_unscanned_mods() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let ids = |v: &[&str]| v.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        let notice = bundle.force_defaults_notice(&ids(&[
+            "xpexchange",
+            "lighting_pack_ee",
+            "cdb",
+            "eet",
+            "not-in-catalog",
+        ]));
+        let names = |v: &[ForceDefaultsNoticeMod]| v.iter().map(|m| m.id.clone()).collect::<Vec<_>>();
+        assert_eq!(names(&notice.skipped), ["xpexchange"]);
+        assert_eq!(names(&notice.left_out), ["lighting_pack_ee"]);
+        assert_eq!(names(&notice.unscanned), ["cdb"]);
+        assert!(!notice.skipped[0].name.is_empty());
+        assert!(notice.left_out[0].components.contains(&200));
+    }
+
+    #[test]
+    fn force_defaults_notice_lists_exactly_the_six_unscanned_mods_in_the_catalog() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let all: Vec<String> = bundle
+            .mods
+            .iter()
+            .filter_map(|m| m.get("id").and_then(|v| v.as_str()).map(String::from))
+            .collect();
+        let mut unscanned: Vec<String> = bundle
+            .force_defaults_notice(&all)
+            .unscanned
+            .into_iter()
+            .map(|m| m.id)
+            .collect();
+        unscanned.sort();
+        assert_eq!(
+            unscanned,
+            ["amwimoen", "animate_dead_now", "cdb", "lca", "theundying", "vvebg"]
+        );
+    }
+
     #[test]
     fn installer_answered_prompts_stay_selected_after_full_scan_flags() {
         let bundle = CatalogBundle::load_embedded().unwrap();

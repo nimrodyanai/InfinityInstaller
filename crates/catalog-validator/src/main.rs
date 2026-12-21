@@ -138,6 +138,8 @@ struct ModEntry {
     tested_eet_version: Option<String>,
     #[serde(default)]
     notes: Option<String>,
+    #[serde(default)]
+    prompt_scan: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -578,6 +580,11 @@ fn validate_cmd(
 
 /// `reads_input` must be boolean, and no force-default selection may be flagged.
 fn check_prompt_flags(path: &Path, id: &str, value: &Value, findings: &mut Vec<Finding>) {
+    if let Some(scan) = value.get("prompt_scan") {
+        if scan.as_str() != Some("not_scanned") {
+            findings.push(error(path, "prompt_scan must be \"not_scanned\" when present"));
+        }
+    }
     if let Some(comps) = value.get("components").and_then(|v| v.as_array()) {
         for c in comps {
             if let Some(flag) = c.get("reads_input") {
@@ -1064,5 +1071,13 @@ mod tests {
         assert!(f.iter().any(|(l, m)| l == "warning" && m.contains("exactly_one")), "{f:?}");
         assert!(f.iter().any(|(l, m)| l == "warning" && m.contains("skips this mod")), "{f:?}");
         assert!(f.iter().all(|(l, _)| l != "error"));
+    }
+
+    #[test]
+    fn prompt_scan_marker_must_be_not_scanned() {
+        let ok = run(json!({"prompt_scan": "not_scanned", "components": []}));
+        assert!(ok.is_empty(), "{ok:?}");
+        let bad = run(json!({"prompt_scan": "scanned", "components": []}));
+        assert!(bad.iter().any(|(l, m)| l == "error" && m.contains("prompt_scan")), "{bad:?}");
     }
 }

@@ -854,6 +854,31 @@ button.linkish {
   margin: 0.2rem 0;
 }
 
+.force-defaults-notice {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  flex: 0 0 auto;
+}
+
+.force-defaults-notice p {
+  margin: 0 0 0.4rem;
+}
+
+.force-defaults-notice details {
+  margin-top: 0.2rem;
+}
+
+.force-defaults-notice summary {
+  cursor: pointer;
+}
+
+.force-defaults-notice h3 {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+}
+
 .reinstall-bulk {
   display: flex;
   flex-wrap: wrap;
