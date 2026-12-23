@@ -41,6 +41,15 @@ pub struct PromptRequest {
     pub silent: Duration,
 }
 
+/// What the user did with a raised prompt request.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PromptResponse {
+    /// "Keep waiting": hide the dialog and ask again after another full stall period of silence.
+    KeepWaiting,
+    /// An answer was typed; stop asking until WeiDU produces more output.
+    Answered,
+}
+
 pub struct SuperviseOptions<'a> {
     pub cancel: Option<&'a AtomicBool>,
     pub poll: Duration,
@@ -50,6 +59,8 @@ pub struct SuperviseOptions<'a> {
     /// `None` disables prompt detection.
     pub prompt_quiet: Option<Duration>,
     /// Raise a stall request after this much total silence. `None` disables.
+    /// Also the repeat period: after "Keep waiting" the request returns after this much
+    /// further silence (restarting from the dismissal), until output, an answer or exit.
     pub stall: Option<Duration>,
     /// How long to keep draining output after a kill before giving up on readers.
     pub kill_drain: Duration,
@@ -79,6 +90,10 @@ pub trait SuperviseSink {
     fn prompt(&mut self, req: PromptRequest);
     /// New output arrived (or the child ended) after a prompt request was raised.
     fn prompt_cleared(&mut self);
+    /// The user's reaction to a raised request, polled every tick (consumed when returned).
+    fn take_prompt_response(&mut self) -> Option<PromptResponse> {
+        None
+    }
 }
 
 #[derive(Debug)]
@@ -338,6 +353,7 @@ pub fn supervise_child<S: SuperviseSink>(
     let mut asm_err = LineAssembler::new();
     let mut last_output = Instant::now();
     let mut raised_seq: Option<u64> = None;
+    let mut snoozed_at: Option<Instant> = None;
     let mut aborted = false;
 
     let cancelled = |opts: &SuperviseOptions<'_>| {
@@ -351,10 +367,23 @@ pub fn supervise_child<S: SuperviseSink>(
             aborted = true;
             break;
         }
+        match st.sink.take_prompt_response() {
+            Some(PromptResponse::KeepWaiting) if raised_seq == Some(st.out_seq) => {
+                raised_seq = None;
+                snoozed_at = Some(Instant::now());
+            }
+            Some(PromptResponse::Answered) if raised_seq.is_some() || snoozed_at.is_some() => {
+                raised_seq = None;
+                snoozed_at = None;
+                st.answered_seq = Some(st.out_seq);
+            }
+            _ => {}
+        }
         match rx.recv_timeout(opts.poll) {
             Ok((stream, chunk)) => {
                 last_output = Instant::now();
                 st.out_seq += 1;
+                snoozed_at = None;
                 if raised_seq.take().is_some() {
                     st.sink.prompt_cleared();
                 }
@@ -381,6 +410,30 @@ pub fn supervise_child<S: SuperviseSink>(
                 }
                 let last_text = st.recent.last().cloned().unwrap_or_default();
                 let answered = st.answered_seq == Some(st.out_seq);
+                if let Some(at) = snoozed_at {
+                    let Some(period) = opts.stall else {
+                        continue;
+                    };
+                    if answered || at.elapsed() < period {
+                        continue;
+                    }
+                    snoozed_at = None;
+                    raised_seq = Some(st.out_seq);
+                    let prompt_like = !last_text.is_empty()
+                        && opts.prompt_quiet.is_some()
+                        && looks_like_input_prompt(&last_text);
+                    st.sink.prompt(PromptRequest {
+                        kind: if prompt_like {
+                            PromptKind::Prompt
+                        } else {
+                            PromptKind::Stall
+                        },
+                        text: last_text,
+                        recent: st.recent.clone(),
+                        silent,
+                    });
+                    continue;
+                }
                 let prompt_like = !answered
                     && !last_text.is_empty()
                     && opts.prompt_quiet.is_some_and(|q| silent >= q)
@@ -484,6 +537,12 @@ mod tests {
     #[derive(Default)]
     struct Rec {
         lines: Vec<String>,
+        line_times: Vec<Instant>,
+        prompt_times: Vec<Instant>,
+        /// Reaction to the n-th raised prompt; `default_response` once exhausted.
+        script: std::collections::VecDeque<Option<PromptResponse>>,
+        default_response: Option<PromptResponse>,
+        pending_response: Option<PromptResponse>,
         prompts: Vec<PromptRequest>,
         cleared: usize,
         stdin: Option<std::process::ChildStdin>,
@@ -494,6 +553,7 @@ mod tests {
     impl SuperviseSink for Rec {
         fn line(&mut self, line: &str) {
             self.lines.push(line.to_string());
+            self.line_times.push(Instant::now());
         }
         fn auto_answer(&mut self, line: &str) -> Option<String> {
             self.answers
@@ -510,9 +570,14 @@ mod tests {
         }
         fn prompt(&mut self, req: PromptRequest) {
             self.prompts.push(req);
+            self.prompt_times.push(Instant::now());
+            self.pending_response = self.script.pop_front().unwrap_or(self.default_response);
         }
         fn prompt_cleared(&mut self) {
             self.cleared += 1;
+        }
+        fn take_prompt_response(&mut self) -> Option<PromptResponse> {
+            self.pending_response.take()
         }
     }
 
@@ -684,6 +749,239 @@ mod tests {
         );
         assert!(sink.cleared >= 1, "output must clear the raised request");
         assert_eq!(sink.prompts[0].text, "started");
+    }
+
+    /// Run `script` under the supervisor and kill it after `run_for`.
+    #[cfg(unix)]
+    fn supervise_for(
+        script: &str,
+        run_for: Duration,
+        opts: SuperviseOptions<'_>,
+        sink: &mut Rec,
+    ) -> SuperviseOutcome {
+        let mut child = spawn(sh(script));
+        let _stdin = child.stdin.take();
+        let cancel = Arc::new(AtomicBool::new(false));
+        let flag = Arc::clone(&cancel);
+        let trigger = thread::spawn(move || {
+            thread::sleep(run_for);
+            flag.store(true, Ordering::SeqCst);
+        });
+        let opts = SuperviseOptions {
+            cancel: Some(cancel.as_ref()),
+            ..opts
+        };
+        let out = supervise_child(&mut child, &opts, sink).unwrap();
+        trigger.join().unwrap();
+        out
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn keep_waiting_then_silence_raises_again_each_period() {
+        let period = Duration::from_millis(400);
+        let mut sink = Rec {
+            default_response: Some(PromptResponse::KeepWaiting),
+            ..Default::default()
+        };
+        let started = Instant::now();
+        let out = supervise_for(
+            "echo started; sleep 600",
+            Duration::from_millis(2300),
+            SuperviseOptions {
+                stall: Some(period),
+                ..Default::default()
+            },
+            &mut sink,
+        );
+        assert!(out.aborted);
+        assert!(
+            sink.prompts.len() >= 4,
+            "expected a prompt per period, got {}",
+            sink.prompts.len()
+        );
+        assert!(sink.prompts.iter().all(|p| p.kind == PromptKind::Stall));
+        assert!(sink.prompts.iter().all(|p| p.text == "started"));
+        // Each re-raise waits a full period after the dismissal; no instant re-pop.
+        for pair in sink.prompt_times.windows(2) {
+            assert!(
+                pair[1] - pair[0] >= period - Duration::from_millis(60),
+                "re-raised after only {:?}",
+                pair[1] - pair[0]
+            );
+        }
+        assert!(sink.prompt_times[0] - started >= period - Duration::from_millis(60));
+        // Silence keeps growing: the reported silence is total, not since the dismissal.
+        assert!(sink.prompts[3].silent > sink.prompts[0].silent);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn keep_waiting_then_output_resets_the_timer() {
+        let period = Duration::from_millis(500);
+        let mut sink = Rec {
+            default_response: Some(PromptResponse::KeepWaiting),
+            ..Default::default()
+        };
+        supervise_for(
+            "echo first; sleep 0.8; echo tick; sleep 600",
+            Duration::from_millis(2300),
+            SuperviseOptions {
+                stall: Some(period),
+                ..Default::default()
+            },
+            &mut sink,
+        );
+        let tick_at = sink
+            .lines
+            .iter()
+            .position(|l| l.ends_with("tick"))
+            .map(|i| sink.line_times[i])
+            .expect("tick line");
+        let after: Vec<(&PromptRequest, Instant)> = sink
+            .prompts
+            .iter()
+            .zip(sink.prompt_times.iter().copied())
+            .filter(|(_, t)| *t > tick_at)
+            .collect();
+        assert!(!after.is_empty(), "silence after the output must raise again");
+        // Output restarted the whole silence timer, including the pending repeat.
+        assert!(
+            after[0].1 - tick_at >= period - Duration::from_millis(60),
+            "re-raised {:?} after output",
+            after[0].1 - tick_at
+        );
+        assert_eq!(after[0].0.text, "tick");
+        // A prompt before the output asked about `first`.
+        assert_eq!(sink.prompts[0].text, "first");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn answering_ends_the_timer_until_new_output() {
+        let mut sink = Rec {
+            script: [Some(PromptResponse::Answered)].into(),
+            ..Default::default()
+        };
+        supervise_for(
+            "echo started; sleep 600",
+            Duration::from_millis(2000),
+            SuperviseOptions {
+                stall: Some(Duration::from_millis(300)),
+                ..Default::default()
+            },
+            &mut sink,
+        );
+        assert_eq!(sink.prompts.len(), 1, "an answered prompt must not repeat");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn answer_after_keep_waiting_also_stops_repeats() {
+        let mut sink = Rec {
+            script: [
+                Some(PromptResponse::KeepWaiting),
+                Some(PromptResponse::Answered),
+            ]
+            .into(),
+            ..Default::default()
+        };
+        supervise_for(
+            "echo started; sleep 600",
+            Duration::from_millis(2200),
+            SuperviseOptions {
+                stall: Some(Duration::from_millis(300)),
+                ..Default::default()
+            },
+            &mut sink,
+        );
+        assert_eq!(sink.prompts.len(), 2, "no repeat after the answer");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn process_exit_ends_the_timer() {
+        let mut sink = Rec {
+            default_response: Some(PromptResponse::KeepWaiting),
+            ..Default::default()
+        };
+        let mut child = spawn(sh("echo started; sleep 0.9"));
+        let _stdin = child.stdin.take();
+        let opts = SuperviseOptions {
+            stall: Some(Duration::from_millis(300)),
+            ..Default::default()
+        };
+        let started = Instant::now();
+        let out = supervise_child(&mut child, &opts, &mut sink).unwrap();
+        assert_eq!(out.exit_code, Some(0));
+        assert!(started.elapsed() < Duration::from_secs(5));
+        let seen = sink.prompts.len();
+        assert!((1..=3).contains(&seen), "got {seen} prompts");
+        thread::sleep(Duration::from_millis(700));
+        assert_eq!(sink.prompts.len(), seen, "nothing may be raised after exit");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn keep_waiting_on_a_prompt_line_repeats_after_the_stall_period_not_instantly() {
+        let period = Duration::from_millis(900);
+        let mut sink = Rec {
+            default_response: Some(PromptResponse::KeepWaiting),
+            ..Default::default()
+        };
+        supervise_for(
+            "printf 'Enter a value (neutral=0.0):'; sleep 600",
+            Duration::from_millis(2600),
+            SuperviseOptions {
+                partial_flush: Duration::from_millis(100),
+                prompt_quiet: Some(Duration::from_millis(300)),
+                stall: Some(period),
+                ..Default::default()
+            },
+            &mut sink,
+        );
+        assert!(sink.prompts.len() >= 2, "got {}", sink.prompts.len());
+        assert!(sink.prompts.iter().all(|p| p.kind == PromptKind::Prompt));
+        assert!(sink.prompts[1].text.contains("neutral=0.0"));
+        let gap = sink.prompt_times[1] - sink.prompt_times[0];
+        assert!(
+            gap >= period - Duration::from_millis(60),
+            "prompt re-popped after {gap:?}"
+        );
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn keep_waiting_with_watchdog_off_stays_quiet() {
+        let mut sink = Rec {
+            default_response: Some(PromptResponse::KeepWaiting),
+            ..Default::default()
+        };
+        supervise_for(
+            "printf 'Enter a value (neutral=0.0):'; sleep 600",
+            Duration::from_millis(2000),
+            SuperviseOptions {
+                partial_flush: Duration::from_millis(100),
+                prompt_quiet: Some(Duration::from_millis(300)),
+                stall: None,
+                ..Default::default()
+            },
+            &mut sink,
+        );
+        assert_eq!(sink.prompts.len(), 1, "watchdog off means no repeat");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn watchdog_off_never_raises_stall() {
+        let mut sink = Rec::default();
+        supervise_for(
+            "echo started; sleep 600",
+            Duration::from_millis(1200),
+            SuperviseOptions::default(),
+            &mut sink,
+        );
+        assert!(sink.prompts.is_empty());
     }
 
     #[cfg(unix)]

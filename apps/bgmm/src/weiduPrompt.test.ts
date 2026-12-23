@@ -4,6 +4,7 @@ import {
   canUseNeutral,
   DEFAULT_STALL_MINUTES,
   formatSilence,
+  keepWaitingNote,
   neutralLine,
   normalizeStallMinutes,
   promptHeading,
@@ -42,6 +43,14 @@ assert.match(
   /silent for 3 min/,
 );
 assert.equal(formatSilence(30), "30 s");
+
+assert.match(keepWaitingNote(3), /another 3 minutes/);
+assert.match(keepWaitingNote(1), /another 1 minute\. /);
+assert.match(keepWaitingNote(3), /new output restarts that timer/);
+assert.match(keepWaitingNote(0), /watchdog is off/);
+assert.match(keepWaitingNote(0), /will not ask again/);
+assert.match(keepWaitingNote(Number.NaN), /another 3 minutes/);
+assert.match(keepWaitingNote(100000), /another 240 minutes/);
 
 assert.equal(normalizeStallMinutes(undefined), DEFAULT_STALL_MINUTES);
 assert.equal(normalizeStallMinutes(NaN), DEFAULT_STALL_MINUTES);

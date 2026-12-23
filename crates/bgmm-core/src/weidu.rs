@@ -32,7 +32,7 @@ use crate::paths::PortablePaths;
 use crate::tp2_components::filter_force_components_to_tp2;
 use crate::weidu_supervisor::{
     parse_neutral_default, prepare_command_for_tree_kill, supervise_child,
-    PromptKind, PromptRequest, SuperviseOptions, SuperviseSink,
+    PromptKind, PromptRequest, PromptResponse, SuperviseOptions, SuperviseSink,
 };
 use crate::weidulog::parse_weidu_log;
 
@@ -132,6 +132,8 @@ pub struct WeiduStdinSlot {
     pending_prompt: Mutex<Option<WeiduPromptEvent>>,
     stall_timeout: Mutex<Option<Duration>>,
     prompt_seq: AtomicU64,
+    /// Latest user reaction to a raised prompt, consumed by the supervisor loop.
+    prompt_response: Mutex<Option<PromptResponse>>,
 }
 
 impl WeiduStdinSlot {
@@ -197,6 +199,32 @@ impl WeiduStdinSlot {
         if let Some(sink) = sink {
             sink(Some(&event));
         }
+    }
+
+    /// "Keep waiting": hide the dialog and tell the supervisor to ask again after another
+    /// full stall period of silence. No-op when no dialog is up.
+    pub fn dismiss_prompt(&self) {
+        let had = self
+            .pending_prompt
+            .lock()
+            .ok()
+            .map(|g| g.is_some())
+            .unwrap_or(false);
+        if had {
+            self.set_prompt_response(PromptResponse::KeepWaiting);
+        }
+        self.clear_prompt();
+    }
+
+    fn set_prompt_response(&self, response: PromptResponse) {
+        if let Ok(mut g) = self.prompt_response.lock() {
+            *g = Some(response);
+        }
+    }
+
+    /// Consume the user's reaction to the raised prompt, if any.
+    pub fn take_prompt_response(&self) -> Option<PromptResponse> {
+        self.prompt_response.lock().ok().and_then(|mut g| g.take())
     }
 
     /// Hide the dialog. Typing stays armed until the answer is written or output resumes.
@@ -275,6 +303,7 @@ impl WeiduStdinSlot {
         // Consume the prompt arm until the next prompt-looking line.
         self.prompt_expected.store(false, Ordering::SeqCst);
         drop(g);
+        self.set_prompt_response(PromptResponse::Answered);
         self.clear_prompt();
         Ok(true)
     }
@@ -2050,6 +2079,10 @@ impl SuperviseSink for RunSink<'_> {
         if let Some(slot) = self.slot {
             slot.clear_prompt();
         }
+    }
+
+    fn take_prompt_response(&mut self) -> Option<PromptResponse> {
+        self.slot.and_then(WeiduStdinSlot::take_prompt_response)
     }
 }
 
@@ -5337,6 +5370,87 @@ mod tests {
         let log = events.lock().unwrap();
         assert!(log.first().unwrap().is_some(), "dialog raised");
         assert!(log.last().unwrap().is_none(), "dialog cleared after the answer");
+        let _ = fs::remove_dir_all(game);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn keep_waiting_through_the_slot_re_raises_the_dialog_after_the_stall_period() {
+        use crate::weidu_supervisor::{prepare_command_for_tree_kill, supervise_child};
+        use std::sync::atomic::AtomicBool;
+
+        let game = temp_dir().join(format!("bgmm-keepwait-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&game).unwrap();
+        let raised: Arc<Mutex<Vec<(Instant, bool)>>> = Arc::default();
+        let slot = WeiduStdinSlot::new();
+        let log = Arc::clone(&raised);
+        slot.set_prompt_sink(Some(Arc::new(move |e: Option<&WeiduPromptEvent>| {
+            log.lock().unwrap().push((Instant::now(), e.is_some()));
+        })));
+
+        let mut cmd = Command::new("sh");
+        cmd.arg("-c").arg("echo started; sleep 600");
+        prepare_command_for_tree_kill(&mut cmd);
+        let mut child = cmd
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .unwrap();
+        slot.set(child.stdin.take().unwrap());
+        let mut sink = RunSink {
+            on_line: None,
+            slot: Some(&slot),
+            local_stdin: None,
+            answers: UnattendedAnswerState,
+            interactive: false,
+            mod_id: "some_mod",
+            game_dir: &game,
+            tp2_rel: "some_mod/some_mod.tp2",
+            force_components: None,
+        };
+        let cancel = AtomicBool::new(false);
+        let period = Duration::from_millis(500);
+        let opts = SuperviseOptions {
+            cancel: Some(&cancel),
+            stall: Some(period),
+            ..SuperviseOptions::default()
+        };
+        let mut dismissed_at: Vec<Instant> = Vec::new();
+        let mut reraised_at: Vec<Instant> = Vec::new();
+        thread::scope(|scope| {
+            scope.spawn(|| {
+                // Dismiss twice, like a user clicking "Keep waiting" each time it appears.
+                for round in 0..3 {
+                    let deadline = Instant::now() + Duration::from_secs(5);
+                    while slot.pending_prompt().is_none() && Instant::now() < deadline {
+                        thread::sleep(Duration::from_millis(20));
+                    }
+                    let pending = slot.pending_prompt().expect("dialog raised");
+                    assert_eq!(pending.kind, "stall");
+                    if round > 0 {
+                        reraised_at.push(Instant::now());
+                    }
+                    if round < 2 {
+                        slot.dismiss_prompt();
+                        dismissed_at.push(Instant::now());
+                    }
+                }
+                cancel.store(true, Ordering::SeqCst);
+            });
+            let out = supervise_child(&mut child, &opts, &mut sink).unwrap();
+            assert!(out.aborted);
+        });
+        assert_eq!(dismissed_at.len(), 2);
+        for (d, r) in dismissed_at.iter().zip(&reraised_at) {
+            assert!(
+                *r - *d >= period - Duration::from_millis(80),
+                "dialog came back {:?} after Keep waiting",
+                *r - *d
+            );
+        }
+        let events = raised.lock().unwrap();
+        assert!(events.iter().filter(|(_, shown)| *shown).count() >= 3);
         let _ = fs::remove_dir_all(game);
     }
 }

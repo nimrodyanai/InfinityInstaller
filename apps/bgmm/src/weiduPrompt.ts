@@ -26,6 +26,16 @@ export function normalizeStallMinutes(value: number | null | undefined): number 
   return Math.min(whole, MAX_STALL_MINUTES);
 }
 
+/** What "Keep waiting" does next, for the dialog hint. `0` means the watchdog is off. */
+export function keepWaitingNote(stallMinutes: number): string {
+  const minutes = normalizeStallMinutes(stallMinutes);
+  if (minutes === 0) {
+    return "Keep waiting hides this. The stall watchdog is off, so it will not ask again unless WeiDU prints more output and stops again.";
+  }
+  const unit = minutes === 1 ? "minute" : "minutes";
+  return `Keep waiting hides this and asks again if WeiDU is still silent after another ${minutes} ${unit}. Any new output restarts that timer.`;
+}
+
 export function promptHeading(event: WeiduPromptEvent, modLabel: string): string {
   return event.kind === "stall"
     ? `WeiDU has been silent for ${formatSilence(event.silent_secs)}`
