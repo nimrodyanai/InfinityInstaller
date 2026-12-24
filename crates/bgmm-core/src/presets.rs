@@ -425,6 +425,19 @@ mod tests {
     }
 
     #[test]
+    fn ppk_is_never_offered_or_preset() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        assert!(!bundle.has_mod_id("ppk"), "ppk (clobbers STATDESC.2DA) is excluded");
+        for preset in builtin_presets() {
+            assert!(
+                !preset.mod_ids.iter().any(|id| id == "ppk"),
+                "preset {} must not contain ppk",
+                preset.id
+            );
+        }
+    }
+
+    #[test]
     fn maximum_is_largest_conflict_free_preset() {
         let presets = builtin_presets();
         let maximum = presets.iter().find(|p| p.id == "maximum").unwrap();

@@ -8,18 +8,18 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 
 | Metric | Value |
 | --- | --- |
-| Mods | 726 |
+| Mods | 725 |
 | Errors | 0 |
 | Warnings | 8 |
 | Sources missing SHA-256 | 0 |
 | Bundle | `catalog/dist/catalog.v1.json` |
-| Bundle SHA-256 | `a7584729ee3d419eb668223e837121489e4347afd9dc71fed83d14cfa64b134e` |
+| Bundle SHA-256 | `513633e8cfb08d48e107259e68b0f2aa412cad89c69c6d83eb87c69ab12c2285` |
 
 ## Publisher coverage
 
 - `artisan`: 21
 - `g3`: 79
-- `indie_github`: 423
+- `indie_github`: 422
 - `ppg`: 28
 - `shs`: 115
 - `weasel`: 60
