@@ -68,6 +68,7 @@
   "tested_eet_version": "v15.0",
   "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
   "tp2_aliases": [
-    "mur_neth"
+    "mur_neth",
+    "mur'neth"
   ]
 }

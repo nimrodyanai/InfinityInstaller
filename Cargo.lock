@@ -198,6 +198,7 @@ dependencies = [
 name = "bgmm-core"
 version = "0.1.0"
 dependencies = [
+ "bzip2",
  "chrono",
  "clap",
  "flate2",
