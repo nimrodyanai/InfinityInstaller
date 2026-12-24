@@ -20,6 +20,7 @@ pub mod game;
 pub mod link_health;
 pub mod local_pins;
 pub mod logging;
+pub mod memory;
 pub mod net_guard;
 pub mod path_guard;
 pub mod paths;
@@ -86,8 +87,7 @@ pub use weidu::{
     eet_bgee_fixpack_preflight_decision, eet_sod_preflight_decision, install_mods,
     install_mods_resuming, mod_needs_bgee_path, resolve_eet_bgee_path, skip_resume_prepared_ids,
     uninstall_mods, weidu_extra_args_for_mod, EetBgeeFixpackPreflight, EetSodPreflight,
-    InstallFailure, InstallRunResult, InstalledEvidence, UninstallRunResult, WeiduPromptEvent, WeiduStdinSlot,
-    DLCMERGER_MOD_ID,
-    EEFIXPACK_MOD_ID, EET_SOD_MOVIE_MARKER,
+    InstallFailure, InstallRunResult, InstalledEvidence, MemoryWaitEvent, UninstallRunResult,
+    WeiduPromptEvent, WeiduStdinSlot, DLCMERGER_MOD_ID, EEFIXPACK_MOD_ID, EET_SOD_MOVIE_MARKER,
 };
 pub use weidulog::{InstalledComponent, WeiduLogSnapshot};

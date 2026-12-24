@@ -23,6 +23,7 @@ use bgmm_core::link_health::{
     BrokenLinkReportResult, LinkHealthSnapshot,
 };
 use bgmm_core::logging::{self, Logger};
+use bgmm_core::memory::MemoryWaitChoice;
 use bgmm_core::paths::PortablePaths;
 use bgmm_core::profile::{
     plan_destination_changes, scan_destinations, ChangePlan, ChangeSelection, DestinationScan,
@@ -37,8 +38,8 @@ use bgmm_core::snapshot::{
     restore_latest_snapshot, restore_snapshot, DiskSpaceReport, SnapshotInfo,
 };
 use bgmm_core::weidu::{
-    install_mods_resuming, uninstall_mods, InstallRunResult, UninstallRunResult, WeiduPromptEvent,
-    WeiduStdinSlot,
+    install_mods_resuming, uninstall_mods, InstallRunResult, MemoryWaitEvent, UninstallRunResult,
+    WeiduPromptEvent, WeiduStdinSlot,
 };
 use bgmm_core::weidulog::InstalledComponent;
 use serde::Serialize;
@@ -551,6 +552,19 @@ async fn weidu_smoke(
             },
         )));
     }
+    {
+        let memory_app = app.clone();
+        state.weidu_stdin.set_memory_sink(Some(Arc::new(
+            move |event: Option<&MemoryWaitEvent>| match event {
+                Some(e) => {
+                    let _ = memory_app.emit("weidu-memory-wait", e);
+                }
+                None => {
+                    let _ = memory_app.emit("weidu-memory-wait-clear", ());
+                }
+            },
+        )));
+    }
     // Fresh cancel flag for this invoke (UI may set it mid-run via request_install_abort).
     state.install_cancel.store(false, Ordering::SeqCst);
     let force_defaults = cfg.force_default_selections;
@@ -611,6 +625,9 @@ async fn weidu_smoke(
 fn request_install_abort(state: State<'_, AppState>) -> Result<(), String> {
     state.install_cancel.store(true, Ordering::SeqCst);
     state.weidu_stdin.clear_prompt();
+    state
+        .weidu_stdin
+        .answer_memory_wait(MemoryWaitChoice::Abort);
     state.logger.info(
         "Install Abort requested — stopping downloads and killing any running WeiDU process (it may be blocked on a prompt); remaining mods are skipped.",
     );
@@ -636,6 +653,27 @@ fn get_pending_weidu_prompt(state: State<'_, AppState>) -> Option<WeiduPromptEve
 #[tauri::command]
 fn dismiss_weidu_prompt(state: State<'_, AppState>) {
     state.weidu_stdin.dismiss_prompt();
+}
+
+#[tauri::command]
+fn get_pending_memory_wait(state: State<'_, AppState>) -> Option<MemoryWaitEvent> {
+    state.weidu_stdin.pending_memory_wait()
+}
+
+/// `keep_waiting` | `continue_anyway` | `abort`
+#[tauri::command]
+fn answer_memory_wait(state: State<'_, AppState>, choice: String) -> Result<(), String> {
+    let parsed = match choice.as_str() {
+        "keep_waiting" => MemoryWaitChoice::KeepWaiting,
+        "continue_anyway" => MemoryWaitChoice::ContinueAnyway,
+        "abort" => MemoryWaitChoice::Abort,
+        other => return Err(format!("unknown memory-wait choice: {other}")),
+    };
+    if parsed == MemoryWaitChoice::Abort {
+        state.install_cancel.store(true, Ordering::SeqCst);
+    }
+    state.weidu_stdin.answer_memory_wait(parsed);
+    Ok(())
 }
 
 #[tauri::command]
@@ -1035,6 +1073,8 @@ pub fn run() {
             get_pending_weidu_prompt,
             force_defaults_notice,
             dismiss_weidu_prompt,
+            get_pending_memory_wait,
+            answer_memory_wait,
             install_failure_skip_mods,
             open_mod_download_page_cmd,
             import_browser_mod_archive,

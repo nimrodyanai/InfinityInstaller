@@ -151,6 +151,8 @@ struct ModEntry {
     prompt_scan: Option<String>,
     #[serde(default)]
     weapprof_2da: Option<String>,
+    #[serde(default)]
+    isolate_components: Option<bool>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -396,6 +398,11 @@ fn validate_cmd(
         }
 
         check_prompt_flags(path, id, value, &mut findings);
+        if let Some(flag) = value.get("isolate_components") {
+            if !flag.is_boolean() {
+                findings.push(error(path, "isolate_components must be a boolean"));
+            }
+        }
 
         let raw = fs::read_to_string(path)?;
         if raw.to_ascii_lowercase().contains("sha1") && !raw.to_ascii_lowercase().contains("sha256")
