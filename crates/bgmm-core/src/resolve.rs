@@ -357,6 +357,26 @@ pub fn blocking_mod_id(analysis: &SelectionAnalysis) -> Option<&str> {
         .map(|c| c.left_mod.as_str())
 }
 
+/// Why a dependent was dropped by an install-failure **Skip**.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SkipCascadeReason {
+    /// The dependent that was skipped.
+    pub mod_id: String,
+    pub rule_id: String,
+    /// Catalog ids of which at least one had to be available (`any_of`).
+    pub missing_any_of: Vec<String>,
+    /// Targets from `missing_any_of` that were themselves part of this skip set.
+    pub skipped_targets: Vec<String>,
+    pub reason: String,
+}
+
+/// Skip ids (failed mod first) plus one reason per cascaded dependent.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct InstallFailureSkipPlan {
+    pub skip_ids: Vec<String>,
+    pub cascaded: Vec<SkipCascadeReason>,
+}
+
 /// Mods in `pending` that (transitively) require `skip_root` via catalog `requires`
 /// rules, for install-failure **Skip**. Alternatives in `any_of` that remain in
 /// `available` (already installed / still pending and not skipped) keep the subject.
@@ -368,15 +388,22 @@ pub fn install_failure_skip_set(
     available: &[String],
     game: Option<&str>,
 ) -> Result<Vec<String>> {
+    Ok(install_failure_skip_plan(skip_root, pending, available, game)?.skip_ids)
+}
+
+/// Same as [`install_failure_skip_set`], with the rule and targets behind every cascade.
+pub fn install_failure_skip_plan(
+    skip_root: &str,
+    pending: &[String],
+    available: &[String],
+    game: Option<&str>,
+) -> Result<InstallFailureSkipPlan> {
     let bundle = CatalogBundle::load_embedded()?;
     let rules = load_rules(&bundle)?;
     let pending_set: HashSet<String> = pending.iter().cloned().collect();
     let mut skip: HashSet<String> = HashSet::new();
-    if pending_set.contains(skip_root) || skip_root == "weidu" {
-        skip.insert(skip_root.to_string());
-    } else {
-        skip.insert(skip_root.to_string());
-    }
+    skip.insert(skip_root.to_string());
+    let mut cascaded: Vec<SkipCascadeReason> = Vec::new();
 
     let mut changed = true;
     while changed {
@@ -397,6 +424,18 @@ pub fn install_failure_skip_set(
             let satisfied = r.any_of.iter().any(|t| avail.contains(t));
             if !satisfied {
                 skip.insert(r.subject.clone());
+                cascaded.push(SkipCascadeReason {
+                    mod_id: r.subject.clone(),
+                    rule_id: r.id.clone(),
+                    missing_any_of: r.any_of.clone(),
+                    skipped_targets: r
+                        .any_of
+                        .iter()
+                        .filter(|t| skip.contains(*t))
+                        .cloned()
+                        .collect(),
+                    reason: r.reason.clone(),
+                });
                 changed = true;
             }
         }
@@ -411,7 +450,11 @@ pub fn install_failure_skip_set(
             out[1..].sort();
         }
     }
-    Ok(out)
+    cascaded.sort_by(|a, b| a.mod_id.cmp(&b.mod_id).then_with(|| a.rule_id.cmp(&b.rule_id)));
+    Ok(InstallFailureSkipPlan {
+        skip_ids: out,
+        cascaded,
+    })
 }
 
 fn load_rules(bundle: &CatalogBundle) -> Result<RuleSet> {

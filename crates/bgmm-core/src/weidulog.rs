@@ -29,7 +29,7 @@ pub struct WeiduLogSnapshot {
 /// Parse a WeiDU.log. Typical line:
 /// `~cdtweaks/setup-cdtweaks.tp2~ #0 #1010 // More Interjections`
 pub fn parse_weidu_log(path: &Path) -> Result<WeiduLogSnapshot> {
-    let text = fs::read_to_string(path)?;
+    let text = read_weidu_log_text(path)?;
     let re = Regex::new(
         r"(?i)^~([^~]+\.tp2)~ #\s*(\d+)\s*#\s*(\d+)\s*(?://\s*(.*))?$",
     )
@@ -78,6 +78,26 @@ pub fn parse_weidu_log(path: &Path) -> Result<WeiduLogSnapshot> {
     })
 }
 
+/// Read WeiDU.log without requiring valid UTF-8.
+///
+/// WeiDU copies component titles from each mod's `.tra` verbatim, so one mod in a
+/// native code page (Latin-1, cp1252, cp1250, ...) makes the whole file invalid
+/// UTF-8. A strict read would then drop every line, including `~EET/EET.TP2~`.
+/// Invalid files are decoded byte-per-char (Latin-1): tp2 paths are ASCII, and
+/// titles are display-only. A leading UTF-8 BOM is removed.
+pub fn read_weidu_log_text(path: &Path) -> Result<String> {
+    let bytes = fs::read(path)?;
+    Ok(decode_weidu_log_bytes(&bytes))
+}
+
+pub fn decode_weidu_log_bytes(bytes: &[u8]) -> String {
+    let bytes = bytes.strip_prefix(&[0xEF, 0xBB, 0xBF]).unwrap_or(bytes);
+    match std::str::from_utf8(bytes) {
+        Ok(text) => text.to_string(),
+        Err(_) => bytes.iter().map(|&b| b as char).collect(),
+    }
+}
+
 /// Derive a WeiDU mod id from a tp2 path (`FOLDER/setup-foo.tp2` → `foo`).
 pub fn mod_id_from_tp2(tp2: &str) -> String {
     let lower = tp2.replace('\\', "/").to_ascii_lowercase();
@@ -122,6 +142,21 @@ mod tests {
         assert_eq!(snap.components[1].component, 1010);
         assert_eq!(tp2_folder(r"CDLORE\CDLORE.TP2").as_deref(), Some("cdlore"));
         assert_eq!(mod_id_from_tp2(r"CD_APPRAISER\CD_APPRAISER.TP2"), "cd_appraiser");
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn non_utf8_log_still_parses_every_line() {
+        let dir = temp_dir().join(format!("bgmm-log-bytes-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("WeiDU.log");
+        let mut bytes = b"\xEF\xBB\xBF// header\r\n~EET\\EET.TP2~ #0 #0 // EET core\r\n".to_vec();
+        bytes.extend_from_slice(b"~FRENCH\\FRENCH.TP2~ #1 #0 // Fran\xE7ais \xE9dition\r\n");
+        bytes.extend_from_slice(b"~ISRA\\SETUP-ISRA.TP2~ #0 #0 // Isra\r\n");
+        fs::write(&path, bytes).unwrap();
+        let snap = parse_weidu_log(&path).unwrap();
+        let ids: Vec<&str> = snap.components.iter().map(|c| c.mod_id.as_str()).collect();
+        assert_eq!(ids, ["eet", "french", "isra"]);
         let _ = fs::remove_dir_all(dir);
     }
 }

@@ -28,7 +28,7 @@ use bgmm_core::profile::{
     plan_destination_changes, scan_destinations, ChangePlan, ChangeSelection, DestinationScan,
 };
 use bgmm_core::resolve::{
-    analyze_selection, install_failure_skip_set, resolve_conflict_step, ConflictDecision,
+    analyze_selection, install_failure_skip_plan, resolve_conflict_step, ConflictDecision,
     SelectionAnalysis,
 };
 use bgmm_core::review::{self, ReviewSubmission, SubmitReviewResult};
@@ -700,19 +700,28 @@ fn install_failure_skip_mods(
     available_mod_ids: Vec<String>,
     game: Option<String>,
 ) -> Result<Vec<String>, String> {
-    let skip_ids = install_failure_skip_set(
+    let plan = install_failure_skip_plan(
         &skip_mod_id,
         &pending_mod_ids,
         &available_mod_ids,
         game.as_deref(),
     )
     .map_err(map_err)?;
+    let skip_ids = plan.skip_ids;
     let skip_set: HashSet<&str> = skip_ids.iter().map(|s| s.as_str()).collect();
     let remaining: Vec<String> = pending_mod_ids
         .into_iter()
         .filter(|id| !skip_set.contains(id.as_str()))
         .collect();
     bgmm_core::logging::log_install_skip(state.logger.as_ref(), &skip_ids, &remaining);
+    for r in &plan.cascaded {
+        state.logger.warn(&bgmm_core::logging::format_skip_cascade_log(
+            &r.mod_id,
+            &r.rule_id,
+            &r.missing_any_of,
+            &r.skipped_targets,
+        ));
+    }
     Ok(skip_ids)
 }
 
