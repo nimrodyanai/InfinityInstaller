@@ -27,6 +27,7 @@ thiserror = "1"
 ureq = { version = "2.12", features = ["json"] }
 uuid = { version = "1", features = ["v4", "serde"] }
 walkdir = "2.5"
+xz2 = "0.1.7"
 zip = "2"
 
 [target.'cfg(unix)'.dependencies]

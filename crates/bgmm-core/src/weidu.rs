@@ -1421,17 +1421,19 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
         || lower.contains("not a 7z sfx")
         || lower.contains("wrong archive type")
         || lower.contains("library extract refused")
+        || lower.contains("7-zip data unpacker")
         || (lower.contains("self-extracting exe was not executed")
             && lower.contains("library extract"))
+        || (lower.contains("exe was not spawned") && lower.contains("7-zip"))
     {
         // Must run before the generic download branch: error paths often include
         // `mods-download/` which would otherwise look like a network failure.
         (
             "extract",
             vec![
-                "This pin is a Windows PE/MZ executable (installer or non-7z self-extractor), not a library-extractable zip/7z/tar.gz archive.".into(),
-                "Infinity Installer never spawns arbitrary .exe installers. Prefer an official zip/7z/tar.gz asset (same approach as EET’s lin-*.zip).".into(),
-                "After the catalog pin is updated to a library-extractable archive, delete the cached .exe under the Mod download library (or Active copy mods-download/) and retry.".into(),
+                "This pin is a Windows PE/MZ archive (SFX, NSIS, or zip-wrapped installer). Infinity Installer opens it as data with the catalog-pinned 7-Zip tool and never spawns the downloaded .exe.".into(),
+                "Only the reviewed catalog SHA-256 may reach 7-Zip. Local or trust-on-first-use pins are refused for these archives.".into(),
+                "If 7-Zip rejected the listing (path traversal, symlink, hardlink, or size cap), the archive was not staged. Report the catalog pin rather than executing the file.".into(),
                 "Skip this mod (and dependents) to continue the rest of the install, or Abort to stop.".into(),
             ],
         )
@@ -4948,11 +4950,10 @@ mod tests {
             .iter()
             .any(|s| s.to_ascii_lowercase().contains("never spawn")
                 || s.to_ascii_lowercase().contains("pe/mz")));
-        assert!(f_pe
-            .suggestions
-            .iter()
-            .any(|s| s.to_ascii_lowercase().contains("zip/7z")
-                || s.to_ascii_lowercase().contains("tar.gz")));
+        assert!(f_pe.suggestions.iter().any(|s| {
+            let l = s.to_ascii_lowercase();
+            l.contains("7-zip") || l.contains("catalog sha-256")
+        }));
 
         let f4 = classify_install_failure(&waf, "alabastersands");
         assert!(!f4.antivirus);

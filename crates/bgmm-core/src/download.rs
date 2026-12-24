@@ -130,6 +130,10 @@ pub struct DownloadSource {
     pub sha256: String,
     /// Catalog-pinned SHA-256 of the extracted WeiDU (or other tool) binary.
     pub binary_sha256: Option<String>,
+    /// Catalog-pinned SHA-256 of Windows `7z.dll` next to `7z.exe`.
+    pub dll_sha256: Option<String>,
+    /// Catalog-pinned SHA-256 of a PE/NSIS `.exe` wrapped inside a zip (Kitanya).
+    pub nested_sfx_sha256: Option<String>,
     pub size_bytes: Option<u64>,
     pub platform_filter: Vec<String>,
     pub asset_glob: Option<String>,
@@ -247,6 +251,17 @@ fn parse_source(src: &Value) -> Result<DownloadSource> {
         Some(raw) => Some(parse_hex_sha256(raw, &format!("binary_sha256 for {url}"))?),
         None => None,
     };
+    let dll_sha256 = match src.get("dll_sha256").and_then(|v| v.as_str()) {
+        Some(raw) => Some(parse_hex_sha256(raw, &format!("dll_sha256 for {url}"))?),
+        None => None,
+    };
+    let nested_sfx_sha256 = match src.get("nested_sfx_sha256").and_then(|v| v.as_str()) {
+        Some(raw) => Some(parse_hex_sha256(
+            raw,
+            &format!("nested_sfx_sha256 for {url}"),
+        )?),
+        None => None,
+    };
     let platform_filter = src
         .get("platform_filter")
         .and_then(|v| v.as_array())
@@ -265,6 +280,8 @@ fn parse_source(src: &Value) -> Result<DownloadSource> {
             .map(|s| s.to_string()),
         sha256,
         binary_sha256,
+        dll_sha256,
+        nested_sfx_sha256,
         size_bytes: src.get("size_bytes").and_then(|v| v.as_u64()),
         platform_filter,
         asset_glob: src
@@ -390,7 +407,14 @@ fn ranked_mod_download_sources(
                 .map(|s| s.platform_filter.clone())
                 .unwrap_or_default();
             if let Some(pin) = store.find_for_mod(mod_id, &filter) {
-                if !pin.sha256.is_empty() {
+                let catalog_only = ranked
+                    .first()
+                    .map(crate::sevenzip::source_requires_catalog_sha_only)
+                    .unwrap_or(false);
+                if catalog_only {
+                    // PE/SFX and zip-wrapped NSIS archives may only be opened after the
+                    // reviewed catalog SHA-256 matches. Ignore local/TOFU overlays.
+                } else if !pin.sha256.is_empty() {
                     if let Some(first) = ranked.first_mut() {
                         apply_local_pin_to_download_source(first, pin);
                     }
@@ -441,6 +465,26 @@ fn apply_local_pin_to_download_source(source: &mut DownloadSource, pin: &LocalSo
     }
 }
 
+pub(crate) fn catalog_tool_source(bundle: &CatalogBundle, tool_id: &str) -> Result<DownloadSource> {
+    tool_sources(bundle, tool_id)
+}
+
+pub(crate) fn source_filename(source: &DownloadSource) -> String {
+    filename_for(source)
+}
+
+pub(crate) fn verify_archive_sha256(path: &Path, expected: &str) -> Result<()> {
+    verify_sha256(path, expected)
+}
+
+pub(crate) fn extract_sevenz_library(archive: &Path, dest: &Path) -> Result<()> {
+    extract_sevenz(archive, dest)
+}
+
+pub(crate) fn extract_zip_archive(archive: &Path, dest: &Path) -> Result<()> {
+    extract_zip_like(archive, dest)
+}
+
 fn tool_sources(bundle: &CatalogBundle, tool_id: &str) -> Result<DownloadSource> {
     let tools = bundle
         .tools
@@ -466,6 +510,7 @@ fn extension_for_archive_type(archive_type: Option<&str>) -> &'static str {
         Some("iemod") => "iemod",
         Some("tar_gz") | Some("tgz") => "tar.gz",
         Some("7z") => "7z",
+        Some("tar_xz") | Some("txz") => "tar.xz",
         Some("rar") => "rar",
         Some("sfx_exe") => "exe",
         // Prefer an archive-like suffix over opaque `.bin` when the catalog omits type.
@@ -607,7 +652,7 @@ pub fn sha256_file(path: &Path) -> Result<String> {
     Ok(hex::encode(hasher.finalize()))
 }
 
-fn verify_sha256(path: &Path, expected: &str) -> Result<()> {
+pub(crate) fn verify_sha256(path: &Path, expected: &str) -> Result<()> {
     let actual = sha256_file(path)?;
     if actual != expected {
         return Err(BgmmError::msg(format!(
@@ -1275,6 +1320,10 @@ pub fn ensure_downloaded_for_mod(
     mod_id: &str,
     hooks: ProgressHooks<'_>,
 ) -> Result<(PathBuf, PrepareStep)> {
+    // PE/SFX and nested NSIS wrappers: catalog SHA only — no GitHub local-pin refresh.
+    if crate::sevenzip::source_requires_catalog_sha_only(source) {
+        return ensure_downloaded_inner(downloads_dir, source, logger, progress_label, None, hooks);
+    }
     let ctx = GithubPinRefreshCtx { paths, mod_id };
     ensure_downloaded_inner(
         downloads_dir,
@@ -1489,6 +1538,12 @@ fn extract_zip_like(archive: &Path, dest: &Path) -> Result<()> {
             fs::create_dir_all(&out)?;
             continue;
         }
+        if entry.is_symlink() {
+            return Err(BgmmError::msg(format!(
+                "zip entry is a symlink (rejected) in {}",
+                archive.display()
+            )));
+        }
         if let Some(parent) = out.parent() {
             fs::create_dir_all(parent)?;
         }
@@ -1592,33 +1647,52 @@ fn looks_like_pe_mz(archive: &Path) -> bool {
     matches!(f.read(&mut hdr), Ok(2) if &hdr == b"MZ")
 }
 
-/// Extract self-extracting archives via **library** 7z parse only.
+/// Extract self-extracting archives as data. Never `Command::new(archive)`.
 ///
-/// Residual risk: catalog `sfx_exe` sources that are not valid 7z SFX payloads
-/// cannot be extracted (we never `Command::new(archive)`). Prefer zip/7z in catalog.
+/// Zip-with-stub payloads (Redemption) unpack with the zip crate. RAR/NSIS/PE
+/// payloads require [`extract_archive_for_source`] and the catalog-pinned 7-Zip.
 fn extract_sfx_exe(archive: &Path, dest: &Path, logger: &Logger) -> Result<()> {
     logger.info(&format!(
-        "Extracting SFX via 7z library parse (no process execution): {}",
+        "Extracting SFX as data (no process execution): {}",
         archive.display()
     ));
-    extract_sevenz(archive, dest).map_err(|e| {
-        let base = e.to_string();
-        if looks_like_pe_mz(archive) {
-            BgmmError::msg(format!(
-                "wrong archive type: {} is a PE/MZ executable, not a 7z SFX payload \
-                 (library extract refused; exe was not spawned). \
-                 Re-pin the catalog source to an official zip/7z/tar.gz asset \
-                 (example: EET uses lin-EET-v15.0.zip; bg1npcmusic uses lin-bg1npcmusic-v6.tar.gz). \
-                 Underlying: {base}",
-                archive.display()
-            ))
-        } else {
-            BgmmError::msg(format!(
-                "{base}; self-extracting exe was not executed (library extract only). \
-                 Re-pin as zip/7z/tar.gz if this archive is not a 7z SFX payload."
-            ))
-        }
-    })
+    if crate::sevenzip::zip_payload_is_mod_tree(archive)? {
+        return extract_zip_like(archive, dest);
+    }
+    if extract_sevenz(archive, dest).is_ok() {
+        return Ok(());
+    }
+    let pe = looks_like_pe_mz(archive);
+    Err(BgmmError::msg(format!(
+        "PE/SFX archive {} requires the catalog-pinned 7-Zip data unpacker \
+         (exe was not spawned{}). Pass a verified catalog SHA-256 pin; local pins are refused.",
+        archive.display(),
+        if pe { "; PE/MZ" } else { "" }
+    )))
+}
+
+/// Extract a catalog mod archive. PE/SFX and zip-wrapped NSIS use the pinned 7-Zip path.
+pub fn extract_archive_for_source(
+    archive: &Path,
+    source: &DownloadSource,
+    dest: &Path,
+    sevenzip: Option<&crate::sevenzip::VerifiedSevenZip>,
+    logger: &Logger,
+) -> Result<()> {
+    verify_sha256(archive, &source.sha256)?;
+    if crate::sevenzip::source_requires_catalog_sha_only(source)
+        || source.nested_sfx_sha256.is_some()
+    {
+        return crate::sevenzip::extract_pe_archive(
+            archive,
+            dest,
+            &source.sha256,
+            source.nested_sfx_sha256.as_deref(),
+            sevenzip,
+            logger,
+        );
+    }
+    extract_archive(archive, source.archive_type.as_deref(), dest, logger)
 }
 
 pub fn extract_archive(
@@ -1640,6 +1714,7 @@ pub fn extract_archive(
     match inferred.as_str() {
         "zip" | "iemod" => extract_zip_like(archive, dest)?,
         "tar_gz" | "tgz" | "gz" => extract_tar_gz(archive, dest)?,
+        "tar_xz" | "txz" => crate::sevenzip::extract_tar_xz_archive(archive, dest)?,
         "7z" => extract_sevenz(archive, dest)?,
         "sfx_exe" | "exe" => extract_sfx_exe(archive, dest, logger)?,
         other => {
@@ -2263,7 +2338,7 @@ pub fn prepare_one_mod(
             hooks,
         ) {
             Ok((path, step)) => {
-                if idx > 0 {
+                if idx > 0 && !crate::sevenzip::source_requires_catalog_sha_only(source) {
                     let _ = commit_clean_host_local_pin(
                         paths, mod_id, &primary, source, logger, on_line,
                     );
@@ -2336,12 +2411,19 @@ pub fn prepare_one_mod(
 
     let extract_dir = staging_root.join(mod_id);
     emit_line(on_line, logger, &format!("Extracting `{mod_id}`…"));
-    if let Err(e) = extract_archive(
-        &archive,
-        source.archive_type.as_deref(),
-        &extract_dir,
-        logger,
-    ) {
+    let sevenzip = if crate::sevenzip::source_may_need_sevenzip(&source) {
+        // Redemption-style zip-with-stub can unpack without 7-Zip; still pin-check
+        // the tool when the payload is RAR/NSIS or a nested PE.
+        match crate::sevenzip::zip_payload_is_mod_tree(&archive) {
+            Ok(true) => None,
+            _ => Some(crate::sevenzip::ensure_sevenzip_tool(paths, logger, hooks)?),
+        }
+    } else {
+        None
+    };
+    if let Err(e) =
+        extract_archive_for_source(&archive, &source, &extract_dir, sevenzip.as_ref(), logger)
+    {
         crate::logging::log_prepare_phase_failure(logger, "extract", mod_id, &e.to_string());
         return Err(e);
     }
@@ -2854,6 +2936,8 @@ mod tests {
             archive_type: Some("zip".into()),
             sha256: sha,
             binary_sha256: None,
+            dll_sha256: None,
+            nested_sfx_sha256: None,
             size_bytes: Some(22),
             platform_filter: vec![],
             asset_glob: None,
@@ -2921,6 +3005,8 @@ mod tests {
             archive_type: Some("zip".into()),
             sha256: sha.clone(),
             binary_sha256: None,
+            dll_sha256: None,
+            nested_sfx_sha256: None,
             size_bytes: Some(body.len() as u64),
             platform_filter: vec![],
             asset_glob: None,
@@ -3401,6 +3487,8 @@ mod tests {
             archive_type: Some("zip".into()),
             sha256: "dd7d2d5b6d660f6bb392c7241270516c5f664b50fd478a96d03dda3a1edeafbc".into(),
             binary_sha256: None,
+            dll_sha256: None,
+            nested_sfx_sha256: None,
             size_bytes: Some(16286597),
             platform_filter: vec![],
             asset_glob: None,
@@ -3435,6 +3523,8 @@ mod tests {
             archive_type: Some("zip".into()),
             sha256: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb".into(),
             binary_sha256: None,
+            dll_sha256: None,
+            nested_sfx_sha256: None,
             size_bytes: None,
             platform_filter: vec![],
             asset_glob: None,
@@ -3460,6 +3550,8 @@ mod tests {
             archive_type: Some("zip".into()),
             sha256: "dd7d2d5b6d660f6bb392c7241270516c5f664b50fd478a96d03dda3a1edeafbc".into(),
             binary_sha256: None,
+            dll_sha256: None,
+            nested_sfx_sha256: None,
             size_bytes: Some(16_286_597),
             platform_filter: vec![],
             asset_glob: None,
@@ -3574,6 +3666,8 @@ mod tests {
             archive_type: Some("zip".into()),
             sha256: "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc".into(),
             binary_sha256: None,
+            dll_sha256: None,
+            nested_sfx_sha256: None,
             size_bytes: Some(10_000_000),
             platform_filter: vec![],
             asset_glob: None,
@@ -3820,14 +3914,12 @@ mod tests {
         let err = extract_archive(&fake, Some("sfx_exe"), &dir.join("out"), &logger).unwrap_err();
         let msg = err.to_string();
         assert!(
-            msg.contains("wrong archive type")
-                || msg.contains("library extract")
-                || msg.contains("7z/sfx extract failed"),
+            msg.contains("7-Zip") || msg.contains("not spawned") || msg.contains("PE/MZ"),
             "unexpected: {msg}"
         );
         assert!(
-            msg.contains("PE/MZ") || msg.contains("not a 7z SFX"),
-            "expected PE/wrong-type guidance, got: {msg}"
+            msg.contains("not spawned") || msg.contains("PE/MZ"),
+            "expected PE unpacker guidance, got: {msg}"
         );
         let _ = fs::remove_dir_all(dir);
     }
@@ -3848,6 +3940,8 @@ mod tests {
             archive_type: Some("zip".into()),
             sha256: sha,
             binary_sha256: None,
+            dll_sha256: None,
+            nested_sfx_sha256: None,
             size_bytes: Some(body.len() as u64),
             platform_filter: vec![],
             asset_glob: None,

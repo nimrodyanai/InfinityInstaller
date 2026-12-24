@@ -344,15 +344,19 @@ fn validate_cmd(
 
     let sha_re = Regex::new(r"^[a-f0-9]{64}$").unwrap();
 
-    // WeiDU tool sources must pin extracted binary SHA-256 (not archive-only / local TOFU).
+    // WeiDU and 7-Zip tool sources must pin extracted binary SHA-256 (not archive-only / local TOFU).
     let tools_path = catalog.join("tools.json");
     if let Some(arr) = tools.get("tools").and_then(|v| v.as_array()) {
         for tool in arr {
-            if tool.get("id").and_then(|v| v.as_str()) != Some("weidu") {
+            let id = tool.get("id").and_then(|v| v.as_str()).unwrap_or("");
+            if id != "weidu" && id != "7zip" {
                 continue;
             }
             let Some(sources) = tool.get("sources").and_then(|v| v.as_array()) else {
-                findings.push(error(&tools_path, "weidu tool is missing sources[]"));
+                findings.push(error(
+                    &tools_path,
+                    &format!("{id} tool is missing sources[]"),
+                ));
                 continue;
             };
             for (i, src) in sources.iter().enumerate() {
@@ -360,16 +364,27 @@ fn validate_cmd(
                     Some(h) if sha_re.is_match(h) => {}
                     Some(_) => findings.push(error(
                         &tools_path,
-                        &format!(
-                            "weidu sources[{i}] binary_sha256 must be 64 lowercase hex chars"
-                        ),
+                        &format!("{id} sources[{i}] binary_sha256 must be 64 lowercase hex chars"),
                     )),
                     None => findings.push(error(
                         &tools_path,
                         &format!(
-                            "weidu sources[{i}] must include binary_sha256 (extracted binary pin)"
+                            "{id} sources[{i}] must include binary_sha256 (extracted binary pin)"
                         ),
                     )),
+                }
+                if id == "7zip" && src.get("platform").and_then(|v| v.as_str()) == Some("windows") {
+                    match src.get("dll_sha256").and_then(|v| v.as_str()) {
+                        Some(h) if sha_re.is_match(h) => {}
+                        Some(_) => findings.push(error(
+                            &tools_path,
+                            &format!("7zip sources[{i}] dll_sha256 must be 64 lowercase hex chars"),
+                        )),
+                        None => findings.push(error(
+                            &tools_path,
+                            "7zip Windows source must include dll_sha256 (7z.dll pin)",
+                        )),
+                    }
                 }
             }
         }
@@ -501,6 +516,21 @@ fn validate_cmd(
                                 &format!("source[{i}] ({kind}) must include a SHA-256 pin"),
                             ));
                         }
+                    }
+                }
+                if let Some(nested) = src.get("nested_sfx_sha256") {
+                    match nested.as_str() {
+                        Some(h) if sha_re.is_match(h) => {}
+                        Some(_) => findings.push(error(
+                            path,
+                            &format!(
+                                "source[{i}] nested_sfx_sha256 must be 64 lowercase hex chars"
+                            ),
+                        )),
+                        None => findings.push(error(
+                            path,
+                            &format!("source[{i}] nested_sfx_sha256 must be a string"),
+                        )),
                     }
                 }
             }

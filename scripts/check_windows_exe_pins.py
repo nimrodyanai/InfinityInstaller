@@ -2,6 +2,7 @@
 """CI guard: Windows catalog pins must not keep a PE/.exe when an extractable sibling exists.
 
 Also lists remaining Windows .exe pins (publisher has no zip/7z/tar.gz on the pinned release).
+Those leftovers are unpacked as data by the catalog-pinned 7-Zip tool; this script still warns.
 Exit 1 if any Windows .exe pin still has a same-release extractable sibling (repin regression).
 """
 from __future__ import annotations

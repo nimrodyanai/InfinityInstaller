@@ -69,6 +69,10 @@ impl PortablePaths {
         self.data_dir.join("tools").join("weidu")
     }
 
+    pub fn sevenzip_dir(&self) -> PathBuf {
+        self.data_dir.join("tools").join("7zip")
+    }
+
     pub fn profiles_dir(&self) -> PathBuf {
         self.data_dir.join("profiles")
     }
