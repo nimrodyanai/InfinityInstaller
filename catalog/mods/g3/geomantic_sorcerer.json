@@ -46,6 +46,7 @@
   "label_type": "globally_unique",
   "default_phase": "10_kits_classes",
   "default_order_weight": 50,
+  "weapprof_2da": "append_fixed_width_column",
   "components": [
     {
       "designated": 0,

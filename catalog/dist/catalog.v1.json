@@ -108,7 +108,6 @@
     "chriz-sod-remix",
     "cluareas",
     "com_encounters",
-    "combat_skill_proficiencies",
     "continuous_end",
     "correctfrbg1ee",
     "correctfrbg2ee",
@@ -695,6 +694,7 @@
     "warslingsniperkit",
     "wizard_slayer_rebalancing",
     "multikits",
+    "combat_skill_proficiencies",
     "a7_customkits",
     "a7_commoners",
     "wildmage",
@@ -1502,7 +1502,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v4.4.1"
+      "version": "v4.4.1",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -3428,7 +3429,8 @@
         "jastey"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v12.2.1"
+      "version": "v12.2.1",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -4726,7 +4728,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v7_EE"
+      "version": "v7_EE",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -5584,7 +5587,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "V3.1"
+      "version": "V3.1",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -8605,7 +8609,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "V2_EE"
+      "version": "V2_EE",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -15705,7 +15710,8 @@
         "weasel"
       ],
       "tested_eet_version": "v15.0",
-      "version": "2.5.1"
+      "version": "2.5.1",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -17048,7 +17054,8 @@
         "familiar"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v10"
+      "version": "v10",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -17653,7 +17660,8 @@
         "bg2"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v5"
+      "version": "v5",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -24719,7 +24727,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v1.9_EE"
+      "version": "v1.9_EE",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -25512,7 +25521,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "1.5.5"
+      "version": "1.5.5",
+      "weapprof_2da": "append_rows"
     },
     {
       "authors": [
@@ -31919,7 +31929,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "2.0"
+      "version": "2.0",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -33140,7 +33151,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v19.0"
+      "version": "v19.0",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -34528,7 +34540,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v5.2"
+      "version": "v5.2",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -40991,7 +41004,8 @@
         "bg1"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v2.0"
+      "version": "v2.0",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -42828,7 +42842,8 @@
         "weasel"
       ],
       "tested_eet_version": "v15.0",
-      "version": "1.03"
+      "version": "1.03",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -43782,7 +43797,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v1.2"
+      "version": "v1.2",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -46129,7 +46145,8 @@
       "tp2_aliases": [
         "druidsor"
       ],
-      "version": "v9"
+      "version": "v9",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -48236,7 +48253,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v1.9.1"
+      "version": "v1.9.1",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -49571,7 +49589,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "3.8.3"
+      "version": "3.8.3",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -54156,7 +54175,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v3.01"
+      "version": "v3.01",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -56480,7 +56500,8 @@
         "bg1"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v1.73"
+      "version": "v1.73",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -58062,7 +58083,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v0.8.1"
+      "version": "v0.8.1",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -59906,7 +59928,8 @@
       "tp2_aliases": [
         "luxleysoa"
       ],
-      "version": "v2.1"
+      "version": "v2.1",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -59967,7 +59990,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v1.2"
+      "version": "v1.2",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -61056,7 +61080,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "3.1"
+      "version": "3.1",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -62381,7 +62406,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v8"
+      "version": "v8",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -62453,7 +62479,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "1.8"
+      "version": "1.8",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -62734,7 +62761,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "V0.4"
+      "version": "V0.4",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -63486,7 +63514,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v0.42"
+      "version": "v0.42",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -63563,7 +63592,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v5.2"
+      "version": "v5.2",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -64481,7 +64511,8 @@
       "tp2_aliases": [
         "a7-multikits"
       ],
-      "version": "v1.1"
+      "version": "v1.1",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -64617,7 +64648,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v2.1"
+      "version": "v2.1",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -65196,7 +65228,8 @@
       "tp2_aliases": [
         "nephele"
       ],
-      "version": "v.2.7"
+      "version": "v.2.7",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -67193,7 +67226,8 @@
       "tp2_aliases": [
         "p!bhaal"
       ],
-      "version": "v1.6"
+      "version": "v1.6",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -67834,7 +67868,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v2.1"
+      "version": "v2.1",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -68490,7 +68525,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v4.1"
+      "version": "v4.1",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -68834,7 +68870,8 @@
       "tp2_aliases": [
         "w_psionics_unleashed"
       ],
-      "version": "v0.3"
+      "version": "v0.3",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -68896,7 +68933,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v7.2"
+      "version": "v7.2",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -70123,7 +70161,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v8_EE"
+      "version": "v8_EE",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -71441,7 +71480,8 @@
       "tp2_aliases": [
         "rot"
       ],
-      "version": "v5.0"
+      "version": "v5.0",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -72024,7 +72064,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v6.7"
+      "version": "v6.7",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -72219,7 +72260,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v1.0.1"
+      "version": "v1.0.1",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -72620,7 +72662,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v5.07"
+      "version": "v5.07",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -73700,7 +73743,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "1.14_EE"
+      "version": "1.14_EE",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -73839,7 +73883,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v3"
+      "version": "v3",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -74072,7 +74117,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v1.03"
+      "version": "v1.03",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -75211,7 +75257,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v2"
+      "version": "v2",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -76587,7 +76634,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v034"
+      "version": "v034",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -76832,7 +76880,8 @@
       "tp2_aliases": [
         "sos"
       ],
-      "version": "v2.1.3"
+      "version": "v2.1.3",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -77454,7 +77503,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v2.0.0"
+      "version": "v2.0.0",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -77683,7 +77733,8 @@
       "tp2_aliases": [
         "star"
       ],
-      "version": "v2.0.0"
+      "version": "v2.0.0",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -79247,7 +79298,8 @@
         "bg2"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v1.16"
+      "version": "v1.16",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -81039,7 +81091,8 @@
       "tp2_aliases": [
         "song_and_silence"
       ],
-      "version": "v19"
+      "version": "v19",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -81701,7 +81754,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "1.3"
+      "version": "1.3",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -84497,7 +84551,8 @@
         "content"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v12"
+      "version": "v12",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -91312,7 +91367,8 @@
         "bg2"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v28"
+      "version": "v28",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -92268,7 +92324,8 @@
         "weasel"
       ],
       "tested_eet_version": "v15.0",
-      "version": "8.4"
+      "version": "8.4",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -93828,7 +93885,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "Legacy-v2.1"
+      "version": "Legacy-v2.1",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [
@@ -95152,7 +95210,8 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v2.1"
+      "version": "v2.1",
+      "weapprof_2da": "append_fixed_width_column"
     },
     {
       "authors": [

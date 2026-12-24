@@ -10,3 +10,4 @@ Rules:
 4. Only `review_status: catalog_reviewed` entries under `mods/` are installable.
 5. EET is pinned to the latest reviewed release (currently v15.0). Updating EET is a catalog review, not an automatic app update.
 6. Prepare-patches under `prepare-patches/` are reviewed, attributed remediations applied during stage/prepare. They must name a catalog `mod_id`, a reason, and attribution — never silent unmarked author-tree edits.
+7. `weapprof_2da` marks mods that edit `WEAPPROF.2DA`. `append_fixed_width_column` mods (old-style kits that append a hard-coded 54 values) are always ordered before `append_rows` mods (`combat_skill_proficiencies`, which adds 3 rows). The resolver and `catalog-validator` both enforce this; do not add a mod to the row group without checking the kit group first.

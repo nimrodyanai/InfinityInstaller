@@ -46,6 +46,7 @@
   "label_type": "designated_only",
   "default_phase": "05_quests_encounters",
   "default_order_weight": 50,
+  "weapprof_2da": "append_fixed_width_column",
   "components": [
     {
       "designated": 10,
