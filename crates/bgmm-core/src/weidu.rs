@@ -38,6 +38,10 @@ use crate::weidu_supervisor::{
     parse_neutral_default, prepare_command_for_tree_kill, supervise_child, PromptKind,
     PromptRequest, PromptResponse, SuperviseOptions, SuperviseSink,
 };
+use crate::weidu_exit::{
+    drive_batch, report_line, summarize_reports, AttemptOutput, BatchEnv, BatchVerdict,
+    ModInstallReport, ModInstallStatus,
+};
 use crate::weidulog::{parse_weidu_log, InstalledComponent};
 
 /// Absolute confined `.tp2` (security / existence checks) plus the relative argv
@@ -892,8 +896,9 @@ pub fn filter_staged_force_components(
     tp2_rel: &str,
 ) -> Vec<u32> {
     let path = game_dir.join(tp2_rel.replace('\\', "/"));
-    let mut ids = match fs::read_to_string(&path) {
-        Ok(text) => filter_force_components_to_tp2(requested, &text),
+    // Old tp2s are often Latin-1 or CP-1252; a strict UTF-8 read would skip the filter.
+    let mut ids = match fs::read(&path) {
+        Ok(bytes) => filter_force_components_to_tp2(requested, &String::from_utf8_lossy(&bytes)),
         Err(_) => requested.to_vec(),
     };
     // Component 0 is the experimental batch wrapper. It re-prompts and then
@@ -962,9 +967,18 @@ pub struct InstallRunResult {
     /// Cooperative mid-install Abort finished the current mod and skipped the rest.
     #[serde(default)]
     pub cancelled: bool,
-    /// Mods that completed WeiDU successfully during this invoke.
+    /// Mods that completed WeiDU successfully during this invoke (with or without
+    /// warnings). Mods that installed nothing are listed in
+    /// `nothing_installed_this_run` instead.
     #[serde(default)]
     pub installed_this_run: Vec<String>,
+    /// Mods WeiDU finished without error but that installed no component. They
+    /// are done (not retried, not failures) and not counted as installed.
+    #[serde(default)]
+    pub nothing_installed_this_run: Vec<String>,
+    /// Per-mod outcome for every mod WeiDU finished this invoke.
+    #[serde(default)]
+    pub mod_reports: Vec<ModInstallReport>,
     /// Mods not yet attempted after the failed/cancelled mod (excludes that mod).
     #[serde(default)]
     pub remaining_mod_ids: Vec<String>,
@@ -1011,6 +1025,9 @@ pub struct WeiduExecStatus {
     pub exit_code: Option<i32>,
     pub skipped: bool,
     pub message: String,
+    /// Outcome of a live install batch (absent for dry runs, uninstalls and failures).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub report: Option<ModInstallReport>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -1773,6 +1790,59 @@ pub fn install_failure_pending_ids(
     out
 }
 
+/// Staged tp2 of a mod this run already prepared, when the earlier pass recorded it
+/// and the file is still there.
+fn hinted_staged_tp2(
+    already_prepared: &[String],
+    hint: &std::collections::BTreeMap<String, PathBuf>,
+    mod_id: &str,
+) -> Option<PathBuf> {
+    if !already_prepared.iter().any(|id| id == mod_id) {
+        return None;
+    }
+    hint.get(mod_id).filter(|p| p.is_file()).cloned()
+}
+
+/// Queue for the next pass after Skip, plus the mods whose prepare must be reused.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SkipResumePlan {
+    /// Mods the failure takes down with it (the failed mod and its dependents).
+    pub skip_ids: Vec<String>,
+    /// The queue to run next: everything still needed, in order.
+    pub next: Vec<String>,
+    /// Staged mods on `next` that must not be extracted and staged again.
+    pub already_prepared: Vec<String>,
+}
+
+/// What a skip does to the queue.
+///
+/// `finished` are mods WeiDU already ran to completion this session (installed,
+/// installed with warnings, or installed nothing). They never return to the queue.
+/// `available` are catalog ids installed on the game, which satisfy `requires`.
+pub fn plan_skip_resume(
+    failure_mod_id: &str,
+    staged: &[String],
+    remaining: &[String],
+    finished: &[String],
+    available: &[String],
+) -> Result<SkipResumePlan> {
+    let pending = install_failure_pending_ids(failure_mod_id, staged, remaining, finished);
+    let skip_ids =
+        crate::resolve::install_failure_skip_set(failure_mod_id, &pending, available, None)?;
+    let skip_set: std::collections::HashSet<&str> = skip_ids.iter().map(|s| s.as_str()).collect();
+    let next: Vec<String> = pending
+        .iter()
+        .filter(|id| !skip_set.contains(id.as_str()))
+        .cloned()
+        .collect();
+    let already_prepared = skip_resume_prepared_ids(staged, &next, &skip_ids);
+    Ok(SkipResumePlan {
+        skip_ids,
+        next,
+        already_prepared,
+    })
+}
+
 fn failure_run_result(
     logger: &Logger,
     prepare: Option<PrepareResult>,
@@ -1800,6 +1870,8 @@ fn failure_run_result(
         failure: Some(failure),
         cancelled: false,
         installed_this_run,
+        nothing_installed_this_run: Vec::new(),
+        mod_reports: Vec::new(),
         remaining_mod_ids,
         aborted_mod_id: None,
         snapshot: None,
@@ -1833,11 +1905,66 @@ fn cancelled_run_result(
         failure: None,
         cancelled: true,
         installed_this_run,
+        nothing_installed_this_run: Vec::new(),
+        mod_reports: Vec::new(),
         remaining_mod_ids,
         aborted_mod_id: None,
         snapshot: None,
         disk_space: None,
     }
+}
+
+fn reports_from_executed(weidu: &WeiduRunResult) -> Vec<ModInstallReport> {
+    let mut out: Vec<ModInstallReport> = Vec::new();
+    for report in weidu.executed.iter().filter_map(|e| e.report.clone()) {
+        if let Some(existing) = out.iter_mut().find(|r| r.mod_id == report.mod_id) {
+            merge_component_report(existing, report);
+        } else {
+            out.push(report);
+        }
+    }
+    out
+}
+
+/// Combine per-component WeiDU reports for one catalog mod.
+fn merge_component_report(into: &mut ModInstallReport, next: ModInstallReport) {
+    into.warnings.extend(next.warnings);
+    into.dropped_components.extend(next.dropped_components);
+    for id in next.already_installed_components {
+        if !into.already_installed_components.contains(&id) {
+            into.already_installed_components.push(id);
+        }
+    }
+    into.retried |= next.retried;
+    into.exit_code = next.exit_code.or(into.exit_code);
+    let installed = into.status.is_installed() || next.status.is_installed();
+    let warned = into.status == ModInstallStatus::InstalledWithWarnings
+        || next.status == ModInstallStatus::InstalledWithWarnings;
+    if installed {
+        into.status = if warned {
+            ModInstallStatus::InstalledWithWarnings
+        } else {
+            ModInstallStatus::Installed
+        };
+        into.reason = None;
+    } else {
+        into.status = ModInstallStatus::NothingInstalled;
+        if into.reason.is_none() {
+            into.reason = next.reason;
+        }
+    }
+}
+
+/// Fill the per-mod report fields from the WeiDU steps that ran.
+fn with_mod_reports(mut result: InstallRunResult) -> InstallRunResult {
+    let reports = reports_from_executed(&result.weidu);
+    result.nothing_installed_this_run = reports
+        .iter()
+        .filter(|r| r.status == ModInstallStatus::NothingInstalled)
+        .map(|r| r.mod_id.clone())
+        .collect();
+    result.mod_reports = reports;
+    result
 }
 
 fn attach_snapshot_meta(
@@ -2338,6 +2465,35 @@ pub enum RunPlanOutcome {
     },
 }
 
+/// Stops [`run_plan`] must surface before an exit code can be judged.
+enum AttemptStop {
+    Failed {
+        error: BgmmError,
+        failed_mod_id: String,
+    },
+    Aborted,
+}
+
+/// Component ids of `tp2_rel`'s mod currently recorded in the game's WeiDU.log.
+pub fn weidu_log_component_ids(game_dir: &Path, tp2_rel: &str) -> std::collections::BTreeSet<u32> {
+    let want = crate::weidulog::mod_id_from_tp2(tp2_rel);
+    for name in ["weidu.log", "WeiDU.log"] {
+        let log_path = game_dir.join(name);
+        if !log_path.is_file() {
+            continue;
+        }
+        if let Ok(snap) = parse_weidu_log(&log_path) {
+            return snap
+                .components
+                .iter()
+                .filter(|c| c.mod_id == want)
+                .map(|c| c.component)
+                .collect();
+        }
+    }
+    std::collections::BTreeSet::new()
+}
+
 /// Latest `Installing [Name]` component title seen in recent WeiDU output.
 fn installing_name_from_lines(lines: &[String]) -> Option<String> {
     lines.iter().rev().find_map(|l| {
@@ -2541,12 +2697,27 @@ pub fn run_plan(
                 "Skipping WeiDU for `{}`: no prompt-free force-default components (staged tp2 has none, or every live component reads input).",
                 batch.mod_id
             ));
+            let report = ModInstallReport {
+                mod_id: batch.mod_id.clone(),
+                status: ModInstallStatus::NothingInstalled,
+                exit_code: None,
+                warnings: Vec::new(),
+                dropped_components: Vec::new(),
+                already_installed_components: Vec::new(),
+                retried: false,
+                reason: Some(
+                    "WeiDU was not run: no prompt-free force-default components (the staged tp2 has none, or every live component reads input)"
+                        .into(),
+                ),
+            };
+            emit(&report_line(&report));
             executed.push(WeiduExecStatus {
                 mod_id: batch.mod_id.clone(),
                 command: command.clone(),
                 exit_code: Some(0),
                 skipped: true,
                 message: "no staged force-install components".into(),
+                report: Some(report),
             });
             continue;
         }
@@ -2597,6 +2768,7 @@ pub fn run_plan(
                 exit_code: None,
                 skipped: true,
                 message: "dry-run: command not executed".into(),
+                report: None,
             });
             continue;
         }
@@ -2689,56 +2861,223 @@ pub fn run_plan(
         let log_path = paths
             .logs_dir()
             .join(format!("weidu_{}.debug", batch.mod_id));
-        let mut cmd = Command::new(&plan.weidu_bin);
-        // CWD = game dir so WeiDU relative opens (tp2, WeiDU.log) resolve correctly.
-        apply_weidu_game_cwd(&mut cmd, &plan.game_dir);
-        cmd.arg("--game")
-            .arg(&plan.game_dir)
-            .arg("--use-lang")
-            .arg(&batch.game_lang)
-            .arg("--language")
-            .arg(batch.language_index.to_string());
-        if batch.passes_component_list() {
-            cmd.arg("--force-install-list");
-            for c in &batch.components {
-                cmd.arg(c.to_string());
-            }
-        }
-        for arg in &batch.extra_args {
-            cmd.arg(arg);
-        }
-        cmd.arg("--no-exit-pause")
-            .arg("--skip-at-view")
-            .arg("--safe-exit")
-            .arg("--log")
-            .arg(&log_path)
-            .arg(&tp2_spawn.relative)
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped());
-        apply_no_window(&mut cmd);
-        prepare_command_for_tree_kill(&mut cmd);
+        let stdio_path = paths
+            .logs_dir()
+            .join(format!("weidu_{}_stdio.log", batch.mod_id));
+        let mut last_command = command.clone();
+        let mut last_message = String::new();
+        let mut last_stdio = String::new();
 
-        let mut child = match cmd.spawn() {
-            Ok(c) => c,
-            Err(e) => {
-                use std::io::ErrorKind;
-                let error = if matches!(e.kind(), ErrorKind::NotFound | ErrorKind::PermissionDenied)
-                    || crate::download::artifact_missing_or_unreadable(&plan.weidu_bin)
-                {
-                    BgmmError::antivirus_likely_blocked(format!(
-                        "Could not run WeiDU at {} ({e}). Antivirus may have blocked or removed the binary.",
-                        plan.weidu_bin.display()
-                    ))
-                } else {
-                    BgmmError::msg(format!("failed to spawn WeiDU: {e}"))
+        let installed_ids = || weidu_log_component_ids(&plan.game_dir, &batch.tp2_rel_path);
+        let tp2_filter = |ids: &[u32]| {
+            filter_staged_force_components(
+                &batch.mod_id,
+                ids,
+                &plan.game_dir,
+                &batch.tp2_rel_path,
+            )
+        };
+        let env = BatchEnv {
+            mod_id: &batch.mod_id,
+            force_install: batch.passes_component_list(),
+            requested: &batch.components,
+            filter_to_tp2: &tp2_filter,
+            installed_in_weidu_log: &installed_ids,
+        };
+
+        let append_stdio = !first_of_mod;
+        let mut run_once = |components: &[u32],
+                            is_retry: bool|
+         -> std::result::Result<AttemptOutput, AttemptStop> {
+            if is_retry {
+                let retry_batch = WeiduBatch {
+                    components: components.to_vec(),
+                    ..batch.clone()
                 };
-                let remaining_mod_ids = remaining_mod_ids_after(&plan.batches, idx, &batch.mod_id);
-                let failed_mod_id = if error.is_antivirus_likely_blocked() {
-                    "weidu".into()
-                } else {
-                    batch.mod_id.clone()
-                };
+                last_command =
+                    format_weidu_command(&plan.weidu_bin, &plan.game_dir, &retry_batch, paths);
+                if stdio_path.is_file() {
+                    let _ = fs::copy(
+                        &stdio_path,
+                        stdio_path.with_file_name(format!(
+                            "weidu_{}_stdio_attempt1.log",
+                            batch.mod_id
+                        )),
+                    );
+                }
+                emit(&format!(
+                    "WeiDU exit 6 for `{}`: retrying once with component id(s) {:?}",
+                    batch.mod_id, components
+                ));
+                emit(&format!("WeiDU plan: {last_command}"));
+            }
+            let mut cmd = Command::new(&plan.weidu_bin);
+            // CWD = game dir so WeiDU relative opens (tp2, WeiDU.log) resolve correctly.
+            apply_weidu_game_cwd(&mut cmd, &plan.game_dir);
+            cmd.arg("--game")
+                .arg(&plan.game_dir)
+                .arg("--use-lang")
+                .arg(&batch.game_lang)
+                .arg("--language")
+                .arg(batch.language_index.to_string());
+            if batch.passes_component_list() {
+                cmd.arg("--force-install-list");
+                for c in components {
+                    cmd.arg(c.to_string());
+                }
+            }
+            for arg in &batch.extra_args {
+                cmd.arg(arg);
+            }
+            cmd.arg("--no-exit-pause")
+                .arg("--skip-at-view")
+                .arg("--safe-exit")
+                .arg("--log")
+                .arg(&log_path)
+                .arg(&tp2_spawn.relative)
+                .stdin(Stdio::piped())
+                .stdout(Stdio::piped())
+                .stderr(Stdio::piped());
+            apply_no_window(&mut cmd);
+            prepare_command_for_tree_kill(&mut cmd);
+
+            let mut child = match cmd.spawn() {
+                Ok(c) => c,
+                Err(e) => {
+                    use std::io::ErrorKind;
+                    let error = if matches!(
+                        e.kind(),
+                        ErrorKind::NotFound | ErrorKind::PermissionDenied
+                    ) || crate::download::artifact_missing_or_unreadable(&plan.weidu_bin)
+                    {
+                        BgmmError::antivirus_likely_blocked(format!(
+                            "Could not run WeiDU at {} ({e}). Antivirus may have blocked or removed the binary.",
+                            plan.weidu_bin.display()
+                        ))
+                    } else {
+                        BgmmError::msg(format!("failed to spawn WeiDU: {e}"))
+                    };
+                    let failed_mod_id = if error.is_antivirus_likely_blocked() {
+                        "weidu".into()
+                    } else {
+                        batch.mod_id.clone()
+                    };
+                    return Err(AttemptStop::Failed {
+                        error,
+                        failed_mod_id,
+                    });
+                }
+            };
+
+            let interactive = stdin_slot.is_some() && !batch.force_install;
+            let mut sink = RunSink {
+                on_line,
+                slot: stdin_slot,
+                local_stdin: None,
+                answers: UnattendedAnswerState,
+                interactive,
+                mod_id: &batch.mod_id,
+                game_dir: &plan.game_dir,
+                tp2_rel: &batch.tp2_rel_path,
+                force_components: batch
+                    .passes_component_list()
+                    .then_some(components),
+            };
+            if let Some(stdin) = child.stdin.take() {
+                match stdin_slot {
+                    Some(slot) => slot.set(stdin),
+                    None => sink.local_stdin = Some(stdin),
+                }
+            }
+
+            // Output stops at a prompt-looking line with no known auto-answer: ask the UI.
+            // Only force-defaults needs this (interactive runs already show a prompt field).
+            let opts = SuperviseOptions {
+                cancel,
+                prompt_quiet: (batch.force_install && stdin_slot.is_some())
+                    .then_some(WEIDU_PROMPT_QUIET),
+                stall: stdin_slot.and_then(|slot| slot.stall_timeout()),
+                ..SuperviseOptions::default()
+            };
+            let supervised = supervise_child(&mut child, &opts, &mut sink);
+            drop(sink);
+            if let Some(slot) = stdin_slot {
+                slot.clear();
+                slot.clear_prompt();
+            }
+            let outcome = match supervised {
+                Ok(o) => o,
+                Err(e) => {
+                    return Err(AttemptStop::Failed {
+                        error: BgmmError::msg(format!(
+                            "failed waiting for WeiDU `{}`: {e}",
+                            batch.mod_id
+                        )),
+                        failed_mod_id: batch.mod_id.clone(),
+                    });
+                }
+            };
+            let stdout_bytes = outcome.stdout_bytes;
+            let stderr_bytes = outcome.stderr_bytes;
+            let stdio_dump = outcome.dump;
+            if let Some(peak) = outcome.peak_rss_bytes {
+                emit(&format!(
+                    "WeiDU {} peak memory {} GB",
+                    batch.mod_id,
+                    crate::memory::format_gb(peak)
+                ));
+            }
+            let append_this = append_stdio || is_retry;
+            if outcome.aborted {
+                let message = format!(
+                    "aborted: WeiDU process tree killed stdout_bytes={stdout_bytes} stderr_bytes={stderr_bytes}"
+                );
+                emit(&format!("WeiDU {} -> {message}", batch.mod_id));
+                write_stdio_log(paths, &batch.mod_id, &stdio_dump, append_this);
+                last_message = message;
+                last_stdio = stdio_dump;
+                return Err(AttemptStop::Aborted);
+            }
+            let code = outcome.exit_code;
+            last_message =
+                format!("exit={code:?} stdout_bytes={stdout_bytes} stderr_bytes={stderr_bytes}");
+            emit(&format!("WeiDU {} -> {last_message}", batch.mod_id));
+            write_stdio_log(paths, &batch.mod_id, &stdio_dump, append_this);
+            last_stdio = stdio_dump.clone();
+            let debug_tail = read_debug_log_tail(&log_path);
+            let oom = looks_like_weidu_oom(&stdio_dump)
+                || looks_like_weidu_oom(&debug_tail)
+                || weidu_exit_looks_like_oom(code);
+            if oom {
+                let component = batch
+                    .isolate_components
+                    .then(|| components.first().copied())
+                    .flatten();
+                return Err(AttemptStop::Failed {
+                    error: BgmmError::msg(weidu_oom_message(
+                        &batch.mod_id,
+                        component,
+                        &last_message,
+                    )),
+                    failed_mod_id: batch.mod_id.clone(),
+                });
+            }
+            Ok(AttemptOutput {
+                exit_code: code,
+                stdio: stdio_dump,
+            })
+        };
+
+        let verdict = drive_batch(&env, &mut run_once);
+        drop(run_once);
+        let verdict = match verdict {
+            Ok(v) => v,
+            Err(AttemptStop::Failed {
+                error,
+                failed_mod_id,
+            }) => {
+                let remaining_mod_ids =
+                    remaining_mod_ids_after(&plan.batches, idx, &batch.mod_id);
                 return Ok(RunPlanOutcome::Failed {
                     weidu: WeiduRunResult {
                         plan: plan.clone(),
@@ -2751,151 +3090,91 @@ pub fn run_plan(
                     remaining_mod_ids,
                 });
             }
-        };
-
-        let interactive = stdin_slot.is_some() && !batch.force_install;
-        let mut sink = RunSink {
-            on_line,
-            slot: stdin_slot,
-            local_stdin: None,
-            answers: UnattendedAnswerState,
-            interactive,
-            mod_id: &batch.mod_id,
-            game_dir: &plan.game_dir,
-            tp2_rel: &batch.tp2_rel_path,
-            force_components: batch
-                .passes_component_list()
-                .then_some(batch.components.as_slice()),
-        };
-        if let Some(stdin) = child.stdin.take() {
-            match stdin_slot {
-                Some(slot) => slot.set(stdin),
-                None => sink.local_stdin = Some(stdin),
+            Err(AttemptStop::Aborted) => {
+                executed.push(WeiduExecStatus {
+                    mod_id: batch.mod_id.clone(),
+                    command: last_command,
+                    exit_code: None,
+                    skipped: false,
+                    message: last_message,
+                    report: None,
+                });
+                let remaining_mod_ids =
+                    remaining_mod_ids_after(&plan.batches, idx, &batch.mod_id);
+                return Ok(RunPlanOutcome::Cancelled {
+                    weidu: WeiduRunResult {
+                        plan: plan.clone(),
+                        dry_run,
+                        executed,
+                    },
+                    installed_before,
+                    remaining_mod_ids,
+                    interrupted_mod_id: Some(batch.mod_id.clone()),
+                });
             }
-        }
-
-        // Output stops at a prompt-looking line with no known auto-answer: ask the UI.
-        // Only force-defaults needs this (interactive runs already show a prompt field).
-        let opts = SuperviseOptions {
-            cancel,
-            prompt_quiet: (batch.force_install && stdin_slot.is_some())
-                .then_some(WEIDU_PROMPT_QUIET),
-            stall: stdin_slot.and_then(|slot| slot.stall_timeout()),
-            ..SuperviseOptions::default()
         };
-        let supervised = supervise_child(&mut child, &opts, &mut sink);
-        drop(sink);
-        if let Some(slot) = stdin_slot {
-            slot.clear();
-            slot.clear_prompt();
-        }
-        let outcome = match supervised {
-            Ok(o) => o,
-            Err(e) => {
-                let error =
-                    BgmmError::msg(format!("failed waiting for WeiDU `{}`: {e}", batch.mod_id));
-                let remaining_mod_ids = remaining_mod_ids_after(&plan.batches, idx, &batch.mod_id);
+        match verdict {
+            BatchVerdict::Done(report) => {
+                emit(&report_line(&report));
+                let installed = report.status.is_installed();
+                executed.push(WeiduExecStatus {
+                    mod_id: batch.mod_id.clone(),
+                    command: last_command,
+                    exit_code: report.exit_code,
+                    skipped: false,
+                    message: last_message,
+                    report: Some(report.clone()),
+                });
+                if is_last_batch_of_mod(&plan.batches, idx) {
+                    let mod_installed = installed
+                        || executed.iter().any(|step| {
+                            step.mod_id == batch.mod_id
+                                && step
+                                    .report
+                                    .as_ref()
+                                    .is_some_and(|r| r.status.is_installed())
+                        });
+                    if mod_installed
+                        && !installed_before.iter().any(|id| id == &batch.mod_id)
+                    {
+                        emit(&format!("SUCCESSFULLY INSTALLED `{}`", batch.mod_id));
+                        installed_before.push(batch.mod_id.clone());
+                    }
+                }
+            }
+            BatchVerdict::Failed(failure) => {
+                executed.push(WeiduExecStatus {
+                    mod_id: batch.mod_id.clone(),
+                    command: last_command,
+                    exit_code: failure.exit_code,
+                    skipped: false,
+                    message: last_message.clone(),
+                    report: None,
+                });
+                let mut detail = enrich_weidu_failure_message(
+                    &batch.mod_id,
+                    &last_message,
+                    &failure.stdio,
+                    &plan.game_dir,
+                );
+                if let Some(note) = failure.note {
+                    detail.push_str("\n\n");
+                    detail.push_str(&note);
+                }
+                let remaining_mod_ids =
+                    remaining_mod_ids_after(&plan.batches, idx, &batch.mod_id);
                 return Ok(RunPlanOutcome::Failed {
                     weidu: WeiduRunResult {
                         plan: plan.clone(),
                         dry_run,
                         executed,
                     },
-                    error,
+                    error: BgmmError::msg(detail),
                     failed_mod_id: batch.mod_id.clone(),
                     installed_before,
                     remaining_mod_ids,
                 });
             }
-        };
-        let stdout_bytes = outcome.stdout_bytes;
-        let stderr_bytes = outcome.stderr_bytes;
-        let stdio_dump = outcome.dump;
-        if let Some(peak) = outcome.peak_rss_bytes {
-            emit(&format!(
-                "WeiDU {} peak memory {} GB",
-                batch.mod_id,
-                crate::memory::format_gb(peak)
-            ));
-        }
-        let append_stdio = !first_of_mod;
-        if outcome.aborted {
-            let message = format!(
-                "aborted: WeiDU process tree killed stdout_bytes={stdout_bytes} stderr_bytes={stderr_bytes}"
-            );
-            emit(&format!("WeiDU {} -> {message}", batch.mod_id));
-            write_stdio_log(paths, &batch.mod_id, &stdio_dump, append_stdio);
-            executed.push(WeiduExecStatus {
-                mod_id: batch.mod_id.clone(),
-                command: command.clone(),
-                exit_code: None,
-                skipped: false,
-                message,
-            });
-            let remaining_mod_ids = remaining_mod_ids_after(&plan.batches, idx, &batch.mod_id);
-            return Ok(RunPlanOutcome::Cancelled {
-                weidu: WeiduRunResult {
-                    plan: plan.clone(),
-                    dry_run,
-                    executed,
-                },
-                installed_before,
-                remaining_mod_ids,
-                interrupted_mod_id: Some(batch.mod_id.clone()),
-            });
-        }
-        let status_code = outcome.exit_code;
-        let code = status_code;
-        let message =
-            format!("exit={code:?} stdout_bytes={stdout_bytes} stderr_bytes={stderr_bytes}");
-        emit(&format!("WeiDU {} -> {message}", batch.mod_id));
-        let debug_tail = read_debug_log_tail(&log_path);
-        let oom = looks_like_weidu_oom(&stdio_dump)
-            || looks_like_weidu_oom(&debug_tail)
-            || weidu_exit_looks_like_oom(code);
-        if code == Some(0) && !oom && is_last_batch_of_mod(&plan.batches, idx) {
-            emit(&format!("SUCCESSFULLY INSTALLED `{}`", batch.mod_id));
-        }
-        write_stdio_log(paths, &batch.mod_id, &stdio_dump, append_stdio);
-        executed.push(WeiduExecStatus {
-            mod_id: batch.mod_id.clone(),
-            command: command.clone(),
-            exit_code: code,
-            skipped: false,
-            message: message.clone(),
-        });
-        if code != Some(0) || oom {
-            let component = batch
-                .isolate_components
-                .then(|| batch.components.first().copied())
-                .flatten();
-            let error = if oom {
-                BgmmError::msg(weidu_oom_message(&batch.mod_id, component, &message))
-            } else {
-                BgmmError::msg(enrich_weidu_failure_message(
-                    &batch.mod_id,
-                    &message,
-                    &stdio_dump,
-                    &plan.game_dir,
-                ))
-            };
-            let remaining_mod_ids = remaining_mod_ids_after(&plan.batches, idx, &batch.mod_id);
-            return Ok(RunPlanOutcome::Failed {
-                weidu: WeiduRunResult {
-                    plan: plan.clone(),
-                    dry_run,
-                    executed,
-                },
-                error,
-                failed_mod_id: batch.mod_id.clone(),
-                installed_before,
-                remaining_mod_ids,
-            });
-        }
-        if is_last_batch_of_mod(&plan.batches, idx)
-            && !installed_before.iter().any(|id| id == &batch.mod_id)
-        {
-            installed_before.push(batch.mod_id.clone());
         }
     }
 
@@ -3312,6 +3591,10 @@ fn install_mods_run(
     stdin_slot: Option<&WeiduStdinSlot>,
     cancel: Option<&AtomicBool>,
 ) -> Result<InstallRunResult> {
+    // Staged tp2 paths survive the Skip passes so resuming does not re-walk the
+    // clone for every mod that was already prepared.
+    let mut staged_hint: std::collections::BTreeMap<String, PathBuf> =
+        std::collections::BTreeMap::new();
     if dry_run || !skip_errored {
         return install_mods_once(
             paths,
@@ -3324,6 +3607,7 @@ fn install_mods_run(
             force_defaults,
             already_prepared_mod_ids,
             &[],
+            &mut staged_hint,
             on_line,
             stdin_slot,
             cancel,
@@ -3338,6 +3622,8 @@ fn install_mods_run(
     let mut queue = mod_ids.to_vec();
     let mut already_prepared = already_prepared_mod_ids.to_vec();
     let mut installed_session: Vec<String> = Vec::new();
+    let mut nothing_session: Vec<String> = Vec::new();
+    let mut reports_session: Vec<ModInstallReport> = Vec::new();
     let mut skipped_session: Vec<String> = Vec::new();
     let mut last_snapshot = None;
     let mut last_disk = None;
@@ -3365,6 +3651,7 @@ fn install_mods_run(
             force_defaults,
             &already_prepared,
             &installed_session,
+            &mut staged_hint,
             on_line,
             stdin_slot,
             cancel,
@@ -3377,6 +3664,22 @@ fn install_mods_run(
             }
         }
         result.installed_this_run = installed_session.clone();
+        for id in &result.nothing_installed_this_run {
+            if !nothing_session.iter().any(|e| e == id) {
+                nothing_session.push(id.clone());
+            }
+        }
+        for report in &result.mod_reports {
+            reports_session.retain(|r| r.mod_id != report.mod_id);
+            reports_session.push(report.clone());
+        }
+        nothing_session.retain(|id| {
+            reports_session
+                .iter()
+                .any(|r| &r.mod_id == id && r.status == ModInstallStatus::NothingInstalled)
+        });
+        result.nothing_installed_this_run = nothing_session.clone();
+        result.mod_reports = reports_session.clone();
         result.snapshot = last_snapshot.clone();
         result.disk_space = last_disk.clone();
 
@@ -3388,8 +3691,8 @@ fn install_mods_run(
             if !skipped_session.is_empty() {
                 result.ok = true;
                 result.summary = format!(
-                    "{} Skipped {} errored mod(s): {}.",
-                    result.summary,
+                    "Install finished: {}. Skipped {} errored mod(s): {}.",
+                    summarize_reports(&reports_session),
                     skipped_session.len(),
                     skipped_session.join(", ")
                 );
@@ -3407,11 +3710,15 @@ fn install_mods_run(
             .as_ref()
             .map(|p| p.staged_mod_ids.clone())
             .unwrap_or_default();
+        // Mods WeiDU already finished (including ones that installed nothing) must
+        // not come back on the queue after a Skip.
+        let mut finished_session = installed_session.clone();
+        finished_session.extend(nothing_session.iter().cloned());
         let pending = install_failure_pending_ids(
             &failure.mod_id,
             &staged,
             &result.remaining_mod_ids,
-            &installed_session,
+            &finished_session,
         );
         let evidence = InstalledEvidence::collect(game_dir);
         let mut available = evidence.catalog_mod_ids.clone();
@@ -3422,14 +3729,21 @@ fn install_mods_run(
         }
         let skip_plan =
             crate::resolve::install_failure_skip_plan(&failure.mod_id, &pending, &available, None)?;
-        let skip_ids = skip_plan.skip_ids.clone();
-        let skip_set: std::collections::HashSet<&str> =
-            skip_ids.iter().map(|s| s.as_str()).collect();
-        let next: Vec<String> = pending
-            .iter()
-            .filter(|id| !skip_set.contains(id.as_str()))
-            .cloned()
-            .collect();
+        let SkipResumePlan {
+            skip_ids,
+            next,
+            already_prepared: next_prepared,
+        } = plan_skip_resume(
+            &failure.mod_id,
+            &staged,
+            &result.remaining_mod_ids,
+            &finished_session,
+            &available,
+        )?;
+        debug_assert_eq!(
+            skip_ids, skip_plan.skip_ids,
+            "skip resume and skip-plan must name the same mods"
+        );
         crate::logging::log_install_skip(logger, &skip_ids, &next);
         let skip_line = crate::logging::format_install_skip_log(&skip_ids, &next);
         if let Some(cb) = on_line {
@@ -3463,10 +3777,10 @@ fn install_mods_run(
             result.ok = true;
             result.remaining_mod_ids.clear();
             result.summary = format!(
-                "Install finished after skipping {} errored mod(s): {}. {} mod(s) installed in this run.",
+                "Install finished after skipping {} errored mod(s): {}. {}.",
                 skipped_session.len(),
                 skipped_session.join(", "),
-                installed_session.len()
+                summarize_reports(&reports_session)
             );
             logger.info(&result.summary);
             return Ok(result);
@@ -3475,7 +3789,7 @@ fn install_mods_run(
             // Skip did not shrink the queue — stop rather than loop.
             return Ok(result);
         }
-        already_prepared = skip_resume_prepared_ids(&staged, &next, &skip_ids);
+        already_prepared = next_prepared;
         queue = next;
     }
 
@@ -3490,6 +3804,7 @@ fn install_mods_run(
         force_defaults,
         &already_prepared,
         &installed_session,
+        &mut staged_hint,
         on_line,
         stdin_slot,
         cancel,
@@ -3507,6 +3822,7 @@ fn install_mods_once(
     force_defaults: bool,
     already_prepared_mod_ids: &[String],
     session_installed: &[String],
+    staged_hint: &mut std::collections::BTreeMap<String, PathBuf>,
     on_line: Option<&WeiduLineFn>,
     stdin_slot: Option<&WeiduStdinSlot>,
     cancel: Option<&AtomicBool>,
@@ -3732,6 +4048,8 @@ fn install_mods_once(
             failure: None,
             cancelled: false,
             installed_this_run: Vec::new(),
+            nothing_installed_this_run: Vec::new(),
+            mod_reports: Vec::new(),
             remaining_mod_ids: Vec::new(),
             aborted_mod_id: None,
             snapshot: None,
@@ -3845,7 +4163,7 @@ fn install_mods_once(
 
     // Downloads and prepare do not snapshot. The restore point is written only
     // after a successful install (see finalize_install_snapshots).
-    let finish = |result: InstallRunResult| result;
+    let finish = with_mod_reports;
 
     let bundle = CatalogBundle::load_embedded()?;
     let mut steps: Vec<PrepareStep> = Vec::new();
@@ -3890,7 +4208,21 @@ fn install_mods_once(
     let mut staged_tp2_abs: std::collections::BTreeMap<String, PathBuf> =
         std::collections::BTreeMap::new();
     let total_mods = ordered.len();
+    let mut reused_without_walk = 0usize;
     for (idx, mod_id) in ordered.iter().enumerate() {
+        if let Some(abs) = hinted_staged_tp2(already_prepared_mod_ids, staged_hint, mod_id) {
+            staged_tp2_abs.insert(mod_id.clone(), abs.clone());
+            steps.push(PrepareStep {
+                kind: "stage".into(),
+                id: mod_id.clone(),
+                status: "reused".into(),
+                message: format!("Reused staged `{mod_id}` from this run"),
+                path: Some(abs.display().to_string()),
+            });
+            staged_mod_ids.push(mod_id.clone());
+            reused_without_walk += 1;
+            continue;
+        }
         if cancel_requested(cancel) {
             // Finish-current already applied to the previous prepare; skip this
             // and all later prepares + WeiDU (nothing WeiDU-installed yet).
@@ -3929,6 +4261,7 @@ fn install_mods_once(
                     .and_then(|s| s.path.as_ref())
                 {
                     staged_tp2_abs.insert(mod_id.clone(), PathBuf::from(abs));
+                    staged_hint.insert(mod_id.clone(), PathBuf::from(abs));
                 }
                 steps.extend(mod_steps);
                 staged_mod_ids.push(mod_id.clone());
@@ -3967,6 +4300,12 @@ fn install_mods_once(
                 )));
             }
         }
+    }
+
+    if reused_without_walk > 0 {
+        emit(&format!(
+            "Resuming: {reused_without_walk} mod(s) already staged this run were reused as-is (no extract, no stage, no re-check)."
+        ));
     }
 
     // Prepare → WeiDU boundary: honor Abort before starting any tp2.
@@ -4042,10 +4381,20 @@ fn install_mods_once(
 
     match run_plan(paths, &plan, logger, false, on_line, stdin_slot, cancel)? {
         RunPlanOutcome::Completed(weidu) => {
+            let reports = reports_from_executed(&weidu);
+            let mut installed_this_run: Vec<String> = Vec::new();
+            for report in &reports {
+                if report.status.is_installed()
+                    && !installed_this_run.iter().any(|id| id == &report.mod_id)
+                {
+                    installed_this_run.push(report.mod_id.clone());
+                }
+            }
             let summary = format!(
-                "Install finished: downloaded/staged {} mod(s), ran {} WeiDU step(s).",
+                "Install finished: downloaded/staged {} mod(s), ran {} WeiDU step(s): {}.",
                 prepare.staged_mod_ids.len(),
-                weidu.executed.len()
+                weidu.executed.iter().filter(|e| !e.skipped).count(),
+                summarize_reports(&reports)
             );
             emit(&summary);
             Ok(finish(InstallRunResult {
@@ -4055,7 +4404,9 @@ fn install_mods_once(
                 summary,
                 failure: None,
                 cancelled: false,
-                installed_this_run: staged_mod_ids,
+                installed_this_run,
+                nothing_installed_this_run: Vec::new(),
+                mod_reports: Vec::new(),
                 remaining_mod_ids: Vec::new(),
                 aborted_mod_id: None,
                 snapshot: None,
@@ -4245,6 +4596,7 @@ pub fn uninstall_mods(
                     "tp2 missing at {} — skipped uninstall",
                     tp2_spawn.absolute.display()
                 ),
+                report: None,
             });
             continue;
         }
@@ -4367,6 +4719,7 @@ pub fn uninstall_mods(
             exit_code: code,
             skipped: false,
             message: message.clone(),
+            report: None,
         });
         if code != Some(0) {
             let detail = {
@@ -5785,6 +6138,149 @@ mod tests {
             "a skipped mod must leave the queue and must not be retried"
         );
     }
+    fn ids(list: &[&str]) -> Vec<String> {
+        list.iter().map(|s| s.to_string()).collect()
+    }
+
+    #[test]
+    fn skip_after_exit_six_failure_resumes_only_unfinished_mods() {
+        // cdtweaks: exit 3 (done, warnings). diablofication: exit 0, nothing installed
+        // (done). eet: every id unknown, a real failure. eet_end depends on eet.
+        let staged = ids(&["cdtweaks", "diablofication", "eet", "eet_end", "stratagems"]);
+        let finished = ids(&["cdtweaks", "diablofication"]);
+        let plan = plan_skip_resume("eet", &staged, &ids(&["eet_end", "stratagems"]), &finished, &[])
+            .unwrap();
+        assert_eq!(plan.skip_ids, ids(&["eet", "eet_end"]));
+        assert_eq!(plan.next, ids(&["stratagems"]));
+        assert_eq!(
+            plan.already_prepared,
+            ids(&["stratagems"]),
+            "staged mods that stay queued are reused, never prepared again"
+        );
+        for done in ["cdtweaks", "diablofication", "eet"] {
+            assert!(!plan.next.iter().any(|id| id == done), "{done} must not restart");
+            assert!(!plan.already_prepared.iter().any(|id| id == done));
+        }
+    }
+
+    #[test]
+    fn a_nothing_installed_mod_left_out_of_finished_would_restart_the_queue() {
+        let staged = ids(&["diablofication", "badmod", "later"]);
+        let with_it = plan_skip_resume("badmod", &staged, &ids(&["later"]), &ids(&["diablofication"]), &[]).unwrap();
+        assert_eq!(with_it.next, ids(&["later"]));
+        let without = plan_skip_resume("badmod", &staged, &ids(&["later"]), &[], &[]).unwrap();
+        assert_eq!(without.next, ids(&["diablofication", "later"]));
+    }
+
+    #[test]
+    fn skip_resume_does_not_walk_the_clone_again_for_staged_mods() {
+        let dir = temp_dir().join(format!("bgmm-hint-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&dir).unwrap();
+        let tp2 = dir.join("demo.tp2");
+        fs::write(&tp2, "BEGIN @1\n").unwrap();
+        let mut hint = std::collections::BTreeMap::new();
+        hint.insert("demo".to_string(), tp2.clone());
+        let prepared = ids(&["demo"]);
+        assert_eq!(hinted_staged_tp2(&prepared, &hint, "demo"), Some(tp2.clone()));
+        assert_eq!(hinted_staged_tp2(&[], &hint, "demo"), None, "not prepared this run");
+        assert_eq!(hinted_staged_tp2(&prepared, &hint, "other"), None);
+        fs::remove_file(&tp2).unwrap();
+        assert_eq!(hinted_staged_tp2(&prepared, &hint, "demo"), None, "stale hint falls back to prepare");
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn weidu_log_component_ids_match_the_tp2_by_stem_and_survive_non_utf8() {
+        let game = temp_dir().join(format!("bgmm-logids-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&game).unwrap();
+        let mut log = b"// Log\n~C4IMPROVEDKITS/C4IMPROVEDKITS.TP2~ #0 #1 // One\n".to_vec();
+        log.extend_from_slice(b"~OTHER/SETUP-OTHER.TP2~ #0 #7 // caf\xe9\n");
+        log.extend_from_slice(b"~C4IMPROVEDKITS/C4IMPROVEDKITS.TP2~ #0 #2 // Two\n");
+        fs::write(game.join("WeiDU.log"), log).unwrap();
+        let ids = weidu_log_component_ids(&game, "c4improvedkits/c4improvedkits.tp2");
+        assert_eq!(ids.into_iter().collect::<Vec<_>>(), vec![1, 2]);
+        let other = weidu_log_component_ids(&game, "other/setup-other.tp2");
+        assert_eq!(other.into_iter().collect::<Vec<_>>(), vec![7]);
+        assert!(weidu_log_component_ids(&game, "missing/missing.tp2").is_empty());
+        let _ = fs::remove_dir_all(game);
+    }
+
+    #[test]
+    fn staged_filter_still_applies_to_a_latin1_tp2() {
+        let game = temp_dir().join(format!("bgmm-latin1-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(game.join("c4kits")).unwrap();
+        let mut tp2 = b"LANGUAGE ~caf\xe9~\nBEGIN @1 DESIGNATED 1\n".to_vec();
+        tp2.extend_from_slice(b"BEGIN @3 DESIGNATED 3\nDEPRECATED ~gone~\n");
+        fs::write(game.join("c4kits/c4kits.tp2"), tp2).unwrap();
+        assert_eq!(
+            filter_staged_force_components("c4kits", &[1, 2, 3], &game, "c4kits/c4kits.tp2"),
+            vec![1]
+        );
+        let _ = fs::remove_dir_all(game);
+    }
+
+    #[test]
+    fn a_plan_of_only_no_prompt_mods_reports_nothing_installed_without_running_weidu() {
+        let root = temp_dir().join(format!("bgmm-d1-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&root).unwrap();
+        let paths = PortablePaths::resolve(Some(root.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = Logger::open(&paths).unwrap();
+        let batch = |id: &str| WeiduBatch {
+            mod_id: id.into(),
+            tp2_rel_path: format!("{id}/{id}.tp2"),
+            components: Vec::new(),
+            language_index: 0,
+            game_lang: "en_US".into(),
+            force_install: true,
+            extra_args: Vec::new(),
+            isolate_components: false,
+            pass_component_list: true,
+        };
+        let plan = WeiduPlan {
+            game_dir: root.clone(),
+            weidu_bin: root.join("weidu"),
+            batches: vec![batch("detaileddescription"), batch("klatu")],
+            commands: vec![String::new(), String::new()],
+            notes: Vec::new(),
+        };
+        let RunPlanOutcome::Completed(weidu) =
+            run_plan(&paths, &plan, &logger, false, None, None, None).unwrap()
+        else {
+            panic!("an all-skipped plan completes");
+        };
+        let result = with_mod_reports(InstallRunResult {
+            prepare: None,
+            weidu,
+            ok: true,
+            summary: String::new(),
+            failure: None,
+            cancelled: false,
+            installed_this_run: Vec::new(),
+            nothing_installed_this_run: Vec::new(),
+            mod_reports: Vec::new(),
+            remaining_mod_ids: Vec::new(),
+            aborted_mod_id: None,
+            snapshot: None,
+            disk_space: None,
+        });
+        assert_eq!(
+            result.nothing_installed_this_run,
+            ids(&["detaileddescription", "klatu"])
+        );
+        assert!(result.installed_this_run.is_empty());
+        assert!(result
+            .mod_reports
+            .iter()
+            .all(|r| r.status == ModInstallStatus::NothingInstalled
+                && r.reason.as_deref().unwrap().contains("prompt-free")));
+        assert_eq!(
+            summarize_reports(&result.mod_reports),
+            "0 mod(s) installed, 2 installed nothing (detaileddescription, klatu)"
+        );
+        let _ = fs::remove_dir_all(root);
+    }
+
     #[cfg(unix)]
     #[test]
     fn force_defaults_unknown_prompt_reaches_ui_then_user_answer_reaches_stdin() {

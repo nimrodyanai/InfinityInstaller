@@ -17,6 +17,8 @@ export type ModInstallPhase =
   | "downloaded"
   | "installing"
   | "installed"
+  /** WeiDU finished without error but installed no component. */
+  | "nothing_installed"
   | "failed"
   | "skipped";
 
@@ -29,6 +31,10 @@ export interface ModProgressItem {
   totalMb?: number;
   /** 0–100 when size is known during download. */
   percent?: number | null;
+  /** Installed, but WeiDU reported warnings or dropped component ids. */
+  warnings?: boolean;
+  /** Warning text or the reason nothing was installed. */
+  note?: string;
 }
 
 export interface InstallProgressState {
@@ -93,12 +99,14 @@ const DOWNLOAD_DONE: ReadonlySet<ModInstallPhase> = new Set([
   "downloaded",
   "installing",
   "installed",
+  "nothing_installed",
   "failed",
   "skipped",
 ]);
 
 const TERMINAL: ReadonlySet<ModInstallPhase> = new Set([
   "installed",
+  "nothing_installed",
   "failed",
   "skipped",
 ]);
@@ -214,6 +222,8 @@ const RE_SKIP_MOD = /^Skip mod skipped=\[([^\]]*)\]/;
 const RE_INSTALLING = /^Installing `([^`]+)`/;
 const RE_WEIDU_EXIT = /^WeiDU (\S+) -> exit=/;
 const RE_SUCCESS_MOD = /SUCCESSFULLY INSTALLED `([^`]+)`/i;
+const RE_WARN_MOD = /INSTALLED WITH WARNINGS `([^`]+)`(?::\s*(.*))?/i;
+const RE_NOTHING_MOD = /NOTHING INSTALLED `([^`]+)`(?::\s*(.*))?/i;
 const RE_SUCCESS_ANY = /SUCCESSFULLY INSTALLED/i;
 
 /**
@@ -268,7 +278,8 @@ export function applyInstallProgressLine(
       existing?.phase === "extracting" ||
       existing?.phase === "downloaded" ||
       existing?.phase === "installing" ||
-      existing?.phase === "installed"
+      existing?.phase === "installed" ||
+      existing?.phase === "nothing_installed"
         ? existing.phase
         : "downloading";
     return {
@@ -337,7 +348,8 @@ export function applyInstallProgressLine(
       existing?.phase === "extracting" ||
       existing?.phase === "downloaded" ||
       existing?.phase === "installing" ||
-      existing?.phase === "installed"
+      existing?.phase === "installed" ||
+      existing?.phase === "nothing_installed"
     ) {
       return {
         ...upsertItem(prev, id, {
@@ -380,7 +392,8 @@ export function applyInstallProgressLine(
       existing?.phase === "extracting" ||
       existing?.phase === "downloaded" ||
       existing?.phase === "installing" ||
-      existing?.phase === "installed"
+      existing?.phase === "installed" ||
+      existing?.phase === "nothing_installed"
         ? existing.phase
         : "downloading";
     return {
@@ -473,6 +486,34 @@ export function applyInstallProgressLine(
       ...upsertItem(prev, m[1]!, {
         phase: "installed",
         percent: 100,
+        warnings: false,
+        note: undefined,
+      }),
+      active: true,
+    };
+  }
+
+  m = RE_WARN_MOD.exec(bare);
+  if (m) {
+    return {
+      ...upsertItem(prev, m[1]!, {
+        phase: "installed",
+        percent: 100,
+        warnings: true,
+        note: m[2]?.trim() || undefined,
+      }),
+      active: true,
+    };
+  }
+
+  m = RE_NOTHING_MOD.exec(bare);
+  if (m) {
+    return {
+      ...upsertItem(prev, m[1]!, {
+        phase: "nothing_installed",
+        percent: 100,
+        warnings: false,
+        note: m[2]?.trim() || undefined,
       }),
       active: true,
     };
@@ -481,7 +522,13 @@ export function applyInstallProgressLine(
   m = RE_WEIDU_EXIT.exec(bare);
   if (m) {
     const id = m[1]!;
-    const ok = /exit=Some\(0\)/.test(bare);
+    const code = /exit=Some\((-?\d+)\)/.exec(bare)?.[1];
+    // 0 and 3 are installs, 6 is retried without the unknown ids; the verdict line
+    // that follows decides the row. Anything else is a failure.
+    if (code === "6") {
+      return { ...prev, active: true };
+    }
+    const ok = code === "0" || code === "3";
     return {
       ...upsertItem(prev, id, {
         phase: ok ? "installed" : "failed",
@@ -628,6 +675,8 @@ export function phaseLabel(phase: ModInstallPhase): string {
       return "installing";
     case "installed":
       return "installed";
+    case "nothing_installed":
+      return "nothing installed";
     case "failed":
       return "failed";
     case "skipped":
@@ -649,7 +698,8 @@ export function downloadBarPercent(item: ModProgressItem): number | null {
     item.phase === "extracting" ||
     item.phase === "downloaded" ||
     item.phase === "installing" ||
-    item.phase === "installed"
+    item.phase === "installed" ||
+    item.phase === "nothing_installed"
   ) {
     return 100;
   }
@@ -664,7 +714,8 @@ export function extractBarPercent(item: ModProgressItem): number | null {
   if (
     item.phase === "downloaded" ||
     item.phase === "installing" ||
-    item.phase === "installed"
+    item.phase === "installed" ||
+    item.phase === "nothing_installed"
   ) {
     return 100;
   }
@@ -731,7 +782,7 @@ export function overallInstallPercent(state: InstallProgressState): number {
     } else if (it.phase === "downloading" && typeof it.percent === "number") {
       units += Math.max(0, Math.min(1, it.percent / 100)) * 0.5;
     }
-    if (it.phase === "installed" || it.phase === "failed" || it.phase === "skipped") {
+    if (TERMINAL.has(it.phase)) {
       units += 1;
     }
   }
@@ -822,6 +873,9 @@ export function installProgressCounts(state: InstallProgressState): {
   downloaded: number;
   installing: number;
   installed: number;
+  /** Installed mods whose WeiDU run reported warnings (also counted in `installed`). */
+  installedWithWarnings: number;
+  nothingInstalled: number;
   failed: number;
   skipped: number;
   /** Mods that finished download (includes later phases). */
@@ -842,6 +896,12 @@ export function installProgressCounts(state: InstallProgressState): {
   const downloaded = mods.filter((it) => it.phase === "downloaded").length;
   const installing = mods.filter((it) => it.phase === "installing").length;
   const installed = mods.filter((it) => it.phase === "installed").length;
+  const installedWithWarnings = mods.filter(
+    (it) => it.phase === "installed" && it.warnings,
+  ).length;
+  const nothingInstalled = mods.filter(
+    (it) => it.phase === "nothing_installed",
+  ).length;
   const failed = mods.filter((it) => it.phase === "failed").length;
   const skipped = mods.filter((it) => it.phase === "skipped").length;
   const downloadDone = mods.filter((it) => DOWNLOAD_DONE.has(it.phase)).length;
@@ -862,11 +922,17 @@ export function installProgressCounts(state: InstallProgressState): {
     }%`;
   } else if (installing > 0) {
     headline = `Installing … ${installed} / ${total} mods · ${overallPercent}%`;
-  } else if (!state.active && installed + failed + skipped >= total && total > 0) {
+  } else if (
+    !state.active &&
+    installed + nothingInstalled + failed + skipped >= total &&
+    total > 0
+  ) {
     headline =
       failed > 0
         ? `Finished · ${installed} / ${total} installed · ${failed} failed`
-        : `Complete · ${installed} / ${total} mods · 100%`;
+        : nothingInstalled > 0
+          ? `Finished · ${installed} / ${total} installed · ${nothingInstalled} installed nothing`
+          : `Complete · ${installed} / ${total} mods · 100%`;
   } else if (
     downloaded > 0 &&
     installing === 0 &&
@@ -896,6 +962,8 @@ export function installProgressCounts(state: InstallProgressState): {
     downloaded,
     installing,
     installed,
+    installedWithWarnings,
+    nothingInstalled,
     failed,
     skipped,
     downloadDone,

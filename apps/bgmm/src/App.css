@@ -1127,7 +1127,9 @@ button.linkish {
   color: var(--ink);
 }
 
-.ipd-status-skipped {
+.ipd-status-skipped,
+.ipd-status-nothing_installed,
+.ipd-status-warnings {
   color: var(--warn);
 }
 

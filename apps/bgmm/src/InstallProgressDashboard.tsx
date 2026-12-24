@@ -117,13 +117,17 @@ function ModRow({
   const dlIndeterminate = isIndeterminateDownload(item);
   const exIndeterminate = isIndeterminateExtract(item);
   const bytes = formatDownloadBytes(item);
-  const status = phaseLabel(item.phase);
+  const status =
+    item.phase === "installed" && item.warnings
+      ? "installed (warnings)"
+      : phaseLabel(item.phase);
   const showDual =
     item.phase === "downloading" ||
     item.phase === "extracting" ||
     item.phase === "downloaded" ||
     item.phase === "installing" ||
     item.phase === "installed" ||
+    item.phase === "nothing_installed" ||
     dlPct != null ||
     dlIndeterminate ||
     exPct != null ||
@@ -142,7 +146,12 @@ function ModRow({
           <span className="ipd-mod-file">{item.archiveLabel}</span>
         ) : null}
       </div>
-      <div className={`ipd-status ipd-status-${item.phase}`}>
+      <div
+        className={`ipd-status ipd-status-${item.phase}${
+          item.warnings ? " ipd-status-warnings" : ""
+        }`}
+        title={item.note}
+      >
         {item.phase === "installed" ? "✓ " : ""}
         {status}
       </div>
@@ -242,6 +251,12 @@ export const InstallProgressDashboard = memo(function InstallProgressDashboard({
             ? `${counts.installing} installing · `
             : ""}
           {counts.installed} installed
+          {counts.installedWithWarnings > 0
+            ? ` (${counts.installedWithWarnings} with warnings)`
+            : ""}
+          {counts.nothingInstalled > 0
+            ? ` · ${counts.nothingInstalled} installed nothing`
+            : ""}
           {counts.failed > 0 ? ` · ${counts.failed} failed` : ""}
           {counts.skipped > 0 ? ` · ${counts.skipped} skipped` : ""}
           {counts.queued > 0 ? ` · ${counts.queued} queued` : ""}

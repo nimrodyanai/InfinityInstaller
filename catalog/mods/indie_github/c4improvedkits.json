@@ -97,7 +97,8 @@
         "BG2EE",
         "BGEE",
         "EET"
-      ]
+      ],
+      "deprecated": true
     }
   ],
   "review_status": "catalog_reviewed",

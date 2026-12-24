@@ -51,12 +51,6 @@
   "default_order_weight": 40,
   "components": [
     {
-      "designated": 0,
-      "name": {
-        "en": "SET strref = \"-1"
-      }
-    },
-    {
       "designated": 100,
       "name": {
         "en": "Teen Version and Skip Components with Warnings."

@@ -52,12 +52,6 @@
       "name": {
         "en": "Branwen BG2 NPC mod for players and modders"
       }
-    },
-    {
-      "designated": 1,
-      "name": {
-        "en": "COPY ~Branwen/Characters/O#Bran25.cre~ ~override/O#Bran25.cre"
-      }
     }
   ],
   "review_status": "catalog_reviewed",

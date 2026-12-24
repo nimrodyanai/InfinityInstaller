@@ -5399,12 +5399,6 @@
           "name": {
             "en": "Unnamed component"
           }
-        },
-        {
-          "designated": 2,
-          "name": {
-            "en": "Revised Wild Surge Table"
-          }
         }
       ],
       "default_order_weight": 50,
@@ -11715,12 +11709,6 @@
           ]
         },
         {
-          "designated": 9,
-          "name": {
-            "en": "COPY ~BG1NPCSoA/Cre/7Xcre6.cre~ ~override/7Xcre6.cre"
-          }
-        },
-        {
           "designated": 10,
           "group": "Main Mod",
           "name": {
@@ -12842,12 +12830,6 @@
         "The Gibberlings Three"
       ],
       "components": [
-        {
-          "designated": 0,
-          "name": {
-            "en": "SET strref = \"-1"
-          }
-        },
         {
           "choice_group": {
             "group_id": "sub-1",
@@ -15532,12 +15514,6 @@
           "name": {
             "en": "Branwen BG2 NPC mod for players and modders"
           }
-        },
-        {
-          "designated": 1,
-          "name": {
-            "en": "COPY ~Branwen/Characters/O#Bran25.cre~ ~override/O#Bran25.cre"
-          }
         }
       ],
       "default_order_weight": 50,
@@ -16465,12 +16441,6 @@
           }
         },
         {
-          "designated": 2,
-          "name": {
-            "en": "C#BRAGEB"
-          }
-        },
-        {
           "designated": 5,
           "name": {
             "en": "Give Brage unique Two-Handed Sword +1"
@@ -16611,6 +16581,7 @@
           }
         },
         {
+          "deprecated": true,
           "designated": 30,
           "name": {
             "en": "Use Dialogue Style for Brandock's Banter in SoD"
@@ -17919,6 +17890,7 @@
           ]
         },
         {
+          "deprecated": true,
           "designated": 3,
           "name": {
             "en": "Component 3"
@@ -27457,12 +27429,6 @@
           "name": {
             "en": "COPY ~Coran/Characters/O#Cor25.cre~ ~override/O#Cor25.cre"
           }
-        },
-        {
-          "designated": 2,
-          "name": {
-            "en": "Delete old Coran from the Forest of Tethyr (RECOMMENDED)"
-          }
         }
       ],
       "default_order_weight": 50,
@@ -29185,12 +29151,6 @@
           "designated": 26,
           "name": {
             "en": "Component 26"
-          }
-        },
-        {
-          "designated": 27,
-          "name": {
-            "en": "Sorts de convocation dans le style BG1"
           }
         }
       ],
@@ -34557,12 +34517,6 @@
             "BGEE",
             "EET"
           ]
-        },
-        {
-          "designated": 1,
-          "name": {
-            "en": "LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 177 target = 1 parameter1 = 6  parameter2 = 5 timing = 2 insert_point = 50 STR_VAR resource = pxpacha1 END"
-          }
         }
       ],
       "default_order_weight": 50,
@@ -37430,12 +37384,6 @@
           "name": {
             "en": "Dusk MOD"
           }
-        },
-        {
-          "designated": 1,
-          "name": {
-            "en": "COPY ~Dusk/Characters/P_Dusk25.cre~ ~override/P_Dusk25.cre"
-          }
         }
       ],
       "default_order_weight": 50,
@@ -38129,16 +38077,6 @@
           "designated": 7,
           "name": {
             "en": "Happy patch"
-          },
-          "supported_games": [
-            "BG2EE",
-            "BGEE"
-          ]
-        },
-        {
-          "designated": 8,
-          "name": {
-            "en": "Unlimited Stacking (ammo and potion)"
           },
           "supported_games": [
             "BG2EE",
@@ -42717,13 +42655,6 @@
           "name": {
             "en": "COMPILE ~Faren/crossmod/yasraena/fhfyas25.d"
           }
-        },
-        {
-          "designated": 60,
-          "group": "Crossmod Content",
-          "name": {
-            "en": "Yeslick Content (Shadows of Amn content only)"
-          }
         }
       ],
       "default_order_weight": 50,
@@ -44911,6 +44842,7 @@
           }
         },
         {
+          "deprecated": true,
           "designated": 3,
           "name": {
             "en": "Gavin: Check for Tutu-Fix Walking Speeds"
@@ -45155,6 +45087,7 @@
           }
         },
         {
+          "deprecated": true,
           "designated": 2,
           "name": {
             "en": "Normal romance kills"
@@ -46268,12 +46201,6 @@
           }
         },
         {
-          "designated": 7,
-          "name": {
-            "en": "EXTEND_BOTTOM ~%area%.bcs~ ~godcall/scripts/Hephernaan.baf"
-          }
-        },
-        {
           "designated": 50,
           "name": {
             "en": "Install portraits for the major NPCs of the mod"
@@ -47290,12 +47217,6 @@
           "designated": 10,
           "name": {
             "en": "Component 2. First Calimport Bank Pack (by Scheele & Austin & Arcanecoast Team)"
-          }
-        },
-        {
-          "designated": 11,
-          "name": {
-            "en": "COMPILE ~HerThiMoney/dlg/ANbank2.d"
           }
         },
         {
@@ -56707,6 +56628,7 @@
           }
         },
         {
+          "deprecated": true,
           "designated": 3,
           "name": {
             "en": "Install Banter Accelerator script? (Increases the frequency of interparty banter both from Kelsey and other NPCs)"
@@ -58524,12 +58446,6 @@
           "designated": 3,
           "name": {
             "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
-          }
-        },
-        {
-          "designated": 4,
-          "name": {
-            "en": "Lhannd: Player-Initiated Dialogues (PIDs)"
           }
         }
       ],
@@ -64764,12 +64680,6 @@
           "name": {
             "en": "Solaufein Conflict"
           }
-        },
-        {
-          "designated": 6,
-          "name": {
-            "en": "Kelsey Content"
-          }
         }
       ],
       "default_order_weight": 50,
@@ -64994,12 +64904,6 @@
           "designated": 10,
           "name": {
             "en": "REPLY\" ~@30930"
-          }
-        },
-        {
-          "designated": 11,
-          "name": {
-            "en": "REPLY\" ~@30935"
           }
         }
       ],
@@ -67686,12 +67590,6 @@
           "name": {
             "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
           }
-        },
-        {
-          "designated": 2,
-          "name": {
-            "en": "Component 76"
-          }
         }
       ],
       "default_order_weight": 40,
@@ -68310,12 +68208,6 @@
         },
         {
           "designated": 5,
-          "name": {
-            "en": "LAF find_spell_file STR_VAR identifier RET spell_file END"
-          }
-        },
-        {
-          "designated": 6,
           "name": {
             "en": "LAF find_spell_file STR_VAR identifier RET spell_file END"
           }
@@ -70248,12 +70140,6 @@
           "designated": 54,
           "name": {
             "en": "Nizidramanii'yt's Vanity, by Thimblerig"
-          }
-        },
-        {
-          "designated": 55,
-          "name": {
-            "en": "Date Night, by SisterVigilante"
           }
         }
       ],
@@ -72807,12 +72693,6 @@
           "designated": 22,
           "name": {
             "en": "ACTION_IF FILE_EXISTS_IN_GAME ~%file%.sto~ BEGIN"
-          }
-        },
-        {
-          "designated": 23,
-          "name": {
-            "en": "COPY_EXISTING ~%file%.itm~ override"
           }
         },
         {
@@ -75461,12 +75341,6 @@
           "designated": 0,
           "name": {
             "en": "Detective Guild of Athkatla (by Scheele, Alisia, Austin & Arcanecoast Team)"
-          }
-        },
-        {
-          "designated": 1,
-          "name": {
-            "en": "COPY ~%MOD_FOLDER%\\portraits\\Vanilla~ ~override"
           }
         }
       ],
@@ -81529,17 +81403,6 @@
           "name": {
             "en": "LPF ~FJ_SPL_ITM_REINDEX~ END"
           }
-        },
-        {
-          "designated": 2,
-          "name": {
-            "en": "Aggiungi l'incantesimo Zanna Magica"
-          },
-          "supported_games": [
-            "BG2EE",
-            "BGEE",
-            "EET"
-          ]
         }
       ],
       "default_order_weight": 50,
@@ -87820,12 +87683,6 @@
           "designated": 0,
           "name": {
             "en": "Tiax NPC MOD for Baldur's Gate II"
-          }
-        },
-        {
-          "designated": 1,
-          "name": {
-            "en": "COPY ~Tiax/Characters/O#Tiax25.cre~ ~override/O#Tiax25.cre"
           }
         }
       ],

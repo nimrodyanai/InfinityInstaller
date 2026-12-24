@@ -45,6 +45,12 @@ import {
   planGithubIssueOpen,
 } from "./installFailureReport";
 import {
+  finishedWithoutInstall,
+  hasReportNotice,
+  isFailedWeiduStep,
+  type ModInstallReport,
+} from "./installReport";
+import {
   parseStatusLevel,
   statusClassName,
   type StatusLevel,
@@ -280,6 +286,8 @@ interface WeiduExecStatus {
   exit_code?: number | null;
   skipped: boolean;
   message: string;
+  /** Outcome of a live install batch (warnings, dropped ids, nothing installed). */
+  report?: ModInstallReport | null;
 }
 
 interface BrowserAssistRecovery {
@@ -317,6 +325,9 @@ interface InstallRunResult {
   /** Cooperative Abort finished current mod and skipped the rest. */
   cancelled?: boolean;
   installed_this_run?: string[];
+  /** WeiDU finished these without error but installed no component. */
+  nothing_installed_this_run?: string[];
+  mod_reports?: ModInstallReport[];
   remaining_mod_ids?: string[];
   /** Abort killed WeiDU while this mod was installing (may be half-installed). */
   aborted_mod_id?: string | null;
@@ -3086,7 +3097,10 @@ function App() {
           failureModId: result.failure.mod_id,
           stagedModIds: result.prepare?.staged_mod_ids ?? [],
           remainingModIds: result.remaining_mod_ids ?? [],
-          installedThisSession: sessionInstalled,
+          installedThisSession: finishedWithoutInstall(
+            result.nothing_installed_this_run,
+            sessionInstalled,
+          ),
         });
         const skipErrored = config?.skip_errored_mods ?? false;
         if (
@@ -3127,9 +3141,7 @@ function App() {
       }
 
       const skipped = result.weidu.executed.filter((e) => e.skipped).length;
-      const failed = result.weidu.executed.filter(
-        (e) => !e.skipped && e.exit_code != null && e.exit_code !== 0,
-      ).length;
+      const failed = result.weidu.executed.filter(isFailedWeiduStep).length;
       if (!dryRun && (failed > 0 || (!result.ok && skipped > 0))) {
         setStatus(
           result.summary ||
@@ -3138,7 +3150,9 @@ function App() {
         );
       } else if (!dryRun && result.ok) {
         setStatus(
-          result.summary && /skipped/i.test(result.summary)
+          result.summary &&
+            (/skipped/i.test(result.summary) ||
+              hasReportNotice(result.mod_reports))
             ? result.summary
             : "Mods installed successfully.",
         );

@@ -11,7 +11,7 @@
     "banter",
     "weasel"
   ],
-  "summary": "PETSY CHATTERTONE INTRODUCTION: &#8220;When asked about her past, PETSY CHATTERTONE is more than willing to talk. Usually, it\u2019s not even about herself: the weather, food, how her hair frizzes in humidity&#8230; She talks so much that it&#8217;s difficult to know what she\u2019s actually talking about. St",
+  "summary": "PETSY CHATTERTONE INTRODUCTION: &#8220;When asked about her past, PETSY CHATTERTONE is more than willing to talk. Usually, it’s not even about herself: the weather, food, how her hair frizzes in humidity&#8230; She talks so much that it&#8217;s difficult to know what she’s actually talking about. St",
   "version": "4.4.3",
   "supported_games": [
     "BGEE",
@@ -57,12 +57,6 @@
       "designated": 1,
       "name": {
         "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
-      }
-    },
-    {
-      "designated": 2,
-      "name": {
-        "en": "Component 76"
       }
     }
   ],

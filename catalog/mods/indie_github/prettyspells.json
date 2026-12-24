@@ -96,12 +96,6 @@
       "name": {
         "en": "LAF find_spell_file STR_VAR identifier RET spell_file END"
       }
-    },
-    {
-      "designated": 6,
-      "name": {
-        "en": "LAF find_spell_file STR_VAR identifier RET spell_file END"
-      }
     }
   ],
   "review_status": "catalog_reviewed",
