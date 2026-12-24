@@ -39,6 +39,14 @@ pub struct AppConfig {
     /// `0` turns the stall watchdog off.
     #[serde(default = "default_weidu_stall_minutes")]
     pub weidu_stall_minutes: u32,
+    /// Free commit/virtual memory required before each WeiDU process, in GB.
+    /// `0` turns the memory gate off. Isolated-component mods use a higher floor.
+    #[serde(default = "default_weidu_memory_threshold_gb")]
+    pub weidu_memory_threshold_gb: f64,
+    /// Minutes to wait below the memory threshold before asking keep waiting /
+    /// continue anyway / abort. `0` asks as soon as memory is short.
+    #[serde(default = "default_weidu_memory_wait_timeout_minutes")]
+    pub weidu_memory_wait_timeout_minutes: u32,
 }
 
 impl Default for AppConfig {
@@ -55,6 +63,8 @@ impl Default for AppConfig {
             snapshot_retention: default_snapshot_retention(),
             night_mode: default_night_mode(),
             weidu_stall_minutes: default_weidu_stall_minutes(),
+            weidu_memory_threshold_gb: default_weidu_memory_threshold_gb(),
+            weidu_memory_wait_timeout_minutes: default_weidu_memory_wait_timeout_minutes(),
         }
     }
 }
@@ -101,6 +111,23 @@ impl AppConfig {
             .then(|| std::time::Duration::from_secs(u64::from(self.weidu_stall_minutes) * 60))
     }
 
+    /// Memory-gate settings for the next WeiDU process.
+    pub fn memory_gate_settings(
+        &self,
+        isolate_components: bool,
+    ) -> crate::memory::MemoryGateSettings {
+        crate::memory::MemoryGateSettings {
+            need_bytes: crate::memory::threshold_bytes(
+                self.weidu_memory_threshold_gb,
+                isolate_components,
+            ),
+            timeout: std::time::Duration::from_secs(
+                u64::from(self.weidu_memory_wait_timeout_minutes) * 60,
+            ),
+            recheck: crate::memory::MEMORY_RECHECK,
+        }
+    }
+
     pub fn preferred_language_code(&self) -> &str {
         let trimmed = self.preferred_install_language.trim();
         if trimmed.is_empty() {
@@ -140,6 +167,14 @@ pub fn default_weidu_stall_minutes() -> u32 {
     3
 }
 
+pub fn default_weidu_memory_threshold_gb() -> f64 {
+    crate::memory::DEFAULT_MEMORY_THRESHOLD_GB
+}
+
+pub fn default_weidu_memory_wait_timeout_minutes() -> u32 {
+    crate::memory::DEFAULT_MEMORY_WAIT_TIMEOUT_MINUTES
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -169,6 +204,24 @@ mod tests {
         assert_eq!(parsed.weidu_stall_minutes, 3);
         cfg.weidu_stall_minutes = 0;
         assert_eq!(cfg.weidu_stall_timeout(), None);
+    }
+
+    #[test]
+    fn memory_gate_defaults_and_zero_threshold_disables() {
+        let cfg = AppConfig::default();
+        assert_eq!(cfg.weidu_memory_threshold_gb, 2.0);
+        assert_eq!(cfg.weidu_memory_wait_timeout_minutes, 5);
+        let parsed: AppConfig = serde_json::from_str(r#"{"schema_version":1}"#).unwrap();
+        assert_eq!(parsed.weidu_memory_threshold_gb, 2.0);
+        assert_eq!(parsed.weidu_memory_wait_timeout_minutes, 5);
+        let mut off = cfg;
+        off.weidu_memory_threshold_gb = 0.0;
+        assert_eq!(off.memory_gate_settings(false).need_bytes, 0);
+        assert_eq!(off.memory_gate_settings(true).need_bytes, 0);
+        let on = AppConfig::default();
+        assert!(
+            on.memory_gate_settings(true).need_bytes > on.memory_gate_settings(false).need_bytes
+        );
     }
 
     #[test]

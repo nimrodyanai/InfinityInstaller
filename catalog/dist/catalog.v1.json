@@ -64460,6 +64460,7 @@
       "default_order_weight": 52,
       "default_phase": "10_kits_classes",
       "id": "multikits",
+      "isolate_components": true,
       "label_type": "globally_unique",
       "languages": [
         {

@@ -97,6 +97,16 @@ interface AppConfig {
   night_mode?: boolean;
   /** Minutes of WeiDU silence before the install asks you to answer or abort; 0 = off. */
   weidu_stall_minutes?: number;
+  /** Free memory required before each WeiDU process, in GB. 0 = off. */
+  weidu_memory_threshold_gb?: number;
+  /** Minutes to wait below the memory threshold before asking; 0 = ask immediately. */
+  weidu_memory_wait_timeout_minutes?: number;
+}
+
+interface MemoryWaitEvent {
+  free_bytes: number;
+  need_bytes: number;
+  message: string;
 }
 
 interface SnapshotInfo {
@@ -1121,6 +1131,7 @@ function App() {
   const [weiduInteractive, setWeiduInteractive] = useState(false);
   /** Unanswered WeiDU prompt / stall raised by the backend (Force Default Selections). */
   const [weiduPrompt, setWeiduPrompt] = useState<WeiduPromptEvent | null>(null);
+  const [memoryWait, setMemoryWait] = useState<MemoryWaitEvent | null>(null);
   const [weiduPromptAnswer, setWeiduPromptAnswer] = useState("");
   const [weiduPromptError, setWeiduPromptError] = useState("");
   /** Allows Install tab while running Catalog → Uninstall with empty selection. */
@@ -1325,6 +1336,12 @@ function App() {
       setWeiduPrompt(null);
       setWeiduPromptError("");
     }).then(keep);
+    void listen<MemoryWaitEvent>("weidu-memory-wait", (event) => {
+      setMemoryWait(event.payload);
+    }).then(keep);
+    void listen("weidu-memory-wait-clear", () => {
+      setMemoryWait(null);
+    }).then(keep);
     return () => {
       disposed = true;
       unlisteners.forEach((fn) => fn());
@@ -1334,11 +1351,17 @@ function App() {
   useEffect(() => {
     if (!liveInstallActive) {
       setWeiduPrompt(null);
+      setMemoryWait(null);
       return;
     }
     void invoke<WeiduPromptEvent | null>("get_pending_weidu_prompt")
       .then((pending) => {
         if (pending) setWeiduPrompt(pending);
+      })
+      .catch(() => undefined);
+    void invoke<MemoryWaitEvent | null>("get_pending_memory_wait")
+      .then((pending) => {
+        if (pending) setMemoryWait(pending);
       })
       .catch(() => undefined);
   }, [liveInstallActive]);
@@ -4040,7 +4063,60 @@ function App() {
         </div>
       )}
 
-      {weiduPrompt && liveInstallActive && !abortConfirmOpen && !abortRequested && (
+      {memoryWait && liveInstallActive && !abortConfirmOpen && !abortRequested && (
+        <div className="modal-backdrop" role="presentation">
+          <div
+            className="modal"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="memory-wait-title"
+          >
+            <h2 id="memory-wait-title">Waiting for memory</h2>
+            <div className="modal-body">
+              <p className="hint">{memoryWait.message}</p>
+              <p className="hint">
+                Close other apps to free memory, keep waiting, continue anyway,
+                or abort. This does not change any system page-file setting.
+              </p>
+            </div>
+            <div className="modal-footer">
+              <button
+                type="button"
+                className="danger"
+                onClick={() => {
+                  void invoke("answer_memory_wait", { choice: "abort" });
+                  setMemoryWait(null);
+                }}
+              >
+                Abort
+              </button>
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => {
+                  void invoke("answer_memory_wait", { choice: "keep_waiting" });
+                  setMemoryWait(null);
+                }}
+              >
+                Keep waiting
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  void invoke("answer_memory_wait", {
+                    choice: "continue_anyway",
+                  });
+                  setMemoryWait(null);
+                }}
+              >
+                Continue anyway
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {weiduPrompt && liveInstallActive && !abortConfirmOpen && !abortRequested && !memoryWait && (
         <div className="modal-backdrop" role="presentation">
           <div
             className="modal"
@@ -5201,6 +5277,54 @@ function App() {
                   weidu_stall_minutes: normalizeStallMinutes(
                     e.currentTarget.valueAsNumber,
                   ),
+                };
+                void persistConfig(next);
+              }}
+            />
+          </label>
+
+          <label className="field">
+            <span>
+              Memory gate (GB free)
+              <InfoTip text="Before each WeiDU process, wait until this much commit/virtual memory is free. 0 turns the gate off. Mods that install components in separate processes use a higher floor. The installer never changes the page file." />
+            </span>
+            <input
+              type="number"
+              min={0}
+              max={64}
+              step={0.5}
+              value={config.weidu_memory_threshold_gb ?? 2}
+              disabled={busy}
+              onChange={(e) => {
+                const raw = e.currentTarget.valueAsNumber;
+                const next = {
+                  ...config,
+                  weidu_memory_threshold_gb:
+                    !Number.isFinite(raw) || raw <= 0 ? 0 : Math.min(raw, 64),
+                };
+                void persistConfig(next);
+              }}
+            />
+          </label>
+
+          <label className="field">
+            <span>
+              Memory wait timeout (minutes)
+              <InfoTip text="If free memory stays below the gate for this long, a dialog asks whether to keep waiting, continue anyway, or abort. Abort still works while waiting. 0 asks immediately." />
+            </span>
+            <input
+              type="number"
+              min={0}
+              max={240}
+              step={1}
+              value={config.weidu_memory_wait_timeout_minutes ?? 5}
+              disabled={busy}
+              onChange={(e) => {
+                const raw = e.currentTarget.valueAsNumber;
+                const whole = !Number.isFinite(raw) || raw <= 0 ? 0 : Math.min(Math.floor(raw), 240);
+                const next = {
+                  ...config,
+                  weidu_memory_wait_timeout_minutes: whole,
                 };
                 void persistConfig(next);
               }}

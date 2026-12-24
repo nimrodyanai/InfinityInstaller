@@ -286,6 +286,14 @@ impl CatalogBundle {
             .unwrap_or_default()
     }
 
+    /// True when the catalog asks to run each selected component in its own WeiDU process.
+    pub fn isolate_components(&self, mod_id: &str) -> bool {
+        self.mods.iter().any(|m| {
+            m.get("id").and_then(|v| v.as_str()) == Some(mod_id)
+                && m.get("isolate_components").and_then(|v| v.as_bool()) == Some(true)
+        })
+    }
+
     /// DESIGNATED ids to pass to WeiDU `--force-install-list` for this mod.
     ///
     /// Force-defaults policy (catalog order):
@@ -1216,6 +1224,13 @@ mod tests {
         assert!(
             !xpexchange.contains(&0) && !xpexchange.contains(&1),
             "xpexchange sub-1 must select none, got {xpexchange:?}"
+        );
+
+        assert!(bundle.isolate_components("multikits"));
+        let multikits = bundle.default_force_components("multikits");
+        assert!(
+            multikits.contains(&40) && multikits.contains(&90),
+            "multikits must keep triple-class components 40 and 90, got {multikits:?}"
         );
 
         let npc = bundle.default_force_components("npc_generator");

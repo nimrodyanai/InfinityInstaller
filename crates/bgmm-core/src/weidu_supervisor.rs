@@ -104,6 +104,8 @@ pub struct SuperviseOutcome {
     pub stdout_bytes: usize,
     pub stderr_bytes: usize,
     pub dump: String,
+    /// Peak resident/commit sample of the WeiDU child, when the OS exposes it cheaply.
+    pub peak_rss_bytes: Option<u64>,
 }
 
 /// Configure `cmd` so [`kill_process_tree`] can take down grandchildren too.
@@ -355,6 +357,11 @@ pub fn supervise_child<S: SuperviseSink>(
     let mut raised_seq: Option<u64> = None;
     let mut snoozed_at: Option<Instant> = None;
     let mut aborted = false;
+    let mut peak_rss_bytes = None;
+    let mut last_peak_sample = Instant::now()
+        .checked_sub(Duration::from_secs(1))
+        .unwrap_or_else(Instant::now);
+    let child_pid = child.id();
 
     let cancelled = |opts: &SuperviseOptions<'_>| {
         opts.cancel
@@ -378,6 +385,12 @@ pub fn supervise_child<S: SuperviseSink>(
                 st.answered_seq = Some(st.out_seq);
             }
             _ => {}
+        }
+        if last_peak_sample.elapsed() >= Duration::from_secs(1) {
+            if let Some(sample) = crate::memory::process_peak_rss_bytes(child_pid) {
+                peak_rss_bytes = Some(peak_rss_bytes.unwrap_or(0).max(sample));
+            }
+            last_peak_sample = Instant::now();
         }
         match rx.recv_timeout(opts.poll) {
             Ok((stream, chunk)) => {
@@ -499,6 +512,9 @@ pub fn supervise_child<S: SuperviseSink>(
         st.emit_aborted_note();
     }
 
+    if let Some(sample) = crate::memory::process_peak_rss_bytes(child_pid) {
+        peak_rss_bytes = Some(peak_rss_bytes.unwrap_or(0).max(sample));
+    }
     let status = child.wait()?;
     for r in readers {
         // A surviving grandchild can keep a pipe open; never block the install thread on it.
@@ -515,6 +531,7 @@ pub fn supervise_child<S: SuperviseSink>(
         stdout_bytes: st.stdout_bytes,
         stderr_bytes: st.stderr_bytes,
         dump: st.dump,
+        peak_rss_bytes,
     })
 }
 
