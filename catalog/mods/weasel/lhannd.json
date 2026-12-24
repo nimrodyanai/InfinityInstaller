@@ -70,12 +70,6 @@
       "name": {
         "en": "WRITE_SHORT ((\"%offset_abil%\" + 0x02) + ((\"%num_abil%\" - 1) * 0x28)) 4"
       }
-    },
-    {
-      "designated": 4,
-      "name": {
-        "en": "Lhannd: Player-Initiated Dialogues (PIDs)"
-      }
     }
   ],
   "review_status": "catalog_reviewed",

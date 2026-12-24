@@ -440,13 +440,6 @@
       "name": {
         "en": "COMPILE ~Faren/crossmod/yasraena/fhfyas25.d"
       }
-    },
-    {
-      "designated": 60,
-      "name": {
-        "en": "Yeslick Content (Shadows of Amn content only)"
-      },
-      "group": "Crossmod Content"
     }
   ],
   "review_status": "catalog_reviewed",

@@ -95,12 +95,6 @@
       }
     },
     {
-      "designated": 7,
-      "name": {
-        "en": "EXTEND_BOTTOM ~%area%.bcs~ ~godcall/scripts/Hephernaan.baf"
-      }
-    },
-    {
       "designated": 50,
       "name": {
         "en": "Install portraits for the major NPCs of the mod"

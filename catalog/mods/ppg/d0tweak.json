@@ -91,13 +91,13 @@
     {
       "designated": 2,
       "name": {
-        "en": "Correcci\ufffdn del Comportamiento de los Demonios Convocados"
+        "en": "Correcci�n del Comportamiento de los Demonios Convocados"
       }
     },
     {
       "designated": 3,
       "name": {
-        "en": "Correcci\ufffdn de las animaciones de los Demonios"
+        "en": "Correcci�n de las animaciones de los Demonios"
       }
     },
     {
@@ -133,7 +133,7 @@
     {
       "designated": 9,
       "name": {
-        "en": "Quitar L\ufffdmite de Criaturas Convocadas"
+        "en": "Quitar L�mite de Criaturas Convocadas"
       }
     },
     {
@@ -145,7 +145,7 @@
     {
       "designated": 11,
       "name": {
-        "en": "Arreglo al S\ufffdmbolo Sagrado por Ghrey"
+        "en": "Arreglo al S�mbolo Sagrado por Ghrey"
       }
     },
     {
@@ -157,7 +157,7 @@
     {
       "designated": 13,
       "name": {
-        "en": "Clones Ilusorios m\ufffds inteligentes"
+        "en": "Clones Ilusorios m�s inteligentes"
       }
     },
     {
@@ -251,12 +251,6 @@
       "designated": 26,
       "name": {
         "en": "Component 26"
-      }
-    },
-    {
-      "designated": 27,
-      "name": {
-        "en": "Sorts de convocation dans le style BG1"
       }
     }
   ],

@@ -54,12 +54,6 @@
       "name": {
         "en": "Tiax NPC MOD for Baldur's Gate II"
       }
-    },
-    {
-      "designated": 1,
-      "name": {
-        "en": "COPY ~Tiax/Characters/O#Tiax25.cre~ ~override/O#Tiax25.cre"
-      }
     }
   ],
   "review_status": "catalog_reviewed",

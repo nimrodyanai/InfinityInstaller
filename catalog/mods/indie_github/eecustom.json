@@ -123,16 +123,6 @@
         "BG2EE",
         "BGEE"
       ]
-    },
-    {
-      "designated": 8,
-      "name": {
-        "en": "Unlimited Stacking (ammo and potion)"
-      },
-      "supported_games": [
-        "BG2EE",
-        "BGEE"
-      ]
     }
   ],
   "review_status": "catalog_reviewed",

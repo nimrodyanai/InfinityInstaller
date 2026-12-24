@@ -65,17 +65,6 @@
       "name": {
         "en": "LPF ~FJ_SPL_ITM_REINDEX~ END"
       }
-    },
-    {
-      "designated": 2,
-      "name": {
-        "en": "Aggiungi l'incantesimo Zanna Magica"
-      },
-      "supported_games": [
-        "BG2EE",
-        "BGEE",
-        "EET"
-      ]
     }
   ],
   "review_status": "catalog_reviewed",

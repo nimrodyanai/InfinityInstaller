@@ -133,7 +133,8 @@
       "designated": 3,
       "name": {
         "en": "Gavin: Check for Tutu-Fix Walking Speeds"
-      }
+      },
+      "deprecated": true
     },
     {
       "designated": 4,

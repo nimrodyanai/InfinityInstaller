@@ -154,7 +154,8 @@
       "designated": 2,
       "name": {
         "en": "Normal romance kills"
-      }
+      },
+      "deprecated": true
     },
     {
       "designated": 3,

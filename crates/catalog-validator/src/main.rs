@@ -14,6 +14,8 @@ use std::path::{Path, PathBuf};
 use thiserror::Error;
 use walkdir::WalkDir;
 
+mod tp2_ids;
+
 // Shared with bgmm-core so validation and the installer use one force-defaults resolver.
 #[allow(dead_code)]
 #[path = "../../bgmm-core/src/force_defaults.rs"]
@@ -57,6 +59,19 @@ enum Commands {
         report: PathBuf,
         #[arg(long, default_value = "catalog/dist/catalog.v1.json")]
         bundle: PathBuf,
+    },
+    /// Warn about catalog component ids that the pinned tp2 does not have (WeiDU exit 6)
+    Tp2Ids {
+        #[arg(long, default_value = "catalog")]
+        catalog: PathBuf,
+        /// Directory laid out as `<dir>/<catalog mod id>/**/*.tp2` (scripts/fetch_pinned_tp2.py)
+        #[arg(long)]
+        tp2_dir: PathBuf,
+        #[arg(long)]
+        report: Option<PathBuf>,
+        /// Exit 1 when any mismatch is found (default: warn only)
+        #[arg(long)]
+        deny: bool,
     },
     /// Parse BWS/BWP Connections-style INI as unverified candidate rules (stdout JSON)
     ImportBws {
@@ -215,6 +230,38 @@ fn main() {
         } => match validate_cmd(&catalog, &schema, &report, &bundle) {
             Ok(n) if n == 0 => 0,
             Ok(_) => 1,
+            Err(e) => {
+                eprintln!("error: {e}");
+                2
+            }
+        },
+        Commands::Tp2Ids {
+            catalog,
+            tp2_dir,
+            report,
+            deny,
+        } => match tp2_ids::compare(&catalog, &tp2_dir) {
+            Ok(r) => {
+                for m in &r.mismatches {
+                    eprintln!(
+                        "warning: {}: catalog ids missing from {}: {:?}; DEPRECATED in tp2: {:?}",
+                        m.mod_id, m.tp2, m.absent, m.deprecated_in_tp2
+                    );
+                }
+                let md = tp2_ids::render_markdown(&r);
+                if let Some(path) = report {
+                    if let Err(e) = fs::write(&path, &md) {
+                        eprintln!("error: {}: {e}", path.display());
+                    }
+                } else {
+                    print!("{md}");
+                }
+                if deny && !r.mismatches.is_empty() {
+                    1
+                } else {
+                    0
+                }
+            }
             Err(e) => {
                 eprintln!("error: {e}");
                 2

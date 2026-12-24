@@ -121,7 +121,8 @@
       "designated": 30,
       "name": {
         "en": "Use Dialogue Style for Brandock's Banter in SoD"
-      }
+      },
+      "deprecated": true
     },
     {
       "designated": 40,

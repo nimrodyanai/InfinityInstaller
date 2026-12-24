@@ -123,7 +123,8 @@
       "designated": 3,
       "name": {
         "en": "Install Banter Accelerator script? (Increases the frequency of interparty banter both from Kelsey and other NPCs)"
-      }
+      },
+      "deprecated": true
     },
     {
       "designated": 4,

@@ -119,12 +119,6 @@
       ]
     },
     {
-      "designated": 9,
-      "name": {
-        "en": "COPY ~BG1NPCSoA/Cre/7Xcre6.cre~ ~override/7Xcre6.cre"
-      }
-    },
-    {
       "designated": 10,
       "name": {
         "en": "Branwen NPC in BG2 (SoA)"

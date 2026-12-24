@@ -53,12 +53,6 @@
       "name": {
         "en": "Dusk MOD"
       }
-    },
-    {
-      "designated": 1,
-      "name": {
-        "en": "COPY ~Dusk/Characters/P_Dusk25.cre~ ~override/P_Dusk25.cre"
-      }
     }
   ],
   "review_status": "catalog_reviewed",

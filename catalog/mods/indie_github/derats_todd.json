@@ -60,12 +60,6 @@
         "BGEE",
         "EET"
       ]
-    },
-    {
-      "designated": 1,
-      "name": {
-        "en": "LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 177 target = 1 parameter1 = 6  parameter2 = 5 timing = 2 insert_point = 50 STR_VAR resource = pxpacha1 END"
-      }
     }
   ],
   "review_status": "catalog_reviewed",
