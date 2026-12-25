@@ -140,6 +140,8 @@ struct ModEntry {
     notes: Option<String>,
     #[serde(default)]
     prompt_scan: Option<String>,
+    #[serde(default)]
+    weapprof_2da: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -318,6 +320,7 @@ fn validate_cmd(
     let mut mod_ids: HashSet<String> = HashSet::new();
     let mut id_to_phase: HashMap<String, String> = HashMap::new();
     let mut id_to_weight: HashMap<String, i64> = HashMap::new();
+    let mut weapprof_roles: HashMap<String, String> = HashMap::new();
     let mut publisher_counts: HashMap<String, usize> = HashMap::new();
     let mut missing_sha = 0usize;
     let mut eet_pinned = false;
@@ -348,6 +351,20 @@ fn validate_cmd(
             findings.push(error(path, &format!("unknown default_phase `{phase}`")));
         }
         id_to_phase.insert(id.to_string(), phase.to_string());
+        match value.get("weapprof_2da") {
+            None => {}
+            Some(Value::String(role))
+                if role == WEAPPROF_FIXED_WIDTH_COLUMN || role == WEAPPROF_APPEND_ROWS =>
+            {
+                weapprof_roles.insert(id.to_string(), role.clone());
+            }
+            Some(other) => findings.push(error(
+                path,
+                &format!(
+                    "weapprof_2da must be `{WEAPPROF_FIXED_WIDTH_COLUMN}` or `{WEAPPROF_APPEND_ROWS}`, got {other}"
+                ),
+            )),
+        }
         id_to_weight.insert(
             id.to_string(),
             value
@@ -520,7 +537,23 @@ fn validate_cmd(
         }
     }
 
+    // The resolver adds the same implicit edges (fixed-width WEAPPROF appenders
+    // before WEAPPROF row appenders); keep the validator DAG identical.
+    for (first, second) in weapprof_edges(&weapprof_roles) {
+        if adj.entry(first.clone()).or_default().insert(second.clone()) {
+            *indeg.entry(second).or_insert(0) += 1;
+            indeg.entry(first).or_insert(0);
+        }
+    }
+
     let (order, cycle) = topo_sort(&mod_ids, &adj, &indeg, &phase_index, &id_to_phase, &id_to_weight);
+    for message in check_weapprof_order(&order, &weapprof_roles) {
+        findings.push(Finding {
+            level: "error",
+            path: "catalog/mods".into(),
+            message,
+        });
+    }
     if let Some(cycle) = cycle {
         findings.push(Finding {
             level: "error",
@@ -654,6 +687,52 @@ fn check_mod(id: &str, mods: &HashSet<String>, rule_id: &str, findings: &mut Vec
             message: format!("rule `{rule_id}` references unknown mod_id `{id}`"),
         });
     }
+}
+
+const WEAPPROF_FIXED_WIDTH_COLUMN: &str = "append_fixed_width_column";
+const WEAPPROF_APPEND_ROWS: &str = "append_rows";
+
+/// (fixed-width appender, row appender) pairs: the first must install before the second.
+fn weapprof_edges(roles: &HashMap<String, String>) -> Vec<(String, String)> {
+    let mut fixed: Vec<&String> = roles
+        .iter()
+        .filter(|(_, r)| r.as_str() == WEAPPROF_FIXED_WIDTH_COLUMN)
+        .map(|(id, _)| id)
+        .collect();
+    let mut rows: Vec<&String> = roles
+        .iter()
+        .filter(|(_, r)| r.as_str() == WEAPPROF_APPEND_ROWS)
+        .map(|(id, _)| id)
+        .collect();
+    fixed.sort();
+    rows.sort();
+    let mut out = Vec::new();
+    for f in &fixed {
+        for r in &rows {
+            out.push(((*f).clone(), (*r).clone()));
+        }
+    }
+    out
+}
+
+/// Errors for every row appender that is ordered before a fixed-width appender.
+fn check_weapprof_order(order: &[String], roles: &HashMap<String, String>) -> Vec<String> {
+    let pos: HashMap<&str, usize> = order
+        .iter()
+        .enumerate()
+        .map(|(i, id)| (id.as_str(), i))
+        .collect();
+    let mut errors = Vec::new();
+    for (fixed, rows) in weapprof_edges(roles) {
+        if let (Some(pf), Some(pr)) = (pos.get(fixed.as_str()), pos.get(rows.as_str())) {
+            if pr < pf {
+                errors.push(format!(
+                    "`{rows}` (appends WEAPPROF.2DA rows) is ordered before `{fixed}` (appends a fixed-width WEAPPROF column); `{fixed}` would fail with \"N lines in WEAPPROF.2DA but I was only given 54\""
+                ));
+            }
+        }
+    }
+    errors
 }
 
 fn topo_sort(
@@ -1035,6 +1114,43 @@ mod tests {
             .into_iter()
             .map(|f| (f.level.to_string(), f.message))
             .collect()
+    }
+
+    fn roles(pairs: &[(&str, &str)]) -> HashMap<String, String> {
+        pairs
+            .iter()
+            .map(|(id, r)| (id.to_string(), r.to_string()))
+            .collect()
+    }
+
+    #[test]
+    fn weapprof_row_appender_before_fixed_width_appender_is_an_error() {
+        let r = roles(&[
+            ("csp", WEAPPROF_APPEND_ROWS),
+            ("kit", WEAPPROF_FIXED_WIDTH_COLUMN),
+            ("other", WEAPPROF_FIXED_WIDTH_COLUMN),
+        ]);
+        let bad = check_weapprof_order(&["csp".into(), "kit".into(), "other".into()], &r);
+        assert_eq!(bad.len(), 2, "{bad:?}");
+        assert!(bad[0].contains("`csp`") && bad[0].contains("`kit`"));
+        let good = check_weapprof_order(&["kit".into(), "other".into(), "csp".into()], &r);
+        assert!(good.is_empty(), "{good:?}");
+    }
+
+    #[test]
+    fn weapprof_edges_pair_every_fixed_width_mod_with_every_row_appender() {
+        let r = roles(&[
+            ("csp", WEAPPROF_APPEND_ROWS),
+            ("csp2", WEAPPROF_APPEND_ROWS),
+            ("kit", WEAPPROF_FIXED_WIDTH_COLUMN),
+        ]);
+        assert_eq!(
+            weapprof_edges(&r),
+            vec![
+                ("kit".to_string(), "csp".to_string()),
+                ("kit".to_string(), "csp2".to_string())
+            ]
+        );
     }
 
     #[test]

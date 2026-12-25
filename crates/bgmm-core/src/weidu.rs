@@ -3278,6 +3278,9 @@ fn install_mods_once(
     // does not false-block on edges like req-eetend-eet when eet is present.
     let already_available = catalog_ids_installed_on_game(game_dir);
     let analysis = crate::resolve::analyze_selection(mod_ids, &[], None, &already_available)?;
+    for warning in &analysis.preflight_warnings {
+        emit(&format!("Preflight warning: {}", warning.message));
+    }
     if analysis.hard_blocking {
         let blocked = crate::resolve::blocking_mod_id(&analysis)
             .unwrap_or_else(|| mod_ids.first().map(|s| s.as_str()).unwrap_or("selection"))

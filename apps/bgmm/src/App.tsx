@@ -423,6 +423,13 @@ interface CascadedSkip {
   reason: string;
 }
 
+interface PreflightWarning {
+  code: string;
+  installed_mod: string;
+  affected_mods: string[];
+  message: string;
+}
+
 interface SelectionAnalysis {
   selected_mod_ids: string[];
   install_order: string[];
@@ -434,6 +441,7 @@ interface SelectionAnalysis {
   can_start_install: boolean;
   cycle?: string[] | null;
   notes: string[];
+  preflight_warnings?: PreflightWarning[];
 }
 
 interface ConflictDecision {

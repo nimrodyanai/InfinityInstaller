@@ -78,7 +78,27 @@ pub struct SelectionAnalysis {
     pub can_start_install: bool,
     pub cycle: Option<Vec<String>>,
     pub notes: Vec<String>,
+    /// Non-blocking preflight findings (order problems order-solving cannot fix,
+    /// e.g. a WEAPPROF row appender that is already installed on the game).
+    #[serde(default)]
+    pub preflight_warnings: Vec<PreflightWarning>,
 }
+
+/// Mod-level role in `WEAPPROF.2DA` edits (catalog field `weapprof_2da`).
+pub const WEAPPROF_FIXED_WIDTH_COLUMN: &str = "append_fixed_width_column";
+pub const WEAPPROF_APPEND_ROWS: &str = "append_rows";
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PreflightWarning {
+    pub code: String,
+    /// Mod whose earlier install causes the problem (already on the game).
+    pub installed_mod: String,
+    /// Selected mods that are likely to fail because of it.
+    pub affected_mods: Vec<String>,
+    pub message: String,
+}
+
+pub const PREFLIGHT_WEAPPROF_ROWS_INSTALLED: &str = "weapprof_rows_already_installed";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CascadedSkip {
@@ -129,6 +149,15 @@ struct OrderRule {
 struct ModMeta {
     phase_index: u32,
     order_weight: i64,
+    weapprof: Option<WeapprofRole>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum WeapprofRole {
+    /// Appends a column with a hard-coded number of values (e.g. 54 rows).
+    FixedWidthColumn,
+    /// Adds rows to WEAPPROF.2DA, so later fixed-width column appends fail.
+    AppendRows,
 }
 
 /// Analyze a user selection with optional one-sided keep/skip decisions.
@@ -237,6 +266,11 @@ pub fn analyze_with_bundle(
 
     let can_start_install = !hard_blocking && cycle.is_none() && !install_order.is_empty();
 
+    let preflight_warnings = weapprof_preflight_warnings(&meta, &selected_mod_ids, already_available);
+    for w in &preflight_warnings {
+        notes.push(w.message.clone());
+    }
+
     Ok(SelectionAnalysis {
         selected_mod_ids,
         install_order,
@@ -248,7 +282,54 @@ pub fn analyze_with_bundle(
         can_start_install,
         cycle,
         notes,
+        preflight_warnings,
     })
+}
+
+/// Selected fixed-width WEAPPROF appenders cannot be ordered before a row appender
+/// that is already installed on the game, so warn instead of letting WeiDU fail
+/// with "N lines in WEAPPROF.2DA but I was only given 54".
+fn weapprof_preflight_warnings(
+    meta: &HashMap<String, ModMeta>,
+    selected: &[String],
+    installed: &[String],
+) -> Vec<PreflightWarning> {
+    let installed_set: HashSet<&str> = installed.iter().map(String::as_str).collect();
+    let role = |id: &str| meta.get(id).and_then(|m| m.weapprof);
+
+    let mut affected: Vec<String> = selected
+        .iter()
+        .filter(|id| {
+            role(id) == Some(WeapprofRole::FixedWidthColumn) && !installed_set.contains(id.as_str())
+        })
+        .cloned()
+        .collect();
+    affected.sort();
+    if affected.is_empty() {
+        return Vec::new();
+    }
+
+    let mut row_mods: Vec<&str> = installed_set
+        .iter()
+        .copied()
+        .filter(|id| role(id) == Some(WeapprofRole::AppendRows))
+        .collect();
+    row_mods.sort();
+
+    row_mods
+        .into_iter()
+        .map(|row_mod| PreflightWarning {
+            code: PREFLIGHT_WEAPPROF_ROWS_INSTALLED.into(),
+            installed_mod: row_mod.to_string(),
+            message: format!(
+                "`{row_mod}` is already installed and appended rows to WEAPPROF.2DA, so {} selected mod(s) that append a fixed-width WEAPPROF column are likely to fail ({}). \
+                 Uninstall `{row_mod}` first and reinstall it after them.",
+                affected.len(),
+                affected.join(", ")
+            ),
+            affected_mods: affected.clone(),
+        })
+        .collect()
 }
 
 /// Apply one keep/skip decision and fully re-evaluate the plan.
@@ -509,6 +590,11 @@ fn load_mod_meta(bundle: &CatalogBundle) -> Result<HashMap<String, ModMeta>> {
             ModMeta {
                 phase_index: *phase_index.get(phase).unwrap_or(&99),
                 order_weight: weight,
+                weapprof: match m.get("weapprof_2da").and_then(|v| v.as_str()) {
+                    Some(WEAPPROF_FIXED_WIDTH_COLUMN) => Some(WeapprofRole::FixedWidthColumn),
+                    Some(WEAPPROF_APPEND_ROWS) => Some(WeapprofRole::AppendRows),
+                    _ => None,
+                },
             },
         );
     }
@@ -652,6 +738,23 @@ fn topo_order(
             continue;
         }
         add_edge(&o.first, &o.second);
+    }
+    // WEAPPROF.2DA: fixed-width column appenders must run before any mod that adds rows.
+    let role = |id: &String| meta.get(id).and_then(|m| m.weapprof);
+    let fixed: Vec<String> = set
+        .iter()
+        .filter(|id| role(id) == Some(WeapprofRole::FixedWidthColumn))
+        .cloned()
+        .collect();
+    let row_adders: Vec<String> = set
+        .iter()
+        .filter(|id| role(id) == Some(WeapprofRole::AppendRows))
+        .cloned()
+        .collect();
+    for first in &fixed {
+        for second in &row_adders {
+            add_edge(first, second);
+        }
     }
     // requires: dependency precedes dependent
     for r in &rules.requires {
@@ -916,5 +1019,108 @@ mod tests {
             (c.left_mod == "leui_bg1ee" && c.right_mod == "leui_sod")
                 || (c.left_mod == "leui_sod" && c.right_mod == "leui_bg1ee")
         }));
+    }
+
+    fn weapprof_ids(role: &str) -> Vec<String> {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let mut ids: Vec<String> = bundle
+            .mods
+            .iter()
+            .filter(|m| m.get("weapprof_2da").and_then(|v| v.as_str()) == Some(role))
+            .filter_map(|m| m.get("id").and_then(|v| v.as_str()).map(String::from))
+            .collect();
+        ids.sort();
+        ids
+    }
+
+    fn all_catalog_ids() -> Vec<String> {
+        CatalogBundle::load_embedded()
+            .unwrap()
+            .mods
+            .iter()
+            .filter_map(|m| m.get("id").and_then(|v| v.as_str()).map(String::from))
+            .collect()
+    }
+
+    #[test]
+    fn weapprof_row_appenders_are_the_known_set() {
+        assert_eq!(
+            weapprof_ids(WEAPPROF_APPEND_ROWS),
+            vec!["combat_skill_proficiencies".to_string()]
+        );
+        let fixed = weapprof_ids(WEAPPROF_FIXED_WIDTH_COLUMN);
+        assert_eq!(fixed.len(), 58, "{fixed:?}");
+        for id in ["deitiesoffaerun", "multikits", "ppk", "shurininja", "warslingsniperkit"] {
+            assert!(fixed.iter().any(|f| f == id), "{id} missing");
+        }
+    }
+
+    #[test]
+    fn csp_installs_after_every_fixed_width_weapprof_mod() {
+        let rows = weapprof_ids(WEAPPROF_APPEND_ROWS);
+        let fixed = weapprof_ids(WEAPPROF_FIXED_WIDTH_COLUMN);
+        let mut selected = rows.clone();
+        selected.extend(fixed.iter().cloned());
+        let analysis = analyze_selection(&selected, &[], None, &all_catalog_ids()).unwrap();
+        assert!(analysis.cycle.is_none(), "{:?}", analysis.cycle);
+        assert!(!analysis.install_order.is_empty(), "{:?}", analysis.notes);
+        let idx = |id: &str| analysis.install_order.iter().position(|x| x == id).unwrap();
+        for row in &rows {
+            for f in &fixed {
+                assert!(
+                    idx(f) < idx(row),
+                    "`{row}` is ordered before fixed-width WEAPPROF mod `{f}`"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn csp_stays_last_with_a_single_kit_mod_selected() {
+        // Alphabetical tie-break alone would put combat_skill_proficiencies first.
+        let analysis = analyze_selection(
+            &["combat_skill_proficiencies".into(), "deitiesoffaerun".into()],
+            &[],
+            None,
+            &all_catalog_ids(),
+        )
+        .unwrap();
+        assert_eq!(
+            analysis.install_order,
+            vec!["deitiesoffaerun".to_string(), "combat_skill_proficiencies".to_string()]
+        );
+        assert!(analysis.preflight_warnings.is_empty());
+    }
+
+    #[test]
+    fn installed_csp_warns_for_selected_fixed_width_mods() {
+        let analysis = analyze_selection(
+            &["deitiesoffaerun".into(), "ppk".into(), "askiikits".into()],
+            &[],
+            None,
+            &["combat_skill_proficiencies".into()],
+        )
+        .unwrap();
+        assert_eq!(analysis.preflight_warnings.len(), 1);
+        let w = &analysis.preflight_warnings[0];
+        assert_eq!(w.code, PREFLIGHT_WEAPPROF_ROWS_INSTALLED);
+        assert_eq!(w.installed_mod, "combat_skill_proficiencies");
+        assert_eq!(w.affected_mods, vec!["deitiesoffaerun".to_string(), "ppk".to_string()]);
+        assert!(w.message.contains("Uninstall `combat_skill_proficiencies`"));
+        assert!(analysis.notes.iter().any(|n| n == &w.message));
+    }
+
+    #[test]
+    fn no_weapprof_warning_without_installed_csp_or_for_already_installed_kits() {
+        let none = analyze_selection(&["deitiesoffaerun".into()], &[], None, &[]).unwrap();
+        assert!(none.preflight_warnings.is_empty());
+        let done = analyze_selection(
+            &["deitiesoffaerun".into()],
+            &[],
+            None,
+            &["combat_skill_proficiencies".into(), "deitiesoffaerun".into()],
+        )
+        .unwrap();
+        assert!(done.preflight_warnings.is_empty());
     }
 }

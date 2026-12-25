@@ -96,6 +96,10 @@
     "label_type": { "enum": ["globally_unique", "designated_only"] },
     "default_phase": { "$ref": "#/$defs/InstallPhaseId" },
     "default_order_weight": { "type": "integer", "minimum": 0, "maximum": 10000 },
+    "weapprof_2da": {
+      "enum": ["append_fixed_width_column", "append_rows"],
+      "description": "How the mod edits WEAPPROF.2DA. append_fixed_width_column: appends a column with a hard-coded number of values (fails if rows were added earlier). append_rows: adds rows. The resolver and validator order every append_fixed_width_column mod before every append_rows mod."
+    },
     "components": {
       "type": "array",
       "items": { "$ref": "#/$defs/ComponentEntry" }

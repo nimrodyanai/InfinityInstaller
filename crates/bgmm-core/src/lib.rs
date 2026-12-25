@@ -70,7 +70,7 @@ pub use presets::{builtin_presets, MegaModPreset};
 pub use profile::{ChangePlan, ChangeSelection, DestinationScan};
 pub use resolve::{
     analyze_selection, blocking_mod_id, install_failure_skip_set, resolve_conflict_step,
-    ConflictDecision, SelectionAnalysis,
+    ConflictDecision, PreflightWarning, SelectionAnalysis,
 };
 pub use review::{ReviewDelivery, ReviewReportResult, ReviewSubmission, SubmitReviewResult};
 pub use snapshot::{
