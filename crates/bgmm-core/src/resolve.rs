@@ -1049,10 +1049,14 @@ mod tests {
             vec!["combat_skill_proficiencies".to_string()]
         );
         let fixed = weapprof_ids(WEAPPROF_FIXED_WIDTH_COLUMN);
-        assert_eq!(fixed.len(), 58, "{fixed:?}");
-        for id in ["deitiesoffaerun", "multikits", "ppk", "shurininja", "warslingsniperkit"] {
+        assert_eq!(fixed.len(), 57, "{fixed:?}");
+        for id in ["deitiesoffaerun", "multikits", "shurininja", "warslingsniperkit"] {
             assert!(fixed.iter().any(|f| f == id), "{id} missing");
         }
+        assert!(
+            !fixed.iter().any(|f| f == "ppk"),
+            "ppk is excluded from the catalog"
+        );
     }
 
     #[test]
@@ -1095,7 +1099,7 @@ mod tests {
     #[test]
     fn installed_csp_warns_for_selected_fixed_width_mods() {
         let analysis = analyze_selection(
-            &["deitiesoffaerun".into(), "ppk".into(), "askiikits".into()],
+            &["deitiesoffaerun".into(), "multikits".into(), "askiikits".into()],
             &[],
             None,
             &["combat_skill_proficiencies".into()],
@@ -1105,7 +1109,10 @@ mod tests {
         let w = &analysis.preflight_warnings[0];
         assert_eq!(w.code, PREFLIGHT_WEAPPROF_ROWS_INSTALLED);
         assert_eq!(w.installed_mod, "combat_skill_proficiencies");
-        assert_eq!(w.affected_mods, vec!["deitiesoffaerun".to_string(), "ppk".to_string()]);
+        assert_eq!(
+            w.affected_mods,
+            vec!["deitiesoffaerun".to_string(), "multikits".to_string()]
+        );
         assert!(w.message.contains("Uninstall `combat_skill_proficiencies`"));
         assert!(analysis.notes.iter().any(|n| n == &w.message));
     }
