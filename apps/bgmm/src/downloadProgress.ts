@@ -91,6 +91,29 @@ export function runComponentWeight(count: number | null | undefined): number {
   return 1;
 }
 
+/**
+ * Seed restack rows for mods WeiDU reinstalls during an uninstall.
+ * Those mods are already on disk, so prepare counts as done.
+ */
+export function seedRestackInstallProgress(
+  modIds: string[],
+  componentCounts?: Record<string, number> | null,
+): InstallProgressState {
+  return {
+    items: modIds.map((id) => ({
+      id,
+      archiveLabel: "",
+      phase: "downloaded" as const,
+      percent: 100,
+      componentCount: runComponentWeight(componentCounts?.[id]),
+      componentsDone: 0,
+    })),
+    prepareIndex: modIds.length,
+    prepareTotal: modIds.length,
+    active: modIds.length > 0,
+  };
+}
+
 /** Seed one row per selected mod when Install starts. */
 export function seedInstallProgress(
   modIds: string[],

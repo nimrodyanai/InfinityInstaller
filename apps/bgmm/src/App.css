@@ -916,6 +916,15 @@ button.linkish {
   border-bottom: none;
 }
 
+.reinstall-row-forced {
+  opacity: 0.55;
+  color: var(--muted, var(--ink));
+}
+
+.reinstall-row-forced .reinstall-option {
+  cursor: default;
+}
+
 .reinstall-name {
   overflow: hidden;
   text-overflow: ellipsis;

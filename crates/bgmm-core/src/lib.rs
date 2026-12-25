@@ -34,6 +34,7 @@ pub mod snapshot;
 pub mod tp2_components;
 pub mod weidu;
 pub mod weidu_exit;
+pub mod weidu_restack;
 pub mod weidu_supervisor;
 pub mod weidulog;
 

@@ -39,11 +39,21 @@ import {
   markRemainingSkipped,
   orderIdsByInstallPlan,
   seedInstallProgress,
+  seedRestackInstallProgress,
   seedUninstallProgress,
   stripLiveTs,
   type InstallProgressState,
   type UninstallProgressState,
 } from "./downloadProgress";
+import {
+  UNINSTALL_RESTACK_WARNING,
+  applyForcedReinstallChoices,
+  catalogIdForInstalledMod,
+  forcedReinstallIds,
+  installedIdsInLogOrder,
+  mapRestackProgressLine,
+  modsAfterUninstallTargets,
+} from "./uninstallRestack";
 import {
   buildFailureReportPayload,
   planGithubIssueOpen,
@@ -510,6 +520,8 @@ type InstallWizard =
       choices: Record<string, ReinstallChoice>;
       /** Index of the last row the user changed individually (list order). */
       lastTouchedIndex: number | null;
+      /** Later-stack mods WeiDU will reinstall; locked on Reinstall. */
+      forcedReinstallIds: string[];
     };
 
 interface ReviewSubmission {
@@ -1197,6 +1209,8 @@ function App() {
   const activeGame = config?.active_clone_game ?? "BG2EE";
   const activeScan =
     activeGame === "BGEE" ? destScan?.bgee : destScan?.bg2ee;
+  const activeScanRef = useRef(activeScan);
+  activeScanRef.current = activeScan;
   /** Catalog-reviewed installs — drives Catalog “Already installed” + checkboxes. */
   const installedModIds = useMemo(
     () => catalogInstalledIds(activeScan),
@@ -1315,7 +1329,10 @@ function App() {
       setInstallProgress((prev) => {
         let next = prev;
         for (const line of lines) {
-          next = applyInstallProgressLine(next, stripLiveTs(line));
+          next = applyInstallProgressLine(
+            next,
+            mapRestackProgressLine(stripLiveTs(line), activeScanRef.current),
+          );
         }
         return next === prev ? prev : next;
       });
@@ -2636,15 +2653,29 @@ function App() {
     return ids;
   }
 
+  function currentUninstallCatalogIds(): string[] {
+    return uniqueUninstallModIds();
+  }
+
+  function currentForcedReinstallIds(keptIds: string[]): string[] {
+    return forcedReinstallIds(
+      installedIdsInLogOrder(activeScan),
+      currentUninstallCatalogIds(),
+      keptIds,
+    );
+  }
+
   function openReinstallStep(dryRun: boolean, modIds: string[]) {
+    const forced = currentForcedReinstallIds(modIds);
     const choices: Record<string, ReinstallChoice> = {};
     for (const id of modIds) choices[id] = "skip";
     setInstallWizard({
       step: "reinstall",
       dryRun,
       modIds,
-      choices,
+      choices: applyForcedReinstallChoices(modIds, choices, forced, "reinstall"),
       lastTouchedIndex: null,
+      forcedReinstallIds: forced,
     });
   }
 
@@ -2753,10 +2784,23 @@ function App() {
   async function beginUninstallProgress(modIds: string[]) {
     const componentCounts = await loadRunComponentCounts(modIds);
     setUninstallProgress(seedUninstallProgress(modIds, componentCounts));
+    const restackIds = modsAfterUninstallTargets(
+      installedIdsInLogOrder(activeScan),
+      modIds.map((id) => catalogIdForInstalledMod(activeScan, id)),
+    );
+    if (restackIds.length === 0) {
+      setInstallProgress(emptyInstallProgress());
+      return;
+    }
+    const restackCounts = await loadRunComponentCounts(restackIds);
+    setInstallProgress(seedRestackInstallProgress(restackIds, restackCounts));
   }
 
   function endUninstallProgress() {
     setUninstallProgress(emptyUninstallProgress());
+    setInstallProgress((prev) =>
+      prev.items.length > 0 && !liveInstallActive ? emptyInstallProgress() : prev,
+    );
   }
 
   async function runUninstallQueue(
@@ -2925,7 +2969,11 @@ function App() {
     if (!installWizard || installWizard.step !== "reinstall") return;
     const { dryRun, modIds, choices } = installWizard;
     const reinstallIds = new Set(
-      modIds.filter((id) => choices[id] === "reinstall"),
+      modIds.filter(
+        (id) =>
+          choices[id] === "reinstall" ||
+          installWizard.forcedReinstallIds.includes(id),
+      ),
     );
     setInstallWizard(null);
     void executeInstall(dryRun, reinstallIds);
@@ -2934,6 +2982,7 @@ function App() {
   function setReinstallChoice(modId: string, choice: ReinstallChoice) {
     setInstallWizard((prev) => {
       if (!prev || prev.step !== "reinstall") return prev;
+      if (prev.forcedReinstallIds.includes(modId)) return prev;
       const index = prev.modIds.indexOf(modId);
       return {
         ...prev,
@@ -2948,7 +2997,16 @@ function App() {
       if (!prev || prev.step !== "reinstall") return prev;
       const choices: Record<string, ReinstallChoice> = {};
       for (const id of prev.modIds) choices[id] = choice;
-      return { ...prev, choices, lastTouchedIndex: null };
+      return {
+        ...prev,
+        choices: applyForcedReinstallChoices(
+          prev.modIds,
+          choices,
+          prev.forcedReinstallIds,
+          "reinstall",
+        ),
+        lastTouchedIndex: null,
+      };
     });
   }
 
@@ -2961,7 +3019,12 @@ function App() {
       const choice = prev.choices[prev.modIds[idx]] ?? "skip";
       const choices = { ...prev.choices };
       for (let i = idx + 1; i < prev.modIds.length; i++) {
-        choices[prev.modIds[i]] = choice;
+        const id = prev.modIds[i]!;
+        if (prev.forcedReinstallIds.includes(id)) {
+          choices[id] = "reinstall";
+          continue;
+        }
+        choices[id] = choice;
       }
       return { ...prev, choices };
     });
@@ -4400,6 +4463,7 @@ function App() {
               These installed mods are unchecked in Catalog and will be removed
               from the Active copy before any installs.
             </p>
+            <p className="hint">{UNINSTALL_RESTACK_WARNING}</p>
             <ul className="confirm-mod-list">
               {uniqueUninstallModIds().map((id) => (
                 <li key={id}>{modLabel(id)}</li>
@@ -4472,6 +4536,9 @@ function App() {
             <p className="hint">
               Choose Skip or Reinstall for each mod, or use Apply to remaining.
             </p>
+            {installWizard.forcedReinstallIds.length > 0 ? (
+              <p className="hint">{UNINSTALL_RESTACK_WARNING}</p>
+            ) : null}
             <div className="reinstall-bulk">
               <button
                 type="button"
@@ -4495,16 +4562,23 @@ function App() {
             </div>
             <div className="reinstall-list" role="list">
               {installWizard.modIds.map((id) => {
-                const choice = installWizard.choices[id] ?? "skip";
+                const forced = installWizard.forcedReinstallIds.includes(id);
+                const choice = forced
+                  ? "reinstall"
+                  : (installWizard.choices[id] ?? "skip");
                 return (
-                  <div key={id} className="reinstall-row" role="listitem">
+                  <div
+                    key={id}
+                    className={`reinstall-row${forced ? " reinstall-row-forced" : ""}`}
+                    role="listitem"
+                  >
                     <span className="reinstall-name">{modLabel(id)}</span>
                     <label className="reinstall-option">
                       <input
                         type="radio"
                         name={`reinstall-${id}`}
                         checked={choice === "skip"}
-                        disabled={busy}
+                        disabled={busy || forced}
                         onChange={() => setReinstallChoice(id, "skip")}
                       />
                       Skip
@@ -4514,7 +4588,7 @@ function App() {
                         type="radio"
                         name={`reinstall-${id}`}
                         checked={choice === "reinstall"}
-                        disabled={busy}
+                        disabled={busy || forced}
                         onChange={() => setReinstallChoice(id, "reinstall")}
                       />
                       Reinstall
