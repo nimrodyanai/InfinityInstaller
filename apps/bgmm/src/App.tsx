@@ -12,6 +12,7 @@ import { open } from "@tauri-apps/plugin-dialog";
 import { ChangePlanSummary, LiveInstallView } from "./LiveInstallView";
 import {
   abortUninstallTargets,
+  keepWaitingNote,
   neutralLine,
   normalizeStallMinutes,
   promptHeading,
@@ -4082,6 +4083,9 @@ function App() {
                   placeholder="Type the answer and press Enter (blank = just Enter)"
                 />
               </label>
+              <p className="hint">
+                {keepWaitingNote(normalizeStallMinutes(config?.weidu_stall_minutes))}
+              </p>
               {weiduPromptError && (
                 <p className="status-bad">{weiduPromptError}</p>
               )}

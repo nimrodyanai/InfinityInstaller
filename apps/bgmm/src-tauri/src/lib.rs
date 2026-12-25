@@ -630,10 +630,12 @@ fn get_pending_weidu_prompt(state: State<'_, AppState>) -> Option<WeiduPromptEve
     state.weidu_stdin.pending_prompt()
 }
 
-/// Hide the prompt dialog without answering ("keep waiting"); it only returns on new silence.
+/// Hide the prompt dialog without answering ("keep waiting"). The dialog returns when WeiDU
+/// stays silent for another full stall period (Settings; 0 = never again), and the silence
+/// timer restarts on any output.
 #[tauri::command]
 fn dismiss_weidu_prompt(state: State<'_, AppState>) {
-    state.weidu_stdin.clear_prompt();
+    state.weidu_stdin.dismiss_prompt();
 }
 
 #[tauri::command]
