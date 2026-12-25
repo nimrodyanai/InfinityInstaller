@@ -6,6 +6,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use serde::{Deserialize, Serialize};
 
 use crate::error::{BgmmError, Result};
+use crate::github_prefill::{open_prefilled_new_issue, url_is_prefilled_new_issue};
 use crate::paths::PortablePaths;
 
 const REPO: &str = "nimrodyanai/InfinityInstaller";
@@ -69,6 +70,7 @@ pub fn save_failure_report_draft(
 }
 
 /// Open a prefilled Issues URL; when `save_draft` is set, also write the full body to disk.
+/// Refuses a blank new-issue page. Does not create the issue.
 pub fn open_failure_github_issue(
     paths: &PortablePaths,
     url: &str,
@@ -76,21 +78,29 @@ pub fn open_failure_github_issue(
     full_body: &str,
     truncated_for_url: bool,
 ) -> Result<FailureReportOpenResult> {
+    if !url_is_prefilled_new_issue(url) {
+        return Err(BgmmError::msg(
+            "GitHub issue URL must include a prefilled title and body",
+        ));
+    }
+
     let mut path = None;
     let mut method = "browser_url".to_string();
-    let mut message = "Opened a prefilled GitHub issue form with the failure details.".to_string();
+    let mut message =
+        "Opened a prefilled GitHub issue form with the failure details. Submit the issue yourself."
+            .to_string();
 
     if truncated_for_url {
         let draft = save_failure_report_draft(paths, title, full_body)?;
         path = draft.path;
         method = "browser_url_with_draft".into();
         message = format!(
-            "Opened a summary GitHub issue form. Full report saved at {} — paste it into the issue body.",
+            "Opened a summary GitHub issue form. Full report saved at {} — paste it into the issue body. Submit the issue yourself.",
             path.as_deref().unwrap_or("(draft)")
         );
     }
 
-    open_external_url(url)?;
+    open_prefilled_new_issue(url)?;
 
     Ok(FailureReportOpenResult {
         method,
@@ -115,11 +125,7 @@ fn tail_file(path: &std::path::Path, max_chars: usize) -> Option<String> {
     while idx < text.len() && !text.is_char_boundary(idx) {
         idx += 1;
     }
-    Some(format!(
-        "…[truncated {} chars]\n{}",
-        idx,
-        &text[idx..]
-    ))
+    Some(format!("…[truncated {} chars]\n{}", idx, &text[idx..]))
 }
 
 /// Read recent WeiDU stdio + debug dumps for a mod from the portable logs dir.
@@ -141,10 +147,7 @@ pub fn read_mod_weidu_log_excerpt(
             format!("weidu_uninstall_{id}.debug"),
         ]
     } else {
-        vec![
-            format!("weidu_{id}_stdio.log"),
-            format!("weidu_{id}.debug"),
-        ]
+        vec![format!("weidu_{id}_stdio.log"), format!("weidu_{id}.debug")]
     };
 
     let per_file = (max_chars / names.len().max(1)).max(800);
@@ -167,6 +170,50 @@ mod tests {
     fn rejects_non_http_urls() {
         let err = open_external_url("file:///tmp/x").unwrap_err();
         assert!(err.to_string().contains("http"));
+    }
+
+    #[test]
+    fn failure_report_refuses_blank_github_form() {
+        let root = temp_dir().join(format!("bgmm-fail-blank-{}", uuid::Uuid::new_v4()));
+        let paths = PortablePaths {
+            root: root.clone(),
+            data_dir: root.join("bgmm-data"),
+        };
+        paths.ensure_layout().unwrap();
+        let err = open_failure_github_issue(
+            &paths,
+            "https://github.com/nimrodyanai/InfinityInstaller/issues/new",
+            "t",
+            "body",
+            false,
+        )
+        .unwrap_err();
+        assert!(err.to_string().contains("prefilled"));
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn failure_report_opens_prefilled_url() {
+        let root = temp_dir().join(format!("bgmm-fail-prefill-{}", uuid::Uuid::new_v4()));
+        let paths = PortablePaths {
+            root: root.clone(),
+            data_dir: root.join("bgmm-data"),
+        };
+        paths.ensure_layout().unwrap();
+        let title = "[WeiDU uninstall failure] Living Clara (exit 2)";
+        let body = "Mod id `livingclara`\nLogs: C:\\\\logs";
+        let url = crate::github_prefill::build_new_issue_url(title, body);
+        let result = open_failure_github_issue(&paths, &url, title, body, false).unwrap();
+        assert_eq!(result.method, "browser_url");
+        let opened = result.url.expect("url");
+        assert!(url_is_prefilled_new_issue(&opened));
+        assert_eq!(
+            crate::github_prefill::decoded_query_param(&opened, "title").as_deref(),
+            Some(title)
+        );
+        let decoded = crate::github_prefill::decoded_query_param(&opened, "body").unwrap();
+        assert!(decoded.contains("livingclara"));
+        let _ = fs::remove_dir_all(root);
     }
 
     #[test]

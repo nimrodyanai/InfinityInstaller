@@ -17,6 +17,7 @@ pub mod error;
 pub mod failure_report;
 pub mod force_defaults;
 pub mod game;
+pub mod github_prefill;
 pub mod link_health;
 pub mod local_pins;
 pub mod logging;
@@ -58,6 +59,10 @@ pub use game::{
     assert_not_original, require_originals_for_live_install, resolve_clone_target,
     sod_dlc_zip_present, sod_movie_merged, validate_clone_destination, GameId, GameValidation,
     SourcePaths,
+};
+pub use github_prefill::{
+    build_new_issue_url, open_prefilled_new_issue, plan_new_issue, url_is_prefilled_new_issue,
+    PrefillPlan,
 };
 pub use link_health::{
     format_broken_link_report, load_cached_health, probe_catalog_links,

@@ -17,6 +17,7 @@ use serde_json::Value;
 
 use crate::catalog::CatalogBundle;
 use crate::error::{BgmmError, Result};
+use crate::github_prefill::{open_prefilled_new_issue, plan_new_issue, redact_secrets};
 use crate::net_guard;
 use crate::paths::PortablePaths;
 
@@ -196,7 +197,11 @@ fn load_require_edges(bundle: &CatalogBundle) -> HashMap<String, Vec<String>> {
             .and_then(|v| v.as_array())
             .map(|arr| {
                 arr.iter()
-                    .filter_map(|t| t.get("mod_id").and_then(|v| v.as_str()).map(|s| s.to_string()))
+                    .filter_map(|t| {
+                        t.get("mod_id")
+                            .and_then(|v| v.as_str())
+                            .map(|s| s.to_string())
+                    })
                     .collect::<Vec<_>>()
             })
             .unwrap_or_default();
@@ -343,10 +348,7 @@ pub fn probe_url(url: &str) -> (LinkStatus, Option<u16>, String) {
     match net_guard::https_get(
         url,
         PROBE_TIMEOUT_MS,
-        &[
-            ("User-Agent", USER_AGENT),
-            ("Range", "bytes=0-1023"),
-        ],
+        &[("User-Agent", USER_AGENT), ("Range", "bytes=0-1023")],
     ) {
         Ok(resp) => {
             let status = resp.status();
@@ -474,11 +476,7 @@ fn build_work_list(bundle: &CatalogBundle) -> Vec<(String, Option<String>, Strin
                 ));
             }
             Some((_, url)) => out.push((id.to_string(), Some(url), String::new())),
-            None => out.push((
-                id.to_string(),
-                None,
-                "no probeable download URL".into(),
-            )),
+            None => out.push((id.to_string(), None, "no probeable download URL".into())),
         }
     }
     out.sort_by(|a, b| a.0.cmp(&b.0));
@@ -603,10 +601,7 @@ pub fn format_broken_link_report(snap: &LinkHealthSnapshot) -> String {
         snap.updated_at_unix
     ));
     lines.push(String::new());
-    lines.push(format!(
-        "- Probed: {} / {}",
-        snap.checked, snap.total
-    ));
+    lines.push(format!("- Probed: {} / {}", snap.checked, snap.total));
     lines.push(format!("- Broken downloads: {}", snap.broken_mod_ids.len()));
     lines.push(format!(
         "- Excluded (broken + transitive requires): {}",
@@ -645,7 +640,9 @@ pub fn format_broken_link_report(snap: &LinkHealthSnapshot) -> String {
         }
     }
     lines.push(String::new());
-    lines.push("_Please verify each URL and update the catalog pin if the release moved._".to_string());
+    lines.push(
+        "_Please verify each URL and update the catalog pin if the release moved._".to_string(),
+    );
     lines.join("\n")
 }
 
@@ -657,145 +654,58 @@ pub struct BrokenLinkReportResult {
     pub message: String,
 }
 
-fn github_token_from_env() -> Option<String> {
-    for key in ["GITHUB_TOKEN", "GH_TOKEN"] {
-        if let Ok(v) = std::env::var(key) {
-            let t = v.trim().to_string();
-            if !t.is_empty() {
-                return Some(t);
-            }
-        }
+fn broken_link_report_body(paths: &PortablePaths, snap: &LinkHealthSnapshot) -> String {
+    let mut body = format_broken_link_report(snap);
+    body.push_str("\n\n## Installer\n\n");
+    body.push_str(&format!("- Version: `{}`\n", env!("CARGO_PKG_VERSION")));
+    body.push_str(&format!("- Logs: `{}`\n", paths.logs_dir().display()));
+    if let Some(cache) = snap.cache_path.as_deref().filter(|s| !s.is_empty()) {
+        body.push_str(&format!("- Link-health cache: `{cache}`\n"));
     }
-    None
+    redact_secrets(&body)
 }
 
-/// Prefer GitHub Issues API, then `gh`, then a local draft file under bgmm-data/reports.
-pub fn report_broken_links(paths: &PortablePaths, snap: &LinkHealthSnapshot) -> Result<BrokenLinkReportResult> {
+/// Open a prefilled GitHub new-issue form for broken catalog downloads.
+/// Does not create the issue; the user submits it in the browser.
+pub fn report_broken_links(
+    paths: &PortablePaths,
+    snap: &LinkHealthSnapshot,
+) -> Result<BrokenLinkReportResult> {
     if snap.broken_mod_ids.is_empty() {
         return Err(BgmmError::msg("no broken links to report"));
     }
-    let body = format_broken_link_report(snap);
     let title = format!(
         "Catalog broken download links ({})",
         snap.broken_mod_ids.len()
     );
+    let body = broken_link_report_body(paths, snap);
+    let plan = plan_new_issue(&title, &body);
 
-    if let Some(token) = github_token_from_env() {
-        let payload = serde_json::json!({
-            "title": title,
-            "body": body,
-            "labels": ["catalog", "broken-link"]
-        });
-        let resp = ureq::post("https://api.github.com/repos/nimrodyanai/InfinityInstaller/issues")
-            .set("User-Agent", USER_AGENT)
-            .set("Accept", "application/vnd.github+json")
-            .set("Authorization", &format!("Bearer {token}"))
-            .set("X-GitHub-Api-Version", "2022-11-28")
-            .send_json(payload);
-        match resp {
-            Ok(r) => {
-                let status = r.status();
-                let parsed: Value = r.into_json().unwrap_or(Value::Null);
-                if (200..300).contains(&status) {
-                    let url = parsed
-                        .get("html_url")
-                        .and_then(|v| v.as_str())
-                        .map(|s| s.to_string());
-                    return Ok(BrokenLinkReportResult {
-                        method: "github_issue_api".into(),
-                        url,
-                        path: None,
-                        message: "Opened a GitHub Issue with the broken-link report.".into(),
-                    });
-                }
-                // Fall through on API failure (e.g. missing label).
-                let detail = parsed
-                    .get("message")
-                    .and_then(|v| v.as_str())
-                    .unwrap_or("issue create failed");
-                // Retry without labels once.
-                let payload2 = serde_json::json!({ "title": title, "body": body });
-                if let Ok(r2) = ureq::post(
-                    "https://api.github.com/repos/nimrodyanai/InfinityInstaller/issues",
-                )
-                .set("User-Agent", USER_AGENT)
-                .set("Accept", "application/vnd.github+json")
-                .set("Authorization", &format!("Bearer {token}"))
-                .set("X-GitHub-Api-Version", "2022-11-28")
-                .send_json(payload2)
-                {
-                    if (200..300).contains(&r2.status()) {
-                        let parsed2: Value = r2.into_json().unwrap_or(Value::Null);
-                        let url = parsed2
-                            .get("html_url")
-                            .and_then(|v| v.as_str())
-                            .map(|s| s.to_string());
-                        return Ok(BrokenLinkReportResult {
-                            method: "github_issue_api".into(),
-                            url,
-                            path: None,
-                            message: format!(
-                                "Opened a GitHub Issue (labels skipped: {detail})."
-                            ),
-                        });
-                    }
-                }
-            }
-            Err(_) => {
-                // Fall through to gh / file.
-            }
-        }
-    }
-
-    // Try `gh issue create` without printing tokens.
     let report_dir = paths.data_dir.join("reports");
     fs::create_dir_all(&report_dir)?;
     let stamp = now_unix();
-    let md_path = report_dir.join(format!("broken-links-{stamp}.md"));
-    fs::write(&md_path, &body)?;
-
-    let gh = std::process::Command::new("gh")
-        .args([
-            "issue",
-            "create",
-            "--repo",
-            "nimrodyanai/InfinityInstaller",
-            "--title",
-            &title,
-            "--body-file",
-            md_path.to_str().unwrap_or(""),
-        ])
-        .output();
-    if let Ok(out) = gh {
-        if out.status.success() {
-            let url = String::from_utf8_lossy(&out.stdout).trim().to_string();
-            return Ok(BrokenLinkReportResult {
-                method: "gh_cli".into(),
-                url: if url.is_empty() { None } else { Some(url) },
-                path: Some(md_path.display().to_string()),
-                message: "Opened a GitHub Issue via gh.".into(),
-            });
-        }
-    }
-
-    // Draft branch file inside the portable data dir (community can paste / PR).
     let draft = report_dir.join(format!("DRAFT-broken-links-{stamp}.md"));
     fs::write(
         &draft,
-        format!(
-            "---\ntitle: {title}\nrepo: nimrodyanai/InfinityInstaller\n---\n\n{body}\n"
-        ),
+        format!("---\ntitle: {title}\nrepo: nimrodyanai/InfinityInstaller\n---\n\n{body}\n"),
     )?;
-    Ok(BrokenLinkReportResult {
-        method: "local_draft".into(),
-        url: Some(
-            "https://github.com/nimrodyanai/InfinityInstaller/issues/new".into(),
-        ),
-        path: Some(draft.display().to_string()),
-        message: format!(
-            "Saved a draft report at {}. Open a GitHub Issue and paste it (no API token available).",
+
+    open_prefilled_new_issue(&plan.url)?;
+
+    let message = if plan.truncated {
+        format!(
+            "Opened a prefilled GitHub issue form. Full report saved at {} — paste it if the form was truncated. Submit the issue yourself.",
             draft.display()
-        ),
+        )
+    } else {
+        "Opened a prefilled GitHub issue form with the broken download links. Submit the issue yourself.".into()
+    };
+
+    Ok(BrokenLinkReportResult {
+        method: "browser_url".into(),
+        url: Some(plan.url),
+        path: Some(draft.display().to_string()),
+        message,
     })
 }
 
@@ -868,6 +778,57 @@ mod tests {
         assert!(md.contains("`foo`"));
         assert!(md.contains("https://example.com/foo.zip"));
         assert!(md.contains("`bar`"));
+    }
+
+    #[test]
+    fn yes_report_opens_prefilled_issue_url() {
+        let root = std::env::temp_dir().join(format!(
+            "bgmm-broken-report-{}",
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let paths = PortablePaths {
+            root: root.clone(),
+            data_dir: root.join("bgmm-data"),
+        };
+        paths.ensure_layout().unwrap();
+        let snap = LinkHealthSnapshot {
+            broken_mod_ids: vec!["livingclara".into()],
+            excluded_mod_ids: vec!["livingclara".into()],
+            probes: vec![ModLinkProbe {
+                mod_id: "livingclara".into(),
+                url: Some(
+                    "https://github.com/trow/LivingClara/releases/download/v1.6.8/LivingClara-Version_1.6.8.iemod"
+                        .into(),
+                ),
+                status: LinkStatus::Broken,
+                http_status: Some(404),
+                detail: "HTTP 404".into(),
+                checked_at_unix: 1,
+            }],
+            cache_path: Some(paths.data_dir.join("catalog").join("link-health.json").display().to_string()),
+            updated_at_unix: 1,
+            ..LinkHealthSnapshot::default()
+        };
+        let result = report_broken_links(&paths, &snap).unwrap();
+        assert_eq!(result.method, "browser_url");
+        let url = result.url.expect("url");
+        assert!(crate::github_prefill::url_is_prefilled_new_issue(&url));
+        let title = crate::github_prefill::decoded_query_param(&url, "title").unwrap();
+        let body = crate::github_prefill::decoded_query_param(&url, "body").unwrap();
+        assert!(title.contains("broken download links"));
+        assert!(body.contains("livingclara"));
+        assert!(body.contains("HTTP 404") || body.contains("404"));
+        assert!(body.contains("LivingClara-Version_1.6.8.iemod"));
+        assert!(body.contains(&paths.logs_dir().display().to_string()));
+        assert!(body.contains(env!("CARGO_PKG_VERSION")));
+        assert!(!body.to_ascii_lowercase().contains("ghp_"));
+        let draft = result.path.expect("draft");
+        let text = fs::read_to_string(&draft).unwrap();
+        assert!(text.contains("livingclara"));
+        let _ = fs::remove_dir_all(root);
     }
 
     #[test]

@@ -5,6 +5,7 @@ import {
   extractRelevantLogExcerpt,
   GITHUB_NEW_ISSUE_URL_MAX,
   planGithubIssueOpen,
+  redactSecrets,
   truncateTail,
 } from "./installFailureReport.ts";
 
@@ -39,6 +40,8 @@ const payload = buildFailureReportPayload({
   sessionModIds: ["eefixpack"],
   sessionModLabels: ["EE Fixpack"],
   liveLog: log,
+  installerVersion: "0.1.0",
+  logsDir: "C:\\\\InfinityInstaller\\\\bgmm-data\\\\logs",
 });
 assert.match(payload.title, /WeiDU install failure/);
 assert.match(payload.title, /EET/);
@@ -48,11 +51,17 @@ assert.match(payload.body, /weidu_fatal/);
 assert.match(payload.body, /Abort and Restore snapshot/);
 assert.match(payload.body, /eefixpack/);
 assert.match(payload.body, /Sys_error/);
+assert.match(payload.body, /0\.1\.0/);
+assert.match(payload.body, /bgmm-data\\\\logs/);
 
 const url = buildGithubNewIssueUrl(payload.title, payload.body);
 assert.ok(url.startsWith("https://github.com/nimrodyanai/InfinityInstaller/issues/new?"));
 assert.match(url, /title=/);
 assert.match(url, /body=/);
+const parsed = new URL(url);
+assert.equal(parsed.searchParams.get("title"), payload.title);
+assert.match(parsed.searchParams.get("body") ?? "", /`eet`/);
+assert.match(parsed.searchParams.get("body") ?? "", /Sys_error/);
 
 const small = planGithubIssueOpen(payload);
 assert.equal(small.truncatedForUrl, false);
@@ -63,7 +72,11 @@ const huge = planGithubIssueOpen({ title: "huge", body: hugeBody }, 2000);
 assert.equal(huge.truncatedForUrl, true);
 assert.ok(huge.url.length <= 2000);
 assert.equal(huge.body, hugeBody);
-assert.match(huge.url, /issues\/new/);
+assert.match(huge.url, /issues\/new\?/);
+assert.match(huge.url, /title=/);
+assert.match(huge.url, /body=/);
+assert.ok((new URL(huge.url).searchParams.get("title") ?? "").length > 0);
+assert.ok((new URL(huge.url).searchParams.get("body") ?? "").length > 0);
 
 const uninstall = buildFailureReportPayload({
   kind: "uninstall",
@@ -78,5 +91,24 @@ const uninstall = buildFailureReportPayload({
 });
 assert.match(uninstall.title, /uninstall failure/);
 assert.match(uninstall.body, /already uninstalled/);
+
+const secretPayload = buildFailureReportPayload({
+  kind: "install",
+  modId: "eet",
+  modName: "EET",
+  failureKind: "weidu_fatal",
+  message: "token GITHUB_TOKEN=ghp_abcdefghijklmnopqrstuvwxyz1234 leaked",
+  suggestions: [],
+  sessionModIds: [],
+  sessionModLabels: [],
+  liveLog: "Authorization: Bearer super-secret-token",
+});
+assert.doesNotMatch(secretPayload.body, /ghp_abcdefghijklmnopqrstuvwxyz1234/);
+assert.doesNotMatch(secretPayload.body, /super-secret-token/);
+assert.match(secretPayload.body, /\[redacted\]/);
+assert.equal(
+  redactSecrets("download https://example.com/mod.zip"),
+  "download https://example.com/mod.zip",
+);
 
 console.log("installFailureReport.test.ts: ok");

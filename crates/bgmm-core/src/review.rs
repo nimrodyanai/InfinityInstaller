@@ -1,24 +1,19 @@
-//! Submit-for-review queue + maintainer delivery via GitHub Issues.
+//! Submit-for-review queue + a prefilled GitHub new-issue form.
 //!
 //! Local queue under `bgmm-data/review-queue/` is never an install path.
-//! After each local write we try to open a GitHub Issue (API → `gh` → local draft),
-//! matching the broken-link reporter pattern in [`crate::link_health`].
+//! After each local write we open GitHub with the title and body filled in.
+//! The user submits the issue; the installer does not create it.
 
 use std::fs;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use chrono::Utc;
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
 use uuid::Uuid;
 
 use crate::error::{BgmmError, Result};
+use crate::github_prefill::{open_prefilled_new_issue, plan_new_issue, redact_secrets, REPO};
 use crate::paths::PortablePaths;
-
-const REPO: &str = "nimrodyanai/InfinityInstaller";
-const ISSUES_API: &str = "https://api.github.com/repos/nimrodyanai/InfinityInstaller/issues";
-const USER_AGENT: &str =
-    "InfinityInstaller/0.1 (+https://github.com/nimrodyanai/InfinityInstaller; catalog-review)";
 
 /// Submit-for-review form. Never an install path.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -35,10 +30,10 @@ pub struct ReviewSubmission {
     /// Populated when a GitHub Issue was opened (or a new-issue URL was suggested).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub github_issue_url: Option<String>,
-    /// How the maintainer report was delivered: `github_issue_api`, `gh_cli`, or `local_draft`.
+    /// How the maintainer report was delivered: `browser_url` or `local_draft`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub report_method: Option<String>,
-    /// Local draft markdown path when API/`gh` were unavailable.
+    /// Local draft markdown path saved with the prefilled GitHub form.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub report_draft_path: Option<String>,
 }
@@ -104,18 +99,6 @@ fn save_queue(paths: &PortablePaths, submissions: &[ReviewSubmission]) -> Result
         serde_json::to_string_pretty(&file)?,
     )?;
     Ok(())
-}
-
-fn github_token_from_env() -> Option<String> {
-    for key in ["GITHUB_TOKEN", "GH_TOKEN"] {
-        if let Ok(v) = std::env::var(key) {
-            let t = v.trim().to_string();
-            if !t.is_empty() {
-                return Some(t);
-            }
-        }
-    }
-    None
 }
 
 fn now_unix() -> u64 {
@@ -204,6 +187,10 @@ pub fn format_catalog_review_issue(entry: &ReviewSubmission) -> String {
     );
     lines.push("```".to_string());
     lines.push(String::new());
+    lines.push("### Installer".to_string());
+    lines.push(String::new());
+    lines.push(format!("- **Version:** `{}`", env!("CARGO_PKG_VERSION")));
+    lines.push(String::new());
     lines.push("### Submission payload (JSON)".to_string());
     lines.push(String::new());
     lines.push("```json".to_string());
@@ -212,142 +199,22 @@ pub fn format_catalog_review_issue(entry: &ReviewSubmission) -> String {
     lines.join("\n")
 }
 
-fn try_github_api(title: &str, body: &str) -> Option<ReviewReportResult> {
-    // Hard stop: `cargo test` must never open real Issues even if a test
-    // forgets LocalDraftOnly and GITHUB_TOKEN / Cursor credentials are present.
-    if cfg!(test) {
-        let _ = (title, body);
-        return None;
-    }
-    let token = github_token_from_env()?;
-    let payload = serde_json::json!({
-        "title": title,
-        "body": body,
-        "labels": ["catalog-review"]
-    });
-    let resp = ureq::post(ISSUES_API)
-        .set("User-Agent", USER_AGENT)
-        .set("Accept", "application/vnd.github+json")
-        .set("Authorization", &format!("Bearer {token}"))
-        .set("X-GitHub-Api-Version", "2022-11-28")
-        .send_json(payload);
-    match resp {
-        Ok(r) => {
-            let status = r.status();
-            let parsed: Value = r.into_json().unwrap_or(Value::Null);
-            if (200..300).contains(&status) {
-                let url = parsed
-                    .get("html_url")
-                    .and_then(|v| v.as_str())
-                    .map(|s| s.to_string());
-                return Some(ReviewReportResult {
-                    method: "github_issue_api".into(),
-                    url,
-                    path: None,
-                    message: "Opened a GitHub Issue with the catalog-review submission.".into(),
-                });
-            }
-            let detail = parsed
-                .get("message")
-                .and_then(|v| v.as_str())
-                .unwrap_or("issue create failed");
-            let payload2 = serde_json::json!({ "title": title, "body": body });
-            if let Ok(r2) = ureq::post(ISSUES_API)
-                .set("User-Agent", USER_AGENT)
-                .set("Accept", "application/vnd.github+json")
-                .set("Authorization", &format!("Bearer {token}"))
-                .set("X-GitHub-Api-Version", "2022-11-28")
-                .send_json(payload2)
-            {
-                if (200..300).contains(&r2.status()) {
-                    let parsed2: Value = r2.into_json().unwrap_or(Value::Null);
-                    let url = parsed2
-                        .get("html_url")
-                        .and_then(|v| v.as_str())
-                        .map(|s| s.to_string());
-                    return Some(ReviewReportResult {
-                        method: "github_issue_api".into(),
-                        url,
-                        path: None,
-                        message: format!(
-                            "Opened a GitHub Issue (labels skipped: {detail})."
-                        ),
-                    });
-                }
-            }
-            None
-        }
-        Err(_) => None,
-    }
+fn review_issue_body(paths: &PortablePaths, entry: &ReviewSubmission) -> String {
+    let mut body = format_catalog_review_issue(entry);
+    body.push_str(&format!(
+        "\n\n- **Logs:** `{}`\n- **Review queue:** `{}`\n",
+        paths.logs_dir().display(),
+        paths.review_queue_file().display()
+    ));
+    redact_secrets(&body)
 }
 
-fn try_gh_cli(paths: &PortablePaths, title: &str, body: &str) -> Option<ReviewReportResult> {
-    if cfg!(test) {
-        let _ = (paths, title, body);
-        return None;
-    }
-    let report_dir = paths.data_dir.join("reports");
-    if fs::create_dir_all(&report_dir).is_err() {
-        return None;
-    }
-    let stamp = now_unix();
-    let md_path = report_dir.join(format!("catalog-review-{stamp}.md"));
-    if fs::write(&md_path, body).is_err() {
-        return None;
-    }
-    let out = std::process::Command::new("gh")
-        .args([
-            "issue",
-            "create",
-            "--repo",
-            REPO,
-            "--title",
-            title,
-            "--label",
-            "catalog-review",
-            "--body-file",
-            md_path.to_str().unwrap_or(""),
-        ])
-        .output();
-    if let Ok(out) = out {
-        if out.status.success() {
-            let url = String::from_utf8_lossy(&out.stdout).trim().to_string();
-            return Some(ReviewReportResult {
-                method: "gh_cli".into(),
-                url: if url.is_empty() { None } else { Some(url) },
-                path: Some(md_path.display().to_string()),
-                message: "Opened a GitHub Issue via gh.".into(),
-            });
-        }
-        // Retry without label (label may not exist yet).
-        let out2 = std::process::Command::new("gh")
-            .args([
-                "issue",
-                "create",
-                "--repo",
-                REPO,
-                "--title",
-                title,
-                "--body-file",
-                md_path.to_str().unwrap_or(""),
-            ])
-            .output();
-        if let Ok(out2) = out2 {
-            if out2.status.success() {
-                let url = String::from_utf8_lossy(&out2.stdout).trim().to_string();
-                return Some(ReviewReportResult {
-                    method: "gh_cli".into(),
-                    url: if url.is_empty() { None } else { Some(url) },
-                    path: Some(md_path.display().to_string()),
-                    message: "Opened a GitHub Issue via gh (label skipped).".into(),
-                });
-            }
-        }
-    }
-    None
-}
-
-fn write_local_draft(paths: &PortablePaths, title: &str, body: &str) -> Result<ReviewReportResult> {
+fn write_local_draft(
+    paths: &PortablePaths,
+    title: &str,
+    body: &str,
+    url: &str,
+) -> Result<(String, String)> {
     let report_dir = paths.data_dir.join("reports");
     fs::create_dir_all(&report_dir)?;
     let stamp = now_unix();
@@ -356,29 +223,20 @@ fn write_local_draft(paths: &PortablePaths, title: &str, body: &str) -> Result<R
         &draft,
         format!("---\ntitle: {title}\nrepo: {REPO}\n---\n\n{body}\n"),
     )?;
-    Ok(ReviewReportResult {
-        method: "local_draft".into(),
-        url: Some(format!("https://github.com/{REPO}/issues/new")),
-        path: Some(draft.display().to_string()),
-        message: format!(
-            "Saved a draft report at {}. Open a GitHub Issue and paste it (no API token / gh available).",
-            draft.display()
-        ),
-    })
+    Ok((draft.display().to_string(), url.to_string()))
 }
 
 /// How maintainer delivery reaches GitHub (or stays local).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ReviewDelivery {
-    /// Prefer Issues API, then `gh`, then a local draft (production default).
+    /// Open a prefilled GitHub new-issue form. Does not create the issue.
     PreferGithub,
-    /// Never call the GitHub API or `gh`; always write a local draft.
-    /// Unit tests must use this so `cargo test` cannot open real Issues
-    /// when `GITHUB_TOKEN`/`GH_TOKEN` or an authenticated `gh` are present.
+    /// Write a local draft and return the prefilled URL without opening a browser.
+    /// Unit tests use this so `cargo test` cannot launch GitHub.
     LocalDraftOnly,
 }
 
-/// Prefer GitHub Issues API, then `gh`, then a local draft under bgmm-data/reports.
+/// Open a prefilled GitHub new-issue form for a catalog review submission.
 pub fn report_catalog_review(
     paths: &PortablePaths,
     entry: &ReviewSubmission,
@@ -393,29 +251,35 @@ pub fn report_catalog_review_with(
     delivery: ReviewDelivery,
 ) -> Result<ReviewReportResult> {
     let title = issue_title(entry);
-    let body = format_catalog_review_issue(entry);
+    let body = review_issue_body(paths, entry);
+    let plan = plan_new_issue(&title, &body);
+    let (draft, url) = write_local_draft(paths, &title, &body, &plan.url)?;
 
     if delivery == ReviewDelivery::PreferGithub {
-        if let Some(r) = try_github_api(&title, &body) {
-            if let Some(ref url) = r.url {
-                let _ = open::that(url);
-            }
-            return Ok(r);
-        }
-        if let Some(r) = try_gh_cli(paths, &title, &body) {
-            if let Some(ref url) = r.url {
-                let _ = open::that(url);
-            }
-            return Ok(r);
-        }
+        open_prefilled_new_issue(&plan.url)?;
+        let message = if plan.truncated {
+            format!(
+                "Opened a prefilled GitHub issue form. Full draft saved at {draft} — paste it if the form was truncated. Submit the issue yourself."
+            )
+        } else {
+            "Opened a prefilled GitHub issue form with the review details. Submit the issue yourself.".into()
+        };
+        return Ok(ReviewReportResult {
+            method: "browser_url".into(),
+            url: Some(url),
+            path: Some(draft),
+            message,
+        });
     }
-    let r = write_local_draft(paths, &title, &body)?;
-    if delivery == ReviewDelivery::PreferGithub {
-        if let Some(ref url) = r.url {
-            let _ = open::that(url);
-        }
-    }
-    Ok(r)
+
+    Ok(ReviewReportResult {
+        method: "local_draft".into(),
+        url: Some(url),
+        path: Some(draft.clone()),
+        message: format!(
+            "Saved a draft report at {draft}. The GitHub form URL is prefilled with the title and body."
+        ),
+    })
 }
 
 /// Queue locally, then deliver a maintainer GitHub Issue (or draft). Never installable.
@@ -459,11 +323,7 @@ pub fn submit_with(
     }
     match game.as_str() {
         "BGEE" | "BG2EE" | "EET" => {}
-        _ => {
-            return Err(BgmmError::msg(
-                "game must be BGEE, BG2EE, or EET",
-            ))
-        }
+        _ => return Err(BgmmError::msg("game must be BGEE, BG2EE, or EET")),
     }
 
     paths.ensure_layout()?;
@@ -516,7 +376,7 @@ mod tests {
         let paths = PortablePaths::resolve(Some(root.clone())).unwrap();
         paths.ensure_layout().unwrap();
 
-        // LocalDraftOnly: never hit GitHub API / authenticated `gh` even when credentials exist.
+        // LocalDraftOnly: never open a browser; still return a prefilled new-issue URL.
         let result = submit_with(
             &paths,
             "https://example.com/mod.zip".into(),
@@ -536,14 +396,19 @@ mod tests {
             result.submission.report_method.as_deref(),
             Some("local_draft")
         );
+        let url = result.report.url.as_deref().expect("prefilled url");
         assert!(
-            result
-                .report
-                .url
-                .as_deref()
-                .is_some_and(|u| u.ends_with("/issues/new")),
-            "local draft must not point at a created issue"
+            crate::github_prefill::url_is_prefilled_new_issue(url),
+            "local draft URL must prefill title and body, not a created issue"
         );
+        let decoded_title = crate::github_prefill::decoded_query_param(url, "title").unwrap();
+        let decoded_body = crate::github_prefill::decoded_query_param(url, "body").unwrap();
+        assert!(decoded_title.contains("Test Publisher"));
+        assert!(decoded_title.contains("BG2EE"));
+        assert!(decoded_body.contains("https://example.com/mod.zip"));
+        assert!(decoded_body.contains("Test Publisher"));
+        assert!(decoded_body.contains(&paths.logs_dir().display().to_string()));
+        assert!(decoded_body.contains(env!("CARGO_PKG_VERSION")));
         assert!(
             result
                 .report
@@ -555,7 +420,10 @@ mod tests {
         let queue = load_queue(&paths).unwrap();
         assert_eq!(queue.len(), 1);
         assert_eq!(queue[0].id, result.submission.id);
-        assert!(!paths.review_queue_file().exists() || queue[0].official_download_url.contains("example.com"));
+        assert!(
+            !paths.review_queue_file().exists()
+                || queue[0].official_download_url.contains("example.com")
+        );
 
         let text = fs::read_to_string(paths.review_queue_file()).unwrap();
         let parsed: ReviewQueueFile = serde_json::from_str(&text).unwrap();
@@ -571,8 +439,8 @@ mod tests {
 
     #[test]
     fn submit_prefer_github_stays_offline_under_cargo_test() {
-        // Defense in depth: even PreferGithub must not open Issues during `cargo test`
-        // (authenticated `gh` / tokens are common in CI agent environments).
+        // Defense in depth: PreferGithub must not create Issues or launch a browser
+        // during `cargo test`. The returned URL is still a prefilled form.
         let root = std::env::temp_dir().join(format!("bgmm-review-offline-{}", Uuid::new_v4()));
         let _ = fs::remove_dir_all(&root);
         let paths = PortablePaths::resolve(Some(root.clone())).unwrap();
@@ -589,7 +457,12 @@ mod tests {
         )
         .unwrap();
 
-        assert_eq!(result.report.method, "local_draft");
+        assert_eq!(result.report.method, "browser_url");
+        let url = result.report.url.as_deref().expect("prefilled url");
+        assert!(crate::github_prefill::url_is_prefilled_new_issue(url));
+        let body = crate::github_prefill::decoded_query_param(url, "body").unwrap();
+        assert!(body.contains("https://example.com/offline-guard.zip"));
+        assert!(body.contains("Offline Guard"));
         assert_eq!(load_queue(&paths).unwrap().len(), 1);
         let _ = fs::remove_dir_all(&root);
     }
