@@ -1498,10 +1498,19 @@ fn extract_zip_like(archive: &Path, dest: &Path) -> Result<()> {
     Ok(())
 }
 
+/// Some upstream `.tar.gz` release assets are really bzip2 streams (`BZh` magic),
+/// e.g. `lin-randomiser-v7.tar.gz`. Trust the content, not the extension.
 fn extract_tar_gz(archive_path: &Path, dest: &Path) -> Result<()> {
-    let file = File::open(archive_path)?;
-    let gz = flate2::read::GzDecoder::new(file);
-    let mut tar = tar::Archive::new(gz);
+    let mut file = File::open(archive_path)?;
+    let mut magic = [0u8; 3];
+    let n = std::io::Read::read(&mut file, &mut magic)?;
+    std::io::Seek::seek(&mut file, std::io::SeekFrom::Start(0))?;
+    let reader: Box<dyn std::io::Read> = if n == 3 && &magic == b"BZh" {
+        Box::new(bzip2::read::BzDecoder::new(file))
+    } else {
+        Box::new(flate2::read::GzDecoder::new(file))
+    };
+    let mut tar = tar::Archive::new(reader);
     // Never use Archive::unpack — it does not confine entry paths (zip-slip).
     let entries = tar.entries().map_err(|e| {
         BgmmError::msg(format!(
@@ -3111,6 +3120,89 @@ mod tests {
     }
 
     #[test]
+    fn embedded_catalog_pins_run_skip_tp2_aliases() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let expected: &[(&str, &str)] = &[
+            ("oozeslounge", "ooze"),
+            ("tangledoak", "tangledisle"),
+            ("c#sb_towers", "bst"),
+            ("1pp_hq_music_tosc", "1pp_hq_music_bgt"),
+            ("another_fine_hell", "c#anotherfinehell"),
+            ("the_boareskyr_bridge_scene", "c#sodboabri"),
+            ("murneth", "mur'neth"),
+            ("husam_npc", "c#husam"),
+            ("below_below_inn", "innbb"),
+            ("cernd_romance", "cerndromance"),
+            ("dynaheir_bg2ee", "dynaheirbg2ee"),
+            ("eilistraees_song", "eilistraee"),
+            ("eldoth_for_sod", "eldothsod"),
+            ("faldorn_bg2ee", "faldornbg2"),
+            ("faldorn_for_sod", "faldornsod"),
+            ("hephernaan_bg2", "hephernaanbg2"),
+            ("in_love_undeath", "inloveundeath"),
+            ("ishallneverforget", "isnf"),
+            ("juniper_and_the_stone_leech", "juniperandthestoneleech"),
+            ("khalid_bg2", "khalidbg2"),
+            ("mother_lost_for_sod", "mothersod"),
+            ("night_of_the_blinking_dead", "blinkingdead"),
+            ("of_heirlooms_and_classes", "ofheirloomsandclasses"),
+            ("of_paths_and_ways", "ofpathsandways"),
+            ("quayle_bg2", "quayle"),
+            ("shar_teel_bg2ee", "sharteelbg2ee"),
+            ("siamorphe", "siamorphesweaponry"),
+            ("sir_arkanis_for_sod", "arkanissod"),
+            ("snowytoes_hamlet", "snowytoes"),
+            ("tale_of_our_lady_dreamless", "ourlady"),
+            ("terror_of_the_skineater", "skineater"),
+            ("the_bloodied_stings_of_barovia", "bloodiedstingsofbarovia"),
+            ("the_journey_to_the_whin_hill", "whinhill"),
+            ("the_life_and_heroism_of_jimothy_the_raccoon", "jimothy"),
+            ("the_return_of_xzar_and_montaron", "xzarandmontaron"),
+            ("the_vanishing_of_skie_silvershield", "thevanishingofskiesilvershield"),
+            ("the_war_of_bloom_and_rot", "thewarofbloomandrot"),
+            ("thewhitequeen", "whitequeen"),
+            ("verrsza_bg1ee", "verrsza"),
+            ("verrsza_bg2ee", "verrbg2"),
+            ("viconia_revamped", "viconiarevamped"),
+            ("walahnan_bg1ee", "walahnan"),
+            ("walahnan_bg2ee", "walahnanbg2"),
+            ("weasels", "weasels!"),
+            ("white_npc", "white"),
+            ("willofthewisps", "willowisp"),
+            ("yoshimo_romance", "yoshimoromance"),
+            ("setup_keldorn_rom", "keldorn_rom"),
+            ("rpg_dungeon_kit_pack", "rpg-kp"),
+            ("worldmap", "bp-bgt-worldmap"),
+            ("setup_sos", "c#sb_silber"),
+            ("c#jstweaks", "c#sodtweaks"),
+        ];
+        for (mod_id, alias) in expected {
+            let aliases = mod_tp2_aliases(&bundle, mod_id);
+            assert!(
+                aliases.iter().any(|a| a.eq_ignore_ascii_case(alias)),
+                "embedded catalog must pin tp2_aliases for {mod_id} -> {alias}; got {aliases:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn find_tp2_matches_apostrophe_folder_for_murneth() {
+        let dir = temp_dir().join(format!("bgmm-tp2-murneth-{}", uuid::Uuid::new_v4()));
+        let nested = dir.join("mur'neth");
+        fs::create_dir_all(&nested).unwrap();
+        let tp2_path = nested.join("mur'neth.tp2");
+        fs::write(&tp2_path, b"BACKUP ~mur'neth/backup~\n").unwrap();
+
+        let aliases = mod_tp2_aliases(&CatalogBundle::load_embedded().unwrap(), "murneth");
+        assert!(
+            aliases.iter().any(|a| a == "mur'neth"),
+            "murneth must alias the apostrophe folder: {aliases:?}"
+        );
+        assert_eq!(find_tp2_in(&dir, "murneth", &aliases).unwrap(), tp2_path);
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
     fn find_tp2_uses_alias_for_improved_asylum() {
         // Bulk library scan: ImpAsylumV101.exe extracts to impasylum/setup-impasylum.tp2.
         let dir = temp_dir().join(format!("bgmm-tp2-asylum-{}", uuid::Uuid::new_v4()));
@@ -3605,6 +3697,61 @@ mod tests {
         assert!(
             err2.to_string().to_ascii_lowercase().contains("symlink"),
             "unexpected err: {err2}"
+        );
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn tar_gz_pin_extracts_bzip2_payload_by_content_sniff() {
+        let dir = temp_dir().join(format!("bgmm-tar-bz2-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&dir).unwrap();
+        let logger = {
+            let paths = PortablePaths::resolve(Some(dir.join("app"))).unwrap();
+            paths.ensure_layout().unwrap();
+            crate::logging::Logger::open(&paths).unwrap()
+        };
+        let body = b"hello randomiser";
+        let make_tar = |w: &mut dyn std::io::Write| {
+            let mut builder = tar::Builder::new(w);
+            let mut header = tar::Header::new_gnu();
+            header.set_size(body.len() as u64);
+            header.set_mode(0o644);
+            header.set_cksum();
+            builder
+                .append_data(&mut header, "randomiser/randomiser.tp2", &body[..])
+                .unwrap();
+            builder.finish().unwrap();
+        };
+
+        let bz = dir.join("lin-randomiser-v7.tar.gz");
+        {
+            let mut enc =
+                bzip2::write::BzEncoder::new(File::create(&bz).unwrap(), bzip2::Compression::default());
+            make_tar(&mut enc);
+            enc.finish().unwrap();
+        }
+        assert_eq!(&fs::read(&bz).unwrap()[..3], b"BZh");
+        let out = dir.join("out-bz");
+        extract_archive(&bz, Some("tar_gz"), &out, &logger).unwrap();
+        assert_eq!(
+            fs::read(out.join("randomiser").join("randomiser.tp2")).unwrap(),
+            body
+        );
+
+        let gz = dir.join("real.tar.gz");
+        {
+            let mut enc = flate2::write::GzEncoder::new(
+                File::create(&gz).unwrap(),
+                flate2::Compression::default(),
+            );
+            make_tar(&mut enc);
+            enc.finish().unwrap();
+        }
+        let out2 = dir.join("out-gz");
+        extract_archive(&gz, Some("tar_gz"), &out2, &logger).unwrap();
+        assert_eq!(
+            fs::read(out2.join("randomiser").join("randomiser.tp2")).unwrap(),
+            body
         );
         let _ = fs::remove_dir_all(dir);
     }
