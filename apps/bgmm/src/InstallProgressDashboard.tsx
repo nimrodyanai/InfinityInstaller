@@ -12,6 +12,10 @@ import {
   type InstallProgressState,
   type ModProgressItem,
 } from "./downloadProgress";
+import {
+  followLiveStatusScroll,
+  isLiveRowVisible,
+} from "./statusListScroll";
 
 function SummaryBar({ bar }: { bar: DashboardBar }) {
   const pct = bar.percent ?? 0;
@@ -199,19 +203,38 @@ export const InstallProgressDashboard = memo(function InstallProgressDashboard({
 }) {
   const listRef = useRef<HTMLDivElement | null>(null);
   const activeRowRef = useRef<HTMLDivElement | null>(null);
+  /** Follow live status only while the user is already watching that row. */
+  const followLiveRef = useRef(true);
   const counts = installProgressCounts(state);
   const rows = state.items;
+
+  const syncFollowFromViewport = () => {
+    const row = activeRowRef.current;
+    const list = listRef.current;
+    if (!row || !list) return;
+    followLiveRef.current = isLiveRowVisible(
+      list.getBoundingClientRect(),
+      row.getBoundingClientRect(),
+    );
+  };
 
   useEffect(() => {
     const row = activeRowRef.current;
     const list = listRef.current;
     if (!row || !list || !counts.activeId) return;
-    const rowTop = row.offsetTop - list.offsetTop;
-    const rowBottom = rowTop + row.offsetHeight;
-    const viewTop = list.scrollTop;
-    const viewBottom = viewTop + list.clientHeight;
-    if (rowTop < viewTop || rowBottom > viewBottom) {
-      row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    const next = followLiveStatusScroll({
+      following: followLiveRef.current,
+      list: list.getBoundingClientRect(),
+      row: row.getBoundingClientRect(),
+      metrics: {
+        scrollTop: list.scrollTop,
+        clientHeight: list.clientHeight,
+        scrollHeight: list.scrollHeight,
+      },
+    });
+    followLiveRef.current = next.following;
+    if (next.scrollTop !== list.scrollTop) {
+      list.scrollTop = next.scrollTop;
     }
   }, [counts.activeId, state.items]);
 
@@ -268,6 +291,7 @@ export const InstallProgressDashboard = memo(function InstallProgressDashboard({
         role="table"
         aria-label="Selected mods progress"
         ref={listRef}
+        onScroll={syncFollowFromViewport}
       >
         <div className="ipd-head" role="row">
           <span role="columnheader">mod</span>
