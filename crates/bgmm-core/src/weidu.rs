@@ -4496,6 +4496,7 @@ pub fn uninstall_mods(
 
     let want: std::collections::HashSet<String> =
         mod_ids.iter().map(|id| id.to_ascii_lowercase()).collect();
+    let log_components = snapshot.components.clone();
     let mut uninstall: Vec<crate::weidulog::InstalledComponent> = snapshot
         .components
         .into_iter()
@@ -4691,14 +4692,35 @@ pub fn uninstall_mods(
             }
             bytes
         });
+        let follow = crate::weidu_restack::RestackFollow::start(
+            &debug_log,
+            &log_components,
+            &mod_id,
+            &uninstalled_this_run,
+        );
         let mut stdio_dump = String::new();
-        while let Ok(line) = out_rx.recv() {
-            if let Some(cb) = on_line {
-                cb(&line);
+        thread::scope(|scope| {
+            let stop = follow.stop_flag();
+            let progress = follow.progress();
+            let debug_path = debug_log.clone();
+            scope.spawn(move || {
+                crate::weidu_restack::follow_restack_debug_log(
+                    &debug_path,
+                    stop.as_ref(),
+                    progress.as_ref(),
+                    &emit,
+                );
+            });
+            while let Ok(line) = out_rx.recv() {
+                if let Some(cb) = on_line {
+                    cb(&line);
+                }
+                follow.apply_stdout_line(&line, &emit);
+                stdio_dump.push_str(&line);
+                stdio_dump.push('\n');
             }
-            stdio_dump.push_str(&line);
-            stdio_dump.push('\n');
-        }
+            follow.request_stop();
+        });
         let stdout_bytes = stdout_handle.join().unwrap_or(0);
         let stderr_bytes = stderr_handle.join().unwrap_or(0);
         let code = child
@@ -4709,6 +4731,7 @@ pub fn uninstall_mods(
                 ))
             })?
             .code();
+        follow.finish(code == Some(0), &emit);
         let message =
             format!("exit={code:?} stdout_bytes={stdout_bytes} stderr_bytes={stderr_bytes}");
         emit(&format!("WeiDU uninstall {mod_id} -> {message}"));

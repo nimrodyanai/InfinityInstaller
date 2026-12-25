@@ -172,6 +172,10 @@ export function ChangePlanSummary({
           <div className="change-plan-block-title">
             Will uninstall ({uninstalls.length})
           </div>
+          <p className="hint">
+            WeiDU will uninstall ALL mods later in the installation order and
+            reinstall them.
+          </p>
           <ul className="change-plan-list">
             {uninstalls.map((s) => (
               <li key={`u-${s.mod_id}-${s.components.join(",")}`}>

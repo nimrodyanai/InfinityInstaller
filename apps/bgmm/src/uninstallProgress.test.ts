@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  applyInstallProgressLine,
   applyUninstallProgressLine,
   dashboardBars,
   emptyUninstallProgress,
@@ -10,6 +11,7 @@ import {
   overallUninstallPercent,
   runComponentWeight,
   seedInstallProgress,
+  seedRestackInstallProgress,
   seedUninstallProgress,
   uninstallDashboardBar,
 } from "./downloadProgress.ts";
@@ -118,6 +120,30 @@ assert.equal(runComponentWeight(0), 1);
     overallUninstallPercent(run),
     beforeStack,
     "stacked reinstalls during uninstall must not count as uninstall progress",
+  );
+}
+
+{
+  let restack = seedRestackInstallProgress(["mih_ip", "later"], {
+    mih_ip: 1,
+    later: 3,
+  });
+  restack = applyInstallProgressLine(
+    restack,
+    "Installing `mih_ip` (1/2)…",
+  );
+  restack = applyInstallProgressLine(
+    restack,
+    "SUCCESSFULLY INSTALLED      restack",
+  );
+  restack = applyInstallProgressLine(
+    restack,
+    "SUCCESSFULLY INSTALLED `mih_ip`",
+  );
+  assert.equal(
+    restack.items.find((it) => it.id === "mih_ip")?.phase,
+    "installed",
+    "WeiDU restack reinstalls must advance install progress",
   );
 }
 
