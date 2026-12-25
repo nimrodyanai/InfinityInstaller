@@ -15,6 +15,7 @@ import {
 
 function SummaryBar({ bar }: { bar: DashboardBar }) {
   const pct = bar.percent ?? 0;
+  const widthPct = Math.max(0, Math.min(100, pct));
   return (
     <div className={`ipd-overall-row ipd-overall-${bar.id}`}>
       <div className="ipd-overall-meta">
@@ -37,10 +38,10 @@ function SummaryBar({ bar }: { bar: DashboardBar }) {
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-valuenow={pct}
+          aria-valuenow={Math.round(widthPct)}
           aria-label={bar.label}
         >
-          <div className="ipd-bar-fill" style={{ width: `${pct}%` }} />
+          <div className="ipd-bar-fill" style={{ width: `${widthPct}%` }} />
         </div>
       )}
     </div>

@@ -3007,7 +3007,22 @@ function App() {
         ),
       );
     } else {
-      setInstallProgress(seedInstallProgress(modIds));
+      let componentCounts: Record<string, number> = {};
+      try {
+        const weights = await invoke<{ id: string; components: number }[]>(
+          "install_run_component_weights",
+          {
+            modIds,
+            forceDefaults: config?.force_default_selections ?? true,
+          },
+        );
+        for (const row of weights) {
+          componentCounts[row.id] = row.components;
+        }
+      } catch {
+        /* Equal per-mod weights still cover this run if the lookup fails. */
+      }
+      setInstallProgress(seedInstallProgress(modIds, componentCounts));
     }
     setAbortRequested(false);
     setAbortConfirmOpen(false);
