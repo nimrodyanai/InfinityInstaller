@@ -69,8 +69,9 @@ pub use prepare_patches::{
 pub use presets::{builtin_presets, MegaModPreset};
 pub use profile::{ChangePlan, ChangeSelection, DestinationScan};
 pub use resolve::{
-    analyze_selection, blocking_mod_id, install_failure_skip_set, resolve_conflict_step,
-    ConflictDecision, PreflightWarning, SelectionAnalysis,
+    analyze_selection, blocking_mod_id, install_failure_skip_plan, install_failure_skip_set,
+    resolve_conflict_step, ConflictDecision, InstallFailureSkipPlan, PreflightWarning,
+    SelectionAnalysis, SkipCascadeReason,
 };
 pub use review::{ReviewDelivery, ReviewReportResult, ReviewSubmission, SubmitReviewResult};
 pub use snapshot::{
@@ -80,11 +81,12 @@ pub use snapshot::{
 };
 pub use weidu::{
     abort_remaining_mod_ids, abort_uninstall_targets, bgee_has_dlcmerger_installed,
-    bgee_has_eefixpack_installed, catalog_ids_installed_on_game, eefixpack_bgee_smoke_plan_ids,
+    bgee_has_eefixpack_installed, catalog_ids_installed_on_game, describe_unmet_require,
+    eefixpack_bgee_smoke_plan_ids,
     eet_bgee_fixpack_preflight_decision, eet_sod_preflight_decision, install_mods,
     install_mods_resuming, mod_needs_bgee_path, resolve_eet_bgee_path, skip_resume_prepared_ids,
     uninstall_mods, weidu_extra_args_for_mod, EetBgeeFixpackPreflight, EetSodPreflight,
-    InstallFailure, InstallRunResult, UninstallRunResult, WeiduPromptEvent, WeiduStdinSlot,
+    InstallFailure, InstallRunResult, InstalledEvidence, UninstallRunResult, WeiduPromptEvent, WeiduStdinSlot,
     DLCMERGER_MOD_ID,
     EEFIXPACK_MOD_ID, EET_SOD_MOVIE_MARKER,
 };

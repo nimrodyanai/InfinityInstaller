@@ -34,7 +34,7 @@ use crate::weidu_supervisor::{
     parse_neutral_default, prepare_command_for_tree_kill, supervise_child,
     PromptKind, PromptRequest, PromptResponse, SuperviseOptions, SuperviseSink,
 };
-use crate::weidulog::parse_weidu_log;
+use crate::weidulog::{parse_weidu_log, InstalledComponent};
 
 /// Absolute confined `.tp2` (security / existence checks) plus the relative argv
 /// WeiDU should receive when `current_dir` is the game/clone directory.
@@ -1035,24 +1035,144 @@ pub fn weidu_log_lists_mod(game_dir: &Path, mod_id: &str) -> bool {
 /// Used when planning/validating a remaining install queue so `requires` edges
 /// are satisfied by mods installed earlier in the session (or before Skip).
 pub fn catalog_ids_installed_on_game(game_dir: &Path) -> Vec<String> {
-    for name in ["weidu.log", "WeiDU.log"] {
-        let log_path = game_dir.join(name);
-        if !log_path.is_file() {
-            continue;
+    InstalledEvidence::collect(game_dir).catalog_mod_ids
+}
+
+/// What `game_dir`'s WeiDU.log said when `requires` were evaluated.
+#[derive(Debug, Clone, Default)]
+pub struct InstalledEvidence {
+    pub log_path: Option<PathBuf>,
+    /// Set when a WeiDU.log exists but could not be read.
+    pub read_error: Option<String>,
+    pub components: Vec<InstalledComponent>,
+    pub catalog_mod_ids: Vec<String>,
+}
+
+impl InstalledEvidence {
+    pub fn collect(game_dir: &Path) -> Self {
+        let mut out = Self::default();
+        for name in ["weidu.log", "WeiDU.log"] {
+            let log_path = game_dir.join(name);
+            if !log_path.is_file() {
+                continue;
+            }
+            out.log_path = Some(log_path.clone());
+            let snap = match parse_weidu_log(&log_path) {
+                Ok(snap) => snap,
+                Err(e) => {
+                    out.read_error = Some(e.to_string());
+                    continue;
+                }
+            };
+            out.read_error = None;
+            out.catalog_mod_ids = match CatalogBundle::load_embedded() {
+                Ok(bundle) => bundle.classify_installed(&snap.components).catalog_mod_ids,
+                Err(_) => {
+                    // Catalog unavailable — fall back to unique WeiDU stems (often = catalog id).
+                    let mut ids: Vec<String> =
+                        snap.components.iter().map(|c| c.mod_id.clone()).collect();
+                    ids.sort();
+                    ids.dedup();
+                    ids
+                }
+            };
+            out.components = snap.components;
+            return out;
         }
-        let Ok(snap) = parse_weidu_log(&log_path) else {
-            continue;
-        };
-        if let Ok(bundle) = CatalogBundle::load_embedded() {
-            return bundle.classify_installed(&snap.components).catalog_mod_ids;
-        }
-        // Catalog unavailable — fall back to unique WeiDU stems (often = catalog id).
-        let mut ids: Vec<String> = snap.components.iter().map(|c| c.mod_id.clone()).collect();
-        ids.sort();
-        ids.dedup();
-        return ids;
+        out
     }
-    Vec::new()
+
+    /// WeiDU.log lines whose tp2 stem or folder looks like `target` (exact or near).
+    fn lines_matching(&self, target: &str) -> Vec<String> {
+        let want = alnum_lower(target);
+        if want.is_empty() {
+            return Vec::new();
+        }
+        let mut seen = std::collections::HashSet::new();
+        let mut out = Vec::new();
+        for c in &self.components {
+            let folder = crate::weidulog::tp2_folder(&c.tp2_path).unwrap_or_default();
+            let hit = [alnum_lower(&c.mod_id), alnum_lower(&folder)]
+                .iter()
+                .any(|k| !k.is_empty() && (k == &want || k.contains(&want) || want.contains(k.as_str())));
+            if hit && seen.insert(c.tp2_path.to_ascii_lowercase()) {
+                out.push(format!("~{}~ #{}", c.tp2_path, c.component));
+            }
+        }
+        out
+    }
+}
+
+fn alnum_lower(s: &str) -> String {
+    s.chars()
+        .filter(|c| c.is_ascii_alphanumeric())
+        .collect::<String>()
+        .to_ascii_lowercase()
+}
+
+/// One-line explanation of an unmet `requires` edge: which mod and component were
+/// considered missing, and what WeiDU.log / this run actually contained.
+///
+/// Catalog `requires` are per mod, so any installed component of the target counts.
+pub fn describe_unmet_require(
+    evidence: &InstalledEvidence,
+    session_installed: &[String],
+    subject: &str,
+    rule_id: &str,
+    missing_any_of: &[String],
+    skipped_targets: &[String],
+) -> String {
+    let needs = missing_any_of
+        .iter()
+        .map(|t| format!("`{t}`"))
+        .collect::<Vec<_>>()
+        .join(" or ");
+    let mut msg = format!(
+        "`{subject}` needs {needs} (rule {rule_id}; component: any installed component of the mod counts) \
+         but it was not found as installed."
+    );
+    match (&evidence.log_path, &evidence.read_error) {
+        (Some(path), Some(err)) => msg.push_str(&format!(
+            " WeiDU.log {} could not be read ({err}), so nothing from it was counted.",
+            path.display()
+        )),
+        (Some(path), None) => msg.push_str(&format!(
+            " WeiDU.log {} has {} component line(s) / {} recognised catalog mod(s).",
+            path.display(),
+            evidence.components.len(),
+            evidence.catalog_mod_ids.len()
+        )),
+        (None, _) => msg.push_str(" No WeiDU.log exists in the game folder."),
+    }
+    for target in missing_any_of {
+        let found = evidence.lines_matching(target);
+        if found.is_empty() {
+            msg.push_str(&format!(" Found for `{target}`: no matching WeiDU.log line."));
+        } else {
+            let shown: Vec<&str> = found.iter().take(4).map(|s| s.as_str()).collect();
+            msg.push_str(&format!(
+                " Closest WeiDU.log line(s) for `{target}`: {}.",
+                shown.join(", ")
+            ));
+        }
+    }
+    if session_installed.is_empty() {
+        msg.push_str(" Installed earlier in this run: none.");
+    } else {
+        msg.push_str(&format!(
+            " Installed earlier in this run: {}.",
+            session_installed.join(", ")
+        ));
+    }
+    if !skipped_targets.is_empty() {
+        let list = skipped_targets
+            .iter()
+            .map(|t| format!("`{t}`"))
+            .collect::<Vec<_>>()
+            .join(", ");
+        msg.push_str(&format!(" Required mod {list} was itself skipped in this step."));
+    }
+    msg
 }
 
 /// Build the user-facing WeiDU failure message, attaching fatal excerpt + partial-install note.
@@ -2874,6 +2994,7 @@ fn install_mods_run(
             dry_run,
             force_defaults,
             already_prepared_mod_ids,
+            &[],
             on_line,
             stdin_slot,
             cancel,
@@ -2914,6 +3035,7 @@ fn install_mods_run(
             false,
             force_defaults,
             &already_prepared,
+            &installed_session,
             on_line,
             stdin_slot,
             cancel,
@@ -2962,14 +3084,16 @@ fn install_mods_run(
             &result.remaining_mod_ids,
             &installed_session,
         );
-        let mut available = catalog_ids_installed_on_game(game_dir);
+        let evidence = InstalledEvidence::collect(game_dir);
+        let mut available = evidence.catalog_mod_ids.clone();
         for id in &installed_session {
             if !available.iter().any(|e| e == id) {
                 available.push(id.clone());
             }
         }
-        let skip_ids =
-            crate::resolve::install_failure_skip_set(&failure.mod_id, &pending, &available, None)?;
+        let skip_plan =
+            crate::resolve::install_failure_skip_plan(&failure.mod_id, &pending, &available, None)?;
+        let skip_ids = skip_plan.skip_ids.clone();
         let skip_set: std::collections::HashSet<&str> =
             skip_ids.iter().map(|s| s.as_str()).collect();
         let next: Vec<String> = pending
@@ -2981,6 +3105,24 @@ fn install_mods_run(
         let skip_line = crate::logging::format_install_skip_log(&skip_ids, &next);
         if let Some(cb) = on_line {
             cb(&skip_line);
+        }
+        for reason in &skip_plan.cascaded {
+            let line = format!(
+                "Skipped `{}`: {}",
+                reason.mod_id,
+                describe_unmet_require(
+                    &evidence,
+                    &installed_session,
+                    &reason.mod_id,
+                    &reason.rule_id,
+                    &reason.missing_any_of,
+                    &reason.skipped_targets,
+                )
+            );
+            logger.warn(&line);
+            if let Some(cb) = on_line {
+                cb(&line);
+            }
         }
         for id in &skip_ids {
             if !skipped_session.iter().any(|e| e == id) {
@@ -3018,6 +3160,7 @@ fn install_mods_run(
         false,
         force_defaults,
         &already_prepared,
+        &installed_session,
         on_line,
         stdin_slot,
         cancel,
@@ -3034,6 +3177,7 @@ fn install_mods_once(
     dry_run: bool,
     force_defaults: bool,
     already_prepared_mod_ids: &[String],
+    session_installed: &[String],
     on_line: Option<&WeiduLineFn>,
     stdin_slot: Option<&WeiduStdinSlot>,
     cancel: Option<&AtomicBool>,
@@ -3276,7 +3420,13 @@ fn install_mods_once(
     // after a failure match what the user expected to install next.
     // Already-installed mods (WeiDU.log) satisfy requires so continue-after-Skip
     // does not false-block on edges like req-eetend-eet when eet is present.
-    let already_available = catalog_ids_installed_on_game(game_dir);
+    let evidence = InstalledEvidence::collect(game_dir);
+    let mut already_available = evidence.catalog_mod_ids.clone();
+    for id in session_installed {
+        if !already_available.iter().any(|e| e == id) {
+            already_available.push(id.clone());
+        }
+    }
     let analysis = crate::resolve::analyze_selection(mod_ids, &[], None, &already_available)?;
     for warning in &analysis.preflight_warnings {
         emit(&format!("Preflight warning: {}", warning.message));
@@ -3307,16 +3457,40 @@ fn install_mods_once(
             .map(|c| (c.rule_id.clone(), c.left_mod.clone(), c.right_mod.clone()))
             .collect();
         crate::logging::log_hard_block(logger, &blocked, &unmet, &conflicts);
+        let mut failure = classify_install_failure(
+            &BgmmError::msg(
+                "hard conflicts or unmet requires block the WeiDU plan — resolve keep/skip in the UI first",
+            ),
+            &blocked,
+        );
+        let mut details: Vec<String> = analysis
+            .missing_requires
+            .iter()
+            .map(|r| {
+                describe_unmet_require(
+                    &evidence,
+                    session_installed,
+                    &r.subject_mod,
+                    &r.rule_id,
+                    &r.missing_any_of,
+                    &[],
+                )
+            })
+            .collect();
+        details.extend(
+            analysis
+                .hard_conflicts
+                .iter()
+                .map(|c| format!("Hard conflict {}: `{}` vs `{}`.", c.rule_id, c.left_mod, c.right_mod)),
+        );
+        if !details.is_empty() {
+            failure.message = format!("{}\n{}", failure.message, details.join("\n"));
+        }
         return Ok(failure_run_result(
             logger,
             None,
             empty_weidu_result(game_dir, false),
-            classify_install_failure(
-                &BgmmError::msg(
-                    "hard conflicts or unmet requires block the WeiDU plan — resolve keep/skip in the UI first",
-                ),
-                &blocked,
-            ),
+            failure,
             Vec::new(),
             remaining,
         ));

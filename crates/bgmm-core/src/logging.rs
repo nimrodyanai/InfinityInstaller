@@ -156,6 +156,28 @@ pub fn format_install_skip_log(skipped_ids: &[String], remaining_ids: &[String])
     format!("Skip mod skipped=[{skipped}] remaining=[{remaining}]")
 }
 
+/// Why one dependent was dropped by a Skip when no WeiDU.log evidence is at hand
+/// (the UI Skip command only receives id lists).
+pub fn format_skip_cascade_log(
+    mod_id: &str,
+    rule_id: &str,
+    missing_any_of: &[String],
+    skipped_targets: &[String],
+) -> String {
+    let needs = missing_any_of
+        .iter()
+        .map(|t| format!("`{t}`"))
+        .collect::<Vec<_>>()
+        .join(" or ");
+    let mut line = format!(
+        "Skipped `{mod_id}`: needs {needs} (rule {rule_id}; component: any) but none was in the installed/pending set."
+    );
+    if !skipped_targets.is_empty() {
+        line.push_str(&format!(" Skipped in this step: {}.", skipped_targets.join(", ")));
+    }
+    line
+}
+
 pub fn log_install_skip(logger: &Logger, skipped_ids: &[String], remaining_ids: &[String]) {
     logger.info(&format_install_skip_log(skipped_ids, remaining_ids));
     logger.flush();
