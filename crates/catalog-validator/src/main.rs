@@ -26,6 +26,15 @@ const BLOCKED_HOST_FRAGMENTS: &[&str] = &[
     "github.com/ee-mod-setup",
 ];
 
+/// Mods deliberately kept out of the catalog (and therefore out of every install
+/// queue, preset, "Maximum mods" and Force Default Selections path). An entry
+/// here must not exist under `catalog/mods/`; importers that rediscover the mod
+/// fail validation instead of silently re-admitting it.
+const EXCLUDED_MOD_IDS: &[(&str, &str)] = &[(
+    "ppk",
+    "Prestige Kitpack overwrites STATDESC.2DA with its own copy, breaking every later mod that reads it",
+)];
+
 #[derive(Parser, Debug)]
 #[command(
     name = "catalog-validator",
@@ -334,6 +343,12 @@ fn validate_cmd(
         if !mod_ids.insert(id.to_string()) {
             findings.push(error(path, &format!("duplicate mod id `{id}`")));
         }
+        if let Some(reason) = excluded_reason(id) {
+            findings.push(error(
+                path,
+                &format!("mod id `{id}` is excluded from the catalog: {reason}"),
+            ));
+        }
         let pub_id = value
             .get("publisher_id")
             .and_then(|v| v.as_str())
@@ -609,6 +624,13 @@ fn validate_cmd(
         bundle_path.display()
     );
     Ok(errors)
+}
+
+fn excluded_reason(id: &str) -> Option<&'static str> {
+    EXCLUDED_MOD_IDS
+        .iter()
+        .find(|(excluded, _)| *excluded == id)
+        .map(|(_, reason)| *reason)
 }
 
 /// `reads_input` must be boolean, and no force-default selection may be flagged.
@@ -1187,6 +1209,12 @@ mod tests {
         assert!(f.iter().any(|(l, m)| l == "warning" && m.contains("exactly_one")), "{f:?}");
         assert!(f.iter().any(|(l, m)| l == "warning" && m.contains("skips this mod")), "{f:?}");
         assert!(f.iter().all(|(l, _)| l != "error"));
+    }
+
+    #[test]
+    fn ppk_is_excluded() {
+        assert!(excluded_reason("ppk").is_some());
+        assert!(excluded_reason("silverrealms").is_none());
     }
 
     #[test]
