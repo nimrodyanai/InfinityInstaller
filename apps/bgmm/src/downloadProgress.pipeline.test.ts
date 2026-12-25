@@ -15,7 +15,9 @@ import {
   markModFailed,
   moveItemToBottom,
   orderIdsByInstallPlan,
+  formatInstallPercent,
   overallInstallPercent,
+  runComponentWeight,
   progressBarPercent,
   phaseLabel,
   seedInstallProgress,
@@ -486,6 +488,64 @@ assert.deepEqual(
   const installBars = dashboardBars(dash);
   assert.equal(installBars[0].detail.startsWith("Install"), true);
   assert.ok(overallInstallPercent(dash) > overallInstallPercent(seedInstallProgress(["a", "b"])));
+}
+
+{
+  assert.equal(runComponentWeight(undefined), 1);
+  assert.equal(runComponentWeight(0), 1);
+  assert.equal(runComponentWeight(12), 12);
+
+  let run = seedInstallProgress(["small", "tweaks"], { small: 1, tweaks: 9 });
+  const seeded = overallInstallPercent(run);
+  assert.equal(seeded, 0);
+  run = applyInstallProgressLine(run, "Prepare 1/2: `small`");
+  run = applyInstallProgressLine(
+    run,
+    "Download progress [small · s.zip]: 5.0/10.0 MB (50%)",
+  );
+  const midDownload = overallInstallPercent(run);
+  assert.ok(midDownload > 0, "download percent must move overall progress");
+  assert.notEqual(
+    formatInstallPercent(midDownload),
+    "0%",
+    "visible overall percent must leave 0% during the first download",
+  );
+  assert.ok(
+    midDownload < 20,
+    "a half download of the light mod stays a small share of a weighted run",
+  );
+
+  run = applyInstallProgressLine(run, "Download complete [small · s.zip]: ok");
+  run = applyInstallProgressLine(run, "Extracting `small`…");
+  run = applyInstallProgressLine(run, "Staging `small` into game folder…");
+  run = applyInstallProgressLine(run, "Installing `small`");
+  run = applyInstallProgressLine(run, "[weidu:stdout] SUCCESSFULLY INSTALLED      Small core");
+  const midInstall = overallInstallPercent(run);
+  assert.ok(
+    midInstall > midDownload,
+    "component completion during install must move overall progress",
+  );
+  const installBar = dashboardBars(run)[0]!;
+  assert.equal(installBar.indeterminate, false);
+  assert.ok((installBar.percent ?? 0) > 0);
+
+  const heavy = seedInstallProgress(["small", "tweaks"], { small: 1, tweaks: 9 });
+  let heavyRun = applyInstallProgressLine(heavy, "Prepare 2/2: `tweaks`");
+  heavyRun = applyInstallProgressLine(
+    heavyRun,
+    "Download progress [tweaks · t.zip]: 10.0/10.0 MB (100%)",
+  );
+  const heavyShare = overallInstallPercent(heavyRun);
+  assert.ok(
+    heavyShare > midDownload,
+    "the heavier mod's download must outweigh the light mod",
+  );
+
+  const catalogWideWouldBe = Math.round((0.5 / 726) * 100);
+  assert.ok(
+    midDownload > catalogWideWouldBe,
+    "percent is weighted by this run, not the catalog-wide mod count",
+  );
 }
 
 {

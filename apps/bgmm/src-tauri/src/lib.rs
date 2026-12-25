@@ -519,6 +519,29 @@ fn list_review_queue(state: State<'_, AppState>) -> Result<Vec<ReviewSubmission>
     review::load_queue(&state.paths).map_err(map_err)
 }
 
+#[derive(serde::Serialize)]
+struct RunComponentWeight {
+    id: String,
+    components: u32,
+}
+
+/// Weights for the mods in this install run. Not the catalog-wide total.
+#[tauri::command]
+fn install_run_component_weights(
+    mod_ids: Vec<String>,
+    force_defaults: Option<bool>,
+) -> Result<Vec<RunComponentWeight>, String> {
+    let bundle = CatalogBundle::load_embedded().map_err(map_err)?;
+    let force = force_defaults.unwrap_or(true);
+    Ok(mod_ids
+        .into_iter()
+        .map(|id| {
+            let components = bundle.run_component_weight(&id, force);
+            RunComponentWeight { id, components }
+        })
+        .collect())
+}
+
 #[tauri::command]
 async fn weidu_smoke(
     app: AppHandle,
@@ -1065,6 +1088,7 @@ pub fn run() {
             clone_profile,
             submit_for_review,
             list_review_queue,
+            install_run_component_weights,
             weidu_smoke,
             request_install_abort,
             uninstall_session_mods,

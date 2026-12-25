@@ -35,6 +35,13 @@ export interface ModProgressItem {
   warnings?: boolean;
   /** Warning text or the reason nothing was installed. */
   note?: string;
+  /**
+   * Components this run will install for the mod.
+   * Empty catalog `components[]` counts as 1, matching the runtime `[0]` fallback.
+   */
+  componentCount?: number;
+  /** WeiDU components finished while this mod is installing. */
+  componentsDone?: number;
 }
 
 export interface InstallProgressState {
@@ -72,13 +79,30 @@ export function orderIdsByInstallPlan(
   return ordered;
 }
 
+/**
+ * Weight for one mod in the current run.
+ * Unknown or empty component lists count as 1 so a run is never catalog-wide
+ * all-or-nothing.
+ */
+export function runComponentWeight(count: number | null | undefined): number {
+  if (typeof count === "number" && Number.isFinite(count) && count > 0) {
+    return Math.floor(count);
+  }
+  return 1;
+}
+
 /** Seed one row per selected mod when Install starts. */
-export function seedInstallProgress(modIds: string[]): InstallProgressState {
+export function seedInstallProgress(
+  modIds: string[],
+  componentCounts?: Record<string, number> | null,
+): InstallProgressState {
   return {
     items: modIds.map((id) => ({
       id,
       archiveLabel: "",
       phase: "queued" as const,
+      componentCount: runComponentWeight(componentCounts?.[id]),
+      componentsDone: 0,
     })),
     prepareIndex: 0,
     prepareTotal: modIds.length,
@@ -219,7 +243,11 @@ const RE_STAGING = /^Staging `([^`]+)` into game folder/;
 const RE_STAGED = /^staged_tp2 ([^=]+)=/;
 const RE_ALREADY_PREPARED = /^Already prepared `([^`]+)` this run/;
 const RE_SKIP_MOD = /^Skip mod skipped=\[([^\]]*)\]/;
+const RE_INSTALLING_COMPONENT =
+  /^Installing `([^`]+)` component (\d+)\b/;
 const RE_INSTALLING = /^Installing `([^`]+)`/;
+const RE_WEIDU_COMPONENT_DONE =
+  /^SUCCESSFULLY INSTALLED(?!\s*`)/i;
 const RE_WEIDU_EXIT = /^WeiDU (\S+) -> exit=/;
 const RE_SUCCESS_MOD = /SUCCESSFULLY INSTALLED `([^`]+)`/i;
 const RE_WARN_MOD = /INSTALLED WITH WARNINGS `([^`]+)`(?::\s*(.*))?/i;
@@ -472,10 +500,42 @@ export function applyInstallProgressLine(
     };
   }
 
+  m = RE_INSTALLING_COMPONENT.exec(bare);
+  if (m) {
+    const id = m[1]!;
+    const existing = prev.items.find((it) => it.id === id);
+    return {
+      ...upsertItem(prev, id, {
+        phase: "installing",
+        percent: null,
+        componentsDone: existing?.componentsDone ?? 0,
+      }),
+      active: true,
+    };
+  }
+
   m = RE_INSTALLING.exec(bare);
   if (m) {
     return {
-      ...upsertItem(prev, m[1]!, { phase: "installing", percent: null }),
+      ...upsertItem(prev, m[1]!, {
+        phase: "installing",
+        percent: null,
+        componentsDone: 0,
+      }),
+      active: true,
+    };
+  }
+
+  if (RE_WEIDU_COMPONENT_DONE.test(bare)) {
+    const installing = prev.items.find((it) => it.phase === "installing");
+    if (!installing) return prev;
+    const weight = runComponentWeight(installing.componentCount);
+    const done = Math.min(weight, (installing.componentsDone ?? 0) + 1);
+    return {
+      ...upsertItem(prev, installing.id, {
+        phase: "installing",
+        componentsDone: done,
+      }),
       active: true,
     };
   }
@@ -763,30 +823,53 @@ export interface DashboardBar {
   detail: string;
 }
 
-/** Overall installation progress across prepare + WeiDU for every selected mod. */
+function prepareFraction(item: ModProgressItem): number {
+  if (item.phase === "queued") return 0;
+  if (item.phase === "downloading") {
+    if (typeof item.percent === "number") {
+      return Math.max(0, Math.min(1, item.percent / 100)) * 0.85;
+    }
+    return 0.05;
+  }
+  if (item.phase === "extracting") return 0.92;
+  return 1;
+}
+
+function installFraction(item: ModProgressItem): number {
+  if (TERMINAL.has(item.phase)) return 1;
+  if (item.phase !== "installing") return 0;
+  const weight = runComponentWeight(item.componentCount);
+  const done = Math.max(0, item.componentsDone ?? 0);
+  return Math.min(0.99, done / weight);
+}
+
+/**
+ * Overall installation progress for the current run only.
+ * Each run mod is weighted by the components that run will install.
+ * Catalog-wide mod counts are not used.
+ */
 export function overallInstallPercent(state: InstallProgressState): number {
   const mods = state.items.filter((it) => it.id !== "weidu");
-  const total = Math.max(
-    state.prepareTotal > 0 ? state.prepareTotal : 0,
-    mods.length,
-  );
-  if (total <= 0) return 0;
+  if (mods.length === 0) return 0;
   let units = 0;
+  let total = 0;
   for (const it of mods) {
-    if (
-      it.phase !== "queued" &&
-      it.phase !== "downloading" &&
-      it.phase !== "extracting"
-    ) {
-      units += 1;
-    } else if (it.phase === "downloading" && typeof it.percent === "number") {
-      units += Math.max(0, Math.min(1, it.percent / 100)) * 0.5;
-    }
-    if (TERMINAL.has(it.phase)) {
-      units += 1;
-    }
+    const weight = runComponentWeight(it.componentCount);
+    total += weight * 2;
+    units += weight * prepareFraction(it);
+    units += weight * installFraction(it);
   }
-  return Math.max(0, Math.min(100, Math.round((units / (total * 2)) * 100)));
+  if (total <= 0) return 0;
+  return Math.max(0, Math.min(100, (units / total) * 100));
+}
+
+/** Overall labels keep a tenth below 10% so a large run still moves. */
+export function formatInstallPercent(pct: number): string {
+  const clamped = Math.max(0, Math.min(100, pct));
+  if (clamped === 0 || clamped === 100 || clamped >= 10) {
+    return `${Math.round(clamped)}%`;
+  }
+  return `${clamped.toFixed(1)}%`;
 }
 
 /**
@@ -820,7 +903,10 @@ export function dashboardBars(state: InstallProgressState): DashboardBar[] {
         label: "Current operation",
         percent: pct,
         indeterminate: isIndeterminateDownload(active),
-        detail: `Download · ${active.archiveLabel || active.id}`,
+        detail:
+          pct != null
+            ? `Download · ${active.archiveLabel || active.id} · ${Math.round(pct)}%`
+            : `Download · ${active.archiveLabel || active.id}`,
       };
     } else if (active.phase === "extracting") {
       current = {
@@ -831,12 +917,18 @@ export function dashboardBars(state: InstallProgressState): DashboardBar[] {
         detail: `Extract · ${active.id}`,
       };
     } else if (active.phase === "installing") {
+      const weight = runComponentWeight(active.componentCount);
+      const done = Math.max(0, active.componentsDone ?? 0);
+      const pct = done > 0 ? Math.round((done / weight) * 100) : null;
       current = {
         id: "current",
         label: "Current operation",
-        percent: null,
-        indeterminate: true,
-        detail: `Install · ${active.id}`,
+        percent: pct,
+        indeterminate: pct == null,
+        detail:
+          pct != null
+            ? `Install · ${active.id} · ${done}/${weight} · ${pct}%`
+            : `Install · ${active.id}`,
       };
     }
   } else if (
@@ -861,7 +953,7 @@ export function dashboardBars(state: InstallProgressState): DashboardBar[] {
       label: "Overall installation",
       percent: overallPct,
       indeterminate: false,
-      detail: `${counts.installed} / ${counts.total} installed · ${overallPct}%`,
+      detail: `${counts.installed} / ${counts.total} installed · ${formatInstallPercent(overallPct)}`,
     },
   ];
 }
@@ -916,12 +1008,11 @@ export function installProgressCounts(state: InstallProgressState): {
     ) ?? null;
 
   let headline = "Waiting to start…";
+  const runPercent = overallInstallPercent(state);
   if (downloading > 0 || extracting > 0) {
-    headline = `Downloading … ${downloadDone} / ${total} mods · ${
-      total > 0 ? Math.round((downloadDone / total) * 100) : 0
-    }%`;
+    headline = `Downloading … ${downloadDone} / ${total} mods · ${formatInstallPercent(runPercent)}`;
   } else if (installing > 0) {
-    headline = `Installing … ${installed} / ${total} mods · ${overallPercent}%`;
+    headline = `Installing … ${installed} / ${total} mods · ${formatInstallPercent(runPercent)}`;
   } else if (
     !state.active &&
     installed + nothingInstalled + failed + skipped >= total &&
@@ -952,7 +1043,7 @@ export function installProgressCounts(state: InstallProgressState): {
   ) {
     headline = `Downloaded ${downloadDone} / ${total} · starting WeiDU…`;
   } else if (state.active && total > 0) {
-    headline = `In progress · ${installed} / ${total} installed · ${overallPercent}%`;
+    headline = `In progress · ${installed} / ${total} installed · ${formatInstallPercent(runPercent)}`;
   }
 
   return {

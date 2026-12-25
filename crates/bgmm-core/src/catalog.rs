@@ -308,6 +308,20 @@ impl CatalogBundle {
         resolve_default_force_components(&self.components_for(mod_id))
     }
 
+    /// Component weight for one mod in the current install run.
+    ///
+    /// Force-default runs use the components that run will install. Other runs
+    /// use the catalog `components[]` length. An empty list counts as 1, matching
+    /// the `[0]` fallback — never the catalog-wide mod total.
+    pub fn run_component_weight(&self, mod_id: &str, force_defaults: bool) -> u32 {
+        let n = if force_defaults {
+            self.default_force_components(mod_id).len()
+        } else {
+            self.components_for(mod_id).len()
+        };
+        n.max(1) as u32
+    }
+
     /// Which of `mod_ids` Force Default Selections skips, trims or cannot vouch for.
     pub fn force_defaults_notice(&self, mod_ids: &[String]) -> ForceDefaultsNotice {
         let mut notice = ForceDefaultsNotice::default();
@@ -1314,5 +1328,48 @@ mod tests {
                 "cdtweaks {id} is auto-answered and must stay selected: {cdtweaks:?}"
             );
         }
+    }
+
+    #[test]
+    fn run_component_weight_is_per_mod_not_catalog_wide() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let catalog_mods = bundle.mods.len() as u32;
+        assert!(catalog_mods > 100, "embedded catalog should be large");
+
+        let cdtweaks = bundle.run_component_weight("cdtweaks", true);
+        assert!(
+            cdtweaks > 1,
+            "cdtweaks run weight should follow its components, got {cdtweaks}"
+        );
+        assert_ne!(
+            cdtweaks, catalog_mods,
+            "weight must not be the catalog-wide mod count"
+        );
+
+        let empty_id = bundle.mods.iter().find_map(|m| {
+            let id = m.get("id")?.as_str()?;
+            let comps = m.get("components").and_then(|v| v.as_array())?;
+            if comps.is_empty() {
+                Some(id.to_string())
+            } else {
+                None
+            }
+        });
+        if let Some(id) = empty_id {
+            assert_eq!(bundle.run_component_weight(&id, true), 1);
+            assert_eq!(bundle.run_component_weight(&id, false), 1);
+        }
+
+        let run = ["cdtweaks", "dlcmerger"];
+        let run_weight: u32 = run
+            .iter()
+            .map(|id| bundle.run_component_weight(id, true))
+            .sum();
+        assert_eq!(
+            run_weight,
+            bundle.run_component_weight("cdtweaks", true)
+                + bundle.run_component_weight("dlcmerger", true)
+        );
+        assert_ne!(run_weight, catalog_mods);
     }
 }
