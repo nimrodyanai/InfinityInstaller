@@ -10,7 +10,7 @@ See the [root README](../../README.md) for the first-run **Games & copies** work
 - Single app binary (`bg-mod-manager`) + sibling `bgmm-data/` created on first run
 - Never writes into original Steam/GOG (or custom) game folders
 - Empty original paths auto-fill from default Steam/GOG folders when those installs exist; **Browse…** overrides
-- Catalog-reviewed mods only; Submit-for-review writes a local queue and opens a GitHub Issue (not an install path)
+- Catalog-reviewed mods only; Submit-for-review writes a local queue and opens a prefilled GitHub Issue form (not an install path; the user submits)
 - **Active copies** (BGEE/BG2EE clone paths) auto-scan `WeiDU.log` — no separate “open profile” flow; Catalog filters by Active copy
 
 ## Develop

@@ -3758,6 +3758,10 @@ function App() {
         appVersionHint: info
           ? `Infinity Installer (data ${info.data_dir})`
           : undefined,
+        installerVersion: "0.1.0",
+        logsDir: info
+          ? `${info.data_dir}${info.data_dir.includes("\\") ? "\\" : "/"}logs`
+          : undefined,
       });
       const plan = planGithubIssueOpen(payload);
       if (plan.truncatedForUrl) {

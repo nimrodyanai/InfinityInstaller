@@ -26,6 +26,10 @@ export interface FailureReportInput {
   /** Optional on-disk WeiDU stdio/debug tails for the failing mod. */
   diskLogExcerpt?: string;
   appVersionHint?: string;
+  /** Installer version string, when known. */
+  installerVersion?: string;
+  /** Portable logs directory path. */
+  logsDir?: string;
 }
 
 export interface FailureReportPayload {
@@ -41,6 +45,14 @@ export interface GithubIssueOpenPlan {
   title: string;
   /** True when the opened URL carries a truncated body. */
   truncatedForUrl: boolean;
+}
+
+/** Strip tokens before they are copied into a GitHub issue body. */
+export function redactSecrets(text: string): string {
+  return text
+    .replace(/\b(?:gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})\b/g, "[redacted]")
+    .replace(/\b(?:GITHUB_TOKEN|GH_TOKEN)\s*[:=]\s*\S+/gi, "[redacted]")
+    .replace(/authorization:\s*bearer\s+\S+/gi, "[redacted]");
 }
 
 /** Prefer the last N chars so the failure/exit is kept. */
@@ -103,10 +115,10 @@ export function buildFailureReportPayload(
       : input.suggestions.map((s) => `- ${s}`);
 
   const liveExcerpt = extractRelevantLogExcerpt(
-    input.liveLog ?? "",
+    redactSecrets(input.liveLog ?? ""),
     input.modId,
   );
-  const diskExcerpt = (input.diskLogExcerpt ?? "").trim();
+  const diskExcerpt = redactSecrets((input.diskLogExcerpt ?? "").trim());
 
   const parts: string[] = [
     `## Infinity Installer — WeiDU ${action} failure`,
@@ -128,8 +140,14 @@ export function buildFailureReportPayload(
     `| Dialog | ${action} failure |`,
   ];
 
+  if (input.installerVersion) {
+    parts.push(`| Version | ${input.installerVersion} |`);
+  }
   if (input.appVersionHint) {
     parts.push(`| App | ${input.appVersionHint} |`);
+  }
+  if (input.logsDir) {
+    parts.push(`| Logs | \`${input.logsDir}\` |`);
   }
 
   parts.push(
@@ -137,7 +155,7 @@ export function buildFailureReportPayload(
     "### Error message",
     "",
     "```",
-    truncateTail(input.message || "(empty)", 2500),
+    truncateTail(redactSecrets(input.message || "(empty)"), 2500),
     "```",
     "",
     "### Suggested solutions (as shown)",
@@ -173,15 +191,13 @@ export function buildFailureReportPayload(
     );
   }
 
-  parts.push(
-    "",
-    "---",
-    "",
-    "_Please attach extra logs from the Infinity Installer Logs folder if useful._",
-    "",
-  );
+  const logsHint = input.logsDir
+    ? `_Please attach extra logs from \`${input.logsDir}\` if useful._`
+    : "_Please attach extra logs from the Infinity Installer Logs folder if useful._";
 
-  return { title, body: parts.join("\n") };
+  parts.push("", "---", "", logsHint, "");
+
+  return { title, body: redactSecrets(parts.join("\n")) };
 }
 
 export function buildGithubNewIssueUrl(title: string, body: string): string {
