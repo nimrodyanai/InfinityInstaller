@@ -8,9 +8,11 @@ import {
   isIndeterminateDownload,
   isIndeterminateExtract,
   phaseLabel,
+  uninstallDashboardBar,
   type DashboardBar,
   type InstallProgressState,
   type ModProgressItem,
+  type UninstallProgressState,
 } from "./downloadProgress";
 import {
   followLiveStatusScroll,
@@ -194,10 +196,12 @@ function ModRow({
  */
 export const InstallProgressDashboard = memo(function InstallProgressDashboard({
   state,
+  uninstall,
   modLabel,
   hideTitle = false,
 }: {
   state: InstallProgressState;
+  uninstall?: UninstallProgressState;
   modLabel: (id: string) => string;
   /** When parent owns the disclosure summary, skip the duplicate h3. */
   hideTitle?: boolean;
@@ -208,6 +212,7 @@ export const InstallProgressDashboard = memo(function InstallProgressDashboard({
   const followLiveRef = useRef(true);
   const counts = installProgressCounts(state);
   const rows = state.items;
+  const uninstallBar = uninstall ? uninstallDashboardBar(uninstall) : null;
 
   const syncFollowFromViewport = () => {
     const row = activeRowRef.current;
@@ -239,11 +244,11 @@ export const InstallProgressDashboard = memo(function InstallProgressDashboard({
     }
   }, [counts.activeId, state.items]);
 
-  if (state.items.length === 0) return null;
+  if (state.items.length === 0 && !uninstallBar) return null;
 
   return (
     <div
-      className={`ipd-panel${state.active ? " ipd-live" : ""}`}
+      className={`ipd-panel${state.active || uninstallBar ? " ipd-live" : ""}`}
       aria-live="polite"
     >
       {hideTitle ? (
@@ -260,10 +265,16 @@ export const InstallProgressDashboard = memo(function InstallProgressDashboard({
       )}
 
       <div className="ipd-overall">
-        <div className="ipd-overall-headline">{counts.headline}</div>
+        <div className="ipd-overall-headline">
+          {uninstallBar && state.items.length === 0
+            ? uninstallBar.detail
+            : counts.headline}
+        </div>
         {dashboardBars(state).map((bar) => (
           <SummaryBar key={bar.id} bar={bar} />
         ))}
+        {uninstallBar ? <SummaryBar bar={uninstallBar} /> : null}
+        {state.items.length > 0 ? (
         <div className="ipd-overall-breakdown muted small">
           {counts.downloading > 0
             ? `${counts.downloading} downloading · `
@@ -285,8 +296,10 @@ export const InstallProgressDashboard = memo(function InstallProgressDashboard({
           {counts.skipped > 0 ? ` · ${counts.skipped} skipped` : ""}
           {counts.queued > 0 ? ` · ${counts.queued} queued` : ""}
         </div>
+        ) : null}
       </div>
 
+      {rows.length > 0 ? (
       <div
         className="ipd-list"
         role="table"
@@ -317,6 +330,7 @@ export const InstallProgressDashboard = memo(function InstallProgressDashboard({
           />
         ))}
       </div>
+      ) : null}
     </div>
   );
 });

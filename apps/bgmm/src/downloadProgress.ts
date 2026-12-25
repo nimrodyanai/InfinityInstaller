@@ -813,7 +813,7 @@ export function formatDownloadBytes(item: ModProgressItem): string {
   return "";
 }
 
-export type DashboardBarId = "current" | "overall";
+export type DashboardBarId = "current" | "overall" | "uninstall";
 
 export interface DashboardBar {
   id: DashboardBarId;
@@ -1061,5 +1061,216 @@ export function installProgressCounts(state: InstallProgressState): {
     overallPercent,
     activeId: active?.id ?? null,
     headline,
+  };
+}
+
+export type UninstallModPhase =
+  | "queued"
+  | "uninstalling"
+  | "uninstalled"
+  | "failed"
+  | "skipped";
+
+export interface UninstallProgressItem {
+  id: string;
+  phase: UninstallModPhase;
+  /**
+   * Components this uninstall run will remove for the mod.
+   * Empty catalog `components[]` counts as 1.
+   */
+  componentCount: number;
+  /** WeiDU components finished while this mod is uninstalling. */
+  componentsDone: number;
+}
+
+export interface UninstallProgressState {
+  items: UninstallProgressItem[];
+  active: boolean;
+}
+
+export function emptyUninstallProgress(): UninstallProgressState {
+  return { items: [], active: false };
+}
+
+/** Seed one row per mod in this uninstall, weighted like install. */
+export function seedUninstallProgress(
+  modIds: string[],
+  componentCounts?: Record<string, number> | null,
+): UninstallProgressState {
+  return {
+    items: modIds.map((id) => ({
+      id,
+      phase: "queued" as const,
+      componentCount: runComponentWeight(componentCounts?.[id]),
+      componentsDone: 0,
+    })),
+    active: modIds.length > 0,
+  };
+}
+
+function unwrapUninstallLine(bareIn: string): string {
+  return unwrapWeiduChannel(bareIn);
+}
+
+const RE_UNINSTALL_START = /^WeiDU uninstall: /;
+const RE_UNINSTALL_EXIT = /^WeiDU uninstall (\S+) -> (.*)$/;
+const RE_COMPONENT_REMOVED = /^SUCCESSFULLY REMOVED\b/i;
+
+function currentUninstallItem(
+  state: UninstallProgressState,
+): UninstallProgressItem | undefined {
+  return (
+    state.items.find((it) => it.phase === "uninstalling") ??
+    state.items.find((it) => it.phase === "queued")
+  );
+}
+
+function patchUninstallItem(
+  prev: UninstallProgressState,
+  id: string,
+  patch: Partial<UninstallProgressItem>,
+): UninstallProgressState {
+  return {
+    ...prev,
+    items: prev.items.map((it) => (it.id === id ? { ...it, ...patch } : it)),
+  };
+}
+
+/**
+ * Apply one live line to uninstall progress.
+ * Component ticks use `SUCCESSFULLY REMOVED`; a mod finishes on its WeiDU exit.
+ * Stacked later-mod reinstalls do not count as uninstall work.
+ */
+export function applyUninstallProgressLine(
+  prev: UninstallProgressState,
+  bareIn: string,
+): UninstallProgressState {
+  if (!prev.active) return prev;
+  const bare = unwrapUninstallLine(bareIn);
+  let m: RegExpExecArray | null;
+
+  m = RE_UNINSTALL_EXIT.exec(bare);
+  if (m) {
+    const id = m[1]!;
+    const rest = m[2] ?? "";
+    const existing = prev.items.find((it) => it.id === id);
+    if (!existing) return prev;
+    if (/skipped/i.test(rest)) {
+      return patchUninstallItem(prev, id, {
+        phase: "skipped",
+        componentsDone: existing.componentCount,
+      });
+    }
+    const code = /exit=Some\((-?\d+)\)/.exec(bare)?.[1];
+    const ok = code === "0";
+    return patchUninstallItem(prev, id, {
+      phase: ok ? "uninstalled" : "failed",
+      componentsDone: ok ? existing.componentCount : existing.componentsDone,
+    });
+  }
+
+  if (RE_UNINSTALL_START.test(bare)) {
+    const next = currentUninstallItem(prev);
+    if (!next) return prev;
+    return patchUninstallItem(prev, next.id, {
+      phase: "uninstalling",
+      componentsDone: next.phase === "uninstalling" ? next.componentsDone : 0,
+    });
+  }
+
+  if (RE_COMPONENT_REMOVED.test(bare)) {
+    const current = prev.items.find((it) => it.phase === "uninstalling");
+    if (!current) return prev;
+    const weight = runComponentWeight(current.componentCount);
+    const done = Math.min(weight, current.componentsDone + 1);
+    return patchUninstallItem(prev, current.id, {
+      phase: "uninstalling",
+      componentsDone: done,
+    });
+  }
+
+  return prev;
+}
+
+export function deactivateUninstallProgress(
+  prev: UninstallProgressState,
+): UninstallProgressState {
+  if (!prev.active) return prev;
+  return { ...prev, active: false };
+}
+
+function uninstallFraction(item: UninstallProgressItem): number {
+  if (item.phase === "uninstalled" || item.phase === "skipped") return 1;
+  if (item.phase !== "uninstalling") return 0;
+  const weight = runComponentWeight(item.componentCount);
+  const done = Math.max(0, item.componentsDone);
+  return Math.min(0.99, done / weight);
+}
+
+/**
+ * Overall uninstall progress for this uninstall only.
+ * Each mod is weighted by its component count, not the catalog-wide mod total.
+ */
+export function overallUninstallPercent(state: UninstallProgressState): number {
+  if (state.items.length === 0) return 0;
+  let units = 0;
+  let total = 0;
+  for (const it of state.items) {
+    const weight = runComponentWeight(it.componentCount);
+    total += weight;
+    units += weight * uninstallFraction(it);
+  }
+  if (total <= 0) return 0;
+  return Math.max(0, Math.min(100, (units / total) * 100));
+}
+
+export function uninstallProgressCounts(state: UninstallProgressState): {
+  total: number;
+  uninstalled: number;
+  skipped: number;
+  failed: number;
+  queued: number;
+  uninstalling: number;
+  activeId: string | null;
+} {
+  const uninstalled = state.items.filter((it) => it.phase === "uninstalled").length;
+  const skipped = state.items.filter((it) => it.phase === "skipped").length;
+  const failed = state.items.filter((it) => it.phase === "failed").length;
+  const queued = state.items.filter((it) => it.phase === "queued").length;
+  const uninstalling = state.items.filter((it) => it.phase === "uninstalling").length;
+  const active = state.items.find((it) => it.phase === "uninstalling") ?? null;
+  return {
+    total: state.items.length,
+    uninstalled,
+    skipped,
+    failed,
+    queued,
+    uninstalling,
+    activeId: active?.id ?? null,
+  };
+}
+
+/**
+ * Uninstall summary bar. Hidden unless an uninstall is in progress.
+ */
+export function uninstallDashboardBar(
+  state: UninstallProgressState,
+): DashboardBar | null {
+  if (!state.active) return null;
+  const counts = uninstallProgressCounts(state);
+  const overallPct = overallUninstallPercent(state);
+  const current = state.items.find((it) => it.id === counts.activeId);
+  let detail = `${counts.uninstalled} / ${counts.total} uninstalled · ${formatInstallPercent(overallPct)}`;
+  if (current) {
+    const weight = runComponentWeight(current.componentCount);
+    const done = Math.max(0, current.componentsDone);
+    detail = `Uninstall · ${current.id} · ${done}/${weight} · ${counts.uninstalled} / ${counts.total} uninstalled · ${formatInstallPercent(overallPct)}`;
+  }
+  return {
+    id: "uninstall",
+    label: "Uninstall progress",
+    percent: overallPct,
+    indeterminate: false,
+    detail,
   };
 }

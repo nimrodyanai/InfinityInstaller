@@ -1053,6 +1053,10 @@ button.linkish {
   background: var(--ok);
 }
 
+.ipd-overall-uninstall .ipd-bar-fill {
+  background: var(--warn);
+}
+
 .ipd-list {
   display: flex;
   flex-direction: column;
