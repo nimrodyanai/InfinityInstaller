@@ -19,7 +19,7 @@ Infinity Installer never writes into your Steam/GOG (or other) originals. You po
 ## What you get
 
 - **Clone-first** — originals stay read-only; all installs/uninstalls target Active copies.
-- **Catalog-reviewed mods only** — SHA-256 pins; PE/MZ / non-extractable Windows installers are refused (re-pin to zip/7z/tar.gz).
+- **Catalog-reviewed mods only** — SHA-256 pins. PE/SFX, NSIS, and similar author `.exe` archives are opened as data with the catalog-pinned 7-Zip unpacker; the downloaded `.exe` is never executed.
 - **EET / dual-tree** — EET uses the BG2:EE Active copy and feeds the BG:EE(+SoD) path; SoD zip-only trees can auto-run DLC Merger before EET when needed.
 - **Download-before-install** — archives are fetched and verified before WeiDU, in resolve install order.
 - **Failure handling** — Abort / Skip / Try again / Report to GitHub, plus Active-copy snapshots (never originals).

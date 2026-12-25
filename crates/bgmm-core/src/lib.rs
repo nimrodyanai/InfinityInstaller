@@ -29,6 +29,7 @@ pub mod presets;
 pub mod profile;
 pub mod resolve;
 pub mod review;
+pub mod sevenzip;
 pub mod snapshot;
 pub mod tp2_components;
 pub mod weidu;

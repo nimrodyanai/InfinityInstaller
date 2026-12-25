@@ -49,21 +49,23 @@
     },
     {
       "id": "7zip",
-      "name": "7-Zip extra (7zz)",
+      "name": "7-Zip (full)",
       "vendor": "Igor Pavlov / ip7z",
       "version": "26.06",
       "license_url": "https://www.7-zip.org/license.txt",
-      "notes": "Official 7-Zip extra package from the ip7z GitHub mirror of 7-zip.org releases. Not a mod archive.",
+      "notes": "Official 7-Zip 26.06 from the ip7z GitHub mirror. Windows pins the x64 installer package so 7z.exe and 7z.dll (NSIS/RAR handlers) can be library-extracted without running the installer. Linux/macOS pin the full 7zz builds. Archive and extracted binary SHA-256 values were downloaded and recomputed. Used only as a data unpacker for catalog PE/SFX archives; never executes the mod .exe.",
       "sources": [
         {
           "kind": "github_release",
-          "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-extra.7z",
+          "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe",
           "github_repo": "ip7z/7zip",
           "release_tag": "26.06",
-          "asset_glob": "7z2606-extra.7z",
-          "archive_type": "7z",
-          "sha256": "396c180f12d2247c24b0b1fcd482c6fc2a2700f61211ffede1061dd971f5e104",
-          "size_bytes": 1758340,
+          "asset_glob": "7z2606-x64.exe",
+          "archive_type": "sfx_exe",
+          "sha256": "9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec",
+          "binary_sha256": "dc0493429fe28136fcb177a0e77c9875cbb3b0bff5f2f8eeba4df302e98cef76",
+          "dll_sha256": "500db9eb17f3c21b729ba41dd02ecfe1823da05028c7e4ba129084cc74cc364e",
+          "size_bytes": 1659704,
           "platform": "windows"
         },
         {
@@ -74,6 +76,7 @@
           "asset_glob": "7z2606-linux-x64.tar.xz",
           "archive_type": "tar_xz",
           "sha256": "2b539cf067b2ad48e1baa5093dbaa8818b73542d1222a0ffde9dc5f2922ea62e",
+          "binary_sha256": "f94066e93f9a807547a3bff1021b3ec79d5ea4f57dfead018e9698182ad283b5",
           "size_bytes": 1575552,
           "platform": "linux"
         },
@@ -85,6 +88,7 @@
           "asset_glob": "7z2606-mac.tar.xz",
           "archive_type": "tar_xz",
           "sha256": "b6f17920b4240940461dac8ef4009891881ac44d2a5ead625ede2ec8472185dd",
+          "binary_sha256": "56cf8eb2fdc6f9c0ac5d7a3cd238505814ac8ed6b88a7c64a7e3256036252c60",
           "size_bytes": 965712,
           "platform": "macos"
         }

@@ -167,6 +167,10 @@
         "asset_glob": { "type": "string" },
         "archive_type": { "enum": ["iemod", "zip", "7z", "tar_gz", "sfx_exe"] },
         "sha256": { "$ref": "#/$defs/Sha256" },
+        "nested_sfx_sha256": {
+          "$ref": "#/$defs/Sha256",
+          "description": "SHA-256 of a single PE/NSIS .exe wrapped inside a zip. Required before 7-Zip may open that inner file."
+        },
         "size_bytes": { "type": "integer", "minimum": 1 },
         "platform_filter": {
           "type": "array",

@@ -104,5 +104,8 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release \u2014 library extract cannot use PE; manual_browser download is required until the publisher ships an archive."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. The pin is the publisher PE/SFX .exe because no official zip/7z/tar.gz exists on the pinned release. Infinity Installer opens that file as data with the catalog-pinned 7-Zip unpacker and never executes the downloaded .exe. Only the reviewed catalog SHA-256 may reach 7-Zip.",
+  "tp2_aliases": [
+    "RItemPack"
+  ]
 }

@@ -12,7 +12,7 @@
     "bio_discovery"
   ],
   "summary": "A Moment With Imoen (amwimoen). Discovered via BIO public index; pinned from official host.",
-  "version": "v1.0",
+  "version": "v1.02",
   "supported_games": [
     "BG2EE",
     "EET"
@@ -35,21 +35,46 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Woooombat/AMWI/releases/download/v1.0/A.Moment.With.Imoen.1.0.7z",
+      "url": "https://github.com/Woooombat/AMWI/releases/download/v1.02/A.Moment.With.Imoen.1.02.7z",
       "github_repo": "Woooombat/AMWI",
-      "release_tag": "v1.0",
-      "asset_glob": "A.Moment.With.Imoen.1.0.7z",
+      "release_tag": "v1.02",
+      "asset_glob": "A.Moment.With.Imoen.1.02.7z",
       "archive_type": "7z",
-      "sha256": "c3c61ec5ecd07791eb1f24e90fc0e0aa852d781e3fe44b730f59c5a62a2fb781",
-      "size_bytes": 42669963
+      "sha256": "32cb27174e3b9c13204eda5227fd14434ad6bf8286d9fec815e7878a42ea7dd4",
+      "size_bytes": 42673443
     }
   ],
   "label_type": "designated_only",
   "default_phase": "07_npc_banters_crossmod",
   "default_order_weight": 50,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "A Moment With Imoen"
+      }
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Improved EE Thief Avatars"
+      }
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Classic BG2 Imoen Colors"
+      }
+    },
+    {
+      "designated": 30,
+      "name": {
+        "en": "Romance Cheat: No Race Restrictions"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+  "notes": "Link-only: archives stay on the publisher host. Re-pinned to official v1.02 (A.Moment.With.Imoen.1.02.7z); SHA-256 downloaded and recomputed, matching the GitHub asset digest. Components parsed from the v1.02 tp2/tra.",
   "prompt_scan": "not_scanned"
 }

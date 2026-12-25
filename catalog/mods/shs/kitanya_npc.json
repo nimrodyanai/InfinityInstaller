@@ -40,7 +40,8 @@
       "asset_glob": "KitanyaSoAv6-41.zip",
       "archive_type": "zip",
       "sha256": "641c48e8d355e44160a292426e7aa0e42a6bbd0a0a6db8b6880b686b887232e8",
-      "size_bytes": 10433634
+      "size_bytes": 10433634,
+      "nested_sfx_sha256": "143e2b579ee7f889f1c7abd152f9c1c794293940709730f6c2ffe15e8f89102f"
     }
   ],
   "label_type": "designated_only",
@@ -68,5 +69,8 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. The pinned zip wraps KitanyaSoAv6-41.exe (NSIS). Infinity Installer verifies the zip SHA-256, then the nested exe SHA-256, then unpacks the exe as 7-Zip data without executing it.",
+  "tp2_aliases": [
+    "kitanya"
+  ]
 }

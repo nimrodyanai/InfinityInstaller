@@ -4278,7 +4278,7 @@
         "homepage": "https://github.com/Spellhold-Studios/Allison-One-Day-NPC"
       },
       "name": "Allison One Day NPC",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows pin is AllisonV18.exe from release v1.8 (SHA-256 downloaded and recomputed). The macOS zip on that release remains AllisonV15MacOSX.zip because the publisher did not ship a v1.8 Mac archive. Infinity Installer opens the Windows exe as data with the catalog-pinned 7-Zip unpacker and never executes the downloaded .exe. Only the reviewed catalog SHA-256 may reach 7-Zip.",
       "primary_category": "npc_joinable",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
@@ -4286,16 +4286,16 @@
       "sources": [
         {
           "archive_type": "sfx_exe",
-          "asset_glob": "AllisonV15.exe",
+          "asset_glob": "AllisonV18.exe",
           "github_repo": "Spellhold-Studios/Allison-One-Day-NPC",
           "kind": "github_release",
           "platform_filter": [
             "windows"
           ],
           "release_tag": "v1.8",
-          "sha256": "1372f8a16f219ccca163256c8dfe38f0a982eedf258409a8257d2d17605e7dd6",
-          "size_bytes": 784662,
-          "url": "https://github.com/Spellhold-Studios/Allison-One-Day-NPC/releases/download/v1.8/AllisonV15.exe"
+          "sha256": "5a6854aa6903969e8f01241f45850456095dfebaaf5894b37c47f4d9f598b852",
+          "size_bytes": 11351416,
+          "url": "https://github.com/Spellhold-Studios/Allison-One-Day-NPC/releases/download/v1.8/AllisonV18.exe"
         },
         {
           "archive_type": "zip",
@@ -4325,6 +4325,9 @@
         "npc"
       ],
       "tested_eet_version": "v15.0",
+      "tp2_aliases": [
+        "allison"
+      ],
       "version": "v1.8"
     },
     {
@@ -4734,7 +4737,32 @@
       "authors": [
         "Woooombat"
       ],
-      "components": [],
+      "components": [
+        {
+          "designated": 0,
+          "name": {
+            "en": "A Moment With Imoen"
+          }
+        },
+        {
+          "designated": 10,
+          "name": {
+            "en": "Improved EE Thief Avatars"
+          }
+        },
+        {
+          "designated": 20,
+          "name": {
+            "en": "Classic BG2 Imoen Colors"
+          }
+        },
+        {
+          "designated": 30,
+          "name": {
+            "en": "Romance Cheat: No Race Restrictions"
+          }
+        }
+      ],
       "default_order_weight": 50,
       "default_phase": "07_npc_banters_crossmod",
       "id": "amwimoen",
@@ -4750,7 +4778,7 @@
         "homepage": "https://github.com/Woooombat/AMWI"
       },
       "name": "A Moment With Imoen",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+      "notes": "Link-only: archives stay on the publisher host. Re-pinned to official v1.02 (A.Moment.With.Imoen.1.02.7z); SHA-256 downloaded and recomputed, matching the GitHub asset digest. Components parsed from the v1.02 tp2/tra.",
       "primary_category": "npc_banter_romance",
       "prompt_scan": "not_scanned",
       "publisher_id": "indie_github",
@@ -4759,13 +4787,13 @@
       "sources": [
         {
           "archive_type": "7z",
-          "asset_glob": "A.Moment.With.Imoen.1.0.7z",
+          "asset_glob": "A.Moment.With.Imoen.1.02.7z",
           "github_repo": "Woooombat/AMWI",
           "kind": "github_release",
-          "release_tag": "v1.0",
-          "sha256": "c3c61ec5ecd07791eb1f24e90fc0e0aa852d781e3fe44b730f59c5a62a2fb781",
-          "size_bytes": 42669963,
-          "url": "https://github.com/Woooombat/AMWI/releases/download/v1.0/A.Moment.With.Imoen.1.0.7z"
+          "release_tag": "v1.02",
+          "sha256": "32cb27174e3b9c13204eda5227fd14434ad6bf8286d9fec815e7878a42ea7dd4",
+          "size_bytes": 42673443,
+          "url": "https://github.com/Woooombat/AMWI/releases/download/v1.02/A.Moment.With.Imoen.1.02.7z"
         }
       ],
       "summary": "A Moment With Imoen (amwimoen). Discovered via BIO public index; pinned from official host.",
@@ -4783,7 +4811,7 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v1.0"
+      "version": "v1.02"
     },
     {
       "authors": [
@@ -13688,7 +13716,7 @@
         "homepage": "https://github.com/zed-nocear/BG_Travel-MOD-for-BG1-BGEE-BGT-Tutu-EET"
       },
       "name": "New Travel System Between BG City Areas",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. The pin is the publisher PE/SFX .exe because no official zip/7z/tar.gz exists on the pinned release. Infinity Installer opens that file as data with the catalog-pinned 7-Zip unpacker and never executes the downloaded .exe. Only the reviewed catalog SHA-256 may reach 7-Zip.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
@@ -50616,7 +50644,7 @@
         "homepage": "https://github.com/Spellhold-Studios/Improved-Asylum"
       },
       "name": "Improved Asylum",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. The pin is the publisher PE/SFX .exe because no official zip/7z/tar.gz exists on the pinned release. Infinity Installer opens that file as data with the catalog-pinned 7-Zip unpacker and never executes the downloaded .exe. Only the reviewed catalog SHA-256 may reach 7-Zip.",
       "primary_category": "quest_expansion",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
@@ -57175,7 +57203,7 @@
         "homepage": "https://github.com/GwendolyneFreddy/Kitanya_NPC"
       },
       "name": "Kitanya",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. The pinned zip wraps KitanyaSoAv6-41.exe (NSIS). Infinity Installer verifies the zip SHA-256, then the nested exe SHA-256, then unpacks the exe as 7-Zip data without executing it.",
       "primary_category": "npc_joinable",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
@@ -57186,6 +57214,7 @@
           "asset_glob": "KitanyaSoAv6-41.zip",
           "github_repo": "GwendolyneFreddy/Kitanya_NPC",
           "kind": "github_release",
+          "nested_sfx_sha256": "143e2b579ee7f889f1c7abd152f9c1c794293940709730f6c2ffe15e8f89102f",
           "release_tag": "v6.4.1",
           "sha256": "641c48e8d355e44160a292426e7aa0e42a6bbd0a0a6db8b6880b686b887232e8",
           "size_bytes": 10433634,
@@ -57248,7 +57277,7 @@
         "homepage": "https://github.com/Spellhold-Studios/Kitanya-NPC"
       },
       "name": "Kitanya NPC",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. The pinned zip wraps KitanyaSoAv6-41.exe (NSIS). Infinity Installer verifies the zip SHA-256, then the nested exe SHA-256, then unpacks the exe as 7-Zip data without executing it.",
       "primary_category": "npc_joinable",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
@@ -57259,6 +57288,7 @@
           "asset_glob": "KitanyaSoAv6-41.zip",
           "github_repo": "Spellhold-Studios/Kitanya-NPC",
           "kind": "github_release",
+          "nested_sfx_sha256": "143e2b579ee7f889f1c7abd152f9c1c794293940709730f6c2ffe15e8f89102f",
           "release_tag": "v6.4.1",
           "sha256": "641c48e8d355e44160a292426e7aa0e42a6bbd0a0a6db8b6880b686b887232e8",
           "size_bytes": 10433634,
@@ -57279,6 +57309,9 @@
         "npc"
       ],
       "tested_eet_version": "v15.0",
+      "tp2_aliases": [
+        "kitanya"
+      ],
       "version": "v6.4.1"
     },
     {
@@ -57888,7 +57921,7 @@
         "homepage": "https://github.com/LCA-EET/LCA"
       },
       "name": "Love Conquers All",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+      "notes": "Link-only: archives stay on the publisher host. Re-pinned to official v1.7.5 win/linux zips; both SHA-256 values downloaded and recomputed, matching the GitHub asset digests. Component DESIGNATED/LABEL parsed from the official tp2.",
       "primary_category": "npc_banter_romance",
       "prompt_scan": "not_scanned",
       "publisher_id": "indie_github",
@@ -57903,10 +57936,10 @@
           "platform_filter": [
             "windows"
           ],
-          "release_tag": "v1.7.2",
-          "sha256": "e0599d9f820c330c7aa12584ba1e01016d02f2c9b2484844b49e3ae43480d831",
-          "size_bytes": 388682746,
-          "url": "https://github.com/LCA-EET/LCA/releases/download/v1.7.2/LoveConquersAll_win.zip"
+          "release_tag": "v1.7.5",
+          "sha256": "b4631ec08dc3c4c824fbc00ec67dba65a9513bd7a0b4fa27d7ace16bca3d3130",
+          "size_bytes": 391437935,
+          "url": "https://github.com/LCA-EET/LCA/releases/download/v1.7.5/LoveConquersAll_win.zip"
         },
         {
           "archive_type": "zip",
@@ -57916,10 +57949,10 @@
           "platform_filter": [
             "linux"
           ],
-          "release_tag": "v1.7.2",
-          "sha256": "d13cad8880ec64e03112fd61052d1ce1215ea943a2bda8083e7145f816c40f87",
-          "size_bytes": 389063666,
-          "url": "https://github.com/LCA-EET/LCA/releases/download/v1.7.2/LoveConquersAll_linux.zip"
+          "release_tag": "v1.7.5",
+          "sha256": "494a49eb53878eaf7cc7572abb01071ce1119491eee6b1dd137bf98d2f7ac898",
+          "size_bytes": 391780382,
+          "url": "https://github.com/LCA-EET/LCA/releases/download/v1.7.5/LoveConquersAll_linux.zip"
         }
       ],
       "summary": "Love Conquers All (lca). Discovered via BIO public index; pinned from official host.",
@@ -57937,7 +57970,7 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v1.7.2"
+      "version": "v1.7.5"
     },
     {
       "authors": [
@@ -60750,7 +60783,7 @@
         "homepage": "https://github.com/Spellhold-Studios/Mazzy-the-Paladin"
       },
       "name": "Mazzy the Paladin",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. The pin is the publisher PE/SFX .exe because no official zip/7z/tar.gz exists on the pinned release. Infinity Installer opens that file as data with the catalog-pinned 7-Zip unpacker and never executes the downloaded .exe. Only the reviewed catalog SHA-256 may reach 7-Zip.",
       "primary_category": "quest_expansion",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
@@ -65787,7 +65820,7 @@
         "homepage": "https://github.com/Spellhold-Studios/NPC-Damage"
       },
       "name": "NPC Damage",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. The pin is the publisher PE/SFX .exe because no official zip/7z/tar.gz exists on the pinned release. Infinity Installer opens that file as data with the catalog-pinned 7-Zip unpacker and never executes the downloaded .exe. Only the reviewed catalog SHA-256 may reach 7-Zip.",
       "primary_category": "npc_joinable",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
@@ -70480,7 +70513,7 @@
         "homepage": "https://github.com/Spellhold-Studios/Redemption"
       },
       "name": "Redemption",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher archive where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. The pin is the publisher PE/SFX .exe because no official zip/7z/tar.gz exists on the pinned release. Infinity Installer opens that file as data with the catalog-pinned 7-Zip unpacker and never executes the downloaded .exe. Only the reviewed catalog SHA-256 may reach 7-Zip.",
       "primary_category": "quest_expansion",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
@@ -72377,7 +72410,7 @@
         "homepage": "https://github.com/Spellhold-Studios/RPG-Dungeon-Item-Pack"
       },
       "name": "RPG Dungeon Item Pack",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. The pin is the publisher PE/SFX .exe because no official zip/7z/tar.gz exists on the pinned release. Infinity Installer opens that file as data with the catalog-pinned 7-Zip unpacker and never executes the downloaded .exe. Only the reviewed catalog SHA-256 may reach 7-Zip.",
       "primary_category": "items_stores",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
@@ -72408,6 +72441,9 @@
         "items"
       ],
       "tested_eet_version": "v15.0",
+      "tp2_aliases": [
+        "RItemPack"
+      ],
       "version": "v2.0"
     },
     {
@@ -94722,7 +94758,7 @@
         "homepage": "https://github.com/Spellhold-Studios/Wizard-Slayer-Rebalancing"
       },
       "name": "Wizard Slayer Rebalancing",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher archive where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. The pin is the publisher PE/SFX .exe because no official zip/7z/tar.gz exists on the pinned release. Infinity Installer opens that file as data with the catalog-pinned 7-Zip unpacker and never executes the downloaded .exe. Only the reviewed catalog SHA-256 may reach 7-Zip.",
       "primary_category": "kits_classes",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
@@ -95949,7 +95985,7 @@
         "homepage": "https://github.com/Spellhold-Studios/Yikari-NPC"
       },
       "name": "Yikari NPC",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows pin remains the publisher .exe: no official zip/7z/tar.gz (or cross-platform lin-* mirror) exists on the pinned release — library extract cannot use PE; manual_browser download is required until the publisher ships an archive.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. The pin is the publisher PE/SFX .exe because no official zip/7z/tar.gz exists on the pinned release. Infinity Installer opens that file as data with the catalog-pinned 7-Zip unpacker and never executes the downloaded .exe. Only the reviewed catalog SHA-256 may reach 7-Zip.",
       "primary_category": "npc_joinable",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
@@ -102827,23 +102863,26 @@
       {
         "id": "7zip",
         "license_url": "https://www.7-zip.org/license.txt",
-        "name": "7-Zip extra (7zz)",
-        "notes": "Official 7-Zip extra package from the ip7z GitHub mirror of 7-zip.org releases. Not a mod archive.",
+        "name": "7-Zip (full)",
+        "notes": "Official 7-Zip 26.06 from the ip7z GitHub mirror. Windows pins the x64 installer package so 7z.exe and 7z.dll (NSIS/RAR handlers) can be library-extracted without running the installer. Linux/macOS pin the full 7zz builds. Archive and extracted binary SHA-256 values were downloaded and recomputed. Used only as a data unpacker for catalog PE/SFX archives; never executes the mod .exe.",
         "sources": [
           {
-            "archive_type": "7z",
-            "asset_glob": "7z2606-extra.7z",
+            "archive_type": "sfx_exe",
+            "asset_glob": "7z2606-x64.exe",
+            "binary_sha256": "dc0493429fe28136fcb177a0e77c9875cbb3b0bff5f2f8eeba4df302e98cef76",
+            "dll_sha256": "500db9eb17f3c21b729ba41dd02ecfe1823da05028c7e4ba129084cc74cc364e",
             "github_repo": "ip7z/7zip",
             "kind": "github_release",
             "platform": "windows",
             "release_tag": "26.06",
-            "sha256": "396c180f12d2247c24b0b1fcd482c6fc2a2700f61211ffede1061dd971f5e104",
-            "size_bytes": 1758340,
-            "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-extra.7z"
+            "sha256": "9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec",
+            "size_bytes": 1659704,
+            "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe"
           },
           {
             "archive_type": "tar_xz",
             "asset_glob": "7z2606-linux-x64.tar.xz",
+            "binary_sha256": "f94066e93f9a807547a3bff1021b3ec79d5ea4f57dfead018e9698182ad283b5",
             "github_repo": "ip7z/7zip",
             "kind": "github_release",
             "platform": "linux",
@@ -102855,6 +102894,7 @@
           {
             "archive_type": "tar_xz",
             "asset_glob": "7z2606-mac.tar.xz",
+            "binary_sha256": "56cf8eb2fdc6f9c0ac5d7a3cd238505814ac8ed6b88a7c64a7e3256036252c60",
             "github_repo": "ip7z/7zip",
             "kind": "github_release",
             "platform": "macos",

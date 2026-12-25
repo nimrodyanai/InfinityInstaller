@@ -39,7 +39,12 @@
                 "binary_sha256": {
                   "type": "string",
                   "pattern": "^[a-f0-9]{64}$",
-                  "description": "SHA-256 of the extracted helper binary (required for WeiDU; compared before every spawn)."
+                  "description": "SHA-256 of the extracted helper binary (required for WeiDU and 7-Zip; compared before every spawn)."
+                },
+                "dll_sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$",
+                  "description": "SHA-256 of Windows 7z.dll extracted from the official 7-Zip installer package."
                 },
                 "size_bytes": { "type": "integer", "minimum": 1 },
                 "platform": { "enum": ["windows", "linux", "macos"] }
