@@ -28,17 +28,21 @@ import {
 } from "./forceDefaultsNotice";
 import {
   applyInstallProgressLine,
+  applyUninstallProgressLine,
   buildInstallFailurePending,
   continueInstallProgress,
   deactivateInstallProgress,
   emptyInstallProgress,
+  emptyUninstallProgress,
   markModFailed,
   markModsSkipped,
   markRemainingSkipped,
   orderIdsByInstallPlan,
   seedInstallProgress,
+  seedUninstallProgress,
   stripLiveTs,
   type InstallProgressState,
+  type UninstallProgressState,
 } from "./downloadProgress";
 import {
   buildFailureReportPayload,
@@ -1138,6 +1142,9 @@ function App() {
   /** Per-mod install dashboard (above WeiDU console). */
   const [installProgress, setInstallProgress] =
     useState<InstallProgressState>(emptyInstallProgress);
+  /** Per-mod uninstall dashboard; the uninstall bar is hidden unless this is active. */
+  const [uninstallProgress, setUninstallProgress] =
+    useState<UninstallProgressState>(emptyUninstallProgress);
   const [weiduAnswer, setWeiduAnswer] = useState("");
   const [weiduInteractive, setWeiduInteractive] = useState(false);
   /** Unanswered WeiDU prompt / stall raised by the backend (Force Default Selections). */
@@ -1309,6 +1316,14 @@ function App() {
         let next = prev;
         for (const line of lines) {
           next = applyInstallProgressLine(next, stripLiveTs(line));
+        }
+        return next === prev ? prev : next;
+      });
+      setUninstallProgress((prev) => {
+        if (!prev.active) return prev;
+        let next = prev;
+        for (const line of lines) {
+          next = applyUninstallProgressLine(next, stripLiveTs(line));
         }
         return next === prev ? prev : next;
       });
@@ -2714,6 +2729,36 @@ function App() {
     setInstallWizard({ step: "uninstall", dryRun: false, uninstallOnly: true });
   }
 
+  async function loadRunComponentCounts(
+    modIds: string[],
+  ): Promise<Record<string, number>> {
+    const componentCounts: Record<string, number> = {};
+    try {
+      const weights = await invoke<{ id: string; components: number }[]>(
+        "install_run_component_weights",
+        {
+          modIds,
+          forceDefaults: config?.force_default_selections ?? true,
+        },
+      );
+      for (const row of weights) {
+        componentCounts[row.id] = row.components;
+      }
+    } catch {
+      /* Equal per-mod weights still cover this run if the lookup fails. */
+    }
+    return componentCounts;
+  }
+
+  async function beginUninstallProgress(modIds: string[]) {
+    const componentCounts = await loadRunComponentCounts(modIds);
+    setUninstallProgress(seedUninstallProgress(modIds, componentCounts));
+  }
+
+  function endUninstallProgress() {
+    setUninstallProgress(emptyUninstallProgress());
+  }
+
   async function runUninstallQueue(
     cloneDir: string,
     modIds: string[],
@@ -2728,6 +2773,7 @@ function App() {
     setTab("logs");
     setStatus(`Uninstalling ${modIds.length} mod(s)…`);
     try {
+      await beginUninstallProgress(modIds);
       const result = await invoke<UninstallRunResult>("uninstall_clone_mods", {
         cloneGameDir: cloneDir,
         modIds,
@@ -2769,6 +2815,7 @@ function App() {
       }
 
       // before-install: continue into download/WeiDU install queue.
+      endUninstallProgress();
       setStatus(`${result.summary} Continuing install…`);
       setBusy(false);
       await runInstallQueue(cloneDir, continueInstallIds, false, []);
@@ -2783,6 +2830,7 @@ function App() {
       await refreshLogs().catch(() => undefined);
       if (mode === "uninstall-only") setUninstallOnlySession(false);
     } finally {
+      endUninstallProgress();
       setBusy(false);
     }
   }
@@ -3007,21 +3055,7 @@ function App() {
         ),
       );
     } else {
-      let componentCounts: Record<string, number> = {};
-      try {
-        const weights = await invoke<{ id: string; components: number }[]>(
-          "install_run_component_weights",
-          {
-            modIds,
-            forceDefaults: config?.force_default_selections ?? true,
-          },
-        );
-        for (const row of weights) {
-          componentCounts[row.id] = row.components;
-        }
-      } catch {
-        /* Equal per-mod weights still cover this run if the lookup fails. */
-      }
+      const componentCounts = await loadRunComponentCounts(modIds);
       setInstallProgress(seedInstallProgress(modIds, componentCounts));
     }
     setAbortRequested(false);
@@ -3438,6 +3472,8 @@ function App() {
       setStatus(
         `Aborting: uninstalling ${installedThisSession.length} mod(s) from this install run…`,
       );
+      setTab("logs");
+      await beginUninstallProgress(installedThisSession);
       const result = await invoke<{
         ok: boolean;
         summary: string;
@@ -3461,6 +3497,7 @@ function App() {
       await refreshLogs().catch(() => undefined);
       setTab("logs");
     } finally {
+      endUninstallProgress();
       setBusy(false);
     }
   }
@@ -5417,7 +5454,9 @@ function App() {
 
       {tab === "logs" && (
         <section className="panel">
-          {installProgress.items.length > 0 || liveInstallActive ? (
+          {installProgress.items.length > 0 ||
+          liveInstallActive ||
+          uninstallProgress.active ? (
             <LiveInstallView
               live={liveInstallActive && !installFailure}
               abortRequested={abortRequested}
@@ -5431,6 +5470,7 @@ function App() {
               onWeiduAnswerChange={setWeiduAnswer}
               onSendWeiduAnswer={() => void sendWeiduAnswer()}
               progress={installProgress}
+              uninstallProgress={uninstallProgress}
               modLabel={modLabel}
             >
               <div className="row live-log-tools">

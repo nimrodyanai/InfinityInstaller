@@ -4600,6 +4600,9 @@ pub fn uninstall_mods(
                 ),
                 report: None,
             });
+            emit(&format!(
+                "WeiDU uninstall {mod_id} -> skipped (tp2 missing)"
+            ));
             continue;
         }
 

@@ -1,6 +1,10 @@
 import { type ReactNode, useState } from "react";
 import { InstallProgressDashboard } from "./InstallProgressDashboard";
-import type { InstallProgressState } from "./downloadProgress";
+import {
+  emptyUninstallProgress,
+  type InstallProgressState,
+  type UninstallProgressState,
+} from "./downloadProgress";
 
 /**
  * Layout: progress dashboard ABOVE the WeiDU / log console.
@@ -18,6 +22,7 @@ export function LiveInstallView({
   onWeiduAnswerChange,
   onSendWeiduAnswer,
   progress,
+  uninstallProgress,
   modLabel,
   children,
 }: {
@@ -30,10 +35,12 @@ export function LiveInstallView({
   onWeiduAnswerChange: (v: string) => void;
   onSendWeiduAnswer: () => void;
   progress: InstallProgressState;
+  uninstallProgress?: UninstallProgressState;
   modLabel: (id: string) => string;
   children: ReactNode;
 }) {
-  const showDash = progress.items.length > 0;
+  const uninstall = uninstallProgress ?? emptyUninstallProgress();
+  const showDash = progress.items.length > 0 || uninstall.active;
   /** Match Resolve order-preview: uncontrolled-style defaults via state. */
   const [dashboardOpen, setDashboardOpen] = useState(true);
   const [consoleOpen, setConsoleOpen] = useState(false);
@@ -43,7 +50,13 @@ export function LiveInstallView({
       {showDash || live ? (
         <div className="live-install-top">
           <div>
-            <h2>{live ? "Installing" : "Install progress"}</h2>
+            <h2>
+              {live
+                ? "Installing"
+                : uninstall.active
+                  ? "Uninstalling"
+                  : "Install progress"}
+            </h2>
             <p className="hint live-install-sub">
               Per-mod status above · WeiDU log console below — expand or
               collapse each panel as you prefer
@@ -72,11 +85,17 @@ export function LiveInstallView({
           onToggle={(e) => setDashboardOpen(e.currentTarget.open)}
         >
           <summary>
-            Install progress ({progress.items.length} mod
-            {progress.items.length === 1 ? "" : "s"})
+            {uninstall.active
+              ? `Uninstall progress (${uninstall.items.length} mod${
+                  uninstall.items.length === 1 ? "" : "s"
+                })`
+              : `Install progress (${progress.items.length} mod${
+                  progress.items.length === 1 ? "" : "s"
+                })`}
           </summary>
           <InstallProgressDashboard
             state={progress}
+            uninstall={uninstall}
             modLabel={modLabel}
             hideTitle
           />
