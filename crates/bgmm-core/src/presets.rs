@@ -6,6 +6,11 @@
 //!
 //! **Maximum mods** starts from every catalog-reviewed id and uses the same
 //! sanitize path (expand requires, honor compatibility `preferred`).
+//!
+//! **Test (temporary)** is a still-to-test list from the aborted 26 Dec run.
+//! It keeps catalog-reviewed ids as-is (no require expand, no conflict drop)
+//! so the Catalog UI can check those mods in one click. Remove `TEST_SEED`
+//! and the `test` preset before the installer goes live.
 
 use std::sync::OnceLock;
 
@@ -63,7 +68,32 @@ fn build_builtin_presets() -> Vec<MegaModPreset> {
             summary: "Every catalog-reviewed mod that can coexist without hard conflicts — requirements expanded, compatibility preferred sides kept.".into(),
             mod_ids: sanitize_maximum_preset("EET").expect("maximum preset must validate"),
         },
+        // TEMPORARY: delete this preset (and TEST_SEED) before the installer goes live.
+        MegaModPreset {
+            id: "test".into(),
+            label: "Test (temporary)".into(),
+            summary: "Temporary still-to-test selection from the aborted 26 Dec run. Checks those remaining mods without changing the other mega-mod lists. Remove before live.".into(),
+            mod_ids: catalog_selectable_ids(TEST_SEED).expect("test preset must validate"),
+        },
     ]
+}
+
+/// Catalog-reviewed ids from `seed`, with no require expansion or conflict drop.
+/// Used by the temporary Test preset so it selects exactly the still-to-test list.
+fn catalog_selectable_ids(seed: &[&str]) -> Result<Vec<String>> {
+    let catalog_ids: std::collections::HashSet<String> = CatalogBundle::load_embedded()?
+        .summaries(&CatalogFilter::default())
+        .into_iter()
+        .map(|m| m.id)
+        .collect();
+    let mut selected: Vec<String> = seed
+        .iter()
+        .map(|s| (*s).to_string())
+        .filter(|id| catalog_ids.contains(id))
+        .collect();
+    selected.sort();
+    selected.dedup();
+    Ok(selected)
 }
 
 /// All catalog-reviewed mod ids, sanitized like other presets.
@@ -262,6 +292,286 @@ const COMPLETE_PLUS_SEED: &[&str] = &[
     "stratagems",
 ];
 
+// TEMPORARY still-to-test ids. Delete this seed (and the `test` preset) before live.
+const TEST_SEED: &[&str] = &[
+    "npctweak",
+    "arnel_nalia_romance_revision",
+    "ninde_npc",
+    "itemupgrade",
+    "ruad_rofhessa_item_upgrade",
+    "edwin_romance",
+    "golem_construction",
+    "multikits",
+    "livingclara",
+    "dlcmerger",
+    "b3enhancedwidescreen",
+    "d2-party-adder",
+    "detaileddescription",
+    "dragonspear_ui",
+    "gemrb-tweaks",
+    "iwd_eet_integration",
+    "sadoee",
+    "oozeslounge",
+    "tangledoak",
+    "c#sb_towers",
+    "drizzt_saga",
+    "setup_sos",
+    "1pp_hq_music_tosc",
+    "3ed",
+    "a7-biffedareasfix",
+    "ak#ghost",
+    "angelo",
+    "animate_dead_now",
+    "another_fine_hell",
+    "b3-ie_win11_fixes",
+    "b_kits",
+    "baldurianbarhop",
+    "bg2ee_ai_denoised_areas",
+    "bg2eetrans",
+    "bg_travel",
+    "bgee_ai_denoised_areas",
+    "bgeespawn",
+    "bubb_revert_pathfinding",
+    "bullet_sponge",
+    "c4eternalforce",
+    "c4gas",
+    "c4monk",
+    "c4q06kitpack",
+    "chriz-sod-remix",
+    "correctfrbg1ee",
+    "critterparts_v1.1",
+    "d0questpack",
+    "d2#bar",
+    "death#kn",
+    "derats_dawap",
+    "derats_defis",
+    "derats_magasin_2",
+    "derats_mods_tweaker",
+    "derats_powerkits",
+    "diablofication",
+    "eecustom",
+    "eeexremote",
+    "enhanced_creatures",
+    "epic_endeavours",
+    "exnem",
+    "fotd",
+    "fr_ombre",
+    "haldamir",
+    "how_eet",
+    "iconfix",
+    "iiengineextensions",
+    "iikeynames",
+    "iilearnthroughuse",
+    "improved_asylum",
+    "improvedanvil",
+    "improvedsummons",
+    "itemdispatcher",
+    "joining_party_select",
+    "k9quicksave",
+    "klatu",
+    "lichdom",
+    "longerroad",
+    "mazzy_the_paladin",
+    "mercenary",
+    "militiaofficer",
+    "mod-caster-crafting",
+    "monasticorders",
+    "mystra",
+    "nerfed_ankheg_armor",
+    "out__brief_candlekeep",
+    "p_bhaal",
+    "px_chantelame",
+    "randomiser",
+    "randomizer",
+    "rbk",
+    "redemption",
+    "region_of_terror",
+    "rgenie",
+    "roterror",
+    "rtt",
+    "run",
+    "rycerz",
+    "scs_replacements",
+    "shadows_over_soubar",
+    "silver_staff_of_aule",
+    "silverrealms",
+    "skills-and-abilities",
+    "sleep_fix",
+    "soddialogbanters",
+    "spellhold_gauntlet",
+    "stickmultikit",
+    "tactics-remix",
+    "talentsoffaerun",
+    "the_bigg_quest_pack",
+    "the_bigg_tweaks",
+    "the_boareskyr_bridge_scene",
+    "the_demon_and_the_dragon",
+    "theforgottenedge",
+    "throneofthemadgod",
+    "tutorils_he",
+    "vvebg",
+    "weissmod",
+    "widescreen",
+    "wladca",
+    "xpexchange",
+    "zs_consumables",
+    "torturedsoulslite",
+    "sirene",
+    "sirene_bg2",
+    "paina",
+    "minerva",
+    "karihi",
+    "acbre",
+    "murneth",
+    "allison_one_day_npc",
+    "aranw",
+    "ariena",
+    "askaria",
+    "barb_comp",
+    "bgee_npc_randomiser",
+    "biff_the_understudy_tutorialnpc_for_sod",
+    "blackhearts_bg1",
+    "cdb",
+    "chiara",
+    "compassofwomanhood",
+    "frennedan",
+    "garrick-tt",
+    "husam_npc",
+    "k4morgul",
+    "kitanya",
+    "kitanya_npc",
+    "kwolf",
+    "lena",
+    "luxley_family",
+    "lysre",
+    "nephele_npc",
+    "nikita",
+    "npc_damage",
+    "silver_star_npc",
+    "sub-zero",
+    "theundying",
+    "xardas",
+    "yikari_npc",
+    "isra_bg2",
+    "c#solaufein",
+    "npc_generator",
+    "framed",
+    "c#greythedog",
+    "bg1npcmusic",
+    "below_below_inn",
+    "bristlelick",
+    "cernd_romance",
+    "dynaheir_bg2ee",
+    "eilistraees_song",
+    "eldoth_for_sod",
+    "faldorn_bg2ee",
+    "faldorn_for_sod",
+    "fhaugy",
+    "foundling",
+    "hephernaan_bg2",
+    "in_love_undeath",
+    "ishallneverforget",
+    "juniper_and_the_stone_leech",
+    "khalid_bg2",
+    "mother_lost_for_sod",
+    "night_of_the_blinking_dead",
+    "of_heirlooms_and_classes",
+    "of_paths_and_ways",
+    "quayle_bg2",
+    "shar_teel_bg2ee",
+    "siamorphe",
+    "sir_arkanis_for_sod",
+    "snowytoes_hamlet",
+    "tale_of_our_lady_dreamless",
+    "terror_of_the_skineater",
+    "the_bloodied_stings_of_barovia",
+    "the_journey_to_the_whin_hill",
+    "the_life_and_heroism_of_jimothy_the_raccoon",
+    "the_return_of_xzar_and_montaron",
+    "the_vanishing_of_skie_silvershield",
+    "the_war_of_bloom_and_rot",
+    "thewhitequeen",
+    "varshoon",
+    "verrsza_bg1ee",
+    "verrsza_bg2ee",
+    "viconia_revamped",
+    "walahnan_bg1ee",
+    "walahnan_bg2ee",
+    "weasels",
+    "white_npc",
+    "willofthewisps",
+    "yoshimo_romance",
+    "yvette",
+    "amwimoen",
+    "chloe",
+    "iinobanter",
+    "larsha",
+    "lca",
+    "solaufein_flirt_pack",
+    "setup_keldorn_rom",
+    "item_rev",
+    "c4wsree",
+    "item_pack",
+    "rpg_dungeon_item_pack",
+    "zs_weaponoils",
+    "artisansarmory",
+    "wares_of_the_planes",
+    "magic_store",
+    "teleport",
+    "warlock",
+    "chaos_sorcerer",
+    "a4auror",
+    "amdk",
+    "aurorkit",
+    "class_revisions",
+    "geomantic_sorcerer",
+    "jl#zulu",
+    "m7multikit",
+    "morituri",
+    "oozelord",
+    "pirate",
+    "refinements",
+    "rgr_warden",
+    "rpg_dungeon_kit_pack",
+    "rtt_kit_pack",
+    "sb",
+    "shurininja",
+    "spiritwalker",
+    "warslingsniperkit",
+    "wizard_slayer_rebalancing",
+    "a7_customkits",
+    "a7_commoners",
+    "wildmage",
+    "artisanhlas",
+    "convenient_eenpcs",
+    "eet_tweaks",
+    "low_magic",
+    "c#jstweaks",
+    "caravans",
+    "housetweaks",
+    "tnt",
+    "wtpfamiliars",
+    "tob_tourist",
+    "a7_misctweaks",
+    "a7_achievements",
+    "protagonist_be_gone",
+    "ascension",
+    "wheels",
+    "spell_rev",
+    "tomeandblood",
+    "might_and_guile",
+    "faiths_and_powers",
+    "5e_spellcasting",
+    "cdtweaks",
+    "hiddengameplayoptions",
+    "stratagems",
+    "scales_of_balance",
+    "npc_ee",
+    "worldmap",
+    "eet_end",
+    "generalized_biffing",
+];
+
 /// Expand requires and resolve hard (and preferred soft) conflicts for a seed list.
 pub fn sanitize_preset(game: &str, seed: &[&str]) -> Result<Vec<String>> {
     let catalog_ids: std::collections::HashSet<String> = CatalogBundle::load_embedded()?
@@ -385,6 +695,10 @@ mod tests {
                 "{} produced an empty selection",
                 preset.id
             );
+            // Temporary Test list is the still-to-test set, not a conflict-free curated preset.
+            if preset.id == "test" {
+                continue;
+            }
             let analysis = analyze_selection(&preset.mod_ids, &[], Some("EET"), &[]).unwrap();
             assert!(
                 !analysis.hard_blocking,
@@ -435,6 +749,53 @@ mod tests {
                 preset.id
             );
         }
+    }
+
+    #[test]
+    fn temporary_test_preset_selects_still_to_test_ids() {
+        let test = builtin_presets()
+            .into_iter()
+            .find(|p| p.id == "test")
+            .expect("temporary Test preset");
+        assert!(
+            test.label.to_ascii_lowercase().contains("temporary"),
+            "Test preset must be labeled temporary, got {}",
+            test.label
+        );
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let missing: Vec<&str> = TEST_SEED
+            .iter()
+            .copied()
+            .filter(|id| !bundle.has_mod_id(id))
+            .collect();
+        assert!(
+            missing.is_empty(),
+            "Test seed ids missing from catalog: {missing:?}"
+        );
+        let seed: std::collections::BTreeSet<&str> = TEST_SEED.iter().copied().collect();
+        let selected: std::collections::BTreeSet<&str> =
+            test.mod_ids.iter().map(String::as_str).collect();
+        assert_eq!(seed.len(), 276, "still-to-test unique count");
+        assert_eq!(
+            selected, seed,
+            "Test preset must select exactly the still-to-test catalog ids"
+        );
+        assert!(
+            test.mod_ids.iter().any(|id| id == "livingclara"),
+            "Living Clara is on the still-to-test list"
+        );
+        assert!(
+            !test.mod_ids.iter().any(|id| id == "ppk"),
+            "Prestige Kitpack is not on the still-to-test list"
+        );
+        let maximum = builtin_presets()
+            .into_iter()
+            .find(|p| p.id == "maximum")
+            .unwrap();
+        assert_ne!(
+            test.mod_ids, maximum.mod_ids,
+            "Test must not replace Maximum mods"
+        );
     }
 
     #[test]
