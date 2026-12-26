@@ -5074,7 +5074,7 @@ function App() {
             <label className="field mega-mod-field">
               <span>
                 Default mega-mods
-                <InfoTip text="Curated community-style EET lists from the reviewed catalog. Picking one checks those mods; change any checkbox and this resets to None. Maximum mods keeps every reviewed mod that can coexist (preferred conflict sides)." />
+                <InfoTip text="Curated community-style EET lists from the reviewed catalog. Picking one checks those mods; change any checkbox and this resets to None. Maximum mods keeps every reviewed mod that can coexist (preferred conflict sides). Test (temporary) checks the still-to-test mods from the aborted 26 Dec run and is removed before live." />
               </span>
               <select
                 value={activePresetId}
