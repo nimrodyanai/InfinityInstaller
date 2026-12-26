@@ -74,6 +74,13 @@ import {
   shouldShowInstallFailureDialog,
 } from "./skipErrored";
 import {
+  isRestackFailure,
+  uninstallFailureHint,
+  uninstallFailureTitle,
+  uninstallRetryPending,
+  uninstallSkipLabel,
+} from "./uninstallFailureUi";
+import {
   ABORT_CLEANUP_QUESTIONS,
   cleanupDecisionFromAnswers,
   END_CLEANUP_QUESTIONS,
@@ -2832,8 +2839,10 @@ function App() {
         const pending =
           result.failure.mod_id === "weidu"
             ? remaining
-            : [result.failure.mod_id, ...remaining].filter(
-                (id, i, arr) => arr.indexOf(id) === i,
+            : uninstallRetryPending(
+                result.failure.kind,
+                result.failure.mod_id,
+                remaining,
               );
         setUninstallFailure({
           cloneDir,
@@ -3453,15 +3462,24 @@ function App() {
         setBusy(false);
         return;
       }
+      const restack = isRestackFailure(failure.kind);
       const next = pending.filter((id) => id !== failure.mod_id);
       setStatus(
-        `Skipped uninstall of ${modLabel(failure.mod_id)}. ${
-          next.length
-            ? `Continuing with ${next.length} remaining uninstall(s)…`
-            : mode === "before-install"
-              ? "Continuing install…"
-              : "No uninstalls left."
-        }`,
+        restack
+          ? `Continuing after restack reinstall failures following uninstall of ${modLabel(failure.mod_id)}. ${
+              next.length
+                ? `Continuing with ${next.length} remaining uninstall(s)…`
+                : mode === "before-install"
+                  ? "Continuing install…"
+                  : "No uninstalls left."
+            }`
+          : `Skipped uninstall of ${modLabel(failure.mod_id)}. ${
+              next.length
+                ? `Continuing with ${next.length} remaining uninstall(s)…`
+                : mode === "before-install"
+                  ? "Continuing install…"
+                  : "No uninstalls left."
+            }`,
       );
       if (next.length === 0) {
         setUninstallFailure(null);
@@ -3500,6 +3518,13 @@ function App() {
       continueInstallIds,
       mode,
     } = uninstallFailure;
+    if (isRestackFailure(failure.kind) && pending.length === 0) {
+      setStatus(
+        `Restack reinstalls after uninstalling ${modLabel(failure.mod_id)} still failed. Retry cannot restore missing mod files. Continue, or abort and leave the copy as WeiDU left it.`,
+        true,
+      );
+      return;
+    }
     if (pending.length === 0) {
       setStatus("Nothing left to retry in this uninstall run.", true);
       setUninstallFailure(null);
@@ -3508,8 +3533,14 @@ function App() {
     const label =
       failure.mod_id === "weidu"
         ? "WeiDU / remaining uninstalls"
-        : modLabel(pending[0] ?? failure.mod_id);
-    setStatus(`Retrying uninstall of ${label}…`);
+        : isRestackFailure(failure.kind)
+          ? "remaining uninstalls"
+          : modLabel(pending[0] ?? failure.mod_id);
+    setStatus(
+      isRestackFailure(failure.kind)
+        ? `Continuing remaining uninstalls after restack failures…`
+        : `Retrying uninstall of ${label}…`,
+    );
     await runUninstallQueue(
       cloneDir,
       pending,
@@ -4399,18 +4430,18 @@ function App() {
       {uninstallFailure && (
         <FailureActionModal
           titleId="uninstall-failure-title"
-          title={
-            uninstallFailure.failure.antivirus
-              ? "Antivirus may have blocked a file"
-              : `Uninstall failed: ${modLabel(uninstallFailure.failure.mod_id)}`
-          }
-          hint={
-            uninstallFailure.failure.antivirus
-              ? avBlockHint(uninstallFailure.failure.message)
-              : uninstallFailure.mode === "before-install"
-                ? "Uninstall stopped before install. Skip this mod’s uninstall to continue remaining uninstalls and then install, retry, or abort the whole run."
-                : "Uninstall stopped on this mod. Choose how to continue."
-          }
+          title={uninstallFailureTitle({
+            antivirus: uninstallFailure.failure.antivirus,
+            kind: uninstallFailure.failure.kind,
+            modLabel: modLabel(uninstallFailure.failure.mod_id),
+            message: uninstallFailure.failure.message,
+          })}
+          hint={uninstallFailureHint({
+            antivirus: uninstallFailure.failure.antivirus,
+            antivirusMessage: avBlockHint(uninstallFailure.failure.message),
+            kind: uninstallFailure.failure.kind,
+            mode: uninstallFailure.mode,
+          })}
           failure={uninstallFailure.failure}
           sessionHints={
             <>
@@ -4439,7 +4470,7 @@ function App() {
               ? "Abort entire run"
               : "Abort uninstall"
           }
-          skipLabel="Skip uninstall"
+          skipLabel={uninstallSkipLabel(uninstallFailure.failure.kind)}
           busy={busy}
           onAbort={() => void abortUninstallSession()}
           onSkip={() => void skipFailedUninstallMod()}

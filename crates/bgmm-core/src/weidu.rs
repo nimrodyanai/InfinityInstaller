@@ -34,13 +34,13 @@ use crate::memory::{
 use crate::path_guard::{assert_configured_clone, confine_under_root, safe_archive_rel_path};
 use crate::paths::PortablePaths;
 use crate::tp2_components::filter_force_components_to_tp2;
-use crate::weidu_supervisor::{
-    parse_neutral_default, prepare_command_for_tree_kill, supervise_child, PromptKind,
-    PromptRequest, PromptResponse, SuperviseOptions, SuperviseSink,
-};
 use crate::weidu_exit::{
     drive_batch, report_line, summarize_reports, AttemptOutput, BatchEnv, BatchVerdict,
     ModInstallReport, ModInstallStatus,
+};
+use crate::weidu_supervisor::{
+    parse_neutral_default, prepare_command_for_tree_kill, supervise_child, PromptKind,
+    PromptRequest, PromptResponse, SuperviseOptions, SuperviseSink,
 };
 use crate::weidulog::{parse_weidu_log, InstalledComponent};
 
@@ -1223,7 +1223,9 @@ impl InstalledEvidence {
             let folder = crate::weidulog::tp2_folder(&c.tp2_path).unwrap_or_default();
             let hit = [alnum_lower(&c.mod_id), alnum_lower(&folder)]
                 .iter()
-                .any(|k| !k.is_empty() && (k == &want || k.contains(&want) || want.contains(k.as_str())));
+                .any(|k| {
+                    !k.is_empty() && (k == &want || k.contains(&want) || want.contains(k.as_str()))
+                });
             if hit && seen.insert(c.tp2_path.to_ascii_lowercase()) {
                 out.push(format!("~{}~ #{}", c.tp2_path, c.component));
             }
@@ -1276,7 +1278,9 @@ pub fn describe_unmet_require(
     for target in missing_any_of {
         let found = evidence.lines_matching(target);
         if found.is_empty() {
-            msg.push_str(&format!(" Found for `{target}`: no matching WeiDU.log line."));
+            msg.push_str(&format!(
+                " Found for `{target}`: no matching WeiDU.log line."
+            ));
         } else {
             let shown: Vec<&str> = found.iter().take(4).map(|s| s.as_str()).collect();
             msg.push_str(&format!(
@@ -1299,7 +1303,9 @@ pub fn describe_unmet_require(
             .map(|t| format!("`{t}`"))
             .collect::<Vec<_>>()
             .join(", ");
-        msg.push_str(&format!(" Required mod {list} was itself skipped in this step."));
+        msg.push_str(&format!(
+            " Required mod {list} was itself skipped in this step."
+        ));
     }
     msg
 }
@@ -1313,10 +1319,7 @@ pub fn enrich_weidu_failure_message(
 ) -> String {
     let mut detail =
         format!("WeiDU failed for `{mod_id}` ({exit_detail}). See logs under bgmm-data/logs/.");
-    if let Some(excerpt) = extract_weidu_fatal_excerpt(stdio_dump) {
-        detail.push_str("\n\nFatal excerpt:\n");
-        detail.push_str(&excerpt);
-    }
+    append_weidu_stdio_context(&mut detail, stdio_dump);
     if weidu_log_lists_mod(game_dir, mod_id) {
         detail.push_str(&format!(
             "\n\nPartial install detected: WeiDU.log already lists `{mod_id}` after this non-zero exit. \
@@ -1324,6 +1327,92 @@ pub fn enrich_weidu_failure_message(
         ));
     }
     detail
+}
+
+/// Pull the last Installing name, component id, and WeiDU ERROR/reason from stdio.
+pub fn summarize_weidu_stdio_failure(stdio: &str) -> String {
+    let installing_re =
+        regex::Regex::new(r"(?i)Installing\s+\[([^\]]+)\]").expect("installing regex");
+    let component_re =
+        regex::Regex::new(r"(?i)(?:component|组件)\s*#?\s*(\d+)").expect("component regex");
+    let mut last_name: Option<String> = None;
+    let mut last_component: Option<u32> = None;
+    let mut reasons: Vec<String> = Vec::new();
+    for raw in stdio.lines() {
+        let line = strip_weidu_stream_prefix(raw).trim();
+        if line.is_empty() {
+            continue;
+        }
+        let lower_line = line.to_ascii_lowercase();
+        if !lower_line.contains("re-installing") && !lower_line.contains("reinstalling") {
+            if let Some(caps) = installing_re.captures(line) {
+                last_name = Some(caps[1].to_string());
+            }
+        }
+        if let Some(caps) = component_re.captures(line) {
+            last_component = caps.get(1).and_then(|m| m.as_str().parse().ok());
+        }
+        let lower = line.to_ascii_lowercase();
+        if (lower.starts_with("error:")
+            || lower.starts_with("failure(")
+            || lower.starts_with("unix.unix_error")
+            || lower.contains("error installing")
+            || lower.contains("patching failed")
+            || lower.contains("not installed due to errors"))
+            && reasons.len() < 6
+        {
+            let clipped: String = line.chars().take(220).collect();
+            if !reasons.iter().any(|r| r == &clipped) {
+                reasons.push(clipped);
+            }
+        }
+    }
+    let mut parts = Vec::new();
+    if let Some(name) = last_name {
+        parts.push(format!("component `{name}`"));
+    }
+    if let Some(component) = last_component {
+        parts.push(format!("component id {component}"));
+    }
+    if !reasons.is_empty() {
+        parts.push(format!("WeiDU reason: {}", reasons.join(" | ")));
+    }
+    parts.join("; ")
+}
+
+fn append_weidu_stdio_context(detail: &mut String, stdio: &str) {
+    let context = summarize_weidu_stdio_failure(stdio);
+    if !context.is_empty() {
+        detail.push_str("\n\n");
+        detail.push_str(&context);
+    }
+    if let Some(excerpt) = extract_weidu_fatal_excerpt(stdio) {
+        if !detail.contains(&excerpt) {
+            detail.push_str("\n\nFatal excerpt:\n");
+            detail.push_str(&excerpt);
+        }
+    }
+}
+
+/// True when WeiDU.log was read and no installed component belongs to `mod_id`.
+fn weidu_log_confirms_mod_absent(game_dir: &Path, mod_id: &str) -> bool {
+    for name in ["weidu.log", "WeiDU.log"] {
+        let log_path = game_dir.join(name);
+        if !log_path.is_file() {
+            continue;
+        }
+        let Ok(snap) = parse_weidu_log(&log_path) else {
+            return false;
+        };
+        let want = mod_id.to_ascii_lowercase();
+        return !snap.components.iter().any(|c| {
+            c.mod_id.eq_ignore_ascii_case(&want)
+                || crate::weidulog::tp2_folder(&c.tp2_path)
+                    .map(|f| f.eq_ignore_ascii_case(&want))
+                    .unwrap_or(false)
+        });
+    }
+    false
 }
 
 /// Classify a WeiDU uninstall exit into the same failure shape used by install recovery UX.
@@ -1339,17 +1428,43 @@ pub fn classify_uninstall_exit(
         failure.kind = "weidu".into();
     }
     failure.exit_code = exit_code;
-    if failure.suggestions.is_empty() {
+    if failure.kind != "weidu_fatal" && !failure.antivirus {
         failure.suggestions = vec![
+            format!(
+                "WeiDU exited with code {}. The uninstall of `{mod_id}` did not complete.",
+                exit_code
+                    .map(|c| c.to_string())
+                    .unwrap_or_else(|| "unknown".into())
+            ),
             "Open Logs for the WeiDU uninstall debug / stdio output for this mod.".into(),
-            "Skip this uninstall and continue with remaining mods, retry after fixing the issue, or abort the run.".into(),
+            "Skip this uninstall to continue with remaining mods (and install, if this was a reinstall), retry after fixing the issue, or abort the run.".into(),
         ];
-    } else if failure.kind != "weidu_fatal" {
-        failure.suggestions.push(
-            "Skip this uninstall to continue with remaining mods (and install, if this was a reinstall), or abort the whole run.".into(),
-        );
     }
     failure
+}
+
+/// Uninstall succeeded, but WeiDU restack reinstalls of later mods failed.
+pub fn classify_restack_failure(
+    uninstall_mod_id: &str,
+    exit_code: Option<i32>,
+    message: String,
+) -> InstallFailure {
+    InstallFailure {
+        mod_id: uninstall_mod_id.to_string(),
+        kind: "restack".into(),
+        message,
+        suggestions: vec![
+            format!(
+                "The uninstall of `{uninstall_mod_id}` succeeded. Later mods that failed to restack are missing from the Active copy."
+            ),
+            "Failed restack reinstalls are mod issues: restore the missing mod files or charset tools named in the WeiDU reason, then reinstall those components.".into(),
+            "Retry cannot restore missing mod files. Continue only if you accept the copy as WeiDU left it, or abort and leave it unchanged.".into(),
+            "Open Logs for the WeiDU uninstall debug / stdio output for this restack.".into(),
+        ],
+        exit_code,
+        antivirus: false,
+        browser_assist: None,
+    }
 }
 
 /// Classify a backend error into a user-facing install failure with suggestions.
@@ -1615,7 +1730,9 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
         if let Some(code) = exit_code_from_message(&message) {
             tips.insert(
                 0,
-                format!("WeiDU exited with code {code}. Non-zero means the mod install did not complete cleanly."),
+                format!(
+                    "WeiDU exited with code {code}. See the error text for the mod, component, and WeiDU reason when known."
+                ),
             );
         }
         tips.push(
@@ -2872,12 +2989,7 @@ pub fn run_plan(
 
         let installed_ids = || weidu_log_component_ids(&plan.game_dir, &batch.tp2_rel_path);
         let tp2_filter = |ids: &[u32]| {
-            filter_staged_force_components(
-                &batch.mod_id,
-                ids,
-                &plan.game_dir,
-                &batch.tp2_rel_path,
-            )
+            filter_staged_force_components(&batch.mod_id, ids, &plan.game_dir, &batch.tp2_rel_path)
         };
         let env = BatchEnv {
             mod_id: &batch.mod_id,
@@ -2901,10 +3013,8 @@ pub fn run_plan(
                 if stdio_path.is_file() {
                     let _ = fs::copy(
                         &stdio_path,
-                        stdio_path.with_file_name(format!(
-                            "weidu_{}_stdio_attempt1.log",
-                            batch.mod_id
-                        )),
+                        stdio_path
+                            .with_file_name(format!("weidu_{}_stdio_attempt1.log", batch.mod_id)),
                     );
                 }
                 emit(&format!(
@@ -2950,8 +3060,9 @@ pub fn run_plan(
                     let error = if matches!(
                         e.kind(),
                         ErrorKind::NotFound | ErrorKind::PermissionDenied
-                    ) || crate::download::artifact_missing_or_unreadable(&plan.weidu_bin)
-                    {
+                    ) || crate::download::artifact_missing_or_unreadable(
+                        &plan.weidu_bin,
+                    ) {
                         BgmmError::antivirus_likely_blocked(format!(
                             "Could not run WeiDU at {} ({e}). Antivirus may have blocked or removed the binary.",
                             plan.weidu_bin.display()
@@ -2981,9 +3092,7 @@ pub fn run_plan(
                 mod_id: &batch.mod_id,
                 game_dir: &plan.game_dir,
                 tp2_rel: &batch.tp2_rel_path,
-                force_components: batch
-                    .passes_component_list()
-                    .then_some(components),
+                force_components: batch.passes_component_list().then_some(components),
             };
             if let Some(stdin) = child.stdin.take() {
                 match stdin_slot {
@@ -3078,8 +3187,7 @@ pub fn run_plan(
                 error,
                 failed_mod_id,
             }) => {
-                let remaining_mod_ids =
-                    remaining_mod_ids_after(&plan.batches, idx, &batch.mod_id);
+                let remaining_mod_ids = remaining_mod_ids_after(&plan.batches, idx, &batch.mod_id);
                 return Ok(RunPlanOutcome::Failed {
                     weidu: WeiduRunResult {
                         plan: plan.clone(),
@@ -3101,8 +3209,7 @@ pub fn run_plan(
                     message: last_message,
                     report: None,
                 });
-                let remaining_mod_ids =
-                    remaining_mod_ids_after(&plan.batches, idx, &batch.mod_id);
+                let remaining_mod_ids = remaining_mod_ids_after(&plan.batches, idx, &batch.mod_id);
                 return Ok(RunPlanOutcome::Cancelled {
                     weidu: WeiduRunResult {
                         plan: plan.clone(),
@@ -3136,9 +3243,7 @@ pub fn run_plan(
                                     .as_ref()
                                     .is_some_and(|r| r.status.is_installed())
                         });
-                    if mod_installed
-                        && !installed_before.iter().any(|id| id == &batch.mod_id)
-                    {
+                    if mod_installed && !installed_before.iter().any(|id| id == &batch.mod_id) {
                         emit(&format!("SUCCESSFULLY INSTALLED `{}`", batch.mod_id));
                         installed_before.push(batch.mod_id.clone());
                     }
@@ -3163,8 +3268,7 @@ pub fn run_plan(
                     detail.push_str("\n\n");
                     detail.push_str(&note);
                 }
-                let remaining_mod_ids =
-                    remaining_mod_ids_after(&plan.batches, idx, &batch.mod_id);
+                let remaining_mod_ids = remaining_mod_ids_after(&plan.batches, idx, &batch.mod_id);
                 return Ok(RunPlanOutcome::Failed {
                     weidu: WeiduRunResult {
                         plan: plan.clone(),
@@ -4126,12 +4230,12 @@ fn install_mods_once(
                 )
             })
             .collect();
-        details.extend(
-            analysis
-                .hard_conflicts
-                .iter()
-                .map(|c| format!("Hard conflict {}: `{}` vs `{}`.", c.rule_id, c.left_mod, c.right_mod)),
-        );
+        details.extend(analysis.hard_conflicts.iter().map(|c| {
+            format!(
+                "Hard conflict {}: `{}` vs `{}`.",
+                c.rule_id, c.left_mod, c.right_mod
+            )
+        }));
         if !details.is_empty() {
             failure.message = format!("{}\n{}", failure.message, details.join("\n"));
         }
@@ -4731,7 +4835,6 @@ pub fn uninstall_mods(
                 ))
             })?
             .code();
-        follow.finish(code == Some(0), &emit);
         let message =
             format!("exit={code:?} stdout_bytes={stdout_bytes} stderr_bytes={stderr_bytes}");
         emit(&format!("WeiDU uninstall {mod_id} -> {message}"));
@@ -4750,20 +4853,70 @@ pub fn uninstall_mods(
             report: None,
         });
         if code != Some(0) {
-            let detail = {
-                let mut detail = message.clone();
-                if let Some(excerpt) = extract_weidu_fatal_excerpt(&stdio_dump) {
-                    detail.push_str("\n\nFatal excerpt:\n");
-                    detail.push_str(&excerpt);
-                }
-                detail
-            };
-            let failure = classify_uninstall_exit(&mod_id, code, &detail);
+            let restack = crate::weidu_restack::parse_restack_outcome(&stdio_dump);
+            let target_removed = weidu_log_confirms_mod_absent(game_dir, &mod_id);
+            let restack_ran = stdio_dump.to_ascii_lowercase().contains("re-installing")
+                || stdio_dump.contains("重新安装");
+            let restack_warnings_only = target_removed
+                && restack_ran
+                && code == Some(3)
+                && !restack.has_reinstall_failures();
+            // Restack that reached the end of the WeiDU process should close
+            // progress rows even when some later reinstalls rolled back.
+            follow.finish(target_removed, &emit);
+            if restack_warnings_only {
+                emit(&format!(
+                    "WeiDU uninstall `{mod_id}` finished with exit 3 after restack warnings; the uninstall itself succeeded."
+                ));
+                uninstalled_this_run.push(mod_id);
+                continue;
+            }
             let remaining_mod_ids = queue_ids[idx + 1..].to_vec();
+            if target_removed {
+                uninstalled_this_run.push(mod_id.clone());
+                let mut detail = if restack_ran || restack.has_reinstall_failures() {
+                    crate::weidu_restack::format_restack_failure_message(&mod_id, code, &restack)
+                } else {
+                    format!("Uninstall of `{mod_id}` succeeded, but WeiDU exited {code:?}.")
+                };
+                if !(restack_ran || restack.has_reinstall_failures()) {
+                    append_weidu_stdio_context(&mut detail, &stdio_dump);
+                }
+                let failure = classify_restack_failure(&mod_id, code, detail);
+                let remaining_names = if remaining_mod_ids.is_empty() {
+                    "none".to_string()
+                } else {
+                    remaining_mod_ids.join(", ")
+                };
+                let summary = if restack.has_reinstall_failures() || restack_ran {
+                    format!(
+                        "Uninstall of `{mod_id}` succeeded, but restack reinstalls failed. Remaining uninstalls not started: {remaining_names}. See Logs."
+                    )
+                } else {
+                    format!(
+                        "Uninstall of `{mod_id}` succeeded, but WeiDU exited {code:?}. Remaining uninstalls not started: {remaining_names}. See Logs."
+                    )
+                };
+                emit(&summary);
+                return Ok(UninstallRunResult {
+                    ok: false,
+                    summary,
+                    executed,
+                    failure: Some(failure),
+                    uninstalled_this_run,
+                    remaining_mod_ids,
+                });
+            }
+            let mut detail = message.clone();
+            append_weidu_stdio_context(&mut detail, &stdio_dump);
+            let failure = classify_uninstall_exit(&mod_id, code, &detail);
+            let remaining_names = if remaining_mod_ids.is_empty() {
+                "none".to_string()
+            } else {
+                remaining_mod_ids.join(", ")
+            };
             let summary = format!(
-                "Uninstall stopped on `{}`. {} mod(s) left unattempted. See Logs.",
-                mod_id,
-                remaining_mod_ids.len()
+                "Uninstall stopped on `{mod_id}`. Remaining uninstalls not started: {remaining_names}. See Logs."
             );
             emit(&summary);
             return Ok(UninstallRunResult {
@@ -4775,6 +4928,7 @@ pub fn uninstall_mods(
                 remaining_mod_ids,
             });
         }
+        follow.finish(true, &emit);
         uninstalled_this_run.push(mod_id);
     }
 
@@ -4899,6 +5053,90 @@ mod tests {
             .suggestions
             .iter()
             .any(|s| s.to_ascii_lowercase().contains("skip")));
+        assert!(
+            f.message.contains("cdlore"),
+            "uninstall failure must name the mod: {}",
+            f.message
+        );
+        assert!(
+            !f.suggestions
+                .iter()
+                .any(|s| s.contains("mod install did not complete")),
+            "uninstall tips must not describe an install: {:?}",
+            f.suggestions
+        );
+    }
+
+    #[test]
+    fn restack_failure_does_not_claim_uninstall_failed() {
+        let stdio = "\
+Re-Installing [NPC_TWEAK\\NPC_TWEAK.TP2] component  1\n\
+Installing [Cernd]\n\
+ERROR: charsets were not converted because iconv could not be found in NPC_TWEAK/languages/iconv\n\
+ERROR Installing [Cernd], rolling back to previous state\n\
+ERROR Re-Installing [NPC_TWEAK\\NPC_TWEAK.TP2] component 1\n\
+";
+        let outcome = crate::weidu_restack::parse_restack_outcome(stdio);
+        let message =
+            crate::weidu_restack::format_restack_failure_message("livingclara", Some(3), &outcome);
+        let f = classify_restack_failure("livingclara", Some(3), message);
+        assert_eq!(f.kind, "restack");
+        assert_eq!(f.mod_id, "livingclara");
+        assert!(f.message.contains("Uninstall of `livingclara` succeeded"));
+        assert!(!f.message.to_ascii_lowercase().contains("uninstall failed"));
+        assert!(f.message.contains("`npc_tweak` component 1"));
+        assert!(f.message.contains("iconv could not be found"));
+        assert!(f
+            .suggestions
+            .iter()
+            .any(|s| s.to_ascii_lowercase().contains("mod issues")));
+    }
+
+    #[test]
+    fn weidu_log_absent_requires_a_readable_log_without_the_mod() {
+        let base = temp_dir().join(format!("bgmm-absent-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&base).unwrap();
+        assert!(
+            !weidu_log_confirms_mod_absent(&base, "livingclara"),
+            "missing WeiDU.log must not be treated as a successful uninstall"
+        );
+        fs::write(base.join("WeiDU.log"), "~OTHER/OTHER.TP2~ #0 #0 // other\n").unwrap();
+        assert!(weidu_log_confirms_mod_absent(&base, "livingclara"));
+        fs::write(
+            base.join("WeiDU.log"),
+            "~LIVINGCLARA/LIVINGCLARA.TP2~ #0 #0 // Living Clara\n",
+        )
+        .unwrap();
+        assert!(!weidu_log_confirms_mod_absent(&base, "livingclara"));
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn weidu_stdio_summary_names_component_and_reason() {
+        let summary = summarize_weidu_stdio_failure(
+            "[weidu:stdout] Installing [Ninde NPC]\n\
+             [weidu:stdout] Re-Installing [NINDE\\NINDE.TP2] component  0\n\
+             [weidu:stdout] ERROR: error loading [ninde/portraits/x.bmp]\n",
+        );
+        assert!(summary.contains("Ninde NPC"), "{summary}");
+        assert!(summary.contains("component id 0"), "{summary}");
+        assert!(summary.contains("error loading"), "{summary}");
+    }
+
+    #[test]
+    fn enrich_weidu_failure_includes_stdio_reason() {
+        let base = temp_dir().join(format!("bgmm-enrich-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(&base).unwrap();
+        let detail = enrich_weidu_failure_message(
+            "ninde",
+            "exit=Some(2) stdout_bytes=10 stderr_bytes=0",
+            "Installing [Ninde NPC]\nERROR: error loading [ninde/portraits/x.bmp]\n",
+            &base,
+        );
+        assert!(detail.contains("`ninde`"), "{detail}");
+        assert!(detail.contains("Ninde NPC"), "{detail}");
+        assert!(detail.contains("error loading"), "{detail}");
+        let _ = fs::remove_dir_all(base);
     }
 
     #[test]
@@ -6175,8 +6413,14 @@ mod tests {
         // (done). eet: every id unknown, a real failure. eet_end depends on eet.
         let staged = ids(&["cdtweaks", "diablofication", "eet", "eet_end", "stratagems"]);
         let finished = ids(&["cdtweaks", "diablofication"]);
-        let plan = plan_skip_resume("eet", &staged, &ids(&["eet_end", "stratagems"]), &finished, &[])
-            .unwrap();
+        let plan = plan_skip_resume(
+            "eet",
+            &staged,
+            &ids(&["eet_end", "stratagems"]),
+            &finished,
+            &[],
+        )
+        .unwrap();
         assert_eq!(plan.skip_ids, ids(&["eet", "eet_end"]));
         assert_eq!(plan.next, ids(&["stratagems"]));
         assert_eq!(
@@ -6185,7 +6429,10 @@ mod tests {
             "staged mods that stay queued are reused, never prepared again"
         );
         for done in ["cdtweaks", "diablofication", "eet"] {
-            assert!(!plan.next.iter().any(|id| id == done), "{done} must not restart");
+            assert!(
+                !plan.next.iter().any(|id| id == done),
+                "{done} must not restart"
+            );
             assert!(!plan.already_prepared.iter().any(|id| id == done));
         }
     }
@@ -6193,7 +6440,14 @@ mod tests {
     #[test]
     fn a_nothing_installed_mod_left_out_of_finished_would_restart_the_queue() {
         let staged = ids(&["diablofication", "badmod", "later"]);
-        let with_it = plan_skip_resume("badmod", &staged, &ids(&["later"]), &ids(&["diablofication"]), &[]).unwrap();
+        let with_it = plan_skip_resume(
+            "badmod",
+            &staged,
+            &ids(&["later"]),
+            &ids(&["diablofication"]),
+            &[],
+        )
+        .unwrap();
         assert_eq!(with_it.next, ids(&["later"]));
         let without = plan_skip_resume("badmod", &staged, &ids(&["later"]), &[], &[]).unwrap();
         assert_eq!(without.next, ids(&["diablofication", "later"]));
@@ -6208,11 +6462,22 @@ mod tests {
         let mut hint = std::collections::BTreeMap::new();
         hint.insert("demo".to_string(), tp2.clone());
         let prepared = ids(&["demo"]);
-        assert_eq!(hinted_staged_tp2(&prepared, &hint, "demo"), Some(tp2.clone()));
-        assert_eq!(hinted_staged_tp2(&[], &hint, "demo"), None, "not prepared this run");
+        assert_eq!(
+            hinted_staged_tp2(&prepared, &hint, "demo"),
+            Some(tp2.clone())
+        );
+        assert_eq!(
+            hinted_staged_tp2(&[], &hint, "demo"),
+            None,
+            "not prepared this run"
+        );
         assert_eq!(hinted_staged_tp2(&prepared, &hint, "other"), None);
         fs::remove_file(&tp2).unwrap();
-        assert_eq!(hinted_staged_tp2(&prepared, &hint, "demo"), None, "stale hint falls back to prepare");
+        assert_eq!(
+            hinted_staged_tp2(&prepared, &hint, "demo"),
+            None,
+            "stale hint falls back to prepare"
+        );
         let _ = fs::remove_dir_all(dir);
     }
 

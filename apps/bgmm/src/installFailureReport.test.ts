@@ -92,6 +92,21 @@ const uninstall = buildFailureReportPayload({
 assert.match(uninstall.title, /uninstall failure/);
 assert.match(uninstall.body, /already uninstalled/);
 
+const restack = buildFailureReportPayload({
+  kind: "uninstall",
+  modId: "livingclara",
+  modName: "Living Clara",
+  failureKind: "restack",
+  message: "Uninstall of `livingclara` succeeded. Restack reinstalls that failed.",
+  suggestions: [],
+  exitCode: 3,
+  sessionModIds: ["livingclara"],
+  sessionModLabels: ["Living Clara"],
+});
+assert.match(restack.title, /restack failure/);
+assert.doesNotMatch(restack.title, /uninstall failure/);
+assert.match(restack.body, /Uninstall of `livingclara` succeeded/);
+
 const secretPayload = buildFailureReportPayload({
   kind: "install",
   modId: "eet",
