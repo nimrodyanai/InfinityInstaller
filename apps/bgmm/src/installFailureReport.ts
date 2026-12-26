@@ -94,7 +94,12 @@ export function buildFailureReportPayload(
   input: FailureReportInput,
 ): FailureReportPayload {
   const label = input.modName.trim() || input.modId;
-  const action = input.kind === "uninstall" ? "uninstall" : "install";
+  const action =
+    input.failureKind === "restack"
+      ? "restack"
+      : input.kind === "uninstall"
+        ? "uninstall"
+        : "install";
   const exitBit =
     input.exitCode != null && Number.isFinite(input.exitCode)
       ? ` (exit ${input.exitCode})`
