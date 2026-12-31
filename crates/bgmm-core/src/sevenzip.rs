@@ -453,7 +453,7 @@ pub fn source_requires_catalog_sha_only(source: &DownloadSource) -> bool {
         .as_deref()
         .unwrap_or("")
         .to_ascii_lowercase();
-    if archive == "sfx_exe" || archive == "exe" {
+    if matches!(archive.as_str(), "sfx_exe" | "exe" | "rar") {
         return true;
     }
     let name = source
@@ -461,7 +461,7 @@ pub fn source_requires_catalog_sha_only(source: &DownloadSource) -> bool {
         .as_deref()
         .unwrap_or(source.url.as_str())
         .to_ascii_lowercase();
-    name.ends_with(".exe")
+    name.ends_with(".exe") || name.ends_with(".rar")
 }
 
 /// True when prepare should ensure the pinned 7-Zip tool before extract.
@@ -510,7 +510,7 @@ pub fn extract_pe_archive(
 
     let tool = tool.ok_or_else(|| {
         BgmmError::msg(format!(
-            "PE/SFX archive {} requires the catalog-pinned 7-Zip data unpacker (exe was not spawned)",
+            "PE/SFX/RAR archive {} requires the catalog-pinned 7-Zip data unpacker (exe was not spawned)",
             archive.display()
         ))
     })?;
@@ -1275,6 +1275,15 @@ Encrypted = +
             ..sfx.clone()
         };
         assert!(source_requires_catalog_sha_only(&zip));
+        let rar = DownloadSource {
+            archive_type: Some("rar".into()),
+            url: "https://example.invalid/mod.rar".into(),
+            asset_glob: Some("mod.rar".into()),
+            nested_sfx_sha256: None,
+            ..sfx.clone()
+        };
+        assert!(source_requires_catalog_sha_only(&rar));
+        assert!(source_may_need_sevenzip(&rar));
         let plain = DownloadSource {
             archive_type: Some("zip".into()),
             url: "https://example.invalid/mod.zip".into(),

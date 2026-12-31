@@ -12,7 +12,7 @@
     "bio_discovery"
   ],
   "summary": "The Undying (TheUndying). Discovered via BIO public index; pinned from official host.",
-  "version": "2.53",
+  "version": "2.7",
   "supported_games": [
     "BG2EE",
     "EET"
@@ -27,6 +27,11 @@
       "code": "en",
       "weidu_index": 0,
       "label": "English"
+    },
+    {
+      "code": "de",
+      "weidu_index": 1,
+      "label": "German"
     }
   ],
   "links": {
@@ -35,21 +40,33 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Endarire/The-Undying-Mod-for-BG2EE-EET/archive/refs/tags/2.53.zip",
+      "url": "https://github.com/Endarire/The-Undying-Mod-for-BG2EE-EET/releases/download/2.7/The.Undying.2.7.Mod.for.ToB.BG2EE.and.EET.zIp",
       "github_repo": "Endarire/The-Undying-Mod-for-BG2EE-EET",
-      "release_tag": "2.53",
-      "asset_glob": "2.53.zip",
+      "release_tag": "2.7",
+      "asset_glob": "The.Undying.2.7.Mod.for.ToB.BG2EE.and.EET.zIp",
       "archive_type": "zip",
-      "sha256": "3d2863ba98b758fb289bae6f8e611c5a5b440ebcd16f3ee58c988f16dbcf1249",
-      "size_bytes": 3465
+      "sha256": "a450698a50715ca676f347561f0e261de90cae0b3cad8485e8a4dbc779ad3188",
+      "size_bytes": 9103620
     }
   ],
   "label_type": "designated_only",
   "default_phase": "06_joinable_npcs",
   "default_order_weight": 50,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "\"The Undying\" Mod"
+      }
+    },
+    {
+      "designated": 1,
+      "name": {
+        "en": "Harder Enemies"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
-  "prompt_scan": "not_scanned"
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned release tp2."
 }
