@@ -4029,6 +4029,8 @@ function App() {
     );
   }
 
+  const modsToInstall = additionsToInstall();
+
   return (
     <div className="shell">
       {brokenReportOpen && (
@@ -5367,13 +5369,21 @@ function App() {
             Active copy: {activeGame === "BGEE" ? "BG:EE" : "BG2:EE"} ·{" "}
             {activeScan?.path || "(not set)"}
             <br />
-            Will install: {additionsToInstall().join(", ") || "(none)"}
-            <br />
             Will uninstall:{" "}
             {Array.from(
               new Set(uninstallComponents().map((c) => c.mod_id)),
             ).join(", ") || "(none)"}
           </div>
+
+          <details className="order-preview">
+            <summary>
+              Mods installation list ({modsToInstall.length} mod
+              {modsToInstall.length === 1 ? "" : "s"})
+            </summary>
+            <div className="muted small">
+              {modsToInstall.join(", ") || "(none)"}
+            </div>
+          </details>
 
           <label className="field">
             <span>
