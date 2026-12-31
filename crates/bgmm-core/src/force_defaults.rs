@@ -7,6 +7,41 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{HashMap, HashSet};
 
+/// Which components a run force-installs without showing WeiDU's own menus.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ForceDefaults {
+    /// Interactive WeiDU run; nothing is preselected.
+    Off,
+    /// Catalog defaults, leaving out every component that reads input.
+    PromptFree,
+    /// Catalog defaults plus components that read input; WeiDU pauses for the user's answers.
+    IncludePrompting,
+}
+
+impl ForceDefaults {
+    pub fn from_settings(force_default_selections: bool, include_prompting_mods: bool) -> Self {
+        match (force_default_selections, include_prompting_mods) {
+            (false, _) => Self::Off,
+            (true, false) => Self::PromptFree,
+            (true, true) => Self::IncludePrompting,
+        }
+    }
+
+    pub fn enabled(self) -> bool {
+        self != Self::Off
+    }
+
+    pub fn include_prompting(self) -> bool {
+        self == Self::IncludePrompting
+    }
+}
+
+impl From<bool> for ForceDefaults {
+    fn from(force_defaults: bool) -> Self {
+        Self::from_settings(force_defaults, false)
+    }
+}
+
 /// One catalog component row used for default `--force-install-list` resolution.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
 pub struct CatalogComponent {
@@ -22,6 +57,10 @@ pub struct CatalogComponent {
     /// add-on whose main component it leaves out (for example because that one prompts).
     #[serde(default)]
     pub needs_component: Option<u32>,
+    /// Never chosen by force-defaults, with or without prompting components: resets,
+    /// optional extras and components that do not work on this engine.
+    #[serde(default)]
+    pub never_default: bool,
     /// WeiDU SUBCOMPONENT / choice group id when present.
     pub choice_group_id: Option<String>,
     /// `at_most_one` | `exactly_one` when `choice_group_id` is set.
@@ -39,7 +78,7 @@ pub fn exclusive_choice_group_id(c: &CatalogComponent) -> Option<&str> {
 /// Resolve `--force-install-list` components from a parsed catalog component tree.
 ///
 /// Policy (catalog order):
-/// 1. Skip `deprecated` components (WeiDU rejects them).
+/// 1. Skip `deprecated` components (WeiDU rejects them) and `never_default` ones.
 /// 2. Skip components flagged `reads_input` (WeiDU would block on stdin).
 /// 3. For each `at_most_one` / `exactly_one` group pick one live member that does
 ///    not read input: the first `install_by_default` one, else the first one. When
@@ -49,10 +88,25 @@ pub fn exclusive_choice_group_id(c: &CatalogComponent) -> Option<&str> {
 /// 6. No catalog components at all: `[0]`. Components exist but every one is
 ///    deprecated or prompting (or needs one that is): an empty list (nothing safe to force-install).
 pub fn resolve_default_force_components(components: &[CatalogComponent]) -> Vec<u32> {
-    let live: Vec<&CatalogComponent> = components.iter().filter(|c| !c.deprecated).collect();
-    if live.is_empty() {
+    resolve_force_components(components, false)
+}
+
+/// [`resolve_default_force_components`], optionally with components that read input.
+///
+/// With `include_prompting`, step 2 no longer applies: independent prompting components
+/// are kept, and a group whose members all read input picks its first one. A group that
+/// has a prompt-free member still picks that one, so nothing is asked needlessly.
+pub fn resolve_force_components(
+    components: &[CatalogComponent],
+    include_prompting: bool,
+) -> Vec<u32> {
+    if components.iter().all(|c| c.deprecated) {
         return vec![0];
     }
+    let live: Vec<&CatalogComponent> = components
+        .iter()
+        .filter(|c| !c.deprecated && !c.never_default)
+        .collect();
 
     let mut group_pick: HashMap<&str, u32> = HashMap::new();
     for c in &live {
@@ -69,13 +123,20 @@ pub fn resolve_default_force_components(components: &[CatalogComponent]) -> Vec<
             }
         }
     }
+    if include_prompting {
+        for c in &live {
+            if let Some(gid) = exclusive_choice_group_id(c) {
+                group_pick.entry(gid).or_insert(c.designated);
+            }
+        }
+    }
 
     let mut selected: Vec<u32> = Vec::new();
     let mut seen = HashSet::new();
     for c in &live {
         let keep = match exclusive_choice_group_id(c) {
             Some(gid) => group_pick.get(gid) == Some(&c.designated),
-            None => !c.reads_input,
+            None => include_prompting || !c.reads_input,
         };
         if keep && seen.insert(c.designated) {
             selected.push(c.designated);
@@ -147,6 +208,15 @@ pub fn default_selected_prompting(components: &[CatalogComponent]) -> Vec<u32> {
         .collect()
 }
 
+/// Components of `selected` that read input, so the install pauses at them.
+pub fn prompting_among(components: &[CatalogComponent], selected: &[u32]) -> Vec<u32> {
+    components
+        .iter()
+        .filter(|c| c.reads_input && selected.contains(&c.designated))
+        .map(|c| c.designated)
+        .collect()
+}
+
 /// Live components flagged `reads_input` that force-defaults skipped.
 pub fn skipped_prompting_components(components: &[CatalogComponent]) -> Vec<u32> {
     components
@@ -180,6 +250,7 @@ pub fn parse_mod_components(m: &Value) -> Vec<CatalogComponent> {
                         install_by_default: flag("install_by_default"),
                         deprecated: flag("deprecated"),
                         reads_input: flag("reads_input"),
+                        never_default: flag("never_default"),
                         needs_component: c
                             .get("needs_component")
                             .and_then(|v| v.as_u64())
@@ -311,6 +382,45 @@ mod tests {
         let mut d = comp(4, None, "");
         d.deprecated = true;
         assert_eq!(resolve_default_force_components(&[d]), vec![0]);
+    }
+
+    #[test]
+    fn include_prompting_adds_independent_prompts_and_their_add_ons() {
+        let mut add_on = comp(1, None, "");
+        add_on.needs_component = Some(0);
+        let c = vec![prompting(comp(0, None, "")), add_on, comp(2, None, "")];
+        assert_eq!(resolve_force_components(&c, false), vec![2]);
+        assert_eq!(resolve_force_components(&c, true), vec![0, 1, 2]);
+        assert_eq!(prompting_among(&c, &[0, 1, 2]), vec![0]);
+    }
+
+    #[test]
+    fn include_prompting_still_prefers_the_prompt_free_group_member() {
+        let c = vec![
+            prompting(comp(1, Some("a"), "at_most_one")),
+            comp(2, Some("a"), "at_most_one"),
+            prompting(comp(3, Some("b"), "exactly_one")),
+            prompting(comp(4, Some("b"), "exactly_one")),
+        ];
+        assert_eq!(resolve_force_components(&c, true), vec![2, 3]);
+    }
+
+    #[test]
+    fn never_default_is_left_out_in_both_modes() {
+        let mut never = prompting(comp(1, None, ""));
+        never.never_default = true;
+        assert!(resolve_force_components(&[never.clone()], true).is_empty());
+        assert!(resolve_force_components(&[never.clone()], false).is_empty());
+        let c = vec![never, comp(2, None, "")];
+        assert_eq!(resolve_force_components(&c, true), vec![2]);
+    }
+
+    #[test]
+    fn include_prompting_only_counts_while_force_defaults_is_on() {
+        use ForceDefaults::*;
+        assert_eq!(ForceDefaults::from_settings(false, true), Off);
+        assert_eq!(ForceDefaults::from_settings(true, false), PromptFree);
+        assert_eq!(ForceDefaults::from_settings(true, true), IncludePrompting);
     }
 
     #[test]

@@ -136,28 +136,44 @@
       "name": {
         "en": "Mode 1: Randomise with in-game scripts. No items are lost"
       },
-      "reads_input": true
+      "reads_input": true,
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
     },
     {
       "designated": 1200,
       "name": {
         "en": "Mode 1: Randomise with in-game scripts. Some items are lost"
       },
-      "reads_input": true
+      "reads_input": true,
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
     },
     {
       "designated": 1300,
       "name": {
         "en": "Mode 2: Randomise with WeiDU. No items are lost"
       },
-      "reads_input": true
+      "reads_input": true,
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
     },
     {
       "designated": 1400,
       "name": {
         "en": "Mode 2: Randomise with WeiDU. Some items are lost"
       },
-      "reads_input": true
+      "reads_input": true,
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      }
     },
     {
       "designated": 5005,

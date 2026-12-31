@@ -4,6 +4,7 @@ import {
   emptyForceDefaultsNotice,
   FORCE_DEFAULTS_GENERIC_NOTE,
   hasKnownIssues,
+  INCLUDE_PROMPTING_TIP,
   noticeSections,
   noticeSummary,
   startNoticeHost,
@@ -12,6 +13,7 @@ import {
 } from "./forceDefaultsNotice.ts";
 
 const notice: ForceDefaultsNotice = {
+  asks: [],
   skipped: [{ id: "xpexchange", name: "XP Exchange", components: [0, 1] }],
   left_out: [
     { id: "lighting_pack_ee", name: "Lighting Pack EE", components: [200, 201, 202, 203] },
@@ -67,6 +69,22 @@ assert.equal(
     left_out: [{ id: "one", name: "One", components: [7] }],
   })[0].mods[0].detail,
   "component 7",
+);
+
+const asking: ForceDefaultsNotice = {
+  ...emptyForceDefaultsNotice(),
+  asks: [{ id: "aranw", name: "Aran Whitehand", components: [0, 2] }],
+};
+assert.equal(affectedModCount(asking), 1);
+assert.equal(
+  noticeSummary(asking, 3),
+  "Known to be affected: 1 of your 3 selected mods (1 will pause the install to ask you questions).",
+);
+assert.equal(noticeSections(asking)[0].key, "asks");
+assert.equal(noticeSections(asking)[0].mods[0].detail, "components 0, 2");
+assert.equal(
+  INCLUDE_PROMPTING_TIP,
+  "Selecting this option will include mods that require user input during installation. The installation will pause until a response is provided.",
 );
 
 const base: StartNoticeContext = {

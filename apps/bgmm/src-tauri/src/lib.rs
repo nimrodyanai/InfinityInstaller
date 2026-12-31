@@ -28,6 +28,7 @@ use bgmm_core::paths::PortablePaths;
 use bgmm_core::profile::{
     plan_destination_changes, scan_destinations, ChangePlan, ChangeSelection, DestinationScan,
 };
+use bgmm_core::force_defaults::ForceDefaults;
 use bgmm_core::resolve::{
     analyze_selection, install_failure_skip_plan, resolve_conflict_step, ConflictDecision,
     SelectionAnalysis,
@@ -530,9 +531,13 @@ struct RunComponentWeight {
 fn install_run_component_weights(
     mod_ids: Vec<String>,
     force_defaults: Option<bool>,
+    include_prompting: Option<bool>,
 ) -> Result<Vec<RunComponentWeight>, String> {
     let bundle = CatalogBundle::load_embedded().map_err(map_err)?;
-    let force = force_defaults.unwrap_or(true);
+    let force = ForceDefaults::from_settings(
+        force_defaults.unwrap_or(true),
+        include_prompting.unwrap_or(false),
+    );
     Ok(mod_ids
         .into_iter()
         .map(|id| {
@@ -590,7 +595,7 @@ async fn weidu_smoke(
     }
     // Fresh cancel flag for this invoke (UI may set it mid-run via request_install_abort).
     state.install_cancel.store(false, Ordering::SeqCst);
-    let force_defaults = cfg.force_default_selections;
+    let force_defaults = cfg.force_defaults();
     let skip_errored = cfg.skip_errored_mods;
     let paths = state.paths.clone();
     let logger = Arc::clone(&state.logger);
@@ -659,9 +664,12 @@ fn request_install_abort(state: State<'_, AppState>) -> Result<(), String> {
 
 /// Mods Force Default Selections skips, trims or cannot vouch for, for the start-install notice.
 #[tauri::command]
-fn force_defaults_notice(mod_ids: Vec<String>) -> Result<ForceDefaultsNotice, String> {
+fn force_defaults_notice(
+    mod_ids: Vec<String>,
+    include_prompting: Option<bool>,
+) -> Result<ForceDefaultsNotice, String> {
     let bundle = CatalogBundle::load_embedded().map_err(map_err)?;
-    Ok(bundle.force_defaults_notice(&mod_ids))
+    Ok(bundle.force_defaults_notice(&mod_ids, include_prompting.unwrap_or(false)))
 }
 
 /// Prompt dialog state for a UI that (re)loaded after the event fired.

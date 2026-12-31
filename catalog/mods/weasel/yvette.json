@@ -63,7 +63,8 @@
         "BG2EE",
         "EET"
       ],
-      "needs_component": 0
+      "needs_component": 0,
+      "never_default": true
     }
   ],
   "review_status": "catalog_reviewed",

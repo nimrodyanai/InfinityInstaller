@@ -54,7 +54,8 @@
       "name": {
         "en": "Maximum party size extender for IEScript (usable with GemRB only)"
       },
-      "reads_input": true
+      "reads_input": true,
+      "never_default": true
     }
   ],
   "review_status": "catalog_reviewed",

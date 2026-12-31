@@ -1636,7 +1636,8 @@
         "group_id": "sub-21",
         "mode": "at_most_one"
       },
-      "reads_input": true
+      "reads_input": true,
+      "never_default": true
     },
     {
       "designated": 692,
@@ -1649,7 +1650,8 @@
         "group_id": "sub-21",
         "mode": "at_most_one"
       },
-      "reads_input": true
+      "reads_input": true,
+      "never_default": true
     },
     {
       "designated": 693,
@@ -1662,7 +1664,8 @@
         "group_id": "sub-21",
         "mode": "at_most_one"
       },
-      "reads_input": true
+      "reads_input": true,
+      "never_default": true
     },
     {
       "designated": 694,
@@ -1675,7 +1678,8 @@
         "group_id": "sub-21",
         "mode": "at_most_one"
       },
-      "reads_input": true
+      "reads_input": true,
+      "never_default": true
     },
     {
       "designated": 695,
@@ -1688,7 +1692,8 @@
         "group_id": "sub-21",
         "mode": "at_most_one"
       },
-      "reads_input": true
+      "reads_input": true,
+      "never_default": true
     }
   ],
   "review_status": "catalog_reviewed",

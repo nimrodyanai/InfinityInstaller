@@ -21,6 +21,8 @@ import {
 } from "./weiduPrompt";
 import {
   FORCE_DEFAULTS_GENERIC_NOTE,
+  INCLUDE_PROMPTING_LABEL,
+  INCLUDE_PROMPTING_TIP,
   noticeSections,
   noticeSummary,
   startNoticeHost,
@@ -117,6 +119,7 @@ interface AppConfig {
   /** Checked = --force-install-list with catalog/WeiDU defaults. */
   force_default_selections?: boolean;
   /** Checked = auto Skip mod on mod-level install failures and continue. */
+  include_prompting_mods?: boolean;
   skip_errored_mods?: boolean;
   /** Max Active-copy snapshots retained (oldest pruned). */
   snapshot_retention?: number;
@@ -2398,6 +2401,7 @@ function App() {
   }
 
   const forceDefaultsOn = config?.force_default_selections ?? true;
+  const includePrompting = config?.include_prompting_mods ?? false;
   const startNoticeModIds = (() => {
     if (!installWizard) return [] as string[];
     const hasKept = keptInstalledModIds().length > 0;
@@ -2432,6 +2436,7 @@ function App() {
     let cancelled = false;
     invoke<ForceDefaultsNotice>("force_defaults_notice", {
       modIds: startNoticeKey.split("\n"),
+      includePrompting,
     })
       .then((n) => {
         if (!cancelled) setStartNotice(n);
@@ -2442,7 +2447,7 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, [startNoticeKey]);
+  }, [startNoticeKey, includePrompting]);
 
   function renderForceDefaultsNotice() {
     if (!startNoticeKey) return null;
@@ -2777,6 +2782,7 @@ function App() {
         {
           modIds,
           forceDefaults: config?.force_default_selections ?? true,
+          includePrompting: config?.include_prompting_mods ?? false,
         },
       );
       for (const row of weights) {
@@ -5412,6 +5418,25 @@ function App() {
             <span>
               Force Default Selections
               <InfoTip text="Force-installs each mod's catalog defaults: INSTALL_BY_DEFAULT components, one option per exclusive group, and remaining independent components. Deprecated stubs are skipped. Uncheck this box to choose components yourself." />
+            </span>
+          </label>
+
+          <label className="force-default-check">
+            <input
+              type="checkbox"
+              checked={config.include_prompting_mods ?? false}
+              disabled={busy || !(config.force_default_selections ?? true)}
+              onChange={(e) => {
+                const next = {
+                  ...config,
+                  include_prompting_mods: e.target.checked,
+                };
+                void persistConfig(next);
+              }}
+            />
+            <span>
+              {INCLUDE_PROMPTING_LABEL}
+              <InfoTip text={INCLUDE_PROMPTING_TIP} />
             </span>
           </label>
 

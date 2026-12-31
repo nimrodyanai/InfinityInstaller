@@ -15,7 +15,8 @@ use std::time::{Duration, Instant};
 
 const STDOUT_PREFIX: &str = "[weidu:stdout] ";
 const STDERR_PREFIX: &str = "[weidu:stderr] ";
-const RECENT_LINES: usize = 12;
+/// Enough for a ten-option menu with its heading and footnote.
+const RECENT_LINES: usize = 24;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Stream {
@@ -62,6 +63,9 @@ pub struct SuperviseOptions<'a> {
     /// Also the repeat period: after "Keep waiting" the request returns after this much
     /// further silence (restarting from the dismissal), until output, an answer or exit.
     pub stall: Option<Duration>,
+    /// The running component is known to ask questions: also treat numbered menus and
+    /// "enter 1 or 2" style lines near the end of the output as prompts.
+    pub expects_input: bool,
     /// How long to keep draining output after a kill before giving up on readers.
     pub kill_drain: Duration,
 }
@@ -74,6 +78,7 @@ impl Default for SuperviseOptions<'_> {
             partial_flush: Duration::from_millis(500),
             prompt_quiet: None,
             stall: None,
+            expects_input: false,
             kill_drain: Duration::from_millis(1500),
         }
     }
@@ -172,6 +177,40 @@ pub fn looks_like_input_prompt(line: &str) -> bool {
         return true;
     }
     text.ends_with(':') || text.ends_with('?')
+}
+
+/// Menu option (`[2] No`, `2) No`, `2. No`) or an instruction to enter something.
+fn looks_like_menu_line(line: &str) -> bool {
+    let text = strip_stream_prefix(line).trim();
+    let lower = text.to_ascii_lowercase();
+    if ["please enter", "please input", "please select", "please choose", "confirm by"]
+        .iter()
+        .any(|key| lower.contains(key))
+    {
+        return true;
+    }
+    let rest = text.strip_prefix(['[', '(']).unwrap_or(text);
+    let after = rest.trim_start_matches(|c: char| c.is_ascii_digit());
+    let digits = rest.len() - after.len();
+    (1..=2).contains(&digits)
+        && after
+            .strip_prefix([']', ')', '.'])
+            .is_some_and(|label| label.starts_with(' '))
+}
+
+/// Whether the output stopped at a question. `expects_input` widens the check to menus and
+/// to the last few lines, because a footnote may follow the question.
+fn stopped_at_prompt(recent: &[String], expects_input: bool) -> bool {
+    let Some(last) = recent.last().filter(|l| !l.is_empty()) else {
+        return false;
+    };
+    looks_like_input_prompt(last)
+        || (expects_input
+            && recent
+                .iter()
+                .rev()
+                .take(3)
+                .any(|l| looks_like_input_prompt(l) || looks_like_menu_line(l)))
 }
 
 /// Parse a neutral/default answer out of a prompt line, e.g. `neutral=0.0` -> `0.0`.
@@ -432,9 +471,8 @@ pub fn supervise_child<S: SuperviseSink>(
                     }
                     snoozed_at = None;
                     raised_seq = Some(st.out_seq);
-                    let prompt_like = !last_text.is_empty()
-                        && opts.prompt_quiet.is_some()
-                        && looks_like_input_prompt(&last_text);
+                    let prompt_like = opts.prompt_quiet.is_some()
+                        && stopped_at_prompt(&st.recent, opts.expects_input);
                     st.sink.prompt(PromptRequest {
                         kind: if prompt_like {
                             PromptKind::Prompt
@@ -448,9 +486,8 @@ pub fn supervise_child<S: SuperviseSink>(
                     continue;
                 }
                 let prompt_like = !answered
-                    && !last_text.is_empty()
                     && opts.prompt_quiet.is_some_and(|q| silent >= q)
-                    && looks_like_input_prompt(&last_text);
+                    && stopped_at_prompt(&st.recent, opts.expects_input);
                 let stalled = !answered && opts.stall.is_some_and(|s| silent >= s);
                 if prompt_like || stalled {
                     raised_seq = Some(st.out_seq);
@@ -547,6 +584,30 @@ impl<S: SuperviseSink> State<'_, S> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn known_asking_mods_stop_at_menus_and_footnotes() {
+        let lines = |v: &[&str]| v.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        for prompt in [
+            &["Install Hoodless Avatar?", "", "[1] Yes", "[2] No"][..],
+            &["Patch existing save games:", "1. No.", "2. Yes."],
+            &["Choose 1 or 2 and confirm by \"enter\""],
+            &["PLEASE ENTER  1 OR 2"],
+            &["Please input the hotkey", "NOTE: the hotkey MUST be only one letter"],
+            &["[0] 1000 days between spawnings", "", "Note: Game default is approximately 16 hours."],
+        ] {
+            assert!(stopped_at_prompt(&lines(prompt), true), "{prompt:?}");
+        }
+        for busy in [
+            &["Copying and patching 12 files ..."][..],
+            &["Compiling 1 dialogue file ...", "2.5 MB written", "[aranw/dlg/a.d] parsed"],
+            &[],
+        ] {
+            assert!(!stopped_at_prompt(&lines(busy), true), "{busy:?}");
+        }
+        // Other mods keep the stricter check on the last line only.
+        assert!(!stopped_at_prompt(&lines(&["1) Yes", "2) No"]), false));
+    }
     use std::io::Write;
     use std::process::Stdio;
     use std::sync::Arc;

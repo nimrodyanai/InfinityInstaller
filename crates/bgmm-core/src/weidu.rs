@@ -18,11 +18,13 @@ use std::time::{Duration, Instant};
 use serde::{Deserialize, Serialize};
 
 use crate::catalog::{
-    exactly_one_all_prompt_groups, skipped_prompting_components, CatalogBundle, ModLanguage,
+    exactly_one_all_prompt_groups, prompting_among, skipped_prompting_components,
+    CatalogBundle, ModLanguage,
 };
 use crate::config::AppConfig;
 use crate::download::{self, PrepareResult, PrepareStep};
 use crate::error::{BgmmError, Result};
+use crate::force_defaults::ForceDefaults;
 use crate::game::{
     assert_not_original, require_originals_for_live_install, sod_dlc_zip_present, sod_movie_merged,
     SourcePaths,
@@ -127,6 +129,10 @@ pub type WeiduPromptSink = Arc<dyn Fn(Option<&WeiduPromptEvent>) + Send + Sync>;
 
 /// How long output must stop at a prompt-looking line before the UI is asked.
 pub const WEIDU_PROMPT_QUIET: Duration = Duration::from_secs(4);
+
+/// Shorter stall period for a mod known to ask questions: its prompt text may not look like
+/// one. The "0 = off" watchdog setting still wins.
+pub const WEIDU_EXPECTED_INPUT_STALL: Duration = Duration::from_secs(60);
 
 /// Holds the active WeiDU child stdin so the UI can answer prompts, plus the
 /// hooks that surface unanswered prompts.
@@ -586,6 +592,9 @@ pub struct WeiduBatch {
     /// Isolated processes set this so WeiDU runs only that one component.
     #[serde(default)]
     pub pass_component_list: bool,
+    /// Force-installs a component that reads input, so a quiet spell is probably a question.
+    #[serde(default)]
+    pub expects_input: bool,
 }
 
 impl WeiduBatch {
@@ -2184,8 +2193,10 @@ pub fn plan_smoke_install(
     game_dir: &Path,
     mod_ids: &[String],
     preferred_language: &str,
-    force_defaults: bool,
+    force_defaults: impl Into<ForceDefaults>,
 ) -> Result<WeiduPlan> {
+    let mode = force_defaults.into();
+    let force_defaults = mode.enabled();
     require_originals_for_live_install(game_dir, sources)?;
     assert_not_original(game_dir, sources)?;
     assert_configured_clone(game_dir, sources)?;
@@ -2239,20 +2250,28 @@ pub fn plan_smoke_install(
             .unwrap_or_default();
         let defaults = catalog
             .as_ref()
-            .map(|c| c.default_force_components(id))
+            .map(|c| c.force_components(id, mode))
             .unwrap_or_else(|| vec![0]);
         let mut batch = smoke_batch_for(id, preferred_language, &langs, &defaults, force_defaults);
         if force_defaults {
             if let Some(c) = catalog.as_ref() {
                 let comps = c.components_for(id);
-                let skipped = skipped_prompting_components(&comps);
+                let asking = prompting_among(&comps, &batch.components);
+                batch.expects_input = !asking.is_empty();
+                if batch.expects_input {
+                    notes.push(format!(
+                        "mod `{id}`: component(s) {asking:?} ask questions; the install pauses until you answer."
+                    ));
+                }
+                let mut skipped = skipped_prompting_components(&comps);
+                skipped.retain(|c| !asking.contains(c));
                 if !skipped.is_empty() {
                     notes.push(format!(
                         "mod `{id}`: force-defaults skips component(s) {skipped:?} that read stdin (reads_input)."
                     ));
                 }
                 let stuck = exactly_one_all_prompt_groups(&comps);
-                if !stuck.is_empty() {
+                if !stuck.is_empty() && !mode.include_prompting() {
                     notes.push(format!(
                         "mod `{id}`: exactly_one group(s) {stuck:?} have only prompting members; none selected."
                     ));
@@ -2376,6 +2395,7 @@ fn smoke_batch_for(
         extra_args: Vec::new(),
         isolate_components: false,
         pass_component_list: force_defaults,
+        expects_input: false,
     }
 }
 
@@ -3119,7 +3139,13 @@ pub fn run_plan(
                 cancel,
                 prompt_quiet: (batch.force_install && stdin_slot.is_some())
                     .then_some(WEIDU_PROMPT_QUIET),
-                stall: stdin_slot.and_then(|slot| slot.stall_timeout()),
+                stall: stdin_slot
+                    .and_then(|slot| slot.stall_timeout())
+                    .map(|stall| match batch.expects_input {
+                        true => stall.min(WEIDU_EXPECTED_INPUT_STALL),
+                        false => stall,
+                    }),
+                expects_input: batch.expects_input,
                 ..SuperviseOptions::default()
             };
             let supervised = supervise_child(&mut child, &opts, &mut sink);
@@ -3633,7 +3659,7 @@ pub fn install_mods(
     preferred_language: &str,
     logger: &Logger,
     dry_run: bool,
-    force_defaults: bool,
+    force_defaults: impl Into<ForceDefaults>,
     skip_errored: bool,
     on_line: Option<&WeiduLineFn>,
     stdin_slot: Option<&WeiduStdinSlot>,
@@ -3667,7 +3693,7 @@ pub fn install_mods_resuming(
     preferred_language: &str,
     logger: &Logger,
     dry_run: bool,
-    force_defaults: bool,
+    force_defaults: impl Into<ForceDefaults>,
     skip_errored: bool,
     already_prepared_mod_ids: &[String],
     on_line: Option<&WeiduLineFn>,
@@ -3682,7 +3708,7 @@ pub fn install_mods_resuming(
         preferred_language,
         logger,
         dry_run,
-        force_defaults,
+        force_defaults.into(),
         skip_errored,
         already_prepared_mod_ids,
         on_line,
@@ -3702,7 +3728,7 @@ fn install_mods_run(
     preferred_language: &str,
     logger: &Logger,
     dry_run: bool,
-    force_defaults: bool,
+    force_defaults: ForceDefaults,
     skip_errored: bool,
     already_prepared_mod_ids: &[String],
     on_line: Option<&WeiduLineFn>,
@@ -3937,7 +3963,7 @@ fn install_mods_once(
     preferred_language: &str,
     logger: &Logger,
     dry_run: bool,
-    force_defaults: bool,
+    force_defaults: ForceDefaults,
     already_prepared_mod_ids: &[String],
     session_installed: &[String],
     staged_hint: &mut std::collections::BTreeMap<String, PathBuf>,
@@ -4176,9 +4202,11 @@ fn install_mods_once(
     }
 
     emit(&format!(
-        "Install starting: {} mod(s) → {} (force_defaults={force_defaults})",
+        "Install starting: {} mod(s) → {} (force_defaults={}, include_prompting={})",
         mod_ids.len(),
-        game_dir.display()
+        game_dir.display(),
+        force_defaults.enabled(),
+        force_defaults.include_prompting()
     ));
 
     // Order first so prepare + WeiDU follow the same sequence and remaining ids
@@ -5015,6 +5043,7 @@ mod tests {
                     extra_args: Vec::new(),
                     isolate_components: false,
                     pass_component_list: true,
+                    expects_input: false,
                 },
                 WeiduBatch {
                     mod_id: "second".into(),
@@ -5026,6 +5055,7 @@ mod tests {
                     extra_args: Vec::new(),
                     isolate_components: false,
                     pass_component_list: true,
+                    expects_input: false,
                 },
             ],
             commands: vec!["cmd1".into(), "cmd2".into()],
@@ -5338,6 +5368,32 @@ ERROR Re-Installing [NPC_TWEAK\\NPC_TWEAK.TP2] component 1\n\
         )
         .unwrap();
         assert!(!interactive.commands[0].contains("--force-install-list"));
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn plan_includes_mods_that_ask_only_when_the_option_is_on() {
+        let base = temp_dir().join(format!("bgmm-weidu-asks-{}", uuid::Uuid::new_v4()));
+        let clone = base.join("clone");
+        fs::create_dir_all(base.join("original")).unwrap();
+        fs::create_dir_all(&clone).unwrap();
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let sources = SourcePaths {
+            bgee_original: Some(base.join("original")),
+            bgee_clone: Some(clone.clone()),
+            ..SourcePaths::default()
+        };
+        let plan = |mode: ForceDefaults| {
+            plan_smoke_install(&paths, &sources, &clone, &["c4gas".into()], "en", mode).unwrap()
+        };
+        let on = plan(ForceDefaults::IncludePrompting);
+        assert_eq!(on.batches[0].components, vec![1]);
+        assert!(on.batches[0].expects_input);
+        assert!(on.notes.iter().any(|n| n.contains("pauses until you answer")));
+        let off = plan(ForceDefaults::PromptFree);
+        assert!(off.batches[0].components.is_empty());
+        assert!(!off.batches[0].expects_input);
         let _ = fs::remove_dir_all(base);
     }
 
@@ -6562,6 +6618,7 @@ ERROR Re-Installing [NPC_TWEAK\\NPC_TWEAK.TP2] component 1\n\
             extra_args: Vec::new(),
             isolate_components: false,
             pass_component_list: true,
+            expects_input: false,
         };
         let plan = WeiduPlan {
             game_dir: root.clone(),
@@ -6807,6 +6864,7 @@ ERROR Re-Installing [NPC_TWEAK\\NPC_TWEAK.TP2] component 1\n\
             extra_args: Vec::new(),
             isolate_components: false,
             pass_component_list: true,
+            expects_input: false,
         };
         let split = expand_isolated_batches(vec![batch], Some(&catalog));
         assert_eq!(split.len(), defaults.len());
@@ -6834,6 +6892,7 @@ ERROR Re-Installing [NPC_TWEAK\\NPC_TWEAK.TP2] component 1\n\
             extra_args: Vec::new(),
             isolate_components: false,
             pass_component_list: false,
+            expects_input: false,
         };
         let split = expand_isolated_batches(vec![batch], Some(&catalog));
         assert!(split.len() > 1);
@@ -6860,6 +6919,7 @@ ERROR Re-Installing [NPC_TWEAK\\NPC_TWEAK.TP2] component 1\n\
                 extra_args: Vec::new(),
                 isolate_components: true,
                 pass_component_list: true,
+                expects_input: false,
             },
             WeiduBatch {
                 mod_id: "multikits".into(),
@@ -6871,6 +6931,7 @@ ERROR Re-Installing [NPC_TWEAK\\NPC_TWEAK.TP2] component 1\n\
                 extra_args: Vec::new(),
                 isolate_components: true,
                 pass_component_list: true,
+                expects_input: false,
             },
             WeiduBatch {
                 mod_id: "eet".into(),
@@ -6882,6 +6943,7 @@ ERROR Re-Installing [NPC_TWEAK\\NPC_TWEAK.TP2] component 1\n\
                 extra_args: Vec::new(),
                 isolate_components: false,
                 pass_component_list: true,
+                expects_input: false,
             },
         ];
         assert_eq!(

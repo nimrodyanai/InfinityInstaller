@@ -25,6 +25,10 @@ pub struct AppConfig {
     /// components; deprecated skipped). When false, WeiDU runs interactively (answers via Logs UI).
     #[serde(default = "default_force_default_selections")]
     pub force_default_selections: bool,
+    /// With Force Default Selections on, also install components that read input. WeiDU
+    /// then pauses at each question until the user answers. Off by default.
+    #[serde(default)]
+    pub include_prompting_mods: bool,
     /// When true, a mod-level install failure auto-chooses Skip mod and continues.
     /// Installer-level stops (missing WeiDU, lost Active copy, disk, Abort) still pause.
     #[serde(default = "default_skip_errored_mods")]
@@ -59,6 +63,7 @@ impl Default for AppConfig {
             active_clone_game: Some("BG2EE".into()),
             preferred_install_language: default_preferred_install_language(),
             force_default_selections: default_force_default_selections(),
+            include_prompting_mods: false,
             skip_errored_mods: default_skip_errored_mods(),
             snapshot_retention: default_snapshot_retention(),
             night_mode: default_night_mode(),
@@ -70,6 +75,14 @@ impl Default for AppConfig {
 }
 
 impl AppConfig {
+    /// Component selection mode from the two install checkboxes.
+    pub fn force_defaults(&self) -> crate::force_defaults::ForceDefaults {
+        crate::force_defaults::ForceDefaults::from_settings(
+            self.force_default_selections,
+            self.include_prompting_mods,
+        )
+    }
+
     pub fn load(paths: &PortablePaths) -> Result<Self> {
         let file = paths.config_file();
         if !file.is_file() {
@@ -186,10 +199,12 @@ mod tests {
         let cfg = AppConfig::default();
         assert!(cfg.night_mode);
         assert!(!cfg.skip_errored_mods);
+        assert!(!cfg.include_prompting_mods);
 
         let parsed: AppConfig = serde_json::from_str(r#"{"schema_version":1}"#).unwrap();
         assert!(parsed.night_mode);
         assert!(!parsed.skip_errored_mods);
+        assert!(!parsed.include_prompting_mods);
     }
 
     #[test]

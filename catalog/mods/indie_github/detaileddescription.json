@@ -54,7 +54,8 @@
       "name": {
         "en": "测试"
       },
-      "reads_input": true
+      "reads_input": true,
+      "never_default": true
     },
     {
       "designated": 1,

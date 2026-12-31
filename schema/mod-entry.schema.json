@@ -209,6 +209,10 @@
           "minimum": 0,
           "description": "DESIGNATED number of the component of the same mod that this one requires. Force Default Selections leaves an add-on out when its main component is not selected."
         },
+        "never_default": {
+          "type": "boolean",
+          "description": "Force Default Selections never picks this component, even with \"Include mods that ask questions\" on: a reset, an optional extra such as a portrait picker, an alternative version, or a component that does not work on the Enhanced Edition engine."
+        },
         "choice_group": {
           "type": "object",
           "additionalProperties": false,
