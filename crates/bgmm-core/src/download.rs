@@ -684,6 +684,12 @@ pub fn looks_like_html_or_challenge(prefix: &[u8]) -> bool {
     if trimmed.starts_with("<!doctype html") || trimmed.starts_with("<html") {
         return true;
     }
+    looks_like_bot_challenge(prefix)
+}
+
+/// Detect a bot-check page specifically, as opposed to any other HTML page.
+pub fn looks_like_bot_challenge(prefix: &[u8]) -> bool {
+    let lower = String::from_utf8_lossy(prefix).to_ascii_lowercase();
     if lower.contains("<title>one moment, please") {
         return true;
     }

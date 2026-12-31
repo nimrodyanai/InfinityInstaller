@@ -24,6 +24,8 @@ use crate::paths::PortablePaths;
 const CACHE_SCHEMA: u32 = 1;
 const CACHE_TTL_SECS: u64 = 24 * 60 * 60;
 const PROBE_TIMEOUT_MS: u64 = 8_000;
+/// Enough of an HTML page to reach the markers that identify a bot check.
+const SNIFF_BYTES: u64 = 16 * 1024;
 const PER_HOST_GAP_MS: u64 = 120;
 const USER_AGENT: &str =
     "InfinityInstaller/0.1 (+https://github.com/nimrodyanai/InfinityInstaller; link-health)";
@@ -258,11 +260,19 @@ fn content_type_is_html(ct: Option<&str>) -> bool {
 }
 
 fn sniff_body_status(status: u16, prefix: &[u8], via: &str) -> (LinkStatus, String) {
+    // A bot check says nothing about the link itself, and the host may answer
+    // normally later, so it must not hide the mod.
+    if crate::download::looks_like_bot_challenge(prefix) {
+        return (
+            LinkStatus::Unknown,
+            format!("HTTP {status}: host bot-check challenge — not treated as broken ({via})"),
+        );
+    }
     if crate::download::looks_like_html_or_challenge(prefix) {
         return (
             LinkStatus::Broken,
             format!(
-                "HTTP {status}: HTML challenge/interstitial (host/WAF) — not a direct archive ({via})"
+                "HTTP {status}: HTML page, not a direct archive ({via})"
             ),
         );
     }
@@ -294,18 +304,10 @@ pub fn probe_url(url: &str) -> (LinkStatus, Option<u16>, String) {
         Ok(resp) => {
             let status = resp.status();
             let ct = resp.header("Content-Type").map(|s| s.to_string());
-            if content_type_is_html(ct.as_deref()) {
-                return (
-                    LinkStatus::Broken,
-                    Some(status),
-                    format!(
-                        "HTTP {status}: Content-Type text/html (likely host/WAF challenge, not archive)"
-                    ),
-                );
-            }
             let (st, detail) = classify_http(status);
             // Non-HTML Content-Type on 2xx/3xx is a positive signal; skip body sniff
             // for clear binary types to keep probes light.
+            // HTML falls through to the GET, whose body tells a bot check from a page.
             if matches!(st, LinkStatus::Ok) {
                 if let Some(ref ct) = ct {
                     let lower = ct.to_ascii_lowercase();
@@ -353,21 +355,16 @@ pub fn probe_url(url: &str) -> (LinkStatus, Option<u16>, String) {
         Ok(resp) => {
             let status = resp.status();
             let ct = resp.header("Content-Type").map(|s| s.to_string());
-            let mut reader = resp.into_reader();
-            let mut buf = [0u8; 1024];
-            let n = reader.read(&mut buf).unwrap_or(0);
-            if content_type_is_html(ct.as_deref())
-                || crate::download::looks_like_html_or_challenge(&buf[..n])
-            {
+            let mut buf = Vec::new();
+            let _ = resp.into_reader().take(SNIFF_BYTES).read_to_end(&mut buf);
+            let (st, detail) = sniff_body_status(status, &buf, "range GET");
+            if matches!(st, LinkStatus::Ok) && content_type_is_html(ct.as_deref()) {
                 return (
                     LinkStatus::Broken,
                     Some(status),
-                    format!(
-                        "HTTP {status}: HTML challenge/interstitial (host/WAF) — not a direct archive (range GET)"
-                    ),
+                    format!("HTTP {status}: HTML page, not a direct archive (range GET)"),
                 );
             }
-            let (st, detail) = sniff_body_status(status, &buf[..n], "range GET");
             (st, Some(status), detail)
         }
         Err(ureq::Error::Status(code, _)) => {
@@ -747,11 +744,14 @@ mod tests {
     }
 
     #[test]
-    fn sniff_marks_cloudflare_html_broken() {
+    fn sniff_keeps_bot_check_unknown_and_marks_other_html_broken() {
         let html = b"<!DOCTYPE html><html><title>One moment, please...</title></html>";
         let (st, detail) = sniff_body_status(200, html, "test");
-        assert_eq!(st, LinkStatus::Broken);
+        assert_eq!(st, LinkStatus::Unknown);
         assert!(detail.to_ascii_lowercase().contains("challenge"));
+
+        let page = b"<!DOCTYPE html><html><title>Mod page</title></html>";
+        assert_eq!(sniff_body_status(200, page, "test").0, LinkStatus::Broken);
 
         let zip = b"PK\x03\x04rest-of-zip";
         let (st2, detail2) = sniff_body_status(200, zip, "test");
