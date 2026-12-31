@@ -98,6 +98,8 @@ def archive_type_for(name_or_url: str) -> str:
         return "iemod"
     if lower.endswith(".7z"):
         return "7z"
+    if lower.endswith(".rar"):
+        return "rar"
     if lower.endswith(".tar.gz") or lower.endswith(".tgz"):
         return "tar_gz"
     if lower.endswith(".exe"):

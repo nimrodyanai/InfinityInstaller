@@ -1362,14 +1362,14 @@ mod tests {
         let notice = bundle.force_defaults_notice(&ids(&[
             "xpexchange",
             "lighting_pack_ee",
-            "cdb",
+            "amwimoen",
             "eet",
             "not-in-catalog",
         ]), false);
         let names = |v: &[ForceDefaultsNoticeMod]| v.iter().map(|m| m.id.clone()).collect::<Vec<_>>();
         assert_eq!(names(&notice.skipped), ["xpexchange"]);
         assert_eq!(names(&notice.left_out), ["lighting_pack_ee"]);
-        assert_eq!(names(&notice.unscanned), ["cdb"]);
+        assert_eq!(names(&notice.unscanned), ["amwimoen"]);
         assert!(!notice.skipped[0].name.is_empty());
         assert!(notice.left_out[0].components.contains(&200));
     }
@@ -1416,7 +1416,7 @@ mod tests {
     }
 
     #[test]
-    fn force_defaults_notice_lists_exactly_the_six_unscanned_mods_in_the_catalog() {
+    fn force_defaults_notice_lists_exactly_the_unscanned_mods_in_the_catalog() {
         let bundle = CatalogBundle::load_embedded().unwrap();
         let all: Vec<String> = bundle
             .mods
@@ -1430,10 +1430,7 @@ mod tests {
             .map(|m| m.id)
             .collect();
         unscanned.sort();
-        assert_eq!(
-            unscanned,
-            ["amwimoen", "animate_dead_now", "cdb", "lca", "theundying", "vvebg"]
-        );
+        assert_eq!(unscanned, ["amwimoen", "lca"]);
     }
 
     #[test]

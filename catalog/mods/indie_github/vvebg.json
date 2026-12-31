@@ -35,21 +35,27 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/ColossusChang/VoicesVoicesExtravaganza/archive/refs/tags/v1.1.zip",
+      "url": "https://github.com/ColossusChang/VoicesVoicesExtravaganza/releases/download/v1.1/VoicesVoicesExtravaganza.zip",
       "github_repo": "ColossusChang/VoicesVoicesExtravaganza",
       "release_tag": "v1.1",
-      "asset_glob": "v1.1.zip",
+      "asset_glob": "VoicesVoicesExtravaganza.zip",
       "archive_type": "zip",
-      "sha256": "af5e89fbdc2a4db4373963745e0603faee9992a5ed84ee7ceb52b5be056ff4bd",
-      "size_bytes": 2432
+      "sha256": "c4bb968a7a81b1b93064afbde2580252d61ebfff05452c112e3d5c5f42d983d6",
+      "size_bytes": 1025633377
     }
   ],
   "label_type": "designated_only",
   "default_phase": "05_quests_encounters",
   "default_order_weight": 50,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Add Character Sounds for BG"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
-  "prompt_scan": "not_scanned"
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned release tp2."
 }

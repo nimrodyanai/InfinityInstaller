@@ -4929,7 +4929,14 @@
       "authors": [
         "Endarire"
       ],
-      "components": [],
+      "components": [
+        {
+          "designated": 0,
+          "name": {
+            "en": "Animate Dead Now"
+          }
+        }
+      ],
       "default_order_weight": 50,
       "default_phase": "05_quests_encounters",
       "id": "animate_dead_now",
@@ -4945,22 +4952,21 @@
         "homepage": "https://github.com/Endarire/Animate-Dead-Now"
       },
       "name": "Animate Dead Now",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned release tp2.",
       "primary_category": "quest_expansion",
-      "prompt_scan": "not_scanned",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "zip",
-          "asset_glob": "June-21-2023.zip",
+          "archive_type": "rar",
+          "asset_glob": "Animate.Dead.Now.6.21.23.rar",
           "github_repo": "Endarire/Animate-Dead-Now",
           "kind": "github_release",
           "release_tag": "June-21-2023",
-          "sha256": "5460f722732aab9d1ce7a145535ce5dfac9eeafc02ab79e228ada6f237e90842",
-          "size_bytes": 445,
-          "url": "https://github.com/Endarire/Animate-Dead-Now/archive/refs/tags/June-21-2023.zip"
+          "sha256": "f6bc059249ac9304f5fc294b06375ba434ee3e560a7df87a5ac97e41947a8635",
+          "size_bytes": 14806807,
+          "url": "https://github.com/Endarire/Animate-Dead-Now/releases/download/June-21-2023/Animate.Dead.Now.6.21.23.rar"
         }
       ],
       "summary": "Animate Dead Now (Animate Dead Now). Discovered via BIO public index; pinned from official host.",
@@ -18728,15 +18734,23 @@
       "authors": [
         "Cocrane"
       ],
-      "components": [],
+      "components": [
+        {
+          "designated": 0,
+          "name": {
+            "en": "Installation du mod <Le champion de Bhaal>"
+          },
+          "reads_input": true
+        }
+      ],
       "default_order_weight": 50,
       "default_phase": "06_joinable_npcs",
       "id": "cdb",
       "label_type": "designated_only",
       "languages": [
         {
-          "code": "en",
-          "label": "English",
+          "code": "fr",
+          "label": "Francais",
           "weidu_index": 0
         }
       ],
@@ -18744,22 +18758,21 @@
         "homepage": "https://github.com/Cocrane/Le_champion_de_Bhaal"
       },
       "name": "Le champion de Bhaal",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned release tp2.",
       "primary_category": "npc_joinable",
-      "prompt_scan": "not_scanned",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "zip",
-          "asset_glob": "V1.1.1.zip",
+          "archive_type": "rar",
+          "asset_glob": "CDB.rar",
           "github_repo": "Cocrane/Le_champion_de_Bhaal",
           "kind": "github_release",
           "release_tag": "V1.1.1",
-          "sha256": "90e43eaf7f74bcc02d6836edf7fa7285ad9fe757584838c604d081e47ea37998",
-          "size_bytes": 421,
-          "url": "https://github.com/Cocrane/Le_champion_de_Bhaal/archive/refs/tags/V1.1.1.zip"
+          "sha256": "24c5e2a89fb396dcfa7a76c22325e4ffc234b005c9d33d55175cdc672b5ae5e5",
+          "size_bytes": 91927087,
+          "url": "https://github.com/Cocrane/Le_champion_de_Bhaal/releases/download/V1.1.1/CDB.rar"
         }
       ],
       "summary": "Le champion de Bhaal (SETUP_CDB). Discovered via BIO public index; pinned from official host.",
@@ -54402,13 +54415,13 @@
       "sources": [
         {
           "archive_type": "zip",
-          "asset_glob": "Jarnip-main.v2.6.0.zip",
+          "asset_glob": "Jarnip-main-v2.6.zip",
           "github_repo": "Carsomyr6/Jarnip",
           "kind": "github_release",
           "release_tag": "v2.6.0",
-          "sha256": "488389bef2696ae91e6690f5cb17d4284e644768cef65507a081ef84a483efa6",
-          "size_bytes": 1345680,
-          "url": "https://github.com/Carsomyr6/Jarnip/releases/download/v2.6.0/Jarnip-main.v2.6.0.zip"
+          "sha256": "22405c3ba73dfadcfeeb5753c2c91d93f5ee4252aea760f6f15bc43211641373",
+          "size_bytes": 1345200,
+          "url": "https://github.com/Carsomyr6/Jarnip/releases/download/v2.6.0/Jarnip-main-v2.6.zip"
         }
       ],
       "summary": "Jarnip (jarnip). Discovered via BIO public index; pinned from official host.",
@@ -60402,13 +60415,30 @@
           }
         },
         {
+          "choice_group": {
+            "group_id": "sub-158",
+            "mode": "at_most_one"
+          },
           "designated": 1,
+          "group": "Optional BG2 Style Portrait for Clara",
           "label": "LivingClara-BG2_Style_Portrait",
           "name": {
-            "en": "Optional BG2 Style Portrait for Clara"
+            "en": "Change only Clara's portrait after rescue"
           },
-          "never_default": true,
-          "reads_input": true
+          "never_default": true
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-158",
+            "mode": "at_most_one"
+          },
+          "designated": 2,
+          "group": "Optional BG2 Style Portrait for Clara",
+          "label": "LivingClara-BG2_Style_Portrait_All",
+          "name": {
+            "en": "Change all of Clara's portraits"
+          },
+          "never_default": true
         }
       ],
       "default_order_weight": 50,
@@ -60434,13 +60464,13 @@
       "sources": [
         {
           "archive_type": "iemod",
-          "asset_glob": "LivingClara-Version_1.6.8.iemod",
+          "asset_glob": "LivingClara-Version_1.7.2.iemod",
           "github_repo": "trow/LivingClara",
           "kind": "github_release",
-          "release_tag": "v1.6.8",
-          "sha256": "9d85ae1e24f0439b066b58ca6ef1589bdcff669d984784a70cd8aac645e74fa1",
-          "size_bytes": 5732862,
-          "url": "https://github.com/trow/LivingClara/releases/download/v1.6.8/LivingClara-Version_1.6.8.iemod"
+          "release_tag": "v1.7.2",
+          "sha256": "f73fdc45c01531e8a7d83e58de876f02cefd0207878f85169da661fe94e60f8f",
+          "size_bytes": 5733276,
+          "url": "https://github.com/trow/LivingClara/releases/download/v1.7.2/LivingClara-Version_1.7.2.iemod"
         }
       ],
       "summary": "Living Clara (LivingClara). Discovered via BIO public index; pinned from official host.",
@@ -60458,7 +60488,7 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v1.6.8"
+      "version": "v1.7.2"
     },
     {
       "authors": [
@@ -88640,7 +88670,20 @@
       "authors": [
         "Endarire"
       ],
-      "components": [],
+      "components": [
+        {
+          "designated": 0,
+          "name": {
+            "en": "\"The Undying\" Mod"
+          }
+        },
+        {
+          "designated": 1,
+          "name": {
+            "en": "Harder Enemies"
+          }
+        }
+      ],
       "default_order_weight": 50,
       "default_phase": "06_joinable_npcs",
       "id": "theundying",
@@ -88650,28 +88693,32 @@
           "code": "en",
           "label": "English",
           "weidu_index": 0
+        },
+        {
+          "code": "de",
+          "label": "German",
+          "weidu_index": 1
         }
       ],
       "links": {
         "homepage": "https://github.com/Endarire/The-Undying-Mod-for-BG2EE-EET"
       },
       "name": "The Undying",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned release tp2.",
       "primary_category": "npc_joinable",
-      "prompt_scan": "not_scanned",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
           "archive_type": "zip",
-          "asset_glob": "2.53.zip",
+          "asset_glob": "The.Undying.2.7.Mod.for.ToB.BG2EE.and.EET.zIp",
           "github_repo": "Endarire/The-Undying-Mod-for-BG2EE-EET",
           "kind": "github_release",
-          "release_tag": "2.53",
-          "sha256": "3d2863ba98b758fb289bae6f8e611c5a5b440ebcd16f3ee58c988f16dbcf1249",
-          "size_bytes": 3465,
-          "url": "https://github.com/Endarire/The-Undying-Mod-for-BG2EE-EET/archive/refs/tags/2.53.zip"
+          "release_tag": "2.7",
+          "sha256": "a450698a50715ca676f347561f0e261de90cae0b3cad8485e8a4dbc779ad3188",
+          "size_bytes": 9103620,
+          "url": "https://github.com/Endarire/The-Undying-Mod-for-BG2EE-EET/releases/download/2.7/The.Undying.2.7.Mod.for.ToB.BG2EE.and.EET.zIp"
         }
       ],
       "summary": "The Undying (TheUndying). Discovered via BIO public index; pinned from official host.",
@@ -88689,7 +88736,7 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "2.53"
+      "version": "2.7"
     },
     {
       "authors": [
@@ -94135,7 +94182,14 @@
       "authors": [
         "ColossusChang"
       ],
-      "components": [],
+      "components": [
+        {
+          "designated": 0,
+          "name": {
+            "en": "Add Character Sounds for BG"
+          }
+        }
+      ],
       "default_order_weight": 50,
       "default_phase": "05_quests_encounters",
       "id": "vvebg",
@@ -94151,22 +94205,21 @@
         "homepage": "https://github.com/ColossusChang/VoicesVoicesExtravaganza"
       },
       "name": "Voices Voices Extravaganza - AI dialog voiceovers",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned release tp2.",
       "primary_category": "quest_expansion",
-      "prompt_scan": "not_scanned",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
           "archive_type": "zip",
-          "asset_glob": "v1.1.zip",
+          "asset_glob": "VoicesVoicesExtravaganza.zip",
           "github_repo": "ColossusChang/VoicesVoicesExtravaganza",
           "kind": "github_release",
           "release_tag": "v1.1",
-          "sha256": "af5e89fbdc2a4db4373963745e0603faee9992a5ed84ee7ceb52b5be056ff4bd",
-          "size_bytes": 2432,
-          "url": "https://github.com/ColossusChang/VoicesVoicesExtravaganza/archive/refs/tags/v1.1.zip"
+          "sha256": "c4bb968a7a81b1b93064afbde2580252d61ebfff05452c112e3d5c5f42d983d6",
+          "size_bytes": 1025633377,
+          "url": "https://github.com/ColossusChang/VoicesVoicesExtravaganza/releases/download/v1.1/VoicesVoicesExtravaganza.zip"
         }
       ],
       "summary": "Voices Voices Extravaganza - AI dialog voiceovers (vvebg). Discovered via BIO public index; pinned from official host.",

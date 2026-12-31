@@ -12,7 +12,7 @@
     "bio_discovery"
   ],
   "summary": "Living Clara (LivingClara). Discovered via BIO public index; pinned from official host.",
-  "version": "v1.6.8",
+  "version": "v1.7.2",
   "supported_games": [
     "BG2EE",
     "EET"
@@ -35,13 +35,13 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/trow/LivingClara/releases/download/v1.6.8/LivingClara-Version_1.6.8.iemod",
+      "url": "https://github.com/trow/LivingClara/releases/download/v1.7.2/LivingClara-Version_1.7.2.iemod",
       "github_repo": "trow/LivingClara",
-      "release_tag": "v1.6.8",
-      "asset_glob": "LivingClara-Version_1.6.8.iemod",
+      "release_tag": "v1.7.2",
+      "asset_glob": "LivingClara-Version_1.7.2.iemod",
       "archive_type": "iemod",
-      "sha256": "9d85ae1e24f0439b066b58ca6ef1589bdcff669d984784a70cd8aac645e74fa1",
-      "size_bytes": 5732862
+      "sha256": "f73fdc45c01531e8a7d83e58de876f02cefd0207878f85169da661fe94e60f8f",
+      "size_bytes": 5733276
     }
   ],
   "label_type": "designated_only",
@@ -58,10 +58,27 @@
     {
       "designated": 1,
       "name": {
-        "en": "Optional BG2 Style Portrait for Clara"
+        "en": "Change only Clara's portrait after rescue"
       },
       "label": "LivingClara-BG2_Style_Portrait",
-      "reads_input": true,
+      "choice_group": {
+        "group_id": "sub-158",
+        "mode": "at_most_one"
+      },
+      "group": "Optional BG2 Style Portrait for Clara",
+      "never_default": true
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Change all of Clara's portraits"
+      },
+      "label": "LivingClara-BG2_Style_Portrait_All",
+      "choice_group": {
+        "group_id": "sub-158",
+        "mode": "at_most_one"
+      },
+      "group": "Optional BG2 Style Portrait for Clara",
       "never_default": true
     }
   ],

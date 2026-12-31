@@ -165,7 +165,7 @@
         "github_repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
         "release_tag": { "type": "string" },
         "asset_glob": { "type": "string" },
-        "archive_type": { "enum": ["iemod", "zip", "7z", "tar_gz", "sfx_exe"] },
+        "archive_type": { "enum": ["iemod", "zip", "7z", "tar_gz", "sfx_exe", "rar"] },
         "sha256": { "$ref": "#/$defs/Sha256" },
         "nested_sfx_sha256": {
           "$ref": "#/$defs/Sha256",

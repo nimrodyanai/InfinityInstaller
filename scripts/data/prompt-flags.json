@@ -622,8 +622,7 @@
    "prompting_components": []
   },
   "animate_dead_now": {
-   "status": "not_scanned",
-   "reason": "pinned archive 5460f722732aab9d_June-21-2023.zip is a GitHub source snapshot with README only, no tp2 inside",
+   "status": "scanned",
    "mod_level_read": false,
    "prompting_components": []
   },
@@ -913,10 +912,11 @@
    "prompting_components": []
   },
   "cdb": {
-   "status": "not_scanned",
-   "reason": "pinned archive 90e43eaf7f74bcc0_V1.1.1.zip is a GitHub source snapshot with README only, no tp2 inside",
+   "status": "scanned",
    "mod_level_read": false,
-   "prompting_components": []
+   "prompting_components": [
+    0
+   ]
   },
   "cdtwinkle": {
    "status": "scanned",
@@ -1820,9 +1820,7 @@
   "livingclara": {
    "status": "scanned",
    "mod_level_read": false,
-   "prompting_components": [
-    1
-   ]
+   "prompting_components": []
   },
   "loretakers": {
    "status": "scanned",
@@ -2502,8 +2500,7 @@
    "prompting_components": []
   },
   "theundying": {
-   "status": "not_scanned",
-   "reason": "pinned archive 3d2863ba98b758fb_2.53.zip is a GitHub source snapshot with README and LICENSE only, no tp2 inside",
+   "status": "scanned",
    "mod_level_read": false,
    "prompting_components": []
   },
@@ -2643,8 +2640,7 @@
    "prompting_components": []
   },
   "vvebg": {
-   "status": "not_scanned",
-   "reason": "pinned archive af5e89fbdc2a4db4_v1.1.zip is a GitHub source snapshot with README only, no tp2 inside",
+   "status": "scanned",
    "mod_level_read": false,
    "prompting_components": []
   },

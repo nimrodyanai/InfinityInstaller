@@ -419,6 +419,8 @@ def archive_type(name: str) -> str:
         return "tar_gz"
     if n.endswith(".7z"):
         return "7z"
+    if n.endswith(".rar"):
+        return "rar"
     return "zip"
 
 
