@@ -15,6 +15,19 @@
       "source": "catalog"
     },
     {
+      "id": "ord-ascension-longerroad",
+      "kind": "order",
+      "first": {
+        "mod_id": "ascension"
+      },
+      "second": {
+        "mod_id": "longerroad"
+      },
+      "strictness": "enforced",
+      "reason": "Longer Road only installs over Ascension's rewritten final chapter and redeemable Balthazar.",
+      "source": "catalog"
+    },
+    {
       "id": "ord-bgqe-bg1npc",
       "kind": "order",
       "first": {
@@ -2083,6 +2096,20 @@
         }
       ],
       "reason": "Sirene BG2 continues the BG1 Sirene NPC on EET / consecutive installs.",
+      "source": "catalog"
+    },
+    {
+      "id": "req-longerroad-ascension",
+      "kind": "requires",
+      "subject": {
+        "mod_id": "longerroad"
+      },
+      "any_of_targets": [
+        {
+          "mod_id": "ascension"
+        }
+      ],
+      "reason": "Longer Road's tp2 requires Ascension's Rewritten Final Chapter of ToB and Balthazar Can Be Redeemed components.",
       "source": "catalog"
     },
     {

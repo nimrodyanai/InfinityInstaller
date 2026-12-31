@@ -48,8 +48,31 @@
   "label_type": "designated_only",
   "default_phase": "05_quests_encounters",
   "default_order_weight": 50,
-  "components": [],
+  "components": [
+    {
+      "designated": 66,
+      "name": {
+        "en": "Full version of component"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "New travel system between Baldur's Gate City areas"
+    },
+    {
+      "designated": 661,
+      "name": {
+        "en": "Minimalistic version, allow entering two originally inaccesible small regions of BG city"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "New travel system between Baldur's Gate City areas"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. The pin is the publisher PE/SFX .exe because no official zip/7z/tar.gz exists on the pinned release. Infinity Installer opens that file as data with the catalog-pinned 7-Zip unpacker and never executes the downloaded .exe. Only the reviewed catalog SHA-256 may reach 7-Zip."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned archive. The pin is the publisher PE/SFX .exe because no official zip/7z/tar.gz exists on the pinned release. Infinity Installer opens that file as data with the catalog-pinned 7-Zip unpacker and never executes the downloaded .exe. Only the reviewed catalog SHA-256 may reach 7-Zip."
 }

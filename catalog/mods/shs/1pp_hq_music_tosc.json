@@ -14,8 +14,7 @@
   "summary": "1pp: high quality music for Tutu/ToSC (1pp_hq_music_tosc). Discovered via BIO public index; pinned from official host.",
   "version": "Backup",
   "supported_games": [
-    "BGEE",
-    "EET"
+    "BGEE"
   ],
   "supported_platforms": [
     "windows",

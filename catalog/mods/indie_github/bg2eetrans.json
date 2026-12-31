@@ -14,8 +14,7 @@
   "summary": "Mod semi-officiel de traduction partielle de BG2:EE (bg2eetrans). Discovered via BIO public index; pinned from official host.",
   "version": "v0.7.16.6",
   "supported_games": [
-    "BG2EE",
-    "EET"
+    "BG2EE"
   ],
   "supported_platforms": [
     "windows",

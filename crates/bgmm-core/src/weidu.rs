@@ -888,7 +888,7 @@ fn weidu_extra_args_for_mod_plan(
     ])
 }
 
-/// Drop force-list ids the staged tp2 does not contain, plus cdtweaks batch installer 0.
+/// Drop force-list ids the staged tp2 does not contain, plus batch-mode installers.
 pub fn filter_staged_force_components(
     mod_id: &str,
     requested: &[u32],
@@ -903,10 +903,22 @@ pub fn filter_staged_force_components(
     };
     // Component 0 is the experimental batch wrapper. It re-prompts and then
     // AT_EXIT-launches another WeiDU, which is unsafe for unattended installs.
-    if mod_id.eq_ignore_ascii_case("cdtweaks") {
-        ids.retain(|id| *id != 0);
+    if let Some(batch) = batch_mode_component(mod_id) {
+        ids.retain(|id| *id != batch);
     }
     ids
+}
+
+/// The component that switches a mod's own installer to batch mode. With it selected,
+/// SCS and Talents of Faerun only register the other components for a second WeiDU
+/// run that never happens here, so everything exits 0 with nothing installed. Both label it
+/// "DO NOT USE WITH PROJECT INFINITY"; this installer has the same constraint.
+fn batch_mode_component(mod_id: &str) -> Option<u32> {
+    match mod_id.to_ascii_lowercase().as_str() {
+        "cdtweaks" => Some(0),
+        "stratagems" | "talentsoffaerun" => Some(100),
+        _ => None,
+    }
 }
 
 fn shell_quote_arg(arg: &str) -> String {
@@ -6328,6 +6340,28 @@ ERROR Re-Installing [NPC_TWEAK\\NPC_TWEAK.TP2] component 1\n\
             vec![0]
         );
         let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn scs_and_talents_force_filter_drops_batch_mode() {
+        let game = temp_dir().join(format!("bgmm-batch-mode-{}", uuid::Uuid::new_v4()));
+        fs::create_dir_all(game.join("m")).unwrap();
+        fs::write(
+            game.join("m/m.tp2"),
+            "BEGIN @1 DESIGNATED 100\nBEGIN @2 DESIGNATED 1500\n",
+        )
+        .unwrap();
+        for (id, want) in [
+            ("stratagems", vec![1500]),
+            ("talentsoffaerun", vec![1500]),
+            ("other", vec![100, 1500]),
+        ] {
+            assert_eq!(
+                filter_staged_force_components(id, &[100, 1500], &game, "m/m.tp2"),
+                want
+            );
+        }
+        let _ = fs::remove_dir_all(game);
     }
 
     #[test]

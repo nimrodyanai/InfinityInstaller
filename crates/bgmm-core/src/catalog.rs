@@ -84,7 +84,8 @@ pub struct CatalogFilter {
     pub game: Option<String>,
     /// Active copy folder: `BGEE` or `BG2EE`. Constrains the catalog to compatible tags.
     /// - `BGEE`: keep mods tagged `BGEE` or `SOD` (hide BG2EE-only / EET-only).
-    /// - `BG2EE` (default): keep mods tagged `BG2EE` or `EET`.
+    /// - `BG2EE` (default): the EET install target, so keep mods tagged `EET`.
+    ///   A `BG2EE` tag alone means the mod's own game check rejects EET.
     pub active_copy: Option<String>,
 }
 
@@ -96,7 +97,7 @@ pub fn supports_active_copy(supported_games: &[String], active_copy: &str) -> bo
             .any(|g| g.eq_ignore_ascii_case("BGEE") || g.eq_ignore_ascii_case("SOD")),
         _ => supported_games
             .iter()
-            .any(|g| g.eq_ignore_ascii_case("BG2EE") || g.eq_ignore_ascii_case("EET")),
+            .any(|g| g.eq_ignore_ascii_case("EET")),
     }
 }
 
@@ -846,6 +847,31 @@ mod tests {
     }
 
     #[test]
+    fn force_defaults_use_component_numbers_the_pinned_tp2_declares() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        for (id, want) in [
+            ("bg_travel", vec![66]),
+            ("c4eternalforce", vec![1]),
+            ("c4monk", vec![1, 2]),
+            ("c4q06kitpack", vec![1, 2, 3, 4]),
+            ("c4wsree", vec![1]),
+            ("sub-zero", vec![0, 10, 20]),
+            // Every component asks for hotkeys.
+            ("c4gas", vec![]),
+            // The main component asks questions, so its add-ons cannot install either.
+            ("yvette", vec![]),
+            ("aranw", vec![]),
+        ] {
+            assert_eq!(bundle.default_force_components(id), want, "{id}");
+        }
+        assert!(bundle.default_force_components("klatu").contains(&1000));
+        let dawap = bundle.default_force_components("derats_dawap");
+        assert!(dawap.contains(&19) && !dawap.contains(&992));
+        let item_rev = bundle.default_force_components("item_rev");
+        assert!(item_rev.contains(&0) && !item_rev.contains(&1010));
+    }
+
+    #[test]
     fn active_copy_bgee_hides_bg2_and_eet_only() {
         assert!(supports_active_copy(
             &["BGEE".into(), "SOD".into(), "EET".into()],
@@ -854,6 +880,8 @@ mod tests {
         assert!(supports_active_copy(&["SOD".into()], "BGEE"));
         assert!(!supports_active_copy(&["BG2EE".into(), "EET".into()], "BGEE"));
         assert!(!supports_active_copy(&["EET".into()], "BGEE"));
+        assert!(supports_active_copy(&["EET".into()], "BG2EE"));
+        assert!(!supports_active_copy(&["BG2EE".into()], "BG2EE"));
 
         let bundle = CatalogBundle::load_embedded().unwrap();
         let bgee = bundle.summaries(&CatalogFilter {
@@ -992,6 +1020,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                needs_component: None,
                 choice_group_id: None,
                 choice_group_mode: None,
             },
@@ -1000,6 +1029,7 @@ mod tests {
                 install_by_default: true,
                 deprecated: false,
                 reads_input: false,
+                needs_component: None,
                 choice_group_id: None,
                 choice_group_mode: None,
             },
@@ -1018,6 +1048,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                needs_component: None,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
@@ -1026,6 +1057,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                needs_component: None,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
@@ -1034,6 +1066,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                needs_component: None,
                 choice_group_id: None,
                 choice_group_mode: None,
             },
@@ -1047,6 +1080,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                needs_component: None,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
@@ -1055,6 +1089,7 @@ mod tests {
                 install_by_default: true,
                 deprecated: false,
                 reads_input: false,
+                needs_component: None,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
@@ -1063,6 +1098,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                needs_component: None,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
@@ -1075,6 +1111,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                needs_component: None,
                 choice_group_id: Some("pick".into()),
                 choice_group_mode: Some("exactly_one".into()),
             },
@@ -1083,6 +1120,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                needs_component: None,
                 choice_group_id: Some("pick".into()),
                 choice_group_mode: Some("exactly_one".into()),
             },
@@ -1096,6 +1134,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: true,
                 reads_input: false,
+                needs_component: None,
                 choice_group_id: None,
                 choice_group_mode: None,
             },
@@ -1104,6 +1143,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                needs_component: None,
                 choice_group_id: None,
                 choice_group_mode: None,
             },
@@ -1112,6 +1152,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                needs_component: None,
                 choice_group_id: None,
                 choice_group_mode: None,
             },
@@ -1125,6 +1166,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: true,
                 reads_input: false,
+                needs_component: None,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
@@ -1133,6 +1175,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                needs_component: None,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },
@@ -1141,6 +1184,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                needs_component: None,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
             },

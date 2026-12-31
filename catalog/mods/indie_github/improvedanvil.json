@@ -14,8 +14,7 @@
   "summary": "Improved Anvil (ImprovedAnvil). Discovered via BIO public index; pinned from official host.",
   "version": "7.0",
   "supported_games": [
-    "BG2EE",
-    "EET"
+    "BG2EE"
   ],
   "supported_platforms": [
     "windows",

@@ -14,8 +14,7 @@
   "summary": "Nerfed Ankheg Armor (Nerfed_Ankheg_Armor). Discovered via BIO public index; pinned from official host.",
   "version": "v1.1",
   "supported_games": [
-    "BGEE",
-    "EET"
+    "BGEE"
   ],
   "supported_platforms": [
     "windows",

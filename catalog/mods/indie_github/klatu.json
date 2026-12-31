@@ -48,8 +48,609 @@
   "label_type": "globally_unique",
   "default_phase": "05_quests_encounters",
   "default_order_weight": 50,
-  "components": [],
+  "components": [
+    {
+      "designated": 1000,
+      "name": {
+        "en": "The Gloves of Goodman Hayes"
+      },
+      "label": "KLATU-GLOVES-OF-GOODMAN-HAYES",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1010,
+      "name": {
+        "en": "The Manual of War"
+      },
+      "label": "KLATU-MANUAL-OF-WAR",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1020,
+      "name": {
+        "en": "Prepared Wishes"
+      },
+      "label": "KLATU-PREPARED-WISHES",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1030,
+      "name": {
+        "en": "Romance Cheat: Isra will Romance Neutral Characters"
+      },
+      "label": "KLATU-ISRA-ROMANCE-NEUTRALS",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1040,
+      "name": {
+        "en": "Give Hexxat an Inactive Fighter Class"
+      },
+      "label": "KLATU-HEXXAT-INACTIVE-FIGHTER",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1050,
+      "name": {
+        "en": "Appropriate XP Rewards for Cowled Enforcers"
+      },
+      "label": "KLATU-APPROPRIATE-XP-FOR-COWLED-ENCOUNTERS",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1060,
+      "name": {
+        "en": "CtB: Skip Candlekeep Chores and intro cutscenes"
+      },
+      "label": "KLATU-CTB-SKIP-CHORES-AND-INTRO",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1070,
+      "name": {
+        "en": "CtB: Remove Venereal Disease"
+      },
+      "label": "KLATU-CTB-REMOVE-VENERAL-DISEASE",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1080,
+      "name": {
+        "en": "CtB: Fixed Harp of Myth Drannor"
+      },
+      "label": "KLATU-CTB-FIXED-HARP-OF-MYTH-DRANNOR",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 1090,
+      "name": {
+        "en": "RoT: Remove cutscenes from Chateau Irenicus"
+      },
+      "label": "KLATU-ROT-REMOVE-CHATEAU-CUTSCENES",
+      "group": "Content Changes"
+    },
+    {
+      "designated": 2000,
+      "name": {
+        "en": "Streamlined Wizard Spell Progression"
+      },
+      "label": "KLATU-STREAMLINE-WIZARD-PROGRESSION",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2010,
+      "name": {
+        "en": "Streamlined Sorcerer Spell Progression"
+      },
+      "label": "KLATU-STREAMLINE-SORCERER-PROGRESSION",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2020,
+      "name": {
+        "en": "No Item Deprecation"
+      },
+      "label": "KLATU-NO-DEPRECIATION",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2030,
+      "name": {
+        "en": "Identify all store items"
+      },
+      "label": "KLATU-IDENTIFY-ALL",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2040,
+      "name": {
+        "en": "Fix Wild Mage Items and Spells"
+      },
+      "label": "KLATU-FIX-WILD-MAGE-ITEMS-AND-SPELLS",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2050,
+      "name": {
+        "en": "Prevent Wish Spells from Interrupting Caster"
+      },
+      "label": "KLATU-PREVENT-WISH-INTERRUPT",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2060,
+      "name": {
+        "en": "Standardize Poison Immunity"
+      },
+      "label": "KLATU-STANDARDIZE-POISON-IMMUNITY",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2070,
+      "name": {
+        "en": "Free Action does not prevent Haste or Movement Rate Bonus"
+      },
+      "label": "KLATU-FREE-ACTION-DOESNT-PREVENT-HASTE",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2080,
+      "name": {
+        "en": "Drop Equipment on Disintegration"
+      },
+      "label": "KLATU-DROP-EQUIPMENT-ON-DISINTEGRATION",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2090,
+      "name": {
+        "en": "Drop Equipment on Petrification"
+      },
+      "label": "KLATU-DROP-EQUIPMENT-ON-PETRIFICATION",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2100,
+      "name": {
+        "en": "Drop Equipment on Imprisonment"
+      },
+      "label": "KLATU-DROP-EQUIPMENT-ON-IMPRISONMENT",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2110,
+      "name": {
+        "en": "Treat all Innate Abilities as Non-Magical (Unaffected by Wild/Dead Magic and Silence)"
+      },
+      "label": "KLATU-TREAT-INNATES-NONMAGICAL",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2120,
+      "name": {
+        "en": "Treat all Psionic Abilities as Non-Magical (Unaffected by Wild/Dead Magic and Silence)"
+      },
+      "label": "KLATU-TREAT-PSIONICS-NONMAGICAL",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2130,
+      "name": {
+        "en": "Treat all Bardsong Effects as Non-Magical (Unaffected by Wild/Dead Magic)"
+      },
+      "label": "KLATU-TREAT-BARDSONGS-NONMAGICAL",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2140,
+      "name": {
+        "en": "Allow Arcane Spellcasting in Armor"
+      },
+      "label": "KLATU-CAST-SPELLS-IN-ARMOR",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2150,
+      "name": {
+        "en": "Allow Thievery in Armor"
+      },
+      "label": "KLATU-THIEVERY-IN-ARMOR",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2160,
+      "name": {
+        "en": "Remove Delay from Improved Haste Spells"
+      },
+      "label": "KLATU-REMOVE-DELAY-FROM-IMPROVED-HASTE",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2170,
+      "name": {
+        "en": "Reputation has no Effect on Store Prices"
+      },
+      "label": "KLATU-DISABLE-REPUTATION-ON-PRICES",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2180,
+      "name": {
+        "en": "Charisma has a stronger Effect on Store Prices"
+      },
+      "label": "KLATU-BUFF-CHARISMA-ON-PRICES",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2190,
+      "name": {
+        "en": "Modal Buff AI Script"
+      },
+      "label": "KLATU-MODAL-AI-BUFF-SCRIPT",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 2200,
+      "name": {
+        "en": "Familiars can sort magical scrolls"
+      },
+      "label": "KLATU-FAMILIAR-SCROLL-SORT",
+      "group": "Gameplay Tweaks and Fixes"
+    },
+    {
+      "designated": 3000,
+      "name": {
+        "en": "Mute Kelsey's Romance Music"
+      },
+      "label": "KLATU-MUTE-KELSEY-ROMANCE-SONG",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 3010,
+      "name": {
+        "en": "Mute Xan's Romance Music"
+      },
+      "label": "KLATU-MUTE-XAN-ROMANCE-SONG",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 3020,
+      "name": {
+        "en": "Mute Adrian's Romance Music"
+      },
+      "label": "KLATU-MUTE-ADRIAN-ROMANCE-SONG",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 3030,
+      "name": {
+        "en": "Mute Isra's Romance Music"
+      },
+      "label": "KLATU-MUTE-ISRA-ROMANCE-SONG",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 3040,
+      "name": {
+        "en": "Mute Kivan's BG2 music tracks"
+      },
+      "label": "KLATU-MUTE-KIVAN-ROMANCE-SONG",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 3050,
+      "name": {
+        "en": "Mute BG1 NPC Project music tracks"
+      },
+      "label": "KLATU-MUTE-BG1NPC-ROMANCE-SONG",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 3060,
+      "name": {
+        "en": "CtB: Mute the Cowled Wizard"
+      },
+      "label": "KLATU-CTB-MUTE-COWLED-WIZARD",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 3070,
+      "name": {
+        "en": "Remove Chaos Shield icons from all items"
+      },
+      "label": "KLATU-REMOVE-CHAOS-SHIELD-ICON",
+      "group": "Cosmetic Changes"
+    },
+    {
+      "designated": 3080,
+      "name": {
+        "en": "Lesser Mage Robe appearance for Robe of Good Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK15-2W",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Good Archmagi"
+    },
+    {
+      "designated": 3081,
+      "name": {
+        "en": "Caped Mage Robe appearance for Robe of Good Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK15-3W",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Good Archmagi"
+    },
+    {
+      "designated": 3082,
+      "name": {
+        "en": "Hooded Mage Robe appearance for Robe of Good Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK15-4W",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Good Archmagi"
+    },
+    {
+      "designated": 3083,
+      "name": {
+        "en": "Leather Armor appearance for Robe of Good Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK15-2A",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Good Archmagi"
+    },
+    {
+      "designated": 3084,
+      "name": {
+        "en": "Chain Mail appearance for Robe of Good Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK15-3A",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Good Archmagi"
+    },
+    {
+      "designated": 3085,
+      "name": {
+        "en": "Plate Mail appearance for Robe of Good Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK15-4A",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Good Archmagi"
+    },
+    {
+      "designated": 3090,
+      "name": {
+        "en": "Lesser Mage Robe appearance for Robe of Neutral Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK16-2W",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Neutral Archmagi"
+    },
+    {
+      "designated": 3091,
+      "name": {
+        "en": "Caped Mage Robe appearance for Robe of Neutral Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK16-3W",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Neutral Archmagi"
+    },
+    {
+      "designated": 3092,
+      "name": {
+        "en": "Hooded Mage Robe appearance for Robe of Neutral Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK16-4W",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Neutral Archmagi"
+    },
+    {
+      "designated": 3093,
+      "name": {
+        "en": "Leather Armor appearance for Robe of Neutral Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK16-2A",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Neutral Archmagi"
+    },
+    {
+      "designated": 3094,
+      "name": {
+        "en": "Chain Mail appearance for Robe of Neutral Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK16-3A",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Neutral Archmagi"
+    },
+    {
+      "designated": 3095,
+      "name": {
+        "en": "Plate Mail appearance for Robe of Neutral Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK16-4A",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Neutral Archmagi"
+    },
+    {
+      "designated": 3100,
+      "name": {
+        "en": "Lesser Mage Robe appearance for Robe of Evil Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK17-2W",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Evil Archmagi"
+    },
+    {
+      "designated": 3101,
+      "name": {
+        "en": "Caped Mage Robe appearance for Robe of Evil Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK17-3W",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Evil Archmagi"
+    },
+    {
+      "designated": 3102,
+      "name": {
+        "en": "Hooded Mage Robe appearance for Robe of Evil Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK17-4W",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Evil Archmagi"
+    },
+    {
+      "designated": 3103,
+      "name": {
+        "en": "Leather Armor appearance for Robe of Evil Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK17-2A",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Evil Archmagi"
+    },
+    {
+      "designated": 3104,
+      "name": {
+        "en": "Chain Mail appearance for Robe of Evil Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK17-3A",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Evil Archmagi"
+    },
+    {
+      "designated": 3105,
+      "name": {
+        "en": "Plate Mail appearance for Robe of Evil Archmagi"
+      },
+      "label": "KLATU-CHANGE-CLCK17-4A",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Evil Archmagi"
+    },
+    {
+      "designated": 3110,
+      "name": {
+        "en": "Lesser Mage Robe appearance for Robe of Vecna"
+      },
+      "label": "KLATU-CHANGE-WAROBE-2W",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Vecna"
+    },
+    {
+      "designated": 3111,
+      "name": {
+        "en": "Caped Mage Robe appearance for Robe of Vecna"
+      },
+      "label": "KLATU-CHANGE-WAROBE-3W",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Vecna"
+    },
+    {
+      "designated": 3112,
+      "name": {
+        "en": "Hooded Mage Robe appearance for Robe of Vecna"
+      },
+      "label": "KLATU-CHANGE-WAROBE-4W",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Vecna"
+    },
+    {
+      "designated": 3113,
+      "name": {
+        "en": "Leather Armor appearance for Robe of Vecna"
+      },
+      "label": "KLATU-CHANGE-WAROBE-2A",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Vecna"
+    },
+    {
+      "designated": 3114,
+      "name": {
+        "en": "Chain Mail appearance for Robe of Vecna"
+      },
+      "label": "KLATU-CHANGE-WAROBE-3A",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Vecna"
+    },
+    {
+      "designated": 3115,
+      "name": {
+        "en": "Plate Mail appearance for Robe of Vecna"
+      },
+      "label": "KLATU-CHANGE-WAROBE-4A",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Change Appearance of Robe of Vecna"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned archive."
 }

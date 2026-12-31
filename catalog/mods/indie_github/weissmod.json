@@ -15,8 +15,7 @@
   "version": "1.2",
   "supported_games": [
     "BGEE",
-    "BG2EE",
-    "EET"
+    "BG2EE"
   ],
   "supported_platforms": [
     "windows",

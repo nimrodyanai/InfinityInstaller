@@ -25,9 +25,9 @@
   ],
   "languages": [
     {
-      "code": "en",
+      "code": "zh",
       "weidu_index": 0,
-      "label": "English"
+      "label": "Simplified Chinese"
     }
   ],
   "links": {
@@ -65,8 +65,21 @@
   "label_type": "designated_only",
   "default_phase": "05_quests_encounters",
   "default_order_weight": 50,
-  "components": [],
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Hunyuan Monk"
+      }
+    },
+    {
+      "designated": 2,
+      "name": {
+        "en": "Adapt monk-only equipment from other mods to the Hunyuan Monk (install after all item mods)"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned archive. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned. The release ships Simplified Chinese text only; component names here are translated."
 }

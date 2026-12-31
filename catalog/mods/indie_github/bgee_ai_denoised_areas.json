@@ -14,8 +14,7 @@
   "summary": "BGEE AI Denoised Areas (bgee_ai_denoised_areas). Discovered via BIO public index; pinned from official host.",
   "version": "v220506",
   "supported_games": [
-    "BGEE",
-    "EET"
+    "BGEE"
   ],
   "supported_platforms": [
     "windows",

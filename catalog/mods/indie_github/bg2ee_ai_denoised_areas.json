@@ -14,8 +14,7 @@
   "summary": "BG2EE AI Denoised Areas (bg2ee_ai_denoised_areas). Discovered via BIO public index; pinned from official host.",
   "version": "v220506",
   "supported_games": [
-    "BG2EE",
-    "EET"
+    "BG2EE"
   ],
   "supported_platforms": [
     "windows",

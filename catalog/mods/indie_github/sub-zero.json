@@ -47,8 +47,64 @@
   "label_type": "designated_only",
   "default_phase": "06_joinable_npcs",
   "default_order_weight": 50,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Sub-Zero"
+      },
+      "label": "sz-main"
+    },
+    {
+      "designated": 10,
+      "name": {
+        "en": "Always create the strongest Cryo Elixir available at the user's level (recommended)"
+      },
+      "label": "sz-cryo-best",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Cryo Elixir mixing (Codex of the First Cryomancer)"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Original random results (50%/25% chances)"
+      },
+      "label": "sz-cryo-random",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Cryo Elixir mixing (Codex of the First Cryomancer)"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "Only works where OlvynSpells' Teleportation Circle could reach the Athkatla Docks (recommended)"
+      },
+      "label": "sz-rune-limited",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Frost Rune of Teleportation"
+    },
+    {
+      "designated": 21,
+      "name": {
+        "en": "Works anywhere (original)"
+      },
+      "label": "sz-rune-anywhere",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Frost Rune of Teleportation"
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available."
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned archive."
 }

@@ -16,8 +16,7 @@
   "version": "v2.1",
   "supported_games": [
     "BGEE",
-    "SOD",
-    "EET"
+    "SOD"
   ],
   "supported_platforms": [
     "windows",
@@ -64,8 +63,7 @@
       "group": "Merge DLC into game",
       "supported_games": [
         "BG2EE",
-        "BGEE",
-        "EET"
+        "BGEE"
       ]
     },
     {
@@ -81,8 +79,7 @@
       "group": "Merge DLC into game",
       "supported_games": [
         "BG2EE",
-        "BGEE",
-        "EET"
+        "BGEE"
       ],
       "reads_input": true
     },
@@ -99,8 +96,7 @@
       "group": "Merge DLC into game",
       "supported_games": [
         "BG2EE",
-        "BGEE",
-        "EET"
+        "BGEE"
       ]
     },
     {

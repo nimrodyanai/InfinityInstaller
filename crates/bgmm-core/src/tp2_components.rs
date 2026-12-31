@@ -127,7 +127,8 @@ fn is_component_begin(trimmed: &str, next_line: Option<&str>) -> bool {
     if rest.is_empty() {
         return next_line.is_some_and(|l| starts_component_name(l.trim()));
     }
-    starts_component_name(rest) && !has_end_token(rest)
+    // `BEGIN Sub-Zero DESIGNATED 0 LABEL ~sz-main~`: WeiDU accepts an unquoted name.
+    (starts_component_name(rest) || designated_in_line(rest).is_some()) && !has_end_token(rest)
 }
 
 fn starts_component_name(text: &str) -> bool {
@@ -215,6 +216,12 @@ BEGIN ~women~ DESIGNATED 6\n\
 BEGIN ~men~ DESIGNATED 7\n";
         let filtered = filter_force_components_to_tp2(&[0, 1, 6, 7, 8, 9, 10, 11], tp2);
         assert_eq!(filtered, vec![0, 1, 6, 7]);
+    }
+
+    #[test]
+    fn unquoted_component_name_with_designated_is_a_component() {
+        let tp2 = "BEGIN Sub-Zero DESIGNATED 0 LABEL ~sz-main~\nBEGIN\nBEGIN ~Two~ DESIGNATED 2\n";
+        assert_eq!(force_installable_component_ids(tp2), vec![0, 2]);
     }
 
     #[test]

@@ -15,8 +15,7 @@
   "version": "v0.1.0",
   "supported_games": [
     "BGEE",
-    "SOD",
-    "EET"
+    "SOD"
   ],
   "supported_platforms": [
     "windows",
