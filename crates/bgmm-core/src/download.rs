@@ -638,6 +638,18 @@ fn download_path(downloads_dir: &Path, source: &DownloadSource) -> PathBuf {
     downloads_dir.join(format!("{}_{}", &source.sha256[..16], filename_for(source)))
 }
 
+/// Where the install will look for a mod's archive, and its size (0 when unlisted).
+pub(crate) fn planned_archive(
+    bundle: &CatalogBundle,
+    mod_id: &str,
+    paths: &PortablePaths,
+    downloads_dir: &Path,
+) -> Result<(PathBuf, u64)> {
+    let source = mod_sources(bundle, mod_id, Some(paths))?;
+    let path = download_path(downloads_dir, &source);
+    Ok((path, source.size_bytes.unwrap_or(0)))
+}
+
 pub fn sha256_file(path: &Path) -> Result<String> {
     let mut file = File::open(path)?;
     let mut hasher = Sha256::new();
@@ -2000,6 +2012,10 @@ pub fn stage_mod_into_game(
         .and_then(|s| s.to_str())
         .unwrap_or(mod_id);
     let dest_folder = game_dir.join(folder_name);
+    crate::disk_space::ensure_room_to_copy(
+        &[(mod_root.to_path_buf(), dest_folder.clone())],
+        game_dir,
+    )?;
     if dest_folder.exists() {
         fs::remove_dir_all(&dest_folder)?;
     }
@@ -2019,6 +2035,11 @@ pub fn stage_mod_into_game(
 
 /// Stage a release whose tp2 runs from the game root next to its mod folder(s).
 fn stage_game_root_mod(tp2: &Path, folders: &[PathBuf], game_dir: &Path) -> Result<PathBuf> {
+    let copies: Vec<(PathBuf, PathBuf)> = folders
+        .iter()
+        .filter_map(|f| Some((f.clone(), game_dir.join(f.file_name()?))))
+        .collect();
+    crate::disk_space::ensure_room_to_copy(&copies, game_dir)?;
     for folder in folders {
         let name = folder
             .file_name()

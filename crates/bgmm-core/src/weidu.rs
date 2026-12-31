@@ -1538,6 +1538,18 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
             "Disclaimer: Infinity Installer is not liable for restores or exclusions you make. Allowing a quarantined file could harm your computer. You act at your own risk.".into(),
         );
         ("antivirus", tips)
+    } else if crate::disk_space::is_disk_full_text(&lower)
+        || lower.contains("insufficient free disk space on")
+    {
+        // Must run before the download/extract branches: these messages can name archives.
+        (
+            "disk",
+            vec![
+                "Free space on the drive, then choose Try again. Mods prepared so far are kept.".into(),
+                "Many small files take far more room than their size on a drive with large allocation units (for example exFAT with 512 KB units). A drive formatted as NTFS holds much more.".into(),
+                "Old snapshots, and mods-staging/ from earlier runs, are safe places to free space on the drive that holds the Active copy.".into(),
+            ],
+        )
     } else if crate::download::is_waf_challenge_error(err)
         || lower.contains("host/waf")
         || lower.contains("bot-check")
