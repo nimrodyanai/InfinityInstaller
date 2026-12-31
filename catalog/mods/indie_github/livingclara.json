@@ -12,7 +12,7 @@
     "bio_discovery"
   ],
   "summary": "Living Clara (LivingClara). Discovered via BIO public index; pinned from official host.",
-  "version": "v1.7.2",
+  "version": "v1.7.3",
   "supported_games": [
     "BG2EE",
     "EET"
@@ -35,13 +35,13 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/trow/LivingClara/releases/download/v1.7.2/LivingClara-Version_1.7.2.iemod",
+      "url": "https://github.com/trow/LivingClara/archive/refs/tags/v1.7.3.zip",
       "github_repo": "trow/LivingClara",
-      "release_tag": "v1.7.2",
-      "asset_glob": "LivingClara-Version_1.7.2.iemod",
-      "archive_type": "iemod",
-      "sha256": "f73fdc45c01531e8a7d83e58de876f02cefd0207878f85169da661fe94e60f8f",
-      "size_bytes": 5733276
+      "release_tag": "v1.7.3",
+      "asset_glob": "v1.7.3.zip",
+      "archive_type": "zip",
+      "sha256": "292dba58aa897ff0aec771bccc19435f23abb2d5d5f6c0aa8d61749814d732ec",
+      "size_bytes": 7035155
     }
   ],
   "label_type": "designated_only",

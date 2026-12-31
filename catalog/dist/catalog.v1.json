@@ -60463,14 +60463,14 @@
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "iemod",
-          "asset_glob": "LivingClara-Version_1.7.2.iemod",
+          "archive_type": "zip",
+          "asset_glob": "v1.7.3.zip",
           "github_repo": "trow/LivingClara",
           "kind": "github_release",
-          "release_tag": "v1.7.2",
-          "sha256": "f73fdc45c01531e8a7d83e58de876f02cefd0207878f85169da661fe94e60f8f",
-          "size_bytes": 5733276,
-          "url": "https://github.com/trow/LivingClara/releases/download/v1.7.2/LivingClara-Version_1.7.2.iemod"
+          "release_tag": "v1.7.3",
+          "sha256": "292dba58aa897ff0aec771bccc19435f23abb2d5d5f6c0aa8d61749814d732ec",
+          "size_bytes": 7035155,
+          "url": "https://github.com/trow/LivingClara/archive/refs/tags/v1.7.3.zip"
         }
       ],
       "summary": "Living Clara (LivingClara). Discovered via BIO public index; pinned from official host.",
@@ -60488,7 +60488,7 @@
         "bio_discovery"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v1.7.2"
+      "version": "v1.7.3"
     },
     {
       "authors": [
