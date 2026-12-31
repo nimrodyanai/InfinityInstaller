@@ -108,7 +108,6 @@ pub fn sanitize_maximum_preset(game: &str) -> Result<Vec<String>> {
 }
 
 const LIGHT_SEED: &[&str] = &[
-    "dlcmerger",
     "eefixpack",
     "eet",
     "eet_end",
@@ -125,7 +124,6 @@ const LIGHT_SEED: &[&str] = &[
 ];
 
 const RECOMMENDED_SEED: &[&str] = &[
-    "dlcmerger",
     "eefixpack",
     "eet",
     "eet_end",
@@ -162,7 +160,6 @@ const RECOMMENDED_SEED: &[&str] = &[
 ];
 
 const LARGE_SEED: &[&str] = &[
-    "dlcmerger",
     "eefixpack",
     "eet",
     "eet_end",
@@ -222,7 +219,6 @@ const LARGE_SEED: &[&str] = &[
 ];
 
 const COMPLETE_PLUS_SEED: &[&str] = &[
-    "dlcmerger",
     "eefixpack",
     "eet",
     "eet_end",
@@ -303,53 +299,37 @@ const TEST_SEED: &[&str] = &[
     "golem_construction",
     "multikits",
     "livingclara",
-    "dlcmerger",
     "b3enhancedwidescreen",
     "d2-party-adder",
     "detaileddescription",
-    "dragonspear_ui",
     "gemrb-tweaks",
     "iwd_eet_integration",
     "sadoee",
     "oozeslounge",
     "tangledoak",
     "c#sb_towers",
-    "drizzt_saga",
     "setup_sos",
-    "1pp_hq_music_tosc",
     "3ed",
-    "a7-biffedareasfix",
     "ak#ghost",
     "angelo",
     "animate_dead_now",
     "another_fine_hell",
     "b3-ie_win11_fixes",
     "b_kits",
-    "baldurianbarhop",
-    "bg2ee_ai_denoised_areas",
-    "bg2eetrans",
     "bg_travel",
-    "bgee_ai_denoised_areas",
     "bgeespawn",
-    "bubb_revert_pathfinding",
     "bullet_sponge",
     "c4eternalforce",
     "c4gas",
     "c4monk",
     "c4q06kitpack",
     "chriz-sod-remix",
-    "correctfrbg1ee",
-    "critterparts_v1.1",
     "d0questpack",
-    "d2#bar",
-    "death#kn",
     "derats_dawap",
     "derats_defis",
     "derats_magasin_2",
     "derats_mods_tweaker",
     "derats_powerkits",
-    "diablofication",
-    "eecustom",
     "eeexremote",
     "enhanced_creatures",
     "epic_endeavours",
@@ -358,16 +338,12 @@ const TEST_SEED: &[&str] = &[
     "fr_ombre",
     "haldamir",
     "how_eet",
-    "iconfix",
-    "iiengineextensions",
     "iikeynames",
     "iilearnthroughuse",
     "improved_asylum",
-    "improvedanvil",
     "improvedsummons",
     "itemdispatcher",
     "joining_party_select",
-    "k9quicksave",
     "klatu",
     "lichdom",
     "longerroad",
@@ -377,12 +353,10 @@ const TEST_SEED: &[&str] = &[
     "mod-caster-crafting",
     "monasticorders",
     "mystra",
-    "nerfed_ankheg_armor",
     "out__brief_candlekeep",
     "p_bhaal",
     "px_chantelame",
     "randomiser",
-    "randomizer",
     "rbk",
     "redemption",
     "region_of_terror",
@@ -393,11 +367,9 @@ const TEST_SEED: &[&str] = &[
     "rycerz",
     "scs_replacements",
     "shadows_over_soubar",
-    "silver_staff_of_aule",
     "silverrealms",
     "skills-and-abilities",
     "sleep_fix",
-    "soddialogbanters",
     "spellhold_gauntlet",
     "stickmultikit",
     "tactics-remix",
@@ -406,11 +378,9 @@ const TEST_SEED: &[&str] = &[
     "the_bigg_tweaks",
     "the_boareskyr_bridge_scene",
     "the_demon_and_the_dragon",
-    "theforgottenedge",
     "throneofthemadgod",
     "tutorils_he",
     "vvebg",
-    "weissmod",
     "widescreen",
     "wladca",
     "xpexchange",
@@ -419,8 +389,6 @@ const TEST_SEED: &[&str] = &[
     "sirene",
     "sirene_bg2",
     "paina",
-    "minerva",
-    "karihi",
     "acbre",
     "murneth",
     "allison_one_day_npc",
@@ -428,16 +396,13 @@ const TEST_SEED: &[&str] = &[
     "ariena",
     "askaria",
     "barb_comp",
-    "bgee_npc_randomiser",
     "biff_the_understudy_tutorialnpc_for_sod",
     "blackhearts_bg1",
     "cdb",
     "chiara",
-    "compassofwomanhood",
     "frennedan",
     "garrick-tt",
     "husam_npc",
-    "k4morgul",
     "kitanya",
     "kitanya_npc",
     "kwolf",
@@ -551,7 +516,6 @@ const TEST_SEED: &[&str] = &[
     "housetweaks",
     "tnt",
     "wtpfamiliars",
-    "tob_tourist",
     "a7_misctweaks",
     "a7_achievements",
     "protagonist_be_gone",
@@ -574,9 +538,11 @@ const TEST_SEED: &[&str] = &[
 
 /// Expand requires and resolve hard (and preferred soft) conflicts for a seed list.
 pub fn sanitize_preset(game: &str, seed: &[&str]) -> Result<Vec<String>> {
+    // Only mods that support the target game: WeiDU skips the others with exit 0.
     let catalog_ids: std::collections::HashSet<String> = CatalogBundle::load_embedded()?
         .summaries(&crate::catalog::CatalogFilter::default())
         .into_iter()
+        .filter(|m| m.supported_games.iter().any(|g| g.eq_ignore_ascii_case(game)))
         .map(|m| m.id)
         .collect();
 
@@ -730,12 +696,91 @@ mod tests {
             .into_iter()
             .find(|p| p.id == "light")
             .unwrap();
-        for id in ["dlcmerger", "eefixpack", "eet", "eet_end", "ub", "cdtweaks"] {
+        for id in ["eefixpack", "eet", "eet_end", "ub", "cdtweaks"] {
             assert!(
                 light.mod_ids.iter().any(|m| m == id),
                 "light missing {id}"
             );
         }
+    }
+
+    #[test]
+    fn mods_that_reject_eet_are_not_offered_for_the_eet_copy() {
+        // Their own tp2 game check refuses EET, so WeiDU exits 0 having installed nothing.
+        let rejects_eet = [
+            "1pp_hq_music_tosc",
+            "a7-biffedareasfix",
+            "baldurianbarhop",
+            "bg2ee_ai_denoised_areas",
+            "bg2eetrans",
+            "bgee_ai_denoised_areas",
+            "bgee_npc_randomiser",
+            "bubb_revert_pathfinding",
+            "compassofwomanhood",
+            "correctfrbg1ee",
+            "critterparts_v1.1",
+            "d2#bar",
+            "death#kn",
+            "diablofication",
+            "dlcmerger",
+            "dragonspear_ui",
+            "drizzt_saga",
+            "eecustom",
+            "iconfix",
+            "iiengineextensions",
+            "improvedanvil",
+            "k4morgul",
+            "k9quicksave",
+            "karihi",
+            "minerva",
+            "nerfed_ankheg_armor",
+            "silver_staff_of_aule",
+            "soddialogbanters",
+            "theforgottenedge",
+            "tob_tourist",
+            "weissmod",
+            "randomizer",
+        ];
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let offered: Vec<String> = bundle
+            .summaries(&CatalogFilter {
+                active_copy: Some("BG2EE".into()),
+                ..Default::default()
+            })
+            .into_iter()
+            .map(|m| m.id)
+            .collect();
+        for id in rejects_eet {
+            assert!(bundle.has_mod_id(id), "{id} stays in the catalog");
+            assert!(!offered.iter().any(|m| m == id), "{id} offered for EET");
+        }
+        for preset in builtin_presets() {
+            for id in &preset.mod_ids {
+                assert!(offered.contains(id), "preset {} has non-EET {id}", preset.id);
+            }
+        }
+    }
+
+    #[test]
+    fn longer_road_is_ordered_after_ascension_and_requires_it() {
+        let pick = |ids: &[&str]| -> Vec<String> { ids.iter().map(|s| s.to_string()).collect() };
+        let both = pick(&["longerroad", "crossmodbg2", "ascension", "stratagems", "eet", "eet_end"]);
+        let result = analyze_selection(&both, &[], Some("EET"), &[]).unwrap();
+        let at = |id: &str| result.install_order.iter().position(|m| m == id).unwrap();
+        assert!(at("ascension") < at("longerroad"));
+        assert!(at("longerroad") < at("crossmodbg2"));
+        assert!(!result.missing_requires.iter().any(|m| m.subject_mod == "longerroad"));
+        let maximum = sanitize_maximum_preset("EET").unwrap();
+        let order = analyze_selection(&maximum, &[], Some("EET"), &[])
+            .unwrap()
+            .install_order;
+        let at = |id: &str| order.iter().position(|m| m == id).unwrap();
+        assert!(at("ascension") < at("longerroad"));
+        assert!(at("longerroad") < at("crossmodbg2"));
+        assert!(at("crossmodbg2") < at("eet_end"));
+        let alone = pick(&["longerroad", "eet", "eet_end"]);
+        let alone = analyze_selection(&alone, &[], Some("EET"), &[]).unwrap();
+        assert!(alone.missing_requires.iter().any(|m| m.subject_mod == "longerroad"));
     }
 
     #[test]
@@ -775,7 +820,7 @@ mod tests {
         let seed: std::collections::BTreeSet<&str> = TEST_SEED.iter().copied().collect();
         let selected: std::collections::BTreeSet<&str> =
             test.mod_ids.iter().map(String::as_str).collect();
-        assert_eq!(seed.len(), 276, "still-to-test unique count");
+        assert_eq!(seed.len(), 244, "still-to-test unique count");
         assert_eq!(
             selected, seed,
             "Test preset must select exactly the still-to-test catalog ids"

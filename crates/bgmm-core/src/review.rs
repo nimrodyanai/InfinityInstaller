@@ -129,7 +129,7 @@ pub fn format_catalog_review_issue(entry: &ReviewSubmission) -> String {
     let mut lines = vec![
         "## Catalog review request".to_string(),
         String::new(),
-        "Submitted via Infinity Installer **Submit for review**. This is **not** installable until a maintainer admits a SHA-256-pinned catalog entry.".to_string(),
+        "Submitted via Infinity Installer **Submit new mod for review**. This is **not** installable until a maintainer admits a SHA-256-pinned catalog entry.".to_string(),
         String::new(),
         "### Fields".to_string(),
         String::new(),

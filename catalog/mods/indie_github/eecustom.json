@@ -15,8 +15,7 @@
   "version": "20191025",
   "supported_games": [
     "BGEE",
-    "BG2EE",
-    "EET"
+    "BG2EE"
   ],
   "supported_platforms": [
     "windows",

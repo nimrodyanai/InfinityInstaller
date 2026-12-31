@@ -1837,18 +1837,114 @@ fn find_tp2_in(dir: &Path, mod_id: &str, aliases: &[String]) -> Option<PathBuf> 
             matches.push(entry.path().to_path_buf());
         }
     }
-    // Prefer exact `{stem}.tp2` in catalog-id-then-alias order.
-    for exact in &exact_names {
-        if let Some(found) = matches.iter().find(|p| {
-            p.file_name()
-                .and_then(|n| n.to_str())
-                .map(|n| n.eq_ignore_ascii_case(exact))
-                .unwrap_or(false)
-        }) {
-            return Some(found.clone());
-        }
+    // Real mod folders before copies kept in backup / language / platform folders,
+    // then exact `{stem}.tp2` in catalog-id-then-alias order, then a parent folder
+    // named like the mod, then the shallowest path.
+    matches.into_iter().min_by_key(|p| {
+        let rel = p.strip_prefix(dir).unwrap_or(p);
+        let folders: Vec<String> = rel
+            .parent()
+            .map(|d| {
+                d.components()
+                    .map(|c| c.as_os_str().to_string_lossy().to_ascii_lowercase())
+                    .collect()
+            })
+            .unwrap_or_default();
+        let name = p
+            .file_name()
+            .map(|n| n.to_string_lossy().to_ascii_lowercase())
+            .unwrap_or_default();
+        (
+            folders.iter().any(|f| is_auxiliary_tp2_folder(f)),
+            exact_names
+                .iter()
+                .position(|e| *e == name)
+                .unwrap_or(exact_names.len()),
+            !folders.last().is_some_and(|f| stems_lc.contains(f)),
+            folders.len(),
+        )
+    })
+}
+
+/// Folders inside a release that hold spare copies of the tp2, never the one to run
+/// (`Oozelord/Backup/setup-Oozelord.tp2`, `x/languages/italian/x.tp2`).
+fn is_auxiliary_tp2_folder(name_lc: &str) -> bool {
+    matches!(
+        name_lc,
+        "backup" | "backups" | "language" | "languages" | "lang" | "tra" | "mac" | "osx" | "__macosx"
+    )
+}
+
+/// Game folders (and installer folders) a release must never replace when its mod
+/// folder is copied to the game root.
+const PROTECTED_GAME_FOLDERS: &[&str] = &[
+    "override", "data", "dlc", "lang", "language", "languages", "movies", "music", "scripts",
+    "portraits", "sounds", "characters", "save", "mpsave", "bpsave", "mpbpsave", "temp",
+    "tempsave", "cache", "fonts", "manuals", "docs", "doc", "weidu_external", "eet",
+    "mods-staging", "mods-download",
+];
+
+/// Mod folders that sit next to a `setup-*.tp2` meant for the game root.
+///
+/// Older releases unpack as `Setup-Foo.tp2` + `Foo/`, often inside a wrapper folder
+/// such as `Foo-1.2/`. The tp2 refers to `Foo/...` from the game root, so the tp2 and
+/// `Foo/` must both land there; copying the wrapper makes WeiDU fail with
+/// `setup-foo.tp2: No such file or directory`.
+///
+/// Returns the sibling folders to copy, or an empty list for the usual
+/// `foo/setup-foo.tp2` layout. `parent_is_archive_root` is true when the folder holding
+/// the tp2 is the extract directory, whose name is the catalog id and says nothing
+/// about the layout.
+fn game_root_mod_folders(tp2: &Path, parent_is_archive_root: bool) -> Vec<PathBuf> {
+    let Some(parent) = tp2.parent() else {
+        return Vec::new();
+    };
+    let Ok(bytes) = fs::read(tp2) else {
+        return Vec::new();
+    };
+    let text = String::from_utf8_lossy(&bytes)
+        .replace('\\', "/")
+        .to_ascii_lowercase();
+    let lower_name = |p: &Path| {
+        p.file_name()
+            .map(|n| n.to_string_lossy().to_ascii_lowercase())
+            .unwrap_or_default()
+    };
+    // Folders beside the tp2 that its own paths start with (`~foo/...`).
+    let referenced: Vec<PathBuf> = fs::read_dir(parent)
+        .map(|rd| {
+            rd.filter_map(|e| e.ok())
+                .filter(|e| e.file_type().is_ok_and(|t| t.is_dir()))
+                .map(|e| e.path())
+                .filter(|p| {
+                    let name = lower_name(p);
+                    !PROTECTED_GAME_FOLDERS.contains(&name.as_str())
+                        && ['~', '"', '%']
+                            .iter()
+                            .any(|q| text.contains(&format!("{q}{name}/")))
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let backup_folder = text.lines().find_map(|line| {
+        let rest = line.trim_start().strip_prefix("backup")?;
+        let path = rest.trim_start().strip_prefix(['~', '"'])?;
+        Some(path.split(['/', '~', '"']).next()?.to_string())
+    });
+    let tp2_name = lower_name(tp2);
+    let stem = tp2_name.trim_end_matches(".tp2");
+    let stem = stem.strip_prefix("setup-").unwrap_or(stem);
+    let own_name = lower_name(parent);
+    let is_mod_folder = |p: &PathBuf| {
+        let name = lower_name(p);
+        (Some(&name) == backup_folder.as_ref() || name == stem)
+            && (parent_is_archive_root || name != own_name)
+    };
+    if referenced.iter().any(is_mod_folder) {
+        referenced
+    } else {
+        Vec::new()
     }
-    matches.into_iter().next()
 }
 
 fn copy_dir_recursive(src: &Path, dest: &Path) -> Result<()> {
@@ -1885,7 +1981,11 @@ pub fn stage_mod_into_game(
             extract_root.display()
         ))
     })?;
-    // Mod root is the directory containing the tp2 (or its parent if tp2 is setup-*.tp2 at root).
+    let root_folders = game_root_mod_folders(&tp2, tp2.parent() == Some(extract_root));
+    if !root_folders.is_empty() {
+        return stage_game_root_mod(&tp2, &root_folders, game_dir);
+    }
+    // Otherwise the mod root is the directory containing the tp2.
     let mod_root = tp2
         .parent()
         .ok_or_else(|| BgmmError::msg("tp2 has no parent directory"))?;
@@ -1908,6 +2008,26 @@ pub fn stage_mod_into_game(
             staged_tp2.display()
         )));
     }
+    Ok(staged_tp2)
+}
+
+/// Stage a release whose tp2 runs from the game root next to its mod folder(s).
+fn stage_game_root_mod(tp2: &Path, folders: &[PathBuf], game_dir: &Path) -> Result<PathBuf> {
+    for folder in folders {
+        let name = folder
+            .file_name()
+            .ok_or_else(|| BgmmError::msg("mod folder has no name"))?;
+        let dest = game_dir.join(name);
+        if dest.exists() {
+            fs::remove_dir_all(&dest)?;
+        }
+        copy_dir_recursive(folder, &dest)?;
+    }
+    let staged_tp2 = game_dir.join(
+        tp2.file_name()
+            .ok_or_else(|| BgmmError::msg("tp2 missing file name"))?,
+    );
+    fs::copy(tp2, &staged_tp2)?;
     Ok(staged_tp2)
 }
 
@@ -2767,6 +2887,10 @@ pub fn reuse_prepared_mod_if_staged(
     if !abs.is_file() {
         return Ok(None);
     }
+    // Staged by an older build together with its wrapper folder: stage it again.
+    if abs.parent() != Some(game_dir) && !game_root_mod_folders(&abs, false).is_empty() {
+        return Ok(None);
+    }
     emit_line(
         on_line,
         logger,
@@ -2812,6 +2936,137 @@ mod tests {
     use super::*;
     use std::env::temp_dir;
     use std::io::Write;
+
+    fn write_file(path: &Path, text: &str) {
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, text).unwrap();
+    }
+
+    fn stage_layout(mod_id: &str, aliases: &[&str], files: &[(&str, &str)]) -> (PathBuf, String) {
+        let base = temp_dir().join(format!("bgmm-layout-{}", uuid::Uuid::new_v4()));
+        let extract = base.join(mod_id);
+        let game = base.join("game");
+        write_file(&game.join("override/keep.itm"), "game");
+        for (rel, text) in files {
+            write_file(&extract.join(rel), text);
+        }
+        let aliases: Vec<String> = aliases.iter().map(|a| a.to_string()).collect();
+        let staged =
+            stage_mod_into_game(&extract, &game, mod_id, &SourcePaths::default(), &aliases)
+                .unwrap();
+        let rel = relative_tp2(&game, &staged).unwrap();
+        assert!(game.join("override/keep.itm").is_file());
+        (base, rel)
+    }
+
+    #[test]
+    fn wrapped_release_with_sibling_mod_folder_is_staged_at_the_game_root() {
+        let tp2 = "BACKUP ~exnem/backup~\nAUTHOR ~x~\nBEGIN @0\nCOPY ~exnem/a.itm~ ~override~\n";
+        let (base, rel) = stage_layout(
+            "exnem",
+            &[],
+            &[
+                ("Exnem-Vault-5/setup-exnem.tp2", tp2),
+                ("Exnem-Vault-5/exnem/a.itm", "item"),
+                ("Exnem-Vault-5/override/keep.itm", "must not be copied"),
+                ("Exnem-Vault-5/README.md", "readme"),
+            ],
+        );
+        let game = base.join("game");
+        assert_eq!(rel, "setup-exnem.tp2");
+        assert!(game.join("exnem/a.itm").is_file());
+        assert!(!game.join("Exnem-Vault-5").exists());
+        assert!(!game.join("README.md").exists());
+        assert_eq!(
+            fs::read_to_string(game.join("override/keep.itm")).unwrap(),
+            "game"
+        );
+        assert_eq!(
+            find_staged_tp2_rel(&game, "exnem", &[]).as_deref(),
+            Some("setup-exnem.tp2")
+        );
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn archive_root_tp2_named_like_its_mod_folder_is_staged_at_the_game_root() {
+        // The extract directory is named after the catalog id, same as the mod folder.
+        let (base, rel) = stage_layout(
+            "fotd",
+            &[],
+            &[
+                ("setup-FotD.tp2", "BACKUP ~FotD\\backup~\nBEGIN @0\nCOPY ~FotD\\a~ ~override~\n"),
+                ("FotD/a", "x"),
+            ],
+        );
+        assert_eq!(rel, "setup-FotD.tp2");
+        assert!(base.join("game/FotD/a").is_file());
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn usual_layout_still_stages_the_mod_folder() {
+        // `lib` is referenced and sits inside the mod folder, but the tp2 is not at its root.
+        let (base, rel) = stage_layout(
+            "foo",
+            &[],
+            &[
+                (
+                    "Foo-1.0/foo/setup-foo.tp2",
+                    "BACKUP ~weidu_external/backup/foo~\nBEGIN @0\nINCLUDE ~foo/lib/a.tpa~\n",
+                ),
+                ("Foo-1.0/foo/lib/a.tpa", "x"),
+                ("Foo-1.0/foo/weidu_external/readme", "x"),
+            ],
+        );
+        assert_eq!(rel, "foo/setup-foo.tp2");
+        assert!(base.join("game/foo/lib/a.tpa").is_file());
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn tp2_search_skips_backup_and_language_copies() {
+        let tp2 = "BACKUP ~x/backup~\nBEGIN @0\n";
+        let (base, rel) = stage_layout(
+            "skills-and-abilities",
+            &[],
+            &[
+                ("SA-7/skills-and-abilities/languages/italian/skills-and-abilities.tp2", tp2),
+                ("SA-7/skills-and-abilities/skills-and-abilities.tp2", tp2),
+            ],
+        );
+        assert_eq!(rel, "skills-and-abilities/skills-and-abilities.tp2");
+        let _ = fs::remove_dir_all(base);
+        let (base, rel) = stage_layout(
+            "oozelord",
+            &[],
+            &[
+                ("O-main/Oozelord/Backup/setup-Oozelord.tp2", tp2),
+                ("O-main/Oozelord/setup-Oozelord.tp2", tp2),
+            ],
+        );
+        assert_eq!(rel, "Oozelord/setup-Oozelord.tp2");
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn reuse_rejects_a_tp2_staged_inside_its_wrapper_folder() {
+        let base = temp_dir().join(format!("bgmm-stale-{}", uuid::Uuid::new_v4()));
+        let game = base.join("game");
+        write_file(
+            &game.join("Exnem-Vault-5/setup-exnem.tp2"),
+            "BACKUP ~exnem/backup~\nBEGIN @0\n",
+        );
+        write_file(&game.join("Exnem-Vault-5/exnem/a.itm"), "x");
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = Logger::open(&paths).unwrap();
+        let reused =
+            reuse_prepared_mod_if_staged(&game, "exnem", &["exnem".into()], &[], &logger, None)
+                .unwrap();
+        assert!(reused.is_none());
+        let _ = fs::remove_dir_all(base);
+    }
 
     #[test]
     fn abort_download_if_cancelled_removes_partial_and_errors() {

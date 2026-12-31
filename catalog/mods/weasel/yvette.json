@@ -62,7 +62,8 @@
       "supported_games": [
         "BG2EE",
         "EET"
-      ]
+      ],
+      "needs_component": 0
     }
   ],
   "review_status": "catalog_reviewed",

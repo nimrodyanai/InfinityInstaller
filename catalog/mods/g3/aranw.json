@@ -64,68 +64,78 @@
       "name": {
         "en": "Install Soundset, Voiced lines, and Music NOTE: no voiced lines yet. I suggest using 2, 3, or 4. This forced subcomponent is included to keep the component numbers stable when voicing is added."
       },
-      "reads_input": true
+      "reads_input": true,
+      "needs_component": 0
     },
     {
       "designated": 2,
       "name": {
         "en": "Install Only Soundset and Music"
       },
-      "reads_input": true
+      "reads_input": true,
+      "needs_component": 0
     },
     {
       "designated": 3,
       "name": {
         "en": "Install Only Soundset"
       },
-      "reads_input": true
+      "reads_input": true,
+      "needs_component": 0
     },
     {
       "designated": 4,
       "name": {
         "en": "Do not install any audio"
-      }
+      },
+      "needs_component": 0
     },
     {
       "designated": 5,
       "name": {
         "en": "Aran Whitehand, default configuration (Soldier)"
-      }
+      },
+      "needs_component": 0
     },
     {
       "designated": 6,
       "name": {
         "en": "Aran Whitehand, Mage Dual-Class stats, choose configuration (Tinker)"
       },
-      "reads_input": true
+      "reads_input": true,
+      "needs_component": 0
     },
     {
       "designated": 7,
       "name": {
         "en": "Aran Whitehand, Cleric Dual-Class stats, choose configuration (Tailor)"
       },
-      "reads_input": true
+      "reads_input": true,
+      "needs_component": 0
     },
     {
       "designated": 8,
       "name": {
         "en": "Aran Whitehand, Fighter stats, choose configuration (Soldier)"
       },
-      "reads_input": true
+      "reads_input": true,
+      "needs_component": 0
     },
     {
       "designated": 9,
       "name": {
         "en": "Aran Whitehand, Thief Dual-Class stats, choose configuration (Spy)"
       },
-      "reads_input": true
+      "reads_input": true,
+      "needs_component": 0
     },
     {
       "designated": 10,
       "name": {
         "en": "Choose Aran's Portrait"
       },
-      "reads_input": true
+      "reads_input": true,
+      "needs_component": 0
     }
   ],
   "review_status": "catalog_reviewed",

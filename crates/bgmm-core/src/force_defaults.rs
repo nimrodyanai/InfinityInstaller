@@ -18,6 +18,10 @@ pub struct CatalogComponent {
     /// `READLN`). Force-defaults never auto-selects these: WeiDU would block forever.
     #[serde(default)]
     pub reads_input: bool,
+    /// Component of the same mod this one only works with. Force-defaults drops an
+    /// add-on whose main component it leaves out (for example because that one prompts).
+    #[serde(default)]
+    pub needs_component: Option<u32>,
     /// WeiDU SUBCOMPONENT / choice group id when present.
     pub choice_group_id: Option<String>,
     /// `at_most_one` | `exactly_one` when `choice_group_id` is set.
@@ -41,8 +45,9 @@ pub fn exclusive_choice_group_id(c: &CatalogComponent) -> Option<&str> {
 ///    not read input: the first `install_by_default` one, else the first one. When
 ///    every live member reads input, pick none.
 /// 4. Keep every remaining independent (non-exclusive) prompt-free component.
-/// 5. No catalog components at all: `[0]`. Components exist but every one is
-///    deprecated or prompting: an empty list (nothing safe to force-install).
+/// 5. Drop components whose `needs_component` was not selected.
+/// 6. No catalog components at all: `[0]`. Components exist but every one is
+///    deprecated or prompting (or needs one that is): an empty list (nothing safe to force-install).
 pub fn resolve_default_force_components(components: &[CatalogComponent]) -> Vec<u32> {
     let live: Vec<&CatalogComponent> = components.iter().filter(|c| !c.deprecated).collect();
     if live.is_empty() {
@@ -76,7 +81,20 @@ pub fn resolve_default_force_components(components: &[CatalogComponent]) -> Vec<
             selected.push(c.designated);
         }
     }
-    selected
+    // Repeat for chains (an add-on of an add-on).
+    loop {
+        let before = selected.len();
+        let present: HashSet<u32> = selected.iter().copied().collect();
+        selected.retain(|id| {
+            live.iter()
+                .find(|c| c.designated == *id)
+                .and_then(|c| c.needs_component)
+                .is_none_or(|needed| present.contains(&needed))
+        });
+        if selected.len() == before {
+            return selected;
+        }
+    }
 }
 
 /// Live exclusive groups whose members all read input, as `(group_id, mode)`.
@@ -162,6 +180,10 @@ pub fn parse_mod_components(m: &Value) -> Vec<CatalogComponent> {
                         install_by_default: flag("install_by_default"),
                         deprecated: flag("deprecated"),
                         reads_input: flag("reads_input"),
+                        needs_component: c
+                            .get("needs_component")
+                            .and_then(|v| v.as_u64())
+                            .map(|n| n as u32),
                         choice_group_id,
                         choice_group_mode,
                     })
@@ -187,6 +209,18 @@ mod tests {
     fn prompting(mut c: CatalogComponent) -> CatalogComponent {
         c.reads_input = true;
         c
+    }
+
+    #[test]
+    fn add_ons_are_dropped_when_their_main_component_is_not_selected() {
+        let mut add_on = comp(1, None, "");
+        add_on.needs_component = Some(0);
+        let mut nested = comp(2, None, "");
+        nested.needs_component = Some(1);
+        let blocked = vec![prompting(comp(0, None, "")), add_on.clone(), nested.clone()];
+        assert!(resolve_default_force_components(&blocked).is_empty());
+        let fine = vec![comp(0, None, ""), add_on, nested];
+        assert_eq!(resolve_default_force_components(&fine), vec![0, 1, 2]);
     }
 
     #[test]

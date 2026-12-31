@@ -13,7 +13,7 @@
     "overhaul"
   ],
   "summary": "Overhauls items toward PnP balance.",
-  "version": "v3.0.17",
+  "version": "v4b10",
   "supported_games": [
     "BGEE",
     "SOD",
@@ -30,6 +30,16 @@
       "code": "en",
       "weidu_index": 0,
       "label": "English"
+    },
+    {
+      "code": "fr",
+      "weidu_index": 1,
+      "label": "French"
+    },
+    {
+      "code": "ru",
+      "weidu_index": 2,
+      "label": "Russian"
     }
   ],
   "links": {
@@ -38,30 +48,13 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Gibberlings3/ItemRevisions/releases/download/v3.0.17/lin-item_rev-v3.0.17.tar.gz",
+      "url": "https://github.com/Gibberlings3/ItemRevisions/archive/refs/tags/v4b10.zip",
       "github_repo": "Gibberlings3/ItemRevisions",
-      "release_tag": "v3.0.17",
-      "asset_glob": "lin-item_rev-v3.0.17.tar.gz",
-      "archive_type": "tar_gz",
-      "size_bytes": 15018071,
-      "platform_filter": [
-        "linux",
-        "windows"
-      ],
-      "sha256": "ecf20ca78571ef37b8c90124e1c3050d42c6f36b65ff5a89739dfde1e203725a"
-    },
-    {
-      "kind": "github_release",
-      "url": "https://github.com/Gibberlings3/ItemRevisions/releases/download/v3.0.17/osx-item_rev-v3.0.17.tar.gz",
-      "github_repo": "Gibberlings3/ItemRevisions",
-      "release_tag": "v3.0.17",
-      "asset_glob": "osx-item_rev-v3.0.17.tar.gz",
-      "archive_type": "tar_gz",
-      "size_bytes": 15961538,
-      "platform_filter": [
-        "macos"
-      ],
-      "sha256": "f609f9be4ac4988fff2685d3f3b33a685b3ebe5b1082e3308c8d89ad847fddc6"
+      "release_tag": "v4b10",
+      "asset_glob": "v4b10.zip",
+      "archive_type": "zip",
+      "sha256": "8143e50f9b5c5c5b70fd7dadcb7b6a3904ddc4dbde140b81e1bfa04d7a9a7381",
+      "size_bytes": 17414257
     }
   ],
   "label_type": "designated_only",
@@ -75,55 +68,32 @@
       }
     },
     {
-      "designated": 1010,
-      "name": {
-        "en": "ToBEx v20 (beta)"
-      },
-      "choice_group": {
-        "group_id": "sub-1",
-        "mode": "at_most_one"
-      },
-      "group": "Executable Patch"
-    },
-    {
-      "designated": 1011,
-      "name": {
-        "en": "ToB_Hacks - Casting Level Modifier and Repeating EFF Fix (not compatible with ToBEx)"
-      },
-      "choice_group": {
-        "group_id": "sub-1",
-        "mode": "at_most_one"
-      },
-      "group": "Executable Patch"
-    },
-    {
-      "designated": 1012,
-      "name": {
-        "en": "ToB_Hacks - Casting Level Modifier Fix (safe)"
-      },
-      "choice_group": {
-        "group_id": "sub-1",
-        "mode": "at_most_one"
-      },
-      "group": "Executable Patch"
-    },
-    {
-      "designated": 1020,
-      "name": {
-        "en": "Potion Revisions"
-      }
-    },
-    {
-      "designated": 1,
-      "name": {
-        "en": "Masterwork Weapons"
-      }
-    },
-    {
       "designated": 1030,
       "name": {
         "en": "Store Revisions"
       }
+    },
+    {
+      "designated": 1040,
+      "name": {
+        "en": "With Movement Speed Penalties"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Armor"
+    },
+    {
+      "designated": 1042,
+      "name": {
+        "en": "Without Movement Speed Penalties"
+      },
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Armor"
     },
     {
       "designated": 2,
@@ -148,111 +118,12 @@
       "group": "Allow Spellcasting in Armor"
     },
     {
-      "designated": 4,
-      "name": {
-        "en": "With Casting Speed Penalties for All Casters"
-      },
-      "choice_group": {
-        "group_id": "sub-2",
-        "mode": "at_most_one"
-      },
-      "group": "Allow Spellcasting in Armor"
-    },
-    {
-      "designated": 5,
-      "name": {
-        "en": "Without Penalties"
-      },
-      "choice_group": {
-        "group_id": "sub-2",
-        "mode": "at_most_one"
-      },
-      "group": "Allow Spellcasting in Armor"
-    },
-    {
-      "designated": 1040,
-      "name": {
-        "en": "Movement Speed, Dexterity and Speed Factor Penalties"
-      },
-      "choice_group": {
-        "group_id": "sub-3",
-        "mode": "at_most_one"
-      },
-      "group": "Heavy Armor Encumbrance"
-    },
-    {
-      "designated": 6,
-      "name": {
-        "en": "Movement Speed and Dexterity Penalties"
-      },
-      "choice_group": {
-        "group_id": "sub-3",
-        "mode": "at_most_one"
-      },
-      "group": "Heavy Armor Encumbrance"
-    },
-    {
-      "designated": 1041,
-      "name": {
-        "en": "Movement Speed and Speed Factor Penalties"
-      },
-      "choice_group": {
-        "group_id": "sub-3",
-        "mode": "at_most_one"
-      },
-      "group": "Heavy Armor Encumbrance"
-    },
-    {
-      "designated": 1042,
-      "name": {
-        "en": "Dexterity and Speed Factor Penalties"
-      },
-      "choice_group": {
-        "group_id": "sub-3",
-        "mode": "at_most_one"
-      },
-      "group": "Heavy Armor Encumbrance"
-    },
-    {
-      "designated": 7,
-      "name": {
-        "en": "Movement Speed Penalties"
-      },
-      "choice_group": {
-        "group_id": "sub-3",
-        "mode": "at_most_one"
-      },
-      "group": "Heavy Armor Encumbrance"
-    },
-    {
-      "designated": 8,
-      "name": {
-        "en": "Dexterity Penalties"
-      },
-      "choice_group": {
-        "group_id": "sub-3",
-        "mode": "at_most_one"
-      },
-      "group": "Heavy Armor Encumbrance"
-    },
-    {
-      "designated": 1043,
-      "name": {
-        "en": "Speed Factor Penalties"
-      },
-      "choice_group": {
-        "group_id": "sub-3",
-        "mode": "at_most_one"
-      },
-      "group": "Heavy Armor Encumbrance"
-    },
-    {
       "designated": 9,
       "name": {
         "en": "Stealth is Penalized by Armor"
       },
       "choice_group": {
-        "group_id": "sub-4",
+        "group_id": "sub-3",
         "mode": "at_most_one"
       },
       "group": "Allow Thieving Skills in Armor"
@@ -263,21 +134,27 @@
         "en": "Stealth is Penalized by Armor and Shields"
       },
       "choice_group": {
-        "group_id": "sub-4",
+        "group_id": "sub-3",
         "mode": "at_most_one"
       },
       "group": "Allow Thieving Skills in Armor"
     },
     {
-      "designated": 1050,
-      "name": {
-        "en": "Revised Armor Bonuses"
-      }
-    },
-    {
       "designated": 10,
       "name": {
         "en": "Revised Shield Bonuses"
+      }
+    },
+    {
+      "designated": 17,
+      "name": {
+        "en": "Weapon Changes"
+      }
+    },
+    {
+      "designated": 1080,
+      "name": {
+        "en": "Enchantment Doesn't Affect Speed Factor of Weapons"
       }
     },
     {
@@ -287,15 +164,48 @@
       }
     },
     {
-      "designated": 12,
+      "designated": 18,
       "name": {
-        "en": "Items of Protection Can Be Worn with Magical Armor"
+        "en": "Thief-only Weapons"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Backstabbing"
+    },
+    {
+      "designated": 19,
+      "name": {
+        "en": "More Weapons Usable for Backstabbing"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Backstabbing"
+    },
+    {
+      "designated": 20,
+      "name": {
+        "en": "All Melee and Ranged Weapons Usable For Backstabbing"
+      },
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Revised Backstabbing"
+    },
+    {
+      "designated": 1200,
+      "name": {
+        "en": "Revised Critical Hit Aversion"
       }
     },
     {
-      "designated": 13,
+      "designated": 12,
       "name": {
-        "en": "Halberds Can Slash, Too"
+        "en": "Items of Protection Can Be Worn with Magical Armor"
       }
     },
     {
@@ -375,54 +285,9 @@
       "name": {
         "en": "Thieves Can Use Wands"
       }
-    },
-    {
-      "designated": 17,
-      "name": {
-        "en": "Weapon Changes"
-      }
-    },
-    {
-      "designated": 1080,
-      "name": {
-        "en": "Enchantment Doesn't Affect Speed Factor of Weapons"
-      }
-    },
-    {
-      "designated": 18,
-      "name": {
-        "en": "Backstabbing Penalties Only"
-      },
-      "choice_group": {
-        "group_id": "sub-7",
-        "mode": "at_most_one"
-      },
-      "group": "Backstabbing Penalties for Inappropriate Weapons"
-    },
-    {
-      "designated": 19,
-      "name": {
-        "en": "Backstabbing Penalties with More Weapons Usable for Backstabbing"
-      },
-      "choice_group": {
-        "group_id": "sub-7",
-        "mode": "at_most_one"
-      },
-      "group": "Backstabbing Penalties for Inappropriate Weapons"
-    },
-    {
-      "designated": 20,
-      "name": {
-        "en": "All Melee and Ranged Weapons Usable For Backstabbing"
-      },
-      "choice_group": {
-        "group_id": "sub-7",
-        "mode": "at_most_one"
-      },
-      "group": "Backstabbing Penalties for Inappropriate Weapons"
     }
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
+  "notes": "Link-only: archives stay on the publisher host. Pinned to the v4 Beta 10 tag because v3.0.17, the newest packaged release, only accepts the original BG2 engine (ENGINE_IS tob/soa); Enhanced Edition and EET games need v4 beta. Component DESIGNATED/LABEL parsed from the pinned archive."
 }

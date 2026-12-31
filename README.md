@@ -14,7 +14,7 @@ Infinity Installer never writes into your Steam/GOG (or other) originals. You po
 4. **Active copy + optional Mod download library** — Choose which copy is active (BG:EE or BG2:EE). Optionally set a shared **Download library** for mod archives; otherwise downloads go under `mods-download/` inside the Active copy. Every archive is SHA-256 verified.
 5. **Catalog** — Pick mods for the Active copy. Checked = keep/install; unchecked installed mods can be removed. Conflict/require tips and presets help resolve the selection.
 6. **Install** — **Preview install** or **Install**. The run downloads in install order (then extracts), shows a live per-mod progress dashboard (including circular prepare/install queue behavior), runs WeiDU, and after a successful install rewrites one Active-copy snapshot. Downloads do not take snapshots. **Force Default Selections** (default on) passes `--force-install-list`: skip deprecated components, honor `install_by_default`, pick one option per exclusive (`at_most_one` / `exactly_one`) group (prefer `install_by_default`, else first live catalog option), and install remaining independent components. Uncheck it to answer WeiDU prompts in **Logs**. Mid-run **Abort** stops further downloads/queue work; on failure you get **Abort installation**, **Skip mod**, **Try again**, **Report** (GitHub), and **Restore snapshot** when available. **Skip errored mods.** (under Force Default Selections) skips those mod failures automatically and continues.
-7. **Logs / Submit for review** — **Logs** shows the current run’s app log and WeiDU output in install order, including earlier mods. **Skip errored mods.** on the Install tab auto-skips a failed mod and continues; unchecked keeps the failure dialog. Missing mods go through **Submit for review** (local queue + GitHub Issue) — that is not an install path.
+7. **Logs / Submit new mod for review** — **Logs** shows the current run’s app log and WeiDU output in install order, including earlier mods. **Skip errored mods.** on the Install tab auto-skips a failed mod and continues; unchecked keeps the failure dialog. Missing mods go through **Submit new mod for review** (local queue + GitHub Issue) — that is not an install path.
 
 ## What you get
 
@@ -33,7 +33,7 @@ Infinity Installer **code and catalog metadata** are [MIT](LICENSE). That does *
 ## Catalog policy
 
 - **Installable mods:** catalog-reviewed entries only (`catalog/mods/**`).
-- **Missing mods:** [Submit for review](catalog/review-queue/README.md) — local queue + GitHub Issue for maintainers; not an install path.
+- **Missing mods:** [Submit new mod for review](catalog/review-queue/README.md) — local queue + GitHub Issue for maintainers; not an install path.
 - **Integrity:** SHA-256 only (never SHA-1) for archive pins.
 - **EET:** The catalog pins the latest **reviewed** EET by SHA-256. The app will not auto-pull a newer EET.
 - **Clone-first:** originals (Steam/GOG/custom) are never written; the app copies into a user-chosen destination.

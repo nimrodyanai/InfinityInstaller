@@ -10,10 +10,10 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 | --- | --- |
 | Mods | 725 |
 | Errors | 0 |
-| Warnings | 8 |
+| Warnings | 11 |
 | Sources missing SHA-256 | 0 |
 | Bundle | `catalog/dist/catalog.v1.json` |
-| Bundle SHA-256 | `ae8d494a5511d821cdc2b9165adc53cb10297395ffc1840ebde51ef4c0bd1cc7` |
+| Bundle SHA-256 | `27ad250d3d3cc8351af4a5bb07f0e99781b93e51de03c695f83c79b6f6ac4751` |
 
 ## Publisher coverage
 
@@ -56,13 +56,16 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 ## Findings
 
 - **WARNING** `catalog/mods/artisan/warlock.json`: mod `warlock`: every live component reads input; force-defaults skips this mod
+- **WARNING** `catalog/mods/g3/aranw.json`: mod `aranw`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/g3/widescreen.json`: mod `widescreen`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/bgeespawn.json`: mod `bgeespawn`: every live component reads input; force-defaults skips this mod
+- **WARNING** `catalog/mods/indie_github/c4gas.json`: mod `c4gas`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/detaileddescription.json`: mod `detaileddescription`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/gemrb-tweaks.json`: mod `gemrb-tweaks`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/lichdom.json`: mod `lichdom`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/xpexchange.json`: mod `xpexchange`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/weasel/foundling.json`: mod `foundling`: every live component reads input; force-defaults skips this mod
+- **WARNING** `catalog/mods/weasel/yvette.json`: mod `yvette`: every live component reads input; force-defaults skips this mod
 
 
 ## Remaining catalog gaps

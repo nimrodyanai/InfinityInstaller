@@ -26,8 +26,13 @@
   "languages": [
     {
       "code": "en",
-      "weidu_index": 0,
+      "weidu_index": 1,
       "label": "English"
+    },
+    {
+      "code": "fr",
+      "weidu_index": 0,
+      "label": "French"
     }
   ],
   "links": {
@@ -50,31 +55,553 @@
   "default_order_weight": 50,
   "components": [
     {
-      "designated": 992,
+      "designated": 19,
       "name": {
-        "en": "With changed animations"
+        "en": "Scourge (mage)"
       },
-      "supported_games": [
-        "BG2EE",
-        "BGEE",
-        "EET"
-      ]
+      "label": "Px_Dawap_Devast",
+      "group": "Mage kits"
     },
     {
-      "designated": 993,
+      "designated": 109,
       "name": {
-        "en": "Without changed animations"
+        "en": "Enraged (mage)"
       },
-      "supported_games": [
-        "BG2EE",
-        "BGEE",
-        "EET"
-      ]
+      "label": "Px_Dawap_Rage",
+      "group": "Mage kits"
+    },
+    {
+      "designated": 39,
+      "name": {
+        "en": "Spell stealer (mage)"
+      },
+      "label": "Px_Dawap_Volsor",
+      "group": "Mage kits"
+    },
+    {
+      "designated": 339,
+      "name": {
+        "en": "Mangacian (mage)"
+      },
+      "label": "Px_Dawap_Manga",
+      "group": "Mage kits"
+    },
+    {
+      "designated": 279,
+      "name": {
+        "en": "Legendary singularity (mage)"
+      },
+      "label": "Px_Dawap_Singul",
+      "group": "Mage kits"
+    },
+    {
+      "designated": 389,
+      "name": {
+        "en": "Master combiner (mage)"
+      },
+      "label": "Px_Dawap_Combi",
+      "group": "Mage kits"
+    },
+    {
+      "designated": 40,
+      "name": {
+        "en": "Spheromaniac (mage)"
+      },
+      "label": "Px_Dawap_Spheres",
+      "group": "Mage kits"
+    },
+    {
+      "designated": 419,
+      "name": {
+        "en": "Artillerist (mage)"
+      },
+      "label": "Px_Dawap_Artilleur",
+      "group": "Mage kits"
+    },
+    {
+      "designated": 479,
+      "name": {
+        "en": "Spell modeler (mage)"
+      },
+      "label": "Px_Dawap_Modeleur",
+      "group": "Mage kits"
+    },
+    {
+      "designated": 529,
+      "name": {
+        "en": "Unwise (mage)"
+      },
+      "label": "Px_Dawap_Malavise",
+      "group": "Mage kits"
+    },
+    {
+      "designated": 5391,
+      "name": {
+        "en": "With changed animation: recolored doppelganger"
+      },
+      "label": "Px_Dawap_Arcanologue_Anim",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Vampiric Arcanologist (mage)"
+    },
+    {
+      "designated": 5392,
+      "name": {
+        "en": "Without changed animation (non-rp)"
+      },
+      "label": "Px_Dawap_Arcanologue_NoAnim",
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "at_most_one"
+      },
+      "group": "Vampiric Arcanologist (mage)"
+    },
+    {
+      "designated": 49,
+      "name": {
+        "en": "Eoratian (sorcerer)"
+      },
+      "label": "Px_Dawap_Eorat",
+      "group": "Sorcerer kits"
+    },
+    {
+      "designated": 591,
+      "name": {
+        "en": "With changed animation: magic elemental"
+      },
+      "label": "Px_Dawap_Anomal_Anim",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Anomaly (sorcerer)"
+    },
+    {
+      "designated": 592,
+      "name": {
+        "en": "Without changed animation (non-rp)"
+      },
+      "label": "Px_Dawap_Anomal_NoAnim",
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "at_most_one"
+      },
+      "group": "Anomaly (sorcerer)"
+    },
+    {
+      "designated": 691,
+      "name": {
+        "en": "With changed animation: particles in motion"
+      },
+      "label": "Px_Dawap_Sprites_Anim",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Magic minuims (sorcerer)"
+    },
+    {
+      "designated": 692,
+      "name": {
+        "en": "Without changed animation (non-rp)"
+      },
+      "label": "Px_Dawap_Sprites_NoAnim",
+      "choice_group": {
+        "group_id": "sub-3",
+        "mode": "at_most_one"
+      },
+      "group": "Magic minuims (sorcerer)"
+    },
+    {
+      "designated": 79,
+      "name": {
+        "en": "Incantator (sorcerer)"
+      },
+      "label": "Px_Dawap_Formul",
+      "group": "Sorcerer kits"
+    },
+    {
+      "designated": 89,
+      "name": {
+        "en": "Spirit of the Mirror (sorcerer)(animation: constantly changing color)"
+      },
+      "label": "Px_Dawap_Miroir",
+      "group": "Sorcerer kits"
+    },
+    {
+      "designated": 1299,
+      "name": {
+        "en": "Sorcelerer (sorcerer)"
+      },
+      "label": "Px_Dawap_Sorcelier",
+      "group": "Sorcerer kits"
+    },
+    {
+      "designated": 1199,
+      "name": {
+        "en": "Zap (sorcerer)"
+      },
+      "label": "Px_Dawap_Zap",
+      "group": "Sorcerer kits"
+    },
+    {
+      "designated": 29,
+      "name": {
+        "en": "Psycho absorber (sorcerer)"
+      },
+      "label": "Px_Dawap_Psycho",
+      "group": "Sorcerer kits"
+    },
+    {
+      "designated": 509,
+      "name": {
+        "en": "Overflower (sorcerer)"
+      },
+      "label": "Px_Dawap_Deborder",
+      "group": "Sorcerer kits"
+    },
+    {
+      "designated": 149,
+      "name": {
+        "en": "Dweomerist (Cleric)"
+      },
+      "label": "Px_Dawap_Dwomer",
+      "group": "Cleric kits"
+    },
+    {
+      "designated": 159,
+      "name": {
+        "en": "Chaos eoratian (cleric)"
+      },
+      "label": "Px_Dawap_Eorat_chaos",
+      "group": "Cleric kits"
+    },
+    {
+      "designated": 99,
+      "name": {
+        "en": "Miracle maker (cleric)"
+      },
+      "label": "Px_Dawap_Miracle",
+      "group": "Cleric kits"
+    },
+    {
+      "designated": 169,
+      "name": {
+        "en": "Fury (cleric)"
+      },
+      "label": "Px_Dawap_Furie",
+      "group": "Cleric kits"
+    },
+    {
+      "designated": 209,
+      "name": {
+        "en": "Necrophorus (cleric)(animation: pure black skin)"
+      },
+      "label": "Px_Dawap_Necro",
+      "group": "Cleric kits"
+    },
+    {
+      "designated": 2191,
+      "name": {
+        "en": "With changed animation: creature of white mist"
+      },
+      "label": "Px_Dawap_Vie_Anim",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Scion of Life (cleric)"
+    },
+    {
+      "designated": 2192,
+      "name": {
+        "en": "Without changed animation (non-rp)"
+      },
+      "label": "Px_Dawap_Vie_NoAnim",
+      "choice_group": {
+        "group_id": "sub-4",
+        "mode": "at_most_one"
+      },
+      "group": "Scion of Life (cleric)"
+    },
+    {
+      "designated": 249,
+      "name": {
+        "en": "Blessed healer (cleric)"
+      },
+      "label": "Px_Dawap_Beni",
+      "group": "Cleric kits"
+    },
+    {
+      "designated": 349,
+      "name": {
+        "en": "Divine chosen (cleric)"
+      },
+      "label": "Px_Dawap_Elud",
+      "group": "Cleric kits"
+    },
+    {
+      "designated": 519,
+      "name": {
+        "en": "Universal Divine Dweomerist (cleric)"
+      },
+      "label": "Px_Dawap_Univers",
+      "group": "Cleric kits"
+    },
+    {
+      "designated": 1791,
+      "name": {
+        "en": "With changed animation: fire elemental"
+      },
+      "label": "Px_Dawap_Pyro_Anim",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Pyroclasm (druid)"
+    },
+    {
+      "designated": 1792,
+      "name": {
+        "en": "Without changed animation (non-rp)"
+      },
+      "label": "Px_Dawap_Pyro_NoAnim",
+      "choice_group": {
+        "group_id": "sub-5",
+        "mode": "at_most_one"
+      },
+      "group": "Pyroclasm (druid)"
+    },
+    {
+      "designated": 189,
+      "name": {
+        "en": "Unstable Mutant Monstrosity (druid)"
+      },
+      "label": "Px_Dawap_Mutant",
+      "group": "Druid kits"
+    },
+    {
+      "designated": 199,
+      "name": {
+        "en": "Horde spirit (druid)"
+      },
+      "label": "Px_Dawap_Horde",
+      "group": "Druid kits"
+    },
+    {
+      "designated": 229,
+      "name": {
+        "en": "Ravager (druid)"
+      },
+      "label": "Px_Dawap_Ravageur",
+      "group": "Druid kits"
+    },
+    {
+      "designated": 239,
+      "name": {
+        "en": "Polymorph (druid) (animation: greenish skin)"
+      },
+      "label": "Px_Dawap_Polymorph",
+      "group": "Druid kits"
+    },
+    {
+      "designated": 259,
+      "name": {
+        "en": "Spellsinger (bard)"
+      },
+      "label": "Px_Dawap_Chantesort",
+      "group": "Bard kits"
+    },
+    {
+      "designated": 269,
+      "name": {
+        "en": "Tempus fugïom (bard)"
+      },
+      "label": "Px_Dawap_Tempus",
+      "group": "Bard kits"
+    },
+    {
+      "designated": 289,
+      "name": {
+        "en": "Nishruunoam (bard)"
+      },
+      "label": "Px_Dawap_Nishru",
+      "group": "Bard kits"
+    },
+    {
+      "designated": 299,
+      "name": {
+        "en": "Disciple of Ratatoskr (bard)"
+      },
+      "label": "Px_Dawap_Ratatosk",
+      "group": "Bard kits"
+    },
+    {
+      "designated": 309,
+      "name": {
+        "en": "Antimaginum (bard)"
+      },
+      "label": "Px_Dawap_Antimaginum",
+      "group": "Bard kits"
+    },
+    {
+      "designated": 319,
+      "name": {
+        "en": "Magivore (bard)"
+      },
+      "label": "Px_Dawap_Magivore",
+      "group": "Bard kits"
+    },
+    {
+      "designated": 329,
+      "name": {
+        "en": "Spawn of Chaos (bard)"
+      },
+      "label": "Px_Dawap_Chaos",
+      "group": "Bard kits"
+    },
+    {
+      "designated": 139,
+      "name": {
+        "en": "Lifesinger (bard)"
+      },
+      "label": "Px_Dawap_Chantevie",
+      "group": "Bard kits"
+    },
+    {
+      "designated": 429,
+      "name": {
+        "en": "Imperiosa (bard)"
+      },
+      "label": "Px_Dawap_Imperiosa",
+      "group": "Bard kits"
+    },
+    {
+      "designated": 499,
+      "name": {
+        "en": "Deathraiser (bard)"
+      },
+      "label": "Px_Dawap_Levemort",
+      "group": "Bard kits"
+    },
+    {
+      "designated": 589,
+      "name": {
+        "en": "Firesinger (bard)"
+      },
+      "label": "Px_Dawap_Chantefeu",
+      "group": "Bard kits"
+    },
+    {
+      "designated": 399,
+      "name": {
+        "en": "Clan champion (shaman)"
+      },
+      "label": "Px_Dawap_Champ_Clan",
+      "group": "Shaman kits"
+    },
+    {
+      "designated": 379,
+      "name": {
+        "en": "Nightmare Storyteller (shaman)"
+      },
+      "label": "Px_Dawap_Cauchemar",
+      "group": "Shaman kits"
+    },
+    {
+      "designated": 459,
+      "name": {
+        "en": "Saïyan Healer (shaman)"
+      },
+      "label": "Px_Dawap_Saiyan",
+      "group": "Shaman kits"
+    },
+    {
+      "designated": 549,
+      "name": {
+        "en": "4T-R4ND0M (warrior)"
+      },
+      "label": "Px_Dawap_Hasard",
+      "group": "Fighter kits"
+    },
+    {
+      "designated": 559,
+      "name": {
+        "en": "Frenzied (warrior)"
+      },
+      "label": "Px_Dawap_Frenetic",
+      "group": "Fighter kits"
+    },
+    {
+      "designated": 569,
+      "name": {
+        "en": "Lazy (warrior)"
+      },
+      "label": "Px_Dawap_Flemmard",
+      "group": "Fighter kits"
+    },
+    {
+      "designated": 579,
+      "name": {
+        "en": "Butcher (warrior)"
+      },
+      "label": "Px_Dawap_Boucher",
+      "group": "Fighter kits"
+    },
+    {
+      "designated": 439,
+      "name": {
+        "en": "Paramander (paladin)"
+      },
+      "label": "Px_Dawap_Paramender",
+      "group": "Fighter kits"
+    },
+    {
+      "designated": 449,
+      "name": {
+        "en": "Athran (paladin)"
+      },
+      "label": "Px_Dawap_Athran",
+      "group": "Fighter kits"
+    },
+    {
+      "designated": 489,
+      "name": {
+        "en": "Master of the Wit (ranger)"
+      },
+      "label": "Px_Dawap_Vif",
+      "group": "Fighter kits"
+    },
+    {
+      "designated": 469,
+      "name": {
+        "en": "Initiate of the White Flame (monk)"
+      },
+      "label": "Px_Dawap_White_",
+      "group": "Fighter kits"
+    },
+    {
+      "designated": 359,
+      "name": {
+        "en": "Infuser (fighter -> fighter/mage)"
+      },
+      "label": "Px_Dawap_Infus",
+      "group": "Multi-class kits"
+    },
+    {
+      "designated": 369,
+      "name": {
+        "en": "Magisterium (mage -> cleric/mage)"
+      },
+      "label": "Px_Dawap_Magister",
+      "group": "Multi-class kits"
     }
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available. Components are those of Derats_Dawap/Setup-Derats_dawap.tp2; the all-in-one Setup-Derats_dawap_TOUT.tp2 (992/993) installs the same kits.",
   "tp2_aliases": [
     "derats_dawap_tout"
   ]

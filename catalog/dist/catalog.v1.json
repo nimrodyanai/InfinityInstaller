@@ -1,5 +1,5 @@
 {
-  "_rules_count": 169,
+  "_rules_count": 171,
   "canonical_phase_order_example": [
     "dlcmerger",
     "eeex",
@@ -217,7 +217,6 @@
     "lenshunt",
     "lfgp",
     "lichdom",
-    "longerroad",
     "lore_from_learning",
     "loretakers",
     "lucy",
@@ -665,7 +664,6 @@
     "a4auror",
     "amdk",
     "aurenaseph",
-    "crossmodbg2",
     "aurorkit",
     "class_revisions",
     "dual_to_kit",
@@ -712,6 +710,8 @@
     "protagonist_be_gone",
     "ascension",
     "wheels",
+    "longerroad",
+    "crossmodbg2",
     "spell_rev",
     "tomeandblood",
     "might_and_guile",
@@ -1113,8 +1113,7 @@
       ],
       "summary": "1pp: high quality music for Tutu/ToSC (1pp_hq_music_tosc). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
-        "BGEE",
-        "EET"
+        "BGEE"
       ],
       "supported_platforms": [
         "windows",
@@ -1593,8 +1592,7 @@
       "summary": "Fix area-related crashes (A7-BiffedAreasFix). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
         "BGEE",
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -5170,6 +5168,7 @@
           "name": {
             "en": "Install Soundset, Voiced lines, and Music NOTE: no voiced lines yet. I suggest using 2, 3, or 4. This forced subcomponent is included to keep the component numbers stable when voicing is added."
           },
+          "needs_component": 0,
           "reads_input": true
         },
         {
@@ -5177,6 +5176,7 @@
           "name": {
             "en": "Install Only Soundset and Music"
           },
+          "needs_component": 0,
           "reads_input": true
         },
         {
@@ -5184,25 +5184,29 @@
           "name": {
             "en": "Install Only Soundset"
           },
+          "needs_component": 0,
           "reads_input": true
         },
         {
           "designated": 4,
           "name": {
             "en": "Do not install any audio"
-          }
+          },
+          "needs_component": 0
         },
         {
           "designated": 5,
           "name": {
             "en": "Aran Whitehand, default configuration (Soldier)"
-          }
+          },
+          "needs_component": 0
         },
         {
           "designated": 6,
           "name": {
             "en": "Aran Whitehand, Mage Dual-Class stats, choose configuration (Tinker)"
           },
+          "needs_component": 0,
           "reads_input": true
         },
         {
@@ -5210,6 +5214,7 @@
           "name": {
             "en": "Aran Whitehand, Cleric Dual-Class stats, choose configuration (Tailor)"
           },
+          "needs_component": 0,
           "reads_input": true
         },
         {
@@ -5217,6 +5222,7 @@
           "name": {
             "en": "Aran Whitehand, Fighter stats, choose configuration (Soldier)"
           },
+          "needs_component": 0,
           "reads_input": true
         },
         {
@@ -5224,6 +5230,7 @@
           "name": {
             "en": "Aran Whitehand, Thief Dual-Class stats, choose configuration (Spy)"
           },
+          "needs_component": 0,
           "reads_input": true
         },
         {
@@ -5231,6 +5238,7 @@
           "name": {
             "en": "Choose Aran's Portrait"
           },
+          "needs_component": 0,
           "reads_input": true
         }
       ],
@@ -9970,8 +9978,7 @@
       ],
       "summary": "Baldurian Bar Hop (baldurianbarhop). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
-        "BGEE",
-        "EET"
+        "BGEE"
       ],
       "supported_platforms": [
         "windows",
@@ -13617,8 +13624,7 @@
       ],
       "summary": "BG2EE AI Denoised Areas (bg2ee_ai_denoised_areas). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -13681,8 +13687,7 @@
       ],
       "summary": "Mod semi-officiel de traduction partielle de BG2:EE (bg2eetrans). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -13700,7 +13705,30 @@
       "authors": [
         "zed-nocear"
       ],
-      "components": [],
+      "components": [
+        {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
+          },
+          "designated": 66,
+          "group": "New travel system between Baldur's Gate City areas",
+          "name": {
+            "en": "Full version of component"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
+          },
+          "designated": 661,
+          "group": "New travel system between Baldur's Gate City areas",
+          "name": {
+            "en": "Minimalistic version, allow entering two originally inaccesible small regions of BG city"
+          }
+        }
+      ],
       "default_order_weight": 50,
       "default_phase": "05_quests_encounters",
       "id": "bg_travel",
@@ -13716,7 +13744,7 @@
         "homepage": "https://github.com/zed-nocear/BG_Travel-MOD-for-BG1-BGEE-BGT-Tutu-EET"
       },
       "name": "New Travel System Between BG City Areas",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. The pin is the publisher PE/SFX .exe because no official zip/7z/tar.gz exists on the pinned release. Infinity Installer opens that file as data with the catalog-pinned 7-Zip unpacker and never executes the downloaded .exe. Only the reviewed catalog SHA-256 may reach 7-Zip.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned archive. The pin is the publisher PE/SFX .exe because no official zip/7z/tar.gz exists on the pinned release. Infinity Installer opens that file as data with the catalog-pinned 7-Zip unpacker and never executes the downloaded .exe. Only the reviewed catalog SHA-256 may reach 7-Zip.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
@@ -13947,8 +13975,7 @@
       ],
       "summary": "BGEE AI Denoised Areas (bgee_ai_denoised_areas). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
-        "BGEE",
-        "EET"
+        "BGEE"
       ],
       "supported_platforms": [
         "windows",
@@ -14011,8 +14038,7 @@
       ],
       "summary": "NPC Kit and Proficiency Randomiser (bgee_npc_randomiser). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
-        "BGEE",
-        "EET"
+        "BGEE"
       ],
       "supported_platforms": [
         "windows",
@@ -15764,8 +15790,7 @@
       "supported_games": [
         "BGEE",
         "SOD",
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -17749,15 +17774,22 @@
       "authors": [
         "Sebastian-c4"
       ],
-      "components": [],
+      "components": [
+        {
+          "designated": 1,
+          "name": {
+            "en": "Eternal Force"
+          }
+        }
+      ],
       "default_order_weight": 50,
       "default_phase": "05_quests_encounters",
       "id": "c4eternalforce",
       "label_type": "designated_only",
       "languages": [
         {
-          "code": "en",
-          "label": "English",
+          "code": "zh",
+          "label": "Simplified Chinese",
           "weidu_index": 0
         }
       ],
@@ -17765,7 +17797,7 @@
         "homepage": "https://github.com/Sebastian-c4/EternalForce"
       },
       "name": "Eternal Force",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned archive. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned. The release ships Simplified Chinese text only; component names here are translated.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
@@ -17821,7 +17853,22 @@
       "authors": [
         "Sebastian-c4"
       ],
-      "components": [],
+      "components": [
+        {
+          "designated": 1,
+          "name": {
+            "en": "c4_angel's Game Assistant Scripts (c4GAS) Core component"
+          },
+          "reads_input": true
+        },
+        {
+          "designated": 100,
+          "name": {
+            "en": "Reset hotkeys"
+          },
+          "reads_input": true
+        }
+      ],
       "default_order_weight": 50,
       "default_phase": "05_quests_encounters",
       "id": "c4gas",
@@ -17837,7 +17884,7 @@
         "homepage": "https://github.com/Sebastian-c4/Game_Assistant_Scripts"
       },
       "name": "Game Assistant Scripts",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned archive. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
@@ -18001,15 +18048,28 @@
       "authors": [
         "Sebastian-c4"
       ],
-      "components": [],
+      "components": [
+        {
+          "designated": 1,
+          "name": {
+            "en": "Hunyuan Monk"
+          }
+        },
+        {
+          "designated": 2,
+          "name": {
+            "en": "Adapt monk-only equipment from other mods to the Hunyuan Monk (install after all item mods)"
+          }
+        }
+      ],
       "default_order_weight": 50,
       "default_phase": "05_quests_encounters",
       "id": "c4monk",
       "label_type": "designated_only",
       "languages": [
         {
-          "code": "en",
-          "label": "English",
+          "code": "zh",
+          "label": "Simplified Chinese",
           "weidu_index": 0
         }
       ],
@@ -18017,7 +18077,7 @@
         "homepage": "https://github.com/Sebastian-c4/Hunyuan_Monk"
       },
       "name": "Hunyuan Monk",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned archive. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned. The release ships Simplified Chinese text only; component names here are translated.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
@@ -18073,15 +18133,40 @@
       "authors": [
         "Sebastian-c4"
       ],
-      "components": [],
+      "components": [
+        {
+          "designated": 1,
+          "name": {
+            "en": "QC kits: Warlord (fighter kit)"
+          }
+        },
+        {
+          "designated": 2,
+          "name": {
+            "en": "QC kits: Silver Hand Paladin (paladin kit)"
+          }
+        },
+        {
+          "designated": 3,
+          "name": {
+            "en": "QC kits: Night Hunter (thief kit)"
+          }
+        },
+        {
+          "designated": 4,
+          "name": {
+            "en": "QC kits: Heart of Nature (shaman kit)"
+          }
+        }
+      ],
       "default_order_weight": 50,
       "default_phase": "05_quests_encounters",
       "id": "c4q06kitpack",
       "label_type": "designated_only",
       "languages": [
         {
-          "code": "en",
-          "label": "English",
+          "code": "zh",
+          "label": "Simplified Chinese",
           "weidu_index": 0
         }
       ],
@@ -18089,7 +18174,7 @@
         "homepage": "https://github.com/Sebastian-c4/Qin06Kits_Rework"
       },
       "name": "Kits Rework",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned archive. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned. The release ships Simplified Chinese text only; component names here are translated.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
@@ -18146,7 +18231,14 @@
       "authors": [
         "Sebastian-c4"
       ],
-      "components": [],
+      "components": [
+        {
+          "designated": 1,
+          "name": {
+            "en": "c4_angel's Weapon Style Rebalance"
+          }
+        }
+      ],
       "default_order_weight": 50,
       "default_phase": "08_items_stores",
       "id": "c4wsree",
@@ -18162,7 +18254,7 @@
         "homepage": "https://github.com/Sebastian-c4/Weapon_Style_Rebalance"
       },
       "name": "Weapon Style Rebalance",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned archive. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
       "primary_category": "items_stores",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
@@ -25572,8 +25664,7 @@
       ],
       "summary": "Compass Of Womanhood (CompassOfWomanhood). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -27664,8 +27755,7 @@
       "summary": "Correction de la traduction de Baldur's Gate : Enhanced Edition (correctfrbg1ee). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
         "BGEE",
-        "SOD",
-        "EET"
+        "SOD"
       ],
       "supported_platforms": [
         "windows",
@@ -28173,8 +28263,7 @@
       ],
       "summary": "Critter Parts (CritterParts_v1.1). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
-        "BGEE",
-        "EET"
+        "BGEE"
       ],
       "supported_platforms": [
         "windows",
@@ -29701,8 +29790,7 @@
       "summary": "Diablo2 Kits (d2#bar) (d2#bar). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
         "BGEE",
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -31074,8 +31162,7 @@
       "summary": "DeathKnight (death#kn). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
         "BGEE",
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -32332,26 +32419,548 @@
       ],
       "components": [
         {
-          "designated": 992,
+          "designated": 19,
+          "group": "Mage kits",
+          "label": "Px_Dawap_Devast",
           "name": {
-            "en": "With changed animations"
-          },
-          "supported_games": [
-            "BG2EE",
-            "BGEE",
-            "EET"
-          ]
+            "en": "Scourge (mage)"
+          }
         },
         {
-          "designated": 993,
+          "designated": 109,
+          "group": "Mage kits",
+          "label": "Px_Dawap_Rage",
           "name": {
-            "en": "Without changed animations"
+            "en": "Enraged (mage)"
+          }
+        },
+        {
+          "designated": 39,
+          "group": "Mage kits",
+          "label": "Px_Dawap_Volsor",
+          "name": {
+            "en": "Spell stealer (mage)"
+          }
+        },
+        {
+          "designated": 339,
+          "group": "Mage kits",
+          "label": "Px_Dawap_Manga",
+          "name": {
+            "en": "Mangacian (mage)"
+          }
+        },
+        {
+          "designated": 279,
+          "group": "Mage kits",
+          "label": "Px_Dawap_Singul",
+          "name": {
+            "en": "Legendary singularity (mage)"
+          }
+        },
+        {
+          "designated": 389,
+          "group": "Mage kits",
+          "label": "Px_Dawap_Combi",
+          "name": {
+            "en": "Master combiner (mage)"
+          }
+        },
+        {
+          "designated": 40,
+          "group": "Mage kits",
+          "label": "Px_Dawap_Spheres",
+          "name": {
+            "en": "Spheromaniac (mage)"
+          }
+        },
+        {
+          "designated": 419,
+          "group": "Mage kits",
+          "label": "Px_Dawap_Artilleur",
+          "name": {
+            "en": "Artillerist (mage)"
+          }
+        },
+        {
+          "designated": 479,
+          "group": "Mage kits",
+          "label": "Px_Dawap_Modeleur",
+          "name": {
+            "en": "Spell modeler (mage)"
+          }
+        },
+        {
+          "designated": 529,
+          "group": "Mage kits",
+          "label": "Px_Dawap_Malavise",
+          "name": {
+            "en": "Unwise (mage)"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
           },
-          "supported_games": [
-            "BG2EE",
-            "BGEE",
-            "EET"
-          ]
+          "designated": 5391,
+          "group": "Vampiric Arcanologist (mage)",
+          "label": "Px_Dawap_Arcanologue_Anim",
+          "name": {
+            "en": "With changed animation: recolored doppelganger"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
+          },
+          "designated": 5392,
+          "group": "Vampiric Arcanologist (mage)",
+          "label": "Px_Dawap_Arcanologue_NoAnim",
+          "name": {
+            "en": "Without changed animation (non-rp)"
+          }
+        },
+        {
+          "designated": 49,
+          "group": "Sorcerer kits",
+          "label": "Px_Dawap_Eorat",
+          "name": {
+            "en": "Eoratian (sorcerer)"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-2",
+            "mode": "at_most_one"
+          },
+          "designated": 591,
+          "group": "Anomaly (sorcerer)",
+          "label": "Px_Dawap_Anomal_Anim",
+          "name": {
+            "en": "With changed animation: magic elemental"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-2",
+            "mode": "at_most_one"
+          },
+          "designated": 592,
+          "group": "Anomaly (sorcerer)",
+          "label": "Px_Dawap_Anomal_NoAnim",
+          "name": {
+            "en": "Without changed animation (non-rp)"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-3",
+            "mode": "at_most_one"
+          },
+          "designated": 691,
+          "group": "Magic minuims (sorcerer)",
+          "label": "Px_Dawap_Sprites_Anim",
+          "name": {
+            "en": "With changed animation: particles in motion"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-3",
+            "mode": "at_most_one"
+          },
+          "designated": 692,
+          "group": "Magic minuims (sorcerer)",
+          "label": "Px_Dawap_Sprites_NoAnim",
+          "name": {
+            "en": "Without changed animation (non-rp)"
+          }
+        },
+        {
+          "designated": 79,
+          "group": "Sorcerer kits",
+          "label": "Px_Dawap_Formul",
+          "name": {
+            "en": "Incantator (sorcerer)"
+          }
+        },
+        {
+          "designated": 89,
+          "group": "Sorcerer kits",
+          "label": "Px_Dawap_Miroir",
+          "name": {
+            "en": "Spirit of the Mirror (sorcerer)(animation: constantly changing color)"
+          }
+        },
+        {
+          "designated": 1299,
+          "group": "Sorcerer kits",
+          "label": "Px_Dawap_Sorcelier",
+          "name": {
+            "en": "Sorcelerer (sorcerer)"
+          }
+        },
+        {
+          "designated": 1199,
+          "group": "Sorcerer kits",
+          "label": "Px_Dawap_Zap",
+          "name": {
+            "en": "Zap (sorcerer)"
+          }
+        },
+        {
+          "designated": 29,
+          "group": "Sorcerer kits",
+          "label": "Px_Dawap_Psycho",
+          "name": {
+            "en": "Psycho absorber (sorcerer)"
+          }
+        },
+        {
+          "designated": 509,
+          "group": "Sorcerer kits",
+          "label": "Px_Dawap_Deborder",
+          "name": {
+            "en": "Overflower (sorcerer)"
+          }
+        },
+        {
+          "designated": 149,
+          "group": "Cleric kits",
+          "label": "Px_Dawap_Dwomer",
+          "name": {
+            "en": "Dweomerist (Cleric)"
+          }
+        },
+        {
+          "designated": 159,
+          "group": "Cleric kits",
+          "label": "Px_Dawap_Eorat_chaos",
+          "name": {
+            "en": "Chaos eoratian (cleric)"
+          }
+        },
+        {
+          "designated": 99,
+          "group": "Cleric kits",
+          "label": "Px_Dawap_Miracle",
+          "name": {
+            "en": "Miracle maker (cleric)"
+          }
+        },
+        {
+          "designated": 169,
+          "group": "Cleric kits",
+          "label": "Px_Dawap_Furie",
+          "name": {
+            "en": "Fury (cleric)"
+          }
+        },
+        {
+          "designated": 209,
+          "group": "Cleric kits",
+          "label": "Px_Dawap_Necro",
+          "name": {
+            "en": "Necrophorus (cleric)(animation: pure black skin)"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-4",
+            "mode": "at_most_one"
+          },
+          "designated": 2191,
+          "group": "Scion of Life (cleric)",
+          "label": "Px_Dawap_Vie_Anim",
+          "name": {
+            "en": "With changed animation: creature of white mist"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-4",
+            "mode": "at_most_one"
+          },
+          "designated": 2192,
+          "group": "Scion of Life (cleric)",
+          "label": "Px_Dawap_Vie_NoAnim",
+          "name": {
+            "en": "Without changed animation (non-rp)"
+          }
+        },
+        {
+          "designated": 249,
+          "group": "Cleric kits",
+          "label": "Px_Dawap_Beni",
+          "name": {
+            "en": "Blessed healer (cleric)"
+          }
+        },
+        {
+          "designated": 349,
+          "group": "Cleric kits",
+          "label": "Px_Dawap_Elud",
+          "name": {
+            "en": "Divine chosen (cleric)"
+          }
+        },
+        {
+          "designated": 519,
+          "group": "Cleric kits",
+          "label": "Px_Dawap_Univers",
+          "name": {
+            "en": "Universal Divine Dweomerist (cleric)"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-5",
+            "mode": "at_most_one"
+          },
+          "designated": 1791,
+          "group": "Pyroclasm (druid)",
+          "label": "Px_Dawap_Pyro_Anim",
+          "name": {
+            "en": "With changed animation: fire elemental"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-5",
+            "mode": "at_most_one"
+          },
+          "designated": 1792,
+          "group": "Pyroclasm (druid)",
+          "label": "Px_Dawap_Pyro_NoAnim",
+          "name": {
+            "en": "Without changed animation (non-rp)"
+          }
+        },
+        {
+          "designated": 189,
+          "group": "Druid kits",
+          "label": "Px_Dawap_Mutant",
+          "name": {
+            "en": "Unstable Mutant Monstrosity (druid)"
+          }
+        },
+        {
+          "designated": 199,
+          "group": "Druid kits",
+          "label": "Px_Dawap_Horde",
+          "name": {
+            "en": "Horde spirit (druid)"
+          }
+        },
+        {
+          "designated": 229,
+          "group": "Druid kits",
+          "label": "Px_Dawap_Ravageur",
+          "name": {
+            "en": "Ravager (druid)"
+          }
+        },
+        {
+          "designated": 239,
+          "group": "Druid kits",
+          "label": "Px_Dawap_Polymorph",
+          "name": {
+            "en": "Polymorph (druid) (animation: greenish skin)"
+          }
+        },
+        {
+          "designated": 259,
+          "group": "Bard kits",
+          "label": "Px_Dawap_Chantesort",
+          "name": {
+            "en": "Spellsinger (bard)"
+          }
+        },
+        {
+          "designated": 269,
+          "group": "Bard kits",
+          "label": "Px_Dawap_Tempus",
+          "name": {
+            "en": "Tempus fugïom (bard)"
+          }
+        },
+        {
+          "designated": 289,
+          "group": "Bard kits",
+          "label": "Px_Dawap_Nishru",
+          "name": {
+            "en": "Nishruunoam (bard)"
+          }
+        },
+        {
+          "designated": 299,
+          "group": "Bard kits",
+          "label": "Px_Dawap_Ratatosk",
+          "name": {
+            "en": "Disciple of Ratatoskr (bard)"
+          }
+        },
+        {
+          "designated": 309,
+          "group": "Bard kits",
+          "label": "Px_Dawap_Antimaginum",
+          "name": {
+            "en": "Antimaginum (bard)"
+          }
+        },
+        {
+          "designated": 319,
+          "group": "Bard kits",
+          "label": "Px_Dawap_Magivore",
+          "name": {
+            "en": "Magivore (bard)"
+          }
+        },
+        {
+          "designated": 329,
+          "group": "Bard kits",
+          "label": "Px_Dawap_Chaos",
+          "name": {
+            "en": "Spawn of Chaos (bard)"
+          }
+        },
+        {
+          "designated": 139,
+          "group": "Bard kits",
+          "label": "Px_Dawap_Chantevie",
+          "name": {
+            "en": "Lifesinger (bard)"
+          }
+        },
+        {
+          "designated": 429,
+          "group": "Bard kits",
+          "label": "Px_Dawap_Imperiosa",
+          "name": {
+            "en": "Imperiosa (bard)"
+          }
+        },
+        {
+          "designated": 499,
+          "group": "Bard kits",
+          "label": "Px_Dawap_Levemort",
+          "name": {
+            "en": "Deathraiser (bard)"
+          }
+        },
+        {
+          "designated": 589,
+          "group": "Bard kits",
+          "label": "Px_Dawap_Chantefeu",
+          "name": {
+            "en": "Firesinger (bard)"
+          }
+        },
+        {
+          "designated": 399,
+          "group": "Shaman kits",
+          "label": "Px_Dawap_Champ_Clan",
+          "name": {
+            "en": "Clan champion (shaman)"
+          }
+        },
+        {
+          "designated": 379,
+          "group": "Shaman kits",
+          "label": "Px_Dawap_Cauchemar",
+          "name": {
+            "en": "Nightmare Storyteller (shaman)"
+          }
+        },
+        {
+          "designated": 459,
+          "group": "Shaman kits",
+          "label": "Px_Dawap_Saiyan",
+          "name": {
+            "en": "Saïyan Healer (shaman)"
+          }
+        },
+        {
+          "designated": 549,
+          "group": "Fighter kits",
+          "label": "Px_Dawap_Hasard",
+          "name": {
+            "en": "4T-R4ND0M (warrior)"
+          }
+        },
+        {
+          "designated": 559,
+          "group": "Fighter kits",
+          "label": "Px_Dawap_Frenetic",
+          "name": {
+            "en": "Frenzied (warrior)"
+          }
+        },
+        {
+          "designated": 569,
+          "group": "Fighter kits",
+          "label": "Px_Dawap_Flemmard",
+          "name": {
+            "en": "Lazy (warrior)"
+          }
+        },
+        {
+          "designated": 579,
+          "group": "Fighter kits",
+          "label": "Px_Dawap_Boucher",
+          "name": {
+            "en": "Butcher (warrior)"
+          }
+        },
+        {
+          "designated": 439,
+          "group": "Fighter kits",
+          "label": "Px_Dawap_Paramender",
+          "name": {
+            "en": "Paramander (paladin)"
+          }
+        },
+        {
+          "designated": 449,
+          "group": "Fighter kits",
+          "label": "Px_Dawap_Athran",
+          "name": {
+            "en": "Athran (paladin)"
+          }
+        },
+        {
+          "designated": 489,
+          "group": "Fighter kits",
+          "label": "Px_Dawap_Vif",
+          "name": {
+            "en": "Master of the Wit (ranger)"
+          }
+        },
+        {
+          "designated": 469,
+          "group": "Fighter kits",
+          "label": "Px_Dawap_White_",
+          "name": {
+            "en": "Initiate of the White Flame (monk)"
+          }
+        },
+        {
+          "designated": 359,
+          "group": "Multi-class kits",
+          "label": "Px_Dawap_Infus",
+          "name": {
+            "en": "Infuser (fighter -> fighter/mage)"
+          }
+        },
+        {
+          "designated": 369,
+          "group": "Multi-class kits",
+          "label": "Px_Dawap_Magister",
+          "name": {
+            "en": "Magisterium (mage -> cleric/mage)"
+          }
         }
       ],
       "default_order_weight": 50,
@@ -32362,6 +32971,11 @@
         {
           "code": "en",
           "label": "English",
+          "weidu_index": 1
+        },
+        {
+          "code": "fr",
+          "label": "French",
           "weidu_index": 0
         }
       ],
@@ -32369,7 +32983,7 @@
         "homepage": "https://github.com/Deratiseur/DAWAP"
       },
       "name": "Derat's Absolute Wacky Adventurers Pack",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available. Components are those of Derats_Dawap/Setup-Derats_dawap.tp2; the all-in-one Setup-Derats_dawap_TOUT.tp2 (992/993) installs the same kits.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
@@ -34982,8 +35596,7 @@
       ],
       "summary": "Diablofication (diablofication). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
-        "BGEE",
-        "EET"
+        "BGEE"
       ],
       "supported_platforms": [
         "windows",
@@ -35797,8 +36410,7 @@
           },
           "supported_games": [
             "BG2EE",
-            "BGEE",
-            "EET"
+            "BGEE"
           ]
         },
         {
@@ -35815,8 +36427,7 @@
           "reads_input": true,
           "supported_games": [
             "BG2EE",
-            "BGEE",
-            "EET"
+            "BGEE"
           ]
         },
         {
@@ -35832,8 +36443,7 @@
           },
           "supported_games": [
             "BG2EE",
-            "BGEE",
-            "EET"
+            "BGEE"
           ]
         },
         {
@@ -35883,8 +36493,7 @@
       "summary": "Merges the SoD DLC into BGEE so later mods see a single game folder.",
       "supported_games": [
         "BGEE",
-        "SOD",
-        "EET"
+        "SOD"
       ],
       "supported_platforms": [
         "windows",
@@ -36275,8 +36884,7 @@
       "supported_games": [
         "BGEE",
         "SOD",
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -36473,8 +37081,7 @@
       "supported_games": [
         "BGEE",
         "SOD",
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -38147,8 +38754,7 @@
       "summary": "EECustom (EECustom). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
         "BGEE",
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -49162,8 +49768,7 @@
       "summary": "Infinity Engine EE Icon Fix (IconFix). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
         "BGEE",
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -49723,8 +50328,7 @@
       ],
       "summary": "iiEngineExtensions (iiEngineExtensions). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -50918,8 +51522,7 @@
       ],
       "summary": "Improved Anvil (ImprovedAnvil). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -52364,54 +52967,31 @@
           }
         },
         {
-          "choice_group": {
-            "group_id": "sub-1",
-            "mode": "at_most_one"
-          },
-          "designated": 1010,
-          "group": "Executable Patch",
-          "name": {
-            "en": "ToBEx v20 (beta)"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-1",
-            "mode": "at_most_one"
-          },
-          "designated": 1011,
-          "group": "Executable Patch",
-          "name": {
-            "en": "ToB_Hacks - Casting Level Modifier and Repeating EFF Fix (not compatible with ToBEx)"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-1",
-            "mode": "at_most_one"
-          },
-          "designated": 1012,
-          "group": "Executable Patch",
-          "name": {
-            "en": "ToB_Hacks - Casting Level Modifier Fix (safe)"
-          }
-        },
-        {
-          "designated": 1020,
-          "name": {
-            "en": "Potion Revisions"
-          }
-        },
-        {
-          "designated": 1,
-          "name": {
-            "en": "Masterwork Weapons"
-          }
-        },
-        {
           "designated": 1030,
           "name": {
             "en": "Store Revisions"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
+          },
+          "designated": 1040,
+          "group": "Revised Armor",
+          "name": {
+            "en": "With Movement Speed Penalties"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
+          },
+          "designated": 1042,
+          "group": "Revised Armor",
+          "name": {
+            "en": "Without Movement Speed Penalties"
           }
         },
         {
@@ -52438,106 +53018,7 @@
         },
         {
           "choice_group": {
-            "group_id": "sub-2",
-            "mode": "at_most_one"
-          },
-          "designated": 4,
-          "group": "Allow Spellcasting in Armor",
-          "name": {
-            "en": "With Casting Speed Penalties for All Casters"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-2",
-            "mode": "at_most_one"
-          },
-          "designated": 5,
-          "group": "Allow Spellcasting in Armor",
-          "name": {
-            "en": "Without Penalties"
-          }
-        },
-        {
-          "choice_group": {
             "group_id": "sub-3",
-            "mode": "at_most_one"
-          },
-          "designated": 1040,
-          "group": "Heavy Armor Encumbrance",
-          "name": {
-            "en": "Movement Speed, Dexterity and Speed Factor Penalties"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-3",
-            "mode": "at_most_one"
-          },
-          "designated": 6,
-          "group": "Heavy Armor Encumbrance",
-          "name": {
-            "en": "Movement Speed and Dexterity Penalties"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-3",
-            "mode": "at_most_one"
-          },
-          "designated": 1041,
-          "group": "Heavy Armor Encumbrance",
-          "name": {
-            "en": "Movement Speed and Speed Factor Penalties"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-3",
-            "mode": "at_most_one"
-          },
-          "designated": 1042,
-          "group": "Heavy Armor Encumbrance",
-          "name": {
-            "en": "Dexterity and Speed Factor Penalties"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-3",
-            "mode": "at_most_one"
-          },
-          "designated": 7,
-          "group": "Heavy Armor Encumbrance",
-          "name": {
-            "en": "Movement Speed Penalties"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-3",
-            "mode": "at_most_one"
-          },
-          "designated": 8,
-          "group": "Heavy Armor Encumbrance",
-          "name": {
-            "en": "Dexterity Penalties"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-3",
-            "mode": "at_most_one"
-          },
-          "designated": 1043,
-          "group": "Heavy Armor Encumbrance",
-          "name": {
-            "en": "Speed Factor Penalties"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-4",
             "mode": "at_most_one"
           },
           "designated": 9,
@@ -52548,7 +53029,7 @@
         },
         {
           "choice_group": {
-            "group_id": "sub-4",
+            "group_id": "sub-3",
             "mode": "at_most_one"
           },
           "designated": 1101,
@@ -52558,15 +53039,21 @@
           }
         },
         {
-          "designated": 1050,
-          "name": {
-            "en": "Revised Armor Bonuses"
-          }
-        },
-        {
           "designated": 10,
           "name": {
             "en": "Revised Shield Bonuses"
+          }
+        },
+        {
+          "designated": 17,
+          "name": {
+            "en": "Weapon Changes"
+          }
+        },
+        {
+          "designated": 1080,
+          "name": {
+            "en": "Enchantment Doesn't Affect Speed Factor of Weapons"
           }
         },
         {
@@ -52576,15 +53063,48 @@
           }
         },
         {
-          "designated": 12,
+          "choice_group": {
+            "group_id": "sub-4",
+            "mode": "at_most_one"
+          },
+          "designated": 18,
+          "group": "Revised Backstabbing",
           "name": {
-            "en": "Items of Protection Can Be Worn with Magical Armor"
+            "en": "Thief-only Weapons"
           }
         },
         {
-          "designated": 13,
+          "choice_group": {
+            "group_id": "sub-4",
+            "mode": "at_most_one"
+          },
+          "designated": 19,
+          "group": "Revised Backstabbing",
           "name": {
-            "en": "Halberds Can Slash, Too"
+            "en": "More Weapons Usable for Backstabbing"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-4",
+            "mode": "at_most_one"
+          },
+          "designated": 20,
+          "group": "Revised Backstabbing",
+          "name": {
+            "en": "All Melee and Ranged Weapons Usable For Backstabbing"
+          }
+        },
+        {
+          "designated": 1200,
+          "name": {
+            "en": "Revised Critical Hit Aversion"
+          }
+        },
+        {
+          "designated": 12,
+          "name": {
+            "en": "Items of Protection Can Be Worn with Magical Armor"
           }
         },
         {
@@ -52664,51 +53184,6 @@
           "name": {
             "en": "Thieves Can Use Wands"
           }
-        },
-        {
-          "designated": 17,
-          "name": {
-            "en": "Weapon Changes"
-          }
-        },
-        {
-          "designated": 1080,
-          "name": {
-            "en": "Enchantment Doesn't Affect Speed Factor of Weapons"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-7",
-            "mode": "at_most_one"
-          },
-          "designated": 18,
-          "group": "Backstabbing Penalties for Inappropriate Weapons",
-          "name": {
-            "en": "Backstabbing Penalties Only"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-7",
-            "mode": "at_most_one"
-          },
-          "designated": 19,
-          "group": "Backstabbing Penalties for Inappropriate Weapons",
-          "name": {
-            "en": "Backstabbing Penalties with More Weapons Usable for Backstabbing"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-7",
-            "mode": "at_most_one"
-          },
-          "designated": 20,
-          "group": "Backstabbing Penalties for Inappropriate Weapons",
-          "name": {
-            "en": "All Melee and Ranged Weapons Usable For Backstabbing"
-          }
         }
       ],
       "default_order_weight": 20,
@@ -52720,44 +53195,37 @@
           "code": "en",
           "label": "English",
           "weidu_index": 0
+        },
+        {
+          "code": "fr",
+          "label": "French",
+          "weidu_index": 1
+        },
+        {
+          "code": "ru",
+          "label": "Russian",
+          "weidu_index": 2
         }
       ],
       "links": {
         "homepage": "https://www.gibberlings3.net/mods/items/item_rev/"
       },
       "name": "Item Revisions",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
+      "notes": "Link-only: archives stay on the publisher host. Pinned to the v4 Beta 10 tag because v3.0.17, the newest packaged release, only accepts the original BG2 engine (ENGINE_IS tob/soa); Enhanced Edition and EET games need v4 beta. Component DESIGNATED/LABEL parsed from the pinned archive.",
       "primary_category": "items_stores",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
-          "archive_type": "tar_gz",
-          "asset_glob": "lin-item_rev-v3.0.17.tar.gz",
+          "archive_type": "zip",
+          "asset_glob": "v4b10.zip",
           "github_repo": "Gibberlings3/ItemRevisions",
           "kind": "github_release",
-          "platform_filter": [
-            "linux",
-            "windows"
-          ],
-          "release_tag": "v3.0.17",
-          "sha256": "ecf20ca78571ef37b8c90124e1c3050d42c6f36b65ff5a89739dfde1e203725a",
-          "size_bytes": 15018071,
-          "url": "https://github.com/Gibberlings3/ItemRevisions/releases/download/v3.0.17/lin-item_rev-v3.0.17.tar.gz"
-        },
-        {
-          "archive_type": "tar_gz",
-          "asset_glob": "osx-item_rev-v3.0.17.tar.gz",
-          "github_repo": "Gibberlings3/ItemRevisions",
-          "kind": "github_release",
-          "platform_filter": [
-            "macos"
-          ],
-          "release_tag": "v3.0.17",
-          "sha256": "f609f9be4ac4988fff2685d3f3b33a685b3ebe5b1082e3308c8d89ad847fddc6",
-          "size_bytes": 15961538,
-          "url": "https://github.com/Gibberlings3/ItemRevisions/releases/download/v3.0.17/osx-item_rev-v3.0.17.tar.gz"
+          "release_tag": "v4b10",
+          "sha256": "8143e50f9b5c5c5b70fd7dadcb7b6a3904ddc4dbde140b81e1bfa04d7a9a7381",
+          "size_bytes": 17414257,
+          "url": "https://github.com/Gibberlings3/ItemRevisions/archive/refs/tags/v4b10.zip"
         }
       ],
       "summary": "Overhauls items toward PnP balance.",
@@ -52777,7 +53245,7 @@
         "overhaul"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v3.0.17"
+      "version": "v4b10"
     },
     {
       "authors": [
@@ -55699,8 +56167,7 @@
       ],
       "summary": "Morg NPC for BGEE (k4morgul). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
-        "BGEE",
-        "EET"
+        "BGEE"
       ],
       "supported_platforms": [
         "windows",
@@ -56207,8 +56674,7 @@
       "supported_games": [
         "BGEE",
         "SOD",
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -56561,8 +57027,7 @@
       "summary": "Karihi NPC from The Artisan.",
       "supported_games": [
         "BGEE",
-        "SOD",
-        "EET"
+        "SOD"
       ],
       "supported_platforms": [
         "windows",
@@ -57523,7 +57988,608 @@
       "authors": [
         "The-Gate-Project"
       ],
-      "components": [],
+      "components": [
+        {
+          "designated": 1000,
+          "group": "Content Changes",
+          "label": "KLATU-GLOVES-OF-GOODMAN-HAYES",
+          "name": {
+            "en": "The Gloves of Goodman Hayes"
+          }
+        },
+        {
+          "designated": 1010,
+          "group": "Content Changes",
+          "label": "KLATU-MANUAL-OF-WAR",
+          "name": {
+            "en": "The Manual of War"
+          }
+        },
+        {
+          "designated": 1020,
+          "group": "Content Changes",
+          "label": "KLATU-PREPARED-WISHES",
+          "name": {
+            "en": "Prepared Wishes"
+          }
+        },
+        {
+          "designated": 1030,
+          "group": "Content Changes",
+          "label": "KLATU-ISRA-ROMANCE-NEUTRALS",
+          "name": {
+            "en": "Romance Cheat: Isra will Romance Neutral Characters"
+          }
+        },
+        {
+          "designated": 1040,
+          "group": "Content Changes",
+          "label": "KLATU-HEXXAT-INACTIVE-FIGHTER",
+          "name": {
+            "en": "Give Hexxat an Inactive Fighter Class"
+          }
+        },
+        {
+          "designated": 1050,
+          "group": "Content Changes",
+          "label": "KLATU-APPROPRIATE-XP-FOR-COWLED-ENCOUNTERS",
+          "name": {
+            "en": "Appropriate XP Rewards for Cowled Enforcers"
+          }
+        },
+        {
+          "designated": 1060,
+          "group": "Content Changes",
+          "label": "KLATU-CTB-SKIP-CHORES-AND-INTRO",
+          "name": {
+            "en": "CtB: Skip Candlekeep Chores and intro cutscenes"
+          }
+        },
+        {
+          "designated": 1070,
+          "group": "Content Changes",
+          "label": "KLATU-CTB-REMOVE-VENERAL-DISEASE",
+          "name": {
+            "en": "CtB: Remove Venereal Disease"
+          }
+        },
+        {
+          "designated": 1080,
+          "group": "Content Changes",
+          "label": "KLATU-CTB-FIXED-HARP-OF-MYTH-DRANNOR",
+          "name": {
+            "en": "CtB: Fixed Harp of Myth Drannor"
+          }
+        },
+        {
+          "designated": 1090,
+          "group": "Content Changes",
+          "label": "KLATU-ROT-REMOVE-CHATEAU-CUTSCENES",
+          "name": {
+            "en": "RoT: Remove cutscenes from Chateau Irenicus"
+          }
+        },
+        {
+          "designated": 2000,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-STREAMLINE-WIZARD-PROGRESSION",
+          "name": {
+            "en": "Streamlined Wizard Spell Progression"
+          }
+        },
+        {
+          "designated": 2010,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-STREAMLINE-SORCERER-PROGRESSION",
+          "name": {
+            "en": "Streamlined Sorcerer Spell Progression"
+          }
+        },
+        {
+          "designated": 2020,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-NO-DEPRECIATION",
+          "name": {
+            "en": "No Item Deprecation"
+          }
+        },
+        {
+          "designated": 2030,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-IDENTIFY-ALL",
+          "name": {
+            "en": "Identify all store items"
+          }
+        },
+        {
+          "designated": 2040,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-FIX-WILD-MAGE-ITEMS-AND-SPELLS",
+          "name": {
+            "en": "Fix Wild Mage Items and Spells"
+          }
+        },
+        {
+          "designated": 2050,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-PREVENT-WISH-INTERRUPT",
+          "name": {
+            "en": "Prevent Wish Spells from Interrupting Caster"
+          }
+        },
+        {
+          "designated": 2060,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-STANDARDIZE-POISON-IMMUNITY",
+          "name": {
+            "en": "Standardize Poison Immunity"
+          }
+        },
+        {
+          "designated": 2070,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-FREE-ACTION-DOESNT-PREVENT-HASTE",
+          "name": {
+            "en": "Free Action does not prevent Haste or Movement Rate Bonus"
+          }
+        },
+        {
+          "designated": 2080,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-DROP-EQUIPMENT-ON-DISINTEGRATION",
+          "name": {
+            "en": "Drop Equipment on Disintegration"
+          }
+        },
+        {
+          "designated": 2090,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-DROP-EQUIPMENT-ON-PETRIFICATION",
+          "name": {
+            "en": "Drop Equipment on Petrification"
+          }
+        },
+        {
+          "designated": 2100,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-DROP-EQUIPMENT-ON-IMPRISONMENT",
+          "name": {
+            "en": "Drop Equipment on Imprisonment"
+          }
+        },
+        {
+          "designated": 2110,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-TREAT-INNATES-NONMAGICAL",
+          "name": {
+            "en": "Treat all Innate Abilities as Non-Magical (Unaffected by Wild/Dead Magic and Silence)"
+          }
+        },
+        {
+          "designated": 2120,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-TREAT-PSIONICS-NONMAGICAL",
+          "name": {
+            "en": "Treat all Psionic Abilities as Non-Magical (Unaffected by Wild/Dead Magic and Silence)"
+          }
+        },
+        {
+          "designated": 2130,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-TREAT-BARDSONGS-NONMAGICAL",
+          "name": {
+            "en": "Treat all Bardsong Effects as Non-Magical (Unaffected by Wild/Dead Magic)"
+          }
+        },
+        {
+          "designated": 2140,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-CAST-SPELLS-IN-ARMOR",
+          "name": {
+            "en": "Allow Arcane Spellcasting in Armor"
+          }
+        },
+        {
+          "designated": 2150,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-THIEVERY-IN-ARMOR",
+          "name": {
+            "en": "Allow Thievery in Armor"
+          }
+        },
+        {
+          "designated": 2160,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-REMOVE-DELAY-FROM-IMPROVED-HASTE",
+          "name": {
+            "en": "Remove Delay from Improved Haste Spells"
+          }
+        },
+        {
+          "designated": 2170,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-DISABLE-REPUTATION-ON-PRICES",
+          "name": {
+            "en": "Reputation has no Effect on Store Prices"
+          }
+        },
+        {
+          "designated": 2180,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-BUFF-CHARISMA-ON-PRICES",
+          "name": {
+            "en": "Charisma has a stronger Effect on Store Prices"
+          }
+        },
+        {
+          "designated": 2190,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-MODAL-AI-BUFF-SCRIPT",
+          "name": {
+            "en": "Modal Buff AI Script"
+          }
+        },
+        {
+          "designated": 2200,
+          "group": "Gameplay Tweaks and Fixes",
+          "label": "KLATU-FAMILIAR-SCROLL-SORT",
+          "name": {
+            "en": "Familiars can sort magical scrolls"
+          }
+        },
+        {
+          "designated": 3000,
+          "group": "Cosmetic Changes",
+          "label": "KLATU-MUTE-KELSEY-ROMANCE-SONG",
+          "name": {
+            "en": "Mute Kelsey's Romance Music"
+          }
+        },
+        {
+          "designated": 3010,
+          "group": "Cosmetic Changes",
+          "label": "KLATU-MUTE-XAN-ROMANCE-SONG",
+          "name": {
+            "en": "Mute Xan's Romance Music"
+          }
+        },
+        {
+          "designated": 3020,
+          "group": "Cosmetic Changes",
+          "label": "KLATU-MUTE-ADRIAN-ROMANCE-SONG",
+          "name": {
+            "en": "Mute Adrian's Romance Music"
+          }
+        },
+        {
+          "designated": 3030,
+          "group": "Cosmetic Changes",
+          "label": "KLATU-MUTE-ISRA-ROMANCE-SONG",
+          "name": {
+            "en": "Mute Isra's Romance Music"
+          }
+        },
+        {
+          "designated": 3040,
+          "group": "Cosmetic Changes",
+          "label": "KLATU-MUTE-KIVAN-ROMANCE-SONG",
+          "name": {
+            "en": "Mute Kivan's BG2 music tracks"
+          }
+        },
+        {
+          "designated": 3050,
+          "group": "Cosmetic Changes",
+          "label": "KLATU-MUTE-BG1NPC-ROMANCE-SONG",
+          "name": {
+            "en": "Mute BG1 NPC Project music tracks"
+          }
+        },
+        {
+          "designated": 3060,
+          "group": "Cosmetic Changes",
+          "label": "KLATU-CTB-MUTE-COWLED-WIZARD",
+          "name": {
+            "en": "CtB: Mute the Cowled Wizard"
+          }
+        },
+        {
+          "designated": 3070,
+          "group": "Cosmetic Changes",
+          "label": "KLATU-REMOVE-CHAOS-SHIELD-ICON",
+          "name": {
+            "en": "Remove Chaos Shield icons from all items"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
+          },
+          "designated": 3080,
+          "group": "Change Appearance of Robe of Good Archmagi",
+          "label": "KLATU-CHANGE-CLCK15-2W",
+          "name": {
+            "en": "Lesser Mage Robe appearance for Robe of Good Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
+          },
+          "designated": 3081,
+          "group": "Change Appearance of Robe of Good Archmagi",
+          "label": "KLATU-CHANGE-CLCK15-3W",
+          "name": {
+            "en": "Caped Mage Robe appearance for Robe of Good Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
+          },
+          "designated": 3082,
+          "group": "Change Appearance of Robe of Good Archmagi",
+          "label": "KLATU-CHANGE-CLCK15-4W",
+          "name": {
+            "en": "Hooded Mage Robe appearance for Robe of Good Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
+          },
+          "designated": 3083,
+          "group": "Change Appearance of Robe of Good Archmagi",
+          "label": "KLATU-CHANGE-CLCK15-2A",
+          "name": {
+            "en": "Leather Armor appearance for Robe of Good Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
+          },
+          "designated": 3084,
+          "group": "Change Appearance of Robe of Good Archmagi",
+          "label": "KLATU-CHANGE-CLCK15-3A",
+          "name": {
+            "en": "Chain Mail appearance for Robe of Good Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
+          },
+          "designated": 3085,
+          "group": "Change Appearance of Robe of Good Archmagi",
+          "label": "KLATU-CHANGE-CLCK15-4A",
+          "name": {
+            "en": "Plate Mail appearance for Robe of Good Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-2",
+            "mode": "at_most_one"
+          },
+          "designated": 3090,
+          "group": "Change Appearance of Robe of Neutral Archmagi",
+          "label": "KLATU-CHANGE-CLCK16-2W",
+          "name": {
+            "en": "Lesser Mage Robe appearance for Robe of Neutral Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-2",
+            "mode": "at_most_one"
+          },
+          "designated": 3091,
+          "group": "Change Appearance of Robe of Neutral Archmagi",
+          "label": "KLATU-CHANGE-CLCK16-3W",
+          "name": {
+            "en": "Caped Mage Robe appearance for Robe of Neutral Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-2",
+            "mode": "at_most_one"
+          },
+          "designated": 3092,
+          "group": "Change Appearance of Robe of Neutral Archmagi",
+          "label": "KLATU-CHANGE-CLCK16-4W",
+          "name": {
+            "en": "Hooded Mage Robe appearance for Robe of Neutral Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-2",
+            "mode": "at_most_one"
+          },
+          "designated": 3093,
+          "group": "Change Appearance of Robe of Neutral Archmagi",
+          "label": "KLATU-CHANGE-CLCK16-2A",
+          "name": {
+            "en": "Leather Armor appearance for Robe of Neutral Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-2",
+            "mode": "at_most_one"
+          },
+          "designated": 3094,
+          "group": "Change Appearance of Robe of Neutral Archmagi",
+          "label": "KLATU-CHANGE-CLCK16-3A",
+          "name": {
+            "en": "Chain Mail appearance for Robe of Neutral Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-2",
+            "mode": "at_most_one"
+          },
+          "designated": 3095,
+          "group": "Change Appearance of Robe of Neutral Archmagi",
+          "label": "KLATU-CHANGE-CLCK16-4A",
+          "name": {
+            "en": "Plate Mail appearance for Robe of Neutral Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-3",
+            "mode": "at_most_one"
+          },
+          "designated": 3100,
+          "group": "Change Appearance of Robe of Evil Archmagi",
+          "label": "KLATU-CHANGE-CLCK17-2W",
+          "name": {
+            "en": "Lesser Mage Robe appearance for Robe of Evil Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-3",
+            "mode": "at_most_one"
+          },
+          "designated": 3101,
+          "group": "Change Appearance of Robe of Evil Archmagi",
+          "label": "KLATU-CHANGE-CLCK17-3W",
+          "name": {
+            "en": "Caped Mage Robe appearance for Robe of Evil Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-3",
+            "mode": "at_most_one"
+          },
+          "designated": 3102,
+          "group": "Change Appearance of Robe of Evil Archmagi",
+          "label": "KLATU-CHANGE-CLCK17-4W",
+          "name": {
+            "en": "Hooded Mage Robe appearance for Robe of Evil Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-3",
+            "mode": "at_most_one"
+          },
+          "designated": 3103,
+          "group": "Change Appearance of Robe of Evil Archmagi",
+          "label": "KLATU-CHANGE-CLCK17-2A",
+          "name": {
+            "en": "Leather Armor appearance for Robe of Evil Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-3",
+            "mode": "at_most_one"
+          },
+          "designated": 3104,
+          "group": "Change Appearance of Robe of Evil Archmagi",
+          "label": "KLATU-CHANGE-CLCK17-3A",
+          "name": {
+            "en": "Chain Mail appearance for Robe of Evil Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-3",
+            "mode": "at_most_one"
+          },
+          "designated": 3105,
+          "group": "Change Appearance of Robe of Evil Archmagi",
+          "label": "KLATU-CHANGE-CLCK17-4A",
+          "name": {
+            "en": "Plate Mail appearance for Robe of Evil Archmagi"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-4",
+            "mode": "at_most_one"
+          },
+          "designated": 3110,
+          "group": "Change Appearance of Robe of Vecna",
+          "label": "KLATU-CHANGE-WAROBE-2W",
+          "name": {
+            "en": "Lesser Mage Robe appearance for Robe of Vecna"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-4",
+            "mode": "at_most_one"
+          },
+          "designated": 3111,
+          "group": "Change Appearance of Robe of Vecna",
+          "label": "KLATU-CHANGE-WAROBE-3W",
+          "name": {
+            "en": "Caped Mage Robe appearance for Robe of Vecna"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-4",
+            "mode": "at_most_one"
+          },
+          "designated": 3112,
+          "group": "Change Appearance of Robe of Vecna",
+          "label": "KLATU-CHANGE-WAROBE-4W",
+          "name": {
+            "en": "Hooded Mage Robe appearance for Robe of Vecna"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-4",
+            "mode": "at_most_one"
+          },
+          "designated": 3113,
+          "group": "Change Appearance of Robe of Vecna",
+          "label": "KLATU-CHANGE-WAROBE-2A",
+          "name": {
+            "en": "Leather Armor appearance for Robe of Vecna"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-4",
+            "mode": "at_most_one"
+          },
+          "designated": 3114,
+          "group": "Change Appearance of Robe of Vecna",
+          "label": "KLATU-CHANGE-WAROBE-3A",
+          "name": {
+            "en": "Chain Mail appearance for Robe of Vecna"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-4",
+            "mode": "at_most_one"
+          },
+          "designated": 3115,
+          "group": "Change Appearance of Robe of Vecna",
+          "label": "KLATU-CHANGE-WAROBE-4A",
+          "name": {
+            "en": "Plate Mail appearance for Robe of Vecna"
+          }
+        }
+      ],
       "default_order_weight": 50,
       "default_phase": "05_quests_encounters",
       "id": "klatu",
@@ -57539,7 +58605,7 @@
         "homepage": "https://github.com/The-Gate-Project/klatu-tweaks-and-fixes"
       },
       "name": "Klatu Tweaks and Fixes",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned archive.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
@@ -62477,8 +63543,7 @@
       "summary": "Minerva NPC from The Artisan.",
       "supported_games": [
         "BGEE",
-        "SOD",
-        "EET"
+        "SOD"
       ],
       "supported_platforms": [
         "windows",
@@ -65236,8 +66301,7 @@
       ],
       "summary": "Nerfed Ankheg Armor (Nerfed_Ankheg_Armor). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
-        "BGEE",
-        "EET"
+        "BGEE"
       ],
       "supported_platforms": [
         "windows",
@@ -69610,8 +70674,7 @@
       "summary": "Randomizer (randomizer). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
         "BGEE",
-        "SOD",
-        "EET"
+        "SOD"
       ],
       "supported_platforms": [
         "windows",
@@ -77313,8 +78376,7 @@
       "summary": "Silver Staff of Aule (Silver_Staff_of_Aule). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
         "BGEE",
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -80406,7 +81468,7 @@
             "en": "SoD Dialog Banters"
           },
           "supported_games": [
-            "EET"
+            "SOD"
           ]
         }
       ],
@@ -80444,8 +81506,7 @@
       ],
       "summary": "SoD Dialog Banters (SoDDialogBanters). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
-        "SOD",
-        "EET"
+        "SOD"
       ],
       "supported_platforms": [
         "windows",
@@ -83190,7 +84251,63 @@
       "authors": [
         "Endarire"
       ],
-      "components": [],
+      "components": [
+        {
+          "designated": 0,
+          "label": "sz-main",
+          "name": {
+            "en": "Sub-Zero"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
+          },
+          "designated": 10,
+          "group": "Cryo Elixir mixing (Codex of the First Cryomancer)",
+          "label": "sz-cryo-best",
+          "name": {
+            "en": "Always create the strongest Cryo Elixir available at the user's level (recommended)"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
+          },
+          "designated": 11,
+          "group": "Cryo Elixir mixing (Codex of the First Cryomancer)",
+          "label": "sz-cryo-random",
+          "name": {
+            "en": "Original random results (50%/25% chances)"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-2",
+            "mode": "at_most_one"
+          },
+          "designated": 20,
+          "group": "Frost Rune of Teleportation",
+          "label": "sz-rune-limited",
+          "name": {
+            "en": "Only works where OlvynSpells' Teleportation Circle could reach the Athkatla Docks (recommended)"
+          }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-2",
+            "mode": "at_most_one"
+          },
+          "designated": 21,
+          "group": "Frost Rune of Teleportation",
+          "label": "sz-rune-anywhere",
+          "name": {
+            "en": "Works anywhere (original)"
+          }
+        }
+      ],
       "default_order_weight": 50,
       "default_phase": "06_joinable_npcs",
       "id": "sub-zero",
@@ -83206,7 +84323,7 @@
         "homepage": "https://github.com/Endarire/BG2-Sub-Zero-Companion"
       },
       "name": "Sub-zero",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned archive.",
       "primary_category": "npc_joinable",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
@@ -87207,8 +88324,7 @@
       "summary": "The Forgotten Edge (TheForgottenEdge). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
         "BGEE",
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -88835,8 +89951,7 @@
       ],
       "summary": "Return to SoA areas after entering Throne of Bhaal.",
       "supported_games": [
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -93927,8 +95042,7 @@
       "summary": "WeissMod Tweaks (weissmod). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
         "BGEE",
-        "BG2EE",
-        "EET"
+        "BG2EE"
       ],
       "supported_platforms": [
         "windows",
@@ -96345,6 +97459,7 @@
           "name": {
             "en": "Yvette Romance - alternative class (Pure Heartwarder)"
           },
+          "needs_component": 0,
           "supported_games": [
             "BG2EE",
             "EET"
@@ -100603,6 +101718,19 @@
       },
       {
         "first": {
+          "mod_id": "ascension"
+        },
+        "id": "ord-ascension-longerroad",
+        "kind": "order",
+        "reason": "Longer Road only installs over Ascension's rewritten final chapter and redeemable Balthazar.",
+        "second": {
+          "mod_id": "longerroad"
+        },
+        "source": "catalog",
+        "strictness": "enforced"
+      },
+      {
+        "first": {
           "mod_id": "bgqe"
         },
         "id": "ord-bgqe-bg1npc",
@@ -102670,6 +103798,20 @@
         "source": "catalog",
         "subject": {
           "mod_id": "sirene_bg2"
+        }
+      },
+      {
+        "any_of_targets": [
+          {
+            "mod_id": "ascension"
+          }
+        ],
+        "id": "req-longerroad-ascension",
+        "kind": "requires",
+        "reason": "Longer Road's tp2 requires Ascension's Rewritten Final Chapter of ToB and Balthazar Can Be Redeemed components.",
+        "source": "catalog",
+        "subject": {
+          "mod_id": "longerroad"
         }
       },
       {

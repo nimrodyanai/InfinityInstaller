@@ -1,10 +1,10 @@
-# Submit for review
+# Submit new mod for review
 
 This directory is a **maintainer queue**, not an install path.
 
 ## User path (app / CLI)
 
-1. Fill **Submit for review** (or `bgmm-cli submit-review`).
+1. Fill **Submit new mod for review** (or `bgmm-cli submit-review`).
 2. The app **always** appends to the portable local file:
    `<app-root>/bgmm-data/review-queue/submissions.json` (`installable: false`).
 3. It then opens a **prefilled GitHub new-issue form** on `nimrodyanai/InfinityInstaller` (title and body already filled). The user submits the issue. A pasteable draft is also saved under `bgmm-data/reports/`.

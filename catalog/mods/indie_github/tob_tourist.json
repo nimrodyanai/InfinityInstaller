@@ -14,8 +14,7 @@
   "summary": "Return to SoA areas after entering Throne of Bhaal.",
   "version": "v4",
   "supported_games": [
-    "BG2EE",
-    "EET"
+    "BG2EE"
   ],
   "supported_platforms": [
     "windows",

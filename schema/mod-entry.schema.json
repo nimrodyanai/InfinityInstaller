@@ -204,6 +204,11 @@
           "type": "boolean",
           "description": "True when this component (or a library it runs) reads stdin with ACTION_READLN / READLN. Force Default Selections never auto-selects these because WeiDU would block waiting for an answer. Applied by scripts/apply_prompt_flags.py from a tp2 prompt scan."
         },
+        "needs_component": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "DESIGNATED number of the component of the same mod that this one requires. Force Default Selections leaves an add-on out when its main component is not selected."
+        },
         "choice_group": {
           "type": "object",
           "additionalProperties": false,

@@ -14,8 +14,7 @@
   "summary": "Baldurian Bar Hop (baldurianbarhop). Discovered via BIO public index; pinned from official host.",
   "version": "V0.91",
   "supported_games": [
-    "BGEE",
-    "EET"
+    "BGEE"
   ],
   "supported_platforms": [
     "windows",

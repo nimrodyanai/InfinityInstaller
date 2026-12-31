@@ -4700,7 +4700,7 @@ function App() {
           reason: installLockReason,
         })}
         {tabControl("logs", "Logs")}
-        {tabControl("review", "Submit for review", { aside: true })}
+        {tabControl("review", "Submit new mod for review", { aside: true })}
       </nav>
 
       {(status || (liveInstallActive && !installFailure)) && (
@@ -4923,7 +4923,7 @@ function App() {
                   setStatus(
                     nextActive === "BGEE"
                       ? "Active copy = BG:EE — catalog shows BG1EE/SoD-compatible mods only."
-                      : "Active copy = BG2:EE — catalog shows BG2EE/EET-compatible mods.",
+                      : "Active copy = BG2:EE — catalog shows EET-compatible mods.",
                   );
                 })().catch((err) => setStatus(String(err), true));
               }}
@@ -4937,7 +4937,7 @@ function App() {
             <code>supported_games</code> tags
             {activeGame === "BGEE"
               ? " (BGEE/SOD only — BG2EE-only and EET-only hidden)."
-              : " (BG2EE or EET)."}
+              : " (EET only — mods that do not support EET are hidden)."}
           </p>
 
           {!activeScan && (
@@ -4958,8 +4958,8 @@ function App() {
                 <div className="orphan-installed">
                   <p className="hint">
                     Not in catalog yet (shown here only — Catalog “Already
-                    installed” lists reviewed matches). Use Submit for review to
-                    add them:
+                    installed” lists reviewed matches). Use Submit new mod for
+                    review to add them:
                   </p>
                   <ul className="orphan-list">
                     {orphanInstalled.map((o) => (
@@ -5067,7 +5067,7 @@ function App() {
         <section className="panel">
           <h2>Mod catalog</h2>
           <p className="hint">
-            Choose mods for your copy. Missing a mod? Use Submit for review
+            Choose mods for your copy. Missing a mod? Use Submit new mod for review
             (right).
           </p>
           <div className="mega-mod-bar">
@@ -5218,7 +5218,7 @@ function App() {
                 {orphanInstalled.length === 1 ? "" : "s"} (
                 {orphanInstalled.map((o) => o.weidu_mod_id).join(", ")}){" "}
                 {orphanInstalled.length === 1 ? "is" : "are"} not in the catalog
-                yet — see Games &amp; copies, or Submit for review.
+                yet — see Games &amp; copies, or Submit new mod for review.
               </p>
             )}
           <div className="mod-list">
@@ -5268,7 +5268,7 @@ function App() {
 
       {tab === "review" && (
         <section className="panel panel-aside">
-          <h2>Submit for review</h2>
+          <h2>Submit new mod for review</h2>
           <p className="hint">
             Saves a local queue entry and opens a GitHub Issue for maintainers
             (or a pasteable draft if offline). This never installs anything.

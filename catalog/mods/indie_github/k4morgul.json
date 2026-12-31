@@ -14,8 +14,7 @@
   "summary": "Morg NPC for BGEE (k4morgul). Discovered via BIO public index; pinned from official host.",
   "version": "v1.1",
   "supported_games": [
-    "BGEE",
-    "EET"
+    "BGEE"
   ],
   "supported_platforms": [
     "windows",

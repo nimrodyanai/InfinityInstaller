@@ -14,8 +14,7 @@
   "summary": "NPC Kit and Proficiency Randomiser (bgee_npc_randomiser). Discovered via BIO public index; pinned from official host.",
   "version": "v0.1",
   "supported_games": [
-    "BGEE",
-    "EET"
+    "BGEE"
   ],
   "supported_platforms": [
     "windows",

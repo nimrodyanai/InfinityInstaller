@@ -14,8 +14,7 @@
   "summary": "SoD Dialog Banters (SoDDialogBanters). Discovered via BIO public index; pinned from official host.",
   "version": "v1.0",
   "supported_games": [
-    "SOD",
-    "EET"
+    "SOD"
   ],
   "supported_platforms": [
     "windows",
@@ -54,7 +53,7 @@
         "en": "SoD Dialog Banters"
       },
       "supported_games": [
-        "EET"
+        "SOD"
       ]
     }
   ],
