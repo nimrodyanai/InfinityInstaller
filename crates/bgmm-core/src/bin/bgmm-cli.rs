@@ -291,8 +291,8 @@ fn run() -> bgmm_core::Result<()> {
             let cfg = AppConfig::load(&paths).ok();
             let force_defaults = cfg
                 .as_ref()
-                .map(|c| c.force_default_selections)
-                .unwrap_or(true);
+                .map(|c| c.force_defaults())
+                .unwrap_or(true.into());
             let skip_errored = cfg.as_ref().map(|c| c.skip_errored_mods).unwrap_or(false);
             let result = install_mods(
                 &paths,

@@ -5164,14 +5164,23 @@
           ]
         },
         {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "exactly_one"
+          },
           "designated": 1,
           "name": {
             "en": "Install Soundset, Voiced lines, and Music NOTE: no voiced lines yet. I suggest using 2, 3, or 4. This forced subcomponent is included to keep the component numbers stable when voicing is added."
           },
           "needs_component": 0,
+          "never_default": true,
           "reads_input": true
         },
         {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "exactly_one"
+          },
           "designated": 2,
           "name": {
             "en": "Install Only Soundset and Music"
@@ -5180,6 +5189,10 @@
           "reads_input": true
         },
         {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "exactly_one"
+          },
           "designated": 3,
           "name": {
             "en": "Install Only Soundset"
@@ -5188,13 +5201,22 @@
           "reads_input": true
         },
         {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "exactly_one"
+          },
           "designated": 4,
           "name": {
             "en": "Do not install any audio"
           },
-          "needs_component": 0
+          "needs_component": 0,
+          "never_default": true
         },
         {
+          "choice_group": {
+            "group_id": "sub-2",
+            "mode": "exactly_one"
+          },
           "designated": 5,
           "name": {
             "en": "Aran Whitehand, default configuration (Soldier)"
@@ -5202,6 +5224,10 @@
           "needs_component": 0
         },
         {
+          "choice_group": {
+            "group_id": "sub-2",
+            "mode": "exactly_one"
+          },
           "designated": 6,
           "name": {
             "en": "Aran Whitehand, Mage Dual-Class stats, choose configuration (Tinker)"
@@ -5210,6 +5236,10 @@
           "reads_input": true
         },
         {
+          "choice_group": {
+            "group_id": "sub-2",
+            "mode": "exactly_one"
+          },
           "designated": 7,
           "name": {
             "en": "Aran Whitehand, Cleric Dual-Class stats, choose configuration (Tailor)"
@@ -5218,6 +5248,10 @@
           "reads_input": true
         },
         {
+          "choice_group": {
+            "group_id": "sub-2",
+            "mode": "exactly_one"
+          },
           "designated": 8,
           "name": {
             "en": "Aran Whitehand, Fighter stats, choose configuration (Soldier)"
@@ -5226,6 +5260,10 @@
           "reads_input": true
         },
         {
+          "choice_group": {
+            "group_id": "sub-2",
+            "mode": "exactly_one"
+          },
           "designated": 9,
           "name": {
             "en": "Aran Whitehand, Thief Dual-Class stats, choose configuration (Spy)"
@@ -5239,6 +5277,7 @@
             "en": "Choose Aran's Portrait"
           },
           "needs_component": 0,
+          "never_default": true,
           "reads_input": true
         }
       ],
@@ -8663,6 +8702,7 @@
           "name": {
             "en": "Standardize item descriptions of a mod"
           },
+          "never_default": true,
           "reads_input": true
         },
         {
@@ -8670,6 +8710,7 @@
           "name": {
             "en": "Uniformisation des descriptions des sortilèges d'un mod"
           },
+          "never_default": true,
           "reads_input": true
         }
       ],
@@ -17866,6 +17907,7 @@
           "name": {
             "en": "Reset hotkeys"
           },
+          "never_default": true,
           "reads_input": true
         }
       ],
@@ -27422,6 +27464,7 @@
           "name": {
             "en": "Choose your class"
           },
+          "never_default": true,
           "reads_input": true
         },
         {
@@ -27435,6 +27478,7 @@
           "name": {
             "en": "Cavalier"
           },
+          "never_default": true,
           "reads_input": true
         },
         {
@@ -27448,6 +27492,7 @@
           "name": {
             "en": "Inquisitor"
           },
+          "never_default": true,
           "reads_input": true
         },
         {
@@ -27461,6 +27506,7 @@
           "name": {
             "en": "Undead Hunter"
           },
+          "never_default": true,
           "reads_input": true
         },
         {
@@ -27474,6 +27520,7 @@
           "name": {
             "en": "Priest of Lathander"
           },
+          "never_default": true,
           "reads_input": true
         }
       ],
@@ -35222,6 +35269,7 @@
           "name": {
             "en": "测试"
           },
+          "never_default": true,
           "reads_input": true
         },
         {
@@ -40619,6 +40667,7 @@
           "name": {
             "en": "Mr2150's Update Portraits"
           },
+          "never_default": true,
           "reads_input": true
         },
         {
@@ -45926,6 +45975,7 @@
           "name": {
             "en": "Maximum party size extender for IEScript (usable with GemRB only)"
           },
+          "never_default": true,
           "reads_input": true
         }
       ],
@@ -60219,6 +60269,7 @@
           "name": {
             "en": "Enter value for hue manually"
           },
+          "never_default": true,
           "reads_input": true,
           "supported_games": [
             "BG2EE",
@@ -60237,6 +60288,7 @@
           "name": {
             "en": "Enter value for saturation manually"
           },
+          "never_default": true,
           "reads_input": true,
           "supported_games": [
             "BG2EE",
@@ -60255,6 +60307,7 @@
           "name": {
             "en": "Enter value for lightness manually"
           },
+          "never_default": true,
           "reads_input": true,
           "supported_games": [
             "BG2EE",
@@ -60273,6 +60326,7 @@
           "name": {
             "en": "Enter values for hue, saturation, lightness"
           },
+          "never_default": true,
           "reads_input": true,
           "supported_games": [
             "BG2EE",
@@ -60353,6 +60407,7 @@
           "name": {
             "en": "Optional BG2 Style Portrait for Clara"
           },
+          "never_default": true,
           "reads_input": true
         }
       ],
@@ -64987,6 +65042,7 @@
           "name": {
             "en": "Add One Name"
           },
+          "never_default": true,
           "reads_input": true,
           "supported_games": [
             "BG2EE",
@@ -65004,6 +65060,7 @@
           "name": {
             "en": "Add Two Names"
           },
+          "never_default": true,
           "reads_input": true,
           "supported_games": [
             "BG2EE",
@@ -65021,6 +65078,7 @@
           "name": {
             "en": "Add Three Names"
           },
+          "never_default": true,
           "reads_input": true,
           "supported_games": [
             "BG2EE",
@@ -70368,6 +70426,10 @@
           }
         },
         {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
+          },
           "designated": 1100,
           "name": {
             "en": "Mode 1: Randomise with in-game scripts. No items are lost"
@@ -70375,6 +70437,10 @@
           "reads_input": true
         },
         {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
+          },
           "designated": 1200,
           "name": {
             "en": "Mode 1: Randomise with in-game scripts. Some items are lost"
@@ -70382,6 +70448,10 @@
           "reads_input": true
         },
         {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
+          },
           "designated": 1300,
           "name": {
             "en": "Mode 2: Randomise with WeiDU. No items are lost"
@@ -70389,6 +70459,10 @@
           "reads_input": true
         },
         {
+          "choice_group": {
+            "group_id": "sub-1",
+            "mode": "at_most_one"
+          },
           "designated": 1400,
           "name": {
             "en": "Mode 2: Randomise with WeiDU. Some items are lost"
@@ -89984,6 +90058,7 @@
           "name": {
             "en": "Choose Aurora's Portrait"
           },
+          "never_default": true,
           "reads_input": true
         }
       ],
@@ -95213,6 +95288,7 @@
           "name": {
             "en": "Widescreen Mod"
           },
+          "never_default": true,
           "reads_input": true
         }
       ],
@@ -97460,6 +97536,7 @@
             "en": "Yvette Romance - alternative class (Pure Heartwarder)"
           },
           "needs_component": 0,
+          "never_default": true,
           "supported_games": [
             "BG2EE",
             "EET"

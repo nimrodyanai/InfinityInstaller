@@ -65,7 +65,12 @@
         "en": "Install Soundset, Voiced lines, and Music NOTE: no voiced lines yet. I suggest using 2, 3, or 4. This forced subcomponent is included to keep the component numbers stable when voicing is added."
       },
       "reads_input": true,
-      "needs_component": 0
+      "needs_component": 0,
+      "never_default": true,
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "exactly_one"
+      }
     },
     {
       "designated": 2,
@@ -73,7 +78,11 @@
         "en": "Install Only Soundset and Music"
       },
       "reads_input": true,
-      "needs_component": 0
+      "needs_component": 0,
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "exactly_one"
+      }
     },
     {
       "designated": 3,
@@ -81,21 +90,34 @@
         "en": "Install Only Soundset"
       },
       "reads_input": true,
-      "needs_component": 0
+      "needs_component": 0,
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "exactly_one"
+      }
     },
     {
       "designated": 4,
       "name": {
         "en": "Do not install any audio"
       },
-      "needs_component": 0
+      "needs_component": 0,
+      "never_default": true,
+      "choice_group": {
+        "group_id": "sub-1",
+        "mode": "exactly_one"
+      }
     },
     {
       "designated": 5,
       "name": {
         "en": "Aran Whitehand, default configuration (Soldier)"
       },
-      "needs_component": 0
+      "needs_component": 0,
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "exactly_one"
+      }
     },
     {
       "designated": 6,
@@ -103,7 +125,11 @@
         "en": "Aran Whitehand, Mage Dual-Class stats, choose configuration (Tinker)"
       },
       "reads_input": true,
-      "needs_component": 0
+      "needs_component": 0,
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "exactly_one"
+      }
     },
     {
       "designated": 7,
@@ -111,7 +137,11 @@
         "en": "Aran Whitehand, Cleric Dual-Class stats, choose configuration (Tailor)"
       },
       "reads_input": true,
-      "needs_component": 0
+      "needs_component": 0,
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "exactly_one"
+      }
     },
     {
       "designated": 8,
@@ -119,7 +149,11 @@
         "en": "Aran Whitehand, Fighter stats, choose configuration (Soldier)"
       },
       "reads_input": true,
-      "needs_component": 0
+      "needs_component": 0,
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "exactly_one"
+      }
     },
     {
       "designated": 9,
@@ -127,7 +161,11 @@
         "en": "Aran Whitehand, Thief Dual-Class stats, choose configuration (Spy)"
       },
       "reads_input": true,
-      "needs_component": 0
+      "needs_component": 0,
+      "choice_group": {
+        "group_id": "sub-2",
+        "mode": "exactly_one"
+      }
     },
     {
       "designated": 10,
@@ -135,7 +173,8 @@
         "en": "Choose Aran's Portrait"
       },
       "reads_input": true,
-      "needs_component": 0
+      "needs_component": 0,
+      "never_default": true
     }
   ],
   "review_status": "catalog_reviewed",

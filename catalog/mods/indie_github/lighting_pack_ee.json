@@ -595,7 +595,8 @@
         "BGEE",
         "EET"
       ],
-      "reads_input": true
+      "reads_input": true,
+      "never_default": true
     },
     {
       "designated": 201,
@@ -613,7 +614,8 @@
         "BGEE",
         "EET"
       ],
-      "reads_input": true
+      "reads_input": true,
+      "never_default": true
     },
     {
       "designated": 202,
@@ -631,7 +633,8 @@
         "BGEE",
         "EET"
       ],
-      "reads_input": true
+      "reads_input": true,
+      "never_default": true
     },
     {
       "designated": 203,
@@ -649,7 +652,8 @@
         "BGEE",
         "EET"
       ],
-      "reads_input": true
+      "reads_input": true,
+      "never_default": true
     }
   ],
   "review_status": "catalog_reviewed",

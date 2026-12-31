@@ -7,8 +7,9 @@ use serde_json::Value;
 
 use crate::error::{BgmmError, Result};
 pub use crate::force_defaults::{
-    all_prompt_groups, default_selected_prompting, exactly_one_all_prompt_groups,
-    resolve_default_force_components, skipped_prompting_components, CatalogComponent,
+    all_prompt_groups, default_selected_prompting, exactly_one_all_prompt_groups, prompting_among,
+    resolve_default_force_components, resolve_force_components, skipped_prompting_components,
+    CatalogComponent, ForceDefaults,
 };
 use crate::force_defaults::parse_mod_components;
 use crate::paths::PortablePaths;
@@ -60,7 +61,10 @@ pub struct ForceDefaultsNoticeMod {
 /// What Force Default Selections is known to skip or may stop to ask about, for the selected mods.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
 pub struct ForceDefaultsNotice {
-    /// Every live component reads input, so the mod is not installed at all.
+    /// "Include mods that ask questions" is on and these components will pause the install.
+    #[serde(default)]
+    pub asks: Vec<ForceDefaultsNoticeMod>,
+    /// No component can be force-installed, so the mod is not installed at all.
     pub skipped: Vec<ForceDefaultsNoticeMod>,
     /// Installed, but some components were left out because they read input.
     pub left_out: Vec<ForceDefaultsNoticeMod>,
@@ -309,14 +313,20 @@ impl CatalogBundle {
         resolve_default_force_components(&self.components_for(mod_id))
     }
 
+    /// Components this run force-installs for one mod (empty when it installs nothing).
+    pub fn force_components(&self, mod_id: &str, mode: ForceDefaults) -> Vec<u32> {
+        resolve_force_components(&self.components_for(mod_id), mode.include_prompting())
+    }
+
     /// Component weight for one mod in the current install run.
     ///
     /// Force-default runs use the components that run will install. Other runs
     /// use the catalog `components[]` length. An empty list counts as 1, matching
     /// the `[0]` fallback — never the catalog-wide mod total.
-    pub fn run_component_weight(&self, mod_id: &str, force_defaults: bool) -> u32 {
-        let n = if force_defaults {
-            self.default_force_components(mod_id).len()
+    pub fn run_component_weight(&self, mod_id: &str, mode: impl Into<ForceDefaults>) -> u32 {
+        let mode = mode.into();
+        let n = if mode.enabled() {
+            self.force_components(mod_id, mode).len()
         } else {
             self.components_for(mod_id).len()
         };
@@ -324,7 +334,12 @@ impl CatalogBundle {
     }
 
     /// Which of `mod_ids` Force Default Selections skips, trims or cannot vouch for.
-    pub fn force_defaults_notice(&self, mod_ids: &[String]) -> ForceDefaultsNotice {
+    /// With `include_prompting`, also which ones will pause the install with a question.
+    pub fn force_defaults_notice(
+        &self,
+        mod_ids: &[String],
+        include_prompting: bool,
+    ) -> ForceDefaultsNotice {
         let mut notice = ForceDefaultsNotice::default();
         for id in mod_ids {
             let Some(m) = self
@@ -346,10 +361,14 @@ impl CatalogBundle {
                 name: name.clone(),
                 components,
             };
-            if !left_out.is_empty() {
-                if resolve_default_force_components(&components).is_empty() {
+            let selected = resolve_force_components(&components, include_prompting);
+            let asks = prompting_among(&components, &selected);
+            if !asks.is_empty() {
+                notice.asks.push(entry(asks));
+            } else if !left_out.is_empty() {
+                if selected.is_empty() {
                     notice.skipped.push(entry(left_out));
-                } else {
+                } else if !include_prompting {
                     notice.left_out.push(entry(left_out));
                 }
             }
@@ -1020,6 +1039,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                never_default: false,
                 needs_component: None,
                 choice_group_id: None,
                 choice_group_mode: None,
@@ -1029,6 +1049,7 @@ mod tests {
                 install_by_default: true,
                 deprecated: false,
                 reads_input: false,
+                never_default: false,
                 needs_component: None,
                 choice_group_id: None,
                 choice_group_mode: None,
@@ -1048,6 +1069,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                never_default: false,
                 needs_component: None,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
@@ -1057,6 +1079,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                never_default: false,
                 needs_component: None,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
@@ -1066,6 +1089,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                never_default: false,
                 needs_component: None,
                 choice_group_id: None,
                 choice_group_mode: None,
@@ -1080,6 +1104,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                never_default: false,
                 needs_component: None,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
@@ -1089,6 +1114,7 @@ mod tests {
                 install_by_default: true,
                 deprecated: false,
                 reads_input: false,
+                never_default: false,
                 needs_component: None,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
@@ -1098,6 +1124,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                never_default: false,
                 needs_component: None,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
@@ -1111,6 +1138,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                never_default: false,
                 needs_component: None,
                 choice_group_id: Some("pick".into()),
                 choice_group_mode: Some("exactly_one".into()),
@@ -1120,6 +1148,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                never_default: false,
                 needs_component: None,
                 choice_group_id: Some("pick".into()),
                 choice_group_mode: Some("exactly_one".into()),
@@ -1134,6 +1163,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: true,
                 reads_input: false,
+                never_default: false,
                 needs_component: None,
                 choice_group_id: None,
                 choice_group_mode: None,
@@ -1143,6 +1173,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                never_default: false,
                 needs_component: None,
                 choice_group_id: None,
                 choice_group_mode: None,
@@ -1152,6 +1183,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                never_default: false,
                 needs_component: None,
                 choice_group_id: None,
                 choice_group_mode: None,
@@ -1166,6 +1198,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: true,
                 reads_input: false,
+                never_default: false,
                 needs_component: None,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
@@ -1175,6 +1208,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                never_default: false,
                 needs_component: None,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
@@ -1184,6 +1218,7 @@ mod tests {
                 install_by_default: false,
                 deprecated: false,
                 reads_input: false,
+                never_default: false,
                 needs_component: None,
                 choice_group_id: Some("sub-1".into()),
                 choice_group_mode: Some("at_most_one".into()),
@@ -1330,13 +1365,54 @@ mod tests {
             "cdb",
             "eet",
             "not-in-catalog",
-        ]));
+        ]), false);
         let names = |v: &[ForceDefaultsNoticeMod]| v.iter().map(|m| m.id.clone()).collect::<Vec<_>>();
         assert_eq!(names(&notice.skipped), ["xpexchange"]);
         assert_eq!(names(&notice.left_out), ["lighting_pack_ee"]);
         assert_eq!(names(&notice.unscanned), ["cdb"]);
         assert!(!notice.skipped[0].name.is_empty());
         assert!(notice.left_out[0].components.contains(&200));
+    }
+
+    #[test]
+    fn include_prompting_selects_the_mods_that_ask_and_only_needed_questions() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let on = |id: &str| bundle.force_components(id, ForceDefaults::IncludePrompting);
+        let off = |id: &str| bundle.force_components(id, ForceDefaults::PromptFree);
+
+        // Main part, sound set with music, default class; no portrait question.
+        assert_eq!(on("aranw"), vec![0, 2, 5]);
+        // Core only: "Reset hotkeys" would undo it, the alternative class would replace hers.
+        assert_eq!(on("c4gas"), vec![1]);
+        assert_eq!(on("yvette"), vec![0]);
+        for id in ["aranw", "c4gas", "yvette", "warlock", "lichdom", "bgeespawn"] {
+            assert!(off(id).is_empty(), "{id} must stay skipped with the option off");
+            assert!(!on(id).is_empty(), "{id} must install with the option on");
+        }
+        // One of four mutually exclusive modes.
+        let modes: Vec<u32> = on("randomiser")
+            .into_iter()
+            .filter(|c| [1100, 1200, 1300, 1400].contains(c))
+            .collect();
+        assert_eq!(modes, vec![1100]);
+        // Groups with a ready-made answer do not start asking.
+        for id in ["eet_tweaks", "multikits", "npc_generator", "lighting_pack_ee", "convenient_eenpcs"] {
+            assert_eq!(on(id), off(id), "{id}");
+        }
+        // Written for GemRB / the pre-Enhanced engine only.
+        assert!(on("gemrb-tweaks").is_empty() && on("widescreen").is_empty());
+    }
+
+    #[test]
+    fn notice_names_the_mods_that_will_ask_when_prompting_is_included() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let ids: Vec<String> = ["aranw", "eet_tweaks", "widescreen"].map(String::from).into();
+        let notice = bundle.force_defaults_notice(&ids, true);
+        assert_eq!(notice.asks.len(), 1);
+        assert_eq!(notice.asks[0].components, vec![0, 2]);
+        assert_eq!(notice.skipped.len(), 1);
+        assert!(notice.left_out.is_empty());
+        assert!(bundle.force_defaults_notice(&ids, false).asks.is_empty());
     }
 
     #[test]
@@ -1348,7 +1424,7 @@ mod tests {
             .filter_map(|m| m.get("id").and_then(|v| v.as_str()).map(String::from))
             .collect();
         let mut unscanned: Vec<String> = bundle
-            .force_defaults_notice(&all)
+            .force_defaults_notice(&all, false)
             .unscanned
             .into_iter()
             .map(|m| m.id)

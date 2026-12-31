@@ -66,14 +66,16 @@
       "name": {
         "en": "Standardize item descriptions of a mod"
       },
-      "reads_input": true
+      "reads_input": true,
+      "never_default": true
     },
     {
       "designated": 25,
       "name": {
         "en": "Uniformisation des descriptions des sortilèges d'un mod"
       },
-      "reads_input": true
+      "reads_input": true,
+      "never_default": true
     }
   ],
   "review_status": "catalog_reviewed",

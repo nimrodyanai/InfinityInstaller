@@ -52,7 +52,8 @@
       "name": {
         "en": "Widescreen Mod"
       },
-      "reads_input": true
+      "reads_input": true,
+      "never_default": true
     }
   ],
   "review_status": "catalog_reviewed",

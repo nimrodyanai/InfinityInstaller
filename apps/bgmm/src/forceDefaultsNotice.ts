@@ -7,7 +7,9 @@ export interface ForceDefaultsNoticeMod {
 }
 
 export interface ForceDefaultsNotice {
-  /** Every live component reads input, so the mod is not installed at all. */
+  /** "Include mods that ask questions" is on: these will pause the install with a question. */
+  asks: ForceDefaultsNoticeMod[];
+  /** No component can be picked by default, so the mod is not installed at all. */
   skipped: ForceDefaultsNoticeMod[];
   /** Installed, but some components are left out because they read input. */
   left_out: ForceDefaultsNoticeMod[];
@@ -18,6 +20,10 @@ export interface ForceDefaultsNotice {
 export const FORCE_DEFAULTS_GENERIC_NOTE =
   "Force Default Selections is on. Some mods may not have a default and can ask for manual input during installation. If that happens, a prompt will appear and you can answer it, use the neutral value, or abort.";
 
+export const INCLUDE_PROMPTING_LABEL = "Include mods that ask questions";
+export const INCLUDE_PROMPTING_TIP =
+  "Selecting this option will include mods that require user input during installation. The installation will pause until a response is provided.";
+
 export interface ForceDefaultsNoticeSection {
   key: keyof ForceDefaultsNotice;
   title: string;
@@ -25,13 +31,13 @@ export interface ForceDefaultsNoticeSection {
 }
 
 export function emptyForceDefaultsNotice(): ForceDefaultsNotice {
-  return { skipped: [], left_out: [], unscanned: [] };
+  return { asks: [], skipped: [], left_out: [], unscanned: [] };
 }
 
 /** Distinct mods named anywhere in the notice. */
 export function affectedModCount(notice: ForceDefaultsNotice): number {
   const ids = new Set<string>();
-  for (const list of [notice.skipped, notice.left_out, notice.unscanned]) {
+  for (const list of [notice.asks, notice.skipped, notice.left_out, notice.unscanned]) {
     for (const m of list) ids.add(m.id);
   }
   return ids.size;
@@ -52,6 +58,9 @@ export function noticeSummary(
 ): string | null {
   if (!notice || !hasKnownIssues(notice)) return null;
   const parts: string[] = [];
+  if (notice.asks.length > 0) {
+    parts.push(`${notice.asks.length} will pause the install to ask you questions`);
+  }
   if (notice.skipped.length > 0) {
     parts.push(`${notice.skipped.length} will be skipped`);
   }
@@ -87,8 +96,17 @@ export function noticeSections(
   if (!notice) return [];
   const sections: ForceDefaultsNoticeSection[] = [
     {
+      key: "asks",
+      title: "Will pause and wait for your answer",
+      mods: notice.asks.map((m) => ({
+        id: m.id,
+        name: m.name,
+        detail: componentsDetail(m.components),
+      })),
+    },
+    {
       key: "skipped",
-      title: "Skipped (every default component asks for input)",
+      title: "Skipped (no component can be installed without asking you)",
       mods: notice.skipped.map((m) => ({ id: m.id, name: m.name, detail: "" })),
     },
     {
