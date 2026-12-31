@@ -10,10 +10,10 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 | --- | --- |
 | Mods | 725 |
 | Errors | 0 |
-| Warnings | 11 |
+| Warnings | 12 |
 | Sources missing SHA-256 | 0 |
 | Bundle | `catalog/dist/catalog.v1.json` |
-| Bundle SHA-256 | `27ad250d3d3cc8351af4a5bb07f0e99781b93e51de03c695f83c79b6f6ac4751` |
+| Bundle SHA-256 | `0f7cccc454ecf0ddaea2bbf4f5ddf668c2c7fcc6c265d316837e837b948e1ed9` |
 
 ## Publisher coverage
 
@@ -60,6 +60,7 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 - **WARNING** `catalog/mods/g3/widescreen.json`: mod `widescreen`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/bgeespawn.json`: mod `bgeespawn`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/c4gas.json`: mod `c4gas`: every live component reads input; force-defaults skips this mod
+- **WARNING** `catalog/mods/indie_github/cdb.json`: mod `cdb`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/detaileddescription.json`: mod `detaileddescription`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/gemrb-tweaks.json`: mod `gemrb-tweaks`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/lichdom.json`: mod `lichdom`: every live component reads input; force-defaults skips this mod

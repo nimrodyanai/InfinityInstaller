@@ -24,9 +24,9 @@
   ],
   "languages": [
     {
-      "code": "en",
+      "code": "fr",
       "weidu_index": 0,
-      "label": "English"
+      "label": "Francais"
     }
   ],
   "links": {
@@ -35,24 +35,31 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Cocrane/Le_champion_de_Bhaal/archive/refs/tags/V1.1.1.zip",
+      "url": "https://github.com/Cocrane/Le_champion_de_Bhaal/releases/download/V1.1.1/CDB.rar",
       "github_repo": "Cocrane/Le_champion_de_Bhaal",
       "release_tag": "V1.1.1",
-      "asset_glob": "V1.1.1.zip",
-      "archive_type": "zip",
-      "sha256": "90e43eaf7f74bcc02d6836edf7fa7285ad9fe757584838c604d081e47ea37998",
-      "size_bytes": 421
+      "asset_glob": "CDB.rar",
+      "archive_type": "rar",
+      "sha256": "24c5e2a89fb396dcfa7a76c22325e4ffc234b005c9d33d55175cdc672b5ae5e5",
+      "size_bytes": 91927087
     }
   ],
   "label_type": "designated_only",
   "default_phase": "06_joinable_npcs",
   "default_order_weight": 50,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Installation du mod <Le champion de Bhaal>"
+      },
+      "reads_input": true
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned release tp2.",
   "tp2_aliases": [
     "setup_cdb"
-  ],
-  "prompt_scan": "not_scanned"
+  ]
 }

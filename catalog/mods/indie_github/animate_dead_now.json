@@ -35,24 +35,30 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Endarire/Animate-Dead-Now/archive/refs/tags/June-21-2023.zip",
+      "url": "https://github.com/Endarire/Animate-Dead-Now/releases/download/June-21-2023/Animate.Dead.Now.6.21.23.rar",
       "github_repo": "Endarire/Animate-Dead-Now",
       "release_tag": "June-21-2023",
-      "asset_glob": "June-21-2023.zip",
-      "archive_type": "zip",
-      "sha256": "5460f722732aab9d1ce7a145535ce5dfac9eeafc02ab79e228ada6f237e90842",
-      "size_bytes": 445
+      "asset_glob": "Animate.Dead.Now.6.21.23.rar",
+      "archive_type": "rar",
+      "sha256": "f6bc059249ac9304f5fc294b06375ba434ee3e560a7df87a5ac97e41947a8635",
+      "size_bytes": 14806807
     }
   ],
   "label_type": "designated_only",
   "default_phase": "05_quests_encounters",
   "default_order_weight": 50,
-  "components": [],
+  "components": [
+    {
+      "designated": 0,
+      "name": {
+        "en": "Animate Dead Now"
+      }
+    }
+  ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned release tp2.",
   "tp2_aliases": [
     "animate dead now"
-  ],
-  "prompt_scan": "not_scanned"
+  ]
 }

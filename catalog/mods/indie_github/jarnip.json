@@ -35,13 +35,13 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Carsomyr6/Jarnip/releases/download/v2.6.0/Jarnip-main.v2.6.0.zip",
+      "url": "https://github.com/Carsomyr6/Jarnip/releases/download/v2.6.0/Jarnip-main-v2.6.zip",
       "github_repo": "Carsomyr6/Jarnip",
       "release_tag": "v2.6.0",
-      "asset_glob": "Jarnip-main.v2.6.0.zip",
+      "asset_glob": "Jarnip-main-v2.6.zip",
       "archive_type": "zip",
-      "sha256": "488389bef2696ae91e6690f5cb17d4284e644768cef65507a081ef84a483efa6",
-      "size_bytes": 1345680
+      "sha256": "22405c3ba73dfadcfeeb5753c2c91d93f5ee4252aea760f6f15bc43211641373",
+      "size_bytes": 1345200
     }
   ],
   "label_type": "designated_only",
