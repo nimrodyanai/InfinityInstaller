@@ -1102,6 +1102,11 @@ function App() {
   /** Ask once per completed probe that found broken links. */
   const [brokenReportOpen, setBrokenReportOpen] = useState(false);
   const brokenReportPromptedRef = useRef<number>(0);
+  /**
+   * Own flag, not `busy`: the link check can finish mid-install, and this dialog
+   * must stay answerable without touching the install's `busy` lock.
+   */
+  const [brokenReportSending, setBrokenReportSending] = useState(false);
   /** Antivirus likely quarantined a download outside the install-failure flow. */
   const [avWarnOpen, setAvWarnOpen] = useState(false);
   const [avWarnDetail, setAvWarnDetail] = useState<string>("");
@@ -1803,7 +1808,7 @@ function App() {
   }
 
   async function submitBrokenLinkReport() {
-    setBusy(true);
+    setBrokenReportSending(true);
     try {
       const result = await invoke<BrokenLinkReportResult>(
         "report_broken_catalog_links",
@@ -1819,7 +1824,7 @@ function App() {
     } catch (e) {
       setStatus(String(e), true);
     } finally {
-      setBusy(false);
+      setBrokenReportSending(false);
     }
   }
 
@@ -4055,7 +4060,7 @@ function App() {
               <button
                 type="button"
                 className="primary"
-                disabled={busy}
+                disabled={brokenReportSending}
                 onClick={() => void submitBrokenLinkReport()}
               >
                 Yes, report
@@ -4063,7 +4068,6 @@ function App() {
               <button
                 type="button"
                 className="secondary"
-                disabled={busy}
                 onClick={() => setBrokenReportOpen(false)}
               >
                 Not now
