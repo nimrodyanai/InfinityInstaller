@@ -10,6 +10,7 @@ use bgmm_core::catalog::{CatalogBundle, CatalogFilter, ForceDefaultsNotice, ModS
 use bgmm_core::clone::{clone_games, CloneProgress, CloneRequest, CloneResult};
 use bgmm_core::config::AppConfig;
 use bgmm_core::detect::{detect_installs, fill_empty_original_paths, DetectedInstall};
+use bgmm_core::disk_space::{self, InstallSpaceReport};
 use bgmm_core::download::{
     delete_downloaded_mod_archives, import_browser_downloaded_archive, open_mod_download_page,
     BrowserAssistRecovery, PrepareStep,
@@ -938,6 +939,30 @@ fn check_snapshot_disk_space(
     check_disk_space(&game_dir).map_err(map_err)
 }
 
+/// Estimate whether the drives can hold the queued mods, before anything is changed.
+#[tauri::command]
+async fn check_install_space(
+    state: State<'_, AppState>,
+    clone_game_dir: String,
+    mod_ids: Vec<String>,
+) -> Result<InstallSpaceReport, String> {
+    let sources = state.config.lock().map_err(|e| e.to_string())?.sources.clone();
+    let paths = state.paths.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let bundle = CatalogBundle::load_embedded()?;
+        disk_space::check_install_space(
+            &paths,
+            &sources,
+            &PathBuf::from(clone_game_dir),
+            &mod_ids,
+            &bundle,
+        )
+    })
+    .await
+    .map_err(|e| e.to_string())?
+    .map_err(map_err)
+}
+
 #[tauri::command]
 fn create_active_snapshot(
     state: State<'_, AppState>,
@@ -1115,6 +1140,7 @@ pub fn run() {
             plan_clone_changes,
             list_active_snapshots,
             check_snapshot_disk_space,
+            check_install_space,
             create_active_snapshot,
             restore_active_snapshot,
             delete_active_snapshot,

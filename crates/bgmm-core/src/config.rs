@@ -15,6 +15,13 @@ pub struct AppConfig {
     /// Target profile mode: standalone BGEE, BG2EE, or EET (needs both originals).
     pub target_game: String,
     pub selected_mod_ids: Vec<String>,
+    /// Selected ids ticked only because `log_ticked_path`'s WeiDU.log lists them. They
+    /// are unticked again when another game folder is chosen.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub log_ticked_mod_ids: Vec<String>,
+    /// Game folder whose WeiDU.log last ticked mods. `None` in older configs.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub log_ticked_path: Option<String>,
     /// Which clone destination is active for uninstall/add plans: BGEE or BG2EE.
     pub active_clone_game: Option<String>,
     /// Preferred WeiDU install language code (catalog `languages[].code`), e.g. `en`.
@@ -60,6 +67,8 @@ impl Default for AppConfig {
             sources: SourcePaths::default(),
             target_game: "EET".into(),
             selected_mod_ids: default_smoke_selection(),
+            log_ticked_mod_ids: Vec::new(),
+            log_ticked_path: None,
             active_clone_game: Some("BG2EE".into()),
             preferred_install_language: default_preferred_install_language(),
             force_default_selections: default_force_default_selections(),
@@ -237,6 +246,21 @@ mod tests {
         assert!(
             on.memory_gate_settings(true).need_bytes > on.memory_gate_settings(false).need_bytes
         );
+    }
+
+    #[test]
+    fn log_ticks_roundtrip_and_older_configs_have_none() {
+        let old: AppConfig = serde_json::from_str(r#"{"schema_version":1}"#).unwrap();
+        assert!(old.log_ticked_mod_ids.is_empty());
+        assert!(old.log_ticked_path.is_none());
+
+        let mut cfg = AppConfig::default();
+        cfg.log_ticked_mod_ids = vec!["eet".into()];
+        cfg.log_ticked_path = Some("F:\\Game".into());
+        let again: AppConfig =
+            serde_json::from_str(&serde_json::to_string(&cfg).unwrap()).unwrap();
+        assert_eq!(again.log_ticked_mod_ids, vec!["eet".to_string()]);
+        assert_eq!(again.log_ticked_path.as_deref(), Some("F:\\Game"));
     }
 
     #[test]

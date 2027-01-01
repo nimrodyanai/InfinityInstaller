@@ -56,6 +56,7 @@ import {
   mapRestackProgressLine,
   modsAfterUninstallTargets,
 } from "./uninstallRestack";
+import { ticksForFolder, withSelection } from "./logTicks";
 import {
   buildFailureReportPayload,
   planGithubIssueOpen,
@@ -114,6 +115,10 @@ interface AppConfig {
   sources: SourcePaths;
   target_game: string;
   selected_mod_ids: string[];
+  /** Selected only because the game folder's WeiDU.log lists them (see logTicks). */
+  log_ticked_mod_ids?: string[];
+  /** Game folder whose WeiDU.log last ticked mods. */
+  log_ticked_path?: string | null;
   active_clone_game?: string | null;
   preferred_install_language?: string;
   /** Checked = --force-install-list with catalog/WeiDU defaults. */
@@ -158,6 +163,19 @@ interface DiskSpaceReport {
   sufficient: boolean;
   message: string;
 }
+
+interface InstallSpaceReport {
+  drives: {
+    path: string;
+    free_bytes: number;
+    needed_bytes: number;
+    cluster_bytes: number;
+    sufficient: boolean;
+  }[];
+  sufficient: boolean;
+}
+
+const GIB = 1024 ** 3;
 
 const NIGHT_MODE_STORAGE_KEY = "bgmm.night_mode";
 
@@ -1202,6 +1220,12 @@ function App() {
   const cleanupAskedRef = useRef(false);
   /** Active-copy restore points (after successful install / manual). */
   const [snapshots, setSnapshots] = useState<SnapshotInfo[]>([]);
+  /** Install held back because a drive looks too small for the queued mods. */
+  const [spaceWarning, setSpaceWarning] = useState<{
+    report: InstallSpaceReport;
+    modCount: number;
+    reinstallIds: ReadonlySet<string>;
+  } | null>(null);
   const [snapshotDisk, setSnapshotDisk] = useState<DiskSpaceReport | null>(null);
   const [queue, setQueue] = useState<ReviewSubmission[]>([]);
   const liveLogRef = useRef<HTMLPreElement | null>(null);
@@ -1474,7 +1498,7 @@ function App() {
             if (!prev) return prev;
             const nextIds = prev.selected_mod_ids.filter((id) => !excluded.has(id));
             if (nextIds.length === prev.selected_mod_ids.length) return prev;
-            const next = { ...prev, selected_mod_ids: nextIds };
+            const next = withSelection(prev, nextIds);
             void invoke<DestinationScan>("save_config", { config: next }).catch(
               () => undefined,
             );
@@ -1550,39 +1574,30 @@ function App() {
     setInlineRequireRuleIds(requireIds);
   }, [visibleMods, selected, hardConflictsByMod, requiresByMod]);
 
-  // When a destination is first loaded (or path changes), mark already-installed
-  // *catalog-reviewed* mods as checked so Catalog drives install/uninstall.
+  // When a destination is first loaded (or path changes), tick its already-installed
+  // *catalog-reviewed* mods so Catalog drives install/uninstall, and untick the ones
+  // only the previous folder's log had ticked. Wait for the folder to exist: a missing
+  // one (drive unplugged, copy not created) says nothing about what is installed.
   useEffect(() => {
-    if (!config || !activeScan?.path) return;
+    if (!config || !activeScan?.path || !activeScan.exists) return;
     if (catalogIds.size === 0) return;
     if (seededScanPath.current === activeScan.path) return;
     seededScanPath.current = activeScan.path;
-    const installed = Array.from(catalogInstalledIds(activeScan)).filter(
-      (id) => catalogIds.has(id),
+    const next = ticksForFolder(
+      config,
+      activeScan.path,
+      catalogInstalledIds(activeScan),
+      catalogIds,
     );
-    if (installed.length === 0) return;
-    const set = new Set(config.selected_mod_ids);
-    let changed = false;
-    for (const id of installed) {
-      if (!set.has(id)) {
-        set.add(id);
-        changed = true;
-      }
-    }
-    // Drop non-catalog ids from the plan selection (uninstall still uses WeiDU scan).
-    for (const id of Array.from(set)) {
-      if (!catalogIds.has(id)) {
-        set.delete(id);
-        changed = true;
-      }
-    }
-    if (!changed) return;
-    void persistConfig(
-      { ...config, selected_mod_ids: Array.from(set) },
-      { reseeding: true },
-    );
+    if (next === config) return;
+    void persistConfig(next, { reseeding: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeScan?.path, config?.active_clone_game, catalogIds]);
+  }, [
+    activeScan?.path,
+    activeScan?.exists,
+    config?.active_clone_game,
+    catalogIds,
+  ]);
 
   useEffect(() => {
     void refreshSnapshots(activeScan?.path);
@@ -1634,13 +1649,18 @@ function App() {
 
   async function applySelection(
     nextIds: string[],
-    opts?: { openedBy?: string; afterDepOf?: string },
+    opts?: {
+      openedBy?: string;
+      afterDepOf?: string;
+      /** The whole list is the user's pick, installed mods included. */
+      chosenByUser?: boolean;
+    },
   ): Promise<SelectionAnalysis | null> {
     if (!config) return null;
     // Batch: one config write + one analyze. Skip the selection useEffect so
     // mega-mod applies and toggles do not double-invoke analyze_mod_selection.
     skipAnalysisEffectRef.current += 1;
-    const nextConfig = { ...config, selected_mod_ids: nextIds };
+    const nextConfig = withSelection(config, nextIds, opts?.chosenByUser);
     setConfig(nextConfig);
     setConflictDecisions([]);
     setChangePlan(null);
@@ -1761,8 +1781,7 @@ function App() {
         skipErrored !== cfg.skip_errored_mods ||
         nightMode !== cfg.night_mode;
       const cleaned: AppConfig = {
-        ...cfg,
-        selected_mod_ids: cleanedIds,
+        ...withSelection(cfg, cleanedIds),
         preferred_install_language: preferred,
         force_default_selections: forceDefault,
         skip_errored_mods: skipErrored,
@@ -2518,7 +2537,7 @@ function App() {
     setBusy(true);
     setStatus(`Applying ${preset.label}…`);
     try {
-      await applySelection([...preset.mod_ids]);
+      await applySelection([...preset.mod_ids], { chosenByUser: true });
       setStatus(
         `Applied ${preset.label} (${preset.mod_ids.length} catalog mods). Customize checkboxes as needed.`,
       );
@@ -2578,7 +2597,7 @@ function App() {
       const optimisticIds = config.selected_mod_ids.filter(
         (id) => id !== skipModId,
       );
-      setConfig({ ...config, selected_mod_ids: optimisticIds });
+      setConfig(withSelection(config, optimisticIds));
       setChangePlan(null);
 
       const [, next] = await invoke<[ConflictDecision[], SelectionAnalysis]>(
@@ -2593,10 +2612,7 @@ function App() {
       );
       setAnalysis(next);
       setConflictDecisions([]);
-      const finalConfig = {
-        ...config,
-        selected_mod_ids: next.selected_mod_ids,
-      };
+      const finalConfig = withSelection(config, next.selected_mod_ids);
       setConfig(finalConfig);
       await persistConfig(finalConfig, { reseeding: true });
       const cascade = next.cascaded_skips.length
@@ -3353,6 +3369,7 @@ function App() {
   async function executeInstall(
     dryRun: boolean,
     reinstallIds: ReadonlySet<string>,
+    ignoreSpace = false,
   ) {
     if (!config) return;
     // Active copy selects the WeiDU target: BGEE → bgee_clone, else bg2ee_clone.
@@ -3397,6 +3414,27 @@ function App() {
     if (!dryRun && modIds.length === 0 && weiduUninstallIds.length === 0) {
       setStatus("Nothing to change — pick catalog mods first.", true);
       return;
+    }
+    // Before any uninstall, so cancelling here leaves the copy as it was.
+    if (!dryRun && !ignoreSpace && modIds.length > 0) {
+      setBusy(true);
+      setStatus("Checking free disk space…");
+      try {
+        const report = await invoke<InstallSpaceReport>("check_install_space", {
+          cloneGameDir: cloneDir,
+          modIds,
+        });
+        if (!report.sufficient) {
+          setStatus("Not enough free disk space for the selected mods.", true);
+          setSpaceWarning({ report, modCount: modIds.length, reinstallIds });
+          return;
+        }
+      } catch (e) {
+        // An unmeasurable drive must not block the install; copying still checks.
+        setStatus(`Could not check free disk space: ${String(e)}`, true);
+      } finally {
+        setBusy(false);
+      }
     }
     if (modIds.length === 0) {
       if (dryRun) {
@@ -4497,6 +4535,62 @@ function App() {
         />
       )}
 
+      {spaceWarning && (
+        <div className="modal-backdrop" role="presentation">
+          <div
+            className="modal"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="space-warning-title"
+          >
+            <h2 id="space-warning-title">Not enough free disk space</h2>
+            <div className="modal-body">
+              <p className="hint">
+                {spaceWarning.modCount} mod(s) are queued to install.
+              </p>
+              <ul className="confirm-mod-list">
+                {spaceWarning.report.drives
+                  .filter((d) => !d.sufficient)
+                  .map((d) => (
+                    <li key={d.path}>
+                      {d.path} needs about {(d.needed_bytes / GIB).toFixed(1)}{" "}
+                      GB and has {(d.free_bytes / GIB).toFixed(1)} GB free.
+                      {d.cluster_bytes >= 65536 &&
+                        ` This drive uses at least ${Math.round(
+                          d.cluster_bytes / 1024,
+                        )} KB for every file, so small files take much more room than their size.`}
+                    </li>
+                  ))}
+              </ul>
+              <p className="hint">
+                This is an estimate for downloading and copying the mods.
+                Installing them needs more on top. Nothing has been changed yet.
+              </p>
+            </div>
+            <div className="modal-footer">
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => {
+                  const { reinstallIds } = spaceWarning;
+                  setSpaceWarning(null);
+                  void executeInstall(false, reinstallIds, true);
+                }}
+              >
+                Install anyway
+              </button>
+              <button
+                type="button"
+                className="primary"
+                onClick={() => setSpaceWarning(null)}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {installWizard?.step === "uninstall" && (
         <div className="modal-backdrop" role="presentation">
           <div
@@ -4926,9 +5020,8 @@ function App() {
                     ok.has(id),
                   );
                   await persistConfig({
-                    ...config,
+                    ...withSelection(config, pruned),
                     active_clone_game: nextActive,
-                    selected_mod_ids: pruned,
                   });
                   setMods(rows);
                   setGameFilter("");

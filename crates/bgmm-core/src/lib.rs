@@ -12,6 +12,7 @@ pub mod catalog;
 pub mod clone;
 pub mod config;
 pub mod detect;
+pub mod disk_space;
 pub mod download;
 pub mod error;
 pub mod failure_report;
