@@ -56,7 +56,7 @@ import {
   mapRestackProgressLine,
   modsAfterUninstallTargets,
 } from "./uninstallRestack";
-import { ticksForFolder, withSelection } from "./logTicks";
+import { installedTicksOnly, ticksForFolder, withSelection } from "./logTicks";
 import {
   buildFailureReportPayload,
   planGithubIssueOpen,
@@ -119,6 +119,8 @@ interface AppConfig {
   log_ticked_mod_ids?: string[];
   /** Game folder whose WeiDU.log last ticked mods. */
   log_ticked_path?: string | null;
+  /** "Save my selection": open with the saved ticks, not just the installed mods. */
+  save_selection?: boolean;
   active_clone_game?: string | null;
   preferred_install_language?: string;
   /** Checked = --force-install-list with catalog/WeiDU defaults. */
@@ -1760,9 +1762,19 @@ function App() {
       setInfo(appInfo);
       setCatalogIds(new Set(allForIds.map((m) => m.id)));
       setModNames(new Map(allForIds.map((m) => [m.id, m.name])));
+      const startScan = active === "BGEE" ? scan.bgee : scan.bg2ee;
       const visibleIds = new Set(visible.map((m) => m.id));
-      // Strip non-catalog / Active-copy-incompatible / broken-link-excluded ids.
-      const cleanedIds = cfg.selected_mod_ids.filter((id) => visibleIds.has(id));
+      const started = cfg.save_selection
+        ? // Strip non-catalog / Active-copy-incompatible / broken-link-excluded ids.
+          withSelection(
+            cfg,
+            cfg.selected_mod_ids.filter((id) => visibleIds.has(id)),
+          )
+        : installedTicksOnly(
+            cfg,
+            catalogInstalledIds(startScan),
+            new Set(allForIds.map((m) => m.id)),
+          );
       const preferred = cfg.preferred_install_language?.trim() || "en";
       const forceDefault =
         cfg.force_default_selections === undefined
@@ -1774,14 +1786,8 @@ function App() {
           : Boolean(cfg.skip_errored_mods);
       const nightMode =
         cfg.night_mode === undefined ? true : Boolean(cfg.night_mode);
-      const needsPersist =
-        cleanedIds.length !== cfg.selected_mod_ids.length ||
-        preferred !== (cfg.preferred_install_language ?? "") ||
-        forceDefault !== cfg.force_default_selections ||
-        skipErrored !== cfg.skip_errored_mods ||
-        nightMode !== cfg.night_mode;
       const cleaned: AppConfig = {
-        ...withSelection(cfg, cleanedIds),
+        ...started,
         preferred_install_language: preferred,
         force_default_selections: forceDefault,
         skip_errored_mods: skipErrored,
@@ -1790,7 +1796,7 @@ function App() {
       applyNightMode(nightMode);
       setNightMode(nightMode);
       setConfig(cleaned);
-      if (needsPersist) {
+      if (JSON.stringify(cleaned) !== JSON.stringify(cfg)) {
         await invoke<DestinationScan>("save_config", { config: cleaned });
       }
       setFacets(fac);
@@ -2561,6 +2567,15 @@ function App() {
       setStatus(String(e), true);
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function setSaveSelection(next: boolean) {
+    if (!config) return;
+    try {
+      await persistConfig({ ...config, save_selection: next });
+    } catch (e) {
+      setStatus(String(e), true);
     }
   }
 
@@ -5203,6 +5218,18 @@ function App() {
               Unselect all
             </button>
           </div>
+          <label className="force-default-check">
+            <input
+              type="checkbox"
+              checked={config?.save_selection ?? false}
+              disabled={busy || !config}
+              onChange={(e) => void setSaveSelection(e.target.checked)}
+            />
+            <span>
+              Save my selection
+              <InfoTip text="On: your selected mods are still selected the next time you open the installer, together with the installed ones. Off: it opens with only the installed mods selected." />
+            </span>
+          </label>
           {activePresetId !== "none" && (
             <p className="hint">
               {(facets?.presets ?? []).find((p) => p.id === activePresetId)

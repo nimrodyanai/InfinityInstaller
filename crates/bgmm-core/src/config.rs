@@ -22,6 +22,9 @@ pub struct AppConfig {
     /// Game folder whose WeiDU.log last ticked mods. `None` in older configs.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub log_ticked_path: Option<String>,
+    /// "Save my selection": open with `selected_mod_ids` ticked again. When off, the app
+    /// opens with only the installed mods ticked.
+    pub save_selection: bool,
     /// Which clone destination is active for uninstall/add plans: BGEE or BG2EE.
     pub active_clone_game: Option<String>,
     /// Preferred WeiDU install language code (catalog `languages[].code`), e.g. `en`.
@@ -66,9 +69,10 @@ impl Default for AppConfig {
             schema_version: 1,
             sources: SourcePaths::default(),
             target_game: "EET".into(),
-            selected_mod_ids: default_smoke_selection(),
+            selected_mod_ids: Vec::new(),
             log_ticked_mod_ids: Vec::new(),
             log_ticked_path: None,
+            save_selection: false,
             active_clone_game: Some("BG2EE".into()),
             preferred_install_language: default_preferred_install_language(),
             force_default_selections: default_force_default_selections(),
@@ -160,11 +164,6 @@ impl AppConfig {
     }
 }
 
-/// Small smoke set for Milestone 1 local testing (catalog-reviewed only).
-pub fn default_smoke_selection() -> Vec<String> {
-    vec!["dlcmerger".into(), "eefixpack".into(), "eet".into()]
-}
-
 pub fn default_preferred_install_language() -> String {
     "en".into()
 }
@@ -253,14 +252,18 @@ mod tests {
         let old: AppConfig = serde_json::from_str(r#"{"schema_version":1}"#).unwrap();
         assert!(old.log_ticked_mod_ids.is_empty());
         assert!(old.log_ticked_path.is_none());
+        assert!(!old.save_selection);
+        assert!(old.selected_mod_ids.is_empty());
 
         let mut cfg = AppConfig::default();
         cfg.log_ticked_mod_ids = vec!["eet".into()];
         cfg.log_ticked_path = Some("F:\\Game".into());
+        cfg.save_selection = true;
         let again: AppConfig =
             serde_json::from_str(&serde_json::to_string(&cfg).unwrap()).unwrap();
         assert_eq!(again.log_ticked_mod_ids, vec!["eet".to_string()]);
         assert_eq!(again.log_ticked_path.as_deref(), Some("F:\\Game"));
+        assert!(again.save_selection);
     }
 
     #[test]

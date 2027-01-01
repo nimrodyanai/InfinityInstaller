@@ -1,5 +1,10 @@
 import assert from "node:assert/strict";
-import { ticksForFolder, withSelection, type TickState } from "./logTicks.ts";
+import {
+  installedTicksOnly,
+  ticksForFolder,
+  withSelection,
+  type TickState,
+} from "./logTicks.ts";
 
 const catalog = new Set(["a", "b", "c", "d", "mine", "eet"]);
 const start: TickState = {
@@ -70,6 +75,31 @@ assert.deepEqual(
   ticksForFolder({ selected_mod_ids: ["gone", "mine"] }, "F:\\x", [], catalog)
     .selected_mod_ids,
   ["mine"],
+);
+
+// "Save my selection" off: the app opens with exactly the installed mods.
+const stopped: TickState = {
+  selected_mod_ids: ["a", "b", "mine"],
+  log_ticked_mod_ids: [],
+  log_ticked_path: "F:\\new",
+};
+assert.deepEqual(
+  installedTicksOnly(stopped, [], catalog).selected_mod_ids,
+  [],
+);
+const partly = installedTicksOnly(stopped, ["a", "eet", "gone"], catalog);
+assert.deepEqual(partly.selected_mod_ids, ["a", "eet"]);
+assert.equal(ticksForFolder(partly, "F:\\new", ["a", "eet"], catalog), partly);
+
+// Folder missing at startup: once it is back, every installed mod is ticked again.
+assert.deepEqual(
+  ticksForFolder(
+    installedTicksOnly(outer, [], catalog),
+    "F:\\outer",
+    ["a", "b", "eet"],
+    catalog,
+  ).selected_mod_ids,
+  ["a", "b", "eet"],
 );
 
 console.log("logTicks tests passed");

@@ -87,6 +87,25 @@ export function ticksForFolder<T extends TickState>(
   };
 }
 
+/**
+ * Ticks to open the app with when "Save my selection" is off: exactly the installed mods.
+ *
+ * `installedIds` is empty when the game folder is missing. `ticksForFolder` then ticks
+ * its mods once the folder is back.
+ */
+export function installedTicksOnly<T extends TickState>(
+  state: T,
+  installedIds: Iterable<string>,
+  catalogIds: ReadonlySet<string>,
+): T {
+  const installed = [...new Set(installedIds)].filter((id) => catalogIds.has(id));
+  return {
+    ...state,
+    selected_mod_ids: installed,
+    log_ticked_mod_ids: installed,
+  };
+}
+
 function sameList(a: string[], b: string[]): boolean {
   return a.length === b.length && a.every((id, i) => id === b[i]);
 }
