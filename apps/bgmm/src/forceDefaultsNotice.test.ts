@@ -4,7 +4,6 @@ import {
   emptyForceDefaultsNotice,
   FORCE_DEFAULTS_GENERIC_NOTE,
   hasKnownIssues,
-  INCLUDE_PROMPTING_TIP,
   noticeSections,
   noticeSummary,
   startNoticeHost,
@@ -82,10 +81,6 @@ assert.equal(
 );
 assert.equal(noticeSections(asking)[0].key, "asks");
 assert.equal(noticeSections(asking)[0].mods[0].detail, "components 0, 2");
-assert.equal(
-  INCLUDE_PROMPTING_TIP,
-  "Selecting this option will include mods that require user input during installation. The installation will pause until a response is provided.",
-);
 
 const base: StartNoticeContext = {
   dryRun: false,
