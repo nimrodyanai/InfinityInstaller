@@ -1188,6 +1188,34 @@ pub fn catalog_ids_installed_on_game(game_dir: &Path) -> Vec<String> {
     InstalledEvidence::collect(game_dir).catalog_mod_ids
 }
 
+/// Catalog game label for `game_dir`, so rules scoped with `games` (for example
+/// `req-dlcmerger-bgee`, BG:EE only) are not applied to the other copy.
+///
+/// `None` when the folder is not exactly one of the configured copies; every rule
+/// then applies.
+pub fn catalog_game_for_dir(
+    game_dir: &Path,
+    sources: &SourcePaths,
+    mod_ids: &[String],
+    available: &[String],
+) -> Option<&'static str> {
+    let target = fs::canonicalize(game_dir).ok()?;
+    let is_target = |p: &Option<PathBuf>| {
+        p.as_ref()
+            .filter(|p| !p.as_os_str().is_empty())
+            .and_then(|p| fs::canonicalize(p).ok())
+            .is_some_and(|p| p == target)
+    };
+    match (is_target(&sources.bgee_clone), is_target(&sources.bg2ee_clone)) {
+        (true, false) => Some("BGEE"),
+        (false, true) => {
+            let eet = mod_ids.iter().chain(available).any(|id| mod_needs_bgee_path(id));
+            Some(if eet { "EET" } else { "BG2EE" })
+        }
+        _ => None,
+    }
+}
+
 /// What `game_dir`'s WeiDU.log said when `requires` were evaluated.
 #[derive(Debug, Clone, Default)]
 pub struct InstalledEvidence {
@@ -1977,10 +2005,11 @@ pub fn plan_skip_resume(
     remaining: &[String],
     finished: &[String],
     available: &[String],
+    game: Option<&str>,
 ) -> Result<SkipResumePlan> {
     let pending = install_failure_pending_ids(failure_mod_id, staged, remaining, finished);
     let skip_ids =
-        crate::resolve::install_failure_skip_set(failure_mod_id, &pending, available, None)?;
+        crate::resolve::install_failure_skip_set(failure_mod_id, &pending, available, game)?;
     let skip_set: std::collections::HashSet<&str> = skip_ids.iter().map(|s| s.as_str()).collect();
     let next: Vec<String> = pending
         .iter()
@@ -2225,7 +2254,8 @@ pub fn plan_smoke_install(
     }
 
     let already_available = catalog_ids_installed_on_game(game_dir);
-    let analysis = crate::resolve::analyze_selection(mod_ids, &[], None, &already_available)?;
+    let game = catalog_game_for_dir(game_dir, sources, mod_ids, &already_available);
+    let analysis = crate::resolve::analyze_selection(mod_ids, &[], game, &already_available)?;
     notes.extend(analysis.notes.clone());
     if analysis.hard_blocking {
         return Err(BgmmError::msg(
@@ -3883,8 +3913,9 @@ fn install_mods_run(
                 available.push(id.clone());
             }
         }
+        let game = catalog_game_for_dir(game_dir, sources, mod_ids, &available);
         let skip_plan =
-            crate::resolve::install_failure_skip_plan(&failure.mod_id, &pending, &available, None)?;
+            crate::resolve::install_failure_skip_plan(&failure.mod_id, &pending, &available, game)?;
         let SkipResumePlan {
             skip_ids,
             next,
@@ -3895,6 +3926,7 @@ fn install_mods_run(
             &result.remaining_mod_ids,
             &finished_session,
             &available,
+            game,
         )?;
         debug_assert_eq!(
             skip_ids, skip_plan.skip_ids,
@@ -4232,7 +4264,8 @@ fn install_mods_once(
             already_available.push(id.clone());
         }
     }
-    let analysis = crate::resolve::analyze_selection(mod_ids, &[], None, &already_available)?;
+    let game = catalog_game_for_dir(game_dir, sources, mod_ids, &already_available);
+    let analysis = crate::resolve::analyze_selection(mod_ids, &[], game, &already_available)?;
     for warning in &analysis.preflight_warnings {
         emit(&format!("Preflight warning: {}", warning.message));
     }
@@ -5918,6 +5951,46 @@ ERROR Re-Installing [NPC_TWEAK\\NPC_TWEAK.TP2] component 1\n\
     }
 
     #[test]
+    fn eefixpack_on_bg2ee_copy_does_not_need_dlcmerger() {
+        // Regression: after the BG:EE preflight, the main EET run on a clean BG2:EE copy
+        // hard-blocked on the BG:EE-only rule req-dlcmerger-bgee.
+        let base = temp_dir().join(format!("bgmm-eet-fp-bg2-{}", uuid::Uuid::new_v4()));
+        let bgee = write_eet_bgee_fixture(&base);
+        let original = base.join("bg2-original");
+        let bg2 = base.join("bg2-clone");
+        fs::create_dir_all(&original).unwrap();
+        fs::create_dir_all(&bg2).unwrap();
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let sources = SourcePaths {
+            bgee_original: Some(original.clone()),
+            bg2ee_original: Some(original),
+            bgee_clone: Some(bgee.clone()),
+            bg2ee_clone: Some(bg2.clone()),
+            mod_download_library: None,
+        };
+        let eet: Vec<String> = vec!["eefixpack".into(), "eet".into()];
+        let fixpack: Vec<String> = vec!["eefixpack".into()];
+        let label = |dir: &Path, ids: &[String], have: &[String]| {
+            catalog_game_for_dir(dir, &sources, ids, have)
+        };
+        assert_eq!(label(&bg2, &eet, &[]), Some("EET"));
+        assert_eq!(label(&bg2, &fixpack, &["eet".into()]), Some("EET"));
+        assert_eq!(label(&bg2, &fixpack, &[]), Some("BG2EE"));
+        assert_eq!(label(&bgee, &fixpack, &[]), Some("BGEE"));
+        assert_eq!(label(&base, &fixpack, &[]), None);
+
+        let plan = plan_smoke_install(&paths, &sources, &bg2, &eet, "en", true).expect("plan");
+        let order: Vec<&str> = plan.batches.iter().map(|b| b.mod_id.as_str()).collect();
+        assert_eq!(order, ["eefixpack", "eet"]);
+
+        // The rule still guards the BG:EE copy.
+        plan_smoke_install(&paths, &sources, &bgee, &fixpack, "en", true)
+            .expect_err("BG:EE copy still needs DLC Merger");
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
     fn eefixpack_bgee_smoke_sod_ready_satisfies_without_weidu_log() {
         // Native/merged SoD (movie present) without DLC Merger in the log still counts
         // as SoD Ready for this preflight-only require waiver.
@@ -6521,6 +6594,7 @@ ERROR Re-Installing [NPC_TWEAK\\NPC_TWEAK.TP2] component 1\n\
             &ids(&["eet_end", "stratagems"]),
             &finished,
             &[],
+            None,
         )
         .unwrap();
         assert_eq!(plan.skip_ids, ids(&["eet", "eet_end"]));
@@ -6548,10 +6622,11 @@ ERROR Re-Installing [NPC_TWEAK\\NPC_TWEAK.TP2] component 1\n\
             &ids(&["later"]),
             &ids(&["diablofication"]),
             &[],
+            None,
         )
         .unwrap();
         assert_eq!(with_it.next, ids(&["later"]));
-        let without = plan_skip_resume("badmod", &staged, &ids(&["later"]), &[], &[]).unwrap();
+        let without = plan_skip_resume("badmod", &staged, &ids(&["later"]), &[], &[], None).unwrap();
         assert_eq!(without.next, ids(&["diablofication", "later"]));
     }
 
