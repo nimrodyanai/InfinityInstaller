@@ -14,10 +14,7 @@
   "summary": "The mod adds a short quest to IWD EE. Will you find a way to hunt down the Skineater - a powerful monster that's terrorizing the dark forest?",
   "version": "2.6",
   "supported_games": [
-    "BGEE",
-    "SOD",
-    "BG2EE",
-    "EET"
+    "IWDEE"
   ],
   "supported_platforms": [
     "windows",

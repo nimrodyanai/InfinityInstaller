@@ -14,10 +14,7 @@
   "summary": "Are you looking for new dreadful places to investigate? Do you like the chilling adventures filled with the undead staring at you with their absent eyes?",
   "version": "3.1",
   "supported_games": [
-    "BGEE",
-    "SOD",
-    "BG2EE",
-    "EET"
+    "IWDEE"
   ],
   "supported_platforms": [
     "windows",

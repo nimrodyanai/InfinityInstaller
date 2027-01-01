@@ -14,10 +14,7 @@
   "summary": "THE WAR OF BLOOM AND ROT INTRODUCTION: The War of Bloom and Rot is a quest mod that introduces a new quest of a significant size. Explore twenty new areas and face powerful enemies as you try to return from the underground system of caves. To leave, you may need to stop a war between Read More",
   "version": "1.3",
   "supported_games": [
-    "BGEE",
-    "SOD",
-    "BG2EE",
-    "EET"
+    "IWDEE"
   ],
   "supported_platforms": [
     "windows",
