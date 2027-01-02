@@ -323,11 +323,6 @@
    "mod_level_read": false,
    "prompting_components": []
   },
-  "fullplate": {
-   "status": "scanned",
-   "mod_level_read": false,
-   "prompting_components": []
-  },
   "g3anniversary": {
    "status": "scanned",
    "mod_level_read": false,
@@ -523,13 +518,6 @@
    "mod_level_read": false,
    "prompting_components": []
   },
-  "widescreen": {
-   "status": "scanned",
-   "mod_level_read": false,
-   "prompting_components": [
-    0
-   ]
-  },
   "yoshimos_remorse": {
    "status": "scanned",
    "mod_level_read": false,
@@ -551,11 +539,6 @@
    "prompting_components": []
   },
   "a4auror": {
-   "status": "scanned",
-   "mod_level_read": false,
-   "prompting_components": []
-  },
-  "a7-biffedareasfix": {
    "status": "scanned",
    "mod_level_read": false,
    "prompting_components": []
@@ -689,17 +672,7 @@
    "mod_level_read": false,
    "prompting_components": []
   },
-  "b3-ie_win11_fixes": {
-   "status": "scanned",
-   "mod_level_read": false,
-   "prompting_components": []
-  },
   "b3-reducesavecompression": {
-   "status": "scanned",
-   "mod_level_read": false,
-   "prompting_components": []
-  },
-  "b3enhancedwidescreen": {
    "status": "scanned",
    "mod_level_read": false,
    "prompting_components": []
@@ -910,13 +883,6 @@
    "status": "scanned",
    "mod_level_read": false,
    "prompting_components": []
-  },
-  "cdb": {
-   "status": "scanned",
-   "mod_level_read": false,
-   "prompting_components": [
-    0
-   ]
   },
   "cdtwinkle": {
    "status": "scanned",
@@ -1465,13 +1431,6 @@
    "status": "scanned",
    "mod_level_read": false,
    "prompting_components": []
-  },
-  "gemrb-tweaks": {
-   "status": "scanned",
-   "mod_level_read": false,
-   "prompting_components": [
-    0
-   ]
   },
   "godcall": {
    "status": "scanned",
@@ -2936,16 +2895,6 @@
    "mod_level_read": false,
    "prompting_components": []
   },
-  "1pp": {
-   "status": "scanned",
-   "mod_level_read": false,
-   "prompting_components": []
-  },
-  "1pp_hq_music_tosc": {
-   "status": "scanned",
-   "mod_level_read": false,
-   "prompting_components": []
-  },
   "ac_miscellaneous_tweaks": {
    "status": "scanned",
    "mod_level_read": false,
@@ -3078,11 +3027,6 @@
    "mod_level_read": false,
    "prompting_components": []
   },
-  "epic_endeavours": {
-   "status": "scanned",
-   "mod_level_read": false,
-   "prompting_components": []
-  },
   "exnem": {
    "status": "scanned",
    "mod_level_read": false,
@@ -3114,11 +3058,6 @@
    "prompting_components": []
   },
   "generalized_biffing": {
-   "status": "scanned",
-   "mod_level_read": false,
-   "prompting_components": []
-  },
-  "golden_horse": {
    "status": "scanned",
    "mod_level_read": false,
    "prompting_components": []
@@ -3334,11 +3273,6 @@
    "prompting_components": []
   },
   "rr": {
-   "status": "scanned",
-   "mod_level_read": false,
-   "prompting_components": []
-  },
-  "rtt": {
    "status": "scanned",
    "mod_level_read": false,
    "prompting_components": []

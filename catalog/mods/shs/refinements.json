@@ -4,14 +4,17 @@
   "name": "Refinements",
   "publisher_id": "shs",
   "authors": [
-    "Spellhold Studios"
+    "T.G. Maestro",
+    "Littiz",
+    "the_bigg",
+    "subtledoctor"
   ],
   "primary_category": "kits_classes",
   "tags": [
     "kits"
   ],
-  "summary": "This is a mod for BG2 that alters a number of features, mainly the HLA tables and the armors' mechanics.",
-  "version": "v3.31",
+  "summary": "Revises the high-level ability tables, adds a fighter kit and alters how armours work. Version 4 is the Enhanced Edition update.",
+  "version": "4.36.1",
   "supported_games": [
     "BG2EE",
     "EET"
@@ -29,22 +32,18 @@
     }
   ],
   "links": {
-    "homepage": "https://github.com/Spellhold-Studios/Refinements"
+    "homepage": "https://github.com/UnearthedArcana/refinements"
   },
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/Spellhold-Studios/Refinements/releases/download/v3.31/refinements_linux_3.31.zip",
-      "github_repo": "Spellhold-Studios/Refinements",
-      "release_tag": "v3.31",
-      "asset_glob": "refinements_linux_3.31.zip",
+      "url": "https://github.com/UnearthedArcana/refinements/archive/refs/tags/4.36.1.zip",
+      "github_repo": "UnearthedArcana/refinements",
+      "release_tag": "4.36.1",
+      "asset_glob": "4.36.1.zip",
       "archive_type": "zip",
-      "sha256": "0a7ec96e5258b718a88eff2f1ba8fff4f0b23f05cb1f5c565eed593638449bf0",
-      "size_bytes": 8346533,
-      "platform_filter": [
-        "linux",
-        "windows"
-      ]
+      "sha256": "cb21bd71870b013930377ceee059da508339d1e1dede11b9e1a9610c5154c5b1",
+      "size_bytes": 10575352
     }
   ],
   "label_type": "designated_only",
@@ -54,49 +53,125 @@
     {
       "designated": 0,
       "name": {
-        "en": "WRITE_BYTE 0 0x0a"
-      }
+        "en": "Install revised HLAs for all classes"
+      },
+      "deprecated": true
     },
     {
       "designated": 1,
       "name": {
-        "en": "Revised High Level Abilities"
-      }
+        "en": "\"SwashImoen\", full revision (suggested)"
+      },
+      "deprecated": true
     },
     {
       "designated": 2,
       "name": {
-        "en": "\"SwashImoen\", full revision (suggested)"
-      }
+        "en": "Shapeshifting fix"
+      },
+      "deprecated": true
     },
     {
       "designated": 3,
       "name": {
-        "en": "Shapeshifting fix"
-      }
+        "en": "Universal lesser mage robes"
+      },
+      "deprecated": true
     },
     {
       "designated": 4,
       "name": {
-        "en": "Universal lesser mage robes"
-      }
+        "en": "Sword Angel - New Fighter Kit"
+      },
+      "deprecated": true
     },
     {
       "designated": 5,
       "name": {
-        "en": "Sword Angel - New Fighter Kit"
-      }
-    },
-    {
-      "designated": 6,
-      "name": {
         "en": "Revised Armors & Shields"
-      }
+      },
+      "deprecated": true
     },
     {
       "designated": 10,
       "name": {
-        "en": "Revised High Level Abilities"
+        "en": "Install revised HLAs for all classes"
+      },
+      "choice_group": {
+        "group_id": "sub-hla",
+        "mode": "at_most_one"
+      },
+      "group": "Revised High Level Abilities"
+    },
+    {
+      "designated": 11,
+      "name": {
+        "en": "Choose which classes get revised HLAs"
+      },
+      "choice_group": {
+        "group_id": "sub-hla",
+        "mode": "at_most_one"
+      },
+      "group": "Revised High Level Abilities"
+    },
+    {
+      "designated": 101,
+      "name": {
+        "en": "Fighter HLAs"
+      }
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "Barbarian HLAs"
+      }
+    },
+    {
+      "designated": 103,
+      "name": {
+        "en": "Ranger HLAs"
+      }
+    },
+    {
+      "designated": 104,
+      "name": {
+        "en": "Paladin HLAs"
+      }
+    },
+    {
+      "designated": 105,
+      "name": {
+        "en": "Cleric HLAs"
+      }
+    },
+    {
+      "designated": 106,
+      "name": {
+        "en": "Druid HLAs"
+      }
+    },
+    {
+      "designated": 107,
+      "name": {
+        "en": "Monk HLAs"
+      }
+    },
+    {
+      "designated": 108,
+      "name": {
+        "en": "Wizard HLAs"
+      }
+    },
+    {
+      "designated": 109,
+      "name": {
+        "en": "Bard HLAs"
+      }
+    },
+    {
+      "designated": 110,
+      "name": {
+        "en": "Thief HLAs"
       }
     },
     {
@@ -124,16 +199,10 @@
     {
       "designated": 22,
       "name": {
-        "en": "COPY_EXISTING ~imoen213.cre~ ~override/imoen15.cre"
-      }
-    },
-    {
-      "designated": 23,
-      "name": {
         "en": "\"SwashImoen\", points in Detect Illusions rather than Set Traps."
       },
       "choice_group": {
-        "group_id": "sub-2",
+        "group_id": "sub-1",
         "mode": "at_most_one"
       },
       "group": "\"SwashImoen\""
@@ -176,25 +245,29 @@
       "designated": 60,
       "name": {
         "en": "Component Outdated."
-      }
+      },
+      "deprecated": true
     },
     {
       "designated": 61,
       "name": {
         "en": "Component Outdated."
-      }
+      },
+      "deprecated": true
     },
     {
       "designated": 62,
       "name": {
         "en": "Component Outdated."
-      }
+      },
+      "deprecated": true
     },
     {
       "designated": 63,
       "name": {
         "en": "Component Outdated."
-      }
+      },
+      "deprecated": true
     },
     {
       "designated": 70,
@@ -265,5 +338,5 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned."
+  "notes": "Link-only: archives stay on the publisher host. 4.x is subtledoctor's Enhanced Edition update; 3.31 was for the original engine. The EET compatibility list says only the HLA and kit components were updated for the Enhanced Editions."
 }

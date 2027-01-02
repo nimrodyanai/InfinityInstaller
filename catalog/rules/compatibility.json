@@ -197,19 +197,6 @@
       "source": "catalog"
     },
     {
-      "id": "ord-pi-1pp-before-cdtweaks",
-      "kind": "order",
-      "first": {
-        "mod_id": "1pp"
-      },
-      "second": {
-        "mod_id": "cdtweaks"
-      },
-      "strictness": "enforced",
-      "reason": "Project Infinity Metadata: cdtweaks After includes 1pp (Gibberlings3/Tweaks-Anthology).",
-      "source": "mod_ini"
-    },
-    {
       "id": "ord-pi-adrian-before-crossmodbg2",
       "kind": "order",
       "first": {
@@ -1976,19 +1963,6 @@
       "strictness": "enforced",
       "reason": "Worldmap before EET_end.",
       "source": "catalog"
-    },
-    {
-      "id": "ord-pi-1pp-before-ac_miscellaneous_tweaks",
-      "kind": "order",
-      "first": {
-        "mod_id": "1pp"
-      },
-      "second": {
-        "mod_id": "ac_miscellaneous_tweaks"
-      },
-      "strictness": "enforced",
-      "reason": "Project Infinity Metadata: ac_miscellaneous_tweaks After 1pp",
-      "source": "mod_ini"
     },
     {
       "id": "ord-pi-5e_spellcasting-before-scales_of_balance",

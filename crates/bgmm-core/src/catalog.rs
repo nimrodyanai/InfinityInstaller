@@ -1406,8 +1406,6 @@ mod tests {
         for id in ["eet_tweaks", "multikits", "npc_generator", "lighting_pack_ee", "convenient_eenpcs"] {
             assert_eq!(on(id), off(id), "{id}");
         }
-        // Written for GemRB / the pre-Enhanced engine only.
-        assert!(on("gemrb-tweaks").is_empty() && on("widescreen").is_empty());
     }
 
     #[test]
@@ -1423,7 +1421,7 @@ mod tests {
             assert!(asks.iter().any(|a| a == id), "{id} asks: {asks:?}");
         }
         // Their questions are only in components the installer does not pick.
-        for id in ["eet", "eet_tweaks", "dlcmerger", "widescreen"] {
+        for id in ["eet", "eet_tweaks", "dlcmerger"] {
             assert!(!asks.iter().any(|a| a == id), "{id} does not ask");
         }
     }
@@ -1431,11 +1429,11 @@ mod tests {
     #[test]
     fn notice_names_the_mods_that_will_ask_when_prompting_is_included() {
         let bundle = CatalogBundle::load_embedded().unwrap();
-        let ids: Vec<String> = ["aranw", "eet_tweaks", "widescreen"].map(String::from).into();
+        let ids: Vec<String> = ["aranw", "eet_tweaks"].map(String::from).into();
         let notice = bundle.force_defaults_notice(&ids, true);
         assert_eq!(notice.asks.len(), 1);
         assert_eq!(notice.asks[0].components, vec![0, 2]);
-        assert_eq!(notice.skipped.len(), 1);
+        assert!(notice.skipped.is_empty());
         assert!(notice.left_out.is_empty());
         assert!(bundle.force_defaults_notice(&ids, false).asks.is_empty());
     }

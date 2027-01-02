@@ -3558,7 +3558,6 @@ mod tests {
             ("oozeslounge", "ooze"),
             ("tangledoak", "tangledisle"),
             ("c#sb_towers", "bst"),
-            ("1pp_hq_music_tosc", "1pp_hq_music_bgt"),
             ("another_fine_hell", "c#anotherfinehell"),
             ("the_boareskyr_bridge_scene", "c#sodboabri"),
             ("murneth", "mur'neth"),
