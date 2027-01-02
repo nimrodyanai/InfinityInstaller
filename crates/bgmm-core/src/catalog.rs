@@ -821,6 +821,35 @@ mod tests {
         }
     }
 
+    /// Mods that list another language first must not install in it. The numbers are
+    /// positions in the pinned tp2's LANGUAGE list.
+    #[test]
+    fn english_index_is_not_always_zero() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        for (id, want) in [
+            ("ac_quest", 1),
+            ("ajantis_bg2", 1),
+            ("almateria_restoration_project", 1),
+            ("kimnpc", 2),
+            ("p_bhaal", 2),
+            ("tlol", 3),
+            ("angelo", 0),
+        ] {
+            let entry = bundle
+                .mods
+                .iter()
+                .find(|m| m.get("id").and_then(|v| v.as_str()) == Some(id))
+                .unwrap_or_else(|| panic!("{id} must be in the embedded catalog"));
+            let english = entry["languages"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|l| l["code"] == "en")
+                .unwrap();
+            assert_eq!(english["weidu_index"], want, "{id}");
+        }
+    }
+
     /// Bulk PE re-pin regression: when a mod has an extractable lin-/linux archive,
     /// Windows must not still pin a .exe / sfx_exe, unless it needs the Windows tools.
     #[test]

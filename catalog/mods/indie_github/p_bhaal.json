@@ -26,7 +26,7 @@
   "languages": [
     {
       "code": "en",
-      "weidu_index": 0,
+      "weidu_index": 2,
       "label": "English"
     }
   ],
@@ -44,7 +44,8 @@
       "sha256": "d349fa608025f47e1585ac4d549efbaf7ef18251d7b0cfaaac9ddc0c145dbd7e",
       "size_bytes": 1682237,
       "platform_filter": [
-        "linux"
+        "linux",
+        "windows"
       ]
     },
     {
@@ -75,7 +76,7 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available. The publisher has no Windows package; the lin archive needs no Windows tools, so Windows uses it too.",
   "tp2_aliases": [
     "p!bhaal"
   ]
