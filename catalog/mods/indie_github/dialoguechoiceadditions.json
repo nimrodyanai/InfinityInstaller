@@ -46,8 +46,8 @@
     }
   ],
   "label_type": "globally_unique",
-  "default_phase": "06_joinable_npcs",
-  "default_order_weight": 50,
+  "default_phase": "11_rules_tweaks",
+  "default_order_weight": 99,
   "components": [
     {
       "designated": 0,

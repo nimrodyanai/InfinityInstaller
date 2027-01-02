@@ -46,8 +46,8 @@
     }
   ],
   "label_type": "designated_only",
-  "default_phase": "09_spells",
-  "default_order_weight": 50,
+  "default_phase": "03_early_ui_framework",
+  "default_order_weight": 80,
   "components": [
     {
       "designated": 0,

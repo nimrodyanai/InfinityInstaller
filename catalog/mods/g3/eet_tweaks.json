@@ -44,8 +44,8 @@
     }
   ],
   "label_type": "designated_only",
-  "default_phase": "11_rules_tweaks",
-  "default_order_weight": 20,
+  "default_phase": "12_tactical_ai_finalizers",
+  "default_order_weight": 75,
   "components": [
     {
       "designated": 1000,

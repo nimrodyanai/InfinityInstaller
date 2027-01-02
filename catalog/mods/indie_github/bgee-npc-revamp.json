@@ -14,8 +14,7 @@
   "summary": "BG:EE NPC Revamp (BGEE-NPC-Revamp). Discovered via BIO public index; pinned from official host.",
   "version": "v0.1.5",
   "supported_games": [
-    "BGEE",
-    "EET"
+    "BGEE"
   ],
   "supported_platforms": [
     "windows",

@@ -332,7 +332,6 @@ const TEST_SEED: &[&str] = &[
     "enhanced_creatures",
     "epic_endeavours",
     "exnem",
-    "fotd",
     "fr_ombre",
     "haldamir",
     "how_eet",
@@ -394,7 +393,6 @@ const TEST_SEED: &[&str] = &[
     "askaria",
     "barb_comp",
     "biff_the_understudy_tutorialnpc_for_sod",
-    "blackhearts_bg1",
     "cdb",
     "chiara",
     "frennedan",
@@ -731,6 +729,12 @@ mod tests {
             "tob_tourist",
             "weissmod",
             "randomizer",
+            "areenwildmage",
+            "bgee-npc-revamp",
+            "blackhearts_bg1",
+            "fotd",
+            "k9eveofwar",
+            "golden_horse",
         ];
         let bundle = CatalogBundle::load_embedded().unwrap();
         let offered: Vec<String> = bundle
@@ -846,7 +850,7 @@ mod tests {
         let seed: std::collections::BTreeSet<&str> = TEST_SEED.iter().copied().collect();
         let selected: std::collections::BTreeSet<&str> =
             test.mod_ids.iter().map(String::as_str).collect();
-        assert_eq!(seed.len(), 235, "still-to-test unique count");
+        assert_eq!(seed.len(), 233, "still-to-test unique count");
         assert_eq!(
             selected, seed,
             "Test preset must select exactly the still-to-test catalog ids"

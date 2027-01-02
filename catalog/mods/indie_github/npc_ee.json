@@ -48,8 +48,8 @@
     }
   ],
   "label_type": "globally_unique",
-  "default_phase": "10_kits_classes",
-  "default_order_weight": 26,
+  "default_phase": "12_tactical_ai_finalizers",
+  "default_order_weight": 74,
   "components": [
     {
       "designated": 1010,

@@ -48,8 +48,8 @@
     }
   ],
   "label_type": "globally_unique",
-  "default_phase": "09_spells",
-  "default_order_weight": 28,
+  "default_phase": "10_kits_classes",
+  "default_order_weight": 92,
   "components": [
     {
       "designated": 100,

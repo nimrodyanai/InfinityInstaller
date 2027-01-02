@@ -47,8 +47,8 @@
     }
   ],
   "label_type": "globally_unique",
-  "default_phase": "05_quests_encounters",
-  "default_order_weight": 50,
+  "default_phase": "12_tactical_ai_finalizers",
+  "default_order_weight": 64,
   "components": [
     {
       "designated": 12,

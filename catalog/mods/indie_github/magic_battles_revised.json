@@ -48,8 +48,8 @@
     }
   ],
   "label_type": "designated_only",
-  "default_phase": "09_spells",
-  "default_order_weight": 29,
+  "default_phase": "12_tactical_ai_finalizers",
+  "default_order_weight": 41,
   "components": [
     {
       "designated": 10,

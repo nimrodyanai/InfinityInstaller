@@ -46,7 +46,7 @@
   ],
   "label_type": "globally_unique",
   "default_phase": "06_joinable_npcs",
-  "default_order_weight": 50,
+  "default_order_weight": 75,
   "components": [
     {
       "designated": 0,

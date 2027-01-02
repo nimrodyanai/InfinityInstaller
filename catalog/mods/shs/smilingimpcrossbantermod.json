@@ -46,7 +46,7 @@
   ],
   "label_type": "designated_only",
   "default_phase": "07_npc_banters_crossmod",
-  "default_order_weight": 50,
+  "default_order_weight": 190,
   "components": [
     {
       "designated": 0,

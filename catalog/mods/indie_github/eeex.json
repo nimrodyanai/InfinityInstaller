@@ -48,8 +48,8 @@
     }
   ],
   "label_type": "designated_only",
-  "default_phase": "01_dlc_engine",
-  "default_order_weight": 20,
+  "default_phase": "02_core_fixes",
+  "default_order_weight": 70,
   "components": [
     {
       "designated": 0,

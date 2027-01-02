@@ -47,8 +47,8 @@
     }
   ],
   "label_type": "globally_unique",
-  "default_phase": "09_spells",
-  "default_order_weight": 55,
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 90,
   "components": [
     {
       "designated": 0,

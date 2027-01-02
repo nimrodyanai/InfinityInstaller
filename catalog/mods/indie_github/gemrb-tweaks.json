@@ -46,7 +46,7 @@
     }
   ],
   "label_type": "designated_only",
-  "default_phase": "03_early_ui_framework",
+  "default_phase": "11_rules_tweaks",
   "default_order_weight": 50,
   "components": [
     {

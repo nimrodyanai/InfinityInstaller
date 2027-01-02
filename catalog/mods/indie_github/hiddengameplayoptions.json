@@ -47,8 +47,8 @@
     }
   ],
   "label_type": "globally_unique",
-  "default_phase": "03_early_ui_framework",
-  "default_order_weight": 40,
+  "default_phase": "12_tactical_ai_finalizers",
+  "default_order_weight": 88,
   "components": [
     {
       "designated": 0,
