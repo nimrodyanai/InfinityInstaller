@@ -5,6 +5,9 @@ use serde::{Deserialize, Serialize};
 
 use crate::error::{BgmmError, Result};
 
+/// File that marks a folder as a game copy made by this app.
+pub const CLONE_MARKER: &str = "bgmm-clone.json";
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "UPPERCASE")]
 pub enum GameId {
@@ -250,6 +253,11 @@ pub fn resolve_clone_target(
         return Ok(selected.to_path_buf());
     }
 
+    // A copy that stopped halfway is still that copy, not a parent folder.
+    if selected.join(CLONE_MARKER).is_file() {
+        return Ok(selected.to_path_buf());
+    }
+
     // Game-like but invalid/wrong game: do not nest — leave as selected so
     // validation can reject with a clear message.
     if game.has_chitin_key || game.has_engine_lua || game.has_dialog_tlk {
@@ -295,7 +303,7 @@ fn validation_fail(path: PathBuf, expected: GameId, messages: Vec<String>) -> Ga
 ///
 /// Accepts:
 /// - a missing path (will be created),
-/// - an empty directory (ready for Create / refresh copies),
+/// - an empty directory (ready for Create copy),
 /// - an existing EE game folder (already-cloned / prior copy), or
 /// - a parent folder (drive / non-empty non-game directory): when the matching
 ///   original is set, resolves to `parent / <original folder name>` and validates
@@ -381,7 +389,7 @@ pub fn validate_clone_destination(
             has_sod_merged: false,
             looks_modded: false,
             messages: vec![
-                "parent folder — set the original so Create copies can place the game folder here"
+                "parent folder — set the original so Create copy can place the game folder here"
                     .into(),
             ],
         });
@@ -394,10 +402,10 @@ pub fn validate_clone_destination(
                 .map(|n| n.to_string_lossy().into_owned())
                 .unwrap_or_else(|| "game folder".into());
             vec![format!(
-                "will create `{name}` under the selected folder — ready for Create / refresh copies"
+                "will create `{name}` under the selected folder — ready for Create copy"
             )]
         } else {
-            vec!["destination does not exist yet — ready for Create / refresh copies".into()]
+            vec!["destination does not exist yet — ready for Create copy".into()]
         };
         if nested_under_parent {
             messages.push(format!("resolved copy path: {}", resolved.display()));
@@ -429,7 +437,7 @@ pub fn validate_clone_destination(
         .unwrap_or(false);
 
     if is_empty {
-        let mut messages = vec!["empty — ready for Create / refresh copies".into()];
+        let mut messages = vec!["empty — ready for Create copy".into()];
         if nested_under_parent {
             messages.push(format!("resolved copy path: {}", resolved.display()));
         }
@@ -462,10 +470,12 @@ pub fn validate_clone_destination(
         return Ok(game);
     }
 
-    let mut messages = vec![
+    let mut messages: Vec<String> = vec![if resolved.join(CLONE_MARKER).is_file() {
+        "an earlier copy into this folder did not finish — press Create copy to start it again"
+    } else {
         "folder is not empty and is not a valid EE game install — pick a parent folder (game folder is created inside), an empty folder, or an existing copy"
-            .into(),
-    ];
+    }
+    .into()];
     messages.extend(game.messages);
     Ok(GameValidation {
         path: resolved,
