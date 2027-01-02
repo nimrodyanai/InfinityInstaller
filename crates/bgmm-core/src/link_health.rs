@@ -300,6 +300,13 @@ pub fn probe_url(url: &str) -> (LinkStatus, Option<u16>, String) {
         return (LinkStatus::Broken, None, format!("URL policy: {e}"));
     }
 
+    // No link on the page: probe the page itself, so a bot check and a removed file
+    // are told apart the same way as for every other URL.
+    let resolved =
+        net_guard::resolve_download_page(url, PROBE_TIMEOUT_MS, &[("User-Agent", USER_AGENT)])
+            .unwrap_or_else(|_| url.to_string());
+    let url = resolved.as_str();
+
     match net_guard::https_head(url, PROBE_TIMEOUT_MS, &[("User-Agent", USER_AGENT)]) {
         Ok(resp) => {
             let status = resp.status();

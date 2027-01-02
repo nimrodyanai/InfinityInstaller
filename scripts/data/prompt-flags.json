@@ -323,6 +323,11 @@
    "mod_level_read": false,
    "prompting_components": []
   },
+  "fullplate": {
+   "status": "scanned",
+   "mod_level_read": false,
+   "prompting_components": []
+  },
   "g3anniversary": {
    "status": "scanned",
    "mod_level_read": false,

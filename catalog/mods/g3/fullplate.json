@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "fullplate",
+  "name": "Full Plate and Packing Steel",
+  "publisher_id": "g3",
+  "authors": [
+    "erik",
+    "The Gibberlings Three",
+    "darley"
+  ],
+  "primary_category": "rules_tweaks",
+  "tags": [
+    "rules",
+    "armor"
+  ],
+  "summary": "Replaces the armour system: heavier armour absorbs damage instead of making you harder to hit. Version 2.2 is the update for BG:EE and BG2:EE.",
+  "version": "v2.2",
+  "supported_games": [
+    "BGEE",
+    "BG2EE",
+    "EET"
+  ],
+  "supported_platforms": [
+    "windows",
+    "linux",
+    "macos"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "weidu_index": 0,
+      "label": "English"
+    }
+  ],
+  "links": {
+    "homepage": "https://forums.beamdog.com/discussion/42429/full-plate-and-packing-steel-a-total-conversion-of-the-armour-system-updated-for-bg-ee-and-bg2-ee"
+  },
+  "sources": [
+    {
+      "kind": "direct_url",
+      "url": "https://www.mediafire.com/file/726ji7jzgomi1vq/fullplate-v2.2.zip/file",
+      "asset_glob": "fullplate-v2.2.zip",
+      "archive_type": "zip",
+      "sha256": "bfefa8ab352fee8321e2a827aaf1387f7ec423b132356acb537dd3d93cf3126a",
+      "size_bytes": 927292
+    }
+  ],
+  "label_type": "designated_only",
+  "default_phase": "11_rules_tweaks",
+  "default_order_weight": 40,
+  "components": [
+    {
+      "designated": 1,
+      "name": {
+        "en": "Full Plate And Packing Steel: Between You And Harm (alternate armour system)"
+      }
+    },
+    {
+      "designated": 102,
+      "name": {
+        "en": "Full Plate And Packing Steel: Field Improvisation (convenience tweak, remove restrictions on combining protective items)"
+      }
+    },
+    {
+      "designated": 204,
+      "name": {
+        "en": "Full Plate And Packing Steel: Little He Knows Where a Foe May Lurk (everyone can backstab at x2, thieves/assassins do better)"
+      }
+    }
+  ],
+  "review_status": "catalog_reviewed",
+  "tested_eet_version": "v15.0",
+  "notes": "darley's update for BG:EE and BG2:EE, linked from the Beamdog forum thread. MediaFire gives a new download link on every visit, so this pins the file page and the installer reads the link from it. The author does not mention EET. Component 1 refuses to install next to the armour components of Refinements (70-75) or Item Revisions (6-9)."
+}

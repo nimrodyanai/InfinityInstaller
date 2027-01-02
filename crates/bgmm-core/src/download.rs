@@ -808,15 +808,13 @@ fn download_url(
         &format!("Downloading [{progress_label}] {url} (stream cap {cap} bytes)"),
     );
     abort_download_if_cancelled(cancel, Some(&tmp), url)?;
-    let response = net_guard::https_get(
-        url,
-        60_000,
-        &[(
-            "User-Agent",
-            "InfinityInstaller/0.1 (+https://github.com/nimrodyanai/InfinityInstaller)",
-        )],
-    )
-    .map_err(|e| BgmmError::msg(format!("download failed for {url}: {e}")))?;
+    let headers = [(
+        "User-Agent",
+        "InfinityInstaller/0.1 (+https://github.com/nimrodyanai/InfinityInstaller)",
+    )];
+    let file_url = net_guard::resolve_download_page(url, 60_000, &headers)?;
+    let response = net_guard::https_get(&file_url, 60_000, &headers)
+        .map_err(|e| BgmmError::msg(format!("download failed for {url}: {e}")))?;
     if !(200..300).contains(&response.status()) {
         return Err(BgmmError::msg(format!(
             "download failed for {url}: HTTP {}",

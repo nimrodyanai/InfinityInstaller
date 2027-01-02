@@ -608,6 +608,7 @@
     "improved_asylum",
     "3ed",
     "low_magic",
+    "fullplate",
     "lore_from_learning",
     "mms",
     "nostalgia_pack",
@@ -43850,6 +43851,80 @@
         "frennedan_npc"
       ],
       "version": "v1.3"
+    },
+    {
+      "authors": [
+        "erik",
+        "The Gibberlings Three",
+        "darley"
+      ],
+      "components": [
+        {
+          "designated": 1,
+          "name": {
+            "en": "Full Plate And Packing Steel: Between You And Harm (alternate armour system)"
+          }
+        },
+        {
+          "designated": 102,
+          "name": {
+            "en": "Full Plate And Packing Steel: Field Improvisation (convenience tweak, remove restrictions on combining protective items)"
+          }
+        },
+        {
+          "designated": 204,
+          "name": {
+            "en": "Full Plate And Packing Steel: Little He Knows Where a Foe May Lurk (everyone can backstab at x2, thieves/assassins do better)"
+          }
+        }
+      ],
+      "default_order_weight": 40,
+      "default_phase": "11_rules_tweaks",
+      "id": "fullplate",
+      "label_type": "designated_only",
+      "languages": [
+        {
+          "code": "en",
+          "label": "English",
+          "weidu_index": 0
+        }
+      ],
+      "links": {
+        "homepage": "https://forums.beamdog.com/discussion/42429/full-plate-and-packing-steel-a-total-conversion-of-the-armour-system-updated-for-bg-ee-and-bg2-ee"
+      },
+      "name": "Full Plate and Packing Steel",
+      "notes": "darley's update for BG:EE and BG2:EE, linked from the Beamdog forum thread. MediaFire gives a new download link on every visit, so this pins the file page and the installer reads the link from it. The author does not mention EET. Component 1 refuses to install next to the armour components of Refinements (70-75) or Item Revisions (6-9).",
+      "primary_category": "rules_tweaks",
+      "publisher_id": "g3",
+      "review_status": "catalog_reviewed",
+      "schema_version": 1,
+      "sources": [
+        {
+          "archive_type": "zip",
+          "asset_glob": "fullplate-v2.2.zip",
+          "kind": "direct_url",
+          "sha256": "bfefa8ab352fee8321e2a827aaf1387f7ec423b132356acb537dd3d93cf3126a",
+          "size_bytes": 927292,
+          "url": "https://www.mediafire.com/file/726ji7jzgomi1vq/fullplate-v2.2.zip/file"
+        }
+      ],
+      "summary": "Replaces the armour system: heavier armour absorbs damage instead of making you harder to hit. Version 2.2 is the update for BG:EE and BG2:EE.",
+      "supported_games": [
+        "BGEE",
+        "BG2EE",
+        "EET"
+      ],
+      "supported_platforms": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "tags": [
+        "rules",
+        "armor"
+      ],
+      "tested_eet_version": "v15.0",
+      "version": "v2.2"
     },
     {
       "authors": [
