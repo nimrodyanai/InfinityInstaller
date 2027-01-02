@@ -277,6 +277,8 @@ const RE_WEIDU_EXIT = /^WeiDU (\S+) -> exit=/;
 const RE_SUCCESS_MOD = /SUCCESSFULLY INSTALLED `([^`]+)`/i;
 const RE_WARN_MOD = /INSTALLED WITH WARNINGS `([^`]+)`(?::\s*(.*))?/i;
 const RE_NOTHING_MOD = /NOTHING INSTALLED `([^`]+)`(?::\s*(.*))?/i;
+/** A BG1 mod that an earlier run put on the BG:EE copy; this run has nothing to do for it. */
+const RE_ALREADY_ON_BGEE = /^`([^`]+)` is already on the BG:EE copy/;
 const RE_SUCCESS_ANY = /SUCCESSFULLY INSTALLED/i;
 
 /**
@@ -575,6 +577,19 @@ export function applyInstallProgressLine(
         percent: 100,
         warnings: false,
         note: undefined,
+      }),
+      active: true,
+    };
+  }
+
+  m = RE_ALREADY_ON_BGEE.exec(bare);
+  if (m) {
+    return {
+      ...upsertItem(prev, m[1]!, {
+        phase: "installed",
+        percent: 100,
+        warnings: false,
+        note: "Already on the BG:EE copy",
       }),
       active: true,
     };
