@@ -6,22 +6,21 @@
   "authors": [
     "Bubb13"
   ],
-  "primary_category": "quest_expansion",
+  "primary_category": "graphics_audio_ui",
   "tags": [
-    "content",
-    "bio_discovery"
+    "content"
   ],
-  "summary": "Revert Pathfinding (bubb_revert_pathfinding). Discovered via BIO public index; pinned from official host.",
-  "version": "files",
+  "summary": "Brings back the older character movement in games on version 2.6 (Windows only: it patches the game's exe).",
+  "version": "1.1",
   "supported_games": [
     "BGEE",
     "SOD",
-    "BG2EE"
+    "BG2EE",
+    "EET",
+    "IWDEE"
   ],
   "supported_platforms": [
-    "windows",
-    "linux",
-    "macos"
+    "windows"
   ],
   "languages": [
     {
@@ -31,18 +30,15 @@
     }
   ],
   "links": {
-    "homepage": "https://github.com/Bubb13/IE-Snippets"
+    "homepage": "https://forums.beamdog.com/discussion/72639/comments-on-new-v2-5-pathfinding-it-is-bad-news/p2"
   },
   "sources": [
     {
-      "kind": "github_release",
-      "url": "https://github.com/Bubb13/IE-Snippets/releases/download/files/Mod-B3-TotLM-OGMirrorImage.zip",
-      "github_repo": "Bubb13/IE-Snippets",
-      "release_tag": "files",
-      "asset_glob": "Mod-B3-TotLM-OGMirrorImage.zip",
+      "kind": "direct_url",
+      "url": "https://forums.beamdog.com/uploads/editor/d9/wyui78e065z6.zip",
       "archive_type": "zip",
-      "sha256": "437fc5ae307f879d7f9d437c4a68137b6602fe81c333fc0db709c6ca01d7229f",
-      "size_bytes": 1267502
+      "sha256": "d07da360f7b51dc51f0da77c68691d10e47b8af1a4ebba4308efac61b6a8e32b",
+      "size_bytes": 1266668
     }
   ],
   "label_type": "designated_only",
@@ -52,14 +48,11 @@
     {
       "designated": 0,
       "name": {
-        "en": "Bubb's Enable PST Console"
+        "en": "Bubb's v2.6.6.0+ Pathfinding Revert"
       }
     }
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
-  "tp2_aliases": [
-    "bubb_enable_pst_console"
-  ]
+  "notes": "The author's own upload for game version 2.6, on the Beamdog forums. The earlier pin pointed to an unrelated mod for the original Icewind Dale. Its tp2 accepts BG:EE, BG2:EE, EET and IWD:EE, and stops if the game's exe is not a version it knows."
 }

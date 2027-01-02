@@ -504,7 +504,6 @@ SPARSE_SHS = {
     "super_firkraag",
     "trovador_reo",
     "unusual_oddities_shop",
-    "epic_endeavours",
     "kiara_zaiya",
     "wizard_slayer_rebalancing",
 }

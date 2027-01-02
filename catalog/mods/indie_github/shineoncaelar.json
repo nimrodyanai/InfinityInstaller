@@ -36,13 +36,13 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/RoxanneSHS/Caelar/archive/refs/tags/V1.5.zip",
+      "url": "https://github.com/RoxanneSHS/Caelar/archive/d82eb2f5afb1984a6bf2556884393a8883a449a1.zip",
       "github_repo": "RoxanneSHS/Caelar",
       "release_tag": "V1.5",
-      "asset_glob": "V1.5.zip",
+      "asset_glob": "d82eb2f5afb1984a6bf2556884393a8883a449a1.zip",
       "archive_type": "zip",
-      "sha256": "6df1a3230781a41beff3954f45f42427f9cbebf2eee1811dda6372bc0d739ac5",
-      "size_bytes": 1193286
+      "sha256": "368244d51b00ce6088aa7598a79caed54c8fa5c56f41557f324ba930ea99169c",
+      "size_bytes": 1199505
     }
   ],
   "label_type": "designated_only",

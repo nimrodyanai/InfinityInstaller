@@ -35,13 +35,13 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/RoxanneSHS/YasraenaEET/archive/refs/tags/V21.zip",
+      "url": "https://github.com/RoxanneSHS/YasraenaEET/archive/727a9aff91c55b225ba88eb3bed3363871a99bd4.zip",
       "github_repo": "RoxanneSHS/YasraenaEET",
       "release_tag": "V21",
-      "asset_glob": "V21.zip",
+      "asset_glob": "727a9aff91c55b225ba88eb3bed3363871a99bd4.zip",
       "archive_type": "zip",
-      "sha256": "a250b7fb9f659b5db479019878d8ad35212c225130b27ef660121722227209bb",
-      "size_bytes": 17241325
+      "sha256": "f22087367f2baf9635913804fe67316822ba2e004d6af8e125de795c6d918d87",
+      "size_bytes": 17266981
     }
   ],
   "label_type": "designated_only",

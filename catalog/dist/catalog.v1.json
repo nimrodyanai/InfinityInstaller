@@ -24,9 +24,6 @@
     "drunkshaders",
     "bg1_ipm",
     "bg_travel",
-    "1pp_hq_music_tosc",
-    "b3-ie_win11_fixes",
-    "b3enhancedwidescreen",
     "dragonspear_ui",
     "candlelight-for-uipp",
     "eeuitweaks",
@@ -38,9 +35,7 @@
     "sadoee",
     "tipun_gui",
     "ui_ex",
-    "widescreen",
     "bgeeclassicmovies",
-    "1pp",
     "bubb_revert_pathfinding",
     "bubb_spell_menu",
     "bubb_spell_menu_extended",
@@ -68,7 +63,6 @@
     "how_eet",
     "karatur",
     "qac",
-    "rtt",
     "seatower",
     "shadows_over_soubar",
     "silverrealms",
@@ -111,7 +105,6 @@
     "druidgrovemakeover",
     "duality_odd_quest_mod",
     "dungeon_crawl",
-    "epic_endeavours",
     "ethicsinheroicadventuring",
     "expanded_thief_stronghold",
     "fading_promises",
@@ -219,7 +212,6 @@
     "blackhearts_bg2_patch",
     "branwen_for_bgii",
     "cassius",
-    "cdb",
     "chiara",
     "compassofwomanhood",
     "coran_for_bgii",
@@ -238,7 +230,6 @@
     "gavin_bg2",
     "gemma",
     "glam_npc_pack",
-    "golden_horse",
     "haldamir",
     "hendak",
     "homewardbound",
@@ -627,7 +618,6 @@
     "derats_levelling",
     "emimpinit",
     "forcedslayertransform",
-    "gemrb-tweaks",
     "iatweaks",
     "iikeynames",
     "itemdispatcher",
@@ -699,7 +689,6 @@
     "randomiser",
     "randomizer",
     "xpsync",
-    "a7-biffedareasfix",
     "infinity_sounds",
     "eet_end",
     "chriz-sod-remix",
@@ -808,328 +797,6 @@
     "signature_note": "Ed25519 catalog signatures land in Milestone 1"
   },
   "mods": [
-    {
-      "authors": [
-        "Spellhold Studios"
-      ],
-      "components": [
-        {
-          "designated": 101,
-          "name": {
-            "en": "1ppv4: Core paperdolls (main component)"
-          }
-        },
-        {
-          "designated": 102,
-          "name": {
-            "en": "Compatibility install only"
-          }
-        },
-        {
-          "designated": 103,
-          "name": {
-            "en": "Full install (recommended)"
-          }
-        },
-        {
-          "designated": 104,
-          "name": {
-            "en": "1ppv4: GUI additions for BGII"
-          }
-        },
-        {
-          "designated": 105,
-          "name": {
-            "en": "1ppv4: Avatar fixes"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-1",
-            "mode": "at_most_one"
-          },
-          "designated": 106,
-          "group": "@1060 (GAME_IS ~bg2 tob bgt tutu tutu_totsc ca~)",
-          "name": {
-            "en": "Separate Avatars for Female Dwarves - Baldur's Gate II"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-2",
-            "mode": "at_most_one"
-          },
-          "designated": 107,
-          "group": "@1060 (GAME_IS ~iwd2~)",
-          "name": {
-            "en": "Separate Avatars for Female Dwarves - Icewind Dale II"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-2",
-            "mode": "at_most_one"
-          },
-          "designated": 108,
-          "group": "@1060 (GAME_IS ~iwd2~)",
-          "name": {
-            "en": "Separate Avatars for Female Dwarves - Icewind Dale II EU"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-3",
-            "mode": "at_most_one"
-          },
-          "designated": 109,
-          "group": "@1060 (GAME_IS ~totlm how~)",
-          "name": {
-            "en": "Separate Avatars for Female Dwarves - Icewind Dale I HoW"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-4",
-            "mode": "at_most_one"
-          },
-          "designated": 110,
-          "group": "@1100 (GAME_IS ~totlm how~ AND (MOD_IS_INSTALLED ~1pp.tp2~ 109) AND (MOD_IS_INST",
-          "name": {
-            "en": "IWD HoW/TotLM - Unique Thief Avatars"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-5",
-            "mode": "at_most_one"
-          },
-          "designated": 111,
-          "group": "@1100 (GAME_IS ~bg2 tob tutu tutu_totsc ca~ AND (MOD_IS_INSTALLED ~1pp.tp2~ 106)",
-          "name": {
-            "en": "BGII - Unique Thief Avatars"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-6",
-            "mode": "at_most_one"
-          },
-          "designated": 112,
-          "group": "@1100 (GAME_IS ~iwd2~)",
-          "name": {
-            "en": "IWDII - Unique Thief Avatars"
-          }
-        },
-        {
-          "designated": 113,
-          "name": {
-            "en": "1ppv4: Smart Avatar & Armour Switching"
-          }
-        },
-        {
-          "designated": 114,
-          "name": {
-            "en": "1ppv4: Softer Spell Effects"
-          }
-        },
-        {
-          "designated": 200,
-          "name": {
-            "en": "1ppv4: Core content patches"
-          }
-        },
-        {
-          "designated": 201,
-          "name": {
-            "en": "1ppv4: Consistent spell and scroll icons"
-          }
-        },
-        {
-          "designated": 202,
-          "name": {
-            "en": "1ppv4: Spell tweaks"
-          }
-        },
-        {
-          "designated": 203,
-          "name": {
-            "en": "1ppv4: Restored flame sword animations"
-          }
-        },
-        {
-          "designated": 204,
-          "name": {
-            "en": "1ppv4: Colourable Quarterstaves"
-          }
-        },
-        {
-          "designated": 205,
-          "name": {
-            "en": "1ppv4: Legacy Shields"
-          }
-        },
-        {
-          "designated": 206,
-          "name": {
-            "en": "1ppv4: Additional Shield Animations (core)"
-          }
-        },
-        {
-          "designated": 207,
-          "name": {
-            "en": "1ppv4: Wizards' Staves (core)"
-          }
-        },
-        {
-          "designated": 208,
-          "name": {
-            "en": "1ppv4: Additional Helmet Animations (core)"
-          }
-        },
-        {
-          "designated": 209,
-          "name": {
-            "en": "1ppv4: Attachable wings (core)"
-          }
-        },
-        {
-          "designated": 210,
-          "name": {
-            "en": "1ppv4: Increased paperdoll object variety (core)"
-          }
-        },
-        {
-          "designated": 400,
-          "name": {
-            "en": "1ppv4: Core updates and item patches"
-          }
-        },
-        {
-          "designated": 401,
-          "name": {
-            "en": "1ppv4: Improved projectile effects"
-          }
-        },
-        {
-          "designated": 300,
-          "name": {
-            "en": "1ppv4: Fixed animations for solars and elementals"
-          }
-        },
-        {
-          "designated": 301,
-          "name": {
-            "en": "1ppv4: Miscellaneous content fixes"
-          }
-        }
-      ],
-      "default_order_weight": 80,
-      "default_phase": "03_early_ui_framework",
-      "id": "1pp",
-      "label_type": "designated_only",
-      "languages": [
-        {
-          "code": "en",
-          "label": "English",
-          "weidu_index": 0
-        }
-      ],
-      "links": {
-        "homepage": "https://mods.shsforums.net/"
-      },
-      "name": "One Pixel Productions",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
-      "primary_category": "graphics_audio_ui",
-      "publisher_id": "shs",
-      "review_status": "catalog_reviewed",
-      "schema_version": 1,
-      "sources": [
-        {
-          "archive_type": "iemod",
-          "asset_glob": "1pp-v4.2.1.iemod",
-          "github_repo": "SpellholdStudios/1pp",
-          "kind": "github_release",
-          "release_tag": "v4.2.1",
-          "sha256": "ec41c224dddf160c624624d6ad2f557988f508056a9b8f4a760c24024e4f84c6",
-          "size_bytes": 162096822,
-          "url": "https://github.com/SpellholdStudios/1pp/releases/download/v4.2.1/1pp-v4.2.1.iemod"
-        }
-      ],
-      "summary": "Paperdoll, weapon, and animation graphical overhaul.",
-      "supported_games": [
-        "BGEE",
-        "SOD",
-        "BG2EE",
-        "EET"
-      ],
-      "supported_platforms": [
-        "windows",
-        "linux",
-        "macos"
-      ],
-      "tags": [
-        "graphics",
-        "animations"
-      ],
-      "tested_eet_version": "v15.0",
-      "version": "v4.2.1"
-    },
-    {
-      "authors": [
-        "Spellhold Studios"
-      ],
-      "components": [],
-      "default_order_weight": 50,
-      "default_phase": "03_early_ui_framework",
-      "id": "1pp_hq_music_tosc",
-      "label_type": "designated_only",
-      "languages": [
-        {
-          "code": "en",
-          "label": "English",
-          "weidu_index": 0
-        }
-      ],
-      "links": {
-        "homepage": "https://github.com/Spellhold-Studios/1pp-HQ-Music/releases/download/Backup/1pp_hq_music_ToSC_110.7z"
-      },
-      "name": "1pp: high quality music for Tutu/ToSC",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL lists remain empty until a WeiDU JSON/tp2 parse is available.",
-      "primary_category": "quest_expansion",
-      "publisher_id": "shs",
-      "review_status": "catalog_reviewed",
-      "schema_version": 1,
-      "sources": [
-        {
-          "archive_type": "zip",
-          "asset_glob": "1pp_hq_music-BGT.zip",
-          "github_repo": "Spellhold-Studios/1pp-HQ-Music",
-          "kind": "github_release",
-          "release_tag": "Backup",
-          "sha256": "e2d4d20013dad85c1ab54f2dde04093c77cbd1dca1591b69144a1cdb60af1fb2",
-          "size_bytes": 1805293,
-          "url": "https://github.com/Spellhold-Studios/1pp-HQ-Music/releases/download/Backup/1pp_hq_music-BGT.zip"
-        }
-      ],
-      "summary": "1pp: high quality music for Tutu/ToSC (1pp_hq_music_tosc). Discovered via BIO public index; pinned from official host.",
-      "supported_games": [
-        "BGEE"
-      ],
-      "supported_platforms": [
-        "windows",
-        "linux",
-        "macos"
-      ],
-      "tags": [
-        "content",
-        "bio_discovery"
-      ],
-      "tested_eet_version": "v15.0",
-      "tp2_aliases": [
-        "1pp_hq_music_bgt"
-      ],
-      "version": "Backup"
-    },
     {
       "authors": [
         "Holic75"
@@ -1502,109 +1169,6 @@
       "tested_eet_version": "v15.0",
       "version": "v4.4.1",
       "weapprof_2da": "append_fixed_width_column"
-    },
-    {
-      "authors": [
-        "Argent77"
-      ],
-      "components": [
-        {
-          "choice_group": {
-            "group_id": "sub-1",
-            "mode": "at_most_one"
-          },
-          "designated": 1,
-          "group": "Fix areas",
-          "label": "A7-BIFFEDAREASFIX-OVERRIDE_WAV",
-          "name": {
-            "en": "By placing only WAV files in the override folder (recommended)"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-1",
-            "mode": "at_most_one"
-          },
-          "designated": 2,
-          "group": "Fix areas",
-          "label": "A7-BIFFEDAREASFIX-OVERRIDE_NO_TIS",
-          "name": {
-            "en": "By placing all except TIS files in the override folder"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-1",
-            "mode": "at_most_one"
-          },
-          "designated": 3,
-          "group": "Fix areas",
-          "label": "A7-BIFFEDAREASFIX-OVERRIDE_ALL",
-          "name": {
-            "en": "By placing all files in the override folder (requires lots of disk space)"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-1",
-            "mode": "at_most_one"
-          },
-          "designated": 4,
-          "group": "Fix areas",
-          "label": "A7-BIFFEDAREASFIX-DECOMPRESS_BIFFS",
-          "name": {
-            "en": "By decompressing compressed BIFF files (requires lots of disk space) - See README!"
-          }
-        }
-      ],
-      "default_order_weight": 95,
-      "default_phase": "12_tactical_ai_finalizers",
-      "id": "a7-biffedareasfix",
-      "label_type": "globally_unique",
-      "languages": [
-        {
-          "code": "en",
-          "label": "English",
-          "weidu_index": 0
-        }
-      ],
-      "links": {
-        "homepage": "https://github.com/Argent77/A7-BiffedAreasFix"
-      },
-      "name": "Fix area-related crashes",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
-      "primary_category": "fixpack_restoration",
-      "publisher_id": "indie_github",
-      "review_status": "catalog_reviewed",
-      "schema_version": 1,
-      "sources": [
-        {
-          "archive_type": "iemod",
-          "asset_glob": "A7-BiffedAreasFix-v1.0.iemod",
-          "github_repo": "Argent77/A7-BiffedAreasFix",
-          "kind": "github_release",
-          "release_tag": "v1.0",
-          "sha256": "ed04d0c6af77212e7191f9c43934f99fa2a2d318e8baa51d838f53463a453c33",
-          "size_bytes": 7786,
-          "url": "https://github.com/Argent77/A7-BiffedAreasFix/releases/download/v1.0/A7-BiffedAreasFix-v1.0.iemod"
-        }
-      ],
-      "summary": "Fix area-related crashes (A7-BiffedAreasFix). Discovered via BIO public index; pinned from official host.",
-      "supported_games": [
-        "BGEE",
-        "BG2EE"
-      ],
-      "supported_platforms": [
-        "windows",
-        "linux",
-        "macos"
-      ],
-      "tags": [
-        "restoration",
-        "bio_discovery"
-      ],
-      "tested_eet_version": "v15.0",
-      "version": "v1.0"
     },
     {
       "authors": [
@@ -9001,68 +8565,6 @@
       "components": [
         {
           "designated": 0,
-          "label": "B3-IE_Win11_Fixes-Main",
-          "name": {
-            "en": "IE Win11 Fixes"
-          }
-        }
-      ],
-      "default_order_weight": 50,
-      "default_phase": "03_early_ui_framework",
-      "id": "b3-ie_win11_fixes",
-      "label_type": "designated_only",
-      "languages": [
-        {
-          "code": "en",
-          "label": "English",
-          "weidu_index": 0
-        }
-      ],
-      "links": {
-        "homepage": "https://github.com/Bubb13/B3-IE_Win11_Fixes"
-      },
-      "name": "IE Win11 Fixes",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
-      "primary_category": "quest_expansion",
-      "publisher_id": "indie_github",
-      "review_status": "catalog_reviewed",
-      "schema_version": 1,
-      "sources": [
-        {
-          "archive_type": "zip",
-          "asset_glob": "B3-IE_Win11_Fixes-v1.0.zip",
-          "github_repo": "Bubb13/B3-IE_Win11_Fixes",
-          "kind": "github_release",
-          "release_tag": "v1.0",
-          "sha256": "8e458b6db4fb7bdc4a3b2eb10526dd4109302c4d3014840d1e0aa849ea98cd1c",
-          "size_bytes": 2321172,
-          "url": "https://github.com/Bubb13/B3-IE_Win11_Fixes/releases/download/v1.0/B3-IE_Win11_Fixes-v1.0.zip"
-        }
-      ],
-      "summary": "IE Win11 Fixes (B3-IE_Win11_Fixes). Discovered via BIO public index; pinned from official host.",
-      "supported_games": [
-        "BG2",
-        "IWD"
-      ],
-      "supported_platforms": [
-        "windows",
-        "linux",
-        "macos"
-      ],
-      "tags": [
-        "content",
-        "bio_discovery"
-      ],
-      "tested_eet_version": "v15.0",
-      "version": "v1.0"
-    },
-    {
-      "authors": [
-        "Bubb13"
-      ],
-      "components": [
-        {
-          "designated": 0,
           "label": "B3-ReduceSaveCompression-Main",
           "name": {
             "en": "Reduce Save Compression"
@@ -9123,67 +8625,6 @@
       ],
       "tested_eet_version": "v15.0",
       "version": "v1.2"
-    },
-    {
-      "authors": [
-        "Bubb13"
-      ],
-      "components": [
-        {
-          "designated": 0,
-          "label": "B3-EnhancedWidescreen-Main",
-          "name": {
-            "en": "Enhanced Widescreen"
-          }
-        }
-      ],
-      "default_order_weight": 50,
-      "default_phase": "03_early_ui_framework",
-      "id": "b3enhancedwidescreen",
-      "label_type": "designated_only",
-      "languages": [
-        {
-          "code": "en",
-          "label": "English",
-          "weidu_index": 0
-        }
-      ],
-      "links": {
-        "homepage": "https://github.com/Bubb13/EnhancedWidescreen"
-      },
-      "name": "Enhanced Widescreen",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
-      "primary_category": "graphics_audio_ui",
-      "publisher_id": "indie_github",
-      "review_status": "catalog_reviewed",
-      "schema_version": 1,
-      "sources": [
-        {
-          "archive_type": "zip",
-          "asset_glob": "EnhancedWidescreen-v1.0.3.zip",
-          "github_repo": "Bubb13/EnhancedWidescreen",
-          "kind": "github_release",
-          "release_tag": "v1.0.3",
-          "sha256": "aee74634293c86d125391de410063b287edd94a31e0967f5b721169809d81188",
-          "size_bytes": 8001779,
-          "url": "https://github.com/Bubb13/EnhancedWidescreen/releases/download/v1.0.3/EnhancedWidescreen-v1.0.3.zip"
-        }
-      ],
-      "summary": "Enhanced Widescreen (B3EnhancedWidescreen). Discovered via BIO public index; pinned from official host.",
-      "supported_games": [
-        "BG1"
-      ],
-      "supported_platforms": [
-        "windows",
-        "linux",
-        "macos"
-      ],
-      "tags": [
-        "ui",
-        "bio_discovery"
-      ],
-      "tested_eet_version": "v15.0",
-      "version": "v1.0.3"
     },
     {
       "authors": [
@@ -15790,7 +15231,7 @@
         {
           "designated": 0,
           "name": {
-            "en": "Bubb's Enable PST Console"
+            "en": "Bubb's v2.6.6.0+ Pathfinding Revert"
           }
         }
       ],
@@ -15806,46 +15247,39 @@
         }
       ],
       "links": {
-        "homepage": "https://github.com/Bubb13/IE-Snippets"
+        "homepage": "https://forums.beamdog.com/discussion/72639/comments-on-new-v2-5-pathfinding-it-is-bad-news/p2"
       },
       "name": "Revert Pathfinding",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
-      "primary_category": "quest_expansion",
+      "notes": "The author's own upload for game version 2.6, on the Beamdog forums. The earlier pin pointed to an unrelated mod for the original Icewind Dale. Its tp2 accepts BG:EE, BG2:EE, EET and IWD:EE, and stops if the game's exe is not a version it knows.",
+      "primary_category": "graphics_audio_ui",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
           "archive_type": "zip",
-          "asset_glob": "Mod-B3-TotLM-OGMirrorImage.zip",
-          "github_repo": "Bubb13/IE-Snippets",
-          "kind": "github_release",
-          "release_tag": "files",
-          "sha256": "437fc5ae307f879d7f9d437c4a68137b6602fe81c333fc0db709c6ca01d7229f",
-          "size_bytes": 1267502,
-          "url": "https://github.com/Bubb13/IE-Snippets/releases/download/files/Mod-B3-TotLM-OGMirrorImage.zip"
+          "kind": "direct_url",
+          "sha256": "d07da360f7b51dc51f0da77c68691d10e47b8af1a4ebba4308efac61b6a8e32b",
+          "size_bytes": 1266668,
+          "url": "https://forums.beamdog.com/uploads/editor/d9/wyui78e065z6.zip"
         }
       ],
-      "summary": "Revert Pathfinding (bubb_revert_pathfinding). Discovered via BIO public index; pinned from official host.",
+      "summary": "Brings back the older character movement in games on version 2.6 (Windows only: it patches the game's exe).",
       "supported_games": [
         "BGEE",
         "SOD",
-        "BG2EE"
+        "BG2EE",
+        "EET",
+        "IWDEE"
       ],
       "supported_platforms": [
-        "windows",
-        "linux",
-        "macos"
+        "windows"
       ],
       "tags": [
-        "content",
-        "bio_discovery"
+        "content"
       ],
       "tested_eet_version": "v15.0",
-      "tp2_aliases": [
-        "bubb_enable_pst_console"
-      ],
-      "version": "files"
+      "version": "1.1"
     },
     {
       "authors": [
@@ -18722,71 +18156,6 @@
       ],
       "tested_eet_version": "v15.0",
       "version": "v1.07"
-    },
-    {
-      "authors": [
-        "Cocrane"
-      ],
-      "components": [
-        {
-          "designated": 0,
-          "name": {
-            "en": "Installation du mod <Le champion de Bhaal>"
-          },
-          "reads_input": true
-        }
-      ],
-      "default_order_weight": 50,
-      "default_phase": "06_joinable_npcs",
-      "id": "cdb",
-      "label_type": "designated_only",
-      "languages": [
-        {
-          "code": "fr",
-          "label": "Francais",
-          "weidu_index": 0
-        }
-      ],
-      "links": {
-        "homepage": "https://github.com/Cocrane/Le_champion_de_Bhaal"
-      },
-      "name": "Le champion de Bhaal",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the pinned release tp2.",
-      "primary_category": "npc_joinable",
-      "publisher_id": "indie_github",
-      "review_status": "catalog_reviewed",
-      "schema_version": 1,
-      "sources": [
-        {
-          "archive_type": "rar",
-          "asset_glob": "CDB.rar",
-          "github_repo": "Cocrane/Le_champion_de_Bhaal",
-          "kind": "github_release",
-          "release_tag": "V1.1.1",
-          "sha256": "24c5e2a89fb396dcfa7a76c22325e4ffc234b005c9d33d55175cdc672b5ae5e5",
-          "size_bytes": 91927087,
-          "url": "https://github.com/Cocrane/Le_champion_de_Bhaal/releases/download/V1.1.1/CDB.rar"
-        }
-      ],
-      "summary": "Le champion de Bhaal (SETUP_CDB). Discovered via BIO public index; pinned from official host.",
-      "supported_games": [
-        "BG2EE",
-        "EET"
-      ],
-      "supported_platforms": [
-        "windows",
-        "linux",
-        "macos"
-      ],
-      "tags": [
-        "npc",
-        "bio_discovery"
-      ],
-      "tested_eet_version": "v15.0",
-      "tp2_aliases": [
-        "setup_cdb"
-      ],
-      "version": "V1.1.1"
     },
     {
       "authors": [
@@ -41946,82 +41315,6 @@
     },
     {
       "authors": [
-        "Spellhold Studios"
-      ],
-      "components": [
-        {
-          "designated": 0,
-          "name": {
-            "en": "Epic Endeavours"
-          }
-        }
-      ],
-      "default_order_weight": 50,
-      "default_phase": "05_quests_encounters",
-      "id": "epic_endeavours",
-      "label_type": "designated_only",
-      "languages": [
-        {
-          "code": "en",
-          "label": "English",
-          "weidu_index": 0
-        }
-      ],
-      "links": {
-        "homepage": "https://github.com/Spellhold-Studios/Epic-Endeavours"
-      },
-      "name": "Epic Endeavours",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher archive where available.",
-      "primary_category": "quest_expansion",
-      "publisher_id": "shs",
-      "review_status": "catalog_reviewed",
-      "schema_version": 1,
-      "sources": [
-        {
-          "archive_type": "zip",
-          "asset_glob": "v1.0.5.zip",
-          "github_repo": "Spellhold-Studios/Epic-Endeavours",
-          "kind": "github_release",
-          "release_tag": "v1.0.5",
-          "sha256": "03b412a908c549410fff50ab53bc876df1be752bcc32bf9985d6686c6b63ab0e",
-          "size_bytes": 26371896,
-          "url": "https://github.com/Spellhold-Studios/Epic-Endeavours/archive/refs/tags/v1.0.5.zip"
-        },
-        {
-          "archive_type": "zip",
-          "asset_glob": "EpicEndeavours1.0.5_MacOSX.zip",
-          "github_repo": "Spellhold-Studios/Epic-Endeavours",
-          "kind": "github_release",
-          "platform_filter": [
-            "macos"
-          ],
-          "release_tag": "v1.0.5",
-          "sha256": "800b95b6a3ab08a677385a2fd8e371109607f7acae3d4a09ae1db62b5b8e766a",
-          "size_bytes": 27343392,
-          "url": "https://github.com/Spellhold-Studios/Epic-Endeavours/releases/download/v1.0.5/EpicEndeavours1.0.5_MacOSX.zip"
-        }
-      ],
-      "summary": "Epic-Endeavours",
-      "supported_games": [
-        "BG2EE",
-        "EET"
-      ],
-      "supported_platforms": [
-        "windows",
-        "linux",
-        "macos"
-      ],
-      "tags": [
-        "content"
-      ],
-      "tested_eet_version": "v15.0",
-      "tp2_aliases": [
-        "eeconv"
-      ],
-      "version": "v1.0.5"
-    },
-    {
-      "authors": [
         "Dapbler"
       ],
       "components": [
@@ -44561,7 +43854,9 @@
     },
     {
       "authors": [
-        "The Gibberlings Three"
+        "erik",
+        "The Gibberlings Three",
+        "darley"
       ],
       "components": [
         {
@@ -44595,27 +43890,25 @@
         }
       ],
       "links": {
-        "homepage": "https://github.com/Gibberlings3/Full_Plate_and_Packing_Steel"
+        "homepage": "https://forums.beamdog.com/discussion/42429/full-plate-and-packing-steel-a-total-conversion-of-the-armour-system-updated-for-bg-ee-and-bg2-ee"
       },
       "name": "Full Plate and Packing Steel",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
-      "primary_category": "quest_expansion",
+      "notes": "darley's update for BG:EE and BG2:EE, linked from the Beamdog forum thread. MediaFire gives a new download link on every visit, so this pins the file page and the installer reads the link from it. The author does not mention EET. Component 1 refuses to install next to the armour components of Refinements (70-75) or Item Revisions (6-9), so the rules make them exclusive.",
+      "primary_category": "rules_tweaks",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
           "archive_type": "zip",
-          "asset_glob": "v3beta.zip",
-          "github_repo": "Gibberlings3/Full_Plate_and_Packing_Steel",
-          "kind": "github_release",
-          "release_tag": "v3beta",
-          "sha256": "88856cc04b112021150636deb77e4312758b2c527d261fa5c732604898c35667",
-          "size_bytes": 542687,
-          "url": "https://github.com/Gibberlings3/Full_Plate_and_Packing_Steel/archive/refs/tags/v3beta.zip"
+          "asset_glob": "fullplate-v2.2.zip",
+          "kind": "direct_url",
+          "sha256": "bfefa8ab352fee8321e2a827aaf1387f7ec423b132356acb537dd3d93cf3126a",
+          "size_bytes": 927292,
+          "url": "https://www.mediafire.com/file/726ji7jzgomi1vq/fullplate-v2.2.zip/file"
         }
       ],
-      "summary": "Full Plate and Packing Steel (fullplate). Discovered via BIO public index; pinned from official host.",
+      "summary": "Replaces the armour system: heavier armour absorbs damage instead of making you harder to hit. Version 2.2 is the update for BG:EE and BG2:EE.",
       "supported_games": [
         "BGEE",
         "BG2EE",
@@ -44627,11 +43920,11 @@
         "macos"
       ],
       "tags": [
-        "content",
-        "bio_discovery"
+        "rules",
+        "armor"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v3beta"
+      "version": "v2.2"
     },
     {
       "authors": [
@@ -45972,73 +45265,6 @@
     },
     {
       "authors": [
-        "lynxlynxlynx"
-      ],
-      "components": [
-        {
-          "designated": 0,
-          "name": {
-            "en": "Maximum party size extender for IEScript (usable with GemRB only)"
-          },
-          "never_default": true,
-          "reads_input": true
-        }
-      ],
-      "default_order_weight": 50,
-      "default_phase": "11_rules_tweaks",
-      "id": "gemrb-tweaks",
-      "label_type": "designated_only",
-      "languages": [
-        {
-          "code": "en",
-          "label": "English",
-          "weidu_index": 0
-        }
-      ],
-      "links": {
-        "homepage": "https://github.com/lynxlynxlynx/gemrb-mods"
-      },
-      "name": "GemRB Tweaks",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
-      "primary_category": "graphics_audio_ui",
-      "publisher_id": "indie_github",
-      "review_status": "catalog_reviewed",
-      "schema_version": 1,
-      "sources": [
-        {
-          "archive_type": "zip",
-          "asset_glob": "v1.5.zip",
-          "github_repo": "lynxlynxlynx/gemrb-mods",
-          "kind": "github_release",
-          "release_tag": "v1.5",
-          "sha256": "d9636b35fbde4bfbb753ea9271f0e97b38b01541b35e9c01975c753b5f46afc5",
-          "size_bytes": 1516299,
-          "url": "https://github.com/lynxlynxlynx/gemrb-mods/archive/refs/tags/v1.5.zip"
-        }
-      ],
-      "summary": "GemRB Tweaks (gemrb-tweaks). Discovered via BIO public index; pinned from official host.",
-      "supported_games": [
-        "BGEE",
-        "BG2EE",
-        "EET"
-      ],
-      "supported_platforms": [
-        "windows",
-        "linux",
-        "macos"
-      ],
-      "tags": [
-        "ui",
-        "bio_discovery"
-      ],
-      "tested_eet_version": "v15.0",
-      "tp2_aliases": [
-        "10pp"
-      ],
-      "version": "v1.5"
-    },
-    {
-      "authors": [
         "Spellhold Studios"
       ],
       "components": [
@@ -46950,87 +46176,6 @@
       ],
       "tested_eet_version": "v15.0",
       "version": "v3.4"
-    },
-    {
-      "authors": [
-        "Spellhold Studios"
-      ],
-      "components": [
-        {
-          "designated": 0,
-          "name": {
-            "en": "Golden Horse mercenary company Mod (Requires Throne of Bhaal)"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-1",
-            "mode": "at_most_one"
-          },
-          "designated": 1,
-          "group": "Revan's class",
-          "name": {
-            "en": "Change Revan's class from Mage/Thief >>> TO >>> Mage/Assassin multi-class"
-          }
-        },
-        {
-          "choice_group": {
-            "group_id": "sub-1",
-            "mode": "at_most_one"
-          },
-          "designated": 2,
-          "group": "Revan's class",
-          "name": {
-            "en": "Change Revan's class from Mage/Thief >>> TO >>> Fighter/Mage/Thief multi-class"
-          }
-        }
-      ],
-      "default_order_weight": 50,
-      "default_phase": "06_joinable_npcs",
-      "id": "golden_horse",
-      "label_type": "globally_unique",
-      "languages": [
-        {
-          "code": "en",
-          "label": "English",
-          "weidu_index": 0
-        }
-      ],
-      "links": {
-        "homepage": "https://github.com/Spellhold-Studios/Golden-Horse"
-      },
-      "name": "Golden Horse",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
-      "primary_category": "npc_joinable",
-      "publisher_id": "shs",
-      "review_status": "catalog_reviewed",
-      "schema_version": 1,
-      "sources": [
-        {
-          "archive_type": "iemod",
-          "asset_glob": "golden_horse-v1.9e.iemod",
-          "github_repo": "Spellhold-Studios/Golden-Horse",
-          "kind": "github_release",
-          "release_tag": "1.9e",
-          "sha256": "7d704df0ddfc9ea44d7d2bed4a1dbbcd575e43fd42efe14a91395d92898de9cb",
-          "size_bytes": 4007787,
-          "url": "https://github.com/Spellhold-Studios/Golden-Horse/releases/download/1.9e/golden_horse-v1.9e.iemod"
-        }
-      ],
-      "summary": "Protect a joinable NPC, Revan Artecratos, from assassins in Baldur's Gate II with a story tying it all together.",
-      "supported_games": [
-        "BG2"
-      ],
-      "supported_platforms": [
-        "windows",
-        "linux",
-        "macos"
-      ],
-      "tags": [
-        "npc"
-      ],
-      "tested_eet_version": "v15.0",
-      "version": "1.9e"
     },
     {
       "authors": [
@@ -57079,8 +56224,7 @@
       ],
       "summary": "Karihi NPC from The Artisan.",
       "supported_games": [
-        "BGEE",
-        "SOD"
+        "IWDEE"
       ],
       "supported_platforms": [
         "windows",
@@ -63617,8 +62761,7 @@
       ],
       "summary": "Minerva NPC from The Artisan.",
       "supported_games": [
-        "BGEE",
-        "SOD"
+        "IWDEE"
       ],
       "supported_platforms": [
         "windows",
@@ -71702,56 +70845,145 @@
     },
     {
       "authors": [
-        "Spellhold Studios"
+        "T.G. Maestro",
+        "Littiz",
+        "the_bigg",
+        "subtledoctor"
       ],
       "components": [
         {
+          "deprecated": true,
           "designated": 0,
           "name": {
-            "en": "WRITE_BYTE 0 0x0a"
+            "en": "Install revised HLAs for all classes"
           }
         },
         {
+          "deprecated": true,
           "designated": 1,
-          "name": {
-            "en": "Revised High Level Abilities"
-          }
-        },
-        {
-          "designated": 2,
           "name": {
             "en": "\"SwashImoen\", full revision (suggested)"
           }
         },
         {
-          "designated": 3,
+          "deprecated": true,
+          "designated": 2,
           "name": {
             "en": "Shapeshifting fix"
           }
         },
         {
-          "designated": 4,
+          "deprecated": true,
+          "designated": 3,
           "name": {
             "en": "Universal lesser mage robes"
           }
         },
         {
-          "designated": 5,
+          "deprecated": true,
+          "designated": 4,
           "name": {
             "en": "Sword Angel - New Fighter Kit"
           }
         },
         {
-          "designated": 6,
+          "deprecated": true,
+          "designated": 5,
           "name": {
             "en": "Revised Armors & Shields"
           }
         },
         {
+          "choice_group": {
+            "group_id": "sub-hla",
+            "mode": "at_most_one"
+          },
           "designated": 10,
+          "group": "Revised High Level Abilities",
           "name": {
-            "en": "Revised High Level Abilities"
+            "en": "Install revised HLAs for all classes"
           }
+        },
+        {
+          "choice_group": {
+            "group_id": "sub-hla",
+            "mode": "at_most_one"
+          },
+          "designated": 11,
+          "group": "Revised High Level Abilities",
+          "name": {
+            "en": "Choose which classes get revised HLAs"
+          }
+        },
+        {
+          "designated": 101,
+          "name": {
+            "en": "Fighter HLAs"
+          },
+          "never_default": true
+        },
+        {
+          "designated": 102,
+          "name": {
+            "en": "Barbarian HLAs"
+          },
+          "never_default": true
+        },
+        {
+          "designated": 103,
+          "name": {
+            "en": "Ranger HLAs"
+          },
+          "never_default": true
+        },
+        {
+          "designated": 104,
+          "name": {
+            "en": "Paladin HLAs"
+          },
+          "never_default": true
+        },
+        {
+          "designated": 105,
+          "name": {
+            "en": "Cleric HLAs"
+          },
+          "never_default": true
+        },
+        {
+          "designated": 106,
+          "name": {
+            "en": "Druid HLAs"
+          },
+          "never_default": true
+        },
+        {
+          "designated": 107,
+          "name": {
+            "en": "Monk HLAs"
+          },
+          "never_default": true
+        },
+        {
+          "designated": 108,
+          "name": {
+            "en": "Wizard HLAs"
+          },
+          "never_default": true
+        },
+        {
+          "designated": 109,
+          "name": {
+            "en": "Bard HLAs"
+          },
+          "never_default": true
+        },
+        {
+          "designated": 110,
+          "name": {
+            "en": "Thief HLAs"
+          },
+          "never_default": true
         },
         {
           "choice_group": {
@@ -71776,17 +71008,11 @@
           }
         },
         {
-          "designated": 22,
-          "name": {
-            "en": "COPY_EXISTING ~imoen213.cre~ ~override/imoen15.cre"
-          }
-        },
-        {
           "choice_group": {
-            "group_id": "sub-2",
+            "group_id": "sub-1",
             "mode": "at_most_one"
           },
-          "designated": 23,
+          "designated": 22,
           "group": "\"SwashImoen\"",
           "name": {
             "en": "\"SwashImoen\", points in Detect Illusions rather than Set Traps."
@@ -71827,24 +71053,28 @@
           }
         },
         {
+          "deprecated": true,
           "designated": 60,
           "name": {
             "en": "Component Outdated."
           }
         },
         {
+          "deprecated": true,
           "designated": 61,
           "name": {
             "en": "Component Outdated."
           }
         },
         {
+          "deprecated": true,
           "designated": 62,
           "name": {
             "en": "Component Outdated."
           }
         },
         {
+          "deprecated": true,
           "designated": 63,
           "name": {
             "en": "Component Outdated."
@@ -71859,7 +71089,8 @@
           "group": "Revised Armors & Shields",
           "name": {
             "en": "Update the descriptions only in YOUR_LANGUAGE"
-          }
+          },
+          "never_default": true
         },
         {
           "choice_group": {
@@ -71870,7 +71101,8 @@
           "group": "Revised Armors & Shields",
           "name": {
             "en": "Update the descriptions in YOUR_LANGUAGE or, if missing, in English"
-          }
+          },
+          "never_default": true
         },
         {
           "choice_group": {
@@ -71881,7 +71113,8 @@
           "group": "Revised Armors & Shields",
           "name": {
             "en": "No description update at all."
-          }
+          },
+          "never_default": true
         },
         {
           "choice_group": {
@@ -71929,10 +71162,10 @@
         }
       ],
       "links": {
-        "homepage": "https://github.com/Spellhold-Studios/Refinements"
+        "homepage": "https://github.com/UnearthedArcana/refinements"
       },
       "name": "Refinements",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
+      "notes": "Link-only: archives stay on the publisher host. 4.x is subtledoctor's Enhanced Edition update; 3.31 was for the original engine. The EET compatibility list says only the HLA and kit components were updated for the Enhanced Editions.",
       "primary_category": "kits_classes",
       "publisher_id": "shs",
       "review_status": "catalog_reviewed",
@@ -71940,20 +71173,16 @@
       "sources": [
         {
           "archive_type": "zip",
-          "asset_glob": "refinements_linux_3.31.zip",
-          "github_repo": "Spellhold-Studios/Refinements",
+          "asset_glob": "4.36.1.zip",
+          "github_repo": "UnearthedArcana/refinements",
           "kind": "github_release",
-          "platform_filter": [
-            "linux",
-            "windows"
-          ],
-          "release_tag": "v3.31",
-          "sha256": "0a7ec96e5258b718a88eff2f1ba8fff4f0b23f05cb1f5c565eed593638449bf0",
-          "size_bytes": 8346533,
-          "url": "https://github.com/Spellhold-Studios/Refinements/releases/download/v3.31/refinements_linux_3.31.zip"
+          "release_tag": "4.36.1",
+          "sha256": "cb21bd71870b013930377ceee059da508339d1e1dede11b9e1a9610c5154c5b1",
+          "size_bytes": 10575352,
+          "url": "https://github.com/UnearthedArcana/refinements/archive/refs/tags/4.36.1.zip"
         }
       ],
-      "summary": "This is a mod for BG2 that alters a number of features, mainly the HLA tables and the armors' mechanics.",
+      "summary": "Revises the high-level ability tables, adds a fighter kit and alters how armours work. Version 4 is the Enhanced Edition update.",
       "supported_games": [
         "BG2EE",
         "EET"
@@ -71967,7 +71196,7 @@
         "kits"
       ],
       "tested_eet_version": "v15.0",
-      "version": "v3.31"
+      "version": "4.36.1"
     },
     {
       "authors": [
@@ -73953,73 +73182,6 @@
         {
           "designated": 0,
           "name": {
-            "en": "Return To Trademeet - Main"
-          }
-        },
-        {
-          "designated": 1,
-          "name": {
-            "en": "Return To Trademeet - Tiz (don't skip)"
-          }
-        }
-      ],
-      "default_order_weight": 50,
-      "default_phase": "04_big_quests",
-      "id": "rtt",
-      "label_type": "designated_only",
-      "languages": [
-        {
-          "code": "en",
-          "label": "English",
-          "weidu_index": 0
-        }
-      ],
-      "links": {
-        "homepage": "https://github.com/Spellhold-Studios/Return-to-Trademeet"
-      },
-      "name": "Return to Trademeet",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
-      "primary_category": "quest_expansion",
-      "publisher_id": "shs",
-      "review_status": "catalog_reviewed",
-      "schema_version": 1,
-      "sources": [
-        {
-          "archive_type": "zip",
-          "asset_glob": "v1.5.zip",
-          "github_repo": "Spellhold-Studios/Return-to-Trademeet",
-          "kind": "github_release",
-          "release_tag": "v1.5",
-          "sha256": "797ed93b0570b122481aa85ceaa871eda5fd327d1f22916d2bcd154d290956d6",
-          "size_bytes": 176362236,
-          "url": "https://github.com/Spellhold-Studios/Return-to-Trademeet/archive/refs/tags/v1.5.zip"
-        }
-      ],
-      "summary": "Return to Trademeet (rtt). Discovered via BIO public index; pinned from official host.",
-      "supported_games": [
-        "BG2EE",
-        "EET"
-      ],
-      "supported_platforms": [
-        "windows",
-        "linux",
-        "macos"
-      ],
-      "tags": [
-        "content",
-        "bio_discovery"
-      ],
-      "tested_eet_version": "v15.0",
-      "version": "v1.5"
-    },
-    {
-      "authors": [
-        "Spellhold Studios"
-      ],
-      "components": [
-        {
-          "designated": 0,
-          "name": {
             "en": "Amazon"
           }
         },
@@ -75555,13 +74717,13 @@
       "sources": [
         {
           "archive_type": "zip",
-          "asset_glob": "V23.zip",
+          "asset_glob": "402c19ac441ac006450bfaf36f4704540b5d9917.zip",
           "github_repo": "PaulaMigrate/Saerileth",
           "kind": "github_release",
           "release_tag": "V23",
-          "sha256": "08a66419c5b0aa48c7cf8fdd05b7a0a0ac5099b3fcee71aeab056e89df40c4cc",
-          "size_bytes": 40300569,
-          "url": "https://github.com/PaulaMigrate/Saerileth/archive/refs/tags/V23.zip"
+          "sha256": "1c551bff3bcf8ab34879885ea91168aba6032fb53113cf5ae5ec021ef4a3b04c",
+          "size_bytes": 40398184,
+          "url": "https://github.com/PaulaMigrate/Saerileth/archive/402c19ac441ac006450bfaf36f4704540b5d9917.zip"
         }
       ],
       "summary": "Saerileth NPC (Saerileth). Discovered via BIO public index; pinned from official host.",
@@ -78052,13 +77214,13 @@
       "sources": [
         {
           "archive_type": "zip",
-          "asset_glob": "V1.5.zip",
+          "asset_glob": "d82eb2f5afb1984a6bf2556884393a8883a449a1.zip",
           "github_repo": "RoxanneSHS/Caelar",
           "kind": "github_release",
           "release_tag": "V1.5",
-          "sha256": "6df1a3230781a41beff3954f45f42427f9cbebf2eee1811dda6372bc0d739ac5",
-          "size_bytes": 1193286,
-          "url": "https://github.com/RoxanneSHS/Caelar/archive/refs/tags/V1.5.zip"
+          "sha256": "368244d51b00ce6088aa7598a79caed54c8fa5c56f41557f324ba930ea99169c",
+          "size_bytes": 1199505,
+          "url": "https://github.com/RoxanneSHS/Caelar/archive/d82eb2f5afb1984a6bf2556884393a8883a449a1.zip"
         }
       ],
       "summary": "Shine on Caelar (SHINEONCAELAR). Discovered via BIO public index; pinned from official host.",
@@ -95308,71 +94470,6 @@
     },
     {
       "authors": [
-        "The Gibberlings Three"
-      ],
-      "components": [
-        {
-          "designated": 0,
-          "name": {
-            "en": "Widescreen Mod"
-          },
-          "never_default": true,
-          "reads_input": true
-        }
-      ],
-      "default_order_weight": 50,
-      "default_phase": "03_early_ui_framework",
-      "id": "widescreen",
-      "label_type": "designated_only",
-      "languages": [
-        {
-          "code": "en",
-          "label": "English",
-          "weidu_index": 0
-        }
-      ],
-      "links": {
-        "homepage": "https://github.com/Gibberlings3/widescreen"
-      },
-      "name": "widescreen",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available.",
-      "primary_category": "quest_expansion",
-      "publisher_id": "g3",
-      "review_status": "catalog_reviewed",
-      "schema_version": 1,
-      "sources": [
-        {
-          "archive_type": "iemod",
-          "asset_glob": "widescreen-v3.08.iemod",
-          "github_repo": "Gibberlings3/widescreen",
-          "kind": "github_release",
-          "release_tag": "v3.08",
-          "sha256": "eb3ac3d69a49055ef4645333c853335ef65cdfcead7a7a11a00fde853fd0dce5",
-          "size_bytes": 162264,
-          "url": "https://github.com/Gibberlings3/widescreen/releases/download/v3.08/widescreen-v3.08.iemod"
-        }
-      ],
-      "summary": "This mod allows playing of IE-based games at previously unsupported resolutions.",
-      "supported_games": [
-        "BG1",
-        "BG2",
-        "IWD",
-        "IWD2",
-        "PST"
-      ],
-      "supported_platforms": [
-        "windows",
-        "linux",
-        "macos"
-      ],
-      "tags": [
-        "content"
-      ],
-      "tested_eet_version": "v15.0",
-      "version": "v3.08"
-    },
-    {
-      "authors": [
         "BGforge"
       ],
       "components": [
@@ -97046,13 +96143,13 @@
       "sources": [
         {
           "archive_type": "zip",
-          "asset_glob": "V21.zip",
+          "asset_glob": "727a9aff91c55b225ba88eb3bed3363871a99bd4.zip",
           "github_repo": "RoxanneSHS/YasraenaEET",
           "kind": "github_release",
           "release_tag": "V21",
-          "sha256": "a250b7fb9f659b5db479019878d8ad35212c225130b27ef660121722227209bb",
-          "size_bytes": 17241325,
-          "url": "https://github.com/RoxanneSHS/YasraenaEET/archive/refs/tags/V21.zip"
+          "sha256": "f22087367f2baf9635913804fe67316822ba2e004d6af8e125de795c6d918d87",
+          "size_bytes": 17266981,
+          "url": "https://github.com/RoxanneSHS/YasraenaEET/archive/727a9aff91c55b225ba88eb3bed3363871a99bd4.zip"
         }
       ],
       "summary": "Yasraena NPC (YASRAENA). Discovered via BIO public index; pinned from official host.",
@@ -101966,19 +101063,6 @@
       },
       {
         "first": {
-          "mod_id": "1pp"
-        },
-        "id": "ord-pi-1pp-before-cdtweaks",
-        "kind": "order",
-        "reason": "Project Infinity Metadata: cdtweaks After includes 1pp (Gibberlings3/Tweaks-Anthology).",
-        "second": {
-          "mod_id": "cdtweaks"
-        },
-        "source": "mod_ini",
-        "strictness": "enforced"
-      },
-      {
-        "first": {
           "mod_id": "adrian"
         },
         "id": "ord-pi-adrian-before-crossmodbg2",
@@ -103743,19 +102827,6 @@
           "mod_id": "eet_end"
         },
         "source": "catalog",
-        "strictness": "enforced"
-      },
-      {
-        "first": {
-          "mod_id": "1pp"
-        },
-        "id": "ord-pi-1pp-before-ac_miscellaneous_tweaks",
-        "kind": "order",
-        "reason": "Project Infinity Metadata: ac_miscellaneous_tweaks After 1pp",
-        "second": {
-          "mod_id": "ac_miscellaneous_tweaks"
-        },
-        "source": "mod_ini",
         "strictness": "enforced"
       },
       {
@@ -108862,6 +107933,34 @@
         },
         "severity": "hard",
         "source": "catalog"
+      },
+      {
+        "id": "conf-item_rev-fullplate",
+        "kind": "conflicts",
+        "left": {
+          "mod_id": "item_rev"
+        },
+        "preferred": "left",
+        "reason": "Full Plate and Packing Steel refuses to install its armour system next to Item Revisions' armour changes; pick one.",
+        "right": {
+          "mod_id": "fullplate"
+        },
+        "severity": "hard",
+        "source": "tp2"
+      },
+      {
+        "id": "conf-refinements-fullplate",
+        "kind": "conflicts",
+        "left": {
+          "mod_id": "refinements"
+        },
+        "preferred": "left",
+        "reason": "Full Plate and Packing Steel refuses to install its armour system next to Refinements' Revised Armors & Shields; pick one.",
+        "right": {
+          "mod_id": "fullplate"
+        },
+        "severity": "hard",
+        "source": "tp2"
       },
       {
         "id": "conf-leui-bg1-sod",

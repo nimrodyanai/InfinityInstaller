@@ -360,9 +360,89 @@ pub fn https_head(
     follow_https("HEAD", url, timeout_ms, headers)
 }
 
+/// Largest MediaFire file page read while looking for the download link.
+const MEDIAFIRE_PAGE_MAX_BYTES: u64 = 1024 * 1024;
+
+/// File key of a MediaFire file page (`https://www.mediafire.com/file/<key>/…`), or
+/// `None` for every other URL.
+fn mediafire_file_key(url: &str) -> Option<&str> {
+    if host_of_https(url).ok()?.as_str() != "www.mediafire.com" {
+        return None;
+    }
+    let mut parts = url.trim().split('/').skip(3);
+    if !matches!(parts.next(), Some("file" | "download")) {
+        return None;
+    }
+    parts
+        .next()
+        .filter(|k| !k.is_empty() && k.chars().all(|c| c.is_ascii_alphanumeric()))
+}
+
+/// The download link on a MediaFire file page: HTTPS, on a `download<n>.mediafire.com`
+/// host, and for the same file key as the page.
+fn mediafire_link_in_page(html: &str, key: &str) -> Option<String> {
+    let segment = format!("/{key}/");
+    html.split(['"', '\''])
+        .find(|s| {
+            s.contains(&segment)
+                && host_of_https(s).is_ok_and(|host| {
+                    host.strip_suffix(".mediafire.com")
+                        .and_then(|h| h.strip_prefix("download"))
+                        .is_some_and(|n| !n.is_empty() && n.chars().all(|c| c.is_ascii_digit()))
+                })
+        })
+        .map(str::to_string)
+}
+
+/// MediaFire gives out a new download link on every visit, so the catalog pins the
+/// file page and the link is read from it right before the download. Other URLs are
+/// returned unchanged. The catalog SHA-256 still decides whether the file is accepted.
+pub fn resolve_download_page(
+    url: &str,
+    timeout_ms: u64,
+    headers: &[(&str, &str)],
+) -> Result<String> {
+    let Some(key) = mediafire_file_key(url) else {
+        return Ok(url.to_string());
+    };
+    let response = https_get(url, timeout_ms, headers)
+        .map_err(|e| BgmmError::msg(format!("download failed for {url}: {e}")))?;
+    let mut page = Vec::new();
+    response
+        .into_reader()
+        .take(MEDIAFIRE_PAGE_MAX_BYTES)
+        .read_to_end(&mut page)
+        .map_err(|e| BgmmError::msg(format!("download read failed for {url}: {e}")))?;
+    mediafire_link_in_page(&String::from_utf8_lossy(&page), key).ok_or_else(|| {
+        BgmmError::msg(format!(
+            "download failed for {url}: no download link on the MediaFire page (the file may have been removed)"
+        ))
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn mediafire_link_is_read_only_from_its_own_file_page() {
+        let page = "https://www.mediafire.com/file/726ji7jzgomi1vq/fullplate-v2.2.zip/file";
+        let key = mediafire_file_key(page).unwrap();
+        assert_eq!(key, "726ji7jzgomi1vq");
+        assert!(mediafire_file_key("https://example.com/file/726ji7jzgomi1vq/a.zip").is_none());
+        assert!(mediafire_file_key("https://www.mediafire.com/about/").is_none());
+
+        let good = "https://download1592.mediafire.com/tok_en-1/726ji7jzgomi1vq/fullplate-v2.2.zip";
+        let html = format!(
+            r#"<a href="https://www.mediafire.com/file/726ji7jzgomi1vq/x">a</a>
+            <a href="https://download1.mediafire.com.evil.example/t/726ji7jzgomi1vq/x.zip">b</a>
+            <a href="http://download1.mediafire.com/t/726ji7jzgomi1vq/x.zip">c</a>
+            <a href="https://download1.mediafire.com/t/otherfile/x.zip">d</a>
+            <a aria-label="Download file" href="{good}" id="downloadButton">e</a>"#
+        );
+        assert_eq!(mediafire_link_in_page(&html, key).as_deref(), Some(good));
+        assert!(mediafire_link_in_page("<html>File removed</html>", key).is_none());
+    }
 
     #[test]
     fn https_required() {

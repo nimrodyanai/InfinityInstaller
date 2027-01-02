@@ -14,8 +14,7 @@
   "summary": "Minerva NPC from The Artisan.",
   "version": "v1.1",
   "supported_games": [
-    "BGEE",
-    "SOD"
+    "IWDEE"
   ],
   "supported_platforms": [
     "windows",

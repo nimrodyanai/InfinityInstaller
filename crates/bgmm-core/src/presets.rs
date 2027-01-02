@@ -301,7 +301,6 @@ const TEST_SEED: &[&str] = &[
     "livingclara",
     "d2-party-adder",
     "detaileddescription",
-    "gemrb-tweaks",
     "iwd_eet_integration",
     "sadoee",
     "oozeslounge",
@@ -330,7 +329,6 @@ const TEST_SEED: &[&str] = &[
     "derats_powerkits",
     "eeexremote",
     "enhanced_creatures",
-    "epic_endeavours",
     "exnem",
     "fr_ombre",
     "haldamir",
@@ -359,7 +357,6 @@ const TEST_SEED: &[&str] = &[
     "region_of_terror",
     "rgenie",
     "roterror",
-    "rtt",
     "run",
     "rycerz",
     "scs_replacements",
@@ -393,7 +390,6 @@ const TEST_SEED: &[&str] = &[
     "askaria",
     "barb_comp",
     "biff_the_understudy_tutorialnpc_for_sod",
-    "cdb",
     "chiara",
     "frennedan",
     "garrick-tt",
@@ -697,14 +693,11 @@ mod tests {
     fn mods_that_reject_eet_are_not_offered_for_the_eet_copy() {
         // Their own tp2 game check refuses EET, so WeiDU exits 0 having installed nothing.
         let rejects_eet = [
-            "1pp_hq_music_tosc",
-            "a7-biffedareasfix",
             "baldurianbarhop",
             "bg2ee_ai_denoised_areas",
             "bg2eetrans",
             "bgee_ai_denoised_areas",
             "bgee_npc_randomiser",
-            "bubb_revert_pathfinding",
             "compassofwomanhood",
             "correctfrbg1ee",
             "critterparts_v1.1",
@@ -734,7 +727,6 @@ mod tests {
             "blackhearts_bg1",
             "fotd",
             "k9eveofwar",
-            "golden_horse",
         ];
         let bundle = CatalogBundle::load_embedded().unwrap();
         let offered: Vec<String> = bundle
@@ -758,8 +750,7 @@ mod tests {
 
     #[test]
     fn mods_for_other_games_stay_in_the_catalog_but_are_not_offered() {
-        // Icewind Dale: EE mods (their readmes say "GAME: IWDEE") and mods for the
-        // original, pre-Enhanced Edition engines.
+        // Icewind Dale: EE mods (their readmes say "GAME: IWDEE").
         let other_games = [
             "below_below_inn",
             "night_of_the_blinking_dead",
@@ -767,9 +758,6 @@ mod tests {
             "tale_of_our_lady_dreamless",
             "terror_of_the_skineater",
             "the_war_of_bloom_and_rot",
-            "b3-ie_win11_fixes",
-            "b3enhancedwidescreen",
-            "widescreen",
         ];
         let bundle = CatalogBundle::load_embedded().unwrap();
         for id in other_games {
@@ -814,6 +802,21 @@ mod tests {
     }
 
     #[test]
+    fn full_plate_conflicts_with_the_other_armour_systems() {
+        for other in ["item_rev", "refinements"] {
+            let both = [other.to_string(), "fullplate".to_string()];
+            let result = analyze_selection(&both, &[], Some("BG2EE"), &[]).unwrap();
+            assert!(result.hard_blocking, "{other} + fullplate must ask for a choice");
+            let hit = &result.hard_conflicts[0];
+            assert_eq!(hit.preferred.as_deref(), Some("left"));
+            assert_eq!(hit.left_mod, other);
+        }
+        let maximum = sanitize_maximum_preset("EET").unwrap();
+        assert!(maximum.iter().any(|id| id == "item_rev"));
+        assert!(!maximum.iter().any(|id| id == "fullplate"));
+    }
+
+    #[test]
     fn ppk_is_never_offered_or_preset() {
         let bundle = CatalogBundle::load_embedded().unwrap();
         assert!(!bundle.has_mod_id("ppk"), "ppk (clobbers STATDESC.2DA) is excluded");
@@ -850,7 +853,7 @@ mod tests {
         let seed: std::collections::BTreeSet<&str> = TEST_SEED.iter().copied().collect();
         let selected: std::collections::BTreeSet<&str> =
             test.mod_ids.iter().map(String::as_str).collect();
-        assert_eq!(seed.len(), 233, "still-to-test unique count");
+        assert_eq!(seed.len(), 229, "still-to-test unique count");
         assert_eq!(
             selected, seed,
             "Test preset must select exactly the still-to-test catalog ids"

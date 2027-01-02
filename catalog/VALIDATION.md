@@ -8,20 +8,20 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 
 | Metric | Value |
 | --- | --- |
-| Mods | 725 |
+| Mods | 714 |
 | Errors | 0 |
-| Warnings | 12 |
+| Warnings | 9 |
 | Sources missing SHA-256 | 0 |
 | Bundle | `catalog/dist/catalog.v1.json` |
-| Bundle SHA-256 | `cc82dec52325752652f888c71f2b6d160c81d1df87f15da50960f9a40cab481a` |
+| Bundle SHA-256 | `de3af7919bbb26d76b611b96f268cd639de3ee802e032984b63ac10ce8168892` |
 
 ## Publisher coverage
 
 - `artisan`: 21
-- `g3`: 79
-- `indie_github`: 422
+- `g3`: 78
+- `indie_github`: 417
 - `ppg`: 28
-- `shs`: 115
+- `shs`: 110
 - `weasel`: 60
 
 
@@ -50,19 +50,16 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
   1. `drunkshaders`
   1. `bg1_ipm`
   1. `bg_travel`
-  1. `1pp_hq_music_tosc`
+  1. `dragonspear_ui`
 
 
 ## Findings
 
 - **WARNING** `catalog/mods/artisan/warlock.json`: mod `warlock`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/g3/aranw.json`: mod `aranw`: every live component reads input; force-defaults skips this mod
-- **WARNING** `catalog/mods/g3/widescreen.json`: mod `widescreen`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/bgeespawn.json`: mod `bgeespawn`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/c4gas.json`: mod `c4gas`: every live component reads input; force-defaults skips this mod
-- **WARNING** `catalog/mods/indie_github/cdb.json`: mod `cdb`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/detaileddescription.json`: mod `detaileddescription`: every live component reads input; force-defaults skips this mod
-- **WARNING** `catalog/mods/indie_github/gemrb-tweaks.json`: mod `gemrb-tweaks`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/lichdom.json`: mod `lichdom`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/indie_github/xpexchange.json`: mod `xpexchange`: every live component reads input; force-defaults skips this mod
 - **WARNING** `catalog/mods/weasel/foundling.json`: mod `foundling`: every live component reads input; force-defaults skips this mod

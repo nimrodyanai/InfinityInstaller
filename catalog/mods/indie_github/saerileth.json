@@ -35,13 +35,13 @@
   "sources": [
     {
       "kind": "github_release",
-      "url": "https://github.com/PaulaMigrate/Saerileth/archive/refs/tags/V23.zip",
+      "url": "https://github.com/PaulaMigrate/Saerileth/archive/402c19ac441ac006450bfaf36f4704540b5d9917.zip",
       "github_repo": "PaulaMigrate/Saerileth",
       "release_tag": "V23",
-      "asset_glob": "V23.zip",
+      "asset_glob": "402c19ac441ac006450bfaf36f4704540b5d9917.zip",
       "archive_type": "zip",
-      "sha256": "08a66419c5b0aa48c7cf8fdd05b7a0a0ac5099b3fcee71aeab056e89df40c4cc",
-      "size_bytes": 40300569
+      "sha256": "1c551bff3bcf8ab34879885ea91168aba6032fb53113cf5ae5ec021ef4a3b04c",
+      "size_bytes": 40398184
     }
   ],
   "label_type": "designated_only",

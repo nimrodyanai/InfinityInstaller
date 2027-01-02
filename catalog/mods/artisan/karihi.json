@@ -14,8 +14,7 @@
   "summary": "Karihi NPC from The Artisan.",
   "version": "v1.02",
   "supported_games": [
-    "BGEE",
-    "SOD"
+    "IWDEE"
   ],
   "supported_platforms": [
     "windows",
