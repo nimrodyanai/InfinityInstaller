@@ -827,7 +827,7 @@ function FailureActionModal({
         <div className="modal-footer">
           <button
             type="button"
-            className={failure.kind === "weidu_fatal" ? "primary" : "danger"}
+            className="danger"
             disabled={busy}
             onClick={onAbort}
           >
@@ -1629,7 +1629,7 @@ function App() {
   useEffect(() => {
     void refreshSnapshots(activeScan?.path);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeScan?.path]);
+  }, [activeScan?.path, installFailure]);
 
   function modLabel(id: string) {
     return modNames.get(id) ?? id;
@@ -4272,7 +4272,7 @@ function App() {
               : installFailure.failure.browser_assist
                 ? "Automated download hit a bot-check page. Open the official page, import the finished download (SHA-256 verified), or Abort / Skip / Try again."
                 : installFailure.failure.kind === "weidu_fatal"
-                  ? "WeiDU crashed with a fatal game-data error (Sys_error / OCaml exception). Prefer Abort + Restore snapshot — Retry is unsafe if the Active copy is already half-installed (for example half-EET’d)."
+                  ? "WeiDU stopped with a fatal error while installing this mod. Don't use Try again: it can reinstall over a half-installed mod. The suggestions below say what Skip and Abort would do."
                   : "Installation stopped on this mod. Choose how to continue."
           }
           failure={installFailure.failure}
@@ -4299,7 +4299,11 @@ function App() {
               sessionModIds: installFailure.installedThisSession,
             })
           }
-          onRestoreSnapshot={() => void restoreSnapshotById(null)}
+          onRestoreSnapshot={
+            snapshots.length > 0
+              ? () => void restoreSnapshotById(null)
+              : undefined
+          }
           onOpenDownloadPage={
             installFailure.failure.browser_assist
               ? () => void openWafDownloadPage()

@@ -632,6 +632,32 @@ pub fn bgee_has_dlcmerger_installed(bgee: &Path) -> bool {
     weidu_log_lists_mod_ci(bgee, DLCMERGER_MOD_ID)
 }
 
+/// BG1 mods with no EET support of their own: they only work on the BG:EE copy,
+/// before EET imports it. EET renames the BG1 areas (`AR0705` becomes `BG0705`), so
+/// afterwards such a mod either fails or edits an unrelated BG2 area. EET lists them in
+/// its `tbl/compatibility.tbl` and carries their changes over during the import.
+pub const PRE_EET_BGEE_MOD_IDS: &[&str] = &["bg1ub"];
+
+/// Split an EET selection into mods for the BG:EE copy and mods for the BG2:EE copy.
+pub fn split_pre_eet_mods(mod_ids: &[String]) -> (Vec<String>, Vec<String>) {
+    mod_ids.iter().cloned().partition(|id| {
+        PRE_EET_BGEE_MOD_IDS
+            .iter()
+            .any(|pre| pre.eq_ignore_ascii_case(id))
+    })
+}
+
+/// Components to leave out on the BG:EE copy because a mod installed later, on top of
+/// EET, brings the same content. The mod's own check only sees mods installed before it.
+fn pre_eet_components_provided_later(mod_id: &str, selection: &[String]) -> &'static [u32] {
+    let has = |want: &str| selection.iter().any(|id| id.eq_ignore_ascii_case(want));
+    if mod_id.eq_ignore_ascii_case("bg1ub") && has("ntotsc") {
+        // Nim Furlwing and Svlast are also in Northern Tales of the Sword Coast.
+        return &[30, 32];
+    }
+    &[]
+}
+
 /// Case-insensitive WeiDU.log path (`weidu.log` / `WeiDU.log`) + mod id / folder match.
 fn weidu_log_lists_mod_ci(game_dir: &Path, mod_id: &str) -> bool {
     for name in ["weidu.log", "WeiDU.log"] {
@@ -1372,7 +1398,7 @@ pub fn enrich_weidu_failure_message(
     if weidu_log_lists_mod(game_dir, mod_id) {
         detail.push_str(&format!(
             "\n\nPartial install detected: WeiDU.log already lists `{mod_id}` after this non-zero exit. \
-             The Active copy may be half-installed/inconsistent. Prefer Abort and Restore snapshot — Retry is unsafe."
+             Only part of this mod may be installed. Do not use Try again."
         ));
     }
     detail
@@ -1666,15 +1692,24 @@ pub fn classify_install_failure(err: &BgmmError, mod_id: &str) -> InstallFailure
             );
         }
         tips.push(
-            "Abort the install and use Restore snapshot (or equivalent). Do not keep Retrying on a half-installed Active copy.".into(),
+            "Do not use Try again: it can reinstall over a half-installed mod.".into(),
         );
-        if looks_like_partial_weidu_install(&lower) {
+        if mod_needs_bgee_path(mod_id) {
             tips.push(
-                "WeiDU.log already lists this mod after a non-zero exit — the Active copy may be half-EET'd / inconsistent. Prefer Abort + Restore; Retry is unsafe.".into(),
+                "EET itself failed, so the other mods cannot continue. Abort, then restore a snapshot if you have one, or start from a fresh BG2:EE copy.".into(),
             );
         } else {
             tips.push(
-                "If WeiDU.log lists this mod after the failure, treat it as a partial install: Abort + Restore rather than Retry.".into(),
+                "Skip mod keeps everything installed so far and continues with the next mod. Abort uninstalls every mod from this run, including EET; Restore snapshot only works if a snapshot was saved earlier.".into(),
+            );
+        }
+        if looks_like_partial_weidu_install(&lower) {
+            tips.push(
+                "WeiDU.log already lists this mod after a non-zero exit — some of its components are installed. Skip mod leaves those in the game.".into(),
+            );
+        } else {
+            tips.push(
+                "If WeiDU.log lists this mod after the failure, some of its components are installed.".into(),
             );
         }
         if let Some(code) = exit_code_from_message(&message) {
@@ -3999,6 +4034,54 @@ fn install_mods_run(
     )
 }
 
+/// Install one [`PRE_EET_BGEE_MOD_IDS`] mod onto the BG:EE copy, before EET imports it.
+#[allow(clippy::too_many_arguments)]
+fn install_bgee_mod_before_eet(
+    paths: &PortablePaths,
+    sources: &SourcePaths,
+    bgee: &Path,
+    mod_id: &str,
+    selection: &[String],
+    preferred_language: &str,
+    logger: &Logger,
+    force_defaults: ForceDefaults,
+    on_line: Option<&WeiduLineFn>,
+    stdin_slot: Option<&WeiduStdinSlot>,
+    cancel: Option<&AtomicBool>,
+) -> Result<()> {
+    let bundle = CatalogBundle::load_embedded()?;
+    let progress = download::ProgressHooks::new(on_line, cancel);
+    let (weidu_bin, _) = download::ensure_weidu_tool(paths, logger, progress)?;
+    download::prepare_one_mod(paths, sources, bgee, mod_id, &bundle, logger, progress)?;
+
+    let mut plan = plan_smoke_install(
+        paths,
+        sources,
+        bgee,
+        &[mod_id.to_string()],
+        preferred_language,
+        force_defaults,
+    )?;
+    plan.weidu_bin = weidu_bin;
+    let provided_later = pre_eet_components_provided_later(mod_id, selection);
+    for batch in &mut plan.batches {
+        batch.components.retain(|c| !provided_later.contains(c));
+    }
+    plan.commands = plan
+        .batches
+        .iter()
+        .map(|b| format_weidu_command(&plan.weidu_bin, bgee, b, paths))
+        .collect();
+
+    match run_plan(paths, &plan, logger, false, on_line, stdin_slot, cancel)? {
+        RunPlanOutcome::Completed(_) => Ok(()),
+        RunPlanOutcome::Cancelled { .. } => Err(BgmmError::cancelled(format!(
+            "`{mod_id}` on the BG:EE copy aborted during WeiDU"
+        ))),
+        RunPlanOutcome::Failed { error, .. } => Err(error),
+    }
+}
+
 fn install_mods_once(
     paths: &PortablePaths,
     sources: &SourcePaths,
@@ -4209,6 +4292,109 @@ fn install_mods_once(
             }
         }
     }
+
+    // BG1-only mods go onto the BG:EE copy now, while EET has not imported it yet.
+    let on_game = catalog_ids_installed_on_game(game_dir);
+    let mut bg2_mod_ids = mod_ids.to_vec();
+    if catalog_game_for_dir(game_dir, sources, mod_ids, &on_game) == Some("EET") {
+        let (pre_eet, rest) = split_pre_eet_mods(mod_ids);
+        for (pos, mod_id) in pre_eet.iter().enumerate() {
+            let fail = |err: &BgmmError| {
+                let mut remaining = pre_eet[pos + 1..].to_vec();
+                remaining.extend(rest.iter().cloned());
+                failure_run_result(
+                    logger,
+                    None,
+                    empty_weidu_result(game_dir, dry_run),
+                    classify_install_failure(err, mod_id),
+                    Vec::new(),
+                    remaining,
+                )
+            };
+            let Some(bgee) = sources
+                .bgee_clone
+                .as_ref()
+                .filter(|p| !p.as_os_str().is_empty())
+            else {
+                return Ok(fail(&BgmmError::msg(format!(
+                    "`{mod_id}` goes on the BG:EE copy before EET, but no BG:EE copy is set under Paths."
+                ))));
+            };
+            if weidu_log_lists_mod_ci(bgee, mod_id) {
+                emit(&format!(
+                    "`{mod_id}` is already on the BG:EE copy; EET brings it into BG2:EE."
+                ));
+                continue;
+            }
+            if eet_idx.is_none() {
+                return Ok(fail(&BgmmError::msg(format!(
+                    "`{mod_id}` has to go on the BG:EE copy before EET, and EET is already installed here. \
+                     Nothing was changed. Skip this mod to continue without it, or start over from a \
+                     fresh BG2:EE copy to include it."
+                ))));
+            }
+            if dry_run {
+                emit(&format!(
+                    "Preview: would install `{mod_id}` on BG:EE at {} before EET",
+                    bgee.display()
+                ));
+                continue;
+            }
+            emit(&format!(
+                "Installing `{mod_id}` on the BG:EE copy before EET… ({})",
+                bgee.display()
+            ));
+            match install_bgee_mod_before_eet(
+                paths,
+                sources,
+                bgee,
+                mod_id,
+                mod_ids,
+                preferred_language,
+                logger,
+                force_defaults,
+                on_line,
+                stdin_slot,
+                cancel,
+            ) {
+                Ok(()) => {}
+                Err(e) if e.is_cancelled() => {
+                    emit("Install abort requested while installing on the BG:EE copy.");
+                    let mut remaining = pre_eet[pos..].to_vec();
+                    remaining.extend(rest.iter().cloned());
+                    return Ok(cancelled_run_result(
+                        None,
+                        empty_weidu_result(game_dir, false),
+                        Vec::new(),
+                        remaining,
+                    ));
+                }
+                Err(e) => return Ok(fail(&e)),
+            }
+        }
+        bg2_mod_ids = rest;
+        if bg2_mod_ids.is_empty() {
+            return Ok(InstallRunResult {
+                prepare: None,
+                weidu: empty_weidu_result(game_dir, dry_run),
+                ok: true,
+                summary: format!(
+                    "Nothing to install: {} is already included through the BG:EE copy.",
+                    pre_eet.join(", ")
+                ),
+                failure: None,
+                cancelled: false,
+                installed_this_run: Vec::new(),
+                nothing_installed_this_run: Vec::new(),
+                mod_reports: Vec::new(),
+                remaining_mod_ids: Vec::new(),
+                aborted_mod_id: None,
+                snapshot: None,
+                disk_space: None,
+            });
+        }
+    }
+    let mod_ids: &[String] = &bg2_mod_ids;
 
     if dry_run {
         let plan = plan_smoke_install(
@@ -5629,6 +5815,62 @@ ERROR Re-Installing [NPC_TWEAK\\NPC_TWEAK.TP2] component 1\n\
         assert_eq!(empty.source, "index_zero");
     }
 
+    #[test]
+    fn bg1ub_goes_on_the_bgee_copy_before_eet() {
+        let ids: Vec<String> = ["eefixpack", "eet", "ntotsc", "bg1ub", "bg1npc"]
+            .map(String::from)
+            .to_vec();
+        let (pre, rest) = split_pre_eet_mods(&ids);
+        assert_eq!(pre, vec!["bg1ub"]);
+        assert_eq!(rest, vec!["eefixpack", "eet", "ntotsc", "bg1npc"]);
+        // NTotSC brings its own Nim Furlwing and Svlast encounters later.
+        assert_eq!(pre_eet_components_provided_later("bg1ub", &ids), &[30, 32]);
+        assert!(pre_eet_components_provided_later("bg1ub", &pre).is_empty());
+    }
+
+    #[test]
+    fn bg1ub_is_never_installed_on_a_game_that_already_has_eet() {
+        let base = temp_dir().join(format!("bgmm-pre-eet-{}", uuid::Uuid::new_v4()));
+        let bgee = write_eet_bgee_fixture(&base);
+        let original = |name: &str| {
+            let dir = base.join(name);
+            fs::create_dir_all(&dir).unwrap();
+            fs::write(dir.join("chitin.key"), b"k").unwrap();
+            dir
+        };
+        let bg2 = original("bg2ee-clone");
+        let sources = SourcePaths {
+            bgee_original: Some(original("bgee-original")),
+            bg2ee_original: Some(original("bg2ee-original")),
+            bgee_clone: Some(bgee.clone()),
+            bg2ee_clone: Some(bg2.clone()),
+            mod_download_library: None,
+        };
+        fs::write(bg2.join("WeiDU.log"), "~EET/EET.TP2~ #0 #0 // EET core\n").unwrap();
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = Logger::open(&paths).unwrap();
+        let run = |dry_run: bool| {
+            install_mods(
+                &paths, &sources, &bg2, &["bg1ub".into()], "en", &logger, dry_run, true, false,
+                None, None, None,
+            )
+            .unwrap()
+        };
+
+        let blocked = run(false);
+        let failure = blocked.failure.expect("must stop before WeiDU");
+        assert_eq!(failure.mod_id, "bg1ub");
+        assert!(failure.message.contains("before EET"), "{}", failure.message);
+        assert!(!bg2.join("bg1ub").exists());
+
+        // Already on the BG:EE copy: nothing left to do on BG2:EE.
+        fs::write(bgee.join("WeiDU.log"), "~BG1UB/BG1UB.TP2~ #0 #13 // Shilo Chen\n").unwrap();
+        let done = run(true);
+        assert!(done.ok && done.failure.is_none(), "{}", done.summary);
+        let _ = fs::remove_dir_all(base);
+    }
+
     fn write_eet_bgee_fixture(root: &Path) -> PathBuf {
         let bgee = root.join("bgee-clone");
         fs::create_dir_all(bgee.join("movies")).unwrap();
@@ -6259,12 +6501,11 @@ ERROR Re-Installing [NPC_TWEAK\\NPC_TWEAK.TP2] component 1\n\
         let tips = f.suggestions.join("\n").to_ascii_lowercase();
         assert!(
             tips.contains("abort") && tips.contains("restore"),
-            "must prefer Abort + Restore: {:?}",
+            "a failed EET must point to Abort + Restore: {:?}",
             f.suggestions
         );
         assert!(
-            tips.contains("retry")
-                && (tips.contains("unsafe") || tips.contains("do not") || tips.contains("half")),
+            tips.contains("do not use try again"),
             "must discourage Retry: {:?}",
             f.suggestions
         );

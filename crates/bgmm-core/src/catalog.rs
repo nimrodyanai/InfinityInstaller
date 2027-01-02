@@ -663,10 +663,10 @@ mod tests {
             "eet_tweaks K#POR*.SPL EET v15 prepare-patch must be embedded"
         );
         assert!(
-            bundle.prepare_patches.iter().any(|p| {
-                p.get("id").and_then(|v| v.as_str()) == Some("bg1ub-eet-game-is")
+            !bundle.prepare_patches.iter().any(|p| {
+                p.get("mod_id").and_then(|v| v.as_str()) == Some("bg1ub")
             }),
-            "bg1ub EET GAME_IS prepare-patch must be embedded"
+            "bg1ub must not be patched to run on EET: its BG1 area names are other areas there"
         );
         assert!(bundle.prepare_patches.iter().all(|p| {
             p.get("attribution")
