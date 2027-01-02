@@ -1,3 +1,4 @@
+import { libraryIsOutsideCopy } from "./copyRefresh";
 import {
   memo,
   useEffect,
@@ -1176,9 +1177,11 @@ function App() {
   };
   const [busy, setBusy] = useState(false);
   const [cloneResult, setCloneResult] = useState<CloneResult | null>(null);
-  /** One confirm before Create/refresh replaces an existing non-empty copy. */
+  /** One confirm before a refresh replaces an existing non-empty copy. */
   const [cloneRefreshConfirm, setCloneRefreshConfirm] = useState<{
-    paths: string[];
+    game: CopyGame;
+    path: string;
+    keepDownloads: boolean;
   } | null>(null);
   const [destScan, setDestScan] = useState<DestinationScan | null>(null);
   const [changePlan, setChangePlan] = useState<ChangePlan | null>(null);
@@ -2227,7 +2230,7 @@ function App() {
         );
       } else {
         setStatus(
-          `${label} copy path set — ${v.messages.join("; ") || "ready"}. Press Create / refresh copies before Next.`,
+          `${label} copy path set — ${v.messages.join("; ") || "ready"}. Press Create copy before Next.`,
         );
       }
     }
@@ -2339,35 +2342,18 @@ function App() {
     else setBg2Check(v);
   }
 
-  function cloneTargetsNeedingRefresh(): string[] {
-    if (!config) return [];
-    const paths: string[] = [];
-    const cloneBgee = Boolean(
-      config.sources.bgee_original && config.sources.bgee_clone,
-    );
-    const cloneBg2ee = Boolean(
-      config.sources.bg2ee_original && config.sources.bg2ee_clone,
-    );
-    if (cloneBgee && isCloneGamePresent(bgeeCloneCheck)) {
-      const path =
-        bgeeCloneCheck?.path?.trim() || config.sources.bgee_clone?.trim();
-      if (path) paths.push(path);
-    }
-    if (cloneBg2ee && isCloneGamePresent(bg2CloneCheck)) {
-      const path =
-        bg2CloneCheck?.path?.trim() || config.sources.bg2ee_clone?.trim();
-      if (path) paths.push(path);
-    }
-    return paths;
+  function askToRefreshCopy(game: CopyGame, path: string) {
+    setCloneRefreshConfirm({ game, path, keepDownloads: true });
   }
 
-  function requestCreateOrRefreshCopies() {
-    const refreshPaths = cloneTargetsNeedingRefresh();
-    if (refreshPaths.length > 0) {
-      setCloneRefreshConfirm({ paths: refreshPaths });
+  function requestCreateOrRefreshCopy(game: CopyGame) {
+    const check = game === "BGEE" ? bgeeCloneCheck : bg2CloneCheck;
+    const path = check?.path?.trim();
+    if (path && isCloneGamePresent(check)) {
+      askToRefreshCopy(game, path);
       return;
     }
-    void runClone(false, false);
+    void runClone({ game });
   }
 
   function isRefuseOverwriteError(err: unknown): boolean {
@@ -2383,29 +2369,51 @@ function App() {
     return path || null;
   }
 
-  async function runClone(dryRun: boolean, overwrite: boolean) {
+  /** Copy one game, or preview both (`dryRun`, changes nothing). */
+  async function runClone(
+    job:
+      | { dryRun: true }
+      | {
+          dryRun?: false;
+          game: CopyGame;
+          /** Set when replacing an existing copy. */
+          refresh?: { keepDownloads: boolean };
+        },
+  ) {
     if (!config) return;
+    const dryRun = Boolean(job.dryRun);
+    const game = job.dryRun ? null : job.game;
+    const refresh = job.dryRun ? undefined : job.refresh;
+    const overwrite = Boolean(refresh);
+    const label = game ? COPY_GAME_LABEL[game] : "";
     setBusy(true);
     setStatus(
       dryRun
         ? "Previewing copy…"
         : overwrite
-          ? "Refreshing game copies…"
-          : "Copying game files…",
+          ? `Refreshing the ${label} copy…`
+          : `Copying the ${label} game files…`,
     );
     try {
       const [result, scan] = await invoke<[CloneResult, DestinationScan]>(
         "clone_profile",
         {
           sources: config.sources,
-          cloneBgee: Boolean(
-            config.sources.bgee_original && config.sources.bgee_clone,
-          ),
-          cloneBg2ee: Boolean(
-            config.sources.bg2ee_original && config.sources.bg2ee_clone,
-          ),
+          cloneBgee:
+            game === "BGEE" ||
+            (dryRun &&
+              Boolean(
+                config.sources.bgee_original && config.sources.bgee_clone,
+              )),
+          cloneBg2ee:
+            game === "BG2EE" ||
+            (dryRun &&
+              Boolean(
+                config.sources.bg2ee_original && config.sources.bg2ee_clone,
+              )),
           dryRun,
           overwrite,
+          keepDownloads: refresh?.keepDownloads ?? false,
         },
       );
       setCloneResult(result);
@@ -2422,36 +2430,35 @@ function App() {
       };
       setConfig(synced);
       if (!dryRun) {
+        setChangePlan(null);
         await revalidatePaths(synced);
+        await refreshSnapshots(
+          activeGame === "BGEE" ? scan.bgee?.path : scan.bg2ee?.path,
+        );
       }
       setStatus(
         dryRun
           ? `Preview OK (${result.notes.length} notes). Nothing was copied yet.`
           : overwrite
-            ? `Refresh finished: ${result.files_copied} files recopied from originals.`
-            : `Copy finished: ${result.files_copied} files. Next unlocks when both copies are present.`,
+            ? `${label} copy refreshed: ${result.files_copied} files recopied from the original.`
+            : `${label} copy finished: ${result.files_copied} files. Next unlocks when both copies are present.`,
       );
       await refreshLogs();
     } catch (e) {
       // Safety backstop: non-empty dest without overwrite → one confirm, then retry.
-      if (!dryRun && !overwrite && isRefuseOverwriteError(e)) {
-        const refused = pathFromRefuseOverwriteError(e);
-        const fallback = cloneTargetsNeedingRefresh();
-        const paths =
-          refused && !fallback.includes(refused)
-            ? [...fallback, refused]
-            : fallback.length > 0
-              ? fallback
-              : refused
-                ? [refused]
-                : ["(existing copy folder)"];
-        setCloneRefreshConfirm({ paths });
+      if (game && !overwrite && isRefuseOverwriteError(e)) {
+        askToRefreshCopy(
+          game,
+          pathFromRefuseOverwriteError(e) ?? "(existing copy folder)",
+        );
         setStatus(
           "Copy folder already has files. Confirm refresh to replace it from the original.",
           true,
         );
       } else {
         setStatus(String(e), true);
+        // The copy may have stopped halfway: show what is on disk now.
+        if (!dryRun) await revalidatePaths(config).catch(() => {});
       }
     } finally {
       setBusy(false);
@@ -3976,6 +3983,12 @@ function App() {
   const copiesValid = Boolean(bgeeCloneCheck?.ok && bg2CloneCheck?.ok);
   const bgeeCopyPresent = isCloneGamePresent(bgeeCloneCheck);
   const bg2CopyPresent = isCloneGamePresent(bg2CloneCheck);
+  const refreshSparesLibrary =
+    cloneRefreshConfirm !== null &&
+    libraryIsOutsideCopy(
+      config?.sources.mod_download_library,
+      cloneRefreshConfirm.path,
+    );
   const copiesPresent = bgeeCopyPresent && bg2CopyPresent;
   const pathsReady =
     pathsSet && originalsValid && copiesValid && copiesPresent;
@@ -4003,7 +4016,7 @@ function App() {
       );
     } else if (!bgeeCopyPresent) {
       parts.push(
-        "BG:EE copy not created yet — press Create / refresh copies (or pick an existing copy folder)",
+        "BG:EE copy not created yet — press Create copy next to it (or pick an existing copy folder)",
       );
     }
     if (!bg2CloneCheck?.ok) {
@@ -4012,7 +4025,7 @@ function App() {
       );
     } else if (!bg2CopyPresent) {
       parts.push(
-        "BG2:EE copy not created yet — press Create / refresh copies (or pick an existing copy folder)",
+        "BG2:EE copy not created yet — press Create copy next to it (or pick an existing copy folder)",
       );
     }
     return parts.length
@@ -4924,17 +4937,41 @@ function App() {
             aria-modal="true"
             aria-labelledby="clone-refresh-confirm-title"
           >
-            <h2 id="clone-refresh-confirm-title">Refresh existing copies?</h2>
+            <h2 id="clone-refresh-confirm-title">
+              Refresh the {COPY_GAME_LABEL[cloneRefreshConfirm.game]} copy?
+            </h2>
             <p className="hint">
-              These folders already have game copies. Confirming deletes
-              everything inside them and recopies from your originals. Installed
-              mods on those copies will be lost.
+              This empties the folder below and copies the game again from your
+              original. Mods installed on this copy and its snapshots will be
+              lost. The other game is not touched.
             </p>
             <ul className="confirm-mod-list">
-              {cloneRefreshConfirm.paths.map((path) => (
-                <li key={path}>{path}</li>
-              ))}
+              <li>{cloneRefreshConfirm.path}</li>
             </ul>
+            {refreshSparesLibrary ? (
+              <p className="hint">
+                Your downloaded mods are in the download library, outside this
+                copy, so they are kept.
+              </p>
+            ) : (
+              <label className="force-default-check">
+                <input
+                  type="checkbox"
+                  checked={cloneRefreshConfirm.keepDownloads}
+                  disabled={busy}
+                  onChange={(e) =>
+                    setCloneRefreshConfirm({
+                      ...cloneRefreshConfirm,
+                      keepDownloads: e.target.checked,
+                    })
+                  }
+                />
+                <span>
+                  Keep downloaded mods
+                  <InfoTip text="On: mods already downloaded into this copy stay, so a fresh installation does not download them again. Off: they are deleted too." />
+                </span>
+              </label>
+            )}
             <div className="modal-footer">
               <button
                 type="button"
@@ -4948,7 +4985,16 @@ function App() {
                 type="button"
                 className="danger"
                 disabled={busy}
-                onClick={() => void runClone(false, true)}
+                onClick={() =>
+                  void runClone({
+                    game: cloneRefreshConfirm.game,
+                    refresh: {
+                      keepDownloads:
+                        refreshSparesLibrary ||
+                        cloneRefreshConfirm.keepDownloads,
+                    },
+                  })
+                }
               >
                 Replace and refresh
               </button>
@@ -4982,8 +5028,8 @@ function App() {
           <h2>Modded copies</h2>
           <p className="hint">
             Pick a parent folder (e.g. F:\), an empty folder, or an existing
-            copy. Next stays disabled until Create / refresh copies finishes, or
-            you select an existing game copy.
+            copy. Next stays disabled until both copies are created, or you
+            select existing game copies.
           </p>
           <PathRow
             label="BG:EE copy"
@@ -4992,6 +5038,14 @@ function App() {
             onBrowse={() => void pickFolder("bgee_clone")}
             check={bgeeCloneCheck}
             clonePending={!bgeeCopyPresent}
+            copyAction={{
+              label: bgeeCopyPresent ? "Refresh copy" : "Create copy",
+              disabled:
+                busy ||
+                !config.sources.bgee_original ||
+                !config.sources.bgee_clone,
+              onClick: () => requestCreateOrRefreshCopy("BGEE"),
+            }}
           />
           <PathRow
             label="BG2:EE copy"
@@ -5000,6 +5054,14 @@ function App() {
             onBrowse={() => void pickFolder("bg2ee_clone")}
             check={bg2CloneCheck}
             clonePending={!bg2CopyPresent}
+            copyAction={{
+              label: bg2CopyPresent ? "Refresh copy" : "Create copy",
+              disabled:
+                busy ||
+                !config.sources.bg2ee_original ||
+                !config.sources.bg2ee_clone,
+              onClick: () => requestCreateOrRefreshCopy("BG2EE"),
+            }}
           />
 
           <p className="hint">
@@ -5016,19 +5078,10 @@ function App() {
               type="button"
               className="secondary"
               disabled={busy}
-              onClick={() => void runClone(true, false)}
+              onClick={() => void runClone({ dryRun: true })}
             >
               Preview copy
               <InfoTip text="Shows what would be copied without changing any files." />
-            </button>
-            <button
-              type="button"
-              className="primary"
-              disabled={busy}
-              onClick={() => requestCreateOrRefreshCopies()}
-            >
-              Create / refresh copies
-              <InfoTip text="Creates missing copies, or asks once before replacing an existing copy from the original (mods on that copy are lost)." />
             </button>
           </div>
 
@@ -6055,6 +6108,13 @@ function ConflictPanel({
   );
 }
 
+type CopyGame = "BGEE" | "BG2EE";
+
+const COPY_GAME_LABEL: Record<CopyGame, string> = {
+  BGEE: "BG:EE",
+  BG2EE: "BG2:EE",
+};
+
 /** True when the copy path is an on-disk EE game folder (created or identified). */
 function isCloneGamePresent(check: GameValidation | null | undefined): boolean {
   return Boolean(
@@ -6073,6 +6133,7 @@ function PathRow({
   onClear,
   check,
   clonePending,
+  copyAction,
 }: {
   label: string;
   tip?: string;
@@ -6081,8 +6142,10 @@ function PathRow({
   /** Optional Clear control (e.g. Mod download library → default cache). */
   onClear?: () => void;
   check?: GameValidation | null;
-  /** When true, an OK path still needs Create / refresh copies before Next. */
+  /** When true, an OK path still needs Create copy before Next. */
   clonePending?: boolean;
+  /** Create/refresh button for a modded copy. */
+  copyAction?: { label: string; disabled: boolean; onClick: () => void };
 }) {
   const pending = Boolean(check?.ok && clonePending);
   const checkClass = !check
@@ -6110,6 +6173,17 @@ function PathRow({
         <button type="button" onClick={onBrowse}>
           Browse…
         </button>
+        {copyAction && (
+          <button
+            type="button"
+            className="primary"
+            aria-label={`${copyAction.label}: ${label}`}
+            disabled={copyAction.disabled}
+            onClick={copyAction.onClick}
+          >
+            {copyAction.label}
+          </button>
+        )}
         {onClear && (
           <button type="button" className="secondary" onClick={onClear}>
             Clear

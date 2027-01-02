@@ -56,6 +56,9 @@ enum Commands {
         /// Replace an existing non-empty copy destination (destructive).
         #[arg(long, default_value_t = false)]
         overwrite: bool,
+        /// With --overwrite: keep downloaded mod archives inside the copy.
+        #[arg(long, default_value_t = false, requires = "overwrite")]
+        keep_downloads: bool,
     },
     /// Scan copy destinations for WeiDU.log / installed components.
     ScanDest {
@@ -176,6 +179,7 @@ fn run() -> bgmm_core::Result<()> {
             bg2ee_clone,
             dry_run,
             overwrite,
+            keep_downloads,
         } => {
             let sources = SourcePaths {
                 bgee_original,
@@ -190,6 +194,7 @@ fn run() -> bgmm_core::Result<()> {
                 sources,
                 dry_run,
                 overwrite,
+                keep_downloads,
             };
             let result = clone_games(&req, &logger, None)?;
             println!("{}", serde_json::to_string_pretty(&result)?);

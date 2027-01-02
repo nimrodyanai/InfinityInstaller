@@ -432,6 +432,7 @@ async fn clone_profile(
     clone_bg2ee: bool,
     dry_run: bool,
     overwrite: bool,
+    keep_downloads: bool,
 ) -> Result<(CloneResult, DestinationScan), String> {
     {
         let mut cfg = state.config.lock().map_err(|e| e.to_string())?;
@@ -444,6 +445,7 @@ async fn clone_profile(
         clone_bg2ee,
         dry_run,
         overwrite,
+        keep_downloads,
     };
     let logger = Arc::clone(&state.logger);
 
@@ -464,8 +466,8 @@ async fn clone_profile(
             resolved_sources.bg2ee_clone = Some(path.clone());
         }
         logger.info(&format!(
-            "clone_profile done dry_run={} overwrite={} files={}",
-            result.dry_run, req.overwrite, result.files_copied
+            "clone_profile done dry_run={} overwrite={} keep_downloads={} files={}",
+            result.dry_run, req.overwrite, req.keep_downloads, result.files_copied
         ));
         Ok::<_, String>((result, resolved_sources))
     })

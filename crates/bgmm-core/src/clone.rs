@@ -5,9 +5,11 @@ use std::time::Instant;
 
 use serde::{Deserialize, Serialize};
 
+use crate::download::{clone_downloads_dir, resolve_mod_downloads_dir};
 use crate::error::{BgmmError, Result};
 use crate::game::{
     assert_not_original, resolve_clone_target, validate_game_folder, GameId, SourcePaths,
+    CLONE_MARKER,
 };
 use crate::logging::Logger;
 
@@ -21,6 +23,10 @@ pub struct CloneRequest {
     /// UI must confirm before setting this; CLI uses `--overwrite`.
     #[serde(default)]
     pub overwrite: bool,
+    /// With `overwrite`: leave downloaded mod archives inside the copy in place,
+    /// so a fresh install does not have to download them again.
+    #[serde(default)]
+    pub keep_downloads: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -93,7 +99,7 @@ pub fn clone_games(
             ));
         }
         assert_not_original(&target, &request.sources)?;
-        prepare_clone_destination(&target, request.overwrite, request.dry_run, &mut notes)?;
+        prepare_clone_destination(&target, request, "BGEE", &mut notes)?;
         if request.dry_run {
             notes.push(format!(
                 "DRY RUN: would copy {} -> {}",
@@ -147,7 +153,7 @@ pub fn clone_games(
             ));
         }
         assert_not_original(&target, &request.sources)?;
-        prepare_clone_destination(&target, request.overwrite, request.dry_run, &mut notes)?;
+        prepare_clone_destination(&target, request, "BG2EE", &mut notes)?;
         if request.dry_run {
             notes.push(format!(
                 "DRY RUN: would copy {} -> {}",
@@ -191,7 +197,7 @@ pub fn clone_games(
 }
 
 fn write_clone_marker(clone_dir: &Path, game: &str) -> Result<()> {
-    let marker = clone_dir.join("bgmm-clone.json");
+    let marker = clone_dir.join(CLONE_MARKER);
     let body = serde_json::json!({
         "schema_version": 1,
         "created_by": "infinity-installer",
@@ -217,21 +223,22 @@ fn destination_is_non_empty(dest: &Path) -> bool {
 /// accidental Create cannot wipe an existing modded copy.
 fn prepare_clone_destination(
     dest: &Path,
-    overwrite: bool,
-    dry_run: bool,
+    request: &CloneRequest,
+    game: &str,
     notes: &mut Vec<String>,
 ) -> Result<()> {
     if !destination_is_non_empty(dest) {
-        if !dry_run && !dest.exists() {
+        if !request.dry_run {
             fs::create_dir_all(dest)?;
+            write_clone_marker(dest, game)?;
         }
         return Ok(());
     }
 
-    if !overwrite {
-        if dry_run {
+    if !request.overwrite {
+        if request.dry_run {
             notes.push(format!(
-                "WARNING: destination is not empty ({}); Create / refresh will ask before replacing it",
+                "WARNING: destination is not empty ({}); Refresh copy will ask before replacing it",
                 dest.display()
             ));
             return Ok(());
@@ -242,21 +249,84 @@ fn prepare_clone_destination(
         )));
     }
 
+    let mut keep = Vec::new();
+    if request.keep_downloads {
+        keep.push(clone_downloads_dir(dest));
+        // A download library may also sit inside the copy.
+        let library = resolve_mod_downloads_dir(dest, &request.sources);
+        if let Some(rel) = relative_inside(dest, &library) {
+            if rel.as_os_str().is_empty() {
+                return Err(BgmmError::msg(format!(
+                    "the mod download library is the copy folder itself ({}), so its downloads cannot be kept apart from the game files — choose another download library, or refresh without keeping downloads",
+                    dest.display()
+                )));
+            }
+            keep.push(dest.join(rel));
+        }
+    }
+
     notes.push(format!(
-        "refreshing existing copy at {} (folder contents will be replaced from the original)",
-        dest.display()
+        "refreshing existing copy at {} (folder contents will be replaced from the original{})",
+        dest.display(),
+        if request.keep_downloads {
+            "; downloaded mods are kept"
+        } else {
+            ""
+        }
     ));
-    if dry_run {
+    if request.dry_run {
         return Ok(());
     }
 
-    fs::remove_dir_all(dest).map_err(|e| {
+    // Mark first and keep the mark: if the refresh stops halfway, the folder is
+    // still recognized as this copy and not taken for a parent folder.
+    write_clone_marker(dest, game)?;
+    keep.push(dest.join(CLONE_MARKER));
+    clear_dir_except(dest, &keep).map_err(|e| {
         BgmmError::msg(format!(
             "failed to clear clone destination for refresh {}: {e}",
             dest.display()
         ))
-    })?;
-    fs::create_dir_all(dest)?;
+    })
+}
+
+/// `path` relative to `root` when it is `root` or lies inside it (ASCII case is
+/// ignored, as on Windows). Links are followed only if the plain paths differ.
+fn relative_inside(root: &Path, path: &Path) -> Option<PathBuf> {
+    fn strip(root: &Path, path: &Path) -> Option<PathBuf> {
+        let mut parts = path.components();
+        for want in root.components() {
+            if !parts.next()?.as_os_str().eq_ignore_ascii_case(want.as_os_str()) {
+                return None;
+            }
+        }
+        Some(parts.as_path().to_path_buf())
+    }
+    strip(root, path)
+        .or_else(|| strip(&fs::canonicalize(root).ok()?, &fs::canonicalize(path).ok()?))
+}
+
+/// Delete everything inside `dir` except the `keep` paths and the folders leading to them.
+fn clear_dir_except(dir: &Path, keep: &[PathBuf]) -> std::io::Result<()> {
+    for entry in fs::read_dir(dir)? {
+        let entry = entry?;
+        let path = entry.path();
+        let kept: Vec<PathBuf> = keep
+            .iter()
+            .filter_map(|k| relative_inside(&path, k))
+            .collect();
+        if kept.iter().any(|rel| rel.as_os_str().is_empty()) {
+            continue;
+        }
+        if !entry.file_type()?.is_dir() {
+            // A link to a folder is removed as a folder on Windows.
+            fs::remove_file(&path).or_else(|e| fs::remove_dir(&path).map_err(|_| e))?;
+        } else if kept.is_empty() {
+            fs::remove_dir_all(&path)?;
+        } else {
+            clear_dir_except(&path, keep)?;
+        }
+    }
     Ok(())
 }
 
@@ -371,6 +441,7 @@ mod tests {
             clone_bg2ee: false,
             dry_run: false,
             overwrite: false,
+            keep_downloads: false,
         };
         let result = clone_games(&req, &logger, None).unwrap();
         let clone_path = result.bgee_clone.unwrap();
@@ -414,6 +485,7 @@ mod tests {
             clone_bg2ee: true,
             dry_run: false,
             overwrite: false,
+            keep_downloads: false,
         };
         let result = clone_games(&req, &logger, None).unwrap();
         let clone_path = result.bg2ee_clone.unwrap();
@@ -449,6 +521,7 @@ mod tests {
             clone_bg2ee: false,
             dry_run: true,
             overwrite: false,
+            keep_downloads: false,
         };
         let err = clone_games(&req, &logger, None).unwrap_err();
         assert!(matches!(err, BgmmError::WouldMutateOriginal(_)));
@@ -480,6 +553,7 @@ mod tests {
             clone_bg2ee: false,
             dry_run: false,
             overwrite: false,
+            keep_downloads: false,
         };
         let err = clone_games(&req, &logger, None).unwrap_err();
         let msg = err.to_string();
@@ -523,6 +597,7 @@ mod tests {
             clone_bg2ee: false,
             dry_run: false,
             overwrite: true,
+            keep_downloads: false,
         };
         let result = clone_games(&req, &logger, None).unwrap();
         let clone_path = result.bgee_clone.unwrap();
@@ -565,6 +640,7 @@ mod tests {
             clone_bg2ee: false,
             dry_run: true,
             overwrite: true,
+            keep_downloads: false,
         };
         let result = clone_games(&req, &logger, None).unwrap();
         assert!(result.dry_run);
@@ -604,6 +680,7 @@ mod tests {
             clone_bg2ee: false,
             dry_run: true,
             overwrite: false,
+            keep_downloads: false,
         };
         let result = clone_games(&req, &logger, None).unwrap();
         assert!(result
@@ -612,6 +689,106 @@ mod tests {
             .any(|n| n.contains("destination is not empty")));
         assert!(clone.join("chitin.key").is_file());
 
+        let _ = fs::remove_dir_all(base);
+    }
+
+    /// Refreshes a modded copy; returns (base, copy folder, result).
+    fn refresh(
+        keep_downloads: bool,
+        library_in_copy: Option<&str>,
+    ) -> (PathBuf, PathBuf, Result<CloneResult>) {
+        let base = temp_dir().join(format!("bgmm-clone-keep-{}", uuid::Uuid::new_v4()));
+        let original = base.join("original-bg2ee");
+        let clone = base.join("copy-bg2ee");
+        let other = base.join("copy-bgee");
+        for dir in [&original, &clone, &other] {
+            fake_game(dir);
+        }
+        fs::create_dir_all(clone.join("mods-download")).unwrap();
+        fs::write(clone.join("mods-download/a.zip"), b"zip").unwrap();
+        fs::create_dir_all(clone.join("extra/Library")).unwrap();
+        fs::write(clone.join("extra/Library/b.zip"), b"zip").unwrap();
+        fs::write(clone.join("extra/junk.txt"), b"junk").unwrap();
+        fs::create_dir_all(clone.join("override")).unwrap();
+        fs::write(clone.join("override/mod.2da"), b"mod").unwrap();
+        fs::write(clone.join("weidu.log"), b"old-mods").unwrap();
+        fs::write(other.join("weidu.log"), b"other-mods").unwrap();
+
+        let paths = PortablePaths::resolve(Some(base.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = Logger::open(&paths).unwrap();
+        let req = CloneRequest {
+            sources: SourcePaths {
+                bgee_original: None,
+                bg2ee_original: Some(original),
+                bgee_clone: Some(other.clone()),
+                bg2ee_clone: Some(clone.clone()),
+                mod_download_library: library_in_copy.map(|rel| clone.join(rel)),
+            },
+            clone_bgee: false,
+            clone_bg2ee: true,
+            dry_run: false,
+            overwrite: true,
+            keep_downloads,
+        };
+        let result = clone_games(&req, &logger, None);
+        assert!(
+            other.join("weidu.log").is_file(),
+            "the other game's copy must not be touched"
+        );
+        (base, clone, result)
+    }
+
+    #[test]
+    fn refresh_can_keep_downloaded_mods() {
+        let (base, clone, result) = refresh(true, None);
+        result.unwrap();
+        assert!(clone.join("mods-download/a.zip").is_file());
+        assert!(clone.join("chitin.key").is_file());
+        for gone in ["weidu.log", "override", "extra"] {
+            assert!(!clone.join(gone).exists(), "{gone} must be gone");
+        }
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn refresh_without_keeping_deletes_downloaded_mods() {
+        let (base, clone, result) = refresh(false, None);
+        result.unwrap();
+        assert!(!clone.join("mods-download").exists());
+        assert!(clone.join("chitin.key").is_file());
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn refresh_keeps_a_download_library_inside_the_copy() {
+        // Windows paths may differ in case from what is on disk.
+        let (base, clone, result) = refresh(true, Some("Extra/library"));
+        result.unwrap();
+        assert!(clone.join("extra/Library/b.zip").is_file());
+        assert!(!clone.join("extra/junk.txt").exists());
+        assert!(!clone.join("weidu.log").exists());
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn refresh_refuses_to_keep_a_library_that_is_the_copy_itself() {
+        let (base, clone, result) = refresh(true, Some(""));
+        assert!(result.unwrap_err().to_string().contains("copy folder itself"));
+        assert!(clone.join("weidu.log").is_file(), "nothing may be deleted");
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn half_finished_copy_is_not_taken_for_a_parent_folder() {
+        let base = temp_dir().join(format!("bgmm-clone-half-{}", uuid::Uuid::new_v4()));
+        let original = base.join("original-bgee");
+        let clone = base.join("copy-bgee");
+        fake_game(&original);
+        fs::create_dir_all(clone.join("mods-download")).unwrap();
+        write_clone_marker(&clone, "BGEE").unwrap();
+        let target = resolve_clone_target(&clone, Some(&original), GameId::Bgee).unwrap();
+        assert_eq!(target, clone);
         let _ = fs::remove_dir_all(base);
     }
 }
