@@ -1,5 +1,5 @@
 {
-  "_rules_count": 548,
+  "_rules_count": 550,
   "canonical_phase_order_example": [
     "dlcmerger",
     "eefixpack",
@@ -43893,7 +43893,7 @@
         "homepage": "https://forums.beamdog.com/discussion/42429/full-plate-and-packing-steel-a-total-conversion-of-the-armour-system-updated-for-bg-ee-and-bg2-ee"
       },
       "name": "Full Plate and Packing Steel",
-      "notes": "darley's update for BG:EE and BG2:EE, linked from the Beamdog forum thread. MediaFire gives a new download link on every visit, so this pins the file page and the installer reads the link from it. The author does not mention EET. Component 1 refuses to install next to the armour components of Refinements (70-75) or Item Revisions (6-9).",
+      "notes": "darley's update for BG:EE and BG2:EE, linked from the Beamdog forum thread. MediaFire gives a new download link on every visit, so this pins the file page and the installer reads the link from it. The author does not mention EET. Component 1 refuses to install next to the armour components of Refinements (70-75) or Item Revisions (6-9), so the rules make them exclusive.",
       "primary_category": "rules_tweaks",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
@@ -70919,61 +70919,71 @@
           "designated": 101,
           "name": {
             "en": "Fighter HLAs"
-          }
+          },
+          "never_default": true
         },
         {
           "designated": 102,
           "name": {
             "en": "Barbarian HLAs"
-          }
+          },
+          "never_default": true
         },
         {
           "designated": 103,
           "name": {
             "en": "Ranger HLAs"
-          }
+          },
+          "never_default": true
         },
         {
           "designated": 104,
           "name": {
             "en": "Paladin HLAs"
-          }
+          },
+          "never_default": true
         },
         {
           "designated": 105,
           "name": {
             "en": "Cleric HLAs"
-          }
+          },
+          "never_default": true
         },
         {
           "designated": 106,
           "name": {
             "en": "Druid HLAs"
-          }
+          },
+          "never_default": true
         },
         {
           "designated": 107,
           "name": {
             "en": "Monk HLAs"
-          }
+          },
+          "never_default": true
         },
         {
           "designated": 108,
           "name": {
             "en": "Wizard HLAs"
-          }
+          },
+          "never_default": true
         },
         {
           "designated": 109,
           "name": {
             "en": "Bard HLAs"
-          }
+          },
+          "never_default": true
         },
         {
           "designated": 110,
           "name": {
             "en": "Thief HLAs"
-          }
+          },
+          "never_default": true
         },
         {
           "choice_group": {
@@ -71079,7 +71089,8 @@
           "group": "Revised Armors & Shields",
           "name": {
             "en": "Update the descriptions only in YOUR_LANGUAGE"
-          }
+          },
+          "never_default": true
         },
         {
           "choice_group": {
@@ -71090,7 +71101,8 @@
           "group": "Revised Armors & Shields",
           "name": {
             "en": "Update the descriptions in YOUR_LANGUAGE or, if missing, in English"
-          }
+          },
+          "never_default": true
         },
         {
           "choice_group": {
@@ -71101,7 +71113,8 @@
           "group": "Revised Armors & Shields",
           "name": {
             "en": "No description update at all."
-          }
+          },
+          "never_default": true
         },
         {
           "choice_group": {
@@ -107920,6 +107933,34 @@
         },
         "severity": "hard",
         "source": "catalog"
+      },
+      {
+        "id": "conf-item_rev-fullplate",
+        "kind": "conflicts",
+        "left": {
+          "mod_id": "item_rev"
+        },
+        "preferred": "left",
+        "reason": "Full Plate and Packing Steel refuses to install its armour system next to Item Revisions' armour changes; pick one.",
+        "right": {
+          "mod_id": "fullplate"
+        },
+        "severity": "hard",
+        "source": "tp2"
+      },
+      {
+        "id": "conf-refinements-fullplate",
+        "kind": "conflicts",
+        "left": {
+          "mod_id": "refinements"
+        },
+        "preferred": "left",
+        "reason": "Full Plate and Packing Steel refuses to install its armour system next to Refinements' Revised Armors & Shields; pick one.",
+        "right": {
+          "mod_id": "fullplate"
+        },
+        "severity": "hard",
+        "source": "tp2"
       },
       {
         "id": "conf-leui-bg1-sod",

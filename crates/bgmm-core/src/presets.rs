@@ -802,6 +802,21 @@ mod tests {
     }
 
     #[test]
+    fn full_plate_conflicts_with_the_other_armour_systems() {
+        for other in ["item_rev", "refinements"] {
+            let both = [other.to_string(), "fullplate".to_string()];
+            let result = analyze_selection(&both, &[], Some("BG2EE"), &[]).unwrap();
+            assert!(result.hard_blocking, "{other} + fullplate must ask for a choice");
+            let hit = &result.hard_conflicts[0];
+            assert_eq!(hit.preferred.as_deref(), Some("left"));
+            assert_eq!(hit.left_mod, other);
+        }
+        let maximum = sanitize_maximum_preset("EET").unwrap();
+        assert!(maximum.iter().any(|id| id == "item_rev"));
+        assert!(!maximum.iter().any(|id| id == "fullplate"));
+    }
+
+    #[test]
     fn ppk_is_never_offered_or_preset() {
         let bundle = CatalogBundle::load_embedded().unwrap();
         assert!(!bundle.has_mod_id("ppk"), "ppk (clobbers STATDESC.2DA) is excluded");

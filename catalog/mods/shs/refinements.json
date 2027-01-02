@@ -118,61 +118,71 @@
       "designated": 101,
       "name": {
         "en": "Fighter HLAs"
-      }
+      },
+      "never_default": true
     },
     {
       "designated": 102,
       "name": {
         "en": "Barbarian HLAs"
-      }
+      },
+      "never_default": true
     },
     {
       "designated": 103,
       "name": {
         "en": "Ranger HLAs"
-      }
+      },
+      "never_default": true
     },
     {
       "designated": 104,
       "name": {
         "en": "Paladin HLAs"
-      }
+      },
+      "never_default": true
     },
     {
       "designated": 105,
       "name": {
         "en": "Cleric HLAs"
-      }
+      },
+      "never_default": true
     },
     {
       "designated": 106,
       "name": {
         "en": "Druid HLAs"
-      }
+      },
+      "never_default": true
     },
     {
       "designated": 107,
       "name": {
         "en": "Monk HLAs"
-      }
+      },
+      "never_default": true
     },
     {
       "designated": 108,
       "name": {
         "en": "Wizard HLAs"
-      }
+      },
+      "never_default": true
     },
     {
       "designated": 109,
       "name": {
         "en": "Bard HLAs"
-      }
+      },
+      "never_default": true
     },
     {
       "designated": 110,
       "name": {
         "en": "Thief HLAs"
-      }
+      },
+      "never_default": true
     },
     {
       "designated": 20,
@@ -278,7 +288,8 @@
         "group_id": "sub-4",
         "mode": "at_most_one"
       },
-      "group": "Revised Armors & Shields"
+      "group": "Revised Armors & Shields",
+      "never_default": true
     },
     {
       "designated": 71,
@@ -289,7 +300,8 @@
         "group_id": "sub-4",
         "mode": "at_most_one"
       },
-      "group": "Revised Armors & Shields"
+      "group": "Revised Armors & Shields",
+      "never_default": true
     },
     {
       "designated": 72,
@@ -300,7 +312,8 @@
         "group_id": "sub-4",
         "mode": "at_most_one"
       },
-      "group": "Revised Armors & Shields"
+      "group": "Revised Armors & Shields",
+      "never_default": true
     },
     {
       "designated": 73,

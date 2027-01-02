@@ -7070,6 +7070,34 @@
       "source": "catalog"
     },
     {
+      "id": "conf-item_rev-fullplate",
+      "kind": "conflicts",
+      "severity": "hard",
+      "left": {
+        "mod_id": "item_rev"
+      },
+      "right": {
+        "mod_id": "fullplate"
+      },
+      "preferred": "left",
+      "reason": "Full Plate and Packing Steel refuses to install its armour system next to Item Revisions' armour changes; pick one.",
+      "source": "tp2"
+    },
+    {
+      "id": "conf-refinements-fullplate",
+      "kind": "conflicts",
+      "severity": "hard",
+      "left": {
+        "mod_id": "refinements"
+      },
+      "right": {
+        "mod_id": "fullplate"
+      },
+      "preferred": "left",
+      "reason": "Full Plate and Packing Steel refuses to install its armour system next to Refinements' Revised Armors & Shields; pick one.",
+      "source": "tp2"
+    },
+    {
       "id": "conf-leui-bg1-sod",
       "kind": "conflicts",
       "severity": "hard",

@@ -70,5 +70,5 @@
   ],
   "review_status": "catalog_reviewed",
   "tested_eet_version": "v15.0",
-  "notes": "darley's update for BG:EE and BG2:EE, linked from the Beamdog forum thread. MediaFire gives a new download link on every visit, so this pins the file page and the installer reads the link from it. The author does not mention EET. Component 1 refuses to install next to the armour components of Refinements (70-75) or Item Revisions (6-9)."
+  "notes": "darley's update for BG:EE and BG2:EE, linked from the Beamdog forum thread. MediaFire gives a new download link on every visit, so this pins the file page and the installer reads the link from it. The author does not mention EET. Component 1 refuses to install next to the armour components of Refinements (70-75) or Item Revisions (6-9), so the rules make them exclusive."
 }
