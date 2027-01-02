@@ -789,8 +789,40 @@ mod tests {
         }
     }
 
+    /// Mods that run iconv.exe from their own folder on Windows (WeiDU HANDLE_CHARSETS).
+    /// Their lin- archives leave it out and the install fails with "iconv could not be
+    /// found". Keep in sync with scripts/check_windows_exe_pins.py.
+    const NEEDS_WINDOWS_TOOLS: &[&str] = &["angelo", "c4improvedkits", "haldamir", "npctweak"];
+
+    #[test]
+    fn mods_needing_iconv_use_the_windows_package() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        for id in NEEDS_WINDOWS_TOOLS {
+            let entry = bundle
+                .mods
+                .iter()
+                .find(|m| m.get("id").and_then(|v| v.as_str()) == Some(*id))
+                .unwrap_or_else(|| panic!("{id} must be in the embedded catalog"));
+            let archives_for = |platform: &str| -> Vec<String> {
+                entry["sources"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .filter(|s| {
+                        s["platform_filter"]
+                            .as_array()
+                            .is_some_and(|a| a.iter().any(|p| p == platform))
+                    })
+                    .map(|s| s["archive_type"].as_str().unwrap_or("").to_string())
+                    .collect()
+            };
+            assert_eq!(archives_for("windows"), ["sfx_exe"], "{id}");
+            assert!(!archives_for("linux").contains(&"sfx_exe".to_string()), "{id}");
+        }
+    }
+
     /// Bulk PE re-pin regression: when a mod has an extractable lin-/linux archive,
-    /// Windows must not still pin a .exe / sfx_exe.
+    /// Windows must not still pin a .exe / sfx_exe, unless it needs the Windows tools.
     #[test]
     fn embedded_windows_exe_not_kept_when_lin_or_linux_archive_exists() {
         let bundle = CatalogBundle::load_embedded().unwrap();
@@ -799,6 +831,9 @@ mod tests {
             let Some(id) = mod_entry.get("id").and_then(|v| v.as_str()) else {
                 continue;
             };
+            if NEEDS_WINDOWS_TOOLS.contains(&id) {
+                continue;
+            }
             let Some(sources) = mod_entry.get("sources").and_then(|v| v.as_array()) else {
                 continue;
             };
