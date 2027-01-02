@@ -4,6 +4,7 @@ use bgmm_core::catalog::{CatalogBundle, CatalogFilter};
 use bgmm_core::clone::{clone_games, CloneRequest};
 use bgmm_core::config::AppConfig;
 use bgmm_core::detect::detect_installs;
+use bgmm_core::force_defaults::ForceDefaults;
 use bgmm_core::game::{validate_game_folder, GameId, SourcePaths};
 use bgmm_core::logging::Logger;
 use bgmm_core::paths::PortablePaths;
@@ -289,10 +290,12 @@ fn run() -> bgmm_core::Result<()> {
                 .map(|c| c.preferred_install_language)
                 .unwrap_or_else(|_| "en".into());
             let cfg = AppConfig::load(&paths).ok();
-            let force_defaults = cfg
+            let force_defaults: ForceDefaults = cfg
                 .as_ref()
-                .map(|c| c.force_defaults())
-                .unwrap_or(true.into());
+                // No way to answer questions here, so leave out components that ask.
+                .map(|c| c.force_default_selections)
+                .unwrap_or(true)
+                .into();
             let skip_errored = cfg.as_ref().map(|c| c.skip_errored_mods).unwrap_or(false);
             let result = install_mods(
                 &paths,

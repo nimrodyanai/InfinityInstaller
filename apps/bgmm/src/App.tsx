@@ -21,8 +21,6 @@ import {
 } from "./weiduPrompt";
 import {
   FORCE_DEFAULTS_GENERIC_NOTE,
-  INCLUDE_PROMPTING_LABEL,
-  INCLUDE_PROMPTING_TIP,
   noticeSections,
   noticeSummary,
   startNoticeHost,
@@ -56,6 +54,12 @@ import {
   mapRestackProgressLine,
   modsAfterUninstallTargets,
 } from "./uninstallRestack";
+import {
+  EXCLUDE_PROMPTING_LABEL,
+  EXCLUDE_PROMPTING_TIP,
+  listedWithoutPrompting,
+  withoutPrompting,
+} from "./excludePrompting";
 import { installedTicksOnly, ticksForFolder, withSelection } from "./logTicks";
 import {
   buildFailureReportPayload,
@@ -121,12 +125,13 @@ interface AppConfig {
   log_ticked_path?: string | null;
   /** "Save my selection": open with the saved ticks, not just the installed mods. */
   save_selection?: boolean;
+  /** "Exclude mods that require user input": hide and unselect mods that ask questions. */
+  exclude_prompting_mods?: boolean;
   active_clone_game?: string | null;
   preferred_install_language?: string;
   /** Checked = --force-install-list with catalog/WeiDU defaults. */
   force_default_selections?: boolean;
   /** Checked = auto Skip mod on mod-level install failures and continue. */
-  include_prompting_mods?: boolean;
   skip_errored_mods?: boolean;
   /** Max Active-copy snapshots retained (oldest pruned). */
   snapshot_retention?: number;
@@ -248,6 +253,8 @@ interface ModSummary {
   supported_games: string[];
   summary: string;
   review_status?: string;
+  /** Installing it pauses on a question. */
+  asks_input: boolean;
 }
 
 interface InstallLanguageOption {
@@ -1111,6 +1118,8 @@ function App() {
   const [mods, setMods] = useState<ModSummary[]>([]);
   /** All catalog ids (unfiltered) — used to seed only reviewed installed mods. */
   const [catalogIds, setCatalogIds] = useState<Set<string>>(new Set());
+  /** Catalog ids of mods whose install pauses on a question. */
+  const [promptingIds, setPromptingIds] = useState<Set<string>>(new Set());
   const [modNames, setModNames] = useState<Map<string, string>>(new Map());
   /** Briefly highlight / scroll to a mod row after resolving requires/conflicts. */
   const [focusModId, setFocusModId] = useState<string | null>(null);
@@ -1266,29 +1275,38 @@ function App() {
     [activeScan],
   );
   const installedModCount = installedModIds.size;
+  const excludePrompting = config?.exclude_prompting_mods ?? false;
+  /** Rows after the "Exclude mods that require user input" checkbox. */
+  const listedMods = useMemo(
+    () =>
+      excludePrompting
+        ? listedWithoutPrompting(mods, installedModIds, selected)
+        : mods,
+    [mods, excludePrompting, installedModIds, selected],
+  );
   /** Counts for Catalog view checkboxes — same buckets as `visibleMods` filters. */
   const installedViewCount = useMemo(
-    () => mods.reduce((n, m) => n + (installedModIds.has(m.id) ? 1 : 0), 0),
-    [mods, installedModIds],
+    () => listedMods.reduce((n, m) => n + (installedModIds.has(m.id) ? 1 : 0), 0),
+    [listedMods, installedModIds],
   );
   const selectedViewCount = useMemo(
-    () => mods.reduce((n, m) => n + (selected.has(m.id) ? 1 : 0), 0),
-    [mods, selected],
+    () => listedMods.reduce((n, m) => n + (selected.has(m.id) ? 1 : 0), 0),
+    [listedMods, selected],
   );
-  const unselectedViewCount = mods.length - selectedViewCount;
+  const unselectedViewCount = listedMods.length - selectedViewCount;
 
   const visibleMods = useMemo(() => {
     if (viewFilter === "installed") {
-      return mods.filter((m) => installedModIds.has(m.id));
+      return listedMods.filter((m) => installedModIds.has(m.id));
     }
     if (viewFilter === "selected") {
-      return mods.filter((m) => selected.has(m.id));
+      return listedMods.filter((m) => selected.has(m.id));
     }
     if (viewFilter === "unselected") {
-      return mods.filter((m) => !selected.has(m.id));
+      return listedMods.filter((m) => !selected.has(m.id));
     }
-    return mods;
-  }, [mods, viewFilter, installedModIds, selected]);
+    return listedMods;
+  }, [listedMods, viewFilter, installedModIds, selected]);
 
   /** Hard conflicts keyed by mod id for inline list messaging. */
   const hardConflictsByMod = useMemo(() => {
@@ -1585,12 +1603,19 @@ function App() {
     if (catalogIds.size === 0) return;
     if (seededScanPath.current === activeScan.path) return;
     seededScanPath.current = activeScan.path;
-    const next = ticksForFolder(
-      config,
-      activeScan.path,
-      catalogInstalledIds(activeScan),
-      catalogIds,
-    );
+    const installed = catalogInstalledIds(activeScan);
+    let next = ticksForFolder(config, activeScan.path, installed, catalogIds);
+    if (next.exclude_prompting_mods) {
+      // A mod that asks for input may be ticked only because the previous copy has it.
+      const allowed = withoutPrompting(
+        next.selected_mod_ids,
+        promptingIds,
+        installed,
+      );
+      if (allowed.length !== next.selected_mod_ids.length) {
+        next = withSelection(next, allowed);
+      }
+    }
     if (next === config) return;
     void persistConfig(next, { reseeding: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1761,6 +1786,9 @@ function App() {
       ]);
       setInfo(appInfo);
       setCatalogIds(new Set(allForIds.map((m) => m.id)));
+      setPromptingIds(
+        new Set(allForIds.filter((m) => m.asks_input).map((m) => m.id)),
+      );
       setModNames(new Map(allForIds.map((m) => [m.id, m.name])));
       const startScan = active === "BGEE" ? scan.bgee : scan.bg2ee;
       const visibleIds = new Set(visible.map((m) => m.id));
@@ -2431,7 +2459,6 @@ function App() {
   }
 
   const forceDefaultsOn = config?.force_default_selections ?? true;
-  const includePrompting = config?.include_prompting_mods ?? false;
   const startNoticeModIds = (() => {
     if (!installWizard) return [] as string[];
     const hasKept = keptInstalledModIds().length > 0;
@@ -2466,7 +2493,6 @@ function App() {
     let cancelled = false;
     invoke<ForceDefaultsNotice>("force_defaults_notice", {
       modIds: startNoticeKey.split("\n"),
-      includePrompting,
     })
       .then((n) => {
         if (!cancelled) setStartNotice(n);
@@ -2477,7 +2503,7 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, [startNoticeKey, includePrompting]);
+  }, [startNoticeKey]);
 
   function renderForceDefaultsNotice() {
     if (!startNoticeKey) return null;
@@ -2521,10 +2547,25 @@ function App() {
       setActivePresetId("none");
       return;
     }
-    if (!sameIdSet(selected, preset.mod_ids)) {
+    if (!sameIdSet(selected, presetModIds(preset.mod_ids))) {
       setActivePresetId("none");
     }
-  }, [selected, activePresetId, facets?.presets]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    selected,
+    activePresetId,
+    facets?.presets,
+    excludePrompting,
+    promptingIds,
+    installedModIds,
+  ]);
+
+  /** What a mega-mod ticks, given "Exclude mods that require user input". */
+  function presetModIds(ids: string[]): string[] {
+    return excludePrompting
+      ? withoutPrompting(ids, promptingIds, installedModIds)
+      : [...ids];
+  }
 
   async function applyMegaPreset(presetId: string) {
     if (!config) return;
@@ -2543,9 +2584,10 @@ function App() {
     setBusy(true);
     setStatus(`Applying ${preset.label}…`);
     try {
-      await applySelection([...preset.mod_ids], { chosenByUser: true });
+      const ids = presetModIds(preset.mod_ids);
+      await applySelection(ids, { chosenByUser: true });
       setStatus(
-        `Applied ${preset.label} (${preset.mod_ids.length} catalog mods). Customize checkboxes as needed.`,
+        `Applied ${preset.label} (${ids.length} catalog mods). Customize checkboxes as needed.`,
       );
     } catch (e) {
       setActivePresetId("none");
@@ -2574,6 +2616,30 @@ function App() {
     if (!config) return;
     try {
       await persistConfig({ ...config, save_selection: next });
+    } catch (e) {
+      setStatus(String(e), true);
+    }
+  }
+
+  async function setExcludePrompting(next: boolean) {
+    if (!config) return;
+    const ids = next
+      ? withoutPrompting(config.selected_mod_ids, promptingIds, installedModIds)
+      : config.selected_mod_ids;
+    const dropped = config.selected_mod_ids.length - ids.length;
+    // A missing folder hides what is installed: tick its mods again once it is back.
+    if (dropped > 0 && !activeScan?.exists) seededScanPath.current = null;
+    try {
+      if (dropped > 0) setConflictDecisions([]);
+      await persistConfig(
+        { ...withSelection(config, ids), exclude_prompting_mods: next },
+        { reseeding: true },
+      );
+      if (dropped > 0) {
+        setStatus(
+          `Unselected ${dropped} mod${dropped === 1 ? "" : "s"} that require${dropped === 1 ? "s" : ""} user input.`,
+        );
+      }
     } catch (e) {
       setStatus(String(e), true);
     }
@@ -2818,7 +2884,6 @@ function App() {
         {
           modIds,
           forceDefaults: config?.force_default_selections ?? true,
-          includePrompting: config?.include_prompting_mods ?? false,
         },
       );
       for (const row of weights) {
@@ -5218,18 +5283,32 @@ function App() {
               Unselect all
             </button>
           </div>
-          <label className="force-default-check">
-            <input
-              type="checkbox"
-              checked={config?.save_selection ?? false}
-              disabled={busy || !config}
-              onChange={(e) => void setSaveSelection(e.target.checked)}
-            />
-            <span>
-              Save my selection
-              <InfoTip text="On: your selected mods are still selected the next time you open the installer, together with the installed ones. Off: it opens with only the installed mods selected." />
-            </span>
-          </label>
+          <div className="catalog-options">
+            <label className="force-default-check">
+              <input
+                type="checkbox"
+                checked={config?.save_selection ?? false}
+                disabled={busy || !config}
+                onChange={(e) => void setSaveSelection(e.target.checked)}
+              />
+              <span>
+                Save my selection
+                <InfoTip text="On: your selected mods are still selected the next time you open the installer, together with the installed ones. Off: it opens with only the installed mods selected." />
+              </span>
+            </label>
+            <label className="force-default-check">
+              <input
+                type="checkbox"
+                checked={excludePrompting}
+                disabled={busy || !config}
+                onChange={(e) => void setExcludePrompting(e.target.checked)}
+              />
+              <span>
+                {EXCLUDE_PROMPTING_LABEL}
+                <InfoTip text={EXCLUDE_PROMPTING_TIP} />
+              </span>
+            </label>
+          </div>
           {activePresetId !== "none" && (
             <p className="hint">
               {(facets?.presets ?? []).find((p) => p.id === activePresetId)
@@ -5552,25 +5631,6 @@ function App() {
             <span>
               Force Default Selections
               <InfoTip text="Force-installs each mod's catalog defaults: INSTALL_BY_DEFAULT components, one option per exclusive group, and remaining independent components. Deprecated stubs are skipped. Uncheck this box to choose components yourself." />
-            </span>
-          </label>
-
-          <label className="force-default-check">
-            <input
-              type="checkbox"
-              checked={config.include_prompting_mods ?? false}
-              disabled={busy || !(config.force_default_selections ?? true)}
-              onChange={(e) => {
-                const next = {
-                  ...config,
-                  include_prompting_mods: e.target.checked,
-                };
-                void persistConfig(next);
-              }}
-            />
-            <span>
-              {INCLUDE_PROMPTING_LABEL}
-              <InfoTip text={INCLUDE_PROMPTING_TIP} />
             </span>
           </label>
 

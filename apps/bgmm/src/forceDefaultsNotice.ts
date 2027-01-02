@@ -7,7 +7,7 @@ export interface ForceDefaultsNoticeMod {
 }
 
 export interface ForceDefaultsNotice {
-  /** "Include mods that ask questions" is on: these will pause the install with a question. */
+  /** These will pause the install with a question. */
   asks: ForceDefaultsNoticeMod[];
   /** No component can be picked by default, so the mod is not installed at all. */
   skipped: ForceDefaultsNoticeMod[];
@@ -19,10 +19,6 @@ export interface ForceDefaultsNotice {
 
 export const FORCE_DEFAULTS_GENERIC_NOTE =
   "Force Default Selections is on. Some mods may not have a default and can ask for manual input during installation. If that happens, a prompt will appear and you can answer it, use the neutral value, or abort.";
-
-export const INCLUDE_PROMPTING_LABEL = "Include mods that ask questions";
-export const INCLUDE_PROMPTING_TIP =
-  "Selecting this option will include mods that require user input during installation. The installation will pause until a response is provided.";
 
 export interface ForceDefaultsNoticeSection {
   key: keyof ForceDefaultsNotice;

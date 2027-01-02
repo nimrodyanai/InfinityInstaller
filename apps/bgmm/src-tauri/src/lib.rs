@@ -532,12 +532,11 @@ struct RunComponentWeight {
 fn install_run_component_weights(
     mod_ids: Vec<String>,
     force_defaults: Option<bool>,
-    include_prompting: Option<bool>,
 ) -> Result<Vec<RunComponentWeight>, String> {
     let bundle = CatalogBundle::load_embedded().map_err(map_err)?;
     let force = ForceDefaults::from_settings(
         force_defaults.unwrap_or(true),
-        include_prompting.unwrap_or(false),
+        true,
     );
     Ok(mod_ids
         .into_iter()
@@ -665,12 +664,9 @@ fn request_install_abort(state: State<'_, AppState>) -> Result<(), String> {
 
 /// Mods Force Default Selections skips, trims or cannot vouch for, for the start-install notice.
 #[tauri::command]
-fn force_defaults_notice(
-    mod_ids: Vec<String>,
-    include_prompting: Option<bool>,
-) -> Result<ForceDefaultsNotice, String> {
+fn force_defaults_notice(mod_ids: Vec<String>) -> Result<ForceDefaultsNotice, String> {
     let bundle = CatalogBundle::load_embedded().map_err(map_err)?;
-    Ok(bundle.force_defaults_notice(&mod_ids, include_prompting.unwrap_or(false)))
+    Ok(bundle.force_defaults_notice(&mod_ids, true))
 }
 
 /// Prompt dialog state for a UI that (re)loaded after the event fired.

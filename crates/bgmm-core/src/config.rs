@@ -35,10 +35,11 @@ pub struct AppConfig {
     /// components; deprecated skipped). When false, WeiDU runs interactively (answers via Logs UI).
     #[serde(default = "default_force_default_selections")]
     pub force_default_selections: bool,
-    /// With Force Default Selections on, also install components that read input. WeiDU
-    /// then pauses at each question until the user answers. Off by default.
+    /// "Exclude mods that require user input": the Catalog hides and unselects mods whose
+    /// install pauses on a question. Off by default. It limits what can be selected, not
+    /// how a selected mod installs.
     #[serde(default)]
-    pub include_prompting_mods: bool,
+    pub exclude_prompting_mods: bool,
     /// When true, a mod-level install failure auto-chooses Skip mod and continues.
     /// Installer-level stops (missing WeiDU, lost Active copy, disk, Abort) still pause.
     #[serde(default = "default_skip_errored_mods")]
@@ -76,7 +77,7 @@ impl Default for AppConfig {
             active_clone_game: Some("BG2EE".into()),
             preferred_install_language: default_preferred_install_language(),
             force_default_selections: default_force_default_selections(),
-            include_prompting_mods: false,
+            exclude_prompting_mods: false,
             skip_errored_mods: default_skip_errored_mods(),
             snapshot_retention: default_snapshot_retention(),
             night_mode: default_night_mode(),
@@ -88,11 +89,14 @@ impl Default for AppConfig {
 }
 
 impl AppConfig {
-    /// Component selection mode from the two install checkboxes.
+    /// Component selection mode of an install whose questions the user can answer.
+    ///
+    /// Questions are kept even with `exclude_prompting_mods`: only a mod that was already
+    /// installed can still ask then, and reinstalling it without them would lose it.
     pub fn force_defaults(&self) -> crate::force_defaults::ForceDefaults {
         crate::force_defaults::ForceDefaults::from_settings(
             self.force_default_selections,
-            self.include_prompting_mods,
+            true,
         )
     }
 
@@ -207,12 +211,27 @@ mod tests {
         let cfg = AppConfig::default();
         assert!(cfg.night_mode);
         assert!(!cfg.skip_errored_mods);
-        assert!(!cfg.include_prompting_mods);
+        assert!(!cfg.exclude_prompting_mods);
 
         let parsed: AppConfig = serde_json::from_str(r#"{"schema_version":1}"#).unwrap();
         assert!(parsed.night_mode);
         assert!(!parsed.skip_errored_mods);
-        assert!(!parsed.include_prompting_mods);
+        assert!(!parsed.exclude_prompting_mods);
+    }
+
+    #[test]
+    fn exclude_prompting_replaces_the_old_include_option() {
+        // The old option is ignored whatever it said: unticked now means "included".
+        let old: AppConfig = serde_json::from_str(r#"{"include_prompting_mods":false}"#).unwrap();
+        assert!(!old.exclude_prompting_mods);
+
+        let mut cfg = AppConfig::default();
+        cfg.exclude_prompting_mods = true;
+        let again: AppConfig =
+            serde_json::from_str(&serde_json::to_string(&cfg).unwrap()).unwrap();
+        assert!(again.exclude_prompting_mods);
+        // Reinstalling an installed mod that asks must not skip its components.
+        assert!(again.force_defaults().include_prompting());
     }
 
     #[test]

@@ -46,6 +46,8 @@ pub struct ModSummary {
     pub supported_games: Vec<String>,
     pub summary: String,
     pub review_status: Option<String>,
+    /// Installing it pauses on a question ("Exclude mods that require user input").
+    pub asks_input: bool,
 }
 
 /// One selected mod named in the Force Default Selections start notice.
@@ -61,7 +63,7 @@ pub struct ForceDefaultsNoticeMod {
 /// What Force Default Selections is known to skip or may stop to ask about, for the selected mods.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
 pub struct ForceDefaultsNotice {
-    /// "Include mods that ask questions" is on and these components will pause the install.
+    /// These components will pause the install with a question.
     #[serde(default)]
     pub asks: Vec<ForceDefaultsNoticeMod>,
     /// No component can be force-installed, so the mod is not installed at all.
@@ -211,6 +213,10 @@ impl CatalogBundle {
                     }
                 }
 
+                let components = parse_mod_components(m);
+                let selected = resolve_force_components(&components, true);
+                let asks_input = !prompting_among(&components, &selected).is_empty();
+
                 Some(ModSummary {
                     id,
                     name,
@@ -220,6 +226,7 @@ impl CatalogBundle {
                     supported_games,
                     summary,
                     review_status,
+                    asks_input,
                 })
             })
             .collect()
@@ -1401,6 +1408,24 @@ mod tests {
         }
         // Written for GemRB / the pre-Enhanced engine only.
         assert!(on("gemrb-tweaks").is_empty() && on("widescreen").is_empty());
+    }
+
+    #[test]
+    fn summaries_flag_only_the_mods_that_will_ask() {
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let asks: Vec<String> = bundle
+            .summaries(&CatalogFilter::default())
+            .into_iter()
+            .filter(|m| m.asks_input)
+            .map(|m| m.id)
+            .collect();
+        for id in ["aranw", "yvette", "worldmap"] {
+            assert!(asks.iter().any(|a| a == id), "{id} asks: {asks:?}");
+        }
+        // Their questions are only in components the installer does not pick.
+        for id in ["eet", "eet_tweaks", "dlcmerger", "widescreen"] {
+            assert!(!asks.iter().any(|a| a == id), "{id} does not ask");
+        }
     }
 
     #[test]
