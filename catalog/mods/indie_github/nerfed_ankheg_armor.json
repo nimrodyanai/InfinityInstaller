@@ -44,8 +44,8 @@
     }
   ],
   "label_type": "designated_only",
-  "default_phase": "05_quests_encounters",
-  "default_order_weight": 50,
+  "default_phase": "08_items_stores",
+  "default_order_weight": 80,
   "components": [
     {
       "designated": 0,

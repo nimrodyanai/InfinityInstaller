@@ -44,8 +44,8 @@
     }
   ],
   "label_type": "globally_unique",
-  "default_phase": "03_early_ui_framework",
-  "default_order_weight": 50,
+  "default_phase": "04_big_quests",
+  "default_order_weight": 58,
   "components": [
     {
       "designated": 100,

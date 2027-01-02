@@ -1822,19 +1822,6 @@
       "source": "catalog"
     },
     {
-      "id": "ord-scs-eetend",
-      "kind": "order",
-      "first": {
-        "mod_id": "stratagems"
-      },
-      "second": {
-        "mod_id": "eet_end"
-      },
-      "strictness": "enforced",
-      "reason": "EET_end is a finalizer.",
-      "source": "catalog"
-    },
-    {
       "id": "ord-scs-gbiff",
       "kind": "order",
       "first": {
@@ -1908,7 +1895,7 @@
       "second": {
         "mod_id": "scales_of_balance"
       },
-      "strictness": "recommended",
+      "strictness": "enforced",
       "reason": "Scales of Balance usually follows Faiths & Powers / Tome and Blood kit overhauls.",
       "source": "catalog"
     },
@@ -1934,7 +1921,7 @@
       "second": {
         "mod_id": "scales_of_balance"
       },
-      "strictness": "recommended",
+      "strictness": "enforced",
       "reason": "Scales of Balance usually follows Might and Guile.",
       "source": "catalog"
     },
@@ -1947,7 +1934,7 @@
       "second": {
         "mod_id": "scales_of_balance"
       },
-      "strictness": "recommended",
+      "strictness": "enforced",
       "reason": "Scales of Balance usually follows Tome and Blood.",
       "source": "catalog"
     },
@@ -1988,6 +1975,4946 @@
       },
       "strictness": "enforced",
       "reason": "Worldmap before EET_end.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-pi-1pp-before-ac_miscellaneous_tweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "1pp"
+      },
+      "second": {
+        "mod_id": "ac_miscellaneous_tweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ac_miscellaneous_tweaks After 1pp",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-5e_spellcasting-before-scales_of_balance",
+      "kind": "order",
+      "first": {
+        "mod_id": "5e_spellcasting"
+      },
+      "second": {
+        "mod_id": "scales_of_balance"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: 5e_spellcasting Before scales_of_balance",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-5e_spellcasting-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "5e_spellcasting"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: 5e_spellcasting Before stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ac_quest-before-acbre",
+      "kind": "order",
+      "first": {
+        "mod_id": "ac_quest"
+      },
+      "second": {
+        "mod_id": "acbre"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ac_quest Before acbre/acbre After ac_quest",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ac_quest-before-cbrandock",
+      "kind": "order",
+      "first": {
+        "mod_id": "ac_quest"
+      },
+      "second": {
+        "mod_id": "c#brandock"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ac_quest Before c#brandock",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ac_quest-before-extraexpandedenhancedencounters",
+      "kind": "order",
+      "first": {
+        "mod_id": "ac_quest"
+      },
+      "second": {
+        "mod_id": "extraexpandedenhancedencounters"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: extraexpandedenhancedencounters After ac_quest",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-acbre-before-cgreythedog",
+      "kind": "order",
+      "first": {
+        "mod_id": "acbre"
+      },
+      "second": {
+        "mod_id": "c#greythedog"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#greythedog After acbre",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-acbre-before-csodrt",
+      "kind": "order",
+      "first": {
+        "mod_id": "acbre"
+      },
+      "second": {
+        "mod_id": "c#sodrt"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#sodrt After acbre",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ajantis_bg2-before-cgreythedog",
+      "kind": "order",
+      "first": {
+        "mod_id": "ajantis_bg2"
+      },
+      "second": {
+        "mod_id": "c#greythedog"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#greythedog After ajantis_bg2",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ajantis_bg2-before-husam_npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "ajantis_bg2"
+      },
+      "second": {
+        "mod_id": "husam_npc"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: husam_npc After ajantis_bg2",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ajantisbg1-before-cgreythedog",
+      "kind": "order",
+      "first": {
+        "mod_id": "ajantisbg1"
+      },
+      "second": {
+        "mod_id": "c#greythedog"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#greythedog After ajantisbg1",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ajantisbg1-before-csodrt",
+      "kind": "order",
+      "first": {
+        "mod_id": "ajantisbg1"
+      },
+      "second": {
+        "mod_id": "c#sodrt"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#sodrt After ajantisbg1",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ajantisbg1-before-husam_npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "ajantisbg1"
+      },
+      "second": {
+        "mod_id": "husam_npc"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: husam_npc After ajantisbg1",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-alassa-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "alassa"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After alassa",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-allthingsmazzy-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "allthingsmazzy"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun After allthingsmazzy",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-almateria_restoration_project-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "almateria_restoration_project"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: cdtweaks After almateria_restoration_project",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-almateria_restoration_project-before-golem_construction",
+      "kind": "order",
+      "first": {
+        "mod_id": "almateria_restoration_project"
+      },
+      "second": {
+        "mod_id": "golem_construction"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: golem_construction After almateria_restoration_project",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-alternatives-before-acbre",
+      "kind": "order",
+      "first": {
+        "mod_id": "alternatives"
+      },
+      "second": {
+        "mod_id": "acbre"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: acbre After alternatives",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-alternatives-before-husam_npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "alternatives"
+      },
+      "second": {
+        "mod_id": "husam_npc"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: husam_npc After alternatives",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-another_fine_hell-before-acbre",
+      "kind": "order",
+      "first": {
+        "mod_id": "another_fine_hell"
+      },
+      "second": {
+        "mod_id": "acbre"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: acbre After another_fine_hell",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-another_fine_hell-before-biff_the_understudy_tutorialnpc_for_sod",
+      "kind": "order",
+      "first": {
+        "mod_id": "another_fine_hell"
+      },
+      "second": {
+        "mod_id": "biff_the_understudy_tutorialnpc_for_sod"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: biff_the_understudy_tutorialnpc_for_sod After another_fine_hell",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-another_fine_hell-before-cjstweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "another_fine_hell"
+      },
+      "second": {
+        "mod_id": "c#jstweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#jstweaks After another_fine_hell",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-another_fine_hell-before-csodrt",
+      "kind": "order",
+      "first": {
+        "mod_id": "another_fine_hell"
+      },
+      "second": {
+        "mod_id": "c#sodrt"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#sodrt After another_fine_hell",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-another_fine_hell-before-imoen4ever",
+      "kind": "order",
+      "first": {
+        "mod_id": "another_fine_hell"
+      },
+      "second": {
+        "mod_id": "imoen4ever"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: imoen4ever After another_fine_hell",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-aranw-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "aranw"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After aranw",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-areen-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "areen"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: areen Before crossmodbg2",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ascension-before-butchery",
+      "kind": "order",
+      "first": {
+        "mod_id": "ascension"
+      },
+      "second": {
+        "mod_id": "butchery"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: butchery After ascension",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ascension-before-djinni_companion",
+      "kind": "order",
+      "first": {
+        "mod_id": "ascension"
+      },
+      "second": {
+        "mod_id": "djinni_companion"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: djinni_companion After ascension",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ascension-before-iylos_npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "ascension"
+      },
+      "second": {
+        "mod_id": "iylos_npc"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ascension Before iylos_npc/iylos_npc After ascension",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ascension-before-turnabout",
+      "kind": "order",
+      "first": {
+        "mod_id": "ascension"
+      },
+      "second": {
+        "mod_id": "turnabout"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: turnabout After ascension",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-atweaks-before-combat_skill_proficiencies",
+      "kind": "order",
+      "first": {
+        "mod_id": "atweaks"
+      },
+      "second": {
+        "mod_id": "combat_skill_proficiencies"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: combat_skill_proficiencies After atweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-atweaks-before-scales_of_balance",
+      "kind": "order",
+      "first": {
+        "mod_id": "atweaks"
+      },
+      "second": {
+        "mod_id": "scales_of_balance"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: scales_of_balance After atweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-atweaks-before-subtled_stat_overhauls",
+      "kind": "order",
+      "first": {
+        "mod_id": "atweaks"
+      },
+      "second": {
+        "mod_id": "subtled_stat_overhauls"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: subtled_stat_overhauls After atweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-aurenaseph-before-acbre",
+      "kind": "order",
+      "first": {
+        "mod_id": "aurenaseph"
+      },
+      "second": {
+        "mod_id": "acbre"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: acbre After aurenaseph",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-autumns_twilight-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "autumns_twilight"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: autumns_twilight Before crossmodbg2",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-b_spells-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "b_spells"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun After b_spells",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bardicwonders-before-skills-and-abilities",
+      "kind": "order",
+      "first": {
+        "mod_id": "bardicwonders"
+      },
+      "second": {
+        "mod_id": "skills-and-abilities"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: skills-and-abilities After bardicwonders",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bg1npc-before-atweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1npc"
+      },
+      "second": {
+        "mod_id": "atweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bg1npc Before atweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bg1npc-before-coranbgfriend",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1npc"
+      },
+      "second": {
+        "mod_id": "coranbgfriend"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: coranbgfriend After bg1npc",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bg1npc-before-garrick-tt",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1npc"
+      },
+      "second": {
+        "mod_id": "garrick-tt"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: garrick-tt After bg1npc",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bg1npc-before-klatu",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1npc"
+      },
+      "second": {
+        "mod_id": "klatu"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: klatu After bg1npc",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bg1npc-before-themed_tweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1npc"
+      },
+      "second": {
+        "mod_id": "themed_tweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: themed_tweaks After bg1npc",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bg1re-before-csb_towers",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1re"
+      },
+      "second": {
+        "mod_id": "c#sb_towers"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#sb_towers After bg1re",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bg1re-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1re"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bg1re Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bg1re-before-framed",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1re"
+      },
+      "second": {
+        "mod_id": "framed"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: framed After bg1re",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bg1ub-before-dialoguechoiceadditions",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1ub"
+      },
+      "second": {
+        "mod_id": "dialoguechoiceadditions"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: dialoguechoiceadditions After bg1ub",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bg1ub-before-nostalgia_pack",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1ub"
+      },
+      "second": {
+        "mod_id": "nostalgia_pack"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: nostalgia_pack After bg1ub",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bgqe-before-acbre",
+      "kind": "order",
+      "first": {
+        "mod_id": "bgqe"
+      },
+      "second": {
+        "mod_id": "acbre"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: acbre After bgqe",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bgqe-before-framed",
+      "kind": "order",
+      "first": {
+        "mod_id": "bgqe"
+      },
+      "second": {
+        "mod_id": "framed"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: framed After bgqe",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bgqe-before-indira_npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "bgqe"
+      },
+      "second": {
+        "mod_id": "indira_npc"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: indira_npc After bgqe",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-biff_the_understudy_tutorialnpc_for_sod-before-csodrt",
+      "kind": "order",
+      "first": {
+        "mod_id": "biff_the_understudy_tutorialnpc_for_sod"
+      },
+      "second": {
+        "mod_id": "c#sodrt"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#sodrt After biff_the_understudy_tutorialnpc_for_sod",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-blackhearts-before-cbrandock",
+      "kind": "order",
+      "first": {
+        "mod_id": "blackhearts"
+      },
+      "second": {
+        "mod_id": "c#brandock"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: blackhearts Before c#brandock",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-blackhearts-before-finch_npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "blackhearts"
+      },
+      "second": {
+        "mod_id": "finch_npc"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: blackhearts Before finch_npc",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-blackhearts-before-worldmap",
+      "kind": "order",
+      "first": {
+        "mod_id": "blackhearts"
+      },
+      "second": {
+        "mod_id": "worldmap"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: blackhearts Before worldmap",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bp_balancer-before-selphiratweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "bp_balancer"
+      },
+      "second": {
+        "mod_id": "selphiratweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: selphiratweaks After bp_balancer",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-branwen_for_bgii-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "branwen_for_bgii"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun After branwen_for_bgii",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-bullet_sponge-before-hiddengameplayoptions",
+      "kind": "order",
+      "first": {
+        "mod_id": "bullet_sponge"
+      },
+      "second": {
+        "mod_id": "hiddengameplayoptions"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bullet_sponge Before hiddengameplayoptions",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cbrage-before-cgreythedog",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#brage"
+      },
+      "second": {
+        "mod_id": "c#greythedog"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#greythedog After c#brage",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cbrage-before-csodrt",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#brage"
+      },
+      "second": {
+        "mod_id": "c#sodrt"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#sodrt After c#brage",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cbrage-before-husam_npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#brage"
+      },
+      "second": {
+        "mod_id": "husam_npc"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: husam_npc After c#brage",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cbrage-before-indira_npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#brage"
+      },
+      "second": {
+        "mod_id": "indira_npc"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: indira_npc After c#brage",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cbrandock-before-cgreythedog",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#brandock"
+      },
+      "second": {
+        "mod_id": "c#greythedog"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#greythedog After c#brandock",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cbrandock-before-csodrt",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#brandock"
+      },
+      "second": {
+        "mod_id": "c#sodrt"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#sodrt After c#brandock",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cbrandock-before-husam_npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#brandock"
+      },
+      "second": {
+        "mod_id": "husam_npc"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: husam_npc After c#brandock",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cendlessbg1-before-acbre",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#endlessbg1"
+      },
+      "second": {
+        "mod_id": "acbre"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: acbre After c#endlessbg1",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cendlessbg1-before-bg1re",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#endlessbg1"
+      },
+      "second": {
+        "mod_id": "bg1re"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bg1re After c#endlessbg1",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cendlessbg1-before-cjstweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#endlessbg1"
+      },
+      "second": {
+        "mod_id": "c#jstweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#jstweaks After c#endlessbg1",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cendlessbg1-before-csb_towers",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#endlessbg1"
+      },
+      "second": {
+        "mod_id": "c#sb_towers"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#sb_towers After c#endlessbg1",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cendlessbg1-before-reflections_of_destiny",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#endlessbg1"
+      },
+      "second": {
+        "mod_id": "reflections_of_destiny"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: reflections_of_destiny After c#endlessbg1",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cendlessbg1-before-themed_tweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#endlessbg1"
+      },
+      "second": {
+        "mod_id": "themed_tweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: themed_tweaks After c#endlessbg1",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cgreythedog-before-atweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#greythedog"
+      },
+      "second": {
+        "mod_id": "atweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#greythedog Before atweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cgreythedog-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#greythedog"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#greythedog Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cjstweaks-before-atweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#jstweaks"
+      },
+      "second": {
+        "mod_id": "atweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#jstweaks Before atweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cjstweaks-before-csodrt",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#jstweaks"
+      },
+      "second": {
+        "mod_id": "c#sodrt"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#sodrt After c#jstweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cjstweaks-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#jstweaks"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#jstweaks Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cjstweaks-before-dialoguechoiceadditions",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#jstweaks"
+      },
+      "second": {
+        "mod_id": "dialoguechoiceadditions"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: dialoguechoiceadditions After c#jstweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cjstweaks-before-imoen4ever",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#jstweaks"
+      },
+      "second": {
+        "mod_id": "imoen4ever"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: imoen4ever After c#jstweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-csb_towers-before-acbre",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#sb_towers"
+      },
+      "second": {
+        "mod_id": "acbre"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: acbre After c#sb_towers/c#sb_towers Before acbre",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-csb_towers-before-cbrage",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#sb_towers"
+      },
+      "second": {
+        "mod_id": "c#brage"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#sb_towers Before c#brage",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-csb_towers-before-cbrandock",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#sb_towers"
+      },
+      "second": {
+        "mod_id": "c#brandock"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#sb_towers Before c#brandock",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-csb_towers-before-cgreythedog",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#sb_towers"
+      },
+      "second": {
+        "mod_id": "c#greythedog"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#greythedog After c#sb_towers",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-csolaufein-before-cbrandock",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#solaufein"
+      },
+      "second": {
+        "mod_id": "c#brandock"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#solaufein Before c#brandock",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-csolaufein-before-corthala_romantique",
+      "kind": "order",
+      "first": {
+        "mod_id": "c#solaufein"
+      },
+      "second": {
+        "mod_id": "corthala_romantique"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#solaufein Before corthala_romantique/corthala_romantique After c#solaufein",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cdtweaks-before-bullet_sponge",
+      "kind": "order",
+      "first": {
+        "mod_id": "cdtweaks"
+      },
+      "second": {
+        "mod_id": "bullet_sponge"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bullet_sponge After cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cdtweaks-before-combat_skill_proficiencies",
+      "kind": "order",
+      "first": {
+        "mod_id": "cdtweaks"
+      },
+      "second": {
+        "mod_id": "combat_skill_proficiencies"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: combat_skill_proficiencies After cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cdtweaks-before-protagonist_be_gone",
+      "kind": "order",
+      "first": {
+        "mod_id": "cdtweaks"
+      },
+      "second": {
+        "mod_id": "protagonist_be_gone"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: protagonist_be_gone After cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cdtweaks-before-selphiratweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "cdtweaks"
+      },
+      "second": {
+        "mod_id": "selphiratweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: selphiratweaks After cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cdtweaks-before-subtled_item_tweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "cdtweaks"
+      },
+      "second": {
+        "mod_id": "subtled_item_tweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: subtled_item_tweaks After cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cdtweaks-before-subtled_stat_overhauls",
+      "kind": "order",
+      "first": {
+        "mod_id": "cdtweaks"
+      },
+      "second": {
+        "mod_id": "subtled_stat_overhauls"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: subtled_stat_overhauls After cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cdtweaks-before-weapons_reforged",
+      "kind": "order",
+      "first": {
+        "mod_id": "cdtweaks"
+      },
+      "second": {
+        "mod_id": "weapons_reforged"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: weapons_reforged After cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-cdtwinkle-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "cdtwinkle"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: cdtwinkle Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-chaos_sorcerer-before-convenient_eenpcs",
+      "kind": "order",
+      "first": {
+        "mod_id": "chaos_sorcerer"
+      },
+      "second": {
+        "mod_id": "convenient_eenpcs"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: convenient_eenpcs After chaos_sorcerer",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-check_the_bodies-before-klatu",
+      "kind": "order",
+      "first": {
+        "mod_id": "check_the_bodies"
+      },
+      "second": {
+        "mod_id": "klatu"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: klatu After check_the_bodies",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-combat_skill_proficiencies-before-npc_ee",
+      "kind": "order",
+      "first": {
+        "mod_id": "combat_skill_proficiencies"
+      },
+      "second": {
+        "mod_id": "npc_ee"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: combat_skill_proficiencies Before npc_ee",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-d0questpack-before-djinni_companion",
+      "kind": "order",
+      "first": {
+        "mod_id": "d0questpack"
+      },
+      "second": {
+        "mod_id": "djinni_companion"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: djinni_companion After d0questpack",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-d0tweak-before-selphiratweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "d0tweak"
+      },
+      "second": {
+        "mod_id": "selphiratweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: selphiratweaks After d0tweak",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-d0xpmod-before-selphiratweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "d0xpmod"
+      },
+      "second": {
+        "mod_id": "selphiratweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: selphiratweaks After d0xpmod",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-deitiesoffaerun-before-d2-workshopkits",
+      "kind": "order",
+      "first": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "second": {
+        "mod_id": "d2-workshopkits"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: d2-workshopkits After deitiesoffaerun",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-deitiesoffaerun-before-dual_to_kit",
+      "kind": "order",
+      "first": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "second": {
+        "mod_id": "dual_to_kit"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun Before dual_to_kit",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-deitiesoffaerun-before-ihateundead",
+      "kind": "order",
+      "first": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "second": {
+        "mod_id": "ihateundead"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun Before ihateundead/ihateundead After deitiesoffaerun",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-deitiesoffaerun-before-tomeandblood",
+      "kind": "order",
+      "first": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "second": {
+        "mod_id": "tomeandblood"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun Before tomeandblood",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-derats_magasin_2-before-derats_oops",
+      "kind": "order",
+      "first": {
+        "mod_id": "derats_magasin_2"
+      },
+      "second": {
+        "mod_id": "derats_oops"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: derats_oops After derats_magasin_2",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-divine_remix-before-convenient_eenpcs",
+      "kind": "order",
+      "first": {
+        "mod_id": "divine_remix"
+      },
+      "second": {
+        "mod_id": "convenient_eenpcs"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: convenient_eenpcs After divine_remix",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-divine_remix-before-towerofdeception",
+      "kind": "order",
+      "first": {
+        "mod_id": "divine_remix"
+      },
+      "second": {
+        "mod_id": "towerofdeception"
+      },
+      "strictness": "recommended",
+      "reason": "Project Infinity Metadata: towerofdeception After divine_remix",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-dragonspear_ui-before-bubb_spell_menu_extended",
+      "kind": "order",
+      "first": {
+        "mod_id": "dragonspear_ui"
+      },
+      "second": {
+        "mod_id": "bubb_spell_menu_extended"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bubb_spell_menu_extended After dragonspear_ui",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-dragonspear_ui-before-candlelight-for-uipp",
+      "kind": "order",
+      "first": {
+        "mod_id": "dragonspear_ui"
+      },
+      "second": {
+        "mod_id": "candlelight-for-uipp"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: candlelight-for-uipp After dragonspear_ui",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-dragonspear_ui-before-hiddengameplayoptions",
+      "kind": "order",
+      "first": {
+        "mod_id": "dragonspear_ui"
+      },
+      "second": {
+        "mod_id": "hiddengameplayoptions"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: hiddengameplayoptions After dragonspear_ui",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-drake-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "drake"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun After drake",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-dsotsc-before-acbre",
+      "kind": "order",
+      "first": {
+        "mod_id": "dsotsc"
+      },
+      "second": {
+        "mod_id": "acbre"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: acbre After dsotsc",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-dsotsc-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "dsotsc"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun After dsotsc",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-dungeon_crawl-before-atweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "dungeon_crawl"
+      },
+      "second": {
+        "mod_id": "atweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: dungeon_crawl Before atweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-dungeon_crawl-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "dungeon_crawl"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: dungeon_crawl Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-dusk-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "dusk"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: dusk Before crossmodbg2",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-dynaheir_bg2ee-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "dynaheir_bg2ee"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After dynaheir_bg2ee",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-edwin_romance-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "edwin_romance"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: edwin_romance Before crossmodbg2",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eeex-before-bgee-graphics-enhanced",
+      "kind": "order",
+      "first": {
+        "mod_id": "eeex"
+      },
+      "second": {
+        "mod_id": "bgee-graphics-enhanced"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bgee-graphics-enhanced After eeex",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eeex-before-bubb_spell_menu_extended",
+      "kind": "order",
+      "first": {
+        "mod_id": "eeex"
+      },
+      "second": {
+        "mod_id": "bubb_spell_menu_extended"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bubb_spell_menu_extended After eeex",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eeex-before-skills-and-abilities",
+      "kind": "order",
+      "first": {
+        "mod_id": "eeex"
+      },
+      "second": {
+        "mod_id": "skills-and-abilities"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: skills-and-abilities After eeex",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eet_end-before-enhanced-powergaming-scripts",
+      "kind": "order",
+      "first": {
+        "mod_id": "eet_end"
+      },
+      "second": {
+        "mod_id": "enhanced-powergaming-scripts"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: enhanced-powergaming-scripts After eet_end",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-eilistraees_song-before-csolaufein",
+      "kind": "order",
+      "first": {
+        "mod_id": "eilistraees_song"
+      },
+      "second": {
+        "mod_id": "c#solaufein"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#solaufein After eilistraees_song",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-expanded_thief_stronghold-before-husam_npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "expanded_thief_stronghold"
+      },
+      "second": {
+        "mod_id": "husam_npc"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: husam_npc After expanded_thief_stronghold",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-faiths_and_powers-before-enhanced-powergaming-scripts",
+      "kind": "order",
+      "first": {
+        "mod_id": "faiths_and_powers"
+      },
+      "second": {
+        "mod_id": "enhanced-powergaming-scripts"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: enhanced-powergaming-scripts After faiths_and_powers",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-finch_npc-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "finch_npc"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun After finch_npc",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-framed-before-cbrandock",
+      "kind": "order",
+      "first": {
+        "mod_id": "framed"
+      },
+      "second": {
+        "mod_id": "c#brandock"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: framed Before c#brandock",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-framed-before-cgreythedog",
+      "kind": "order",
+      "first": {
+        "mod_id": "framed"
+      },
+      "second": {
+        "mod_id": "c#greythedog"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: framed Before c#greythedog",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-g3anniversary-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "g3anniversary"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: g3anniversary Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-gaenemyrando-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "gaenemyrando"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: gaenemyrando Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-garrick-tt-before-iwdification",
+      "kind": "order",
+      "first": {
+        "mod_id": "garrick-tt"
+      },
+      "second": {
+        "mod_id": "iwdification"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: iwdification After garrick-tt",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-garrick-tt-before-worldmap",
+      "kind": "order",
+      "first": {
+        "mod_id": "garrick-tt"
+      },
+      "second": {
+        "mod_id": "worldmap"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: garrick-tt Before worldmap",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-gavin-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "gavin"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun After gavin",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-gavin-before-isra",
+      "kind": "order",
+      "first": {
+        "mod_id": "gavin"
+      },
+      "second": {
+        "mod_id": "isra"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: isra After gavin",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-gavin_bg2-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "gavin_bg2"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: gavin_bg2 Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-gavin_bg2-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "gavin_bg2"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: gavin_bg2 Before stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-geomantic_sorcerer-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "geomantic_sorcerer"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: geomantic_sorcerer Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-geomantic_sorcerer-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "geomantic_sorcerer"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: geomantic_sorcerer Before stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-glam_npc_pack-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "glam_npc_pack"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: glam_npc_pack Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-glam_npc_pack-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "glam_npc_pack"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun After glam_npc_pack",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-glam_npc_pack-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "glam_npc_pack"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: glam_npc_pack Before stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-golem_construction-before-djinni_companion",
+      "kind": "order",
+      "first": {
+        "mod_id": "golem_construction"
+      },
+      "second": {
+        "mod_id": "djinni_companion"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: djinni_companion After golem_construction/golem_construction Before djinni_companion",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-golem_construction-before-magic_store",
+      "kind": "order",
+      "first": {
+        "mod_id": "golem_construction"
+      },
+      "second": {
+        "mod_id": "magic_store"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: magic_store After golem_construction",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-hephernaan_bg2-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "hephernaan_bg2"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After hephernaan_bg2",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-hiddenadventure-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "hiddenadventure"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: hiddenadventure Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-homewardbound-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "homewardbound"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After homewardbound",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-hubelpot_npc-before-herthimoney",
+      "kind": "order",
+      "first": {
+        "mod_id": "hubelpot_npc"
+      },
+      "second": {
+        "mod_id": "herthimoney"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: herthimoney After hubelpot_npc",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-husam_npc-before-atweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "husam_npc"
+      },
+      "second": {
+        "mod_id": "atweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: husam_npc Before atweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-husam_npc-before-cgreythedog",
+      "kind": "order",
+      "first": {
+        "mod_id": "husam_npc"
+      },
+      "second": {
+        "mod_id": "c#greythedog"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#greythedog After husam_npc",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-husam_npc-before-csodrt",
+      "kind": "order",
+      "first": {
+        "mod_id": "husam_npc"
+      },
+      "second": {
+        "mod_id": "c#sodrt"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#sodrt After husam_npc",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-husam_npc-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "husam_npc"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: husam_npc Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-imoen4ever-before-acbre",
+      "kind": "order",
+      "first": {
+        "mod_id": "imoen4ever"
+      },
+      "second": {
+        "mod_id": "acbre"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: acbre After imoen4ever",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-imoen4ever-before-atweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "imoen4ever"
+      },
+      "second": {
+        "mod_id": "atweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: imoen4ever Before atweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-imoen4ever-before-cgreythedog",
+      "kind": "order",
+      "first": {
+        "mod_id": "imoen4ever"
+      },
+      "second": {
+        "mod_id": "c#greythedog"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#greythedog After imoen4ever",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-imoen4ever-before-csodrt",
+      "kind": "order",
+      "first": {
+        "mod_id": "imoen4ever"
+      },
+      "second": {
+        "mod_id": "c#sodrt"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#sodrt After imoen4ever",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-imoen4ever-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "imoen4ever"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: imoen4ever Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-imoen4ever-before-husam_npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "imoen4ever"
+      },
+      "second": {
+        "mod_id": "husam_npc"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: husam_npc After imoen4ever",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-infinity_ui-before-hiddengameplayoptions",
+      "kind": "order",
+      "first": {
+        "mod_id": "infinity_ui"
+      },
+      "second": {
+        "mod_id": "hiddengameplayoptions"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: hiddengameplayoptions After infinity_ui",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-isra_bg2-before-klatu",
+      "kind": "order",
+      "first": {
+        "mod_id": "isra_bg2"
+      },
+      "second": {
+        "mod_id": "klatu"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: klatu After isra_bg2",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-item_rev-before-enhanced-powergaming-scripts",
+      "kind": "order",
+      "first": {
+        "mod_id": "item_rev"
+      },
+      "second": {
+        "mod_id": "enhanced-powergaming-scripts"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: enhanced-powergaming-scripts After item_rev",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-iwdee-ui-bgee-before-hiddengameplayoptions",
+      "kind": "order",
+      "first": {
+        "mod_id": "iwdee-ui-bgee"
+      },
+      "second": {
+        "mod_id": "hiddengameplayoptions"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: hiddengameplayoptions After iwdee-ui-bgee",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-iwdification-before-5e_spellcasting",
+      "kind": "order",
+      "first": {
+        "mod_id": "iwdification"
+      },
+      "second": {
+        "mod_id": "5e_spellcasting"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: 5e_spellcasting After iwdification",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-iwdification-before-convenient_eenpcs",
+      "kind": "order",
+      "first": {
+        "mod_id": "iwdification"
+      },
+      "second": {
+        "mod_id": "convenient_eenpcs"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: convenient_eenpcs After iwdification",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-iwdification-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "iwdification"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun After iwdification",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-iwdification-before-derats_oops",
+      "kind": "order",
+      "first": {
+        "mod_id": "iwdification"
+      },
+      "second": {
+        "mod_id": "derats_oops"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: derats_oops After iwdification",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-iwdification-before-enhanced-powergaming-scripts",
+      "kind": "order",
+      "first": {
+        "mod_id": "iwdification"
+      },
+      "second": {
+        "mod_id": "enhanced-powergaming-scripts"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: enhanced-powergaming-scripts After iwdification",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-iwdification-before-magic_battles_revised",
+      "kind": "order",
+      "first": {
+        "mod_id": "iwdification"
+      },
+      "second": {
+        "mod_id": "magic_battles_revised"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: magic_battles_revised After iwdification",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-iwdification-before-spell50",
+      "kind": "order",
+      "first": {
+        "mod_id": "iwdification"
+      },
+      "second": {
+        "mod_id": "spell50"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: spell50 After iwdification",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-iylos_npc-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "iylos_npc"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After iylos_npc",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-k9sharteelnpc-before-bg1_npcs_for_soa_tob",
+      "kind": "order",
+      "first": {
+        "mod_id": "k9sharteelnpc"
+      },
+      "second": {
+        "mod_id": "bg1_npcs_for_soa_tob"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: k9sharteelnpc Before bg1_npcs_for_soa_tob",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-k9sharteelnpc-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "k9sharteelnpc"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun After k9sharteelnpc",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-k9sharteelnpc-before-sharteel_bg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "k9sharteelnpc"
+      },
+      "second": {
+        "mod_id": "sharteel_bg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: k9sharteelnpc Before sharteel_bg2/sharteel_bg2 After k9sharteelnpc",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-kelsey-before-corthala_romantique",
+      "kind": "order",
+      "first": {
+        "mod_id": "kelsey"
+      },
+      "second": {
+        "mod_id": "corthala_romantique"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: corthala_romantique After kelsey",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-kelsey-before-nostalgia_pack",
+      "kind": "order",
+      "first": {
+        "mod_id": "kelsey"
+      },
+      "second": {
+        "mod_id": "nostalgia_pack"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: nostalgia_pack After kelsey",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-khalid_bg2-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "khalid_bg2"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After khalid_bg2",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-kido-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "kido"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After kido",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-kitanya-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "kitanya"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After kitanya",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-kitanya_npc-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "kitanya_npc"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After kitanya_npc",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-kivan_and_deheriana-before-klatu",
+      "kind": "order",
+      "first": {
+        "mod_id": "kivan_and_deheriana"
+      },
+      "second": {
+        "mod_id": "klatu"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: klatu After kivan_and_deheriana",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui-before-bgeeclassicmovies",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui"
+      },
+      "second": {
+        "mod_id": "bgeeclassicmovies"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bgeeclassicmovies After leui",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui-before-bubb_spell_menu_extended",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui"
+      },
+      "second": {
+        "mod_id": "bubb_spell_menu_extended"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bubb_spell_menu_extended After leui",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui Before deitiesoffaerun",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui-before-eeuitweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui"
+      },
+      "second": {
+        "mod_id": "eeuitweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui Before eeuitweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui-before-shadowmagic",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui"
+      },
+      "second": {
+        "mod_id": "shadowmagic"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui Before shadowmagic",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui-before-talentsoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui"
+      },
+      "second": {
+        "mod_id": "talentsoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui Before talentsoffaerun",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_bg1ee-before-bgeeclassicmovies",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_bg1ee"
+      },
+      "second": {
+        "mod_id": "bgeeclassicmovies"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bgeeclassicmovies After leui_bg1ee",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_bg1ee-before-bubb_spell_menu_extended",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_bg1ee"
+      },
+      "second": {
+        "mod_id": "bubb_spell_menu_extended"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bubb_spell_menu_extended After leui_bg1ee",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_bg1ee-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_bg1ee"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui_bg1ee Before deitiesoffaerun",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_bg1ee-before-eeuitweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_bg1ee"
+      },
+      "second": {
+        "mod_id": "eeuitweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui_bg1ee Before eeuitweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_bg1ee-before-faiths_and_powers",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_bg1ee"
+      },
+      "second": {
+        "mod_id": "faiths_and_powers"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui_bg1ee Before faiths_and_powers",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_bg1ee-before-might_and_guile",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_bg1ee"
+      },
+      "second": {
+        "mod_id": "might_and_guile"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui_bg1ee Before might_and_guile",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_bg1ee-before-shadowmagic",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_bg1ee"
+      },
+      "second": {
+        "mod_id": "shadowmagic"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui_bg1ee Before shadowmagic",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_bg1ee-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_bg1ee"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui_bg1ee Before stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_bg1ee-before-talentsoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_bg1ee"
+      },
+      "second": {
+        "mod_id": "talentsoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui_bg1ee Before talentsoffaerun",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_bg1ee-before-tomeandblood",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_bg1ee"
+      },
+      "second": {
+        "mod_id": "tomeandblood"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui_bg1ee Before tomeandblood",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_sod-before-bgeeclassicmovies",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_sod"
+      },
+      "second": {
+        "mod_id": "bgeeclassicmovies"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bgeeclassicmovies After leui_sod",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_sod-before-bubb_spell_menu_extended",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_sod"
+      },
+      "second": {
+        "mod_id": "bubb_spell_menu_extended"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bubb_spell_menu_extended After leui_sod",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_sod-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_sod"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui_sod Before deitiesoffaerun",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_sod-before-eeuitweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_sod"
+      },
+      "second": {
+        "mod_id": "eeuitweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui_sod Before eeuitweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_sod-before-faiths_and_powers",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_sod"
+      },
+      "second": {
+        "mod_id": "faiths_and_powers"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui_sod Before faiths_and_powers",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_sod-before-might_and_guile",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_sod"
+      },
+      "second": {
+        "mod_id": "might_and_guile"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui_sod Before might_and_guile",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_sod-before-shadowmagic",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_sod"
+      },
+      "second": {
+        "mod_id": "shadowmagic"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui_sod Before shadowmagic",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_sod-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_sod"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui_sod Before stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_sod-before-talentsoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_sod"
+      },
+      "second": {
+        "mod_id": "talentsoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui_sod Before talentsoffaerun",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-leui_sod-before-tomeandblood",
+      "kind": "order",
+      "first": {
+        "mod_id": "leui_sod"
+      },
+      "second": {
+        "mod_id": "tomeandblood"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: leui_sod Before tomeandblood",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-lighting_pack_ee-before-drunkshaders",
+      "kind": "order",
+      "first": {
+        "mod_id": "lighting_pack_ee"
+      },
+      "second": {
+        "mod_id": "drunkshaders"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: drunkshaders After lighting_pack_ee",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-might_and_guile-before-5e_spellcasting",
+      "kind": "order",
+      "first": {
+        "mod_id": "might_and_guile"
+      },
+      "second": {
+        "mod_id": "5e_spellcasting"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: 5e_spellcasting After might_and_guile",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-might_and_guile-before-skills-and-abilities",
+      "kind": "order",
+      "first": {
+        "mod_id": "might_and_guile"
+      },
+      "second": {
+        "mod_id": "skills-and-abilities"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: skills-and-abilities After might_and_guile",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-mih_ip-before-forgotten-armament",
+      "kind": "order",
+      "first": {
+        "mod_id": "mih_ip"
+      },
+      "second": {
+        "mod_id": "forgotten-armament"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: forgotten-armament After mih_ip",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-mih_ip-before-mih_sp",
+      "kind": "order",
+      "first": {
+        "mod_id": "mih_ip"
+      },
+      "second": {
+        "mod_id": "mih_sp"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: mih_sp After mih_ip",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-mih_sp-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "mih_sp"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: mih_sp Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-mih_sp-before-derats_oops",
+      "kind": "order",
+      "first": {
+        "mod_id": "mih_sp"
+      },
+      "second": {
+        "mod_id": "derats_oops"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: derats_oops After mih_sp",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-mih_sp-before-enhanced-powergaming-scripts",
+      "kind": "order",
+      "first": {
+        "mod_id": "mih_sp"
+      },
+      "second": {
+        "mod_id": "enhanced-powergaming-scripts"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: enhanced-powergaming-scripts After mih_sp",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-mih_sp-before-mih_eq",
+      "kind": "order",
+      "first": {
+        "mod_id": "mih_sp"
+      },
+      "second": {
+        "mod_id": "mih_eq"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: mih_sp Before mih_eq",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-mih_sp-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "mih_sp"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: mih_sp Before stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-multikits-before-talentsoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "multikits"
+      },
+      "second": {
+        "mod_id": "talentsoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: multikits Before talentsoffaerun",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-nathaniel-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "nathaniel"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After nathaniel",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-nathaniel-before-luxley_family",
+      "kind": "order",
+      "first": {
+        "mod_id": "nathaniel"
+      },
+      "second": {
+        "mod_id": "luxley_family"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: luxley_family After nathaniel",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-nephele_npc-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "nephele_npc"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun After nephele_npc",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-npc_ee-before-dual_to_kit",
+      "kind": "order",
+      "first": {
+        "mod_id": "npc_ee"
+      },
+      "second": {
+        "mod_id": "dual_to_kit"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: npc_ee Before dual_to_kit",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-npc_generator-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "npc_generator"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: npc_generator Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-pnp_celestials-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "pnp_celestials"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: pnp_celestials Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-project_javelin-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "project_javelin"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: project_javelin Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-project_javelin-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "project_javelin"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: project_javelin Before stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-quayle_bg2-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "quayle_bg2"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After quayle_bg2",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-quayle_bg2-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "quayle_bg2"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun After quayle_bg2",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-raduzielsuniversalspells-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "raduzielsuniversalspells"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun After raduzielsuniversalspells",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-red_dragon_summoning_spell-before-derats_oops",
+      "kind": "order",
+      "first": {
+        "mod_id": "red_dragon_summoning_spell"
+      },
+      "second": {
+        "mod_id": "derats_oops"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: derats_oops After red_dragon_summoning_spell",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-reflections_of_destiny-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "reflections_of_destiny"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: reflections_of_destiny Before stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-region_of_terror-before-klatu",
+      "kind": "order",
+      "first": {
+        "mod_id": "region_of_terror"
+      },
+      "second": {
+        "mod_id": "klatu"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: klatu After region_of_terror",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-rr-before-combat_skill_proficiencies",
+      "kind": "order",
+      "first": {
+        "mod_id": "rr"
+      },
+      "second": {
+        "mod_id": "combat_skill_proficiencies"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: combat_skill_proficiencies After rr",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-rr-before-skills-and-abilities",
+      "kind": "order",
+      "first": {
+        "mod_id": "rr"
+      },
+      "second": {
+        "mod_id": "skills-and-abilities"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: skills-and-abilities After rr",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-rr-before-subtled_stat_overhauls",
+      "kind": "order",
+      "first": {
+        "mod_id": "rr"
+      },
+      "second": {
+        "mod_id": "subtled_stat_overhauls"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: subtled_stat_overhauls After rr",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-saerileth-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "saerileth"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After saerileth",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-sarah-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "sarah"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: sarah Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-sarah-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "sarah"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: sarah Before stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-selphiratweaks-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "selphiratweaks"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: selphiratweaks Before stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-semi_multi_clerics-before-derats_oops",
+      "kind": "order",
+      "first": {
+        "mod_id": "semi_multi_clerics"
+      },
+      "second": {
+        "mod_id": "derats_oops"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: derats_oops After semi_multi_clerics",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-setup_keldorn_rom-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "setup_keldorn_rom"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: setup_keldorn_rom Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-setup_keldorn_rom-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "setup_keldorn_rom"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After setup_keldorn_rom",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-shadowmagic-before-convenient_eenpcs",
+      "kind": "order",
+      "first": {
+        "mod_id": "shadowmagic"
+      },
+      "second": {
+        "mod_id": "convenient_eenpcs"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: convenient_eenpcs After shadowmagic",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-shardsofice-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "shardsofice"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: shardsofice Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-shardsofice-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "shardsofice"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: shardsofice Before stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-sharteel_bg2-before-bg1_npcs_for_soa_tob",
+      "kind": "order",
+      "first": {
+        "mod_id": "sharteel_bg2"
+      },
+      "second": {
+        "mod_id": "bg1_npcs_for_soa_tob"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: sharteel_bg2 Before bg1_npcs_for_soa_tob",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-sirinescall-before-cbrandock",
+      "kind": "order",
+      "first": {
+        "mod_id": "sirinescall"
+      },
+      "second": {
+        "mod_id": "c#brandock"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: sirinescall Before c#brandock",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-skills-and-abilities-before-enhanced-powergaming-scripts",
+      "kind": "order",
+      "first": {
+        "mod_id": "skills-and-abilities"
+      },
+      "second": {
+        "mod_id": "enhanced-powergaming-scripts"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: skills-and-abilities Before enhanced-powergaming-scripts",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-solaufeinee-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "solaufeinee"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: solaufeinee Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-solaufeinee-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "solaufeinee"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: solaufeinee Before stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-songandsilence-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "songandsilence"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: songandsilence Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-songandsilence-before-enhanced-powergaming-scripts",
+      "kind": "order",
+      "first": {
+        "mod_id": "songandsilence"
+      },
+      "second": {
+        "mod_id": "enhanced-powergaming-scripts"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: enhanced-powergaming-scripts After songandsilence",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-songandsilence-before-might_and_guile",
+      "kind": "order",
+      "first": {
+        "mod_id": "songandsilence"
+      },
+      "second": {
+        "mod_id": "might_and_guile"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: might_and_guile After songandsilence",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-songandsilence-before-skills-and-abilities",
+      "kind": "order",
+      "first": {
+        "mod_id": "songandsilence"
+      },
+      "second": {
+        "mod_id": "skills-and-abilities"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: skills-and-abilities After songandsilence",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-sp_collection-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "sp_collection"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: sp_collection Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-spell50-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "spell50"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: spell50 Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-spell50-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "spell50"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: spell50 Before stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-spell50-before-talentsoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "spell50"
+      },
+      "second": {
+        "mod_id": "talentsoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: spell50 Before talentsoffaerun",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-spell_rev-before-5e_spellcasting",
+      "kind": "order",
+      "first": {
+        "mod_id": "spell_rev"
+      },
+      "second": {
+        "mod_id": "5e_spellcasting"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: 5e_spellcasting After spell_rev",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-spell_rev-before-chaos_sorcerer",
+      "kind": "order",
+      "first": {
+        "mod_id": "spell_rev"
+      },
+      "second": {
+        "mod_id": "chaos_sorcerer"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: chaos_sorcerer After spell_rev",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-spell_rev-before-enhanced-powergaming-scripts",
+      "kind": "order",
+      "first": {
+        "mod_id": "spell_rev"
+      },
+      "second": {
+        "mod_id": "enhanced-powergaming-scripts"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: enhanced-powergaming-scripts After spell_rev",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-spell_rev-before-magic_battles_revised",
+      "kind": "order",
+      "first": {
+        "mod_id": "spell_rev"
+      },
+      "second": {
+        "mod_id": "magic_battles_revised"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: magic_battles_revised After spell_rev",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-spell_rev-before-standard-awesome-modpack",
+      "kind": "order",
+      "first": {
+        "mod_id": "spell_rev"
+      },
+      "second": {
+        "mod_id": "standard-awesome-modpack"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: standard-awesome-modpack After spell_rev",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-spell_rev-before-subtled_item_tweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "spell_rev"
+      },
+      "second": {
+        "mod_id": "subtled_item_tweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: subtled_item_tweaks After spell_rev",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-stratagems-before-bullet_sponge",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "bullet_sponge"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: bullet_sponge After stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-stratagems-before-combat_skill_proficiencies",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "combat_skill_proficiencies"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: combat_skill_proficiencies After stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-stratagems-before-derats_magasin_2",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "derats_magasin_2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: derats_magasin_2 After stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-stratagems-before-derats_oops",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "derats_oops"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: derats_oops After stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-stratagems-before-enhanced-powergaming-scripts",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "enhanced-powergaming-scripts"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: enhanced-powergaming-scripts After stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-stratagems-before-magic_battles_revised",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "magic_battles_revised"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: magic_battles_revised After stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-stratagems-before-subtled_stat_overhauls",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "subtled_stat_overhauls"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: subtled_stat_overhauls After stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-stratagems-before-weapons_reforged",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "weapons_reforged"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: weapons_reforged After stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-subrace-before-csolaufein",
+      "kind": "order",
+      "first": {
+        "mod_id": "subrace"
+      },
+      "second": {
+        "mod_id": "c#solaufein"
+      },
+      "strictness": "recommended",
+      "reason": "Project Infinity Metadata: c#solaufein After subrace",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-subtled_item_tweaks-before-npc_ee",
+      "kind": "order",
+      "first": {
+        "mod_id": "subtled_item_tweaks"
+      },
+      "second": {
+        "mod_id": "npc_ee"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: subtled_item_tweaks Before npc_ee",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-sword_and_fist-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "sword_and_fist"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: sword_and_fist Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-sword_and_fist-before-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "sword_and_fist"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: sword_and_fist Before stratagems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-test_your_mettle-before-derats_oops",
+      "kind": "order",
+      "first": {
+        "mod_id": "test_your_mettle"
+      },
+      "second": {
+        "mod_id": "derats_oops"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: derats_oops After test_your_mettle",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-the_boareskyr_bridge_scene-before-ajantisbg1",
+      "kind": "order",
+      "first": {
+        "mod_id": "the_boareskyr_bridge_scene"
+      },
+      "second": {
+        "mod_id": "ajantisbg1"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ajantisbg1 After the_boareskyr_bridge_scene",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-the_boareskyr_bridge_scene-before-biff_the_understudy_tutorialnpc_for_sod",
+      "kind": "order",
+      "first": {
+        "mod_id": "the_boareskyr_bridge_scene"
+      },
+      "second": {
+        "mod_id": "biff_the_understudy_tutorialnpc_for_sod"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: biff_the_understudy_tutorialnpc_for_sod After the_boareskyr_bridge_scene",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-the_boareskyr_bridge_scene-before-cgreythedog",
+      "kind": "order",
+      "first": {
+        "mod_id": "the_boareskyr_bridge_scene"
+      },
+      "second": {
+        "mod_id": "c#greythedog"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#greythedog After the_boareskyr_bridge_scene",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-the_boareskyr_bridge_scene-before-csodrt",
+      "kind": "order",
+      "first": {
+        "mod_id": "the_boareskyr_bridge_scene"
+      },
+      "second": {
+        "mod_id": "c#sodrt"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#sodrt After the_boareskyr_bridge_scene/the_boareskyr_bridge_scene Before c#sodrt",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-the_boareskyr_bridge_scene-before-husam_npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "the_boareskyr_bridge_scene"
+      },
+      "second": {
+        "mod_id": "husam_npc"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: husam_npc After the_boareskyr_bridge_scene",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-the_boareskyr_bridge_scene-before-imoen4ever",
+      "kind": "order",
+      "first": {
+        "mod_id": "the_boareskyr_bridge_scene"
+      },
+      "second": {
+        "mod_id": "imoen4ever"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: imoen4ever After the_boareskyr_bridge_scene",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-the_return_of_xzar_and_montaron-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "the_return_of_xzar_and_montaron"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After the_return_of_xzar_and_montaron",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-thecalling-before-reflections_of_destiny",
+      "kind": "order",
+      "first": {
+        "mod_id": "thecalling"
+      },
+      "second": {
+        "mod_id": "reflections_of_destiny"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: reflections_of_destiny After thecalling",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-themed_tweaks-before-csodrt",
+      "kind": "order",
+      "first": {
+        "mod_id": "themed_tweaks"
+      },
+      "second": {
+        "mod_id": "c#sodrt"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#sodrt After themed_tweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-tiax_for_bgii-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "tiax_for_bgii"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun After tiax_for_bgii",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-tipun_gui-before-hiddengameplayoptions",
+      "kind": "order",
+      "first": {
+        "mod_id": "tipun_gui"
+      },
+      "second": {
+        "mod_id": "hiddengameplayoptions"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: hiddengameplayoptions After tipun_gui",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-tomeandblood-before-enhanced-powergaming-scripts",
+      "kind": "order",
+      "first": {
+        "mod_id": "tomeandblood"
+      },
+      "second": {
+        "mod_id": "enhanced-powergaming-scripts"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: enhanced-powergaming-scripts After tomeandblood",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-tomeandblood-before-will_to_power",
+      "kind": "order",
+      "first": {
+        "mod_id": "tomeandblood"
+      },
+      "second": {
+        "mod_id": "will_to_power"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: tomeandblood Before will_to_power/will_to_power After tomeandblood",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-transitions-before-acbre",
+      "kind": "order",
+      "first": {
+        "mod_id": "transitions"
+      },
+      "second": {
+        "mod_id": "acbre"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: acbre After transitions",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-transitions-before-ajantis_bg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "transitions"
+      },
+      "second": {
+        "mod_id": "ajantis_bg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: ajantis_bg2 After transitions",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-transitions-before-cjstweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "transitions"
+      },
+      "second": {
+        "mod_id": "c#jstweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#jstweaks After transitions",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-transitions-before-csb_towers",
+      "kind": "order",
+      "first": {
+        "mod_id": "transitions"
+      },
+      "second": {
+        "mod_id": "c#sb_towers"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: c#sb_towers After transitions",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-transitions-before-husam_npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "transitions"
+      },
+      "second": {
+        "mod_id": "husam_npc"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: husam_npc After transitions",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-transitions-before-themed_tweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "transitions"
+      },
+      "second": {
+        "mod_id": "themed_tweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: themed_tweaks After transitions",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-tyrisflare-before-nostalgia_pack",
+      "kind": "order",
+      "first": {
+        "mod_id": "tyrisflare"
+      },
+      "second": {
+        "mod_id": "nostalgia_pack"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: nostalgia_pack After tyrisflare",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ub-before-corthala_romantique",
+      "kind": "order",
+      "first": {
+        "mod_id": "ub"
+      },
+      "second": {
+        "mod_id": "corthala_romantique"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: corthala_romantique After ub",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ub-before-djinni_companion",
+      "kind": "order",
+      "first": {
+        "mod_id": "ub"
+      },
+      "second": {
+        "mod_id": "djinni_companion"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: djinni_companion After ub",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ub-before-nostalgia_pack",
+      "kind": "order",
+      "first": {
+        "mod_id": "ub"
+      },
+      "second": {
+        "mod_id": "nostalgia_pack"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: nostalgia_pack After ub",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ub-before-valkrana",
+      "kind": "order",
+      "first": {
+        "mod_id": "ub"
+      },
+      "second": {
+        "mod_id": "valkrana"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: valkrana After ub",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-ub-before-wares_of_the_planes",
+      "kind": "order",
+      "first": {
+        "mod_id": "ub"
+      },
+      "second": {
+        "mod_id": "wares_of_the_planes"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: wares_of_the_planes After ub",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-underrep-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "underrep"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: cdtweaks After underrep/underrep Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-unique_artifacts-before-randomiser",
+      "kind": "order",
+      "first": {
+        "mod_id": "unique_artifacts"
+      },
+      "second": {
+        "mod_id": "randomiser"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: unique_artifacts Before randomiser",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-valerie-before-isra",
+      "kind": "order",
+      "first": {
+        "mod_id": "valerie"
+      },
+      "second": {
+        "mod_id": "isra"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: isra After valerie",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-verrsza_bg2ee-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "verrsza_bg2ee"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After verrsza_bg2ee",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-volcano_pack-before-dgitems",
+      "kind": "order",
+      "first": {
+        "mod_id": "volcano_pack"
+      },
+      "second": {
+        "mod_id": "dgitems"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: volcano_pack Before dgitems",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-vvebg-before-dialoguechoiceadditions",
+      "kind": "order",
+      "first": {
+        "mod_id": "vvebg"
+      },
+      "second": {
+        "mod_id": "dialoguechoiceadditions"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: dialoguechoiceadditions After vvebg",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-vvesod-before-dialoguechoiceadditions",
+      "kind": "order",
+      "first": {
+        "mod_id": "vvesod"
+      },
+      "second": {
+        "mod_id": "dialoguechoiceadditions"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: dialoguechoiceadditions After vvesod",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-wheels-before-djinni_companion",
+      "kind": "order",
+      "first": {
+        "mod_id": "wheels"
+      },
+      "second": {
+        "mod_id": "djinni_companion"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: djinni_companion After wheels",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-wildmage-before-derats_oops",
+      "kind": "order",
+      "first": {
+        "mod_id": "wildmage"
+      },
+      "second": {
+        "mod_id": "derats_oops"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: derats_oops After wildmage",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-will_to_power-before-faiths_and_powers",
+      "kind": "order",
+      "first": {
+        "mod_id": "will_to_power"
+      },
+      "second": {
+        "mod_id": "faiths_and_powers"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: faiths_and_powers After will_to_power/will_to_power Before faiths_and_powers",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-will_to_power-before-scales_of_balance",
+      "kind": "order",
+      "first": {
+        "mod_id": "will_to_power"
+      },
+      "second": {
+        "mod_id": "scales_of_balance"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: will_to_power Before scales_of_balance",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-willofthewisps-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "willofthewisps"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After willofthewisps",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-xan-before-nostalgia_pack",
+      "kind": "order",
+      "first": {
+        "mod_id": "xan"
+      },
+      "second": {
+        "mod_id": "nostalgia_pack"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: nostalgia_pack After xan",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-yasraena-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "yasraena"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After yasraena",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-yeslick_npc-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "yeslick_npc"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun After yeslick_npc",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-yoshimo_romance-before-crossmodbg2",
+      "kind": "order",
+      "first": {
+        "mod_id": "yoshimo_romance"
+      },
+      "second": {
+        "mod_id": "crossmodbg2"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: crossmodbg2 After yoshimo_romance",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-yoshimos_remorse-before-cdtweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "yoshimos_remorse"
+      },
+      "second": {
+        "mod_id": "cdtweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: yoshimos_remorse Before cdtweaks",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-pi-yvette-before-deitiesoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "yvette"
+      },
+      "second": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "Project Infinity Metadata: deitiesoffaerun After yvette",
+      "source": "mod_ini"
+    },
+    {
+      "id": "ord-correctfrbg2ee-eet",
+      "kind": "order",
+      "first": {
+        "mod_id": "correctfrbg2ee"
+      },
+      "second": {
+        "mod_id": "eet"
+      },
+      "strictness": "enforced",
+      "reason": "French BG2:EE text fixes go on the clean BG2:EE copy, before EET (Big World Setup order).",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-eet-eeex",
+      "kind": "order",
+      "first": {
+        "mod_id": "eet"
+      },
+      "second": {
+        "mod_id": "eeex"
+      },
+      "strictness": "enforced",
+      "reason": "EET replaces the game's menus, so EEex goes on afterwards (Big World Setup order, EET compatibility list).",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-eet-bp_in_bg",
+      "kind": "order",
+      "first": {
+        "mod_id": "eet"
+      },
+      "second": {
+        "mod_id": "bp_in_bg"
+      },
+      "strictness": "enforced",
+      "reason": "Readme: install after EET, as early as possible, because it overwrites dialogue files.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-wheels-longerroad",
+      "kind": "order",
+      "first": {
+        "mod_id": "wheels"
+      },
+      "second": {
+        "mod_id": "longerroad"
+      },
+      "strictness": "enforced",
+      "reason": "Longer Road readme: install after Wheels of Prophecy.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-wheels-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "wheels"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Wheels of Prophecy readme: SCS goes after it.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-ascension-imoenromance",
+      "kind": "order",
+      "first": {
+        "mod_id": "ascension"
+      },
+      "second": {
+        "mod_id": "imoenromance"
+      },
+      "strictness": "enforced",
+      "reason": "Imoen Romance readme: install after Ascension.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-ascension-kelsey",
+      "kind": "order",
+      "first": {
+        "mod_id": "ascension"
+      },
+      "second": {
+        "mod_id": "kelsey"
+      },
+      "strictness": "enforced",
+      "reason": "Kelsey readme: its Ascension option needs Ascension first.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-bg1re-bg1npc",
+      "kind": "order",
+      "first": {
+        "mod_id": "bg1re"
+      },
+      "second": {
+        "mod_id": "bg1npc"
+      },
+      "strictness": "enforced",
+      "reason": "jastey (author of both): BG1 Romantic Encounters goes before BG1 NPC Project.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-d0questpack-alternatives",
+      "kind": "order",
+      "first": {
+        "mod_id": "d0questpack"
+      },
+      "second": {
+        "mod_id": "alternatives"
+      },
+      "strictness": "enforced",
+      "reason": "Alternatives readme: Quest Pack first.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-saerileth-alternatives",
+      "kind": "order",
+      "first": {
+        "mod_id": "saerileth"
+      },
+      "second": {
+        "mod_id": "alternatives"
+      },
+      "strictness": "enforced",
+      "reason": "Alternatives readme: Saerileth first.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-kelsey-d0questpack",
+      "kind": "order",
+      "first": {
+        "mod_id": "kelsey"
+      },
+      "second": {
+        "mod_id": "d0questpack"
+      },
+      "strictness": "enforced",
+      "reason": "Quest Pack readme: install after Kelsey.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-keto-d0questpack",
+      "kind": "order",
+      "first": {
+        "mod_id": "keto"
+      },
+      "second": {
+        "mod_id": "d0questpack"
+      },
+      "strictness": "enforced",
+      "reason": "Quest Pack readme: install after Keto.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-npcflirt-d0questpack",
+      "kind": "order",
+      "first": {
+        "mod_id": "npcflirt"
+      },
+      "second": {
+        "mod_id": "d0questpack"
+      },
+      "strictness": "enforced",
+      "reason": "Quest Pack readme: install after the NPC Flirt Packs.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-ub-d0questpack",
+      "kind": "order",
+      "first": {
+        "mod_id": "ub"
+      },
+      "second": {
+        "mod_id": "d0questpack"
+      },
+      "strictness": "enforced",
+      "reason": "Quest Pack goes after Unfinished Business (Big World Setup rule).",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-d0questpack-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "d0questpack"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Quest Pack readme: install SCS after it.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-alternatives-simenpc",
+      "kind": "order",
+      "first": {
+        "mod_id": "alternatives"
+      },
+      "second": {
+        "mod_id": "simenpc"
+      },
+      "strictness": "enforced",
+      "reason": "Sime readme: install after Alternatives.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-d0questpack-simenpc",
+      "kind": "order",
+      "first": {
+        "mod_id": "d0questpack"
+      },
+      "second": {
+        "mod_id": "simenpc"
+      },
+      "strictness": "enforced",
+      "reason": "Sime readme: install after Quest Pack.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-saerileth-simenpc",
+      "kind": "order",
+      "first": {
+        "mod_id": "saerileth"
+      },
+      "second": {
+        "mod_id": "simenpc"
+      },
+      "strictness": "enforced",
+      "reason": "Sime readme: install after Saerileth.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-xulaye_npc-simenpc",
+      "kind": "order",
+      "first": {
+        "mod_id": "xulaye_npc"
+      },
+      "second": {
+        "mod_id": "simenpc"
+      },
+      "strictness": "enforced",
+      "reason": "Sime readme: install after Xulaye.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-allthingsmazzy-npcflirt",
+      "kind": "order",
+      "first": {
+        "mod_id": "allthingsmazzy"
+      },
+      "second": {
+        "mod_id": "npcflirt"
+      },
+      "strictness": "enforced",
+      "reason": "All Things Mazzy readme: Flirt Packs go after it.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-saradas_magic_bg2-livingclara",
+      "kind": "order",
+      "first": {
+        "mod_id": "saradas_magic_bg2"
+      },
+      "second": {
+        "mod_id": "livingclara"
+      },
+      "strictness": "enforced",
+      "reason": "Living Clara readme: install after Saradas Magic for BG2.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-darkhorizons-sotsc",
+      "kind": "order",
+      "first": {
+        "mod_id": "darkhorizons"
+      },
+      "second": {
+        "mod_id": "sotsc"
+      },
+      "strictness": "enforced",
+      "reason": "Shades of the Sword Coast readme: install after Dark Horizons.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-dsotsc-ntotsc",
+      "kind": "order",
+      "first": {
+        "mod_id": "dsotsc"
+      },
+      "second": {
+        "mod_id": "ntotsc"
+      },
+      "strictness": "enforced",
+      "reason": "Dark Side of the Sword Coast goes before Northern Tales (NTotSC readme).",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-ntotsc-bonehilleet",
+      "kind": "order",
+      "first": {
+        "mod_id": "ntotsc"
+      },
+      "second": {
+        "mod_id": "bonehilleet"
+      },
+      "strictness": "enforced",
+      "reason": "NTotSC readme: Secret of Bonehill goes after it.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-fishingfortrouble-aurora",
+      "kind": "order",
+      "first": {
+        "mod_id": "fishingfortrouble"
+      },
+      "second": {
+        "mod_id": "aurora"
+      },
+      "strictness": "enforced",
+      "reason": "Fishing for Trouble readme: Aurora goes after it.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-ntotsc-thalan",
+      "kind": "order",
+      "first": {
+        "mod_id": "ntotsc"
+      },
+      "second": {
+        "mod_id": "thalan"
+      },
+      "strictness": "enforced",
+      "reason": "Thalantyr readme: install after Northern Tales.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-region_of_terror-worgas",
+      "kind": "order",
+      "first": {
+        "mod_id": "region_of_terror"
+      },
+      "second": {
+        "mod_id": "worgas"
+      },
+      "strictness": "enforced",
+      "reason": "Worgas readme: install after Region of Terror.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-lichdom-lca",
+      "kind": "order",
+      "first": {
+        "mod_id": "lichdom"
+      },
+      "second": {
+        "mod_id": "lca"
+      },
+      "strictness": "enforced",
+      "reason": "Lichdom readme: install before Love Conquers All.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-deitiesoffaerun-juniper_and_the_stone_leech",
+      "kind": "order",
+      "first": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "second": {
+        "mod_id": "juniper_and_the_stone_leech"
+      },
+      "strictness": "enforced",
+      "reason": "Juniper readme: install after Deities of Faerun.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-deitiesoffaerun-the_journey_to_the_whin_hill",
+      "kind": "order",
+      "first": {
+        "mod_id": "deitiesoffaerun"
+      },
+      "second": {
+        "mod_id": "the_journey_to_the_whin_hill"
+      },
+      "strictness": "enforced",
+      "reason": "Whin Hill readme: install after Deities of Faerun.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-creaturesummoning-tomeandblood",
+      "kind": "order",
+      "first": {
+        "mod_id": "creaturesummoning"
+      },
+      "second": {
+        "mod_id": "tomeandblood"
+      },
+      "strictness": "enforced",
+      "reason": "Creature Summoning readme: install before major spell reworks.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-spell_rev-wtpfamiliars",
+      "kind": "order",
+      "first": {
+        "mod_id": "spell_rev"
+      },
+      "second": {
+        "mod_id": "wtpfamiliars"
+      },
+      "strictness": "enforced",
+      "reason": "WTP Familiars readme: install after Spell Revisions.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-refinements-the_bigg_tweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "refinements"
+      },
+      "second": {
+        "mod_id": "the_bigg_tweaks"
+      },
+      "strictness": "enforced",
+      "reason": "Refinements readme: The Bigg Tweaks goes after it.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-the_bigg_quest_pack-refinements",
+      "kind": "order",
+      "first": {
+        "mod_id": "the_bigg_quest_pack"
+      },
+      "second": {
+        "mod_id": "refinements"
+      },
+      "strictness": "enforced",
+      "reason": "The Bigg Quest Pack readme: Refinements goes after it.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-might_and_guile-refinements",
+      "kind": "order",
+      "first": {
+        "mod_id": "might_and_guile"
+      },
+      "second": {
+        "mod_id": "refinements"
+      },
+      "strictness": "enforced",
+      "reason": "Refinements readme and both Big World Setup lists: Refinements goes after the kit packs it patches.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-faiths_and_powers-refinements",
+      "kind": "order",
+      "first": {
+        "mod_id": "faiths_and_powers"
+      },
+      "second": {
+        "mod_id": "refinements"
+      },
+      "strictness": "enforced",
+      "reason": "Refinements patches class abilities after every kit pack (Big World Setup order).",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-wizard_slayer_rebalancing-refinements",
+      "kind": "order",
+      "first": {
+        "mod_id": "wizard_slayer_rebalancing"
+      },
+      "second": {
+        "mod_id": "refinements"
+      },
+      "strictness": "enforced",
+      "reason": "Wizard Slayer Rebalancing readme: its kit goes before Refinements.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-wizard_slayer_rebalancing-relievewizardslayer",
+      "kind": "order",
+      "first": {
+        "mod_id": "wizard_slayer_rebalancing"
+      },
+      "second": {
+        "mod_id": "relievewizardslayer"
+      },
+      "strictness": "enforced",
+      "reason": "EET compatibility list: install after Wizard Slayer Rebalancing.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-spiritwalker-improved_shamanic_dance",
+      "kind": "order",
+      "first": {
+        "mod_id": "spiritwalker"
+      },
+      "second": {
+        "mod_id": "improved_shamanic_dance"
+      },
+      "strictness": "enforced",
+      "reason": "Improved Shamanic Dance readme: install after Shaman kits.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-shamantweaks-improved_shamanic_dance",
+      "kind": "order",
+      "first": {
+        "mod_id": "shamantweaks"
+      },
+      "second": {
+        "mod_id": "improved_shamanic_dance"
+      },
+      "strictness": "enforced",
+      "reason": "Improved Shamanic Dance readme: install after Shaman kits.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-faiths_and_powers-multikits",
+      "kind": "order",
+      "first": {
+        "mod_id": "faiths_and_powers"
+      },
+      "second": {
+        "mod_id": "multikits"
+      },
+      "strictness": "enforced",
+      "reason": "Multikits readme: install after all mods that add kits.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-faiths_and_powers-m7multikit",
+      "kind": "order",
+      "first": {
+        "mod_id": "faiths_and_powers"
+      },
+      "second": {
+        "mod_id": "m7multikit"
+      },
+      "strictness": "enforced",
+      "reason": "M7 Multikit readme: install after mods that add or change kits.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-mih_ip-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "mih_ip"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Made in Heaven readme: install before SCS.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-stratagems-atweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "atweaks"
+      },
+      "strictness": "enforced",
+      "reason": "aTweaks readme: install last; both Big World Setup lists put it after SCS.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-rr-atweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "rr"
+      },
+      "second": {
+        "mod_id": "atweaks"
+      },
+      "strictness": "enforced",
+      "reason": "aTweaks and Rogue Rebalancing readmes: never install Rogue Rebalancing after aTweaks.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-spell_rev-scales_of_balance",
+      "kind": "order",
+      "first": {
+        "mod_id": "spell_rev"
+      },
+      "second": {
+        "mod_id": "scales_of_balance"
+      },
+      "strictness": "enforced",
+      "reason": "Scales of Balance readme: install after Spell Revisions.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-cdtweaks-eet_tweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "cdtweaks"
+      },
+      "second": {
+        "mod_id": "eet_tweaks"
+      },
+      "strictness": "enforced",
+      "reason": "EET Tweaks readme: install after Tweaks Anthology, last or close to last.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-stratagems-eet_tweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "eet_tweaks"
+      },
+      "strictness": "enforced",
+      "reason": "EET Tweaks readme: install after mods that change creatures, scripts and spells.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-atweaks-eet_tweaks",
+      "kind": "order",
+      "first": {
+        "mod_id": "atweaks"
+      },
+      "second": {
+        "mod_id": "eet_tweaks"
+      },
+      "strictness": "enforced",
+      "reason": "EET Tweaks readme: install after other tweak mods.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-stratagems-misc_ex",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "misc_ex"
+      },
+      "strictness": "enforced",
+      "reason": "misc_ex and scs_replacements readmes: misc_ex goes after SCS.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-scs_replacements-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "scs_replacements"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "scs_replacements refuses to install once SCS is installed.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-tactics-remix-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "tactics-remix"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Big World Setup rule from the mod's own metadata: before SCS.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-tactics-remix-forgotten-armament",
+      "kind": "order",
+      "first": {
+        "mod_id": "tactics-remix"
+      },
+      "second": {
+        "mod_id": "forgotten-armament"
+      },
+      "strictness": "enforced",
+      "reason": "Forgotten Armament readme: install after Tactics Remix.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-stratagems-forgotten-armament",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "forgotten-armament"
+      },
+      "strictness": "enforced",
+      "reason": "Forgotten Armament readme: install after SCS.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-stratagems-skills-and-abilities",
+      "kind": "order",
+      "first": {
+        "mod_id": "stratagems"
+      },
+      "second": {
+        "mod_id": "skills-and-abilities"
+      },
+      "strictness": "enforced",
+      "reason": "Skills and Abilities readme: install after SCS.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-5e_spellcasting-buffbot",
+      "kind": "order",
+      "first": {
+        "mod_id": "5e_spellcasting"
+      },
+      "second": {
+        "mod_id": "buffbot"
+      },
+      "strictness": "enforced",
+      "reason": "BuffBot readme: detects 5E Spellcasting when it is already installed.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-eeex-buffbot",
+      "kind": "order",
+      "first": {
+        "mod_id": "eeex"
+      },
+      "second": {
+        "mod_id": "buffbot"
+      },
+      "strictness": "enforced",
+      "reason": "BuffBot readme: needs EEex first.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-eet_end-buffbot",
+      "kind": "order",
+      "first": {
+        "mod_id": "eet_end"
+      },
+      "second": {
+        "mod_id": "buffbot"
+      },
+      "strictness": "enforced",
+      "reason": "BuffBot readme: on EET, install after EET_end.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-eet_end-chriz-sod-remix",
+      "kind": "order",
+      "first": {
+        "mod_id": "eet_end"
+      },
+      "second": {
+        "mod_id": "chriz-sod-remix"
+      },
+      "strictness": "enforced",
+      "reason": "Readme: install after EET_end.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-eet_end-talentsoffaerun",
+      "kind": "order",
+      "first": {
+        "mod_id": "eet_end"
+      },
+      "second": {
+        "mod_id": "talentsoffaerun"
+      },
+      "strictness": "enforced",
+      "reason": "EET compatibility list: must be installed after EET_end, which is also how its author tests it.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-talentsoffaerun-stratagems",
+      "kind": "order",
+      "first": {
+        "mod_id": "talentsoffaerun"
+      },
+      "second": {
+        "mod_id": "stratagems"
+      },
+      "strictness": "enforced",
+      "reason": "Talents of Faerun readme: install before SCS.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-eeuitweaks-bgeeclassicmovies",
+      "kind": "order",
+      "first": {
+        "mod_id": "eeuitweaks"
+      },
+      "second": {
+        "mod_id": "bgeeclassicmovies"
+      },
+      "strictness": "enforced",
+      "reason": "EET compatibility list: install after EE UI Tweaks.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-xan-continuous_end",
+      "kind": "order",
+      "first": {
+        "mod_id": "xan"
+      },
+      "second": {
+        "mod_id": "continuous_end"
+      },
+      "strictness": "enforced",
+      "reason": "Continuous End only extends NPC mods that are already installed.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-coran_for_bgii-continuous_end",
+      "kind": "order",
+      "first": {
+        "mod_id": "coran_for_bgii"
+      },
+      "second": {
+        "mod_id": "continuous_end"
+      },
+      "strictness": "enforced",
+      "reason": "Continuous End only extends NPC mods that are already installed.",
+      "source": "catalog"
+    },
+    {
+      "id": "ord-ajantis_bg2-continuous_end",
+      "kind": "order",
+      "first": {
+        "mod_id": "ajantis_bg2"
+      },
+      "second": {
+        "mod_id": "continuous_end"
+      },
+      "strictness": "enforced",
+      "reason": "Continuous End only extends NPC mods that are already installed.",
       "source": "catalog"
     },
     {

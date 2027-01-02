@@ -44,7 +44,7 @@
     }
   ],
   "label_type": "designated_only",
-  "default_phase": "06_joinable_npcs",
+  "default_phase": "11_rules_tweaks",
   "default_order_weight": 50,
   "components": [
     {

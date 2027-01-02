@@ -5,7 +5,7 @@
       "id": "01_dlc_engine",
       "index": 1,
       "name": "DLC and engine",
-      "description": "DlcMerger, EEex, and other engine loaders. Auto-injected when sod-dlc.zip is present."
+      "description": "DlcMerger and other engine loaders. Auto-injected when sod-dlc.zip is present."
     },
     {
       "id": "02_core_fixes",
@@ -17,19 +17,19 @@
       "id": "03_early_ui_framework",
       "index": 3,
       "name": "Early UI / framework",
-      "description": "UI frameworks and hidden gameplay options that other mods expect."
+      "description": "EEex (after EET, which replaces the menus), UI frameworks, movies and lighting."
     },
     {
       "id": "04_big_quests",
       "index": 4,
       "name": "Major quests",
-      "description": "Large quest/area expansions that reshape the world."
+      "description": "Ascension and Wheels of Prophecy, then large quest/area expansions that reshape the world."
     },
     {
       "id": "05_quests_encounters",
       "index": 5,
       "name": "Quests and encounters",
-      "description": "Smaller quest packs (bgqe, bg1ub, restorations)."
+      "description": "Smaller quest packs (bgqe, restorations). bg1ub goes on the BG:EE copy before EET."
     },
     {
       "id": "06_joinable_npcs",
@@ -71,7 +71,7 @@
       "id": "12_tactical_ai_finalizers",
       "index": 12,
       "name": "Tactical AI and finalizers",
-      "description": "Ascension, SCS AI, worldmap, Generalized Biffing, EET_end."
+      "description": "SCS AI, aTweaks, EET Tweaks, worldmap, EET_end, mods that must follow EET_end, Generalized Biffing."
     }
   ]
 }

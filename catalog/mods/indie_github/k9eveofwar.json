@@ -14,8 +14,7 @@
   "summary": "Eve of War (k9EveOfWar). Discovered via BIO public index; pinned from official host.",
   "version": "1.24",
   "supported_games": [
-    "BGEE",
-    "EET"
+    "BGEE"
   ],
   "supported_platforms": [
     "windows",

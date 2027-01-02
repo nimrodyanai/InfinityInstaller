@@ -45,8 +45,8 @@
     }
   ],
   "label_type": "designated_only",
-  "default_phase": "06_joinable_npcs",
-  "default_order_weight": 50,
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 180,
   "components": [
     {
       "designated": 0,

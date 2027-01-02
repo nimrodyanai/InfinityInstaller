@@ -49,7 +49,7 @@
   ],
   "label_type": "designated_only",
   "default_phase": "10_kits_classes",
-  "default_order_weight": 50,
+  "default_order_weight": 91,
   "components": [
     {
       "designated": 0,

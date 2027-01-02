@@ -13,8 +13,7 @@
   "summary": "Protect a joinable NPC, Revan Artecratos, from assassins in Baldur's Gate II with a story tying it all together.",
   "version": "1.9e",
   "supported_games": [
-    "BG2EE",
-    "EET"
+    "BG2"
   ],
   "supported_platforms": [
     "windows",

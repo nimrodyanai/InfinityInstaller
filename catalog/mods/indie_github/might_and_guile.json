@@ -49,7 +49,7 @@
   ],
   "label_type": "globally_unique",
   "default_phase": "10_kits_classes",
-  "default_order_weight": 22,
+  "default_order_weight": 84,
   "components": [
     {
       "designated": 50,

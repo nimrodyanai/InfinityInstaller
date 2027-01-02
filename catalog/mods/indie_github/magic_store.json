@@ -47,8 +47,8 @@
     }
   ],
   "label_type": "globally_unique",
-  "default_phase": "08_items_stores",
-  "default_order_weight": 62,
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 92,
   "components": [
     {
       "designated": 1,

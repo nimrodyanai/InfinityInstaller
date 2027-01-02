@@ -13,7 +13,7 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 | Warnings | 12 |
 | Sources missing SHA-256 | 0 |
 | Bundle | `catalog/dist/catalog.v1.json` |
-| Bundle SHA-256 | `b661fea13392f0a7964ae6ff535e268b721203f3b9700869350369b29074bba6` |
+| Bundle SHA-256 | `cc82dec52325752652f888c71f2b6d160c81d1df87f15da50960f9a40cab481a` |
 
 ## Publisher coverage
 
@@ -28,29 +28,29 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 ## Phase-order preview (first 24 after DAG + phase sort)
 
   1. `dlcmerger`
-  1. `eeex`
   1. `eefixpack`
+  1. `correctfrbg2ee`
   1. `eet`
+  1. `bp_in_bg`
+  1. `eeex`
+  1. `eeexremote`
+  1. `bg2eetrans`
+  1. `correctfrbg1ee`
+  1. `b3-reducesavecompression`
+  1. `iiengineextensions`
+  1. `bgee-graphics-enhanced`
+  1. `eet_bgee_ai_denoised_areas`
+  1. `bg2ee_ai_denoised_areas`
+  1. `bgee_ai_denoised_areas`
   1. `leui`
   1. `leui_bg1ee`
   1. `leui_sod`
   1. `hq_soundclips_bg2ee`
   1. `lighting_pack_ee`
-  1. `b3enhancedwidescreen`
-  1. `candlelight-for-uipp`
-  1. `d2-party-adder`
-  1. `detaileddescription`
-  1. `dragonspear_ui`
-  1. `eeuitweaks`
-  1. `gemrb-tweaks`
-  1. `infinity_ui`
-  1. `iwd_eet_integration`
-  1. `iwdee-ui-bgee`
-  1. `partystash`
-  1. `pocket_play_ui`
-  1. `recolored_buttons`
-  1. `sadoee`
-  1. `tipun_gui`
+  1. `drunkshaders`
+  1. `bg1_ipm`
+  1. `bg_travel`
+  1. `1pp_hq_music_tosc`
 
 
 ## Findings

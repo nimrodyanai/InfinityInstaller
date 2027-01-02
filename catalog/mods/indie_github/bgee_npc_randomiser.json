@@ -44,8 +44,8 @@
     }
   ],
   "label_type": "designated_only",
-  "default_phase": "06_joinable_npcs",
-  "default_order_weight": 50,
+  "default_phase": "12_tactical_ai_finalizers",
+  "default_order_weight": 86,
   "components": [
     {
       "designated": 0,

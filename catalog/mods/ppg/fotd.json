@@ -14,8 +14,7 @@
   "summary": "The Fields of the Dead (FotD). Discovered via BIO public index; pinned from official host.",
   "version": "v3",
   "supported_games": [
-    "BGEE",
-    "EET"
+    "BGEE"
   ],
   "supported_platforms": [
     "windows",

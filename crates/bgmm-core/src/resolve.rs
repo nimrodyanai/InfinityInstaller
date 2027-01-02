@@ -1003,6 +1003,84 @@ mod tests {
         assert!(idx("cdtweaks") < idx("stratagems"));
     }
 
+    fn eet_order(without: &[&str]) -> Vec<String> {
+        // Order only, so mods that conflict with each other can all take part.
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        let ids: Vec<String> = bundle
+            .mods
+            .iter()
+            .filter(|m| {
+                m.get("supported_games")
+                    .and_then(|v| v.as_array())
+                    .is_some_and(|g| g.iter().any(|x| x.as_str() == Some("EET")))
+            })
+            .filter_map(|m| m.get("id").and_then(|v| v.as_str()).map(String::from))
+            .filter(|id| !without.contains(&id.as_str()))
+            .collect();
+        let rules = load_rules(&bundle).unwrap();
+        let (order, cycle) = topo_order(&ids, &rules, &load_mod_meta(&bundle).unwrap(), Some("EET"));
+        assert!(cycle.is_none(), "{cycle:?}");
+        assert_eq!(order.len(), ids.len());
+        order
+    }
+
+    #[test]
+    fn full_eet_order_has_only_known_mods_after_eet_end() {
+        // Talents of Faerun goes after EET_end and before SCS, so it pulls SCS and the tweaks
+        // that follow SCS with it. Without it nothing else may slip past the finalizer.
+        let order = eet_order(&["talentsoffaerun"]);
+        let end = order.iter().position(|x| x == "eet_end").unwrap();
+        assert_eq!(
+            order[end + 1..],
+            [
+                "chriz-sod-remix",
+                "buffbot",
+                "enhanced-powergaming-scripts",
+                "autodescription",
+                "detaileddescription",
+                "generalized_biffing",
+            ]
+        );
+        assert_eq!(eet_order(&[]).last().unwrap(), "generalized_biffing");
+    }
+
+    #[test]
+    fn full_eet_order_follows_author_and_list_order() {
+        let order = eet_order(&[]);
+        let idx = |id: &str| {
+            order
+                .iter()
+                .position(|x| x == id)
+                .unwrap_or_else(|| panic!("{id} missing"))
+        };
+        for (first, second) in [
+            ("eefixpack", "eet"),
+            ("eet", "eeex"),
+            ("eet", "leui"),
+            ("ascension", "wheels"),
+            ("wheels", "stratagems"),
+            ("ascension", "djinni_companion"),
+            ("ajantisbg1", "c#greythedog"),
+            ("c#brandock", "c#sodrt"),
+            ("yvette", "stratagems"),
+            ("item_rev", "stratagems"),
+            ("might_and_guile", "refinements"),
+            ("faiths_and_powers", "refinements"),
+            ("bg1npc", "atweaks"),
+            ("rr", "atweaks"),
+            ("cdtweaks", "stratagems"),
+            ("stratagems", "atweaks"),
+            ("atweaks", "eet_tweaks"),
+            ("cdtweaks", "eet_tweaks"),
+            ("eet_end", "talentsoffaerun"),
+            ("talentsoffaerun", "stratagems"),
+        ] {
+            assert!(idx(first) < idx(second), "{first} must go before {second}");
+        }
+        // EET itself comes straight after the core fixes, before any content.
+        assert!(idx("eet") < 5, "{:?}", &order[..8]);
+    }
+
     #[test]
     fn alternatives_vs_transitions_hard_conflict_skip_clears() {
         let selected = vec!["alternatives".into(), "transitions".into()];

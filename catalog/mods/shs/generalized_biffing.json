@@ -48,7 +48,7 @@
   ],
   "label_type": "designated_only",
   "default_phase": "12_tactical_ai_finalizers",
-  "default_order_weight": 950,
+  "default_order_weight": 990,
   "components": [
     {
       "designated": 0,

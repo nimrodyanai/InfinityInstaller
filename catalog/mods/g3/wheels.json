@@ -63,7 +63,7 @@
   ],
   "label_type": "designated_only",
   "default_phase": "04_big_quests",
-  "default_order_weight": 80,
+  "default_order_weight": 12,
   "components": [
     {
       "designated": 0,

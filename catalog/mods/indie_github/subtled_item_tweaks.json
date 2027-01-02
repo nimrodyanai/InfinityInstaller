@@ -46,8 +46,8 @@
     }
   ],
   "label_type": "globally_unique",
-  "default_phase": "08_items_stores",
-  "default_order_weight": 50,
+  "default_phase": "11_rules_tweaks",
+  "default_order_weight": 56,
   "components": [
     {
       "designated": 100,

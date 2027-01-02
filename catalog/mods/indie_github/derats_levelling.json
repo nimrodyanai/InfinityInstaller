@@ -46,7 +46,7 @@
     }
   ],
   "label_type": "globally_unique",
-  "default_phase": "05_quests_encounters",
+  "default_phase": "11_rules_tweaks",
   "default_order_weight": 50,
   "components": [
     {

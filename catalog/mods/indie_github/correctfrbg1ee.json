@@ -45,8 +45,8 @@
     }
   ],
   "label_type": "designated_only",
-  "default_phase": "05_quests_encounters",
-  "default_order_weight": 50,
+  "default_phase": "02_core_fixes",
+  "default_order_weight": 90,
   "components": [
     {
       "designated": 10,

@@ -44,8 +44,8 @@
     }
   ],
   "label_type": "designated_only",
-  "default_phase": "04_big_quests",
-  "default_order_weight": 70,
+  "default_phase": "07_npc_banters_crossmod",
+  "default_order_weight": 88,
   "components": [
     {
       "designated": 0,
