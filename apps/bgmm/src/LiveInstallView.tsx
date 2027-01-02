@@ -71,7 +71,7 @@ export function LiveInstallView({
                 disabled={abortDisabled}
                 onClick={onAbort}
               >
-                {abortRequested ? "Aborting…" : "Cancel install"}
+                {abortRequested ? "Aborting…" : "Abort"}
               </button>
             </div>
           ) : null}

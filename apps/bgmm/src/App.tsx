@@ -4889,7 +4889,7 @@ function App() {
         {tabControl("review", "Submit new mod for review", { aside: true })}
       </nav>
 
-      {(status || (liveInstallActive && !installFailure)) && (
+      {status && (
         <div
           className={statusClassName(statusLevel)}
           role="status"
@@ -4898,30 +4898,15 @@ function App() {
           <div className="status-row">
             <span className="status-text">{status}</span>
             <div className="status-actions">
-              {liveInstallActive && !installFailure && (
-                <button
-                  type="button"
-                  className="danger"
-                  disabled={abortRequested || abortConfirmOpen}
-                  onClick={() => {
-                    setAbortUninstallAlso(false);
-                    setAbortConfirmOpen(true);
-                  }}
-                >
-                  {abortRequested ? "Aborting…" : "Abort"}
-                </button>
-              )}
-              {status && (
-                <button
-                  type="button"
-                  className="status-dismiss"
-                  aria-label="Dismiss message"
-                  title="Dismiss"
-                  onClick={dismissStatus}
-                >
-                  ×
-                </button>
-              )}
+              <button
+                type="button"
+                className="status-dismiss"
+                aria-label="Dismiss message"
+                title="Dismiss"
+                onClick={dismissStatus}
+              >
+                ×
+              </button>
             </div>
           </div>
         </div>
