@@ -576,3 +576,15 @@ assert.deepEqual(
 }
 
 console.log("downloadProgress.pipeline.test.ts: ok");
+
+{
+  // The exact line from crates/bgmm-core/src/weidu.rs (pre-EET mods).
+  let run = seedInstallProgress(["bg1ub", "eet"]);
+  run = applyInstallProgressLine(
+    run,
+    "`bg1ub` is already on the BG:EE copy; EET brings it into BG2:EE.",
+  );
+  const phaseOf = (id: string) => run.items.find((it) => it.id === id)?.phase;
+  assert.equal(phaseOf("bg1ub"), "installed", "must not stay queued all run");
+  assert.equal(phaseOf("eet"), "queued");
+}
