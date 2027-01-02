@@ -31,6 +31,8 @@ export interface ModProgressItem {
   totalMb?: number;
   /** 0–100 when size is known during download. */
   percent?: number | null;
+  /** The archive was already on disk, so nothing is downloaded for this mod. */
+  reused?: boolean;
   /** Installed, but WeiDU reported warnings or dropped component ids. */
   warnings?: boolean;
   /** Warning text or the reason nothing was installed. */
@@ -353,6 +355,7 @@ export function applyInstallProgressLine(
       ...upsertItem(prev, id, {
         archiveLabel: withArchive(prev.items, id, archive),
         phase: "downloading",
+        reused: false,
         percent: 0,
         writtenMb: 0,
       }),
@@ -429,6 +432,7 @@ export function applyInstallProgressLine(
       ...upsertItem(prev, id, {
         archiveLabel: withArchive(prev.items, id, archive),
         phase: "downloading",
+        reused: true,
       }),
       active: true,
     };
@@ -744,6 +748,15 @@ export function deactivateInstallProgress(
   return { ...prev, active: false };
 }
 
+/** Row status; a saved archive is being checked, not downloaded. */
+export function itemStatusLabel(item: ModProgressItem): string {
+  if (item.phase === "installed" && item.warnings) return "installed (warnings)";
+  if (item.phase === "downloading" && item.reused) {
+    return "checking saved download";
+  }
+  return phaseLabel(item.phase);
+}
+
 export function phaseLabel(phase: ModInstallPhase): string {
   switch (phase) {
     case "queued":
@@ -921,6 +934,7 @@ export function dashboardBars(state: InstallProgressState): DashboardBar[] {
   if (active) {
     if (active.phase === "downloading") {
       const pct = downloadBarPercent(active);
+      const step = active.reused ? "Check saved download" : "Download";
       current = {
         id: "current",
         label: "Current operation",
@@ -928,8 +942,8 @@ export function dashboardBars(state: InstallProgressState): DashboardBar[] {
         indeterminate: isIndeterminateDownload(active),
         detail:
           pct != null
-            ? `Download · ${active.archiveLabel || active.id} · ${Math.round(pct)}%`
-            : `Download · ${active.archiveLabel || active.id}`,
+            ? `${step} · ${active.archiveLabel || active.id} · ${Math.round(pct)}%`
+            : `${step} · ${active.archiveLabel || active.id}`,
       };
     } else if (active.phase === "extracting") {
       current = {
@@ -985,6 +999,8 @@ export function installProgressCounts(state: InstallProgressState): {
   total: number;
   queued: number;
   downloading: number;
+  /** Mods being prepared without a download: saved archive check or extract. */
+  preparing: number;
   downloaded: number;
   installing: number;
   installed: number;
@@ -1006,8 +1022,13 @@ export function installProgressCounts(state: InstallProgressState): {
     mods.length,
   );
   const queued = mods.filter((it) => it.phase === "queued").length;
-  const downloading = mods.filter((it) => it.phase === "downloading").length;
-  const extracting = mods.filter((it) => it.phase === "extracting").length;
+  const downloading = mods.filter(
+    (it) => it.phase === "downloading" && !it.reused,
+  ).length;
+  const preparing = mods.filter(
+    (it) =>
+      it.phase === "extracting" || (it.phase === "downloading" && it.reused),
+  ).length;
   const downloaded = mods.filter((it) => it.phase === "downloaded").length;
   const installing = mods.filter((it) => it.phase === "installing").length;
   const installed = mods.filter((it) => it.phase === "installed").length;
@@ -1032,8 +1053,8 @@ export function installProgressCounts(state: InstallProgressState): {
 
   let headline = "Waiting to start…";
   const runPercent = overallInstallPercent(state);
-  if (downloading > 0 || extracting > 0) {
-    headline = `Downloading … ${downloadDone} / ${total} mods · ${formatInstallPercent(runPercent)}`;
+  if (downloading > 0 || preparing > 0) {
+    headline = `${downloading > 0 ? "Downloading" : "Preparing"} … ${downloadDone} / ${total} mods · ${formatInstallPercent(runPercent)}`;
   } else if (installing > 0) {
     headline = `Installing … ${installed} / ${total} mods · ${formatInstallPercent(runPercent)}`;
   } else if (
@@ -1051,7 +1072,7 @@ export function installProgressCounts(state: InstallProgressState): {
     downloaded > 0 &&
     installing === 0 &&
     downloading === 0 &&
-    extracting === 0 &&
+    preparing === 0 &&
     state.prepareIndex > 0 &&
     state.prepareTotal > 0 &&
     state.prepareIndex < state.prepareTotal
@@ -1062,7 +1083,7 @@ export function installProgressCounts(state: InstallProgressState): {
     downloaded > 0 &&
     installing === 0 &&
     downloading === 0 &&
-    extracting === 0
+    preparing === 0
   ) {
     headline = `Downloaded ${downloadDone} / ${total} · starting WeiDU…`;
   } else if (state.active && total > 0) {
@@ -1073,6 +1094,7 @@ export function installProgressCounts(state: InstallProgressState): {
     total,
     queued,
     downloading,
+    preparing,
     downloaded,
     installing,
     installed,

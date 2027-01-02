@@ -638,6 +638,44 @@ fn download_path(downloads_dir: &Path, source: &DownloadSource) -> PathBuf {
     downloads_dir.join(format!("{}_{}", &source.sha256[..16], filename_for(source)))
 }
 
+/// When an archive is missing from `downloads_dir` but a game copy already has it in
+/// its own `mods-download/`, copy it over instead of downloading it again.
+/// Best effort: the caller verifies the hash, and downloads if nothing usable is here.
+fn reuse_download_from_other_copy(
+    downloads_dir: &Path,
+    sources: &SourcePaths,
+    source: &DownloadSource,
+    logger: &Logger,
+    progress_label: &str,
+) {
+    let dest = download_path(downloads_dir, source);
+    if dest.is_file() {
+        return;
+    }
+    let Some(found) = [&sources.bgee_clone, &sources.bg2ee_clone]
+        .into_iter()
+        .flatten()
+        .map(|copy| download_path(&clone_downloads_dir(copy), source))
+        .find(|path| path.is_file())
+    else {
+        return;
+    };
+    let partial = download_partial_path(&dest);
+    match fs::copy(&found, &partial).and_then(|_| fs::rename(&partial, &dest)) {
+        Ok(()) => logger.info(&format!(
+            "Copied existing download [{progress_label}] from {}",
+            found.display()
+        )),
+        Err(e) => {
+            let _ = fs::remove_file(&partial);
+            logger.info(&format!(
+                "Could not copy existing download {} ({e}); downloading instead",
+                found.display()
+            ));
+        }
+    }
+}
+
 /// Where the install will look for a mod's archive, and its size (0 when unlisted).
 pub(crate) fn planned_archive(
     bundle: &CatalogBundle,
@@ -2515,6 +2553,7 @@ pub fn prepare_one_mod(
                 ),
             );
         }
+        reuse_download_from_other_copy(&downloads_dir, sources, source, logger, &progress_label);
         match ensure_downloaded_for_mod(
             &downloads_dir,
             source,
@@ -3262,6 +3301,52 @@ mod tests {
             ..SourcePaths::default()
         };
         assert_eq!(resolve_mod_downloads_dir(&clone, &shared), library);
+    }
+
+    #[test]
+    fn download_in_the_other_game_copy_is_reused() {
+        let dir = temp_dir().join(format!("bgmm-other-copy-{}", uuid::Uuid::new_v4()));
+        let body = b"mod-archive";
+        let source = DownloadSource {
+            kind: "direct_url".into(),
+            url: "https://example.invalid/mod/bg1ub.zip".into(),
+            archive_type: Some("zip".into()),
+            sha256: hex::encode(Sha256::digest(body)),
+            binary_sha256: None,
+            dll_sha256: None,
+            nested_sfx_sha256: None,
+            size_bytes: Some(body.len() as u64),
+            platform_filter: vec![],
+            asset_glob: None,
+            github_repo: None,
+            release_tag: None,
+        };
+        let sources = SourcePaths {
+            bgee_clone: Some(dir.join("bg1")),
+            bg2ee_clone: Some(dir.join("bg2")),
+            ..SourcePaths::default()
+        };
+        let bg1 = clone_downloads_dir(&dir.join("bg1"));
+        let bg2 = clone_downloads_dir(&dir.join("bg2"));
+        fs::create_dir_all(&bg1).unwrap();
+        fs::create_dir_all(&bg2).unwrap();
+        let paths = PortablePaths::resolve(Some(dir.join("app"))).unwrap();
+        paths.ensure_layout().unwrap();
+        let logger = Logger::open(&paths).unwrap();
+
+        // Nowhere on disk: nothing to reuse.
+        reuse_download_from_other_copy(&bg1, &sources, &source, &logger, "bg1ub");
+        assert_eq!(fs::read_dir(&bg1).unwrap().count(), 0);
+
+        fs::write(download_path(&bg2, &source), body).unwrap();
+        reuse_download_from_other_copy(&bg1, &sources, &source, &logger, "bg1ub");
+        let (path, step) =
+            ensure_downloaded(&bg1, &source, &logger, "bg1ub", ProgressHooks::none()).unwrap();
+        assert_eq!(step.status, "cached");
+        assert_eq!(path, download_path(&bg1, &source));
+        assert!(download_path(&bg2, &source).is_file());
+        assert_eq!(fs::read_dir(&bg1).unwrap().count(), 1, "no partial left");
+        let _ = fs::remove_dir_all(dir);
     }
 
     #[test]

@@ -3256,7 +3256,7 @@ function App() {
     setStatus(
       dryRun
         ? "Building install preview…"
-        : `Downloading + verifying + installing ${modIds.length} mod(s) into the ${
+        : `Preparing and installing ${modIds.length} mod(s) into the ${
             activeGame === "BGEE" ? "BG:EE" : "BG2:EE"
           } copy…`,
     );

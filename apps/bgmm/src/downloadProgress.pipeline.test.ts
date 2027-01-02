@@ -19,6 +19,7 @@ import {
   overallInstallPercent,
   runComponentWeight,
   progressBarPercent,
+  itemStatusLabel,
   phaseLabel,
   seedInstallProgress,
   shouldMoveToBottomOnPhaseChange,
@@ -179,6 +180,18 @@ assert.equal(
   "downloading",
   "cache verify pre-hash is still downloading",
 );
+// A saved archive is never called a download.
+assert.equal(itemStatusLabel(cacheState.items[0]!), "checking saved download");
+assert.equal(installProgressCounts(cacheState).downloading, 0);
+assert.match(installProgressCounts(cacheState).headline, /^Preparing … 0 \/ 2 mods/);
+assert.match(dashboardBars(cacheState)[0]!.detail, /^Check saved download · a\.zip/);
+// If that archive turns out to be damaged, the real download is shown as one.
+const redownload = applyInstallProgressLine(
+  cacheState,
+  "Downloading [alpha · a.zip] https://example.invalid/a.zip",
+);
+assert.equal(itemStatusLabel(redownload.items[0]!), "downloading");
+assert.match(installProgressCounts(redownload).headline, /^Downloading … /);
 cacheState = applyInstallProgressLine(
   cacheState,
   "Download complete [alpha · a.zip]: cached (reused) → /tmp/a.zip",
