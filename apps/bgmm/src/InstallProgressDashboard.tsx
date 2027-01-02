@@ -7,7 +7,7 @@ import {
   installProgressCounts,
   isIndeterminateDownload,
   isIndeterminateExtract,
-  phaseLabel,
+  itemStatusLabel,
   uninstallDashboardBar,
   type DashboardBar,
   type InstallProgressState,
@@ -124,10 +124,7 @@ function ModRow({
   const dlIndeterminate = isIndeterminateDownload(item);
   const exIndeterminate = isIndeterminateExtract(item);
   const bytes = formatDownloadBytes(item);
-  const status =
-    item.phase === "installed" && item.warnings
-      ? "installed (warnings)"
-      : phaseLabel(item.phase);
+  const status = itemStatusLabel(item);
   const showDual =
     item.phase === "downloading" ||
     item.phase === "extracting" ||
@@ -279,6 +276,7 @@ export const InstallProgressDashboard = memo(function InstallProgressDashboard({
           {counts.downloading > 0
             ? `${counts.downloading} downloading · `
             : ""}
+          {counts.preparing > 0 ? `${counts.preparing} preparing · ` : ""}
           {counts.downloaded > 0
             ? `${counts.downloaded} downloaded · `
             : ""}
