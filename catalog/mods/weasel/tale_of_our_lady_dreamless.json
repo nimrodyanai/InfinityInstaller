@@ -14,10 +14,7 @@
   "summary": "There are many places marked by the bitter taste of loss and death. A frozen pond, known as the Pond of the Drowned, is one such place. It screams, begging for change. Will you be the one to bring peace to that snow-covered place... or will you cause even more pain?",
   "version": "2.7",
   "supported_games": [
-    "BGEE",
-    "SOD",
-    "BG2EE",
-    "EET"
+    "IWDEE"
   ],
   "supported_platforms": [
     "windows",

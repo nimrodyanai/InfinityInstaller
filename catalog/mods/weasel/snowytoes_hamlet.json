@@ -14,10 +14,7 @@
   "summary": "SNOWYTOES HAMLET INTRODUCTION: There are many secrets buried under the snow of Icewind Dale, you may find a safe haven. Not just Kuldahar, but also smaller hamlets: like Snowytoes &#8211; a settlement of halflings who decided that even the freezing winds and wild animals wouldn&#8217;t scare them aw",
   "version": "1.7.1",
   "supported_games": [
-    "BGEE",
-    "SOD",
-    "BG2EE",
-    "EET"
+    "IWDEE"
   ],
   "supported_platforms": [
     "windows",

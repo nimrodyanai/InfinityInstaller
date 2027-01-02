@@ -14,8 +14,8 @@
   "summary": "IE Win11 Fixes (B3-IE_Win11_Fixes). Discovered via BIO public index; pinned from official host.",
   "version": "v1.0",
   "supported_games": [
-    "BG2EE",
-    "EET"
+    "BG2",
+    "IWD"
   ],
   "supported_platforms": [
     "windows",

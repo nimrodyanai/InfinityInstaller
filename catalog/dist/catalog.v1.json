@@ -9042,8 +9042,8 @@
       ],
       "summary": "IE Win11 Fixes (B3-IE_Win11_Fixes). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
-        "BG2EE",
-        "EET"
+        "BG2",
+        "IWD"
       ],
       "supported_platforms": [
         "windows",
@@ -9172,8 +9172,7 @@
       ],
       "summary": "Enhanced Widescreen (B3EnhancedWidescreen). Discovered via BIO public index; pinned from official host.",
       "supported_games": [
-        "BGEE",
-        "EET"
+        "BG1"
       ],
       "supported_platforms": [
         "windows",
@@ -11470,10 +11469,7 @@
       ],
       "summary": "The mod adds a brand new place to Icewind Dale: Enhanced Edition - Below & Below Inn. Are you looking for a place to rest between the battles?",
       "supported_games": [
-        "BGEE",
-        "SOD",
-        "BG2EE",
-        "EET"
+        "IWDEE"
       ],
       "supported_platforms": [
         "windows",
@@ -66462,10 +66458,7 @@
       ],
       "summary": "Are you looking for new dreadful places to investigate? Do you like the chilling adventures filled with the undead staring at you with their absent eyes?",
       "supported_games": [
-        "BGEE",
-        "SOD",
-        "BG2EE",
-        "EET"
+        "IWDEE"
       ],
       "supported_platforms": [
         "windows",
@@ -80753,10 +80746,7 @@
       ],
       "summary": "SNOWYTOES HAMLET INTRODUCTION: There are many secrets buried under the snow of Icewind Dale, you may find a safe haven. Not just Kuldahar, but also smaller hamlets: like Snowytoes &#8211; a settlement of halflings who decided that even the freezing winds and wild animals wouldn&#8217;t scare them aw",
       "supported_games": [
-        "BGEE",
-        "SOD",
-        "BG2EE",
-        "EET"
+        "IWDEE"
       ],
       "supported_platforms": [
         "windows",
@@ -85670,10 +85660,7 @@
       ],
       "summary": "There are many places marked by the bitter taste of loss and death. A frozen pond, known as the Pond of the Drowned, is one such place. It screams, begging for change. Will you be the one to bring peace to that snow-covered place... or will you cause even more pain?",
       "supported_games": [
-        "BGEE",
-        "SOD",
-        "BG2EE",
-        "EET"
+        "IWDEE"
       ],
       "supported_platforms": [
         "windows",
@@ -86657,10 +86644,7 @@
       ],
       "summary": "The mod adds a short quest to IWD EE. Will you find a way to hunt down the Skineater - a powerful monster that's terrorizing the dark forest?",
       "supported_games": [
-        "BGEE",
-        "SOD",
-        "BG2EE",
-        "EET"
+        "IWDEE"
       ],
       "supported_platforms": [
         "windows",
@@ -88152,10 +88136,7 @@
       ],
       "summary": "THE WAR OF BLOOM AND ROT INTRODUCTION: The War of Bloom and Rot is a quest mod that introduces a new quest of a significant size. Explore twenty new areas and face powerful enemies as you try to return from the underground system of caves. To leave, you may need to stop a war between Read More",
       "supported_games": [
-        "BGEE",
-        "SOD",
-        "BG2EE",
-        "EET"
+        "IWDEE"
       ],
       "supported_platforms": [
         "windows",
@@ -95379,8 +95360,11 @@
       ],
       "summary": "This mod allows playing of IE-based games at previously unsupported resolutions.",
       "supported_games": [
-        "BG2EE",
-        "EET"
+        "BG1",
+        "BG2",
+        "IWD",
+        "IWD2",
+        "PST"
       ],
       "supported_platforms": [
         "windows",

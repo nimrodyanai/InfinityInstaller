@@ -299,7 +299,6 @@ const TEST_SEED: &[&str] = &[
     "golem_construction",
     "multikits",
     "livingclara",
-    "b3enhancedwidescreen",
     "d2-party-adder",
     "detaileddescription",
     "gemrb-tweaks",
@@ -314,7 +313,6 @@ const TEST_SEED: &[&str] = &[
     "angelo",
     "animate_dead_now",
     "another_fine_hell",
-    "b3-ie_win11_fixes",
     "b_kits",
     "bg_travel",
     "bgeespawn",
@@ -381,7 +379,6 @@ const TEST_SEED: &[&str] = &[
     "throneofthemadgod",
     "tutorils_he",
     "vvebg",
-    "widescreen",
     "wladca",
     "xpexchange",
     "zs_consumables",
@@ -423,7 +420,6 @@ const TEST_SEED: &[&str] = &[
     "framed",
     "c#greythedog",
     "bg1npcmusic",
-    "below_below_inn",
     "bristlelick",
     "cernd_romance",
     "dynaheir_bg2ee",
@@ -439,22 +435,17 @@ const TEST_SEED: &[&str] = &[
     "juniper_and_the_stone_leech",
     "khalid_bg2",
     "mother_lost_for_sod",
-    "night_of_the_blinking_dead",
     "of_heirlooms_and_classes",
     "of_paths_and_ways",
     "quayle_bg2",
     "shar_teel_bg2ee",
     "siamorphe",
     "sir_arkanis_for_sod",
-    "snowytoes_hamlet",
-    "tale_of_our_lady_dreamless",
-    "terror_of_the_skineater",
     "the_bloodied_stings_of_barovia",
     "the_journey_to_the_whin_hill",
     "the_life_and_heroism_of_jimothy_the_raccoon",
     "the_return_of_xzar_and_montaron",
     "the_vanishing_of_skie_silvershield",
-    "the_war_of_bloom_and_rot",
     "thewhitequeen",
     "varshoon",
     "verrsza_bg1ee",
@@ -762,6 +753,41 @@ mod tests {
     }
 
     #[test]
+    fn mods_for_other_games_stay_in_the_catalog_but_are_not_offered() {
+        // Icewind Dale: EE mods (their readmes say "GAME: IWDEE") and mods for the
+        // original, pre-Enhanced Edition engines.
+        let other_games = [
+            "below_below_inn",
+            "night_of_the_blinking_dead",
+            "snowytoes_hamlet",
+            "tale_of_our_lady_dreamless",
+            "terror_of_the_skineater",
+            "the_war_of_bloom_and_rot",
+            "b3-ie_win11_fixes",
+            "b3enhancedwidescreen",
+            "widescreen",
+        ];
+        let bundle = CatalogBundle::load_embedded().unwrap();
+        for id in other_games {
+            assert!(bundle.has_mod_id(id), "{id} stays in the catalog");
+        }
+        for active in ["BGEE", "BG2EE"] {
+            let offered = bundle.summaries(&CatalogFilter {
+                active_copy: Some(active.into()),
+                ..Default::default()
+            });
+            for id in other_games {
+                assert!(!offered.iter().any(|m| m.id == id), "{id} offered for {active}");
+            }
+        }
+        for preset in builtin_presets() {
+            for id in other_games {
+                assert!(!preset.mod_ids.iter().any(|m| m == id), "{} has {id}", preset.id);
+            }
+        }
+    }
+
+    #[test]
     fn longer_road_is_ordered_after_ascension_and_requires_it() {
         let pick = |ids: &[&str]| -> Vec<String> { ids.iter().map(|s| s.to_string()).collect() };
         let both = pick(&["longerroad", "crossmodbg2", "ascension", "stratagems", "eet", "eet_end"]);
@@ -820,7 +846,7 @@ mod tests {
         let seed: std::collections::BTreeSet<&str> = TEST_SEED.iter().copied().collect();
         let selected: std::collections::BTreeSet<&str> =
             test.mod_ids.iter().map(String::as_str).collect();
-        assert_eq!(seed.len(), 244, "still-to-test unique count");
+        assert_eq!(seed.len(), 235, "still-to-test unique count");
         assert_eq!(
             selected, seed,
             "Test preset must select exactly the still-to-test catalog ids"

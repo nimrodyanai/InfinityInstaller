@@ -459,6 +459,7 @@ fn validate_cmd(
             ));
         }
 
+        check_game_tags(path, value, &mut findings);
         check_prompt_flags(path, id, value, &mut findings);
         if let Some(flag) = value.get("isolate_components") {
             if !flag.is_boolean() {
@@ -1171,7 +1172,7 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: {que
 ## Remaining catalog gaps
 
 - Component `DESIGNATED`/`LABEL` trees are filled from official GitHub `.tp2` and publisher archives when obtainable. Live WeiDU `--list-components-json` remains Milestone 1 for edge cases.
-- Portrait packs, IWD/PST-only mods, original-engine tools, BGT-WeiDU, BG2 Fixpack, and BWS/BWP archives remain out of scope.
+- Portrait packs, original-engine tools, BGT-WeiDU, BG2 Fixpack, and BWS/BWP archives remain out of scope.
 - Forum-only or tokenized hosts without a stable GitHub Release / Weasel `wpdmdl` URL still need a later pin (Beamdog, Morpheus, some SHS forum mirrors).
 - Skitia BG1 repos without Releases/tags (Helga, Recorder, Vienxay) and Black-Wyrm Gray Clan (no tags) stay blocked until a pinable tag or asset appears.
 - Argent77 PST-only / editor tooling repos stay excluded. UnearthedArcana `Modify_HLAs` / `Artz` are libraries, not installable mods.
@@ -1198,6 +1199,24 @@ fn load_json<T: for<'de> Deserialize<'de>>(path: &Path) -> Result<T> {
 
 fn load_value(path: &Path) -> Result<Value> {
     load_json(path)
+}
+
+/// Game tags from `GameId` in `mod-entry.schema.json`. The app offers only mods tagged
+/// for the game it installs to, so a mistyped tag would silently hide a mod.
+const GAME_TAGS: &[&str] = &[
+    "BGEE", "SOD", "BG2EE", "EET", "IWDEE", "BG1", "BG2", "IWD", "IWD2", "PST",
+];
+
+fn check_game_tags(path: &Path, value: &Value, findings: &mut Vec<Finding>) {
+    let tags = value.get("supported_games").and_then(|v| v.as_array());
+    if tags.map_or(true, |t| t.is_empty()) {
+        findings.push(error(path, "supported_games must list at least one game"));
+    }
+    for tag in tags.into_iter().flatten() {
+        if !tag.as_str().is_some_and(|t| GAME_TAGS.contains(&t)) {
+            findings.push(error(path, &format!("unknown supported_games tag {tag}")));
+        }
+    }
 }
 
 fn error(path: &Path, message: &str) -> Finding {
@@ -1257,6 +1276,21 @@ mod tests {
                 ("kit".to_string(), "csp2".to_string())
             ]
         );
+    }
+
+    #[test]
+    fn unknown_or_missing_game_tags_are_errors() {
+        let check = |v: Value| {
+            let mut f = Vec::new();
+            check_game_tags(Path::new("x.json"), &v, &mut f);
+            f.len()
+        };
+        assert_eq!(check(json!({"supported_games": ["IWDEE"]})), 0);
+        assert_eq!(check(json!({"supported_games": ["EET", "IWD:EE"]})), 1);
+        assert_eq!(check(json!({"supported_games": []})), 1);
+        let schema: Value =
+            serde_json::from_str(include_str!("../../../schema/mod-entry.schema.json")).unwrap();
+        assert_eq!(schema["$defs"]["GameId"]["enum"], json!(GAME_TAGS));
     }
 
     #[test]

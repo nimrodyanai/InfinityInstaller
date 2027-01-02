@@ -13,7 +13,7 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 | Warnings | 12 |
 | Sources missing SHA-256 | 0 |
 | Bundle | `catalog/dist/catalog.v1.json` |
-| Bundle SHA-256 | `f2bad09735180b55bc6ce3450d055b4c223b280040f1d62acfd01bf1c5f0a506` |
+| Bundle SHA-256 | `1eb44b4874ef187b28273b3b3fe8e90e9d2813036064b4d15a826b41e7aeb2cc` |
 
 ## Publisher coverage
 
@@ -72,7 +72,7 @@ Install path: **catalog-reviewed mods only**. Submit-for-review queue size: 0 (n
 ## Remaining catalog gaps
 
 - Component `DESIGNATED`/`LABEL` trees are filled from official GitHub `.tp2` and publisher archives when obtainable. Live WeiDU `--list-components-json` remains Milestone 1 for edge cases.
-- Portrait packs, IWD/PST-only mods, original-engine tools, BGT-WeiDU, BG2 Fixpack, and BWS/BWP archives remain out of scope.
+- Portrait packs, original-engine tools, BGT-WeiDU, BG2 Fixpack, and BWS/BWP archives remain out of scope.
 - Forum-only or tokenized hosts without a stable GitHub Release / Weasel `wpdmdl` URL still need a later pin (Beamdog, Morpheus, some SHS forum mirrors).
 - Skitia BG1 repos without Releases/tags (Helga, Recorder, Vienxay) and Black-Wyrm Gray Clan (no tags) stay blocked until a pinable tag or asset appears.
 - Argent77 PST-only / editor tooling repos stay excluded. UnearthedArcana `Modify_HLAs` / `Artz` are libraries, not installable mods.

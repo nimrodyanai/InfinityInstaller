@@ -116,7 +116,7 @@
     "notes": { "type": "string" }
   },
   "$defs": {
-    "GameId": { "enum": ["BGEE", "SOD", "BG2EE", "EET"] },
+    "GameId": { "enum": ["BGEE", "SOD", "BG2EE", "EET", "IWDEE", "BG1", "BG2", "IWD", "IWD2", "PST"] },
     "PlatformId": { "enum": ["windows", "linux", "macos"] },
     "ModCategoryId": {
       "enum": [

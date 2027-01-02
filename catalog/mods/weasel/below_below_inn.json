@@ -14,10 +14,7 @@
   "summary": "The mod adds a brand new place to Icewind Dale: Enhanced Edition - Below & Below Inn. Are you looking for a place to rest between the battles?",
   "version": "3.1",
   "supported_games": [
-    "BGEE",
-    "SOD",
-    "BG2EE",
-    "EET"
+    "IWDEE"
   ],
   "supported_platforms": [
     "windows",

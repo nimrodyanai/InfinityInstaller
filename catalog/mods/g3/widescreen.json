@@ -13,8 +13,11 @@
   "summary": "This mod allows playing of IE-based games at previously unsupported resolutions.",
   "version": "v3.08",
   "supported_games": [
-    "BG2EE",
-    "EET"
+    "BG1",
+    "BG2",
+    "IWD",
+    "IWD2",
+    "PST"
   ],
   "supported_platforms": [
     "windows",
