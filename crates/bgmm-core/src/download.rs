@@ -1983,6 +1983,52 @@ fn copy_dir_recursive(src: &Path, dest: &Path) -> Result<()> {
     Ok(())
 }
 
+/// Remove a previously staged mod folder, but keep WeiDU's undo data inside it.
+///
+/// Most mods set `BACKUP ~foo/backup~`, so the files WeiDU needs to uninstall a
+/// component live in the folder being replaced. Deleting them leaves the component
+/// installed for good (`UNINSTALL.29: No such file or directory`).
+fn clear_staged_folder(dest: &Path, tp2: &Path) -> Result<()> {
+    if !dest.exists() {
+        return Ok(());
+    }
+    let name = dest
+        .file_name()
+        .map(|n| n.to_string_lossy().to_ascii_lowercase())
+        .unwrap_or_default();
+    let keep = fs::read(tp2).ok().and_then(|bytes| {
+        let text = String::from_utf8_lossy(&bytes)
+            .replace('\\', "/")
+            .to_ascii_lowercase();
+        let path = text.lines().find_map(|line| {
+            let rest = line.trim_start().strip_prefix("backup")?.trim_start();
+            let rest = rest.strip_prefix(['~', '"'])?;
+            Some(rest.split(['~', '"']).next()?.to_string())
+        })?;
+        let mut parts = path.split('/').filter(|p| !p.is_empty() && *p != ".");
+        let root = parts.next()?;
+        (root == name || root == "%mod_folder%")
+            .then(|| parts.next().map(str::to_string))
+            .flatten()
+    });
+    let Some(keep) = keep else {
+        return Ok(fs::remove_dir_all(dest)?);
+    };
+    for entry in fs::read_dir(dest)? {
+        let entry = entry?;
+        let is_dir = entry.file_type()?.is_dir();
+        if is_dir && entry.file_name().to_string_lossy().eq_ignore_ascii_case(&keep) {
+            continue;
+        }
+        if is_dir {
+            fs::remove_dir_all(entry.path())?;
+        } else {
+            fs::remove_file(entry.path())?;
+        }
+    }
+    Ok(())
+}
+
 /// Copy the extracted mod tree into the clone game directory so WeiDU can see the tp2.
 pub fn stage_mod_into_game(
     extract_root: &Path,
@@ -2016,9 +2062,7 @@ pub fn stage_mod_into_game(
         &[(mod_root.to_path_buf(), dest_folder.clone())],
         game_dir,
     )?;
-    if dest_folder.exists() {
-        fs::remove_dir_all(&dest_folder)?;
-    }
+    clear_staged_folder(&dest_folder, &tp2)?;
     copy_dir_recursive(mod_root, &dest_folder)?;
     let staged_tp2 = dest_folder.join(
         tp2.file_name()
@@ -2045,9 +2089,7 @@ fn stage_game_root_mod(tp2: &Path, folders: &[PathBuf], game_dir: &Path) -> Resu
             .file_name()
             .ok_or_else(|| BgmmError::msg("mod folder has no name"))?;
         let dest = game_dir.join(name);
-        if dest.exists() {
-            fs::remove_dir_all(&dest)?;
-        }
+        clear_staged_folder(&dest, tp2)?;
         copy_dir_recursive(folder, &dest)?;
     }
     let staged_tp2 = game_dir.join(
@@ -3028,6 +3070,28 @@ mod tests {
         );
         assert_eq!(rel, "setup-FotD.tp2");
         assert!(base.join("game/FotD/a").is_file());
+        let _ = fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn restaging_keeps_weidu_undo_data() {
+        let base = temp_dir().join(format!("bgmm-restage-{}", uuid::Uuid::new_v4()));
+        for (tp2, kept) in [
+            ("BACKUP ~bg1ub/backup~\nBEGIN @0\n", true),
+            ("BACKUP ~%MOD_FOLDER%\\backup~\nBEGIN @0\n", true),
+            ("BACKUP ~weidu_external/backup/bg1ub~\nBEGIN @0\n", false),
+        ] {
+            let _ = fs::remove_dir_all(&base);
+            let src = base.join("extract/bg1ub.tp2");
+            let dest = base.join("game/bg1ub");
+            write_file(&src, tp2);
+            write_file(&dest.join("Backup/29/UNINSTALL.29"), "undo");
+            write_file(&dest.join("lib/old.tpa"), "old");
+            write_file(&dest.join("bg1ub.tp2"), "old");
+            clear_staged_folder(&dest, &src).unwrap();
+            assert_eq!(dest.join("Backup/29/UNINSTALL.29").is_file(), kept, "{tp2}");
+            assert!(!dest.join("lib").exists() && !dest.join("bg1ub.tp2").exists());
+        }
         let _ = fs::remove_dir_all(base);
     }
 
