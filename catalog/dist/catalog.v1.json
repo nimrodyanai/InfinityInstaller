@@ -2819,7 +2819,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -2948,7 +2948,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -3369,7 +3369,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -4067,7 +4067,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -4439,20 +4439,32 @@
         "homepage": "https://github.com/Gibberlings3/Angelo"
       },
       "name": "Angelo",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official self-extracting .exe (a RAR archive, unpacked as data and never run): the mod converts its text with iconv.exe, which only that package contains.",
       "primary_category": "quest_expansion",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
+          "archive_type": "sfx_exe",
+          "asset_glob": "angelo-v9.exe",
+          "github_repo": "Gibberlings3/Angelo",
+          "kind": "github_release",
+          "platform_filter": [
+            "windows"
+          ],
+          "release_tag": "v9",
+          "sha256": "aae922229614e8b737e595d454cf6d314c3beaf567c18836d4d8898b6eee5f46",
+          "size_bytes": 14420522,
+          "url": "https://github.com/Gibberlings3/Angelo/releases/download/v9/angelo-v9.exe"
+        },
+        {
           "archive_type": "zip",
           "asset_glob": "lin-angelo-v9.zip",
           "github_repo": "Gibberlings3/Angelo",
           "kind": "github_release",
           "platform_filter": [
-            "linux",
-            "windows"
+            "linux"
           ],
           "release_tag": "v9",
           "sha256": "dd896a65d692f0b81016327ac9e0b6d4a33e05ce2b010af47d1c5622d8e35f03",
@@ -6478,7 +6490,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -8291,7 +8303,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -8447,7 +8459,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -14471,7 +14483,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -17118,7 +17130,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -17467,20 +17479,32 @@
         "homepage": "https://github.com/Sebastian-c4/Improved_Kits"
       },
       "name": "Improved Kits",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available. Windows uses the official self-extracting .exe (a RAR archive, unpacked as data and never run): the mod converts its text with iconv.exe, which only that package contains.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
+          "archive_type": "sfx_exe",
+          "asset_glob": "c4ImprovedKits-v1.0.exe",
+          "github_repo": "Sebastian-c4/Improved_Kits",
+          "kind": "github_release",
+          "platform_filter": [
+            "windows"
+          ],
+          "release_tag": "v1.0",
+          "sha256": "739b48eeb1ab2ee4d1c574cc303c1435542dc982843fe9260e0e12367f50f9dc",
+          "size_bytes": 2003309,
+          "url": "https://github.com/Sebastian-c4/Improved_Kits/releases/download/v1.0/c4ImprovedKits-v1.0.exe"
+        },
+        {
           "archive_type": "tar_gz",
           "asset_glob": "lin-c4ImprovedKits-v1.0.tar.gz",
           "github_repo": "Sebastian-c4/Improved_Kits",
           "kind": "github_release",
           "platform_filter": [
-            "linux",
-            "windows"
+            "linux"
           ],
           "release_tag": "v1.0",
           "sha256": "84e646ca09443f90559f4d8737bc5b84ac1ac7870d329aa779922860491d25db",
@@ -24129,7 +24153,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 2
         }
       ],
       "links": {
@@ -30378,7 +30402,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -31526,7 +31550,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -31701,7 +31725,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -31794,7 +31818,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -32547,7 +32571,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -32648,7 +32672,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -32727,7 +32751,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -32792,7 +32816,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -32857,7 +32881,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -32922,7 +32946,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -33134,7 +33158,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -33201,7 +33225,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -33706,7 +33730,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -33823,7 +33847,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -34028,7 +34052,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -34089,7 +34113,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -34160,7 +34184,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -34523,7 +34547,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -34591,7 +34615,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -37452,7 +37476,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -43668,7 +43692,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 2
         }
       ],
       "links": {
@@ -44695,7 +44719,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -46136,7 +46160,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -46786,20 +46810,32 @@
         "homepage": "https://github.com/Gibberlings3/Haldamir"
       },
       "name": "Haldamir",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official self-extracting .exe (a RAR archive, unpacked as data and never run): the mod converts its text with iconv.exe, which only that package contains.",
       "primary_category": "quest_expansion",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
+          "archive_type": "sfx_exe",
+          "asset_glob": "haldamir-v4.exe",
+          "github_repo": "Gibberlings3/Haldamir",
+          "kind": "github_release",
+          "platform_filter": [
+            "windows"
+          ],
+          "release_tag": "v4",
+          "sha256": "14e66bcd21592f6fe514652d10e216dda7b5eb084e36d1f168fd86fe393c6ee0",
+          "size_bytes": 4059438,
+          "url": "https://github.com/Gibberlings3/Haldamir/releases/download/v4/haldamir-v4.exe"
+        },
+        {
           "archive_type": "tar_gz",
           "asset_glob": "lin-haldamir-v4.tar.gz",
           "github_repo": "Gibberlings3/Haldamir",
           "kind": "github_release",
           "platform_filter": [
-            "linux",
-            "windows"
+            "linux"
           ],
           "release_tag": "v4",
           "sha256": "bbe9d3ecfbbc24b56042aff633183a9febe934660cd309632796aa68aa5f6baf",
@@ -47121,7 +47157,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -47309,7 +47345,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -48342,7 +48378,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -50815,7 +50851,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -52714,7 +52750,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -56743,7 +56779,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 2
         }
       ],
       "links": {
@@ -57922,7 +57958,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -58116,7 +58152,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -59583,7 +59619,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -60865,7 +60901,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 2
         }
       ],
       "links": {
@@ -61340,7 +61376,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 2
         }
       ],
       "links": {
@@ -63020,7 +63056,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -66658,20 +66694,32 @@
         "homepage": "https://github.com/Gibberlings3/NPCTweak"
       },
       "name": "NPCTweak",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official library-extractable lin/linux archive (same SHA as Linux); the Windows .exe is a PE installer, not a 7z SFX, so it is not pinned.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 or publisher zip where available. Windows uses the official self-extracting .exe (a RAR archive, unpacked as data and never run): the mod converts its text with iconv.exe, which only that package contains.",
       "primary_category": "npc_joinable",
       "publisher_id": "g3",
       "review_status": "catalog_reviewed",
       "schema_version": 1,
       "sources": [
         {
+          "archive_type": "sfx_exe",
+          "asset_glob": "npc_tweak-v7.exe",
+          "github_repo": "Gibberlings3/NPCTweak",
+          "kind": "github_release",
+          "platform_filter": [
+            "windows"
+          ],
+          "release_tag": "v7",
+          "sha256": "17cfcee9cc1222c00a712de92053c1a05751fa7c8f40839faa3414981fe9daaf",
+          "size_bytes": 1807567,
+          "url": "https://github.com/Gibberlings3/NPCTweak/releases/download/v7/npc_tweak-v7.exe"
+        },
+        {
           "archive_type": "tar_gz",
           "asset_glob": "lin-npc_tweak-v7.tar.gz",
           "github_repo": "Gibberlings3/NPCTweak",
           "kind": "github_release",
           "platform_filter": [
-            "linux",
-            "windows"
+            "linux"
           ],
           "release_tag": "v7",
           "sha256": "714d70d7b33d70f5bc21f33446815e3514f22d4db7cff9e83e7e7364fc7edc6e",
@@ -67386,14 +67434,14 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 2
         }
       ],
       "links": {
         "homepage": "https://github.com/Plutonium-X/KIT_Bhaal"
       },
       "name": "Prêtre de Bhaal",
-      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available.",
+      "notes": "Link-only: archives stay on the publisher host. Component DESIGNATED/LABEL parsed from the official GitHub tp2 where available. The publisher has no Windows package; the lin archive needs no Windows tools, so Windows uses it too.",
       "primary_category": "quest_expansion",
       "publisher_id": "indie_github",
       "review_status": "catalog_reviewed",
@@ -67405,7 +67453,8 @@
           "github_repo": "Plutonium-X/KIT_Bhaal",
           "kind": "github_release",
           "platform_filter": [
-            "linux"
+            "linux",
+            "windows"
           ],
           "release_tag": "v1.6",
           "sha256": "d349fa608025f47e1585ac4d549efbaf7ef18251d7b0cfaaac9ddc0c145dbd7e",
@@ -68041,7 +68090,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -68386,7 +68435,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -68851,7 +68900,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 2
         }
       ],
       "links": {
@@ -71403,7 +71452,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -71707,7 +71756,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -72549,7 +72598,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -73826,7 +73875,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -74827,7 +74876,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -75704,7 +75753,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -79380,7 +79429,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -85700,7 +85749,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -87978,7 +88027,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 2
         }
       ],
       "links": {
@@ -88043,7 +88092,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -88169,7 +88218,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -88240,7 +88289,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -88303,7 +88352,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 3
         }
       ],
       "links": {
@@ -91861,7 +91910,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
@@ -93521,7 +93570,7 @@
         {
           "code": "en",
           "label": "English",
-          "weidu_index": 0
+          "weidu_index": 1
         }
       ],
       "links": {
